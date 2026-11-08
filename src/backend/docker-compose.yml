@@ -42,9 +42,13 @@ services:
       WIKICOOK_AI_EMBEDDING_RECONCILE_LIMIT: ${WIKICOOK_AI_EMBEDDING_RECONCILE_LIMIT:-0}
       WIKICOOK_DEV_STUBS_ENABLED: ${WIKICOOK_DEV_STUBS_ENABLED:-false}
       WIKICOOK_DEV_STUBS_USER_ID: ${WIKICOOK_DEV_STUBS_USER_ID:-1}
+      # Uploaded recipe images (060 research R7), served by GET /api/v1/media/{key}.
+      WIKICOOK_MEDIA_DIR: /data/media
       TZ: Asia/Ho_Chi_Minh
     ports:
       - "${APP_PORT:-8080}:8080"
+    volumes:
+      - media:/data/media
     healthcheck:
       test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8080/actuator/health"]
       interval: 10s
@@ -71,3 +75,4 @@ services:
 
 volumes:
   pgdata:
+  media:

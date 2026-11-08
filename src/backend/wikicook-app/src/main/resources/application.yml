@@ -21,6 +21,11 @@ spring:
   mvc:
     problemdetails:
       enabled: true
+  # Cover photos are at most 5 MB (060 FR-014); the request may carry a little more than the file.
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
   # "servings": 2.5 is a 400, not silently 2 (030 edge case servings).
   jackson:
     deserialization:
@@ -51,6 +56,9 @@ wikicook:
       total: ${WIKICOOK_AI_DAILY_CAP_TOTAL:100}
       meal-planner-share: 0.7
       nutrition-share: 0.3
+  # Uploaded recipe images (060 research R7); docker-compose mounts the "media" volume here.
+  media:
+    dir: ${WIKICOOK_MEDIA_DIR:${java.io.tmpdir}/wikicook-media}
   # Dev stand-ins for 010/011 (com.wikicook.devstub); never enable in production.
   dev-stubs:
     enabled: ${WIKICOOK_DEV_STUBS_ENABLED:false}

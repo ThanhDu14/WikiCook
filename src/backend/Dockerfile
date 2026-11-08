@@ -17,7 +17,7 @@ COPY --from=build /build/app.jar app.jar
 RUN java -Djarmode=tools -jar app.jar extract --layers --launcher --destination extracted
 
 FROM eclipse-temurin:21-jre-alpine
-RUN addgroup -S -g 1001 wikicook && adduser -S -u 1001 -G wikicook wikicook
+RUN addgroup -S -g 1001 wikicook && adduser -S -u 1001 -G wikicook wikicook     && mkdir -p /data/media && chown wikicook:wikicook /data/media
 WORKDIR /app
 # Least to most frequently changed.
 COPY --from=extract /build/extracted/dependencies/ ./
