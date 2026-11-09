@@ -3,8 +3,10 @@ package com.wikicook.recipe.controller;
 import com.wikicook.recipe.dto.CreateDraftRequest;
 import com.wikicook.recipe.dto.RecipeDraftDto;
 import com.wikicook.recipe.dto.RecipeDraftInput;
+import com.wikicook.recipe.dto.SubmitRequest;
 import com.wikicook.recipe.service.RecipeDraftService;
 import com.wikicook.recipe.service.RecipeException;
+import com.wikicook.recipe.service.RecipeLifecycleService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -19,7 +21,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Wizard drafts (060 contracts/openapi.yaml): {@code POST /recipes}, {@code GET}/{@code PUT /recipes/{id}/draft}.
+ * Wizard drafts (060 contracts/openapi.yaml): {@code POST /recipes}, {@code GET}/{@code PUT /recipes/{id}/draft},
+ * {@code POST /recipes/{id}/submit}.
  * Ids are digits only, so {@code /recipes/search} and {@code /recipes/featured} of 020 never match here.
  */
 @RestController
@@ -27,17 +30,19 @@ import org.springframework.web.bind.annotation.RestController;
 public class RecipeDraftController {
 
     private final RecipeDraftService drafts;
+    private final RecipeLifecycleService lifecycle;
     private final RecipeAuthor author;
 
-    public RecipeDraftController(RecipeDraftService drafts, RecipeAuthor author) {
+    public RecipeDraftController(RecipeDraftService drafts, RecipeLifecycleService lifecycle, RecipeAuthor author) {
         this.drafts = drafts;
+        this.lifecycle = lifecycle;
         this.author = author;
     }
 
     @PostMapping("/api/v1/recipes")
     @Operation(operationId = "createDraft", summary = "Create an empty draft (idempotent by clientDraftId)")
     public ResponseEntity<RecipeDraftDto> create(@Valid @RequestBody CreateDraftRequest request) {
-        RecipeDraftService.Created result = drafts.create(author.id(), request.clientDraftId());
+        RecipeLifecycleService.Created result = lifecycle.create(author.id(), request.clientDraftId());
         return ResponseEntity.status(result.created() ? HttpStatus.CREATED : HttpStatus.OK).body(result.draft());
     }
 
@@ -55,6 +60,17 @@ public class RecipeDraftController {
             return drafts.save(id, authorId, document);
         } catch (OptimisticLockingFailureException e) {
             // another device saved between our version check and the commit (research R2)
+            throw RecipeException.versionConflict(drafts.load(id, authorId));
+        }
+    }
+
+    @PostMapping("/api/v1/recipes/{id:\\d+}/submit")
+    @Operation(operationId = "submitRecipe", summary = "DRAFT → PENDING (idempotent when already PENDING)")
+    public RecipeDraftDto submit(@PathVariable long id, @Valid @RequestBody SubmitRequest request) {
+        long authorId = author.id();
+        try {
+            return lifecycle.submit(id, authorId, request.version());
+        } catch (OptimisticLockingFailureException e) {
             throw RecipeException.versionConflict(drafts.load(id, authorId));
         }
     }

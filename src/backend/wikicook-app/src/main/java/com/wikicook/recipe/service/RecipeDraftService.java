@@ -2,8 +2,6 @@ package com.wikicook.recipe.service;
 
 import com.wikicook.recipe.domain.Recipe;
 import com.wikicook.recipe.domain.RecipeIngredient;
-import com.wikicook.recipe.domain.RecipeStatus;
-import com.wikicook.recipe.domain.RecipeStatusHistory;
 import com.wikicook.recipe.domain.RecipeStep;
 import com.wikicook.recipe.domain.RecipeTag;
 import com.wikicook.recipe.dto.IssueDto;
@@ -14,7 +12,6 @@ import com.wikicook.recipe.dto.RecipeDraftInput.IngredientRowInput;
 import com.wikicook.recipe.dto.RecipeDraftInput.StepInput;
 import com.wikicook.recipe.repository.RecipeIngredientRepository;
 import com.wikicook.recipe.repository.RecipeRepository;
-import com.wikicook.recipe.repository.RecipeStatusHistoryRepository;
 import com.wikicook.recipe.repository.RecipeStepRepository;
 import com.wikicook.recipe.repository.RecipeTagRepository;
 import com.wikicook.recipe.service.VideoLinkParser.VideoLink;
@@ -26,13 +23,12 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-import java.util.UUID;
 import java.util.function.Function;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Create, load and save the wizard document (research R1–R3). A save replaces ingredients, steps and tag links in one
+ * Load and save the wizard document (research R1–R3). A save replaces ingredients, steps and tag links in one
  * transaction, takes positions from array order, keeps the typed quantity in {@code amount_text} and the parsed value
  * in {@code quantity}, and refuses a stale {@code version} unless the content is the same (409 with the server copy).
  */
@@ -43,7 +39,6 @@ public class RecipeDraftService {
     private final RecipeIngredientRepository ingredients;
     private final RecipeStepRepository steps;
     private final RecipeTagRepository tags;
-    private final RecipeStatusHistoryRepository history;
     private final RecipeDocuments documents;
     private final RecipeValidator validator;
     private final ProposedIngredientService proposed;
@@ -53,39 +48,19 @@ public class RecipeDraftService {
 
     public RecipeDraftService(RecipeRepository recipes, RecipeIngredientRepository ingredients,
                               RecipeStepRepository steps, RecipeTagRepository tags,
-                              RecipeStatusHistoryRepository history, RecipeDocuments documents,
+                              RecipeDocuments documents,
                               RecipeValidator validator, ProposedIngredientService proposed, QuantityParser quantities,
                               VideoLinkParser videos, Clock clock) {
         this.recipes = recipes;
         this.ingredients = ingredients;
         this.steps = steps;
         this.tags = tags;
-        this.history = history;
         this.documents = documents;
         this.validator = validator;
         this.proposed = proposed;
         this.quantities = quantities;
         this.videos = videos;
         this.clock = clock;
-    }
-
-    /** {@code created = false}: the same author sent this {@code clientDraftId} before (FR-022). */
-    public record Created(RecipeDraftDto draft, boolean created) {
-    }
-
-    @Transactional
-    public Created create(long authorId, UUID clientDraftId) {
-        Optional<Recipe> existing = recipes.findByAuthorIdAndClientDraftId(authorId, clientDraftId);
-        if (existing.isPresent()) {
-            return new Created(documents.toDto(existing.get()), false);
-        }
-        Instant now = clock.instant();
-        boolean inserted = recipes.insertIfAbsent(authorId, clientDraftId, now) == 1;
-        Recipe recipe = recipes.findByAuthorIdAndClientDraftId(authorId, clientDraftId).orElseThrow();
-        if (inserted) {
-            history.save(new RecipeStatusHistory(recipe.getId(), null, RecipeStatus.DRAFT, authorId, now));
-        }
-        return new Created(documents.toDto(recipe), inserted);
     }
 
     @Transactional(readOnly = true)
