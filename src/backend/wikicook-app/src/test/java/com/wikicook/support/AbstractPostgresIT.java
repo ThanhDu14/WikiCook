@@ -13,7 +13,9 @@ public abstract class AbstractPostgresIT {
 
     @ServiceConnection
     protected static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>(
-            DockerImageName.parse("pgvector/pgvector:pg16").asCompatibleSubstituteFor("postgres"));
+            DockerImageName.parse("pgvector/pgvector:pg16").asCompatibleSubstituteFor("postgres"))
+            // Every cached Spring context keeps its own connection pool; 100 is not enough for the whole suite.
+            .withCommand("postgres", "-c", "max_connections=300");
 
     static {
         POSTGRES.start(); // stopped by Testcontainers' Ryuk when the JVM exits
