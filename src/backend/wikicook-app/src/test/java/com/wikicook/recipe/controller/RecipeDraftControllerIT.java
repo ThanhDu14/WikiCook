@@ -326,6 +326,62 @@ class RecipeDraftControllerIT extends AbstractPostgresIT {
     }
 
     @Test
+    void cannotEditPending() throws Exception {
+        long pending = fx.draft(fx.user1).status("PENDING").create();
+
+        save(pending, doc(0, "Sửa khi đang chờ duyệt"), fx.user1).andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("NOT_EDITABLE"));
+        long published = fx.draft(fx.user1).status("PUBLISHED").create();
+        save(published, doc(0, "Sửa bài đã đăng"), fx.user1).andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("NOT_EDITABLE"));
+        // the author can still read it (the wizard opens read-only, T034)
+        mvc.perform(get("/api/v1/recipes/{id}/draft", pending).header(USER, fx.user1)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("PENDING"));
+    }
+
+    @Test
+    void submitWithdrawEndToEnd() throws Exception {
+        long id = fx.draft(fx.user1).complete().create();
+        int version = jdbc.queryForObject("SELECT version FROM recipes WHERE id = ?", Integer.class, id);
+
+        mvc.perform(post("/api/v1/recipes/{id}/submit", id).header(USER, fx.user1)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"version\":" + version + "}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("PENDING"));
+        mvc.perform(post("/api/v1/recipes/{id}/submit", id).header(USER, fx.user1)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"version\":" + version + "}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("PENDING"));
+        assertThat(jdbc.queryForObject("""
+                SELECT count(*) FROM recipe_status_history
+                WHERE recipe_id = ? AND from_status = 'DRAFT' AND to_status = 'PENDING' AND actor_id = ?
+                """, Integer.class, id, fx.user1)).isEqualTo(1);
+        assertThat(jdbc.queryForObject("SELECT submitted_at IS NOT NULL FROM recipes WHERE id = ?", Boolean.class, id))
+                .isTrue();
+
+        mvc.perform(post("/api/v1/recipes/{id}/withdraw", id).header(USER, fx.user2))
+                .andExpect(status().isNotFound());
+        mvc.perform(post("/api/v1/recipes/{id}/withdraw", id).header(USER, fx.user1))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("DRAFT"));
+        mvc.perform(post("/api/v1/recipes/{id}/withdraw", id).header(USER, fx.user1))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("DRAFT"));
+        assertThat(jdbc.queryForObject("""
+                SELECT count(*) FROM recipe_status_history WHERE recipe_id = ? AND to_status = 'DRAFT'
+                """, Integer.class, id)).isEqualTo(1);
+    }
+
+    @Test
+    void submitIncompleteIs422() throws Exception {
+        long id = newDraft();
+        mvc.perform(post("/api/v1/recipes/{id}/submit", id).header(USER, fx.user1)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"version\":0}"))
+                .andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.code").value("INCOMPLETE"))
+                .andExpect(jsonPath("$.issues[*].field").value(hasItem("general.title")));
+        mvc.perform(post("/api/v1/recipes/{id}/submit", id).header(USER, fx.user1)
+                        .contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
     void anotherAuthorsProposalCannotBeUsed() throws Exception {
         long theirs = fx.proposedIngredient("Lá giang " + fx.slug("p"), fx.user2);
         long id = newDraft();

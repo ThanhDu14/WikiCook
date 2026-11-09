@@ -273,6 +273,51 @@ class RecipeLifecycleServiceTest {
     }
 
     @Test
+    void withdraw() {
+        Recipe recipe = given(RecipeStatus.PENDING, 4);
+
+        assertThat(service.withdraw(RECIPE, AUTHOR)).isSameAs(dto);
+
+        assertThat(recipe.getStatus()).isEqualTo(RecipeStatus.DRAFT);
+        assertThat(recipe.getUpdatedAt()).isEqualTo(NOW);
+        RecipeStatusHistory row = savedHistory();
+        assertThat(row.getFromStatus()).isEqualTo(RecipeStatus.PENDING);
+        assertThat(row.getToStatus()).isEqualTo(RecipeStatus.DRAFT);
+        assertThat(row.getActorId()).isEqualTo(AUTHOR);
+        verify(recipes).saveAndFlush(recipe);
+    }
+
+    @Test
+    void withdrawWhenAlreadyDraftIsIdempotent() {
+        given(RecipeStatus.DRAFT, 2);
+
+        assertThat(service.withdraw(RECIPE, AUTHOR)).isSameAs(dto);
+
+        verify(history, never()).save(any());
+        verify(recipes, never()).saveAndFlush(any());
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = RecipeStatus.class, names = {"PUBLISHED", "REJECTED", "ARCHIVED", "REVISION_REQUESTED"})
+    void withdrawRefusesOtherStatuses(RecipeStatus status) {
+        given(status, 0);
+
+        RecipeException e = thrown(() -> service.withdraw(RECIPE, AUTHOR));
+
+        assertThat(e.status()).isEqualTo(HttpStatus.CONFLICT);
+        assertThat(e.code()).isEqualTo("INVALID_TRANSITION");
+    }
+
+    @Test
+    void withdrawOfAnotherAuthorsRecipeIsNotFound() {
+        Recipe theirs = recipe(RecipeStatus.PENDING, 0);
+        ReflectionTestUtils.setField(theirs, "authorId", 99L);
+        when(recipes.findById(RECIPE)).thenReturn(Optional.of(theirs));
+
+        assertThat(thrown(() -> service.withdraw(RECIPE, AUTHOR)).code()).isEqualTo("NOT_FOUND");
+    }
+
+    @Test
     void statusHelpers() {
         assertThatThrownBy(() -> thrown(() -> { })).isInstanceOf(AssertionError.class);
         assertThat(RecipeStatus.REVISION_REQUESTED.editableByAuthor()).isTrue();

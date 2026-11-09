@@ -90,6 +90,23 @@ public class RecipeLifecycleService {
         return documents.toDto(recipe, stored);
     }
 
+    /** PENDING → DRAFT so the author can edit again (AS 3.4); idempotent when already DRAFT. */
+    @Transactional
+    public RecipeDraftDto withdraw(long recipeId, long authorId) {
+        Recipe recipe = owned(recipeId, authorId);
+        if (recipe.getStatus() == RecipeStatus.DRAFT) {
+            return documents.toDto(recipe);
+        }
+        if (recipe.getStatus() != RecipeStatus.PENDING) {
+            throw RecipeException.invalidTransition();
+        }
+        Instant now = clock.instant();
+        recipe.markWithdrawn(now);
+        history.save(new RecipeStatusHistory(recipe.getId(), RecipeStatus.PENDING, RecipeStatus.DRAFT, authorId, now));
+        recipes.saveAndFlush(recipe);
+        return documents.toDto(recipe);
+    }
+
     private void checkSubmitLimit(long authorId, Instant now) {
         Instant windowStart = now.minus(SUBMIT_WINDOW);
         long recent = history.countByActorIdAndToStatusAndCreatedAtAfter(authorId, RecipeStatus.PENDING, windowStart);

@@ -74,4 +74,10 @@ public class RecipeDraftController {
             throw RecipeException.versionConflict(drafts.load(id, authorId));
         }
     }
+
+    @PostMapping("/api/v1/recipes/{id:\\d+}/withdraw")
+    @Operation(operationId = "withdrawRecipe", summary = "PENDING → DRAFT (idempotent when already DRAFT)")
+    public RecipeDraftDto withdraw(@PathVariable long id) {
+        return lifecycle.withdraw(id, author.id());
+    }
 }
