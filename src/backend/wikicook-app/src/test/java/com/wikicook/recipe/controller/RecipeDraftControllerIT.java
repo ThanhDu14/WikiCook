@@ -280,6 +280,52 @@ class RecipeDraftControllerIT extends AbstractPostgresIT {
     }
 
     @Test
+    void staleVersionConflict() throws Exception {
+        long id = newDraft();
+        save(id, doc(0, "Bản trên điện thoại"), fx.user1).andExpect(status().isOk());
+
+        save(id, doc(0, "Bản trên máy tính"), fx.user1).andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("VERSION_CONFLICT"))
+                .andExpect(jsonPath("$.current.id").value(id))
+                .andExpect(jsonPath("$.current.version").value(1))
+                .andExpect(jsonPath("$.current.general.title").value("Bản trên điện thoại"))
+                .andExpect(jsonPath("$.current.updatedAt").isNotEmpty());
+        assertThat(jdbc.queryForObject("SELECT title FROM recipes WHERE id = ?", String.class, id))
+                .isEqualTo("Bản trên điện thoại");
+
+        // "Giữ bản của tôi" = resend with the server version
+        save(id, doc(1, "Bản trên máy tính"), fx.user1).andExpect(status().isOk())
+                .andExpect(jsonPath("$.version").value(2));
+    }
+
+    @Test
+    void sameContentStaleVersionIsOk() throws Exception {
+        long id = newDraft();
+        Map<String, Object> doc = fullDoc(0);
+        doc.put("ingredients", List.of(row("Rau", null, "Lá giang " + fx.slug("same"), "1", fx.gram),
+                row(null, fx.fish, null, " 2 ", fx.gram)));
+        save(id, doc, fx.user1).andExpect(status().isOk()).andExpect(jsonPath("$.version").value(1));
+
+        // the same request again (double click, retry after a timeout): version 0 is stale but nothing changed
+        save(id, doc, fx.user1).andExpect(status().isOk()).andExpect(jsonPath("$.version").value(1));
+        assertThat(jdbc.queryForObject("SELECT version FROM recipes WHERE id = ?", Integer.class, id)).isEqualTo(1);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM ingredients WHERE name LIKE ?", Integer.class,
+                "Lá giang " + fx.slug("same"))).isEqualTo(1);
+    }
+
+    @Test
+    void lastWizardStepRestored() throws Exception {
+        long id = newDraft();
+        Map<String, Object> doc = doc(0, "Canh chua");
+        doc.put("lastWizardStep", 4);
+        save(id, doc, fx.user1).andExpect(status().isOk());
+
+        mvc.perform(get("/api/v1/recipes/{id}/draft", id).header(USER, fx.user1)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.lastWizardStep").value(4))
+                .andExpect(jsonPath("$.general.title").value("Canh chua"));
+    }
+
+    @Test
     void anotherAuthorsProposalCannotBeUsed() throws Exception {
         long theirs = fx.proposedIngredient("Lá giang " + fx.slug("p"), fx.user2);
         long id = newDraft();
