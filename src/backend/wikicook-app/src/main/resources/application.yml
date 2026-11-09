@@ -26,10 +26,17 @@ spring:
     multipart:
       max-file-size: 5MB
       max-request-size: 6MB
+      # Parse uploads inside the controller call, so a too-large file reaches RecipeExceptionHandler (FILE_TOO_LARGE).
+      resolve-lazily: true
   # "servings": 2.5 is a 400, not silently 2 (030 edge case servings).
   jackson:
     deserialization:
       accept-float-as-int: false
+
+# Read the rest of a refused upload (up to 10 MB) so the client gets the 413 instead of a reset connection.
+server:
+  tomcat:
+    max-swallow-size: 10MB
 
 management:
   endpoints:
