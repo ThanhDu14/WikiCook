@@ -276,7 +276,7 @@ bên ngoài** (không LLM, không embedding API), nên luôn nhanh và không ph
 
 - **Decision**:
   - **`SlotReranker`** (Java thuần, không DB, không provider) là bộ xếp hạng chung. Đầu vào:
-    candidate (`Candidate` của data-model, có `categoryId`, `mainIngredientIds`, `cuisineId`,
+    candidate (record `RankedRecipe`, tách khỏi `Candidate` của prompt ngày 2026-11-10, có `categoryId`, `mainIngredientIds`, `cuisineId`,
     `ratingAvg`, `reviewCount`, `embedding` hoặc null), ngữ cảnh tuần `W` (món trong tuần kèm ngày,
     bữa, danh mục, nguyên liệu chính), món cần tránh `avoid` (hoặc null), ẩm thực ưa thích, vector
     khẩu vị `t` (hoặc null), tham số. Đầu ra: danh sách đã xếp.
