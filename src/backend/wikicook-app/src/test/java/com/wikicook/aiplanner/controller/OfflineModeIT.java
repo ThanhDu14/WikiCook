@@ -1,0 +1,128 @@
+package com.wikicook.aiplanner.controller;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.wikicook.ai.llm.LlmClient;
+import com.wikicook.ai.llm.OfflineLlmClient;
+import com.wikicook.aiplanner.dto.GenerateRequest;
+import com.wikicook.aiplanner.dto.GenerationConstraints;
+import com.wikicook.aiplanner.repository.EligibleRecipeQuery;
+import com.wikicook.aiplanner.support.RecipeFixtures;
+import com.wikicook.aiplanner.support.RecipeSeed;
+import com.wikicook.devstub.StubCurrentUser;
+import com.wikicook.mealplan.domain.DietType;
+import com.wikicook.mealplan.domain.Meal;
+import com.wikicook.mealplan.service.WeekCalendar;
+import com.wikicook.support.AbstractPostgresIT;
+import java.time.Clock;
+import java.time.DayOfWeek;
+import java.time.Duration;
+import java.time.LocalDate;
+import java.util.EnumSet;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
+
+/**
+ * T076: with the real offline clients (no fakes) an empty week of 21 meals gets a backup draft in at most 2 s, every
+ * dish allowed by the hard rules, no recipe twice, and the hourly allowance untouched (US6-1, US6-4, SC-002a).
+ */
+@SpringBootTest(properties = {"wikicook.dev-stubs.enabled=true", "wikicook.ai.mode=offline"})
+@AutoConfigureMockMvc
+class OfflineModeIT extends AbstractPostgresIT {
+
+    private static final Duration SC_002A = Duration.ofSeconds(2);
+
+    @Autowired
+    MockMvc mvc;
+
+    @Autowired
+    ObjectMapper json;
+
+    @Autowired
+    JdbcTemplate jdbc;
+
+    @Autowired
+    LlmClient llm;
+
+    @Autowired
+    EligibleRecipeQuery eligibleQuery;
+
+    private RecipeSeed.Seeded seed;
+    private final long user = 4100;
+    private final LocalDate nextWeek = WeekCalendar.currentWeekStart(Clock.systemUTC()).plusWeeks(1);
+
+    @BeforeEach
+    void seed() {
+        RecipeFixtures.clear(jdbc);
+        seed = RecipeSeed.seed(new RecipeFixtures(jdbc));
+    }
+
+    private int remaining() throws Exception {
+        MvcResult result = mvc.perform(get("/api/v1/ai-planner/weeks/{weekStart}/options", nextWeek)
+                        .header(StubCurrentUser.HEADER, user))
+                .andExpect(status().isOk())
+                .andReturn();
+        return json.readTree(result.getResponse().getContentAsString()).path("remaining").asInt();
+    }
+
+    @Test
+    void emptyWeekGetsAValidBackupDraftWithinTwoSecondsWithoutCounting_US6_1_SC_002a() throws Exception {
+        assertThat(llm).isInstanceOf(OfflineLlmClient.class);
+        GenerationConstraints constraints = new GenerationConstraints(Set.of(seed.peanutAllergen()), Set.of(),
+                DietType.NONE, 2, null, Set.of());
+        GenerateRequest request = new GenerateRequest(UUID.randomUUID(), EnumSet.allOf(DayOfWeek.class),
+                EnumSet.allOf(Meal.class), constraints);
+        int before = remaining();
+
+        long start = System.nanoTime();
+        MvcResult result = mvc.perform(post("/api/v1/ai-planner/weeks/{weekStart}/generations", nextWeek)
+                        .header(StubCurrentUser.HEADER, user)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(request)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.mode").value("AUTO"))
+                .andExpect(jsonPath("$.notice").value("AUTO_NO_AI"))
+                .andReturn();
+        Duration took = Duration.ofNanos(System.nanoTime() - start);
+
+        assertThat(took).isLessThanOrEqualTo(SC_002A);
+        JsonNode draft = json.readTree(result.getResponse().getContentAsString());
+        JsonNode items = draft.path("items");
+        assertThat(items.size() + draft.path("chooseSlots").size()).isEqualTo(21);
+        assertThat(items.size()).isPositive();
+
+        Map<Meal, List<Long>> eligible = eligibleQuery.eligibleByMeal(EnumSet.allOf(Meal.class),
+                constraints.restrictions(), null);
+        Set<Long> seen = new HashSet<>();
+        for (JsonNode item : items) {
+            Meal meal = Meal.valueOf(item.path("meal").asText());
+            long recipeId = item.path("recipeId").asLong();
+            assertThat(eligible.get(meal)).as("hard rules for %s", item).contains(recipeId);
+            assertThat(seen.add(recipeId)).as("recipe %d twice", recipeId).isTrue();
+            assertThat(item.path("source").asText()).isEqualTo("AUTO");
+        }
+        assertThat(draft.path("remaining").asInt()).isEqualTo(before);
+        assertThat(remaining()).isEqualTo(before);
+        assertThat(jdbc.queryForObject(
+                "SELECT outcome FROM ai_requests WHERE user_id = ? ORDER BY id DESC LIMIT 1", String.class, user))
+                .isEqualTo("AUTO_DRAFT");
+    }
+}
