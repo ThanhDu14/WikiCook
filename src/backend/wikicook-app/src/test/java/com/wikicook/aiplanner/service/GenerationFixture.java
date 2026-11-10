@@ -93,7 +93,7 @@ class GenerationFixture {
         empty.remove(MON_LUNCH);
         when(facade.emptySlots(USER, WEEK)).thenReturn(empty);
         when(quota.userAllowance(anyLong())).thenReturn(new UserAllowance(5, null));
-        when(quota.reserve(any(), any(), any(), any(), any(), any(), any())).thenReturn(new Reservation(ROW, true));
+        when(quota.reserve(any(), any(), any(), any(), any(), any(), any(), any())).thenReturn(new Reservation(ROW, true));
         when(eligible.eligibleByMeal(anySet(), any(), any())).thenAnswer(call -> {
             Map<Meal, List<Long>> result = new EnumMap<>(Meal.class);
             for (Meal meal : call.<Set<Meal>>getArgument(0)) {

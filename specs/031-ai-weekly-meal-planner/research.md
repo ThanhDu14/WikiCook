@@ -298,8 +298,9 @@ bên ngoài** (không LLM, không embedding API), nên luôn nhanh và không ph
       (US7-6). Đây là dạng giản lược của MMR (Carbonell 1998) với điều kiện loại cứng thay cho ngưỡng
       độ giống vector, nên không phải hiệu chỉnh.
   - **Món thay thế lúc tạo (FR-039)**: sau `DraftValidator` (đường AI) hoặc `BackupPlanner` (đường
-    dự phòng), với mỗi ô đã điền hoặc "Chọn món": candidate của bữa đó (đã có từ R4 – R5, nên đúng
-    ràng buộc của lần tạo) trừ các món đang có trong draft và món đã lên lịch → `SlotReranker` với
+    dự phòng), với mỗi ô đã điền hoặc "Chọn món": tập hợp lệ của bữa đó (R4, nên đúng ràng buộc
+    của lần tạo) trừ các món đang có trong draft và món đã lên lịch, lấy rộng `pool-size` món qua
+    `RerankFeatureQuery.pool` như "Gợi ý cho bạn" (mỗi bữa một truy vấn) → `SlotReranker` với
     `avoid` = món đang ở ô (null với ô "Chọn món"), `W` = draft ∪ món đã lên lịch → lấy 5 món.
     Trả trong `DraftResponse.alternatives`. Vector khẩu vị tính một lần cho cả lượt tạo. Không gọi
     thêm LLM hay embedding API; chỉ thêm vài truy vấn DB nên không ảnh hưởng NFR-001 / SC-002a.
@@ -308,6 +309,13 @@ bên ngoài** (không LLM, không embedding API), nên luôn nhanh và không ph
     hiện các món sau; hết thì chỉ còn "Tìm món khác…" (mở picker). Chọn món → thay ngay trong state
     `useAiDraft`, giữ khẩu phần của draft (FR-040), nhãn `AI` (hoặc `AUTO` với bản nháp dự phòng).
     Danh sách tính theo món AI chọn ban đầu, không tính lại sau mỗi lần đổi (giới hạn chấp nhận).
+  - *Sửa 2026-11-10 (lúc cài T087b)*: bản đầu lấy món thay thế từ candidate của chính lượt tạo
+    (R5). Chạy thật trên 5815 món thì cả 5 món thay thế của bữa sáng đều là cháo: candidate chỉ vài
+    chục món, phần lớn đã nằm trong draft, các danh mục khác bị draft lấy hết. Nay lấy từ tập hợp lệ
+    của bữa (vẫn đúng hard rule và ràng buộc của lượt tạo). Khi chưa có vector khẩu vị, `pool` xen
+    kẽ danh mục (`ROW_NUMBER() OVER (PARTITION BY category_id ORDER BY <điểm làm trơn>)`) để một
+    danh mục có điểm cao không chiếm hết 30 chỗ, vì DB dev chưa có đánh giá nào nên mọi món cùng
+    điểm.
   - **"Gợi ý cho bạn" trong picker**: `GET …/suggestions?day=&meal=&exclude=&requestId=&replacing=`.
     - Ràng buộc: có `requestId` (draft đang mở, của chính người dùng) → đọc
       `ai_requests.constraints` của lượt đó (FR-040); không có → hồ sơ đã lưu. Kết quả tìm kiếm theo
@@ -315,7 +323,10 @@ bên ngoài** (không LLM, không embedding API), nên luôn nhanh và không ph
       từ đó.
     - Tập hợp lệ của bữa (R4) trừ món đã lên lịch và `exclude`; `avoid` = `replacing`.
     - Lấy rộng 30 món ngay trong DB: có `t` → `ORDER BY embedding <=> :t LIMIT 30` (vector lấy từ DB,
-      không gọi provider); không có `t` → theo điểm đã làm trơn; cộng phần đuôi chưa có embedding.
+      không gọi provider); không có `t` → món tốt nhất của từng danh mục lần lượt theo điểm đã làm
+      trơn; cộng phần đuôi chưa có embedding.
+    - `requestId` được ghi vào `ai_requests.request_id` (`V305`) lúc tạo; tra theo
+      `(user_id, request_id)` nên `requestId` của người khác không tìm thấy gì.
     - `SlotReranker` → 5 món; `reason` dựng từ dữ liệu, chỉ nêu nguyên liệu dùng chung với món
       khác `avoid` (FR-035, FR-041).
     - Timeout phía server 2,5 s (chỉ còn DB) → `503 SUGGESTIONS_UNAVAILABLE`; frontend ẩn sau 3 s

@@ -63,7 +63,8 @@ public class RerankFeatureQuery {
 
     /**
      * The wide pool of a slot's suggestions among {@code eligibleIds}: preferred cuisine first, then the {@code k}
-     * nearest to {@code taste} when there is one, else the best smoothed ratings; with a taste vector, recipes not
+     * nearest to {@code taste} when there is one, else the best smoothed rating of each category in turn; with a
+     * taste vector, recipes not
      * embedded yet get a share of the pool so new ones are still suggested (FR-029).
      */
     public List<RankedRecipe> pool(Collection<Long> eligibleIds, Set<Long> preferredCuisineIds, float[] taste,
@@ -79,8 +80,12 @@ public class RerankFeatureQuery {
                 .addValue("priorWeight", settings.ratingPriorWeight())
                 .addValue("priorMean", settings.ratingPriorMean());
         if (taste == null) {
+            // the best of each category in turn: by rating alone one kind (all the porridges) fills the pool
             return jdbc.query(SELECT + " WHERE r.id IN (:ids)"
-                    + " ORDER BY (r.cuisine_id IN (:preferred)) DESC, " + SMOOTHED + " DESC NULLS LAST, r.id LIMIT :k",
+                    + " ORDER BY (r.cuisine_id IN (:preferred)) DESC,"
+                    + " ROW_NUMBER() OVER (PARTITION BY (r.cuisine_id IN (:preferred)), r.category_id"
+                    + " ORDER BY " + SMOOTHED + " DESC NULLS LAST, r.id),"
+                    + " " + SMOOTHED + " DESC NULLS LAST, r.id LIMIT :k",
                     params, (rs, rowNum) -> recipe(rs));
         }
         params.addValue("taste", new PGvector(taste)).addValue("tail", Math.max(1, k / 3));

@@ -3,7 +3,8 @@
 **Feature**: [spec.md](spec.md) | **Research**: [research.md](research.md)
 
 Bảng gốc lấy từ [full-schema.md mục 4.7](../../docs/analysis-and-design/database/full-schema.md#47-ai-planner-và-dinh-dưỡng-031-090--c).
-Migration `V302__ai_requests_embeddings.sql` (research R18). Spec này **không thêm bảng** ngoài
+Migration `V302__ai_requests_embeddings.sql` (research R18), thêm cột `request_id` ở
+`V305__ai_requests_request_id.sql` (2026-11-10, cho FR-040). Spec này **không thêm bảng** ngoài
 schema; draft không được lưu.
 
 ## 1. Bảng sở hữu
@@ -35,11 +36,13 @@ Index `HNSW (embedding vector_cosine_ops)`. Truy vấn luôn `JOIN recipes … W
 | `week_start` | `DATE` | Bắt buộc khi `MEAL_PLANNER` | Tuần được tạo |
 | `requested_slots`, `removed_picks` | `SMALLINT` | NULL | FR-032 |
 | `constraints` | `JSONB` | NULL | Ràng buộc đã dùng (mục 3) |
+| `request_id` | `UUID` | NULL (`V305`) | `requestId` của `GenerateRequest`; `/suggestions?requestId=` tìm lại `constraints` theo nó, chỉ trong dòng của chính người dùng (FR-040) |
 | `reason` | `VARCHAR(100)` | NULL | Nhóm lý do lỗi: `LLM_ERROR`, `LLM_UNPARSEABLE`, `EMBEDDING_ERROR`, `DB_ERROR`… |
 | `created_at` | `TIMESTAMPTZ` | NOT NULL | Chỉ `created_at` |
 
 Ràng buộc: `CHECK (feature <> 'MEAL_PLANNER' OR (user_id IS NOT NULL AND week_start IS NOT NULL))`.
-Index: `(user_id, created_at DESC) WHERE counted`; `(feature, created_at) WHERE called_llm`.
+Index: `(user_id, created_at DESC) WHERE counted`; `(feature, created_at) WHERE called_llm`;
+`(user_id, request_id) WHERE request_id IS NOT NULL`.
 Dọn dòng `MEAL_PLANNER` cũ hơn 90 ngày (job hằng ngày, chung với R10).
 
 ## 2. Dữ liệu dùng qua module khác

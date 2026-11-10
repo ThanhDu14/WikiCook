@@ -2,7 +2,6 @@ package com.wikicook.aiplanner.service;
 
 import com.wikicook.ai.embedding.EmbeddingClient;
 import com.wikicook.aiplanner.config.AiPlannerProperties;
-import com.wikicook.aiplanner.domain.Candidate;
 import com.wikicook.aiplanner.domain.RankedRecipe;
 import com.wikicook.aiplanner.domain.RecipeCard;
 import com.wikicook.aiplanner.dto.AlternativeOption;
@@ -17,6 +16,8 @@ import com.wikicook.mealplan.api.PlannedItem;
 import com.wikicook.mealplan.domain.Meal;
 import com.wikicook.mealplan.domain.SlotKey;
 import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -26,9 +27,11 @@ import java.util.TreeSet;
 import org.springframework.stereotype.Component;
 
 /**
- * The ranked alternatives sent with a draft (FR-039, research R15): for each filled or "Chọn món" meal, the
- * candidates of the same generation (so within its constraints) that are not in the draft nor planned, ranked by
- * {@link SlotReranker} against the dish in the meal. Reads the database only; never calls a provider.
+ * The ranked alternatives sent with a draft (FR-039, research R15): for each filled or "Chọn món" meal, a wide pool
+ * of the meal's recipes eligible in the same generation (so within its hard rules) that are not in the draft nor
+ * planned, ranked by {@link SlotReranker} against the dish in the meal. The pool is read once per meal, not taken
+ * from the generation's candidates: those are few and mostly used by the draft itself, which left swaps of one kind
+ * only. Reads the database only; never calls a provider.
  */
 @Component
 public class DraftAlternativesBuilder {
@@ -39,6 +42,7 @@ public class DraftAlternativesBuilder {
     private final TasteProfileQuery taste;
     private final EmbeddingClient embeddingClient;
     private final int perSlot;
+    private final int poolSize;
 
     public DraftAlternativesBuilder(SlotReranker reranker, RerankFeatureQuery features, RecipeCardQuery cards,
                                     TasteProfileQuery taste, EmbeddingClient embeddingClient,
@@ -49,17 +53,18 @@ public class DraftAlternativesBuilder {
         this.taste = taste;
         this.embeddingClient = embeddingClient;
         this.perSlot = properties.suggestions().alternativesPerSlot();
+        this.poolSize = properties.suggestions().poolSize();
     }
 
     /**
      * @param picks      the draft: recipe per filled meal
      * @param chooseSlots meals left for the user
-     * @param candidates the generation's candidates per meal
+     * @param eligible   the recipes of each meal allowed by the generation's hard rules
      * @param planned    dishes already in the week
      * @return alternatives per meal, in day → meal order
      */
     public List<SlotAlternatives> build(long userId, Map<SlotKey, Long> picks, List<SlotKey> chooseSlots,
-                                        Map<Meal, List<Candidate>> candidates, List<PlannedItem> planned,
+                                        Map<Meal, List<Long>> eligible, List<PlannedItem> planned,
                                         Set<Long> preferredCuisineIds) {
         Set<SlotKey> slots = new TreeSet<>(picks.keySet());
         slots.addAll(chooseSlots);
@@ -68,13 +73,16 @@ public class DraftAlternativesBuilder {
         }
         Set<Long> taken = new HashSet<>(picks.values());
         planned.forEach(item -> taken.add(item.recipeId()));
-        Set<Long> ids = new HashSet<>(taken);
-        for (SlotKey slot : slots) {
-            candidates.getOrDefault(slot.meal(), List.of()).forEach(c -> ids.add(c.recipeId()));
-        }
-        // one read for the whole draft: features of every candidate and of every dish of the week
-        Map<Long, RankedRecipe> byId = features.features(ids, embeddingClient.model());
+        String model = embeddingClient.model();
+        // one read for the dishes of the week, one pool per meal, one taste vector for the whole draft
+        Map<Long, RankedRecipe> byId = new HashMap<>(features.features(taken, model));
         float[] tasteVector = taste.tasteVector(userId).orElse(null);
+        Map<Meal, List<RankedRecipe>> pools = new EnumMap<>(Meal.class);
+        for (SlotKey slot : slots) {
+            pools.computeIfAbsent(slot.meal(), meal -> features.pool(
+                    eligible.getOrDefault(meal, List.of()).stream().filter(id -> !taken.contains(id)).toList(),
+                    preferredCuisineIds, tasteVector, model, poolSize));
+        }
 
         List<WeekDish> week = new ArrayList<>();
         picks.forEach((slot, id) -> addDish(week, byId, slot, id));
@@ -83,12 +91,7 @@ public class DraftAlternativesBuilder {
         Map<SlotKey, List<Ranked>> ranked = new LinkedHashMap<>();
         Set<Long> shown = new HashSet<>();
         for (SlotKey slot : slots) {
-            List<RankedRecipe> pool = candidates.getOrDefault(slot.meal(), List.of()).stream()
-                    .map(Candidate::recipeId)
-                    .filter(id -> !taken.contains(id))
-                    .map(byId::get)
-                    .filter(java.util.Objects::nonNull)
-                    .toList();
+            List<RankedRecipe> pool = pools.get(slot.meal());
             Long current = picks.get(slot);
             RankedRecipe avoid = current == null ? null : byId.get(current);
             List<Ranked> best = reranker.rank(pool, new Context(slot.day(), week, avoid, preferredCuisineIds,

@@ -93,7 +93,7 @@ class GenerationServiceFallbackTest {
 
     @Test
     void dailyCapUsedUpSkipsTheLlm_FR_025a() {
-        when(f.quota.reserve(any(), any(), any(), any(), any(), any(), any())).thenReturn(new Reservation(ROW, false));
+        when(f.quota.reserve(any(), any(), any(), any(), any(), any(), any(), any())).thenReturn(new Reservation(ROW, false));
         FakeLlmClient llm = new FakeLlmClient();
 
         DraftResponse draft = f.service(llm).generate(USER, WEEK, request());

@@ -93,6 +93,21 @@ class RerankFeatureQueryIT extends AbstractPostgresIT {
     }
 
     @Test
+    void poolWithoutTasteTakesTheBestOfEachCategoryInTurnSoOneKindDoesNotFillIt() {
+        long porridge = f.category("Cháo các loại");
+        long stickyRice = f.category("Xôi các loại");
+        long chao1 = f.newRecipe("Cháo 4.9 sao").cuisine(viet).category(porridge).rating(4.9).reviews(300).create();
+        long chao2 = f.newRecipe("Cháo 4.8 sao").cuisine(viet).category(porridge).rating(4.8).reviews(300).create();
+        long chao3 = f.newRecipe("Cháo 4.7 sao").cuisine(viet).category(porridge).rating(4.7).reviews(300).create();
+        long xoi = f.newRecipe("Xôi 4.0 sao").cuisine(viet).category(stickyRice).rating(4.0).reviews(300).create();
+
+        List<Long> pool = query.pool(List.of(chao1, chao2, chao3, xoi), Set.of(), null, MODEL, 3).stream()
+                .map(RankedRecipe::recipeId).toList();
+
+        assertThat(pool).containsExactly(chao1, xoi, chao2);
+    }
+
+    @Test
     void poolWithTasteIsNearestFirstPlusRecipesNotEmbeddedYet_FR_029() {
         long near = f.newRecipe("Món gần khẩu vị").cuisine(viet).create();
         long far = f.newRecipe("Món xa khẩu vị").cuisine(viet).rating(5).reviews(100).create();

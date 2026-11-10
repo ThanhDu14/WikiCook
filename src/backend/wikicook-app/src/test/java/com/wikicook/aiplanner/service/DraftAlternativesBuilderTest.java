@@ -3,6 +3,9 @@ package com.wikicook.aiplanner.service;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyCollection;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anySet;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
@@ -13,7 +16,6 @@ import static org.mockito.Mockito.when;
 
 import com.wikicook.ai.embedding.EmbeddingClient;
 import com.wikicook.aiplanner.config.AiPlannerProperties;
-import com.wikicook.aiplanner.domain.Candidate;
 import com.wikicook.aiplanner.domain.RankedRecipe;
 import com.wikicook.aiplanner.domain.RecipeCard;
 import com.wikicook.aiplanner.dto.AlternativeOption;
@@ -40,8 +42,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * T084b: ranked alternatives for every meal of a draft (FR-039, US7-10/12/14), from the candidates of the same
- * generation, without any provider call (research R15).
+ * T084b: ranked alternatives for every meal of a draft (FR-039, US7-10/12/14), from a wide pool of the meal's
+ * recipes eligible in the same generation (so within its constraints), without any provider call (research R15).
  */
 class DraftAlternativesBuilderTest {
 
@@ -65,12 +67,13 @@ class DraftAlternativesBuilderTest {
         when(features.features(anyCollection(), anyString())).thenAnswer(call -> {
             Map<Long, RankedRecipe> byId = new LinkedHashMap<>();
             for (Long id : call.<Collection<Long>>getArgument(0)) {
-                // distinct ingredients per recipe, so only categories make dishes alike
-                byId.put(id, new RankedRecipe(id, "Món " + id, VIET, "Việt Nam", categories.getOrDefault(id, id),
-                        List.of(1000 + id), List.of("nguyên liệu " + id), 20, 4.0, 10, null));
+                byId.put(id, ranked(id));
             }
             return byId;
         });
+        when(features.pool(anyCollection(), anySet(), any(), anyString(), anyInt())).thenAnswer(call ->
+                call.<Collection<Long>>getArgument(0).stream().limit(call.<Integer>getArgument(4))
+                        .map(this::ranked).toList());
         when(cards.cards(anyCollection())).thenAnswer(call -> call.<Collection<Long>>getArgument(0).stream()
                 .collect(Collectors.toMap(id -> id, id -> new RecipeCard(id, "Món " + id, "/img/" + id + ".jpg", 20,
                         DietType.NONE))));
@@ -86,17 +89,18 @@ class DraftAlternativesBuilderTest {
                 properties);
     }
 
-    private static Candidate candidate(long id, Meal meal, int rank) {
-        return new Candidate(id, "Món " + id, Set.of(meal), 20, VIET, "Việt Nam", null, List.of(), List.of(), rank);
+    /** Distinct ingredients per recipe, so only categories make dishes alike. */
+    private RankedRecipe ranked(long id) {
+        return new RankedRecipe(id, "Món " + id, VIET, "Việt Nam", categories.getOrDefault(id, id),
+                List.of(1000 + id), List.of("nguyên liệu " + id), 20, 4.0, 10, null);
     }
 
-    /** Breakfast candidates 101 – 110, lunch 201 – 210. */
-    private static Map<Meal, List<Candidate>> candidates() {
-        Map<Meal, List<Candidate>> byMeal = new EnumMap<>(Meal.class);
+    /** Eligible recipes of the generation: breakfast 101 – 110, lunch 201 – 210. */
+    private static Map<Meal, List<Long>> eligible() {
+        Map<Meal, List<Long>> byMeal = new EnumMap<>(Meal.class);
         for (Meal meal : List.of(Meal.BREAKFAST, Meal.LUNCH)) {
             long base = meal == Meal.BREAKFAST ? 100 : 200;
-            byMeal.put(meal, java.util.stream.IntStream.rangeClosed(1, 10)
-                    .mapToObj(i -> candidate(base + i, meal, i - 1)).toList());
+            byMeal.put(meal, java.util.stream.LongStream.rangeClosed(base + 1, base + 10).boxed().toList());
         }
         return byMeal;
     }
@@ -116,7 +120,7 @@ class DraftAlternativesBuilderTest {
         picks.put(MON_LUNCH, 201L);
         List<PlannedItem> planned = List.of(new PlannedItem(DayOfWeek.WEDNESDAY, Meal.BREAKFAST, 102L));
 
-        List<SlotAlternatives> all = builder(5).build(USER, picks, List.of(TUE_BREAKFAST), candidates(), planned,
+        List<SlotAlternatives> all = builder(5).build(USER, picks, List.of(TUE_BREAKFAST), eligible(), planned,
                 Set.of());
 
         assertThat(all).extracting(SlotAlternatives::day, SlotAlternatives::meal).containsExactly(
@@ -144,7 +148,7 @@ class DraftAlternativesBuilderTest {
         categories.put(104L, 50L);
         Map<SlotKey, Long> picks = Map.of(MON_BREAKFAST, 101L);
 
-        SlotAlternatives monday = of(builder(10).build(USER, picks, List.of(), candidates(), List.of(), Set.of()),
+        SlotAlternatives monday = of(builder(10).build(USER, picks, List.of(), eligible(), List.of(), Set.of()),
                 MON_BREAKFAST);
 
         assertThat(ids(monday)).endsWith(103L, 104L).hasSize(9);
@@ -152,23 +156,39 @@ class DraftAlternativesBuilderTest {
 
     @Test
     void perSlotLimitComesFromTheSettings() {
-        List<SlotAlternatives> all = builder(3).build(USER, Map.of(MON_BREAKFAST, 101L), List.of(), candidates(),
+        List<SlotAlternatives> all = builder(3).build(USER, Map.of(MON_BREAKFAST, 101L), List.of(), eligible(),
                 List.of(), Set.of());
 
         assertThat(of(all, MON_BREAKFAST).options()).hasSize(3);
     }
 
     @Test
-    void oneDatabaseReadAndOneTasteVectorForTheWholeDraftAndNoProviderCall() {
+    void onePoolPerMealFromTheEligibleRecipesWithoutTheTakenOnes() {
+        Map<SlotKey, Long> picks = new LinkedHashMap<>();
+        picks.put(MON_BREAKFAST, 101L);
+        picks.put(TUE_BREAKFAST, 102L);
+
+        builder(5).build(USER, picks, List.of(), eligible(), List.of(), Set.of(1L));
+
+        verify(features, times(1)).pool(
+                org.mockito.ArgumentMatchers.argThat(ids -> !ids.contains(101L) && !ids.contains(102L)
+                        && ids.contains(103L) && ids.size() == 8),
+                eq(Set.of(1L)), eq(null), eq("fake-embedding"),
+                eq(AiPlannerProperties.Suggestions.DEFAULTS.poolSize()));
+    }
+
+    @Test
+    void oneTasteVectorForTheWholeDraftAndNoProviderCall() {
         Map<SlotKey, Long> picks = new LinkedHashMap<>();
         picks.put(MON_BREAKFAST, 101L);
         picks.put(MON_LUNCH, 201L);
         picks.put(TUE_BREAKFAST, 102L);
 
-        builder(5).build(USER, picks, List.of(), candidates(), List.of(), Set.of());
+        builder(5).build(USER, picks, List.of(), eligible(), List.of(), Set.of());
 
         verify(taste, times(1)).tasteVector(USER);
         verify(features, times(1)).features(anyCollection(), anyString());
+        verify(features, times(2)).pool(anyCollection(), anySet(), any(), anyString(), anyInt());
         verify(cards, times(1)).cards(anyCollection());
         verify(embedding, never()).embed(any(), any());
         verify(embedding, never()).embedBatch(anyList(), any());
@@ -176,8 +196,8 @@ class DraftAlternativesBuilderTest {
 
     @Test
     void noCandidatesLeftGivesAnEmptyListForThatSlot_US7_6() {
-        Map<Meal, List<Candidate>> onlyOne = new EnumMap<>(Meal.class);
-        onlyOne.put(Meal.BREAKFAST, List.of(candidate(101, Meal.BREAKFAST, 0)));
+        Map<Meal, List<Long>> onlyOne = new EnumMap<>(Meal.class);
+        onlyOne.put(Meal.BREAKFAST, List.of(101L));
 
         List<SlotAlternatives> all = builder(5).build(USER, Map.of(MON_BREAKFAST, 101L), List.of(), onlyOne,
                 List.of(), Set.of());

@@ -77,7 +77,7 @@ class GenerationServiceTest {
 
         InOrder order = inOrder(f.quota, f.eligible, f.candidateService);
         order.verify(f.quota).reserve(eq(AiFeature.MEAL_PLANNER), eq(AiTrigger.USER), eq(USER), eq(null), eq(WEEK),
-                eq(5), any(GenerationConstraints.class));
+                eq(5), any(GenerationConstraints.class), any(java.util.UUID.class));
         order.verify(f.eligible).eligibleByMeal(eq(EnumSet.allOf(Meal.class)), eq(constraints(4).restrictions()),
                 eq(null));
         order.verify(f.candidateService).candidates(anyMap(), eq(Map.of(Meal.BREAKFAST, 2, Meal.LUNCH, 1,
@@ -195,7 +195,7 @@ class GenerationServiceTest {
                 Set.of(Meal.LUNCH), constraints(2));
 
         assertThatThrownBy(() -> service.generate(USER, WEEK, mondayLunch)).isInstanceOf(NoEmptySlotException.class);
-        verify(f.quota, never()).reserve(any(), any(), any(), any(), any(), any(), any());
+        verify(f.quota, never()).reserve(any(), any(), any(), any(), any(), any(), any(), any());
     }
 
     @Test
@@ -206,7 +206,7 @@ class GenerationServiceTest {
         assertThatThrownBy(() -> service.generate(USER, WEEK, request()))
                 .isInstanceOfSatisfying(RateLimitedException.class,
                         e -> assertThat(e.nextAvailableAt()).isEqualTo(next));
-        verify(f.quota, never()).reserve(any(), any(), any(), any(), any(), any(), any());
+        verify(f.quota, never()).reserve(any(), any(), any(), any(), any(), any(), any(), any());
     }
 
     @Test
@@ -323,7 +323,7 @@ class GenerationServiceTest {
         assertThat(draft.alternatives()).isEqualTo(alternatives);
         verify(f.alternatives).build(eq(USER),
                 org.mockito.ArgumentMatchers.argThat(picks -> picks.keySet().equals(Set.copyOf(REQUESTED))),
-                eq(List.of()), eq(f.candidates), eq(planned), eq(Set.of()));
+                eq(List.of()), anyMap(), eq(planned), eq(Set.of()));
     }
 
     @Test

@@ -106,7 +106,8 @@ public class GenerationService {
     /** Picks per slot and how they were made; {@code calledLlm} is set as soon as the provider is asked. */
     private static final class Attempt {
         Map<SlotKey, Long> picks = Map.of();
-        Map<Meal, List<Candidate>> candidates = Map.of();
+        /** every recipe of each meal allowed by the hard rules, the pool of the swaps (FR-039) */
+        Map<Meal, List<Long>> eligible = Map.of();
         List<SlotKey> chooseSlots = List.of();
         int removedPicks;
         DraftMode mode;
@@ -135,7 +136,7 @@ public class GenerationService {
             }
             GenerationConstraints constraints = request.constraints();
             Reservation reservation = quota.reserve(AiFeature.MEAL_PLANNER, AiTrigger.USER, userId, null, weekStart,
-                    slots.size(), constraints);
+                    slots.size(), constraints, request.requestId());
             Attempt attempt = new Attempt();
             try {
                 run(slots, constraints, avoid(userId, weekStart, request), seed(request), reservation.llmAllowed(),
@@ -193,9 +194,9 @@ public class GenerationService {
         Map<Meal, List<Long>> eligible = eligibleQuery.eligibleByMeal(slotsPerMeal.keySet(),
                 constraints.restrictions(), constraints.maxCookTimeMinutes());
         checkEnough(slotsPerMeal, eligible, constraints);
+        attempt.eligible = eligible;
         Map<Meal, List<Candidate>> candidates = candidateService.candidates(
                 RepeatAvoider.apply(eligible, slotsPerMeal, avoid), slotsPerMeal, constraints);
-        attempt.candidates = candidates;
         if (offline) {
             // not "called": the daily cap counts provider calls, and offline there are none
             backup(slots, candidates, constraints, seed, DraftNotice.AUTO_NO_AI, AiOutcome.AUTO_DRAFT, "OFFLINE",
@@ -333,7 +334,7 @@ public class GenerationService {
                                                 Map<SlotKey, Long> picks, List<SlotKey> chooseSlots,
                                                 Attempt attempt) {
         try {
-            return alternatives.build(userId, picks, chooseSlots, attempt.candidates,
+            return alternatives.build(userId, picks, chooseSlots, attempt.eligible,
                     options.plannedItems(userId, weekStart), constraints.preferredCuisineIds());
         } catch (RuntimeException e) {
             log.warn("Draft alternatives could not be built: {}", e.toString());
