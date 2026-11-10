@@ -42,7 +42,8 @@ import org.springframework.test.web.servlet.MvcResult;
 
 /**
  * T076: with the real offline clients (no fakes) an empty week of 21 meals gets a backup draft in at most 2 s, every
- * dish allowed by the hard rules, no recipe twice, and the hourly allowance untouched (US6-1, US6-4, SC-002a).
+ * dish allowed by the hard rules, no recipe twice, and the hourly allowance untouched (US6-1, US6-4, SC-002a);
+ * "Gợi ý cho bạn" still works because it calls no provider (FR-033, FR-037).
  */
 @SpringBootTest(properties = {"wikicook.dev-stubs.enabled=true", "wikicook.ai.mode=offline"})
 @AutoConfigureMockMvc
@@ -139,5 +140,21 @@ class OfflineModeIT extends AbstractPostgresIT {
                 .containsEntry("outcome", "AUTO_DRAFT")
                 .containsEntry("called_llm", false)
                 .containsEntry("counted", false);
+    }
+
+    @Test
+    void suggestionsNeedNoProviderSoTheyWorkOffline_FR_033_FR_037() throws Exception {
+        MvcResult result = mvc.perform(get("/api/v1/ai-planner/weeks/{weekStart}/suggestions", nextWeek)
+                        .header(StubCurrentUser.HEADER, user)
+                        .param("day", "TUESDAY")
+                        .param("meal", "LUNCH"))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        JsonNode items = json.readTree(result.getResponse().getContentAsString()).path("items");
+        assertThat(items.size()).isBetween(1, 5);
+        List<Long> lunch = eligibleQuery.eligibleByMeal(EnumSet.of(Meal.LUNCH), new GenerationConstraints(Set.of(),
+                Set.of(), DietType.NONE, 2, null, Set.of()).restrictions(), null).get(Meal.LUNCH);
+        items.forEach(item -> assertThat(lunch).contains(item.path("recipeId").asLong()));
     }
 }
