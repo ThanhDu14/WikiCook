@@ -68,6 +68,7 @@ public record RecipesImportedEvent(List<Long> recipeIds) {}   // seed import d�
 |---|---|
 | `MealPlanWriteFacade.emptySlots(userId, weekStart)` | Ô trống cho dialog và generate (FR-007) |
 | `MealPlanWriteFacade.plannedRecipeIds(userId, weekStart)` | Gợi ý một ô loại món đã có trong tuần (FR-034) |
+| `MealPlanWriteFacade.plannedItems(userId, weekStart)` | Ngày và bữa của từng món đã có, cho `nearDup` theo danh mục ở cùng ngày / ngày liền kề và `sharedWithDay` (FR-034, FR-035; thêm 2026-11-10) |
 | `MealPlanWriteFacade.saveDraft(userId, weekStart, items)` | Confirm (FR-018, FR-019) |
 | `DietaryProfilePort.findByUserId` | Giá trị mặc định của dialog (FR-002) |
 | `ServingsPolicy` | Servings `null` khi lưu (qua `saveDraft`) |

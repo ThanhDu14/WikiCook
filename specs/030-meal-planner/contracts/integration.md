@@ -84,6 +84,13 @@ public interface MealPlanWriteFacade {
     Set<Long> plannedRecipeIds(long userId, LocalDate weekStart);
 
     /**
+     * Mọi món có công thức của tuần kèm ngày và bữa, theo ngày, bữa, thứ tự trong bữa; công thức xếp
+     * hai lần thì có hai dòng (031 FR-034, FR-035: món cùng ngày / ngày liền kề, ngày dùng chung
+     * nguyên liệu). Thêm 2026-11-10.
+     */
+    List<PlannedItem> plannedItems(long userId, LocalDate weekStart);
+
+    /**
      * Lưu nhiều món một lần trong một transaction (031 FR-018, FR-019). Các món cùng (day, meal)
      * giữ thứ tự trong danh sách làm thứ tự trong bữa; mỗi bữa tối đa 4 món (món thứ 5 trở đi bị
      * bỏ). Bỏ qua cả nhóm món của một bữa nếu bữa đó đã có món (đếm vào skippedOccupied), và món có
@@ -92,6 +99,7 @@ public interface MealPlanWriteFacade {
     BatchSaveResult saveDraft(long userId, LocalDate weekStart, List<DraftItem> items);
 }
 public record SlotKey(DayOfWeek day, Meal meal) {}
+public record PlannedItem(DayOfWeek day, Meal meal, long recipeId) {}
 public record DraftItem(DayOfWeek day, Meal meal, long recipeId, Integer servings, ItemSource source) {}
 public record BatchSaveResult(int saved, int skippedOccupied, int skippedUnavailable) {}
 ```
