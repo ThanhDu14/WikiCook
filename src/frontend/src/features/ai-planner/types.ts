@@ -110,6 +110,11 @@ export interface Suggestion {
   sharedWithDay?: Day | null;
 }
 
+/** At most five, ranked (openapi `SuggestionList`). */
+export interface SuggestionList {
+  items: Suggestion[];
+}
+
 /** `code` of the backend ProblemDetail, plus NETWORK (no response), ABORTED (cancelled) and UNKNOWN (no code). */
 export type AiErrorCode =
   | 'VALIDATION_ERROR'

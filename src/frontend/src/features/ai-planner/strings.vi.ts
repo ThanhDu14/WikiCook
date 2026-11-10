@@ -46,6 +46,13 @@ export const strings = {
   chooseSlots: (n: number) => `${n} ô cần bạn chọn`,
   chooseDish: 'Chọn món',
 
+  suggestionsTitle: 'Gợi ý cho bạn',
+  noSuggestions: 'Chưa có gợi ý phù hợp',
+  pick: 'Chọn',
+  swapTitle: (meal: string, day: string) => `Đổi món · ${meal} ${day}`,
+  moreAlternatives: 'Gợi ý khác',
+  findMore: 'Tìm món khác…',
+
   discard: 'Bỏ nháp',
   regenerate: 'Tạo lại',
   save: 'Lưu thực đơn',
