@@ -2,6 +2,7 @@ package com.wikicook.aiplanner.repository;
 
 import com.pgvector.PGvector;
 import com.wikicook.aiplanner.config.AiPlannerProperties;
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -47,7 +48,7 @@ public class JdbcTasteProfileQuery implements TasteProfileQuery {
         }
         float[] mean = null;
         for (String text : vectors) {
-            float[] v = new PGvector(text).toArray();
+            float[] v = parse(text);
             if (mean == null) {
                 mean = new float[v.length];
             }
@@ -67,5 +68,13 @@ public class JdbcTasteProfileQuery implements TasteProfileQuery {
             mean[i] *= scale;
         }
         return Optional.of(mean);
+    }
+
+    private static float[] parse(String text) {
+        try {
+            return new PGvector(text).toArray();
+        } catch (SQLException e) {
+            throw new IllegalStateException("Unreadable vector in recipe_embeddings", e);
+        }
     }
 }

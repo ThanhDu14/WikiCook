@@ -27,6 +27,7 @@ import com.wikicook.aiplanner.dto.DraftNotice;
 import com.wikicook.aiplanner.dto.DraftResponse;
 import com.wikicook.aiplanner.dto.GenerateRequest;
 import com.wikicook.aiplanner.dto.GenerationConstraints;
+import com.wikicook.aiplanner.dto.SlotAlternatives;
 import com.wikicook.aiplanner.repository.EligibleRecipeQuery;
 import com.wikicook.aiplanner.repository.RecipeCardQuery;
 import com.wikicook.aiplanner.service.DraftValidator.Retry;
@@ -73,6 +74,7 @@ public class GenerationService {
     private final DraftValidator validator;
     private final BackupPlanner backupPlanner;
     private final RecipeCardQuery cards;
+    private final DraftAlternativesBuilder alternatives;
     private final AiQuotaService quota;
     private final InFlightGenerations inFlight;
     private final Duration budget;
@@ -83,7 +85,7 @@ public class GenerationService {
     public GenerationService(GenerationOptionsService options, EligibleRecipeQuery eligibleQuery,
                              CandidateService candidateService, PromptBuilder promptBuilder, LlmClient llm,
                              DraftValidator validator, BackupPlanner backupPlanner, RecipeCardQuery cards,
-                             AiQuotaService quota, InFlightGenerations inFlight, AiProperties aiProperties,
+                             DraftAlternativesBuilder alternatives, AiQuotaService quota, InFlightGenerations inFlight, AiProperties aiProperties,
                              Clock clock) {
         this.options = options;
         this.eligibleQuery = eligibleQuery;
@@ -93,6 +95,7 @@ public class GenerationService {
         this.validator = validator;
         this.backupPlanner = backupPlanner;
         this.cards = cards;
+        this.alternatives = alternatives;
         this.quota = quota;
         this.inFlight = inFlight;
         this.budget = aiProperties.llm().timeout();
@@ -103,6 +106,7 @@ public class GenerationService {
     /** Picks per slot and how they were made; {@code calledLlm} is set as soon as the provider is asked. */
     private static final class Attempt {
         Map<SlotKey, Long> picks = Map.of();
+        Map<Meal, List<Candidate>> candidates = Map.of();
         List<SlotKey> chooseSlots = List.of();
         int removedPicks;
         DraftMode mode;
@@ -157,7 +161,8 @@ public class GenerationService {
             quota.finish(reservation.requestRowId(), attempt.outcome, attempt.calledLlm,
                     attempt.mode == DraftMode.AI ? attempt.removedPicks : null, attempt.reason);
             running.finished(reservation.requestRowId(), attempt.outcome);
-            DraftResponse draft = response(request, weekStart, constraints, attempt, quota.userAllowance(userId));
+            DraftResponse draft = response(userId, request, weekStart, constraints, attempt,
+                    quota.userAllowance(userId));
             log.info("Generation of {} slots: mode={} outcome={} items={} chooseSlots={} removedPicks={} llmCalls={}"
                             + " in {} ms", slots.size(), attempt.mode, attempt.outcome, draft.items().size(),
                     draft.chooseSlots().size(), attempt.removedPicks, attempt.llmCalls,
@@ -190,6 +195,7 @@ public class GenerationService {
         checkEnough(slotsPerMeal, eligible, constraints);
         Map<Meal, List<Candidate>> candidates = candidateService.candidates(
                 RepeatAvoider.apply(eligible, slotsPerMeal, avoid), slotsPerMeal, constraints);
+        attempt.candidates = candidates;
         if (offline) {
             // not "called": the daily cap counts provider calls, and offline there are none
             backup(slots, candidates, constraints, seed, DraftNotice.AUTO_NO_AI, AiOutcome.AUTO_DRAFT, "OFFLINE",
@@ -300,8 +306,8 @@ public class GenerationService {
         }
     }
 
-    private DraftResponse response(GenerateRequest request, LocalDate weekStart, GenerationConstraints constraints,
-                                   Attempt attempt, UserAllowance allowance) {
+    private DraftResponse response(long userId, GenerateRequest request, LocalDate weekStart,
+                                   GenerationConstraints constraints, Attempt attempt, UserAllowance allowance) {
         Map<Long, RecipeCard> byId = cards.cards(attempt.picks.values());
         ItemSource source = attempt.mode == DraftMode.AI ? ItemSource.AI : ItemSource.AUTO;
         List<DraftItemDto> items = new ArrayList<>();
@@ -315,8 +321,24 @@ public class GenerationService {
             items.add(new DraftItemDto(slot.day(), slot.meal(), recipeId, card.title(), card.coverImageUrl(),
                     card.totalTimeMinutes(), constraints.servings(), source, card.dietType()));
         });
+        Map<SlotKey, Long> shownPicks = new java.util.LinkedHashMap<>(attempt.picks);
+        shownPicks.keySet().removeAll(chooseSlots);
         return new DraftResponse(request.requestId(), weekStart, attempt.mode, attempt.notice, List.copyOf(items),
-                List.copyOf(chooseSlots), attempt.removedPicks, allowance.remaining(), allowance.nextAvailableAt());
+                List.copyOf(chooseSlots), attempt.removedPicks, allowance.remaining(), allowance.nextAvailableAt(),
+                alternatives(userId, weekStart, constraints, shownPicks, List.copyOf(chooseSlots), attempt));
+    }
+
+    /** The swaps of each meal (FR-039); a draft without them is still a draft, so a failure only logs. */
+    private List<SlotAlternatives> alternatives(long userId, LocalDate weekStart, GenerationConstraints constraints,
+                                                Map<SlotKey, Long> picks, List<SlotKey> chooseSlots,
+                                                Attempt attempt) {
+        try {
+            return alternatives.build(userId, picks, chooseSlots, attempt.candidates,
+                    options.plannedItems(userId, weekStart), constraints.preferredCuisineIds());
+        } catch (RuntimeException e) {
+            log.warn("Draft alternatives could not be built: {}", e.toString());
+            return List.of();
+        }
     }
 
     private Duration remaining(Instant deadline) {

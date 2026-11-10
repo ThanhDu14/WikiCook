@@ -119,6 +119,18 @@ class OfflineModeIT extends AbstractPostgresIT {
             assertThat(seen.add(recipeId)).as("recipe %d twice", recipeId).isTrue();
             assertThat(item.path("source").asText()).isEqualTo("AUTO");
         }
+        // alternatives for the swap button, also on a backup draft (FR-039)
+        JsonNode alternatives = draft.path("alternatives");
+        assertThat(alternatives.size()).isEqualTo(21);
+        for (JsonNode slot : alternatives) {
+            assertThat(slot.path("options").size()).isPositive();
+            for (JsonNode option : slot.path("options")) {
+                assertThat(seen).as("alternative %s already in the draft", option).doesNotContain(
+                        option.path("recipeId").asLong());
+                assertThat(eligible.get(Meal.valueOf(slot.path("meal").asText())))
+                        .contains(option.path("recipeId").asLong());
+            }
+        }
         assertThat(draft.path("remaining").asInt()).isEqualTo(before);
         assertThat(remaining()).isEqualTo(before);
         // no provider is called offline, so the daily cap is not used up either (FR-025a)

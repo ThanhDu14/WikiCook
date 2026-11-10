@@ -1,5 +1,13 @@
 package com.wikicook.aiplanner.service;
 
+import static org.mockito.ArgumentMatchers.anyMap;
+
+import static org.mockito.ArgumentMatchers.anyList;
+
+import java.time.DayOfWeek;
+
+import com.wikicook.aiplanner.dto.SlotAlternatives;
+
 import static com.wikicook.aiplanner.service.GenerationFixture.REQUESTED;
 import static com.wikicook.aiplanner.service.GenerationFixture.ROW;
 import static com.wikicook.aiplanner.service.GenerationFixture.USER;
@@ -124,5 +132,17 @@ class GenerationServiceFallbackTest {
 
         assertThat(draft.mode()).isEqualTo(DraftMode.AUTO);
         assertThat(draft.chooseSlots()).containsExactly(GenerationFixture.TUE_BREAKFAST);
+    }
+
+    @Test
+    void aBackupDraftCarriesAlternativesToo_FR_039() {
+        List<SlotAlternatives> alternatives = List.of(new SlotAlternatives(DayOfWeek.MONDAY, Meal.BREAKFAST,
+                List.of()));
+        when(f.alternatives.build(eq(USER), anyMap(), anyList(), anyMap(), anyList(), anySet()))
+                .thenReturn(alternatives);
+        DraftResponse draft = f.service(new FakeLlmClient().thenFail()).generate(USER, WEEK, request());
+
+        assertThat(draft.mode()).isEqualTo(DraftMode.AUTO);
+        assertThat(draft.alternatives()).isEqualTo(alternatives);
     }
 }

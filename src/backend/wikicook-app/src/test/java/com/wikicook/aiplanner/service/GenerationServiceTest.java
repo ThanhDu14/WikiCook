@@ -1,5 +1,13 @@
 package com.wikicook.aiplanner.service;
 
+import static org.mockito.ArgumentMatchers.anyList;
+
+import com.wikicook.mealplan.api.PlannedItem;
+
+import com.wikicook.aiplanner.dto.SlotAlternatives;
+
+import com.wikicook.aiplanner.dto.AlternativeOption;
+
 import static com.wikicook.aiplanner.service.GenerationFixture.MON_BREAKFAST;
 import static com.wikicook.aiplanner.service.GenerationFixture.MON_LUNCH;
 import static com.wikicook.aiplanner.service.GenerationFixture.REQUESTED;
@@ -298,5 +306,35 @@ class GenerationServiceTest {
 
         assertThat(service.generate(USER, WEEK, request()).mode()).isEqualTo(DraftMode.AI);
         assertThat(eligiblePassedToRetrieval().get(Meal.BREAKFAST)).containsExactly(1L, 2L);
+    }
+
+    @Test
+    void anAiDraftCarriesTheRankedAlternativesOfItsMeals_FR_039() {
+        List<SlotAlternatives> alternatives = List.of(new SlotAlternatives(DayOfWeek.MONDAY, Meal.BREAKFAST,
+                List.of(new AlternativeOption(3, "Món 3", null, 20, "Việt Nam", DietType.NONE))));
+        List<PlannedItem> planned = List.of(new PlannedItem(DayOfWeek.MONDAY, Meal.LUNCH, 99));
+        when(f.facade.plannedItems(USER, WEEK)).thenReturn(planned);
+        when(f.alternatives.build(eq(USER), anyMap(), anyList(), anyMap(), anyList(), anySet()))
+                .thenReturn(alternatives);
+        llm.thenReply(validReply());
+
+        DraftResponse draft = service.generate(USER, WEEK, request());
+
+        assertThat(draft.alternatives()).isEqualTo(alternatives);
+        verify(f.alternatives).build(eq(USER),
+                org.mockito.ArgumentMatchers.argThat(picks -> picks.keySet().equals(Set.copyOf(REQUESTED))),
+                eq(List.of()), eq(f.candidates), eq(planned), eq(Set.of()));
+    }
+
+    @Test
+    void theDraftStillComesWhenAlternativesCannotBeBuilt() {
+        when(f.alternatives.build(eq(USER), anyMap(), anyList(), anyMap(), anyList(), anySet()))
+                .thenThrow(new IllegalStateException("database down"));
+        llm.thenReply(validReply());
+
+        DraftResponse draft = service.generate(USER, WEEK, request());
+
+        assertThat(draft.items()).hasSize(REQUESTED.size());
+        assertThat(draft.alternatives()).isEmpty();
     }
 }
