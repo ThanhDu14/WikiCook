@@ -325,7 +325,8 @@ bên ngoài** (không LLM, không embedding API), nên luôn nhanh và không ph
     `status = 'VISIBLE'`), chỉ món còn dòng `recipe_embeddings`; chuẩn hóa L2. Tính khi cần, không
     lưu (không thêm dữ liệu cá nhân). Hai bảng đó chưa có migration → truy vấn đứng sau interface,
     trả rỗng cho tới khi 070/080 xong, và `taste` lùi về điểm đánh giá.
-  - Tham số `wikicook.ai.suggestions.*`: `pool-size` 30, `alternatives-per-slot` 5,
+  - Tham số `wikicook.ai-planner.suggestions.*` (đổi từ `wikicook.ai.suggestions.*` ngày 2026-11-10: chỉ
+    planner dùng nên nằm trong `AiPlannerProperties` của wikicook-app, không trong `AiProperties` dùng chung với 090): `pool-size` 30, `alternatives-per-slot` 5,
     `taste-history` 50, `weights.reuse` 0.05, `rating-prior-mean` 3.5, `rating-prior-weight` 5.
 - **Rationale**: Người dùng cần sửa bản nháp thật nhanh; lúc tạo đã có sẵn 60 – 90 candidate đúng
   ràng buộc, nên giữ lại phần dư làm món thay thế là rẻ nhất và đổi món tức thì. Gợi ý theo món người
