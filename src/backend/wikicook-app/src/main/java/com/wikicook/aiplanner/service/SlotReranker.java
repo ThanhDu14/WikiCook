@@ -16,8 +16,8 @@ import org.springframework.stereotype.Component;
 /**
  * The ranking shared by the swaps of a draft and "Gợi ý cho bạn" (research R15, FR-034, FR-035, FR-041). Pure Java:
  * no database, no provider. Sort key: preferred cuisine first, near duplicates after, then
- * {@code taste + w·reuse} descending, then recipe id. Two passes keep the list varied: first one dish per category,
- * then any dish not sharing two main ingredients with one already taken.
+ * {@code taste + w·reuse} descending, then recipe id. Rounds keep the list varied: first one dish per category, then
+ * at most one more per category each round, never two dishes sharing two main ingredients.
  */
 @Component
 public class SlotReranker {
@@ -83,7 +83,11 @@ public class SlotReranker {
 
         List<Ranked> taken = new ArrayList<>();
         Set<Long> takenIds = new HashSet<>();
-        for (int pass = 1; pass <= 2 && taken.size() < limit; pass++) {
+        // round r takes, in ranking order, dishes whose category has fewer than r dishes taken: round 1 is one per
+        // category, later rounds spread over the categories rather than filling with the best one
+        boolean added = true;
+        for (int round = 1; added && taken.size() < limit; round++) {
+            added = false;
             for (Ranked next : sorted) {
                 if (taken.size() == limit) {
                     break;
@@ -91,11 +95,12 @@ public class SlotReranker {
                 if (takenIds.contains(next.recipe().recipeId())) {
                     continue;
                 }
-                boolean newCategory = taken.stream().noneMatch(t -> sameCategory(t.recipe(), next.recipe()));
+                long sameCategory = taken.stream().filter(t -> sameCategory(t.recipe(), next.recipe())).count();
                 boolean newKind = taken.stream().noneMatch(t -> sameIngredients(t.recipe(), next.recipe()));
-                if (newKind && (pass == 2 || newCategory)) {
+                if (newKind && sameCategory < round) {
                     taken.add(next);
                     takenIds.add(next.recipe().recipeId());
+                    added = true;
                 }
             }
         }

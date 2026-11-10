@@ -294,6 +294,8 @@ bên ngoài** (không LLM, không embedding API), nên luôn nhanh và không ph
       1. lượt 1 lấy món khác danh mục với mọi món đã lấy;
       2. nếu chưa đủ, lượt 2 cho phép trùng danh mục nhưng không trùng ≥ 2 nguyên liệu chính với
          món đã lấy (bữa sáng thường chỉ có vài danh mục: món nước, bánh mì, xôi, cháo).
+      *Sửa 2026-11-10*: lượt 2 trở đi chia vòng, mỗi vòng thêm tối đa một món cho mỗi danh mục. Trên DB dev chỉ có
+      3 danh mục món sáng, và lượt 2 theo thứ hạng thuần đã cho 3 món cháo trong 5 món.
       Không bao giờ có hai món trùng ≥ 2 nguyên liệu chính (FR-034). Vẫn thiếu thì trả số có được
       (US7-6). Đây là dạng giản lược của MMR (Carbonell 1998) với điều kiện loại cứng thay cho ngưỡng
       độ giống vector, nên không phải hiệu chỉnh.

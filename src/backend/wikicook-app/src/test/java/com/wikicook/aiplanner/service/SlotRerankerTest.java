@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * T084a: the shared ranking of swaps and suggestions (research R15, FR-034, FR-041), on hand-written recipes. Tiers
- * of preferred cuisine first, near duplicates after, then taste + a little reuse, then id; two passes for variety.
+ * of preferred cuisine first, near duplicates after, then taste + a little reuse, then id; rounds over the categories for variety.
  */
 class SlotRerankerTest {
 
@@ -148,6 +148,23 @@ class SlotRerankerTest {
 
         // pass 1 takes one per category (1, 3, 5), pass 2 fills with the best left (2, 4); output in ranking order
         assertThat(ids(ranked)).containsExactly(1L, 2L, 3L, 4L, 5L);
+    }
+
+    @Test
+    void laterRoundsSpreadOverTheCategoriesInsteadOfFillingWithTheBestOne() {
+        // the porridges rank highest (same rating, they reuse an ingredient); real data had three of five porridges
+        List<RankedRecipe> breakfast = List.of(
+                recipe(1, VIET, PORRIDGE, 4.9, 100, null, BEEF),
+                recipe(2, VIET, PORRIDGE, 4.9, 100, null, CHICKEN),
+                recipe(3, VIET, PORRIDGE, 4.9, 100, null, PORK),
+                recipe(4, VIET, BREAD, 4.0, 100, null, EGG),
+                recipe(5, VIET, BREAD, 4.0, 100, null, SHRIMP),
+                recipe(6, VIET, NOODLE_SOUP, 3.0, 100, null, TOFU));
+
+        List<Ranked> ranked = reranker.rank(breakfast, tuesday(List.of()), 5);
+
+        // round 1: 1, 4, 6; round 2: one more porridge and one more bread
+        assertThat(ids(ranked)).containsExactly(1L, 2L, 4L, 5L, 6L);
     }
 
     @Test
