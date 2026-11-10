@@ -1,6 +1,7 @@
 package com.wikicook.aiplanner.service;
 
 import com.wikicook.ai.AiUnavailableException;
+import com.wikicook.ai.config.AiMode;
 import com.wikicook.ai.config.AiProperties;
 import com.wikicook.ai.llm.CancellationToken;
 import com.wikicook.ai.llm.LlmClient;
@@ -75,6 +76,8 @@ public class GenerationService {
     private final AiQuotaService quota;
     private final InFlightGenerations inFlight;
     private final Duration budget;
+    /** {@code wikicook.ai.mode=offline}: no provider at all, every draft is a backup one (US6, SC-002a) */
+    private final boolean offline;
     private final Clock clock;
 
     public GenerationService(GenerationOptionsService options, EligibleRecipeQuery eligibleQuery,
@@ -93,6 +96,7 @@ public class GenerationService {
         this.quota = quota;
         this.inFlight = inFlight;
         this.budget = aiProperties.llm().timeout();
+        this.offline = aiProperties.mode() == AiMode.OFFLINE;
         this.clock = clock;
     }
 
@@ -186,6 +190,12 @@ public class GenerationService {
         checkEnough(slotsPerMeal, eligible, constraints);
         Map<Meal, List<Candidate>> candidates = candidateService.candidates(
                 RepeatAvoider.apply(eligible, slotsPerMeal, avoid), slotsPerMeal, constraints);
+        if (offline) {
+            // not "called": the daily cap counts provider calls, and offline there are none
+            backup(slots, candidates, constraints, seed, DraftNotice.AUTO_NO_AI, AiOutcome.AUTO_DRAFT, "OFFLINE",
+                    attempt);
+            return;
+        }
         if (!llmAllowed) {
             backup(slots, candidates, constraints, seed, DraftNotice.AI_DAILY_CAP, AiOutcome.QUOTA_CAP, null,
                     attempt);

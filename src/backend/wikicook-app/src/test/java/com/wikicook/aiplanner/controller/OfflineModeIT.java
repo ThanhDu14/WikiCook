@@ -121,8 +121,11 @@ class OfflineModeIT extends AbstractPostgresIT {
         }
         assertThat(draft.path("remaining").asInt()).isEqualTo(before);
         assertThat(remaining()).isEqualTo(before);
-        assertThat(jdbc.queryForObject(
-                "SELECT outcome FROM ai_requests WHERE user_id = ? ORDER BY id DESC LIMIT 1", String.class, user))
-                .isEqualTo("AUTO_DRAFT");
+        // no provider is called offline, so the daily cap is not used up either (FR-025a)
+        assertThat(jdbc.queryForMap("SELECT outcome, called_llm, counted FROM ai_requests WHERE user_id = ?"
+                + " ORDER BY id DESC LIMIT 1", user))
+                .containsEntry("outcome", "AUTO_DRAFT")
+                .containsEntry("called_llm", false)
+                .containsEntry("counted", false);
     }
 }
