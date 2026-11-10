@@ -12,6 +12,7 @@ import com.wikicook.ai.quota.AiTrigger;
 import com.wikicook.ai.quota.Reservation;
 import com.wikicook.ai.quota.UserAllowance;
 import com.wikicook.aiplanner.controller.BackupUnavailableException;
+import com.wikicook.aiplanner.controller.GenerationCancelledException;
 import com.wikicook.aiplanner.controller.NoEmptySlotException;
 import com.wikicook.aiplanner.controller.NotEnoughRecipesException;
 import com.wikicook.aiplanner.controller.PastWeekException;
@@ -45,6 +46,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -130,6 +132,15 @@ public class GenerationService {
             try {
                 run(slots, constraints, avoid(userId, weekStart, request), seed(request), reservation.llmAllowed(),
                         started.plus(budget), running.token(), attempt);
+                if (running.token().isCancelled()) {
+                    throw new GenerationCancelledException();
+                }
+            } catch (GenerationCancelledException e) {
+                quota.finish(reservation.requestRowId(), AiOutcome.CANCELLED, attempt.calledLlm, null, "USER_CANCELLED");
+                running.finished(reservation.requestRowId(), AiOutcome.CANCELLED);
+                log.info("Generation of {} slots cancelled by the user after {} LLM calls", slots.size(),
+                        attempt.llmCalls);
+                throw e;
             } catch (NotEnoughRecipesException e) {
                 quota.finish(reservation.requestRowId(), AiOutcome.NOT_ENOUGH, false, null, null);
                 running.finished(reservation.requestRowId(), AiOutcome.NOT_ENOUGH);
@@ -149,6 +160,21 @@ public class GenerationService {
                     Duration.between(started, clock.instant()).toMillis());
             return draft;
         }
+    }
+
+    /**
+     * {@code DELETE …/generations/{requestId}} (US6, T082, research R9): stops the user's running generation of
+     * {@code requestId}, or gives back once the AI draft it made when that draft was never confirmed and finished
+     * less than ten minutes ago (the client lost the answer). Anything else changes nothing.
+     */
+    public void cancel(long userId, UUID requestId) {
+        if (inFlight.cancelRunning(userId, requestId)) {
+            return;
+        }
+        inFlight.takeRefundable(userId, requestId).ifPresent(row -> {
+            quota.finish(row, AiOutcome.CANCELLED, true, null, "CLIENT_LOST");
+            log.info("AI draft generation given back: the client never got it");
+        });
     }
 
     private void run(List<SlotKey> slots, GenerationConstraints constraints, Set<Long> avoid, long seed,
@@ -189,6 +215,9 @@ public class GenerationService {
             backup(slots, candidates, constraints, seed, DraftNotice.AUTO_NO_AI, AiOutcome.AUTO_DRAFT, "RETRY_FAILED",
                     attempt);
         } catch (AiUnavailableException e) {
+            if (token.isCancelled()) {
+                throw new GenerationCancelledException();
+            }
             boolean timedOut = !clock.instant().isBefore(deadline);
             backup(slots, candidates, constraints, seed, DraftNotice.AUTO_NO_AI,
                     timedOut ? AiOutcome.TIMEOUT : AiOutcome.AUTO_DRAFT, timedOut ? "TIMEOUT" : "LLM_UNAVAILABLE",
@@ -199,6 +228,9 @@ public class GenerationService {
     private ValidationResult ask(LlmRequest request, List<SlotKey> slots, Map<Meal, List<Candidate>> candidates,
                                  GenerationConstraints constraints, Instant deadline, CancellationToken token,
                                  Attempt attempt) {
+        if (token.isCancelled()) {
+            throw new GenerationCancelledException();
+        }
         Duration left = remaining(deadline);
         if (left.isZero()) {
             throw new AiUnavailableException("Generation budget spent");

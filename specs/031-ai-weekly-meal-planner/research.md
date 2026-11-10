@@ -157,7 +157,8 @@ Không còn mục NEEDS CLARIFICATION; những điểm phụ thuộc người kh
   - Client sinh `requestId` (UUID) và gửi trong body. Khi người dùng bấm hủy: `AbortController.abort()`
     và gọi `DELETE /api/v1/ai-planner/generations/{requestId}`. Server giữ
     `Map<requestId, Future>` (in-memory, theo userId), hủy future (interrupt → đóng kết nối HTTP tới
-    provider) và ghi `outcome = CANCELLED`, `counted = false`.
+    provider) và ghi `outcome = CANCELLED`, `counted = false`. Request `POST` đang chờ trả
+    `409 GENERATION_CANCELLED` (chốt 2026-11-10).
   - Mỗi người dùng chỉ có tối đa 1 lượt tạo đang chạy; lượt thứ hai → `409 GENERATION_IN_PROGRESS`.
   - **Mất mạng khi đang tạo** (edge case "nếu chưa thấy bản nháp thì không tính lượt"): server vẫn
     chạy xong và ghi `AI_DRAFT`, nhưng response không tới client. Lúc đó client giữ `requestId` trong
@@ -356,6 +357,8 @@ bên ngoài** (không LLM, không embedding API), nên luôn nhanh và không ph
   - `PAST_WEEK` 422, `NO_EMPTY_SLOT` 422;
   - `RATE_LIMITED` 429, kèm `nextAvailableAt` và header `Retry-After`;
   - `GENERATION_IN_PROGRESS` 409;
+  - `GENERATION_CANCELLED` 409: `POST …/generations` đang chờ kết thúc như vậy khi lượt bị hủy bằng
+    `DELETE` (chốt 2026-11-10; không chạy bản nháp dự phòng, ghi `CANCELLED`);
   - `NOT_ENOUGH_RECIPES` 422, kèm `eligibleCount`, `requestedSlots`, `suggestions[]` thuộc
     `INCREASE_MAX_COOK_TIME | REMOVE_PREFERRED_CUISINES | SELECT_FEWER_SLOTS` (FR-024);
   - `BACKUP_UNAVAILABLE` 503; `SUGGESTIONS_UNAVAILABLE` 503.

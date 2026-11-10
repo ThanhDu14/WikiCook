@@ -15,16 +15,20 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.time.LocalDate;
+import java.util.UUID;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** US1/US2 endpoints of contracts/openapi.yaml; every call works on the caller's own week. */
+/** US1/US2/US6 endpoints of contracts/openapi.yaml; every call works on the caller's own week. */
 @RestController
 @RequestMapping("/api/v1/ai-planner")
 @Tag(name = "ai-planner")
@@ -59,6 +63,14 @@ public class AiPlannerController {
             @PathVariable @MondayDate @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate weekStart,
             @Valid @RequestBody GenerateRequest request) {
         return generation.generate(userId(), weekStart, request);
+    }
+
+    @Operation(operationId = "cancelGeneration",
+            summary = "Hủy lượt tạo đang chạy (FR-023); lượt bị hủy không tính vào giới hạn")
+    @DeleteMapping("/generations/{requestId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void cancel(@PathVariable UUID requestId) {
+        generation.cancel(userId(), requestId);
     }
 
     @Operation(operationId = "confirmDraft", summary = "Lưu bản nháp vào kế hoạch tuần (FR-018, FR-019)")
