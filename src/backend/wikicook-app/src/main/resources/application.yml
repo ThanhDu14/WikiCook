@@ -75,6 +75,12 @@ wikicook:
       total: ${WIKICOOK_AI_DAILY_CAP_TOTAL:100}
       meal-planner-share: 0.7
       nutrition-share: 0.3
+    # Spec 090: one background worker estimates nutrition after approval (research R3). No new variable: the key is
+    # WIKICOOK_AI_API_KEY and the cap is daily-cap.nutrition-share above.
+    nutrition:
+      queue-capacity: 5000
+      min-interval: 4s
+      prompt-version: v1
   # Spec 010 (com.wikicook.auth). Secrets come only from the environment.
   # No spring.security.oauth2.client.registration here: Spring Boot rejects an empty client-id at startup,
   # so the Google registration is built in code when the id is set. No issuer-uri either (research R7, NFR-005).

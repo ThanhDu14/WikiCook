@@ -168,7 +168,7 @@
                     </execution>
                 </executions>
             </plugin>
-            <!-- Unit + integration coverage; verify fails below 70% lines/branches on the module and on aiplanner.service and shoppinglist.service. -->
+            <!-- Unit + integration coverage; verify fails below 70% lines/branches on the module and on aiplanner.service, nutrition.service and shoppinglist.service. -->
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
@@ -225,6 +225,20 @@
                                     <element>PACKAGE</element>
                                     <includes>
                                         <include>com.wikicook.mealplan.service</include>
+                                    </includes>
+                                    <limits>
+                                        <limit>
+                                            <counter>LINE</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>0.70</minimum>
+                                        </limit>
+                                    </limits>
+                                </rule>
+                                <!-- 090 nutrition: line coverage of the service package (T003) -->
+                                <rule>
+                                    <element>PACKAGE</element>
+                                    <includes>
+                                        <include>com.wikicook.nutrition.service</include>
                                     </includes>
                                     <limits>
                                         <limit>
