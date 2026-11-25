@@ -75,6 +75,36 @@ class AiQuotaServiceIT extends AbstractPostgresIT {
     }
 
     @Test
+    void reserveForRecipeRecordsTheAdminWhoAskedForIt() { // 090 T084, FR-026, US7-3
+        long admin = insertUser("admin-" + UUID.randomUUID() + "@wikicook.test");
+        AiQuotaService service = service(10);
+
+        Reservation recalc = service.reserveForRecipe(AiFeature.NUTRITION, AiTrigger.ADMIN_RECALC, recipeId, admin);
+        Reservation approval = service.reserveForRecipe(AiFeature.NUTRITION, AiTrigger.APPROVAL, recipeId, null);
+
+        assertThat(recalc.llmAllowed()).isTrue();
+        AiRequest row = repository.findById(recalc.requestRowId()).orElseThrow();
+        assertThat(row.feature()).isEqualTo(AiFeature.NUTRITION);
+        assertThat(row.trigger()).isEqualTo(AiTrigger.ADMIN_RECALC);
+        assertThat(row.recipeId()).isEqualTo(recipeId);
+        assertThat(row.actorId()).isEqualTo(admin);
+        assertThat(row.userId()).isNull();
+        assertThat(row.counted()).isFalse();
+        assertThat(repository.findById(approval.requestRowId()).orElseThrow().actorId()).isNull();
+    }
+
+    @Test
+    void reserveForRecipeSharesTheNutritionCap() { // FR-020: total 10 → 3 for nutrition
+        AiQuotaService service = service(10);
+        for (int i = 0; i < 3; i++) {
+            assertThat(service.reserveForRecipe(AiFeature.NUTRITION, AiTrigger.IMPORT, recipeId, null).llmAllowed())
+                    .isTrue();
+        }
+        assertThat(service.reserveForRecipe(AiFeature.NUTRITION, AiTrigger.IMPORT, recipeId, null).llmAllowed())
+                .isFalse();
+    }
+
+    @Test
     void finishRecordsOutcome() {
         AiQuotaService service = service(10);
         long draft = reservePlanner(service).requestRowId();
