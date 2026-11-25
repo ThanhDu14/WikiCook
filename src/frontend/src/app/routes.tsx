@@ -10,6 +10,7 @@ import { ResetPasswordPage } from '@/features/auth/pages/ResetPasswordPage';
 import { VerifyEmailPage } from '@/features/auth/pages/VerifyEmailPage';
 import { RedirectIfAuthenticated, RequireAuth } from '@/features/auth/guards';
 import { MealPlannerPage } from '@/features/meal-planner/pages/MealPlannerPage';
+import { NutritionPreviewPage } from '@/features/nutrition/pages/NutritionPreviewPage';
 import { HomePage } from '@/features/search/pages/HomePage';
 import { SearchResultsPage } from '@/features/search/pages/SearchResultsPage';
 import { ShoppingHistoryPage } from '@/features/shopping-list/ShoppingHistoryPage';
@@ -84,6 +85,9 @@ export const routes: RouteObject[] = [
       // The import of a week (030 "Đi chợ", 031 "Lưu thực đơn") is D's page, not built yet (040 T041/T044/T045 in PA4):
       // until then it opens the shopping list instead of the not-found page.
       { path: 'shopping-list/import', element: <Navigate to="/shopping-list" replace /> },
+      // 090 T043: preview of the nutrition and allergen blocks until the recipe page of 060 embeds them (T088).
+      // Dev builds only: not routed in production.
+      ...(import.meta.env.DEV ? [{ path: 'dev/nutrition/:recipeId', element: <NutritionPreviewPage /> }] : []),
       { path: '*', element: <NotFoundPage /> },
     ],
   },

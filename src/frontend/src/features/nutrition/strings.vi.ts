@@ -11,6 +11,8 @@ export const vi = {
   disclaimerShort: 'AI ước tính',
 
   blockTitle: 'Dinh dưỡng',
+  /** Badge next to every AI figure or label. */
+  aiBadge: 'AI',
   perServing: (servings: number) => `Mỗi phần · ${servings} phần`,
   kcal: 'kcal',
   gram: 'g',
@@ -26,8 +28,8 @@ export const vi = {
 
   allergenTitle: 'Chất gây dị ứng',
   allergenSource: 'Theo danh mục nguyên liệu đã kiểm tra, không phải AI.',
-  /** Spec US4-2: "No known allergens in the ingredient catalogue", never "allergen-free". */
-  noAllergens: 'Không có chất gây dị ứng đã biết trong danh mục nguyên liệu',
+  /** US4-2, worded as contracts/openapi.yaml and quickstart N10: never "allergen-free". */
+  noAllergens: 'Không có chất gây dị ứng nào được ghi trong danh mục nguyên liệu',
   inMyProfile: 'Có trong hồ sơ dị ứng của bạn',
 
   aiLabelsTitle: 'Gợi ý của AI',
@@ -40,6 +42,10 @@ export const vi = {
     VEGETARIAN: 'Chay',
     VEGAN: 'Thuần chay',
   } satisfies Record<DietLabel, string>,
+
+  /** Dev-only preview route `/dev/nutrition/:recipeId` (T043), until the 060 recipe page embeds the blocks. */
+  devPreviewTitle: (recipeId: number) => `Xem thử dinh dưỡng · công thức #${recipeId}`,
+  devPreviewInvalid: 'Mã công thức không hợp lệ',
 
   /** Planner and search totals (030, 020). */
   missingDishes: (n: number) => `${n} món chưa có số liệu`,
