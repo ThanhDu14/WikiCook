@@ -26,7 +26,7 @@ class NutritionPromptBuilderTest {
             "f".repeat(64));
 
     private final NutritionPromptBuilder builder =
-            new NutritionPromptBuilder(new NutritionProperties(5000, Duration.ofSeconds(4), "v1"));
+            new NutritionPromptBuilder(new NutritionProperties(5000, Duration.ofSeconds(4), "v1", true));
 
     @Test
     void listsServingsAndEveryIncludedIngredient() {
@@ -82,7 +82,7 @@ class NutritionPromptBuilderTest {
 
     @Test
     void anUnknownPromptVersionFailsAtStartUp() {
-        assertThatThrownBy(() -> new NutritionPromptBuilder(new NutritionProperties(5000, Duration.ZERO, "v999")))
+        assertThatThrownBy(() -> new NutritionPromptBuilder(new NutritionProperties(5000, Duration.ZERO, "v999", true)))
                 .isInstanceOf(IllegalStateException.class).hasMessageContaining("nutrition.v999");
     }
 }

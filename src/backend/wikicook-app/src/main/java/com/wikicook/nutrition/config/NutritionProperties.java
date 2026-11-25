@@ -15,11 +15,13 @@ import org.springframework.validation.annotation.Validated;
  * @param queueCapacity jobs waiting at most; a full queue fails the estimate with {@code QUEUE_FULL}
  * @param minInterval   pause between two LLM calls of the worker, to stay under the provider's free tier
  * @param promptVersion file {@code prompts/nutrition.<version>.txt}
+ * @param workerEnabled start the background worker on start-up; tests that inspect the queue turn it off
  */
 @Validated
 @ConfigurationProperties("wikicook.ai.nutrition")
 public record NutritionProperties(
         @Min(1) @DefaultValue("5000") int queueCapacity,
         @NotNull @DefaultValue("4s") Duration minInterval,
-        @NotBlank @DefaultValue("v1") String promptVersion) {
+        @NotBlank @DefaultValue("v1") String promptVersion,
+        @DefaultValue("true") boolean workerEnabled) {
 }
