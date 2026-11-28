@@ -1,318 +1,195 @@
 # Research: Admin Dashboard & Content Moderation – 100
 
-**Feature**: [spec.md](spec.md) | **Plan**: [plan.md](plan.md) | **Date**: 2026-11-10 | **Status**: Clarified
+**Feature**: [spec.md](spec.md) | **Plan**: [plan.md](plan.md) | **Date**: 2026-11-28 | **Status**: Aligned with `origin/main` (`010`, `011`, `020`, `030`, `031`, `040`, `050`, `070`)
 
-This document records all technical research decisions (Phase 0 Research) for the **100-admin-moderation** module, following the **Decision / Rationale / Alternatives considered** structure. All technical questions and open clarifications (`[OQ-100-01]`, `[OQ-100-02]`, `[OQ-100-03]`) are fully resolved before proceeding to Phase 1 (Data Model & Contracts).
+This document records all Phase 0 & Phase 1 technical research decisions for the **100-admin-moderation** module, following the **Decision / Rationale / Alternatives considered** structure. It updates the initial 2026-11-10 draft to match the exact Flyway migrations (`V001`–`V501`), Java facades, and React SPA architecture already merged onto `origin/main`.
 
 ---
 
-## R1. Optimistic Concurrency Control (OCC) & Race Condition Prevention
+## R1. Optimistic Concurrency Control (OCC), `recipe_status_history.message` & Race Condition Prevention
 
 - **Decision**:
-  1. **JPA `@Version` Field Mapping for Recipes**:
-     - The `recipes` entity maps a standard JPA `@Version private Integer version;` attribute corresponding to database column `version INTEGER NOT NULL DEFAULT 0`.
-     - When Moderator A and Moderator B concurrently inspect the same submission with `version = V`:
-       * Moderator A issues an action (e.g., Approve `PUBLISHED`): Hibernate generates:
-         ```sql
-         UPDATE recipes 
-         SET status = 'PUBLISHED', published_at = NOW(), version = version + 1 
-         WHERE id = :id AND version = :version;
-         ```
-         Result: 1 row updated. Version increments to $V + 1$.
-       * Moderator B subsequently submits an action (e.g., Reject `REJECTED`) sending stale `version = V`:
-         ```sql
-         UPDATE recipes 
-         SET status = 'REJECTED', version = version + 1 
-         WHERE id = :id AND version = :version;
-         ```
-         Result: 0 rows updated. Hibernate detects that the target row was concurrently altered and throws `org.springframework.orm.ObjectOptimisticLockingFailureException`.
-  2. **Target-Level Concurrency Control for Reports Queue**:
-     - Reports share target entity references across 4 nullable foreign keys (`recipe_id`, `review_id`, `cooksnap_id`, `reported_user_id`).
-     - When multiple community members report the same review or Cooksnap, multiple rows exist with `status = 'OPEN'`.
-     - When Moderator A resolves reports on target entity $T$, the service executes an atomic update in a single transaction:
+  1. **Conflict-Free Recipe Moderation Queries (Preserving `com.wikicook.recipe.domain.Recipe`)**:
+     - To avoid merge conflicts with feature `060-recipe-editor`, `com.wikicook.recipe.domain.Recipe` on `main` is **kept untouched**.
+     - `com.wikicook.admin.repository.AdminRecipeModerationRepository` executes conditional SQL updates checking both `status = 'PENDING'` and `version = :expectedVersion`:
        ```sql
-       UPDATE reports 
-       SET status = 'RESOLVED', handled_by = :moderatorId, handled_at = NOW() 
-       WHERE review_id = :targetReviewId AND status = 'OPEN';
+       UPDATE recipes
+          SET status = :nextStatus,
+              published_at = CASE WHEN :nextStatus = 'PUBLISHED' THEN COALESCE(published_at, now()) ELSE published_at END,
+              version = version + 1,
+              updated_at = now()
+        WHERE id = :recipeId
+          AND status = 'PENDING'
+          AND version = :expectedVersion;
        ```
-     - If Moderator B attempts to resolve reports for the exact same target simultaneously, the check on open reports returns 0 rows updated, throwing a conflict exception.
-  3. **RFC 7807 ProblemDetail Error Mapping**:
-     - The exception handler in `AdminExceptionHandler` catches optimistic locking and concurrency conflict exceptions, translating them into standard RFC 7807 responses:
-       ```json
-       {
-         "type": "https://wikicook.com/errors/concurrent-moderation-conflict",
-         "title": "Conflict",
-         "status": 409,
-         "detail": "Nội dung này đã được xử lý bởi Moderator khác. Vui lòng làm mới danh sách.",
-         "instance": "/api/v1/admin/moderation/recipes/123/approve"
-       }
-       ```
-     - Frontend UI receives status 409, displays a non-blocking toast warning, automatically removes the item from the moderator's active queue, and refetches the list.
-  4. **YAGNI Rationale for Deferring WebSocket / Redis Locks**:
-     - At the operational scale of WikiCook (2–5 active team moderators), the likelihood of two moderators opening and acting on the exact same recipe or report within seconds is low.
-     - Pure database-backed Optimistic Concurrency Control and target-level atomic batch updates guarantee 100% data consistency without race conditions or lost updates. Introducing WebSocket connection pools or Redis distributed locks adds high operational complexity and server memory overhead with zero user-facing benefit at this stage (strictly adhering to Constitution Principle III and YAGNI).
-- **Rationale**: Completely resolves `[OQ-100-03]`, satisfying FR-007, SC-006, and Constitution Principle III (Simple layered architecture).
-- **Alternatives considered**:
-  - Pessimistic Locking (`SELECT ... FOR UPDATE`): Rejected because locking the row while a moderator reads recipe ingredients/steps (which can take 1–5 minutes) would hold open database connections, quickly starving HikariCP connection pools and stalling client traffic.
-  - WebSocket Real-Time Presence / Lock Broadcasting: Rejected as over-engineering for the MVP phase. It introduces external stateful server connections, STOMP brokers, and reconnection handling without altering the final persistence guarantee.
-
----
-
-## R2. Append-Only Forensic Audit Trail & GDPR Right-to-be-Forgotten Compliance
-
-- **Decision**:
-  1. **Database Schema & Migration Provenance (`V102`)**:
-     - The `audit_logs` table is initialized in migration `V102__audit_logs.sql` (under spec `010-user-authentication-roles`) and is **NOT** recreated in migration `V503`.
-     - Schema definition according to full-schema §4.10:
+     - Similarly, when moderating a pending revision (`recipe_revisions.status = 'PENDING'`) of an already-published recipe (`AD03-ReviewDetail`), the repository checks `recipe_revisions.version = :expectedRevisionVersion` and `recipes.version = :expectedRecipeVersion`, copies the approved JSONB snapshot into `recipes` + child tables, increments `version`, and marks the revision `APPROVED` (`decided_at = now()`).
+     - When `0` rows match the conditional update, the service inspects the current row:
+       * Missing row → `404 RECIPE_NOT_FOUND`.
+       * Status is `DRAFT` or `ARCHIVED` (invalid state transition, FR-017) and `version == expectedVersion` → `422 INVALID_RECIPE_TRANSITION`.
+       * `version != expectedVersion` or another moderator already transitioned `PENDING` → `409 MODERATION_CONFLICT` with message *"Nội dung này đã được xử lý bởi Moderator khác. Vui lòng làm mới danh sách."*
+  2. **Canonical Column Name on `recipe_status_history` (`V203__recipe_revisions_history.sql`)**:
+     - In `V203`, the column storing rejection reasons and revision instructions is named **`message VARCHAR(1000)`** (not `notes`), accompanied by `revision_id BIGINT REFERENCES recipe_revisions ON DELETE CASCADE` and `CONSTRAINT chk_recipe_status_history_message CHECK (to_status NOT IN ('REJECTED', 'REVISION_REQUESTED') OR message IS NOT NULL)`.
+     - Every recipe moderation transition inserts into `recipe_status_history(recipe_id, revision_id, from_status, to_status, actor_id, message)` using a formatted `message` (e.g., `"[Chất lượng thấp] Ảnh bìa mờ, các bước thiếu thời gian nấu."` for `REJECTED`, or the mandatory revision guidance for `REVISION_REQUESTED`).
+  3. **Target-Level Concurrency Control for Reports Queue (`reports` from `V501__community.sql`)**:
+     - Reports reference their subject via 4 mutually exclusive foreign keys (`recipe_id`, `review_id`, `cooksnap_id`, `reported_user_id` with `chk_reports_single_target`).
+     - Resolving any report atomically batch-closes all `OPEN` reports targeting the same entity:
        ```sql
-       CREATE TABLE audit_logs (
-           id BIGSERIAL PRIMARY KEY,
-           actor_id BIGINT NULL,  -- deliberately no FK (see below)
-           action VARCHAR(50) NOT NULL,
-           target_type VARCHAR(30) NULL,
-           target_id BIGINT NULL,
-           details JSONB NULL,
-           ip_address INET NULL,
-           created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-       );
-       CREATE INDEX idx_audit_actor ON audit_logs(actor_id);
-       CREATE INDEX idx_audit_action ON audit_logs(action);
-       CREATE INDEX idx_audit_created ON audit_logs(created_at DESC);
-       CREATE INDEX idx_audit_target ON audit_logs(target_type, target_id);
+       UPDATE reports
+          SET status = :resolutionStatus,
+              handled_by = :moderatorId,
+              handled_at = now()
+        WHERE review_id = :targetReviewId
+          AND status = 'OPEN';
        ```
-     - **Automated System Actions**: For automated system triggers (such as auto-quarantining content upon reaching 10 reports), `actor_id` MUST be `NULL` (never `0`). `actor_id` has **no foreign key**: an `ON DELETE SET NULL` key would run an `UPDATE` on this table whenever a user is deleted (spec 011, 7-day purge, Google takeover of spec 010), and the trigger below would reject it. A plain number that no longer resolves is exactly what the audit trail needs after a deletion. Spec 010 task T028 creates the table and the trigger in `V102`.
-     - **Database-Level Immutability Enforcement**: PostgreSQL trigger raising an explicit exception on any UPDATE or DELETE:
-       ```sql
-       CREATE OR REPLACE FUNCTION trg_audit_logs_immutable()
-       RETURNS TRIGGER AS $$
-       BEGIN
-           RAISE EXCEPTION 'audit_logs is append-only and cannot be updated or deleted';
-       END;
-       $$ LANGUAGE plpgsql;
-
-       CREATE TRIGGER trg_audit_logs_no_update_delete
-       BEFORE UPDATE OR DELETE ON audit_logs
-       FOR EACH ROW
-       EXECUTE FUNCTION trg_audit_logs_immutable();
-       ```
-       *Rationale for Trigger Exception over Rule*: A trigger with `RAISE EXCEPTION` explicitly informs caller applications or database operators of the violation rather than silently ignoring the statement (`DO INSTEAD NOTHING`), preventing hidden bugs.
-     - In Java application code: `AuditLogRepository` exposes only `save()` and read-only query methods (`findAll`, `findByFilters`). Neither `delete()` nor update endpoints exist in the system (FR-014, NFR-004).
-  2. **`details` JSONB Structure**:
-     - Captures atomic state transitions and action metadata:
-       ```json
-       {
-         "before": { "status": "PENDING" },
-         "after": { "status": "PUBLISHED" },
-         "notes": "Approved for public catalog"
-       }
-       ```
-     - For role changes:
-       ```json
-       {
-         "old": "MEMBER",
-         "new": "CONTRIBUTOR"
-       }
-       ```
-     - For featured recipe curation:
-       ```json
-       {
-         "recipe_id": 123,
-         "featured_position": 1,
-         "previous_position": null
-       }
-       ```
-  3. **GDPR Right-to-be-Forgotten (`UC-011-04`) vs Legal Forensic Retention**:
-     - When an authenticated user requests account deletion under GDPR / privacy regulations:
-       * **Account row**: spec 011 removes the `users` row completely (spec 010: there is no "deleted" status and no placeholder row). `audit_logs.details` never holds an email or display name (spec 010 FR-025), so nothing needs scrubbing.
-       * **Forensic Audit Integrity**: Historical records in `audit_logs` are **strictly retained (Append-Only)** with original integer `actor_id` or `target_id` and timestamps.
-       * **Audit Viewer Presentation**: When the audit log viewer displays historical actions involving a deleted user, the UI shows `Người dùng đã xóa` for a user ID that no longer resolves. This ensures compliance with EU GDPR Article 17(3)(b) (retention for compliance with a legal obligation) and judicial audit standards without leaking deleted personal data.
-- **Rationale**: Completely resolves `[OQ-100-02]`, satisfying FR-014, FR-019, NFR-004, SC-003, and Constitution Principle IV.
+     - If `0` rows are updated, another moderator already resolved the target, and the service throws `409 MODERATION_CONFLICT`.
+  4. **Scoped RFC 7807 `ProblemDetail` Error Mapping**:
+     - `AdminExceptionHandler` maps domain-specific admin exceptions (`ModerationConflictException` → `409`, `SelfModerationForbiddenException` → `403`, `StaffReportRestrictedException` → `403`, `InvalidModerationStateException` → `422`, `TaxonomyInUseException` → `422`, `DuplicateTaxonomyNameException` → `409`, `FeaturedLimitExceededException` → `422`, `AdminResourceNotFoundException` → `404`) with both `type` URI (`https://wikicook.com/errors/...`) and `code` property.
+     - `AdminExceptionHandler` **never** catches `AccessDeniedException`, `AuthException`, or generic `Exception`, delegating method-security `403`s to `auth`'s `SecurityExceptionAdvice` and unexpected `500`s to `common`'s `GlobalExceptionHandler`.
+  5. **YAGNI Rationale for Deferring WebSocket / Redis Presence (`[OQ-100-03]`)**:
+     - Conditional versioned updates and target-level batch report updates guarantee 100% consistency in PostgreSQL without Redis or STOMP brokers.
+- **Rationale**: Resolves `[OQ-100-03]`, aligns with `V202`/`V203`/`V501`, prevents `060` merge conflicts, and satisfies FR-001..FR-007, FR-017, SC-002, SC-006.
 - **Alternatives considered**:
-  - Hard-deleting audit rows matching the deleted user: Rejected because it destroys audit continuity and would allow a malicious actor to perform unauthorized operations, delete their account, and completely wipe the forensic paper trail.
-  - Relying on `RULE ... DO INSTEAD NOTHING`: Rejected because silent no-ops mask errors in batch jobs or migration scripts, whereas an explicit exception provides immediate feedback.
+  - Modifying `com.wikicook.recipe.domain.Recipe` to map all 30+ columns and child collections in `100`: Rejected because it creates guaranteed merge conflicts with `060-recipe-editor` and risks accidental overwrites of read-only columns.
+  - Pessimistic locking while moderators inspect a submission: Rejected because human inspection takes minutes and cannot hold open JDBC transactions.
 
 ---
 
-## R3. Mass-Report Processing Queue & Automated Quarantine Threshold
+## R2. Append-Only Forensic Audit Trail (`V102`), `AuditWriter` Reuse & 0% PII Guarantee
 
 - **Decision**:
-  1. **Schema Alignment for Reports (full-schema §4.10)**:
-     - Community members flag abusive content via Spec 070.
-     - The `reports` table uses 4 explicit nullable foreign keys with `CHECK (num_nonnulls(recipe_id, review_id, cooksnap_id, reported_user_id) = 1)`.
-     - Valid statuses are `OPEN`, `RESOLVED`, `DISMISSED` (no `PENDING`).
-     - Handled columns are `handled_by` (FK → users SET NULL) and `handled_at` (TIMESTAMPTZ).
-  2. **Automated Quarantine Threshold (Mass-Report Shield)**:
-     - **Quarantine Trigger Query**:
-       ```sql
-       SELECT COUNT(DISTINCT reporter_id) 
-       FROM reports 
-       WHERE review_id = :reviewId 
-         AND status = 'OPEN';
-       ```
-     - When the unique open report count reaches **$\ge 10$**:
-       * The target review or Cooksnap has its status automatically changed to `status = 'HIDDEN'`.
-       * If target is a review, synchronous recalculation of the recipe's `rating_avg` and `review_count` is executed immediately (without bumping the recipe's `version`), removing the unvetted rating from public calculations.
-       * An automated audit record is written with `actor_id = NULL` (indicating automated system action), `action = 'CONTENT_AUTO_QUARANTINED'`, `target_type = 'REVIEW'`, `target_id = :reviewId`, and `details` JSONB containing `{"report_count": 10}`.
-  3. **Moderator Resolution Workflows (`UC-100-02`)**:
-     - The report queue prioritizes auto-quarantined content at the top of the list.
-     - When a Moderator evaluates the report:
-       * **Uphold Violation**: Choose "Ẩn nội dung" or "Xóa nội dung" ➔ Creates a `moderation_actions` record (`action = 'HIDE'` or `'DELETE'`). Target remains `status = 'HIDDEN'`. All open reports for that target are updated to `status = 'RESOLVED'`, `handled_by = :moderatorId`, `handled_at = NOW()`.
-       * **Dismiss / False Alarm ("Bỏ qua")**: Choose "Bỏ qua" ➔ Reports updated to `status = 'DISMISSED'`, `handled_by = :moderatorId`, `handled_at = NOW()`. Target is restored to public view (`status = 'VISIBLE'`), which synchronously triggers aggregate score recalculation on the recipe record.
-  4. **Batch Moderation Actions (Operational Efficiency)**:
-     - Endpoint: `POST /api/v1/admin/moderation/recipes/bulk` accepts:
-       `{ "recipeIds": [101, 102, ...], "action": "APPROVE" | "REJECT", "reason": "..." }`.
-     - Enforces a maximum batch size of **20 items** per invocation (SC-002).
-     - Execution runs in a single `@Transactional` method: updates records, creates individual `recipe_status_history` entries, and writes corresponding `audit_logs` entries. If any entity has a concurrency version conflict, the batch safely rolls back and reports the conflicted ID.
-- **Rationale**: Satisfies FR-004, FR-008, FR-009, FR-020, SC-001, SC-002, and Use-Case Spec Section 13 (`UC-100-01`, `UC-100-02`).
+  1. **Schema Provenance in `V102__audit_and_suspensions.sql` & Index Additions in `V503__admin.sql`**:
+     - `V102__audit_and_suspensions.sql` already created `audit_logs` (`actor_id BIGINT` and `target_id BIGINT` deliberately without foreign keys), `idx_audit_logs_created`, `idx_audit_logs_target`, `audit_logs_reject_change()`, and trigger `trg_audit_logs_append_only`.
+     - `V503__admin.sql` **must not** recreate `audit_logs` or its trigger; it only adds `idx_audit_logs_actor` on `(actor_id) WHERE actor_id IS NOT NULL` and `idx_audit_logs_action` on `(action, created_at DESC)` to satisfy NFR-002 ($< 1\text{s}$ filtered queries on `AD10`).
+     - `com.wikicook.admin` does **not** define a duplicate `AuditLog` JPA entity.
+  2. **Single Audit Write Path & 0% PII Enforcement**:
+     - Every moderation and administrative write calls `com.wikicook.auth.api.AuditWriter#write(String action, Long actorId, String targetType, Long targetId, Map<String, Object> details)` inside the caller's `@Transactional` method.
+     - `AuditService.rejectPersonalData` recursively rejects keys `email` and `displayName` at any depth. All `100` audit payloads store **0% PII** (only IDs, status transitions, enum codes, positions, counts, and moderation notes/reasons).
+     - Automated system actions (e.g., auto-quarantine at 10 reports) pass `actorId = null` (never `0`).
+     - `ROLE_CHANGED` continues to use `010`'s existing JSON keys `{"from": "MEMBER", "to": "CONTRIBUTOR"}` written by `AccountAdminService.changeRole`.
+  3. **Extending `AuditLogController` (`GET /api/v1/admin/audit-logs`) for `AD10-AuditLog`**:
+     - Instead of creating a duplicate controller in `admin`, `AuditLogController` and `AuditService` in `com.wikicook.auth` are extended with optional query parameters `actorId` (`Long`) and `targetType` (`String`) alongside existing `action`, `targetId`, `from`, `to`, `page`, `size`.
+     - `AuditService.search` performs a read-only `LEFT JOIN users u ON u.id = a.actor_id` so `AuditLogDto` includes `actorDisplayName`:
+       * `actor_id IS NULL` → `"Hệ thống"`
+       * `actor_id IS NOT NULL` and `u.id IS NULL` (account erased via `011` GDPR deletion) → `"Người dùng đã xóa"`
+       * Otherwise → `u.display_name`.
+- **Rationale**: Resolves `[OQ-100-02]`, preserves C4 Level 3 single ownership of `audit_logs` in `auth`, and satisfies FR-014, FR-015, FR-019, NFR-002, NFR-004, SC-003.
 - **Alternatives considered**:
-  - Immediate auto-deletion at 10 reports: Rejected because malicious user groups could brigade and censor legitimate creator recipes or reviews before a moderator has an opportunity to inspect them.
-  - Unlimited bulk batch size: Rejected because updating hundreds of rows in a single database transaction risks long table locks and timeout failures under load.
+  - Creating `AdminAuditLogController` at `/api/v1/admin/audit` alongside `/api/v1/admin/audit-logs`: Rejected to eliminate duplicate routes and entity mappings.
 
 ---
 
-## R4. Role-Based Access Control Boundaries & Penalty Management
+## R3. Community Reports, Auto-Quarantine (`>= 10`) & `CommunityModerationFacade` (`070` Integration)
 
 - **Decision**:
-  1. **Disciplinary Management via `user_suspensions` (full-schema §4.10)**:
-     - Structure of `user_suspensions`:
-       * `id BIGINT NOT NULL PK`
-       * `user_id BIGINT NOT NULL FK -> users CASCADE`
-       * `kind VARCHAR(10) NOT NULL CHECK IN ('SUSPENSION','BAN')`
-       * `reason VARCHAR(500) NOT NULL`
-       * `starts_at TIMESTAMPTZ NOT NULL DEFAULT NOW()`
-       * `ends_at TIMESTAMPTZ NULL CHECK ((kind = 'BAN') = (ends_at IS NULL))`
-       * `created_by BIGINT NULL FK -> users SET NULL`
-       * `lifted_at TIMESTAMPTZ NULL`
-       * `lifted_by BIGINT NULL FK -> users SET NULL`
-       * `lift_reason VARCHAR(20) NULL CHECK IN ('EXPIRED','LIFTED','REPLACED_BY_BAN')`, with `CHECK ((lifted_at IS NULL) = (lift_reason IS NULL))`, so how a sanction ended is not inferred from `lifted_by` (an SET NULL key loses the lifter when their account is deleted)
-     - **Moderator Authority**:
-       * Can issue temporary suspensions only: `kind = 'SUSPENSION'`, `ends_at` up to 30 days from `starts_at`. The 30-day limit applies to every role, Administrators included (spec 010 FR-022); a longer sanction is a ban.
-       * Enforced at service layer:
-         ```java
-         if (currentUser.hasRole("MODERATOR")) {
-             if ("BAN".equalsIgnoreCase(req.kind()) || req.durationDays() > 30) {
-                 throw new AccessDeniedException("Moderators can only issue suspensions up to 30 days.");
-             }
-         }
-         ```
-     - **Administrator Authority**:
-       * Can issue permanent bans: `kind = 'BAN'`, `ends_at = NULL`.
-       * Can lift penalties (Unsuspend / Unban) through spec 010's API (`POST /api/v1/admin/users/{id}/reinstatement`, `AccountAdminFacade.reinstate`): 010 sets `lifted_at = NOW()`, `lifted_by = adminId`, `lift_reason = 'LIFTED'`, restores `users.status = 'ACTIVE'`, emails the owner and logs to `audit_logs` (`action = 'ACCOUNT_REINSTATED'`) in one transaction. Spec 100 does not write these tables directly. Suspensions and bans likewise go through `AccountAdminFacade.suspend` and `ban` (`ACCOUNT_SUSPENDED`, `ACCOUNT_BANNED`), which take effect no later than the user's next request (spec 010 FR-024).
-       * Can change user roles (Member ↔ Contributor ↔ Moderator).
-  2. **Featured Recipe Curation via `recipes.featured_position` (full-schema §4.5)**:
-     - No separate `featured_recipes` table is created (eliminating redundancy).
-     - Curated via column `recipes.featured_position SMALLINT NULL UK (khi khác NULL)`.
-     - Admin assigns positions 1 to 10 to pin a recipe, or sets `featured_position = NULL` to unpin.
-     - Maximum 10 concurrent featured recipes enforced by unique index and validation logic.
-     - Every pin, unpin, or position change writes to `audit_logs` with `action = 'RECIPE_FEATURED'` and details recording old and new positions.
-  3. **UI Defense in Depth**:
-     - Restricted action buttons ("Cấm vĩnh viễn", "Gỡ phạt", "Đổi vai trò", "Quản lý danh mục", "Nhật ký kiểm toán") are completely unrendered in the React Admin SPA when the signed-in principal lacks `ROLE_ADMINISTRATOR`.
-- **Rationale**: Completely resolves `[OQ-100-01]`, satisfying FR-010, FR-011, FR-013, SC-005, NFR-003, and Constitution Principle IV.
+  1. **Completing `reports` Constraints in `V503__admin.sql` & Full 4-Target Reporting**:
+     - `V501__community.sql` created `reports` with `chk_reports_single_target`, `uq_reports_review_reporter`, `uq_reports_cooksnap_reporter`, and `idx_reports_status_created`.
+     - `V503__admin.sql` adds the remaining two partial unique indexes (`uq_reports_recipe_reporter` and `uq_reports_user_reporter`) plus partial indexes on `status = 'OPEN'` per target column.
+     - `com.wikicook.review` adds authenticated member endpoints `POST /api/v1/recipes/{recipeId}/reports` and `POST /api/v1/users/{userId}/reports` (enforcing self-report guard `403`, duplicate guard `409`, and target existence `404`, excluding `is_system` accounts) so all 4 filter chips on `AD05-Reports` (`Công thức`, `Đánh giá`, `Cooksnap`, `Người dùng`) are backed by real submission paths.
+  2. **`com.wikicook.review.api.CommunityModerationFacade` (`[OQ-070-18]`, `UC-100-02 «include» UC-070-08`)**:
+     - Implemented in `com.wikicook.review.service` so `com.wikicook.admin` never imports `review.domain` or `review.repository`.
+     - Provides `hideReview(long reviewId)`, `restoreReview(long reviewId)`, `deleteReviewByModeration(long reviewId)`, `hideCooksnap(long cooksnapId)`, `restoreCooksnap(long cooksnapId)`, `deleteCooksnapByModeration(long cooksnapId)`, and read snapshots for `AD06-ReportDetail`.
+     - Every review visibility change or deletion locks the parent `recipes` row (`SELECT id FROM recipes WHERE id = ? FOR UPDATE`) and invokes `ReviewRepository.updateRecipeRatingStats(recipeId)` via native SQL **without incrementing `recipes.version`**. Moderation hard-deletion removes stored WebP/thumbnail files after transaction commit via `TransactionSynchronization`.
+     - `ReviewReportService` is wired with `AuditWriter` to write `action = "CONTENT_AUTO_QUARANTINED"` (`actorId = null`, `details = {"reportCount": openCount}`) whenever `openCount >= 10` transitions a visible review or Cooksnap to `HIDDEN`.
+  3. **Staff Conflict-of-Interest Shield (Edge Case 8, `UC-100-02` AF 2.2)**:
+     - Reports where the target recipe author, review author, Cooksnap uploader, or `reported_user_id` currently holds `MODERATOR` or `ADMINISTRATOR` role are excluded from queue listings for `ROLE_MODERATOR` and rejected with `HTTP 403` (`STAFF_REPORT_RESTRICTED`) if a Moderator fetches or attempts to resolve them directly; only `ROLE_ADMINISTRATOR` can view and resolve them.
+  4. **`moderation_actions` Table (`V503__admin.sql`)**:
+     - Records `HIDE`, `UNHIDE`, `DELETE`, and `WARN` actions against `review_id`, `cooksnap_id`, or `target_user_id` (`CHECK (num_nonnulls(review_id, cooksnap_id, target_user_id) = 1)`). Recipe report resolutions that archive/take down a recipe transition `recipes.status = 'ARCHIVED'`, write `recipe_status_history`, clear `featured_position`, emit `RecipeArchivedEvent`, and write `audit_logs`.
+- **Rationale**: Satisfies FR-008, FR-009, FR-020, Edge Case 8, Edge Case 12, SC-004, and C4 Level 3 Dependency Rule 2.
 - **Alternatives considered**:
-  - Granting permanent ban capability to Moderators: Rejected to avoid irreversible destructive penalties by staff without senior administrator review.
-  - Separate `featured_recipes` table: Rejected per database full-schema §4.5 and §8 Item 9, simplifying queries by storing `featured_position` directly on `recipes`.
+  - Having `com.wikicook.admin` directly mutate `reviews`/`cooksnaps` tables via SQL: Rejected because it bypasses `070`'s post-commit Cooksnap file cleanup and violates `UC-100-02 «include» UC-070-08` encapsulation.
 
 ---
 
-## R5. Non-Blocking Downstream AI Integration (`RecipePublishedEvent`)
+## R4. RBAC Boundaries, `AccountAdminFacade` Reuse & Permanent Ban Cascade (`AccountBannedEvent`)
 
 - **Decision**:
-  1. **Spring Application Event Decoupling**:
-     - When a Moderator approves a recipe submission, the service persists the status update and immediately emits a domain event:
+  1. **Strict Reuse of `010` Account Sanction Endpoints & `AccountAdminFacade`**:
+     - `100` reuses `AccountAdminController` (`PATCH /api/v1/admin/users/{id}/role`, `POST /api/v1/admin/users/{id}/suspension`, `POST /api/v1/admin/users/{id}/ban`, `POST /api/v1/admin/users/{id}/reinstatement`) for direct user actions on `AD07-Users`, and calls `AccountAdminFacade.suspend(...)` from `ReportModerationService` when a moderator chooses `"Đình chỉ tài khoản"` (`1`, `7`, or `30` days) inside `AD06-ReportDetail`.
+     - `com.wikicook.admin` does **not** create a `UserSuspension` entity.
+  2. **User Governance Read Model for `AD07-Users`**:
+     - `AdminUserController` adds two read-only endpoints under `@ModeratorOnly` (avoiding collision with `010`'s `@AdministratorOnly` `GET /api/v1/admin/users/{id}`):
+       * `GET /api/v1/admin/users`: paginated search (`query` matching `display_name` or email local-part prefix, optional `role` and `status` filters), returning masked email (`maskEmail`: first visible character + `***@` + domain, e.g. `n***@gmail.com`), role, status, active sanction end timestamp, and published recipe count; excludes `is_system = true` accounts.
+       * `GET /api/v1/admin/users/{id}/dossier`: returns user summary (masked email), join timestamp, published recipe count, visible review count, open report count against the user/their content, warning count, and chronological infraction timeline combining `moderation_actions` (`WARN`/`HIDE`/`DELETE`) and `user_suspensions` (`SUSPENSION`/`BAN`).
+  3. **Permanent Ban Content Cascade via `AccountBannedEvent` (`UC-100-03` AF 3.1, Edge Case 5)**:
+     - `com.wikicook.auth.api.AccountBannedEvent(long userId, long actorId, String reason)` is published synchronously (`ApplicationEventPublisher.publishEvent`) inside `AccountAdminService.ban(...)`.
+     - `AdminAccountBanListener` (`@EventListener`, joining the same transaction) transitions all `PUBLISHED` recipes of `userId` to `ARCHIVED` (`archived_at = now()`, `featured_position = NULL`, recording `recipe_status_history` and publishing `RecipeArchivedEvent` for each) and all `PENDING` recipes (and `PENDING` `recipe_revisions`) of `userId` to `REJECTED` (recording `recipe_status_history.message`).
+- **Rationale**: Resolves `[OQ-100-01]`, preserves `010`'s `REAUTH_REQUIRED` and `LAST_ADMINISTRATOR` invariants, and satisfies FR-010, FR-011, Edge Cases 4–5, SC-005.
+- **Alternatives considered**:
+  - Having `AccountAdminService` directly update `recipes`: Rejected because `auth` has zero dependency on recipe tables (`architecture.md` §5.2).
+
+---
+
+## R5. Search Index Sync (`020`) & Non-Blocking AI Event Integration (`031`, `090`, `wikicook-ai`)
+
+- **Decision**:
+  1. **In-Transaction Full-Text Search Reindexing (`020`)**:
+     - Whenever `100` transitions a recipe to `PUBLISHED`, approves a `recipe_revisions` update, merges an ingredient, or renames an active `ingredients`/`tags` entry used by published recipes, the service invokes `RecipeSearchIndexFacade.reindex(recipeId)` within the same transaction (`Propagation.REQUIRED`).
+  2. **Canonical Cross-Module Events in `com.wikicook.common.event`**:
+     - Placed in `com.wikicook.common.event` (`common` depends on no feature, `architecture.md` §5.3 Rule 4):
        ```java
-       eventPublisher.publishEvent(new RecipePublishedEvent(recipe.getId(), recipe.getAuthorId()));
+       public record RecipePublishedEvent(long recipeId) {}
+       public record RecipeRevisionApprovedEvent(long recipeId, boolean ingredientsOrServingsChanged) {}
+       public record RecipeArchivedEvent(long recipeId) {}
        ```
-     - Transactional phase: `@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)`. The event fires only after the recipe is safely committed to the database.
-  2. **Asynchronous Non-Blocking Listeners**:
-     - AI listeners run in a dedicated background task thread pool:
-       ```java
-       @Async("aiTaskExecutor")
-       @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
-       public void onRecipePublishedSyncEmbeddings(RecipePublishedEvent event) {
-           recipeEmbeddingSyncPort.generateAndStoreEmbedding(event.recipeId());
-       }
-       
-       @Async("aiTaskExecutor")
-       @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
-       public void onRecipePublishedAnalyzeNutrition(RecipePublishedEvent event) {
-           nutritionAnalysisPort.analyzeNutritionEstimates(event.recipeId());
-       }
-       ```
-  3. **Fault Isolation & Latency Protection**:
-     - Thread pool configuration: `corePoolSize = 2`, `maxPoolSize = 5`, `queueCapacity = 50`.
-     - AI downstream services (spec `031-ai-weekly-meal-planner` and spec `090-nutrition-analysis`) can take between 2 to 10 seconds to generate LLM completions or vector embeddings.
-     - Because listeners are decoupled via `@Async`, the Moderator's HTTP Approve request finishes within $< 800\text{ms}$ (NFR-001). If the LLM provider experiences timeouts or rate limits, the failure is logged and recorded in `ai_requests` without affecting the recipe's `PUBLISHED` state.
-- **Rationale**: Satisfies FR-018, Edge Case 9, SC-001, NFR-001, and Constitution Principle III (Simple layered architecture, no heavy external message broker required).
+  3. **Asynchronous Non-Blocking Listeners on `AiAsyncConfig.AI_TASK_EXECUTOR`**:
+     - `com.wikicook.ai.config.AiAsyncConfig` (`wikicook-ai`) already declares `@EnableAsync` and `@Bean("aiTaskExecutor")` backed by Java 21 Virtual Threads (`SimpleAsyncTaskExecutor("ai-")`).
+     - `RecipeEmbeddingEventListener` in `com.wikicook.aiplanner.embedding` listens with `@Async(AiAsyncConfig.AI_TASK_EXECUTOR)` + `@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)`:
+       * On `RecipePublishedEvent` / `RecipeRevisionApprovedEvent`: builds embedding text, computes SHA-256 `content_hash`, calls `EmbeddingClient`, and upserts `recipe_embeddings` if changed.
+       * On `RecipeArchivedEvent`: calls `RecipeEmbeddingRepository.deleteByRecipeId(event.recipeId())`.
+       * All listener bodies catch `AiUnavailableException` and `RuntimeException`, logging warnings without throwing, so AI failures never affect moderation commits (FR-018, Edge Case 9, SC-001). Spec `090` subscribes to the exact same events for nutrition estimation.
+- **Rationale**: Satisfies `020/contracts/integration.md` §1, `031/contracts/integration.md` §2, `090/contracts/integration.md` §2, FR-018, and NFR-001.
 - **Alternatives considered**:
-  - Synchronous AI generation during recipe approval: Rejected because blocking on external LLM APIs increases moderation latency to over 10 seconds, degrading moderator operational throughput (violating SC-001).
-  - External Message Queue (RabbitMQ / Kafka / AWS SQS): Rejected as unnecessary infrastructure overhead (YAGNI) for an academic project when Spring's internal thread pool and database event logging handle current loads reliably.
+  - Waiting until the 03:00 nightly `EmbeddingReconcileJob`: Rejected because newly approved recipes should become semantically retrievable immediately when AI is available, while `EmbeddingReconcileJob` remains the durable catch-up safety net if the live call failed.
 
 ---
 
-## R6. Layered Architecture, Package Structure, and Module Boundaries
+## R6. Taxonomy CRUD (`AD08`), Proposed Ingredients (`AD11` + `dietary_notices`), Featured Curation (`AD09`) & Dashboard (`AD01`)
 
 - **Decision**:
-  1. **Backend Package Organization (`com.wikicook.admin`)**:
-     - Follow package-by-feature convention aligned with Constitution Principle III:
-       * `controller/`:
-         - `AdminModerationController` (Recipe moderation queue & bulk actions)
-         - `AdminReportController` (Report handling & auto-quarantine)
-         - `AdminUserController` (User suspension, banning, penalty lifting, role escalation)
-         - `AdminTaxonomyController` (Category, Cuisine, Tag, Ingredient CRUD)
-         - `AdminFeaturedRecipeController` (Homepage featured curation via `recipes.featured_position`)
-         - `AdminAuditLogController` (Audit log viewer & search)
-         - `AdminDashboardController` (Platform metrics)
-         - `AdminExceptionHandler` (RFC 7807 problem details)
-       * `service/`:
-         - `RecipeModerationService`, `ReportModerationService`, `AdminUserService`, `AdminTaxonomyService`, `FeaturedRecipeCurationService`, `AuditLogService`, `AdminDashboardService`
-       * `repository/`:
-         - `ModerationActionRepository`, `UserSuspensionRepository`, `AuditLogRepository`
-       * `domain/`:
-         - `ModerationAction`, `UserSuspension`, `AuditLog` (Entities with `@Table`, `@Entity`)
-       * `dto/`:
-         - Java Records: `ModerationDecisionRequest`, `BulkModerationRequest`, `SuspendUserRequest`, `ChangeRoleRequest`, `TaxonomyItemRequest`, `FeaturedRecipeRequest`, `AuditLogResponse`, `DashboardMetricsResponse`
-  2. **Frontend Component Architecture (`src/features/admin/`)**:
-     - `components/`:
-       * `ModerationQueueTable.tsx`: Filterable queue of pending recipes with batch selection checkboxes.
-       * `RecipePreviewModal.tsx`: Complete recipe inspection dialog with Approve/Reject/Revision CTA buttons.
-       * `ReportQueueTable.tsx`: Reports table highlighting auto-quarantined entries.
-       * `UserManagementTable.tsx`: User list with debounced search, suspension dialog, and role dropdown.
-       * `TaxonomyManager.tsx`: Tabbed CRUD management for categories, cuisines, tags, and ingredients.
-       * `FeaturedRecipeManager.tsx`: Homepage banner ordering and curation table.
-       * `AuditLogViewer.tsx`: Searchable audit log browser with JSON details modal.
-       * `AdminDashboardMetrics.tsx`: Real-time platform KPI cards and top content widgets.
-     - `hooks/`: `useModerationQueue.ts`, `useAdminReports.ts`, `useAdminUsers.ts`, `useAuditLogs.ts`.
-     - `services/`: `adminApi.ts`.
-- **Rationale**: Strictly complies with Constitution Principle III (Layered Architecture, no Entity exposure, Package by feature).
+  1. **Role Split Between Master Taxonomy (`AD08`, `@AdministratorOnly`) and Proposed Ingredients (`AD11`, `@ModeratorOnly`)**:
+     - Master taxonomy CRUD (`/api/v1/admin/taxonomies/{categories|cuisines|tags|ingredients}`) is restricted to `@AdministratorOnly` (`FR-012`, `US4`).
+     - `V503__admin.sql` adds `ingredients.is_active BOOLEAN NOT NULL DEFAULT true`. Deleting any taxonomy/ingredient item referenced by recipes is blocked with `422 TAXONOMY_IN_USE`; administrators deactivate it (`is_active = false`) instead. Case-insensitive/normalized name collisions return `409 DUPLICATE_TAXONOMY_NAME`.
+     - Proposed ingredients queue (`/api/v1/admin/ingredient-proposals`, `AD11-IngredientProposals.dc.html`, `060 FR-007`) is open to `@ModeratorOnly` so Moderators can resolve `PROPOSED` ingredients alongside pending recipe submissions (`UC-100-01`):
+       * Lists `ingredients WHERE status = 'PROPOSED'` FIFO with nearest `APPROVED` match via `pg_trgm` similarity on `name_normalized`, referencing recipes, and proposer.
+       * **Approve**: sets `status = 'APPROVED'`, `is_active = true`, updates `name`/`name_normalized`, `kind`, `aisle_category_id`, replaces `ingredient_allergens`, and writes `audit_logs` (`INGREDIENT_PROPOSAL_APPROVED`).
+       * **Merge (`Gộp vào có sẵn`)**: repoints `recipe_ingredients` (avoiding duplicate `(recipe_id, ingredient_id)` conflicts), `shopping_list_items`, and `user_aisle_preferences` to target `APPROVED` ingredient; for users in `user_excluded_ingredients` referencing the source ingredient, inserts target ingredient (`ON CONFLICT DO NOTHING`), removes source link, and writes `dietary_notices(user_id, kind = 'INGREDIENT_MERGED', subject_name, replacement_name)` (`V211`); deletes the merged proposal row and writes `audit_logs` (`INGREDIENT_PROPOSAL_MERGED`).
+       * **Reject**: sets `status = 'REJECTED'`, `is_active = false`, transitions any `PENDING` recipes using it to `REVISION_REQUESTED` (recording `recipe_status_history.message`), inserts `dietary_notices` (`INGREDIENT_REMOVED`) if referenced in `user_excluded_ingredients`, and writes `audit_logs` (`INGREDIENT_PROPOSAL_REJECTED`).
+     - Deactivating an ingredient on `AD08` writes `dietary_notices` (`INGREDIENT_REMOVED`) for users excluding it; removing an allergen link from an active ingredient writes `dietary_notices` (`ALLERGEN_REMOVED`) for users with that allergen.
+  2. **Featured Recipe Curation (`AD09`, `@AdministratorOnly`) Without Version Bump or Unique Index Collision**:
+     - `V503__admin.sql` adds `CONSTRAINT chk_recipes_featured_position CHECK (featured_position IS NULL OR featured_position BETWEEN 1 AND 10)` on `recipes`.
+     - Because `uq_recipes_featured` (`V202`) is a **non-deferrable** partial unique index, `FeaturedRecipeCurationService.reorder(...)` executes inside one `@Transactional` method in two SQL steps:
+       1. `UPDATE recipes SET featured_position = NULL WHERE featured_position IS NOT NULL` (or for the affected set);
+       2. Batch-updates each selected `PUBLISHED` recipe to its target position `1..N` ($N \le 10$).
+     - Pin, unpin, and reorder queries **never** modify `recipes.version`, and every change writes `audit_logs` (`action = "RECIPE_FEATURED"`).
+  3. **Dashboard Metrics & `recipes.view_count` (`AD01`, `@ModeratorOnly`)**:
+     - `V503__admin.sql` adds `ALTER TABLE recipes ADD COLUMN view_count INTEGER NOT NULL DEFAULT 0 CHECK (view_count >= 0);` so `AD01-Dashboard.dc.html`'s *Công thức phổ biến nhất* table (`Công thức`, `Đánh giá`, `Điểm`, `Lượt xem`) has a real schema column alongside `review_count` and `rating_avg`.
+     - `GET /api/v1/admin/dashboard` aggregates all 8 KPI cards shown in `AD01` plus badge counts (`pendingRecipes`, `openReports`, `proposedIngredients`) used by the admin sidebar.
+- **Rationale**: Satisfies FR-012, FR-013, FR-016, `060 FR-007`, `011 FR-019` (`dietary_notices`), and `AD01`/`AD08`/`AD09`/`AD11` visual parity.
 - **Alternatives considered**:
-  - Creating a separate admin microservice: Rejected because WikiCook is specified as a modular monolith in a single Spring Boot application with React SPA, avoiding distributed transaction complexity.
+  - Swapping `featured_position` row-by-row with JPA entities: Rejected because Hibernate flush order violates non-deferrable `uq_recipes_featured` and unnecessarily increments `recipes.version`.
 
 ---
 
-## R7. Testing Strategy & Quality Assurance
+## R7. Layered Package Structure, Frontend C4 Level 3 Boundaries & Quality Gates
 
 - **Decision**:
-  1. **Backend Test Automation (JUnit 5 + Mockito + Testcontainers)**:
-     - **Unit Tests**:
-       * `RecipeModerationServiceTest`: Test status transition validation, bulk actions, and self-moderation guard.
-       * `AdminUserServiceTest`: Test 30-day boundary check for Moderators, unrestricted ban for Administrators, and penalty lifting.
-       * `AuditLogServiceTest`: Assert every moderation decision creates an audit log entry.
-       * JaCoCo test coverage committed to $\ge 70\%$ for `com.wikicook.admin.service` (Constitution Principle II).
-     - **Integration Tests**:
-       * `AdminModerationControllerIT` & `AuditLogRepositoryIT`: Run using `@SpringBootTest` with **Testcontainers PostgreSQL (`postgres:16`)**.
-       * Concurrency Test: Simulate two concurrent threads acting on the same recipe version to verify `ObjectOptimisticLockingFailureException` and HTTP 409 response.
-       * DB Immutability Test: Verify PostgreSQL trigger actively raises an exception upon `UPDATE` and `DELETE` on `audit_logs`.
-       * Security Test: Verify `@WithMockUser(roles = "MODERATOR")` receives `HTTP 403` when attempting permanent ban or audit log queries.
-  2. **Frontend Test Automation (Vitest + React Testing Library)**:
-     - Component tests for `ModerationQueueTable`, `UserManagementTable`, and `AuditLogViewer`.
-- **Rationale**: Strictly enforces WikiCook Constitution Principle II (Test-First, NON-NEGOTIABLE).
-
----
-
-## Đề xuất Kỹ thuật (Chờ cả nhóm thống nhất & xác nhận)
-
-1. **Optimistic Locking**: Đề xuất sử dụng JPA `@Version` trên `recipes.version` và xử lý xung đột hàng đợi báo cáo theo đối tượng mục tiêu, trả về mã RFC 7807 HTTP 409 Conflict thay vì duy trì hạ tầng WebSocket/Redis phức tạp ở giai đoạn MVP.
-2. **Phân quyền Kỷ luật & Quản trị**: Đề xuất giới hạn Moderator chỉ được đình chỉ tối đa 30 ngày (`kind = 'SUSPENSION'`); các quyền cấm vĩnh viễn (`kind = 'BAN'`), gỡ phạt và thay đổi vai trò bắt buộc do Administrator thực hiện.
-3. **Tính Bất biến của Nhật ký Kiểm toán & GDPR**: Đề xuất lưu `audit_logs` với trigger PostgreSQL phát sinh ngoại lệ `RAISE EXCEPTION` khi sửa/xóa; khi người dùng xóa tài khoản, spec 011 xóa hẳn dòng trong `users`, còn bản ghi kiểm toán được giữ nguyên vẹn (`actor_id` không có khóa ngoại) (`actor_id = NULL` đối với thao tác tự động).
-4. **Món Nổi bật Tinh gọn**: Đề xuất quản lý công thức nổi bật trực tiếp qua cột `recipes.featured_position SMALLINT NULL UK (khi khác NULL)` (tối đa 10 vị trí) thay vì duy trì bảng riêng `featured_recipes`.
-5. **Xử lý Bất đồng bộ Tích hợp AI**: Đề xuất bắn sự kiện `RecipePublishedEvent` sau khi commit transaction (`@TransactionalEventListener`), bàn giao tạo vector và tính dinh dưỡng sang thread pool riêng biệt để thời gian phản hồi kiểm duyệt luôn đạt $< 800\text{ms}$.
+  1. **Backend (`com.wikicook.admin`)**:
+     - `controller/`: `AdminDashboardController`, `AdminModerationController`, `AdminReportController`, `AdminIngredientProposalController`, `AdminUserController`, `AdminTaxonomyController`, `AdminFeaturedRecipeController`, `AdminExceptionHandler`.
+     - `service/`: `AdminDashboardService`, `RecipeModerationService`, `ReportModerationService`, `IngredientProposalService`, `AdminUserQueryService`, `AdminTaxonomyService`, `FeaturedRecipeCurationService`.
+     - `repository/`: `AdminRecipeModerationRepository`, `AdminReportQueryRepository`, `ModerationActionRepository`, `AdminTaxonomyRepository`, `AdminIngredientProposalRepository`, `AdminUserQueryRepository`, `AdminDashboardRepository`, `DietaryNoticeWriteRepository`.
+     - `domain/`: `ModerationAction`, `ModerationActionType`, `ReportResolutionAction`, `TaxonomyKind`.
+     - `dto/`: Immutable Java 21 Records only (zero entity exposure).
+     - `listener/`: `AdminAccountBanListener`.
+     - `exception/`: Typed domain exceptions mapped to RFC 7807 `ProblemDetail`.
+  2. **Frontend (`src/frontend/src/features/admin/`)**:
+     - Every HTTP request goes exclusively through `src/frontend/src/shared/api/client.ts` (`api.*`).
+     - 100% of Vietnamese labels, banners, validation messages, and empty/error states reside in `src/features/admin/strings.vi.ts`.
+     - `AdminLayout.tsx` renders the 9-item sidebar matching `AD01`–`AD11`, hiding `@AdministratorOnly` links (`Danh mục`, `Nổi bật`, `Ước tính dinh dưỡng`, `Nhật ký kiểm toán`) when `account.role === 'MODERATOR'`.
+     - Routes under `/admin` are guarded by `<RequireRole minRole="MODERATOR">`, with Admin-only child routes (`/admin/taxonomy`, `/admin/featured`, `/admin/nutrition`, `/admin/audit-logs`) further wrapped in `<RequireRole minRole="ADMINISTRATOR">`.
+     - `AppLayout.tsx` renders a `"Quản trị"` navigation link in the header when the signed-in user has role `MODERATOR` or `ADMINISTRATOR`.
+     - `src/features/admin/lib/adminSlotRegistry.ts` provides a clean extension point (modeled on `meal-planner/lib/aiPlannerEntry.ts`) so Spec `090` can register `NutritionAdminPage` into `/admin/nutrition` without touching `admin` internals.
+  3. **Testing & JaCoCo Gate**:
+     - Zero new Maven or npm libraries added (`Complexity Tracking` = 0 violations).
+     - `wikicook-app/pom.xml` adds a JaCoCo `PACKAGE` rule enforcing `LINE >= 0.70` and `BRANCH >= 0.70` on `com.wikicook.admin.service`.
+     - All backend services are unit-tested first (JUnit 5 + Mockito) and integration-tested on real **PostgreSQL 16 via Testcontainers** (`*IT.java`); frontend flows are tested with **Vitest + React Testing Library**.
+- **Rationale**: Complies 100% with Constitution Principles I–V and `architecture.md` Sections 5.3 & 6.3.
