@@ -1,0 +1,2452 @@
+openapi: 3.0.3
+info:
+  title: WikiCook Admin Dashboard & Content Moderation API
+  description: |
+    RESTful API contracts for Module 100 (`100-admin-moderation`: Admin Dashboard, Recipe Moderation Queue,
+    Community Report Resolution, Proposed Ingredient Triage, User Governance Read-Model, Master Taxonomy CRUD,
+    Featured Recipe Curation, and Extended Forensic Audit Log).
+
+    **Cross-Module Ownership Notes (`contracts/integration.md`)**:
+    - Direct user role changes and account sanctions (`GET /admin/users/{id}`, `PATCH /admin/users/{id}/role`,
+      `POST /admin/users/{id}/suspension`, `POST /admin/users/{id}/ban`, `POST /admin/users/{id}/reinstatement`)
+      are owned and served by Module `010` (`AccountAdminController`) and reused without duplication.
+    - Review and Cooksnap reporting endpoints (`POST /reviews/{reviewId}/reports`, `POST /cooksnaps/{cooksnapId}/reports`)
+      are defined in Module `070` (`specs/070-review-cooksnap/contracts/openapi.yaml`); this specification adds
+      `POST /recipes/{recipeId}/reports` and `POST /users/{userId}/reports` to complete 4-target reporting.
+  version: 1.0.0
+
+servers:
+  - url: /api/v1
+    description: Production & Local Gateway Base Path
+
+security:
+  - bearerAuth: []
+
+tags:
+  - name: Dashboard & Audit
+    description: Platform KPI metrics (AD01) and append-only forensic audit trail (AD10, US6)
+  - name: Recipe Moderation
+    description: Pending recipe & revision moderation queue, individual decisions, and batch operations (AD02-AD04, US1)
+  - name: Reports
+    description: Community report submission (recipe/user) and moderation resolution queue (AD05-AD06, US2)
+  - name: Ingredient Proposals
+    description: Moderator triage queue for user-proposed ingredients from recipe editor (AD11, 060 FR-007)
+  - name: User Governance
+    description: Masked user directory search and infraction dossier (AD07, US3; sanctions via Module 010)
+  - name: Taxonomies
+    description: Administrator CRUD & soft-deactivation for categories, cuisines, tags, and master ingredients (AD08, US4)
+  - name: Featured Recipes
+    description: Homepage showcase curation up to 10 slots via recipes.featured_position (AD09, US5)
+
+paths:
+  # ==========================================================================
+  # US6: Dashboard Metrics (AD01) & Audit Log Viewer (AD10)
+  # ==========================================================================
+  /admin/dashboard:
+    get:
+      summary: Lấy số liệu thống kê tổng quan hệ thống (AD01)
+      description: |
+        Trả về 8 chỉ số KPI vận hành thực tế (công thức đã đăng, chờ duyệt, người dùng, báo cáo mở,
+        người dùng hoạt động 7 ngày, tổng đánh giá & Cooksnap, điểm trung bình toàn sàn, nguyên liệu đề xuất)
+        cùng danh sách Top 5 công thức phổ biến nhất (`reviewCount DESC, ratingAvg DESC, viewCount DESC`).
+        Yêu cầu vai trò `MODERATOR` trở lên (`@ModeratorOnly`).
+      operationId: getDashboardMetrics
+      tags: [Dashboard & Audit]
+      responses:
+        '200':
+          description: Trả về số liệu bảng điều khiển thành công.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardMetricsDto'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /admin/audit-logs:
+    get:
+      summary: Tra cứu nhật ký kiểm toán bất biến chỉ đọc (AD10)
+      description: |
+        Mở rộng `AuditLogController` của Module `010` bổ sung bộ lọc `actorId` và `targetType` cùng trường
+        hiển thị `actorDisplayName` (`"Hệ thống"` khi `actorId = null`, `"Người dùng đã xóa"` khi tài khoản đã xóa GDPR).
+        Bảng `audit_logs` là append-only, không có bất kỳ API `PUT`/`PATCH`/`DELETE` nào.
+        Chỉ dành riêng cho `ADMINISTRATOR` (`@AdministratorOnly`).
+      operationId: listAuditLogs
+      tags: [Dashboard & Audit]
+      parameters:
+        - name: actorId
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: action
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 50
+        - name: targetType
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 30
+        - name: targetId
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: to
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: size
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Danh sách bản ghi kiểm toán phân trang (mới nhất trước).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditLogPageDto'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  # ==========================================================================
+  # US1: Recipe Moderation Queue (AD02, AD03, AD04)
+  # ==========================================================================
+  /admin/moderation/recipes:
+    get:
+      summary: Lấy danh sách hàng đợi công thức chờ duyệt FIFO (AD02)
+      description: |
+        Liệt kê các công thức `status = 'PENDING'` (và công thức có bản sửa đổi `recipe_revisions.status = 'PENDING'`)
+        sắp xếp cũ nhất trước (`submitted_at ASC`, FIFO), phân trang mặc định 20 mục/trang.
+        Đánh dấu `ownSubmission = true` khi `authorId == currentUser.id` để UI khóa chọn và gắn nhãn `"của bạn · không tự duyệt"`.
+        Yêu cầu `@ModeratorOnly`.
+      operationId: listModerationQueue
+      tags: [Recipe Moderation]
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: size
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: Danh sách công thức chờ duyệt.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModerationQueuePageDto'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /admin/moderation/recipes/{recipeId}:
+    get:
+      summary: Xem chi tiết công thức chờ duyệt kèm so sánh thay đổi (AD03)
+      description: |
+        Trả về toàn bộ thông tin công thức (nguyên liệu, các bước, ảnh, thời gian, khẩu phần),
+        ghi chú kiểm duyệt lần trước (`recipe_status_history.message`), và danh sách thay đổi (`revisionDiffs`)
+        nếu là bài gửi lại hoặc bản chỉnh sửa của công thức đã xuất bản.
+        Yêu cầu `@ModeratorOnly`.
+      operationId: getModerationRecipeDetail
+      tags: [Recipe Moderation]
+      parameters:
+        - $ref: '#/components/parameters/RecipeIdPath'
+      responses:
+        '200':
+          description: Chi tiết công thức chờ duyệt.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecipeModerationDetailDto'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /admin/moderation/recipes/{recipeId}/approve:
+    post:
+      summary: Phê duyệt và xuất bản công thức (AD03)
+      description: |
+        Chuyển công thức từ `PENDING` sang `PUBLISHED` (hoặc áp dụng `recipe_revisions` đang `PENDING`),
+        tăng `version`, ghi `recipe_status_history` và `audit_logs` (`RECIPE_APPROVED`), đồng bộ
+        `RecipeSearchIndexFacade.reindex(recipeId)` trong cùng transaction, và phát sự kiện bất đồng bộ
+        `RecipePublishedEvent` / `RecipeRevisionApprovedEvent` sau commit.
+        Chặn tự duyệt bài của chính mình (`403 SELF_MODERATION_FORBIDDEN`), xung đột phiên bản (`409 MODERATION_CONFLICT`),
+        và chuyển trạng thái sai (`422 INVALID_RECIPE_TRANSITION`).
+      operationId: approveRecipe
+      tags: [Recipe Moderation]
+      parameters:
+        - $ref: '#/components/parameters/RecipeIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApproveRecipeRequest'
+      responses:
+        '200':
+          description: Phê duyệt thành công.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModerationResultDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/SelfModerationForbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/ModerationConflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  /admin/moderation/recipes/{recipeId}/reject:
+    post:
+      summary: Từ chối công thức kèm lý do bắt buộc (AD04)
+      description: |
+        Chuyển công thức từ `PENDING` sang `REJECTED`, lưu lý do vào cột `recipe_status_history.message`
+        và ghi `audit_logs` (`RECIPE_REJECTED`).
+      operationId: rejectRecipe
+      tags: [Recipe Moderation]
+      parameters:
+        - $ref: '#/components/parameters/RecipeIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectRecipeRequest'
+      responses:
+        '200':
+          description: Từ chối công thức thành công.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModerationResultDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/SelfModerationForbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/ModerationConflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  /admin/moderation/recipes/{recipeId}/request-revision:
+    post:
+      summary: Yêu cầu tác giả chỉnh sửa công thức kèm hướng dẫn (AD04)
+      description: |
+        Chuyển công thức từ `PENDING` sang `REVISION_REQUESTED`, bắt buộc ghi hướng dẫn chi tiết vào
+        `recipe_status_history.message` (`chk_recipe_status_history_message`) và ghi `audit_logs`
+        (`RECIPE_REVISION_REQUESTED`).
+      operationId: requestRecipeRevision
+      tags: [Recipe Moderation]
+      parameters:
+        - $ref: '#/components/parameters/RecipeIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestRevisionRequest'
+      responses:
+        '200':
+          description: Đã gửi yêu cầu chỉnh sửa cho tác giả.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModerationResultDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/SelfModerationForbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/ModerationConflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  /admin/moderation/recipes/bulk:
+    post:
+      summary: Duyệt hoặc từ chối hàng loạt tối đa 20 công thức (AD02)
+      description: |
+        Thực thi nguyên tử trong 1 transaction cho tối đa 20 công thức. Kiểm tra `SelfModerationForbidden` (403)
+        và `expectedVersion` (409 `MODERATION_CONFLICT` kèm rollback toàn bộ lô nếu bất kỳ bài nào đã bị thay đổi).
+      operationId: bulkModerateRecipes
+      tags: [Recipe Moderation]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BulkModerationRequest'
+      responses:
+        '200':
+          description: Xử lý hàng loạt thành công.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BulkModerationResultDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/SelfModerationForbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/ModerationConflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  # ==========================================================================
+  # US2: Report Resolution Queue (AD05, AD06) & Recipe/User Report Submission
+  # ==========================================================================
+  /admin/reports:
+    get:
+      summary: Lấy hàng đợi báo cáo vi phạm đang mở (AD05)
+      description: |
+        Trả về các báo cáo `status = 'OPEN'`, ưu tiên mục đã tự động cách ly (`autoQuarantined = true`, >= 10 báo cáo)
+        lên đầu, sau đó theo `created_at ASC`. Tự động ẩn các báo cáo nhắm vào nội dung/tài khoản của `MODERATOR`
+        hoặc `ADMINISTRATOR` đối với Kiểm duyệt viên thường (`Edge Case 8`).
+      operationId: listOpenReports
+      tags: [Reports]
+      parameters:
+        - name: targetType
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/ReportTargetType'
+        - name: reason
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/ReportReason'
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: size
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: Danh sách báo cáo đang mở.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportQueuePageDto'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /admin/reports/{reportId}:
+    get:
+      summary: Xem hồ sơ chi tiết báo cáo vi phạm (AD06)
+      description: |
+        Hiển thị ngữ cảnh đầy đủ của đối tượng bị báo cáo, thông tin báo cáo và tóm tắt lịch sử vi phạm của chủ thể.
+        Nếu đối tượng bị báo cáo là Moderator/Administrator mà người gọi chỉ là Moderator thì trả `403 STAFF_REPORT_RESTRICTED`.
+      operationId: getReportDetail
+      tags: [Reports]
+      parameters:
+        - $ref: '#/components/parameters/ReportIdPath'
+      responses:
+        '200':
+          description: Hồ sơ chi tiết báo cáo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportDetailDto'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /admin/reports/{reportId}/resolve:
+    post:
+      summary: Xử lý hoặc bỏ qua báo cáo vi phạm theo lô đối tượng đích (AD06)
+      description: |
+        Thực thi hành động xử lý (`HIDE_CONTENT`, `DELETE_CONTENT`, `WARN_USER`, `SUSPEND_USER` 1..30 ngày qua
+        `AccountAdminFacade.suspend`, hoặc `DISMISS` kèm khôi phục hiển thị nếu nội dung từng bị auto-quarantine),
+        đồng bộ điểm đánh giá qua `CommunityModerationFacade` (`UC-070-08` không tăng `recipes.version`),
+        đóng toàn bộ báo cáo `OPEN` cùng đối tượng đích trong 1 transaction, và ghi `moderation_actions` + `audit_logs`.
+        Trả `409 MODERATION_CONFLICT` nếu đối tượng đã được Moderator khác xử lý.
+      operationId: resolveReport
+      tags: [Reports]
+      parameters:
+        - $ref: '#/components/parameters/ReportIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolveReportRequest'
+      responses:
+        '200':
+          description: Đã xử lý báo cáo thành công.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportResolutionResultDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/ModerationConflict'
+
+  /recipes/{recipeId}/reports:
+    post:
+      summary: Thành viên báo cáo vi phạm một công thức đã xuất bản
+      description: |
+        Cho phép thành viên đã đăng nhập gửi báo cáo vi phạm đối với công thức không phải của mình (`reports.recipe_id`).
+        Chặn tự báo cáo (`403 SELF_REPORT_FORBIDDEN`) và báo cáo trùng (`409 REPORT_ALREADY_EXISTS`).
+      operationId: reportRecipe
+      tags: [Reports]
+      parameters:
+        - $ref: '#/components/parameters/RecipeIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateReportRequest'
+      responses:
+        '201':
+          description: Đã ghi nhận báo cáo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportCreatedDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /users/{userId}/reports:
+    post:
+      summary: Thành viên báo cáo vi phạm một tài khoản người dùng
+      description: |
+        Cho phép thành viên đã đăng nhập gửi báo cáo vi phạm đối với tài khoản người dùng khác (`reports.reported_user_id`).
+        Chặn tự báo cáo (`403 SELF_REPORT_FORBIDDEN`), tài khoản hệ thống (`404`), và báo cáo trùng (`409 REPORT_ALREADY_EXISTS`).
+      operationId: reportUser
+      tags: [Reports]
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateReportRequest'
+      responses:
+        '201':
+          description: Đã ghi nhận báo cáo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportCreatedDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  # ==========================================================================
+  # US3: User Governance Read Model (AD07; mutations served by Module 010)
+  # ==========================================================================
+  /admin/users:
+    get:
+      summary: Tìm kiếm và liệt kê danh sách người dùng có che email (AD07)
+      description: |
+        Trả về danh sách người dùng đã đăng ký (ẩn `is_system = true`) với email đã che (`n***@gmail.com`),
+        vai trò, trạng thái, hạn đình chỉ đang hiệu lực và số công thức đã xuất bản.
+        Mở cho `@ModeratorOnly` để Kiểm duyệt viên tra cứu và đình chỉ tạm thời (<= 30 ngày qua API của Module `010`).
+      operationId: listAdminUsers
+      tags: [User Governance]
+      parameters:
+        - name: query
+          in: query
+          required: false
+          description: Từ khóa tìm theo tên hiển thị hoặc tiền tố email
+          schema:
+            type: string
+            maxLength: 100
+        - name: role
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/UserRole'
+        - name: status
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/AccountStatus'
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: size
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: Danh sách người dùng phân trang.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUserPageDto'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /admin/users/{id}/dossier:
+    get:
+      summary: Xem hồ sơ thống kê và lịch sử kỷ luật của người dùng (AD07)
+      description: |
+        Cung cấp dữ liệu cho khung chi tiết bên phải màn hình `AD07-Users` (tổng công thức, đánh giá, cảnh cáo,
+        báo cáo đang chờ, dòng thời gian cảnh cáo & đình chỉ/cấm). Tách biệt đường dẫn với `GET /admin/users/{id}`
+        (`@AdministratorOnly` của Module `010`) để cho phép `@ModeratorOnly` xem lịch sử vi phạm trước khi đình chỉ.
+      operationId: getAdminUserDossier
+      tags: [User Governance]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Hồ sơ chi tiết và lịch sử vi phạm của người dùng.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUserDossierDto'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ==========================================================================
+  # AD11: Proposed Ingredients Triage (@ModeratorOnly)
+  # ==========================================================================
+  /admin/ingredient-proposals:
+    get:
+      summary: Lấy hàng đợi nguyên liệu đề xuất từ trình soạn công thức (AD11)
+      description: |
+        Liệt kê các nguyên liệu `ingredients.status = 'PROPOSED'` kèm gợi ý nguyên liệu chuẩn gần nhất (`pg_trgm`),
+        danh sách công thức sử dụng và người đề xuất. Mở cho `@ModeratorOnly`.
+      operationId: listIngredientProposals
+      tags: [Ingredient Proposals]
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: size
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: Hàng đợi nguyên liệu đề xuất.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IngredientProposalPageDto'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /admin/ingredient-proposals/{proposalId}/approve:
+    post:
+      summary: Duyệt nguyên liệu đề xuất thành nguyên liệu chuẩn (AD11)
+      description: |
+        Chuyển `status = 'APPROVED'`, gán `kind`, `aisleCategoryId`, danh sách `allergenIds`,
+        cập nhật chỉ mục tìm kiếm các công thức `PUBLISHED` liên quan và ghi `audit_logs` (`INGREDIENT_PROPOSAL_APPROVED`).
+      operationId: approveIngredientProposal
+      tags: [Ingredient Proposals]
+      parameters:
+        - $ref: '#/components/parameters/ProposalIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApproveIngredientProposalRequest'
+      responses:
+        '200':
+          description: Nguyên liệu đã được duyệt vào danh mục chuẩn.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxonomyItemDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /admin/ingredient-proposals/{proposalId}/merge:
+    post:
+      summary: Gộp nguyên liệu đề xuất vào một nguyên liệu chuẩn có sẵn (AD11)
+      description: |
+        Chuyển toàn bộ tham chiếu trong `recipe_ingredients`, `shopping_list_items`, `user_aisle_preferences`,
+        `user_excluded_ingredients` sang `targetIngredientId` (`APPROVED`), ghi thông báo `INGREDIENT_MERGED`
+        vào bảng `dietary_notices` (`V211`), xóa dòng đề xuất thừa và ghi `audit_logs` (`INGREDIENT_PROPOSAL_MERGED`).
+      operationId: mergeIngredientProposal
+      tags: [Ingredient Proposals]
+      parameters:
+        - $ref: '#/components/parameters/ProposalIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MergeIngredientProposalRequest'
+      responses:
+        '200':
+          description: Đã gộp vào nguyên liệu có sẵn thành công.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxonomyItemDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /admin/ingredient-proposals/{proposalId}/reject:
+    post:
+      summary: Từ chối nguyên liệu đề xuất và yêu cầu chỉnh sửa công thức liên quan (AD11)
+      description: |
+        Chuyển nguyên liệu đề xuất sang `REJECTED` (`is_active = false`), chuyển các công thức `PENDING` đang dùng nó
+        về `REVISION_REQUESTED` kèm `recipe_status_history.message`, ghi `dietary_notices` (`INGREDIENT_REMOVED`) nếu có,
+        và ghi `audit_logs` (`INGREDIENT_PROPOSAL_REJECTED`).
+      operationId: rejectIngredientProposal
+      tags: [Ingredient Proposals]
+      parameters:
+        - $ref: '#/components/parameters/ProposalIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectIngredientProposalRequest'
+      responses:
+        '204':
+          description: Đã từ chối nguyên liệu đề xuất.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  # ==========================================================================
+  # US4: Master Taxonomy CRUD (AD08 — @AdministratorOnly, lookups @ModeratorOnly)
+  # ==========================================================================
+  /admin/taxonomies/lookups:
+    get:
+      summary: Lấy danh sách quầy siêu thị và chất gây dị ứng chuẩn (dùng cho AD08 & AD11)
+      description: Mở cho `@ModeratorOnly` để phục vụ hộp chọn trên cả màn hình `AD11` và `AD08`.
+      operationId: getTaxonomyLookups
+      tags: [Taxonomies]
+      responses:
+        '200':
+          description: Danh sách quầy và chất gây dị ứng.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxonomyLookupsDto'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /admin/taxonomies/{taxonomyType}:
+    get:
+      summary: Lấy danh sách phân trang cho 1 trong 4 tab danh mục (AD08)
+      description: Chỉ dành cho `ADMINISTRATOR` (`@AdministratorOnly`).
+      operationId: listTaxonomyItems
+      tags: [Taxonomies]
+      parameters:
+        - $ref: '#/components/parameters/TaxonomyTypePath'
+        - name: query
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 100
+        - name: active
+          in: query
+          required: false
+          schema:
+            type: boolean
+        - name: kind
+          in: query
+          required: false
+          description: Lọc phụ theo `kind` (áp dụng cho `tags` hoặc `ingredients`)
+          schema:
+            type: string
+            maxLength: 15
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: size
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: Danh sách mục phân loại kèm số lượng công thức sử dụng.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxonomyPageDto'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /admin/taxonomies/categories:
+    post:
+      summary: Tạo loại món mới (AD08 — Administrator only)
+      operationId: createCategory
+      tags: [Taxonomies]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpsertCategoryOrCuisineRequest'
+      responses:
+        '201':
+          description: Đã tạo loại món mới.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxonomyItemDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/DuplicateTaxonomyName'
+
+  /admin/taxonomies/categories/{id}:
+    put:
+      summary: Cập nhật loại món (AD08 — Administrator only)
+      operationId: updateCategory
+      tags: [Taxonomies]
+      parameters:
+        - $ref: '#/components/parameters/TaxonomyIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpsertCategoryOrCuisineRequest'
+      responses:
+        '200':
+          description: Đã cập nhật loại món.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxonomyItemDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/DuplicateTaxonomyName'
+
+  /admin/taxonomies/cuisines:
+    post:
+      summary: Tạo nền ẩm thực mới (AD08 — Administrator only)
+      operationId: createCuisine
+      tags: [Taxonomies]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpsertCategoryOrCuisineRequest'
+      responses:
+        '201':
+          description: Đã tạo nền ẩm thực mới.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxonomyItemDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/DuplicateTaxonomyName'
+
+  /admin/taxonomies/cuisines/{id}:
+    put:
+      summary: Cập nhật nền ẩm thực (AD08 — Administrator only)
+      operationId: updateCuisine
+      tags: [Taxonomies]
+      parameters:
+        - $ref: '#/components/parameters/TaxonomyIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpsertCategoryOrCuisineRequest'
+      responses:
+        '200':
+          description: Đã cập nhật nền ẩm thực.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxonomyItemDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/DuplicateTaxonomyName'
+
+  /admin/taxonomies/tags:
+    post:
+      summary: Tạo thẻ / dụng cụ / cách nấu mới (AD08 — Administrator only)
+      operationId: createTag
+      tags: [Taxonomies]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpsertTagRequest'
+      responses:
+        '201':
+          description: Đã tạo thẻ mới.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxonomyItemDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/DuplicateTaxonomyName'
+
+  /admin/taxonomies/tags/{id}:
+    put:
+      summary: Cập nhật thẻ / dụng cụ / cách nấu (AD08 — Administrator only)
+      operationId: updateTag
+      tags: [Taxonomies]
+      parameters:
+        - $ref: '#/components/parameters/TaxonomyIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpsertTagRequest'
+      responses:
+        '200':
+          description: Đã cập nhật thẻ.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxonomyItemDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/DuplicateTaxonomyName'
+
+  /admin/taxonomies/ingredients:
+    post:
+      summary: Tạo nguyên liệu chuẩn mới (AD08 — Administrator only)
+      operationId: createMasterIngredient
+      tags: [Taxonomies]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpsertIngredientRequest'
+      responses:
+        '201':
+          description: Đã tạo nguyên liệu chuẩn mới.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxonomyItemDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/DuplicateTaxonomyName'
+
+  /admin/taxonomies/ingredients/{id}:
+    put:
+      summary: Cập nhật nguyên liệu chuẩn, quầy và chất gây dị ứng (AD08 — Administrator only)
+      description: |
+        Nếu gỡ bỏ một chất gây dị ứng khỏi nguyên liệu đang hoạt động hoặc đổi trạng thái sang vô hiệu hóa,
+        hệ thống tự động ghi thông báo vào `dietary_notices` (`ALLERGEN_REMOVED` / `INGREDIENT_REMOVED`)
+        và đồng bộ `RecipeSearchIndexFacade.reindex(...)` khi đổi tên.
+      operationId: updateMasterIngredient
+      tags: [Taxonomies]
+      parameters:
+        - $ref: '#/components/parameters/TaxonomyIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpsertIngredientRequest'
+      responses:
+        '200':
+          description: Đã cập nhật nguyên liệu chuẩn.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxonomyItemDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/DuplicateTaxonomyName'
+
+  /admin/taxonomies/{taxonomyType}/{id}/status:
+    patch:
+      summary: Vô hiệu hóa hoặc kích hoạt lại mục danh mục (AD08 — Administrator only)
+      description: Đặt `is_active = false` hoặc `true`, ghi `audit_logs` (`TAXONOMY_DEACTIVATED` / `TAXONOMY_UPDATED`).
+      operationId: changeTaxonomyStatus
+      tags: [Taxonomies]
+      parameters:
+        - $ref: '#/components/parameters/TaxonomyTypePath'
+        - $ref: '#/components/parameters/TaxonomyIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaxonomyStatusRequest'
+      responses:
+        '200':
+          description: Đã cập nhật trạng thái hoạt động.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxonomyItemDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /admin/taxonomies/{taxonomyType}/{id}:
+    delete:
+      summary: Xóa cứng mục danh mục chưa từng được sử dụng (AD08 — Administrator only)
+      description: |
+        Nếu mục danh mục đang được tham chiếu bởi ít nhất 1 công thức (hoặc hồ sơ người dùng),
+        hệ thống từ chối xóa cứng với `422 TAXONOMY_IN_USE` (`"Không thể xóa vì đang được sử dụng bởi X công thức."`, Edge Case 6).
+      operationId: deleteUnusedTaxonomyItem
+      tags: [Taxonomies]
+      parameters:
+        - $ref: '#/components/parameters/TaxonomyTypePath'
+        - $ref: '#/components/parameters/TaxonomyIdPath'
+      responses:
+        '204':
+          description: Đã xóa mục chưa sử dụng.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  # ==========================================================================
+  # US5: Featured Recipe Curation (AD09 — @AdministratorOnly)
+  # ==========================================================================
+  /admin/featured-recipes:
+    get:
+      summary: Lấy danh sách công thức nổi bật đang ghim trên trang chủ (AD09)
+      description: Trả về tối đa 10 công thức theo `recipes.featured_position ASC`. Chỉ dành cho `ADMINISTRATOR`.
+      operationId: listFeaturedRecipesAdmin
+      tags: [Featured Recipes]
+      responses:
+        '200':
+          description: Danh sách công thức nổi bật.
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 10
+                items:
+                  $ref: '#/components/schemas/FeaturedRecipeAdminItemDto'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+    post:
+      summary: Ghim một công thức đã xuất bản lên trang chủ (AD09)
+      description: |
+        Gán `recipes.featured_position` (`1..10`) bằng native SQL **không tăng `recipes.version`**,
+        ghi `audit_logs` (`RECIPE_FEATURED`). Trả `422 FEATURED_LIMIT_EXCEEDED` nếu đã đủ 10 vị trí hoặc công thức chưa `PUBLISHED`,
+        `409` nếu vị trí đã có món khác chiếm giữ.
+      operationId: pinFeaturedRecipe
+      tags: [Featured Recipes]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PinFeaturedRecipeRequest'
+      responses:
+        '200':
+          description: Đã ghim công thức lên trang chủ.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FeaturedRecipeAdminItemDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  /admin/featured-recipes/candidates:
+    get:
+      summary: Tìm kiếm công thức PUBLISHED chưa ghim để chọn nổi bật (AD09)
+      operationId: searchFeaturedCandidates
+      tags: [Featured Recipes]
+      parameters:
+        - name: query
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 100
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 20
+            default: 10
+      responses:
+        '200':
+          description: Danh sách ứng viên công thức đã xuất bản chưa ghim.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CandidateRecipeDto'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /admin/featured-recipes/order:
+    put:
+      summary: Sắp xếp lại thứ tự các công thức nổi bật nguyên tử (AD09)
+      description: |
+        Đặt `featured_position = NULL` cho các dòng hiện hữu trước khi gán `1..N` trong cùng `@Transactional`
+        để tương thích với non-deferrable partial unique index `uq_recipes_featured`, không tăng `recipes.version`.
+      operationId: reorderFeaturedRecipes
+      tags: [Featured Recipes]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReorderFeaturedRecipesRequest'
+      responses:
+        '200':
+          description: Đã cập nhật thứ tự công thức nổi bật.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FeaturedRecipeAdminItemDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  /admin/featured-recipes/{recipeId}:
+    delete:
+      summary: Gỡ ghim công thức khỏi trang chủ (AD09)
+      description: Đặt `recipes.featured_position = NULL` không tăng `recipes.version`, ghi `audit_logs` (`RECIPE_FEATURED`).
+      operationId: unpinFeaturedRecipe
+      tags: [Featured Recipes]
+      parameters:
+        - $ref: '#/components/parameters/RecipeIdPath'
+      responses:
+        '204':
+          description: Đã gỡ ghim thành công.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    RecipeIdPath:
+      name: recipeId
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+    ReportIdPath:
+      name: reportId
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+    ProposalIdPath:
+      name: proposalId
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+    TaxonomyTypePath:
+      name: taxonomyType
+      in: path
+      required: true
+      schema:
+        type: string
+        enum: [categories, cuisines, tags, ingredients]
+    TaxonomyIdPath:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+
+  schemas:
+    UserRole:
+      type: string
+      enum: [MEMBER, CONTRIBUTOR, MODERATOR, ADMINISTRATOR]
+
+    AccountStatus:
+      type: string
+      enum: [ACTIVE, SUSPENDED, BANNED]
+
+    RejectionReasonCategory:
+      type: string
+      enum: [COPYRIGHT, INAPPROPRIATE, LOW_QUALITY, DUPLICATE, OTHER]
+
+    ReportTargetType:
+      type: string
+      enum: [RECIPE, REVIEW, COOKSNAP, USER]
+
+    ReportReason:
+      type: string
+      enum: [SPAM, OFFENSIVE, COPYRIGHT, UNSAFE, OTHER]
+
+    ReportResolutionType:
+      type: string
+      enum: [HIDE_CONTENT, DELETE_CONTENT, WARN_USER, SUSPEND_USER, DISMISS]
+
+    TaxonomyKind:
+      type: string
+      enum: [CATEGORY, CUISINE, TAG, INGREDIENT]
+
+    DashboardMetricsDto:
+      type: object
+      required:
+        - publishedRecipes
+        - publishedRecipesThisWeek
+        - pendingRecipes
+        - totalUsers
+        - newUsersThisWeek
+        - openReports
+        - activeUsers7d
+        - totalReviewsAndCooksnaps
+        - platformAverageRating
+        - proposedIngredients
+        - popularRecipes
+      properties:
+        publishedRecipes:
+          type: integer
+          format: int64
+        publishedRecipesThisWeek:
+          type: integer
+          format: int64
+        pendingRecipes:
+          type: integer
+          format: int64
+        oldestPendingSubmittedAt:
+          type: string
+          format: date-time
+          nullable: true
+        totalUsers:
+          type: integer
+          format: int64
+        newUsersThisWeek:
+          type: integer
+          format: int64
+        openReports:
+          type: integer
+          format: int64
+        activeUsers7d:
+          type: integer
+          format: int64
+        totalReviewsAndCooksnaps:
+          type: integer
+          format: int64
+        platformAverageRating:
+          type: number
+          format: double
+        proposedIngredients:
+          type: integer
+          format: int64
+        popularRecipes:
+          type: array
+          items:
+            $ref: '#/components/schemas/PopularRecipeRowDto'
+
+    PopularRecipeRowDto:
+      type: object
+      required: [recipeId, title, reviewCount, ratingAvg, viewCount]
+      properties:
+        recipeId:
+          type: integer
+          format: int64
+        title:
+          type: string
+        reviewCount:
+          type: integer
+        ratingAvg:
+          type: number
+          format: double
+        viewCount:
+          type: integer
+
+    AuditLogDto:
+      type: object
+      required: [id, actorDisplayName, action, createdAt]
+      properties:
+        id:
+          type: integer
+          format: int64
+        actorId:
+          type: integer
+          format: int64
+          nullable: true
+        actorDisplayName:
+          type: string
+          example: "Hệ thống"
+        action:
+          type: string
+        targetType:
+          type: string
+          nullable: true
+        targetId:
+          type: integer
+          format: int64
+          nullable: true
+        details:
+          type: object
+          additionalProperties: true
+          nullable: true
+        ipAddress:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+
+    AuditLogPageDto:
+      type: object
+      required: [content, page, size, hasNext]
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditLogDto'
+        page:
+          type: integer
+        size:
+          type: integer
+        hasNext:
+          type: boolean
+
+    ModerationQueueItemDto:
+      type: object
+      required: [id, title, authorDisplayName, cuisineName, categoryName, submittedAt, version, resubmitted, ownSubmission]
+      properties:
+        id:
+          type: integer
+          format: int64
+        title:
+          type: string
+        authorId:
+          type: integer
+          format: int64
+          nullable: true
+        authorDisplayName:
+          type: string
+        cuisineName:
+          type: string
+        categoryName:
+          type: string
+        coverImageUrl:
+          type: string
+          nullable: true
+        submittedAt:
+          type: string
+          format: date-time
+        version:
+          type: integer
+        pendingRevisionId:
+          type: integer
+          format: int64
+          nullable: true
+        pendingRevisionVersion:
+          type: integer
+          nullable: true
+        resubmitted:
+          type: boolean
+        ownSubmission:
+          type: boolean
+
+    ModerationQueuePageDto:
+      type: object
+      required: [items, totalElements, totalPages, page, size]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ModerationQueueItemDto'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        page:
+          type: integer
+        size:
+          type: integer
+
+    RecipeModerationDetailDto:
+      type: object
+      required: [id, title, authorDisplayName, ingredients, steps, tags, version, submittedAt, submissionCount, revisionDiffs, ownSubmission]
+      properties:
+        id:
+          type: integer
+          format: int64
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+        authorId:
+          type: integer
+          format: int64
+          nullable: true
+        authorDisplayName:
+          type: string
+        cuisineName:
+          type: string
+          nullable: true
+        categoryName:
+          type: string
+          nullable: true
+        difficulty:
+          type: string
+          nullable: true
+        prepTimeMinutes:
+          type: integer
+          nullable: true
+        cookTimeMinutes:
+          type: integer
+          nullable: true
+        servings:
+          type: integer
+          nullable: true
+        videoUrl:
+          type: string
+          nullable: true
+        coverImageUrl:
+          type: string
+          nullable: true
+        ingredients:
+          type: array
+          items:
+            type: object
+            required: [ingredientId, ingredientName, ingredientStatus, unitName, optional]
+            properties:
+              ingredientId:
+                type: integer
+                format: int64
+              ingredientName:
+                type: string
+              ingredientStatus:
+                type: string
+              groupName:
+                type: string
+                nullable: true
+              quantityText:
+                type: string
+                nullable: true
+              unitName:
+                type: string
+              note:
+                type: string
+                nullable: true
+              optional:
+                type: boolean
+        steps:
+          type: array
+          items:
+            type: object
+            required: [position, imageUrls]
+            properties:
+              position:
+                type: integer
+              title:
+                type: string
+                nullable: true
+              content:
+                type: string
+                nullable: true
+              timerSeconds:
+                type: integer
+                nullable: true
+              imageUrls:
+                type: array
+                items:
+                  type: string
+        tags:
+          type: array
+          items:
+            type: string
+        version:
+          type: integer
+        submittedAt:
+          type: string
+          format: date-time
+        submissionCount:
+          type: integer
+        previousModeratorMessage:
+          type: string
+          nullable: true
+        pendingRevisionId:
+          type: integer
+          format: int64
+          nullable: true
+        pendingRevisionVersion:
+          type: integer
+          nullable: true
+        revisionDiffs:
+          type: array
+          items:
+            type: object
+            required: [changeType, summary]
+            properties:
+              changeType:
+                type: string
+                enum: [ADD, MODIFY, REMOVE]
+              summary:
+                type: string
+        ownSubmission:
+          type: boolean
+
+    ApproveRecipeRequest:
+      type: object
+      required: [expectedVersion]
+      properties:
+        expectedVersion:
+          type: integer
+        revisionId:
+          type: integer
+          format: int64
+          nullable: true
+        expectedRevisionVersion:
+          type: integer
+          nullable: true
+
+    RejectRecipeRequest:
+      type: object
+      required: [expectedVersion, reasonCategory]
+      properties:
+        expectedVersion:
+          type: integer
+        revisionId:
+          type: integer
+          format: int64
+          nullable: true
+        expectedRevisionVersion:
+          type: integer
+          nullable: true
+        reasonCategory:
+          $ref: '#/components/schemas/RejectionReasonCategory'
+        notes:
+          type: string
+          maxLength: 950
+          nullable: true
+
+    RequestRevisionRequest:
+      type: object
+      required: [expectedVersion, message]
+      properties:
+        expectedVersion:
+          type: integer
+        revisionId:
+          type: integer
+          format: int64
+          nullable: true
+        expectedRevisionVersion:
+          type: integer
+          nullable: true
+        message:
+          type: string
+          minLength: 10
+          maxLength: 1000
+
+    BulkModerationRequest:
+      type: object
+      required: [items, action]
+      properties:
+        items:
+          type: array
+          minItems: 1
+          maxItems: 20
+          items:
+            type: object
+            required: [recipeId, expectedVersion]
+            properties:
+              recipeId:
+                type: integer
+                format: int64
+              expectedVersion:
+                type: integer
+        action:
+          type: string
+          enum: [APPROVE, REJECT]
+        reasonCategory:
+          $ref: '#/components/schemas/RejectionReasonCategory'
+        notes:
+          type: string
+          maxLength: 950
+          nullable: true
+
+    ModerationResultDto:
+      type: object
+      required: [recipeId, newStatus, newVersion, decidedAt]
+      properties:
+        recipeId:
+          type: integer
+          format: int64
+        newStatus:
+          type: string
+        newVersion:
+          type: integer
+        decidedAt:
+          type: string
+          format: date-time
+
+    BulkModerationResultDto:
+      type: object
+      required: [processedCount, results]
+      properties:
+        processedCount:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ModerationResultDto'
+
+    CreateReportRequest:
+      type: object
+      required: [reason]
+      properties:
+        reason:
+          $ref: '#/components/schemas/ReportReason'
+        details:
+          type: string
+          maxLength: 1000
+          nullable: true
+
+    ReportCreatedDto:
+      type: object
+      required: [reportId, targetType, targetId, status, createdAt]
+      properties:
+        reportId:
+          type: integer
+          format: int64
+        targetType:
+          $ref: '#/components/schemas/ReportTargetType'
+        targetId:
+          type: integer
+          format: int64
+        status:
+          type: string
+          enum: [OPEN]
+        createdAt:
+          type: string
+          format: date-time
+
+    ReportQueueItemDto:
+      type: object
+      required: [reportId, targetType, targetId, targetSnippet, reason, reporterDisplayName, createdAt, openReportCount, autoQuarantined]
+      properties:
+        reportId:
+          type: integer
+          format: int64
+        targetType:
+          $ref: '#/components/schemas/ReportTargetType'
+        targetId:
+          type: integer
+          format: int64
+        targetSnippet:
+          type: string
+        reason:
+          $ref: '#/components/schemas/ReportReason'
+        reporterDisplayName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        openReportCount:
+          type: integer
+          format: int64
+        autoQuarantined:
+          type: boolean
+
+    ReportQueuePageDto:
+      type: object
+      required: [items, totalElements, totalPages, page, size]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReportQueueItemDto'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        page:
+          type: integer
+        size:
+          type: integer
+
+    ReportDetailDto:
+      type: object
+      required: [reportId, targetType, targetId, status, reason, reporterDisplayName, createdAt, openReportCount, autoQuarantined, targetContext, subjectHistory]
+      properties:
+        reportId:
+          type: integer
+          format: int64
+        targetType:
+          $ref: '#/components/schemas/ReportTargetType'
+        targetId:
+          type: integer
+          format: int64
+        status:
+          type: string
+        reason:
+          $ref: '#/components/schemas/ReportReason'
+        reporterDetails:
+          type: string
+          nullable: true
+        reporterDisplayName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        openReportCount:
+          type: integer
+          format: int64
+        autoQuarantined:
+          type: boolean
+        targetContext:
+          type: object
+          required: [authorDisplayName, currentVisibility]
+          properties:
+            authorId:
+              type: integer
+              format: int64
+              nullable: true
+            authorDisplayName:
+              type: string
+            recipeId:
+              type: integer
+              format: int64
+              nullable: true
+            recipeTitle:
+              type: string
+              nullable: true
+            rating:
+              type: integer
+              nullable: true
+            contentText:
+              type: string
+              nullable: true
+            mediaUrl:
+              type: string
+              nullable: true
+            currentVisibility:
+              type: string
+        subjectHistory:
+          type: object
+          required: [warningCount, suspensionCount, openReportCount]
+          properties:
+            warningCount:
+              type: integer
+              format: int64
+            suspensionCount:
+              type: integer
+              format: int64
+            openReportCount:
+              type: integer
+              format: int64
+
+    ResolveReportRequest:
+      type: object
+      required: [action]
+      properties:
+        action:
+          $ref: '#/components/schemas/ReportResolutionType'
+        reason:
+          type: string
+          maxLength: 500
+          nullable: true
+        suspensionDays:
+          type: integer
+          minimum: 1
+          maximum: 30
+          nullable: true
+
+    ReportResolutionResultDto:
+      type: object
+      required: [reportId, targetType, targetId, reportStatus, batchResolvedCount, handledAt]
+      properties:
+        reportId:
+          type: integer
+          format: int64
+        targetType:
+          $ref: '#/components/schemas/ReportTargetType'
+        targetId:
+          type: integer
+          format: int64
+        reportStatus:
+          type: string
+          enum: [RESOLVED, DISMISSED]
+        batchResolvedCount:
+          type: integer
+        handledAt:
+          type: string
+          format: date-time
+
+    AdminUserListItemDto:
+      type: object
+      required: [id, displayName, maskedEmail, role, status, createdAt, publishedRecipeCount]
+      properties:
+        id:
+          type: integer
+          format: int64
+        displayName:
+          type: string
+        maskedEmail:
+          type: string
+          example: "n***@gmail.com"
+        role:
+          $ref: '#/components/schemas/UserRole'
+        status:
+          $ref: '#/components/schemas/AccountStatus'
+        activeSanctionEndsAt:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        publishedRecipeCount:
+          type: integer
+          format: int64
+
+    AdminUserPageDto:
+      type: object
+      required: [items, totalElements, totalPages, page, size]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminUserListItemDto'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        page:
+          type: integer
+        size:
+          type: integer
+
+    AdminUserDossierDto:
+      type: object
+      required: [id, displayName, maskedEmail, role, status, emailVerified, createdAt, publishedRecipeCount, reviewCount, openReportCount, warningCount, history]
+      properties:
+        id:
+          type: integer
+          format: int64
+        displayName:
+          type: string
+        maskedEmail:
+          type: string
+        role:
+          $ref: '#/components/schemas/UserRole'
+        status:
+          $ref: '#/components/schemas/AccountStatus'
+        emailVerified:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        publishedRecipeCount:
+          type: integer
+          format: int64
+        reviewCount:
+          type: integer
+          format: int64
+        openReportCount:
+          type: integer
+          format: int64
+        warningCount:
+          type: integer
+          format: int64
+        history:
+          type: array
+          items:
+            type: object
+            required: [entryType, kindOrAction, occurredAt]
+            properties:
+              entryType:
+                type: string
+                enum: [MODERATION_ACTION, SANCTION]
+              kindOrAction:
+                type: string
+              reason:
+                type: string
+                nullable: true
+              occurredAt:
+                type: string
+                format: date-time
+              endsAt:
+                type: string
+                format: date-time
+                nullable: true
+              liftedAt:
+                type: string
+                format: date-time
+                nullable: true
+              liftReason:
+                type: string
+                nullable: true
+
+    TaxonomyLookupsDto:
+      type: object
+      required: [allergens, aisleCategories]
+      properties:
+        allergens:
+          type: array
+          items:
+            $ref: '#/components/schemas/AllergenChipDto'
+        aisleCategories:
+          type: array
+          items:
+            type: object
+            required: [id, code, nameVi]
+            properties:
+              id:
+                type: integer
+                format: int64
+              code:
+                type: string
+              nameVi:
+                type: string
+
+    AllergenChipDto:
+      type: object
+      required: [id, code, nameVi]
+      properties:
+        id:
+          type: integer
+          format: int64
+        code:
+          type: string
+        nameVi:
+          type: string
+
+    TaxonomyItemDto:
+      type: object
+      required: [id, taxonomyKind, name, allergens, publishedRecipeCount, totalReferenceCount, active, position, updatedAt]
+      properties:
+        id:
+          type: integer
+          format: int64
+        taxonomyKind:
+          $ref: '#/components/schemas/TaxonomyKind'
+        name:
+          type: string
+        slug:
+          type: string
+          nullable: true
+        subKind:
+          type: string
+          nullable: true
+        aisleCategoryId:
+          type: integer
+          format: int64
+          nullable: true
+        aisleCategoryName:
+          type: string
+          nullable: true
+        allergens:
+          type: array
+          items:
+            $ref: '#/components/schemas/AllergenChipDto'
+        publishedRecipeCount:
+          type: integer
+          format: int64
+        totalReferenceCount:
+          type: integer
+          format: int64
+        active:
+          type: boolean
+        position:
+          type: integer
+        updatedAt:
+          type: string
+          format: date-time
+
+    TaxonomyPageDto:
+      type: object
+      required: [items, totalElements, totalPages, page, size]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/TaxonomyItemDto'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        page:
+          type: integer
+        size:
+          type: integer
+
+    UpsertCategoryOrCuisineRequest:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 60
+        position:
+          type: integer
+          minimum: 0
+          maximum: 32767
+          default: 0
+        active:
+          type: boolean
+          default: true
+
+    UpsertTagRequest:
+      type: object
+      required: [name, kind]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 60
+        kind:
+          type: string
+          enum: [TAG, EQUIPMENT, METHOD]
+        position:
+          type: integer
+          minimum: 0
+          maximum: 32767
+          default: 0
+        active:
+          type: boolean
+          default: true
+
+    UpsertIngredientRequest:
+      type: object
+      required: [name, kind]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        kind:
+          type: string
+          enum: [MEAT, SEAFOOD, EGG, DAIRY, HONEY, PLANT, OTHER]
+        aisleCategoryId:
+          type: integer
+          format: int64
+          nullable: true
+        allergenIds:
+          type: array
+          items:
+            type: integer
+            format: int64
+        active:
+          type: boolean
+          default: true
+
+    TaxonomyStatusRequest:
+      type: object
+      required: [active]
+      properties:
+        active:
+          type: boolean
+
+    IngredientProposalItemDto:
+      type: object
+      required: [id, proposedName, recipes, proposerDisplayName, createdAt]
+      properties:
+        id:
+          type: integer
+          format: int64
+        proposedName:
+          type: string
+        nearestMatch:
+          type: object
+          nullable: true
+          required: [id, name, similarity]
+          properties:
+            id:
+              type: integer
+              format: int64
+            name:
+              type: string
+            similarity:
+              type: number
+              format: double
+        recipes:
+          type: array
+          items:
+            type: object
+            required: [id, title, status]
+            properties:
+              id:
+                type: integer
+                format: int64
+              title:
+                type: string
+              status:
+                type: string
+        proposerId:
+          type: integer
+          format: int64
+          nullable: true
+        proposerDisplayName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    IngredientProposalPageDto:
+      type: object
+      required: [items, totalElements, totalPages, page, size]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/IngredientProposalItemDto'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        page:
+          type: integer
+        size:
+          type: integer
+
+    ApproveIngredientProposalRequest:
+      type: object
+      required: [kind]
+      properties:
+        canonicalName:
+          type: string
+          maxLength: 100
+          nullable: true
+        kind:
+          type: string
+          enum: [MEAT, SEAFOOD, EGG, DAIRY, HONEY, PLANT, OTHER]
+        aisleCategoryId:
+          type: integer
+          format: int64
+          nullable: true
+        allergenIds:
+          type: array
+          items:
+            type: integer
+            format: int64
+
+    MergeIngredientProposalRequest:
+      type: object
+      required: [targetIngredientId]
+      properties:
+        targetIngredientId:
+          type: integer
+          format: int64
+
+    RejectIngredientProposalRequest:
+      type: object
+      required: [reason]
+      properties:
+        reason:
+          type: string
+          minLength: 5
+          maxLength: 500
+
+    FeaturedRecipeAdminItemDto:
+      type: object
+      required: [recipeId, position, title, authorDisplayName, ratingAvg, reviewCount, publishedAt]
+      properties:
+        recipeId:
+          type: integer
+          format: int64
+        position:
+          type: integer
+          minimum: 1
+          maximum: 10
+        title:
+          type: string
+        authorDisplayName:
+          type: string
+        coverImageUrl:
+          type: string
+          nullable: true
+        ratingAvg:
+          type: number
+          format: double
+        reviewCount:
+          type: integer
+        publishedAt:
+          type: string
+          format: date-time
+
+    CandidateRecipeDto:
+      type: object
+      required: [recipeId, title, authorDisplayName, ratingAvg, reviewCount, publishedAt]
+      properties:
+        recipeId:
+          type: integer
+          format: int64
+        title:
+          type: string
+        authorDisplayName:
+          type: string
+        ratingAvg:
+          type: number
+          format: double
+        reviewCount:
+          type: integer
+        publishedAt:
+          type: string
+          format: date-time
+
+    PinFeaturedRecipeRequest:
+      type: object
+      required: [recipeId, position]
+      properties:
+        recipeId:
+          type: integer
+          format: int64
+        position:
+          type: integer
+          minimum: 1
+          maximum: 10
+
+    ReorderFeaturedRecipesRequest:
+      type: object
+      required: [orderedRecipeIds]
+      properties:
+        orderedRecipeIds:
+          type: array
+          minItems: 1
+          maxItems: 10
+          items:
+            type: integer
+            format: int64
+
+    ProblemDetail:
+      type: object
+      required: [status]
+      properties:
+        type:
+          type: string
+          format: uri
+          example: "https://wikicook.com/errors/concurrent-moderation-conflict"
+        title:
+          type: string
+          example: "Conflict"
+        status:
+          type: integer
+          example: 409
+        detail:
+          type: string
+          example: "Nội dung này đã được xử lý bởi Moderator khác. Vui lòng làm mới danh sách."
+        instance:
+          type: string
+          example: "/api/v1/admin/moderation/recipes/105/approve"
+        code:
+          type: string
+          example: "MODERATION_CONFLICT"
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              code:
+                type: string
+
+  responses:
+    BadRequest:
+      description: Dữ liệu đầu vào không hợp lệ (HTTP 400).
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+    Unauthorized:
+      description: Chưa đăng nhập hoặc phiên hết hạn (HTTP 401 UNAUTHENTICATED).
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+    Forbidden:
+      description: Không đủ quyền hạn truy cập (HTTP 403 ACCESS_DENIED / STAFF_REPORT_RESTRICTED).
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+    SelfModerationForbidden:
+      description: Kiểm duyệt viên không được tự duyệt bài của chính mình (HTTP 403 SELF_MODERATION_FORBIDDEN).
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+    NotFound:
+      description: Không tìm thấy tài nguyên yêu cầu (HTTP 404 RESOURCE_NOT_FOUND).
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+    Conflict:
+      description: Xung đột trạng thái hoặc trùng lặp bản ghi (HTTP 409).
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+    ModerationConflict:
+      description: Nội dung đã được xử lý đồng thời bởi Moderator khác (HTTP 409 MODERATION_CONFLICT).
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+    DuplicateTaxonomyName:
+      description: Tên mục phân loại hoặc nguyên liệu đã tồn tại (HTTP 409 DUPLICATE_TAXONOMY_NAME).
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+    UnprocessableEntity:
+      description: Vi phạm quy tắc nghiệp vụ chuyển trạng thái, giới hạn 10 món nổi bật, hoặc xóa danh mục đang dùng (HTTP 422).
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
