@@ -163,7 +163,9 @@ curl -i -X PUT "$BASE/admin/featured-recipes/order" \
 # 1. Dashboard KPIs & Popular Recipes with viewCount (Moderator or Administrator) -> 200 OK
 curl -s "$BASE/admin/dashboard" -H "Authorization: Bearer $TOKEN_MOD"
 
-# 2. Filtered read-only audit trail (Administrator only; Moderator receives 403)
+# 2. Filtered read-only audit trail (0% PII on AuditLogDto) & separate actor name lookup (Administrator only)
 curl -s "$BASE/admin/audit-logs?action=RECIPE_APPROVED&targetType=RECIPE&page=0&size=20" \
+  -H "Authorization: Bearer $TOKEN_ADMIN"
+curl -s "$BASE/admin/users/actors?ids=1,12,88" \
   -H "Authorization: Bearer $TOKEN_ADMIN"
 ```

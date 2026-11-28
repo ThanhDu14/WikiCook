@@ -66,12 +66,13 @@ This document records all Phase 0 & Phase 1 technical research decisions for the
      - `AuditService.rejectPersonalData` recursively rejects keys `email` and `displayName` at any depth. All `100` audit payloads store **0% PII** (only IDs, status transitions, enum codes, positions, counts, and moderation notes/reasons).
      - Automated system actions (e.g., auto-quarantine at 10 reports) pass `actorId = null` (never `0`).
      - `ROLE_CHANGED` continues to use `010`'s existing JSON keys `{"from": "MEMBER", "to": "CONTRIBUTOR"}` written by `AccountAdminService.changeRole`.
-  3. **Extending `AuditLogController` (`GET /api/v1/admin/audit-logs`) for `AD10-AuditLog`**:
-     - Instead of creating a duplicate controller in `admin`, `AuditLogController` and `AuditService` in `com.wikicook.auth` are extended with optional query parameters `actorId` (`Long`) and `targetType` (`String`) alongside existing `action`, `targetId`, `from`, `to`, `page`, `size`.
-     - `AuditService.search` performs a read-only `LEFT JOIN users u ON u.id = a.actor_id` so `AuditLogDto` includes `actorDisplayName`:
-       * `actor_id IS NULL` → `"Hệ thống"`
-       * `actor_id IS NOT NULL` and `u.id IS NULL` (account erased via `011` GDPR deletion) → `"Người dùng đã xóa"`
-       * Otherwise → `u.display_name`.
+  3. **Extending `AuditLogController` (`GET /api/v1/admin/audit-logs`) & Decoupled Actor Lookup for `AD10-AuditLog`**:
+     - Instead of creating a duplicate controller in `admin`, `AuditLogController` and `AuditService.Filter` in `com.wikicook.auth` are extended **only** with optional query parameters `actorId` (`Long`) and `targetType` (`String`, max 30 chars) alongside existing `action`, `targetId`, `from`, `to`, `page`, `size`.
+     - **Preserving `010 NFR-009` (`AuditLogIT`)**: `com.wikicook.auth.dto.AuditLogDto` keeps 100% of its existing fields unchanged (`0% PII` — zero `displayName` or `email` anywhere on `/api/v1/admin/audit-logs` responses), guaranteeing zero regression on `AuditLogIT#entriesSurviveDeletionOfTheAccountAnonymized` and `AuditLogIT#signInEntriesHoldNoPersonalData`.
+     - Actor display name resolution for `AD10-AuditLog` is decoupled into a dedicated batch lookup endpoint `GET /api/v1/admin/users/actors?ids=...` (`@AdministratorOnly`, returning `Map<Long, String>` of `userId -> displayName` for existing accounts in `users`) on `AdminUserController` (`com.wikicook.admin`):
+       * On `AD10` UI, `actorId == null` renders `"Hệ thống"`;
+       * `actorId` present in the returned map renders the mapped `displayName`;
+       * `actorId != null` absent from the map (account erased via `011` GDPR deletion) renders `"Người dùng đã xóa"`.
 - **Rationale**: Resolves `[OQ-100-02]`, preserves C4 Level 3 single ownership of `audit_logs` in `auth`, and satisfies FR-014, FR-015, FR-019, NFR-002, NFR-004, SC-003.
 - **Alternatives considered**:
   - Creating `AdminAuditLogController` at `/api/v1/admin/audit` alongside `/api/v1/admin/audit-logs`: Rejected to eliminate duplicate routes and entity mappings.

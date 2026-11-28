@@ -374,12 +374,13 @@ All REST payloads use immutable Java 21 Records with Jakarta Bean Validation (`@
 - `ResolveReportRequest(@NotNull ReportResolutionType action, @Size(max = 500) String reason, @Min(1) @Max(30) Integer suspensionDays)`
 - `ReportResolutionResultDto(long reportId, ReportTargetType targetType, long targetId, String reportStatus, int batchResolvedCount, Instant handledAt)`
 
-### 4.3. User Governance Read Model (`US3` — `AD07`)
+### 4.3. User Governance Read Model & Audit Actor Lookup (`US3` & `US6` — `AD07`, `AD10`)
 *(Mutations reuse `010`'s `ChangeRoleRequest`, `SuspendRequest`, `BanRequest`, `ReinstateRequest`, `AccountAdminDto`)*
 - `AdminUserListItemDto(long id, String displayName, String maskedEmail, String role, String status, Instant activeSanctionEndsAt, Instant createdAt, long publishedRecipeCount)`
 - `AdminUserPageDto(List<AdminUserListItemDto> items, long totalElements, int totalPages, int page, int size)`
 - `AdminUserDossierDto(long id, String displayName, String maskedEmail, String role, String status, boolean emailVerified, Instant createdAt, long publishedRecipeCount, long reviewCount, long openReportCount, long warningCount, List<InfractionHistoryItemDto> history)`
   * `InfractionHistoryItemDto(String entryType, String kindOrAction, String reason, Instant occurredAt, Instant endsAt, Instant liftedAt, String liftReason)`
+- `GET /api/v1/admin/users/actors?ids=...` (`@AdministratorOnly`): returns `Map<Long, String>` (`userId -> displayName` for existing rows in `users`, up to 100 IDs) so `AD10-AuditLog` resolves actor names client-side without embedding PII into `AuditLogDto`.
 
 ### 4.4. Taxonomy CRUD & Ingredient Proposals (`US4` & `AD11` — `AD08`, `AD11`)
 - `TaxonomyItemDto(long id, TaxonomyKind taxonomyKind, String name, String slug, String subKind, Long aisleCategoryId, String aisleCategoryName, List<AllergenChipDto> allergens, long publishedRecipeCount, long totalReferenceCount, boolean active, int position, Instant updatedAt)`
@@ -402,15 +403,14 @@ All REST payloads use immutable Java 21 Records with Jakarta Bean Validation (`@
 - `PinFeaturedRecipeRequest(@NotNull Long recipeId, @NotNull @Min(1) @Max(10) Integer position)`
 - `ReorderFeaturedRecipesRequest(@NotEmpty @Size(max = 10) List<@NotNull Long> orderedRecipeIds)`
 
-### 4.6. Dashboard Metrics & Extended Audit Log (`US6` — `AD01`, `AD10`)
+### 4.6. Dashboard Metrics & PII-Free Audit Log Contract (`US6` — `AD01`, `AD10`)
 - `DashboardMetricsDto(long publishedRecipes, long publishedRecipesThisWeek, long pendingRecipes, Instant oldestPendingSubmittedAt, long totalUsers, long newUsersThisWeek, long openReports, long activeUsers7d, long totalReviewsAndCooksnaps, BigDecimal platformAverageRating, long proposedIngredients, List<PopularRecipeRowDto> popularRecipes)`
   * `PopularRecipeRowDto(long recipeId, String title, int reviewCount, BigDecimal ratingAvg, int viewCount)`
-- Extended `com.wikicook.auth.dto.AuditLogDto`:
+- Unchanged `com.wikicook.auth.dto.AuditLogDto` (100% preserved for `010 NFR-009` — 0% PII on `/api/v1/admin/audit-logs`):
   ```java
   public record AuditLogDto(
       long id,
       Long actorId,
-      String actorDisplayName, // "Hệ thống" | "Người dùng đã xóa" | users.display_name
       String action,
       String targetType,
       Long targetId,
@@ -421,6 +421,8 @@ All REST payloads use immutable Java 21 Records with Jakarta Bean Validation (`@
       public record Page(List<AuditLogDto> content, int page, int size, boolean hasNext) {}
   }
   ```
+  * `AuditService.Filter(Long actorId, String action, String targetType, Long targetId, Instant from, Instant to)` adds optional `actorId` and `targetType` filter predicates.
+  * `AD10` resolves actor display labels via `GET /api/v1/admin/users/actors?ids=...` (`Map<Long, String>`): `actorId == null` → `"Hệ thống"`, found in map → mapped `displayName`, absent from map → `"Người dùng đã xóa"`.
 
 ### 4.7. RFC 7807 Error Codes (`com.wikicook.admin.controller.AdminExceptionHandler`)
 
@@ -559,7 +561,6 @@ export interface FeaturedRecipeAdminItem {
 export interface AuditLogEntry {
   id: number;
   actorId: number | null;
-  actorDisplayName: string;
   action: string;
   targetType: string | null;
   targetId: number | null;
@@ -567,4 +568,6 @@ export interface AuditLogEntry {
   ipAddress: string | null;
   createdAt: string;
 }
+
+export type ActorDisplayNameMap = Record<string, string>;
 ```

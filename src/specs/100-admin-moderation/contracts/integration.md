@@ -62,17 +62,15 @@ flowchart LR
    - `com.wikicook.admin.listener.AdminAccountBanListener` handles it synchronously (`@EventListener`, same transaction):
      * Transitions all `PUBLISHED` recipes of `userId` to `ARCHIVED` (`archived_at = now()`, `featured_position = NULL`), writes `recipe_status_history`, and publishes `RecipeArchivedEvent(recipeId)` (which cleans embeddings after commit).
      * Transitions all `PENDING` recipes and `PENDING` `recipe_revisions` of `userId` to `REJECTED`, writing `recipe_status_history` with non-null `message`.
-2. **Audit Log Filtering & Actor Name Resolution (`AuditLogController` / `AuditService`)**:
+2. **Audit Log Filtering (`AuditLogController` / `AuditService` — Preserving `010 NFR-009`)**:
    - `GET /api/v1/admin/audit-logs` (`@AdministratorOnly`) adds optional query params `actorId` (`Long`) and `targetType` (`String`, max 30 chars) alongside existing `action`, `targetId`, `from`, `to`, `page`, `size`.
-   - `AuditService.search` performs `LEFT JOIN users u ON u.id = a.actor_id` to populate `AuditLogDto.actorDisplayName`:
-     * `actor_id IS NULL` → `"Hệ thống"`
-     * `actor_id IS NOT NULL` and `u.id IS NULL` → `"Người dùng đã xóa"` (`[OQ-100-02]`)
-     * Otherwise → `u.display_name`.
+   - `com.wikicook.auth.dto.AuditLogDto` keeps 100% of its existing fields unchanged (`0% PII` — zero `displayName` or `email` on `/api/v1/admin/audit-logs` payloads, preserving `AuditLogIT` lines 208 & 225).
 3. **Cross-Module `AuthException` Translation (`SecurityExceptionAdvice`)**:
    - Moving/sharing `@ExceptionHandler(AuthException.class)` into the global `SecurityExceptionAdvice` (inside `com.wikicook.auth.controller`) ensures that when `AdminReportController` delegates a suspension to `AccountAdminFacade.suspend(...)`, any `AuthException` (`SELF_ACTION_FORBIDDEN`, `ACCESS_DENIED`, `SUSPENSION_LIMIT_EXCEEDED`, `ACCOUNT_NOT_ACTIVE`) renders as `010`'s exact RFC 7807 `ProblemDetail` without `com.wikicook.admin` importing `com.wikicook.auth.service`.
-4. **User Governance Read Endpoints Owned by `com.wikicook.admin` (`AD07`)**:
+4. **User Governance & Audit Actor Lookup Endpoints Owned by `com.wikicook.admin` (`AD07` & `AD10`)**:
    - `GET /api/v1/admin/users` (`@ModeratorOnly`): paginated user search with masked email (`n***@gmail.com`).
    - `GET /api/v1/admin/users/{id}/dossier` (`@ModeratorOnly`): violation & sanction dossier for `AD07` right-hand panel.
+   - `GET /api/v1/admin/users/actors?ids=...` (`@AdministratorOnly`): batch actor display-name lookup returning `Map<Long, String>` (`userId -> displayName` for existing accounts in `users`, up to 100 IDs) for `AD10-AuditLog` (`actorId == null` renders `"Hệ thống"`, IDs found in map render `displayName`, and IDs absent from `users` render `"Người dùng đã xóa"` per `[OQ-100-02]`).
 
 ---
 

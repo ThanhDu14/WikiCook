@@ -18,7 +18,7 @@ The **100-admin-moderation** module delivers WikiCook's centralized content mode
 4. **User Governance & Ban Cascade (`US3` — `AD07`)**: Masked-email (`n***@gmail.com`) user search and infraction dossier for `@ModeratorOnly`, reusing `010`'s `AccountAdminController` for role changes, suspensions (`<= 30` days), permanent bans, and reinstatements, augmented with synchronous `AccountBannedEvent` handling to archive `PUBLISHED` recipes and reject `PENDING` submissions of permanently banned users.
 5. **Master Taxonomy CRUD (`US4` — `AD08`)**: `@AdministratorOnly` management across Categories, Cuisines, Tags (`TAG`/`EQUIPMENT`/`METHOD`), and Master Ingredients (`ingredients.is_active`), enforcing `422 TAXONOMY_IN_USE` against hard-deleting referenced items, `409 DUPLICATE_TAXONOMY_NAME`, and `dietary_notices` (`INGREDIENT_REMOVED`, `ALLERGEN_REMOVED`).
 6. **Featured Recipe Curation (`US5` — `AD09`)**: `@AdministratorOnly` pin, unpin, and atomic two-step (`NULL`-then-assign) reordering of up to 10 `PUBLISHED` recipes via `recipes.featured_position` (`1..10`) compatible with non-deferrable `uq_recipes_featured` and never incrementing `recipes.version`.
-7. **Platform Metrics Dashboard & Append-Only Audit Viewer (`US6` — `AD01`, `AD10` + `090` Slot)**: 8 KPI cards and popular recipes table (`recipes.view_count` added in `V503`), extended `@AdministratorOnly` `/api/v1/admin/audit-logs` filtering (`actorId`, `targetType`) with GDPR-safe `actorDisplayName` (`"Hệ thống"` / `"Người dùng đã xóa"`), and `adminSlotRegistry.ts` for Spec `090`'s `/admin/nutrition` screen.
+7. **Platform Metrics Dashboard & Append-Only Audit Viewer (`US6` — `AD01`, `AD10` + `090` Slot)**: 8 KPI cards and popular recipes table (`recipes.view_count` added in `V503`), extended `@AdministratorOnly` `/api/v1/admin/audit-logs` filtering (`actorId`, `targetType`) keeping `AuditLogDto` 100% unchanged (`0% PII` per `010 NFR-009`), decoupled actor name lookup via `GET /api/v1/admin/users/actors?ids=...` (`@AdministratorOnly`, rendering `"Hệ thống"` / `"Người dùng đã xóa"` on `AD10`), and `adminSlotRegistry.ts` for Spec `090`'s `/admin/nutrition` screen.
 
 ---
 
@@ -52,7 +52,7 @@ The **100-admin-moderation** module delivers WikiCook's centralized content mode
 - Zero modifications to `V001`–`V501` and zero modifications to `com.wikicook.recipe.domain.Recipe`.
 - Never increment `recipes.version` during rating recalculation or `featured_position` pin/unpin/reorder.
 
-**Scale/Scope**: 11 prototype screens (`AD01`–`AD11`) + 1 sidebar extension slot (`090`), 36 OpenAPI operations (plus 5 reused `010` user endpoints and 2 existing `070` report endpoints), 6 User Stories (`US1`–`US6`).
+**Scale/Scope**: 11 prototype screens (`AD01`–`AD11`) + 1 sidebar extension slot (`090`), 37 OpenAPI operations (plus 5 reused `010` user endpoints and 2 existing `070` report endpoints), 6 User Stories (`US1`–`US6`).
 
 ---
 
@@ -88,7 +88,7 @@ specs/100-admin-moderation/
 │   └── requirements.md         # Specification quality checklist
 └── contracts/
     ├── integration.md          # C4 Level 3 Java facades, events & SPA slot contracts
-    └── openapi.yaml            # OpenAPI 3.0.3 REST contract (36 operations)
+    └── openapi.yaml            # OpenAPI 3.0.3 REST contract (37 operations)
 ```
 
 ### Source Code Layout (`src/`)
@@ -108,12 +108,11 @@ src/
 │           │   │   └── RecipeArchivedEvent.java
 │           │   ├── auth/
 │           │   │   ├── api/AccountBannedEvent.java
-│           │   │   ├── controller/AuditLogController.java              # Add actorId & targetType filter params
+│           │   │   ├── controller/AuditLogController.java              # Add actorId & targetType filter params (AuditLogDto unchanged)
 │           │   │   ├── controller/SecurityExceptionAdvice.java         # Handle AuthException across modules
-│           │   │   ├── dto/AuditLogDto.java                            # Add actorDisplayName field
 │           │   │   └── service/
 │           │   │       ├── AccountAdminService.java                    # Publish AccountBannedEvent in ban()
-│           │   │       └── AuditService.java                           # Filter actorId/targetType & resolve actorDisplayName
+│           │   │       └── AuditService.java                           # Filter actorId/targetType (0% PII on AuditLogDto)
 │           │   ├── review/
 │           │   │   ├── api/CommunityModerationFacade.java
 │           │   │   ├── controller/ReviewReportController.java          # Add POST /recipes/{id}/reports & /users/{id}/reports
@@ -273,7 +272,7 @@ src/
 5. **Phase 5 — `US3` User Governance Read-Model & Ban Cascade (`AD07`, P2)**: TDD unit + Testcontainers ITs first, then `AccountAdminService.ban()` `AccountBannedEvent` publication, `AdminAccountBanListener`, `AdminUserQueryRepository`, `AdminUserQueryService`, and `AdminUserController`.
 6. **Phase 6 — `US4` Master Taxonomy Management (`AD08`, P2)**: TDD unit + Testcontainers ITs first, then `AdminTaxonomyRepository`, `AdminTaxonomyService` (with `dietary_notices` hooks and FTS reindexing), and `AdminTaxonomyController`.
 7. **Phase 7 — `US5` Featured Recipe Curation (`AD09`, P2)**: TDD unit + Testcontainers ITs first, then `AdminFeaturedRecipeRepository`, `FeaturedRecipeCurationService` (`NULL`-then-assign reorder without version bump), and `AdminFeaturedRecipeController`.
-8. **Phase 8 — `US6` Analytics Dashboard & Extended Audit Trail (`AD01`, `AD10`, P3)**: TDD unit + Testcontainers ITs first, then `AuditService`/`AuditLogController` extensions (`actorId`, `targetType`, `actorDisplayName`), `AdminDashboardRepository`, `AdminDashboardService`, and `AdminDashboardController`.
+8. **Phase 8 — `US6` Analytics Dashboard & Audit Trail (`AD01`, `AD10`, P3)**: TDD unit + Testcontainers ITs first, then `AuditService`/`AuditLogController` filter extensions (`actorId`, `targetType` while preserving `AuditLogDto` 100% unchanged), `GET /api/v1/admin/users/actors?ids=...` (`@AdministratorOnly`) actor lookup, `AdminDashboardRepository`, `AdminDashboardService`, and `AdminDashboardController`.
 9. **Phase 9 — Frontend Admin SPA (`AD01`–`AD11` + `090` Slot) & Vitest Suite**: TDD Vitest component/flow suites first, then `strings.vi.ts`, `types.ts`, `adminApi.ts`, `adminSlotRegistry.ts`, `AdminLayout.tsx`, all 11 screens, `AppLayout.tsx` `"Quản trị"` link, and `routes.tsx` guards.
 10. **Phase 10 — Full Quality Gate Verification & Mirror Sync**: Run `mvn verify` (Surefire + Failsafe Testcontainers + JaCoCo $\ge 70\%$), `npm run lint`, `npm test`, `npm run build`, and verify 0-diff sync with `src/specs/100-admin-moderation/`.
 
@@ -311,11 +310,11 @@ Key architectural trade-offs documented for reviewer clarity:
 | **FR-012** | Taxonomy CRUD + `is_active = false` deactivation (`422` delete guard) | `AdminTaxonomyService`, `AdminTaxonomyPage.tsx` | `AdminTaxonomyServiceTest`, `AdminTaxonomyControllerIT`, `AdminTaxonomyAndFeatured.test.tsx` |
 | **FR-013** | Featured curation `1..10` via `recipes.featured_position` | `FeaturedRecipeCurationService`, `AdminFeaturedPage.tsx` | `FeaturedRecipeCurationServiceTest`, `AdminFeaturedRecipeControllerIT` |
 | **FR-014** | 100% actions logged in append-only `audit_logs` (`actorId = null` for system) | `AuditWriter` (`AuditService`), `ReviewReportService` | `AdminMigrationAndImmutabilityIT`, all `*ControllerIT` |
-| **FR-015** | Admin-only searchable/filterable audit log viewer (`AD10`) | `AuditLogController`, `AuditService`, `AdminAuditLogsPage.tsx` | `AdminDashboardAndAuditIT`, `AdminDashboardAndAudit.test.tsx` |
+| **FR-015** | Admin-only searchable/filterable audit log viewer (`AD10`) | `AuditLogController`, `AuditService`, `AdminUserController#lookupActors`, `AdminAuditLogsPage.tsx` | `AuditLogIT`, `AdminDashboardAndAuditIT`, `AdminDashboardAndAudit.test.tsx` |
 | **FR-016** | Real-time KPI dashboard + popular recipes (`view_count`) (`AD01`) | `AdminDashboardService`, `AdminDashboardPage.tsx` | `AdminDashboardServiceTest`, `AdminDashboardAndAuditIT` |
 | **FR-017** | Recipe status transition guard (`422` on invalid state) | `RecipeModerationService` | `RecipeModerationServiceTest`, `AdminModerationControllerIT` |
 | **FR-018** | Non-blocking `RecipePublishedEvent` on `AI_TASK_EXECUTOR` | `RecipeModerationService`, `RecipeEmbeddingEventListener` | `RecipeEmbeddingEventListenerTest`, `AdminModerationControllerIT` |
-| **FR-019** | Forensic `audit_logs` retention + 0% PII + `"Người dùng đã xóa"` | `AuditService`, `V102` trigger | `AdminMigrationAndImmutabilityIT`, `AdminDashboardAndAuditIT` |
+| **FR-019** | Forensic `audit_logs` retention + 0% PII + `"Người dùng đã xóa"` | `AuditService` (`AuditLogDto` unchanged), `AdminUserController#lookupActors`, `V102` trigger | `AuditLogIT`, `AdminMigrationAndImmutabilityIT`, `AdminDashboardAndAuditIT` |
 | **FR-020** | Auto-quarantined (`>= 10`) priority & restore rating sync (`UC-070-08`) | `ReviewReportService`, `CommunityModerationService`, `ReportModerationService` | `CommunityModerationServiceTest`, `AdminReportControllerIT` |
 | **060 FR-007 / AD11** | Proposed ingredient Approve / Merge (`dietary_notices`) / Reject | `IngredientProposalService`, `IngredientProposalsPage.tsx` | `IngredientProposalServiceTest`, `AdminIngredientProposalControllerIT`, `ReportsAndProposals.test.tsx` |
 | **SC-001..SC-006** | Latency $< 800\text{ms}$, batch $\le 20$, 100% audit, RBAC & OCC `409` | Indexed SQL (`V503`), `@ModeratorOnly` / `@AdministratorOnly` | Full `*IT.java` & Vitest suites |
