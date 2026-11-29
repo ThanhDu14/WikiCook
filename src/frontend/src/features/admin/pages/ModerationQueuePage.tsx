@@ -2,19 +2,13 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Banner } from '@/shared/ui/Banner';
 import { adminApi } from '../api/adminApi';
+import { RejectOrRevisionDialog, type RejectOrRevisionPayload } from '../components/RejectOrRevisionDialog';
 import { emitBadgesRefresh, formatRelativeAge, getErrorMessage, isConflictError } from '../lib/adminFormat';
 import { strings } from '../strings.vi';
-import type { ModerationQueueItemDto, ModerationQueuePageDto, RejectionReasonCategory } from '../types';
+import type { ModerationQueueItemDto, ModerationQueuePageDto } from '../types';
 
 const PAGE_SIZE = 20;
 const MAX_BULK_ITEMS = 20;
-const REJECTION_CATEGORIES: RejectionReasonCategory[] = [
-  'LOW_QUALITY',
-  'INAPPROPRIATE',
-  'COPYRIGHT',
-  'DUPLICATE',
-  'OTHER',
-];
 
 export function ModerationQueuePage() {
   const [page, setPage] = useState(0);
@@ -27,8 +21,6 @@ export function ModerationQueuePage() {
   const [busy, setBusy] = useState(false);
 
   const [bulkMode, setBulkMode] = useState<'APPROVE' | 'REJECT' | null>(null);
-  const [reasonCategory, setReasonCategory] = useState<RejectionReasonCategory>('LOW_QUALITY');
-  const [notes, setNotes] = useState('');
 
   const loadQueue = useCallback(async (targetPage: number) => {
     setLoading(true);
@@ -63,7 +55,7 @@ export function ModerationQueuePage() {
 
   const selectedItems = (data?.items ?? []).filter((item) => selectedIds.has(item.id));
 
-  const executeBulk = async () => {
+  const executeBulk = async (rejectPayload?: RejectOrRevisionPayload) => {
     if (!bulkMode || selectedItems.length === 0) return;
     setBusy(true);
     setError(null);
@@ -73,11 +65,10 @@ export function ModerationQueuePage() {
       const result = await adminApi.bulkModerateRecipes({
         items: selectedItems.map((item) => ({ recipeId: item.id, expectedVersion: item.version })),
         action: bulkMode,
-        reasonCategory: bulkMode === 'REJECT' ? reasonCategory : undefined,
-        notes: bulkMode === 'REJECT' && notes.trim() ? notes.trim() : undefined,
+        reasonCategory: bulkMode === 'REJECT' ? rejectPayload?.reasonCategory : undefined,
+        notes: bulkMode === 'REJECT' && rejectPayload?.notes ? rejectPayload.notes : undefined,
       });
       setBulkMode(null);
-      setNotes('');
       setSuccessMessage(strings.moderation.bulkSuccess(result.processedCount));
       emitBadgesRefresh();
       await loadQueue(page);
@@ -247,7 +238,7 @@ export function ModerationQueuePage() {
               >
                 {strings.common.cancel}
               </button>
-              <button type="button" className="wk-btn wk-btn--primary" disabled={busy} onClick={executeBulk}>
+              <button type="button" className="wk-btn wk-btn--primary" disabled={busy} onClick={() => void executeBulk()}>
                 {strings.common.confirm}
               </button>
             </div>
@@ -256,61 +247,13 @@ export function ModerationQueuePage() {
       ) : null}
 
       {bulkMode === 'REJECT' ? (
-        <div className="wx-overlay" role="presentation">
-          <div className="wk-dialog" role="dialog" aria-modal="true" aria-labelledby="bulk-reject-title">
-            <h2 className="wk-h3" id="bulk-reject-title">
-              {strings.moderation.dialog.bulkRejectTitle(selectedItems.length)}
-            </h2>
-            <p className="wk-muted">{strings.moderation.dialog.rejectHint}</p>
-            <div className="wk-field">
-              <label className="wk-label" htmlFor="bulk-reject-reason">
-                {strings.moderation.dialog.reasonLabel}
-              </label>
-              <select
-                id="bulk-reject-reason"
-                className="wk-select"
-                value={reasonCategory}
-                onChange={(e) => setReasonCategory(e.target.value as RejectionReasonCategory)}
-              >
-                {REJECTION_CATEGORIES.map((code) => (
-                  <option key={code} value={code}>
-                    {strings.moderation.rejectionCategories[code]}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="wk-field">
-              <label className="wk-label" htmlFor="bulk-reject-notes">
-                {strings.moderation.dialog.notesLabel}
-              </label>
-              <textarea
-                id="bulk-reject-notes"
-                className="wk-textarea"
-                maxLength={950}
-                placeholder={strings.moderation.dialog.notesPlaceholder}
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-              />
-              <p className="wk-helper">
-                <span />
-                <span>{notes.length}/950</span>
-              </p>
-            </div>
-            <div className="wk-dialog__actions">
-              <button
-                type="button"
-                className="wk-btn wk-btn--secondary"
-                disabled={busy}
-                onClick={() => setBulkMode(null)}
-              >
-                {strings.common.cancel}
-              </button>
-              <button type="button" className="wk-btn wk-btn--danger" disabled={busy} onClick={executeBulk}>
-                {strings.moderation.dialog.confirmReject}
-              </button>
-            </div>
-          </div>
-        </div>
+        <RejectOrRevisionDialog
+          mode="BULK_REJECT"
+          bulkCount={selectedItems.length}
+          busy={busy}
+          onCancel={() => setBulkMode(null)}
+          onSubmit={(payload) => void executeBulk(payload)}
+        />
       ) : null}
     </section>
   );

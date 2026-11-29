@@ -11,6 +11,7 @@ import { VerifyEmailPage } from '@/features/auth/pages/VerifyEmailPage';
 import { RedirectIfAuthenticated, RequireAuth, RequireRole } from '@/features/auth/guards';
 import { AdminLayout } from '@/features/admin/components/AdminLayout';
 import { AdminNutritionSlotPage } from '@/features/admin/pages/AdminNutritionSlotPage';
+import { ModerationDetailPage } from '@/features/admin/pages/ModerationDetailPage';
 import { ModerationQueuePage } from '@/features/admin/pages/ModerationQueuePage';
 import { MealPlannerPage } from '@/features/meal-planner/pages/MealPlannerPage';
 import { HomePage } from '@/features/search/pages/HomePage';
@@ -51,7 +52,7 @@ export const routes: RouteObject[] = [
         children: [
           { index: true, element: <div>Bảng điều khiển</div> },
           { path: 'moderation', element: <ModerationQueuePage /> },
-          { path: 'moderation/:id', element: <div>Chi tiết kiểm duyệt</div> },
+          { path: 'moderation/:id', element: <ModerationDetailPage /> },
           { path: 'reports', element: <div>Xử lý báo cáo</div> },
           { path: 'reports/:id', element: <div>Chi tiết báo cáo</div> },
           { path: 'ingredient-proposals', element: <div>Nguyên liệu đề xuất</div> },
