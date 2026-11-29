@@ -412,6 +412,54 @@ public class AdminRecipeModerationRepository {
         return updated == 1;
     }
 
+    /** Archives all PUBLISHED recipes of a permanently banned author and returns their IDs (UC-100-03 AF 3.1). */
+    public List<Long> archiveAllPublishedRecipesByAuthor(long authorId) {
+        return jdbc.queryForList("""
+                UPDATE recipes
+                   SET status = 'ARCHIVED',
+                       archived_at = now(),
+                       featured_position = NULL,
+                       version = version + 1,
+                       updated_at = now()
+                 WHERE author_id = :authorId
+                   AND status = 'PUBLISHED'
+                RETURNING id
+                """, new MapSqlParameterSource("authorId", authorId), Long.class);
+    }
+
+    /** Rejects all PENDING recipes of a permanently banned author and returns their IDs. */
+    public List<Long> rejectAllPendingRecipesByAuthor(long authorId) {
+        return jdbc.queryForList("""
+                UPDATE recipes
+                   SET status = 'REJECTED',
+                       version = version + 1,
+                       updated_at = now()
+                 WHERE author_id = :authorId
+                   AND status = 'PENDING'
+                RETURNING id
+                """, new MapSqlParameterSource("authorId", authorId), Long.class);
+    }
+
+    /** Rejects all PENDING recipe_revisions belonging to recipes of a permanently banned author. */
+    public List<PendingRevisionRef> rejectAllPendingRevisionsByAuthor(long authorId) {
+        return jdbc.query("""
+                UPDATE recipe_revisions rev
+                   SET status = 'REJECTED',
+                       decided_at = now(),
+                       version = rev.version + 1,
+                       updated_at = now()
+                  FROM recipes r
+                 WHERE rev.recipe_id = r.id
+                   AND r.author_id = :authorId
+                   AND rev.status = 'PENDING'
+                RETURNING rev.id AS revision_id, rev.recipe_id
+                """, new MapSqlParameterSource("authorId", authorId),
+                (rs, i) -> new PendingRevisionRef(rs.getLong("revision_id"), rs.getLong("recipe_id")));
+    }
+
+    public record PendingRevisionRef(long revisionId, long recipeId) {
+    }
+
     public void insertStatusHistory(
             long recipeId, Long revisionId, String fromStatus, String toStatus, long actorId, String message) {
         MapSqlParameterSource params = new MapSqlParameterSource()
