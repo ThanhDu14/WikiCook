@@ -83,10 +83,12 @@ describe('AdminLayout, header entry & RequireRole guards (spec 100)', () => {
     const { unmount } = renderWithAuth(routes, '/admin');
     const side = await screen.findByRole('complementary', { name: 'Điều hướng khu vực quản trị' });
 
+    await waitFor(() => {
+      expect(within(side).getByRole('link', { name: /Hàng đợi duyệt/ })).toHaveTextContent('14');
+      expect(within(side).getByRole('link', { name: /Xử lý báo cáo/ })).toHaveTextContent('6');
+      expect(within(side).getByRole('link', { name: /Nguyên liệu đề xuất/ })).toHaveTextContent('3');
+    });
     expect(within(side).getByRole('link', { name: /Bảng điều khiển/ })).toBeInTheDocument();
-    expect(within(side).getByRole('link', { name: /Hàng đợi duyệt/ })).toHaveTextContent('14');
-    expect(within(side).getByRole('link', { name: /Xử lý báo cáo/ })).toHaveTextContent('6');
-    expect(within(side).getByRole('link', { name: /Nguyên liệu đề xuất/ })).toHaveTextContent('3');
     expect(within(side).getByRole('link', { name: /Người dùng/ })).toBeInTheDocument();
 
     expect(within(side).queryByRole('link', { name: /Danh mục/ })).not.toBeInTheDocument();

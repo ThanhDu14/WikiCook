@@ -38,8 +38,8 @@ describe('AdminDashboardPage (AD01) & AdminAuditLogsPage (AD10)', () => {
 
     renderWithAuth(routes, '/admin');
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Bảng điều khiển' })).toBeInTheDocument();
-    expect(screen.getByText('Công thức đã đăng')).toBeInTheDocument();
+    expect(await screen.findByText('Công thức đã đăng')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Bảng điều khiển' })).toBeInTheDocument();
     expect(screen.getByText('Điểm trung bình')).toBeInTheDocument();
     expect(screen.getByText('4.4')).toBeInTheDocument();
     expect(screen.getByText('Lượt xem')).toBeInTheDocument();

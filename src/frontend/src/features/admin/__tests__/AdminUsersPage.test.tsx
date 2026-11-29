@@ -81,14 +81,14 @@ describe('AdminUsersPage (AD07)', () => {
 
     renderWithAuth(routes, '/admin/users');
 
-    const userBtn = await screen.findByRole('button', { name: 'Khách lạ' });
+    await screen.findByRole('button', { name: 'Khách lạ' });
     expect(screen.getByText('k***@mail.com')).toBeInTheDocument();
 
     // Debounce check: typing quickly results in single debounced query after >= 300ms
     await user.type(screen.getByRole('textbox', { name: 'Tìm người dùng' }), 'kh');
     await waitFor(() => expect(seenQueries).toContain('kh'), { timeout: 1500 });
 
-    await user.click(userBtn);
+    await user.click(await screen.findByRole('button', { name: 'Khách lạ' }));
     await screen.findByText('Cảnh cáo: 2 · Báo cáo đang mở: 3');
 
     // MODERATOR sees Đình chỉ, but NEVER sees Vai trò / Cấm vĩnh viễn / Gỡ đình chỉ
