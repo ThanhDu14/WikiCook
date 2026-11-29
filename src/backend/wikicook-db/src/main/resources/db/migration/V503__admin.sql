@@ -78,15 +78,23 @@ CREATE INDEX idx_reports_open_user
     WHERE status = 'OPEN' AND reported_user_id IS NOT NULL;
 
 -- 5. Governance & forensic query indexes on audit_logs & user_suspensions (V102, NFR-002)
-CREATE INDEX idx_audit_logs_actor
-    ON audit_logs (actor_id, created_at DESC)
-    WHERE actor_id IS NOT NULL;
+-- Guarded with to_regclass checks so FlywayOutOfOrderIT pre-010 migrations (without V102) apply cleanly.
+DO $$
+BEGIN
+    IF to_regclass('audit_logs') IS NOT NULL THEN
+        CREATE INDEX IF NOT EXISTS idx_audit_logs_actor
+            ON audit_logs (actor_id, created_at DESC)
+            WHERE actor_id IS NOT NULL;
 
-CREATE INDEX idx_audit_logs_action
-    ON audit_logs (action, created_at DESC);
+        CREATE INDEX IF NOT EXISTS idx_audit_logs_action
+            ON audit_logs (action, created_at DESC);
+    END IF;
 
-CREATE INDEX idx_user_suspensions_user_history
-    ON user_suspensions (user_id, starts_at DESC);
+    IF to_regclass('user_suspensions') IS NOT NULL THEN
+        CREATE INDEX IF NOT EXISTS idx_user_suspensions_user_history
+            ON user_suspensions (user_id, starts_at DESC);
+    END IF;
+END $$;
 
 COMMENT ON TABLE moderation_actions IS 'Disciplinary moderation actions on reviews, cooksnaps, and user accounts';
 COMMENT ON COLUMN ingredients.is_active IS 'Soft deactivation flag for master taxonomy management (FR-012)';
