@@ -236,6 +236,7 @@ class IngredientProposalServiceTest {
         TaxonomyItemDto fallbackApproved = service.approveProposal(
                 45L, 10L, new ApproveIngredientProposalRequest("   ", "PLANT", null, null));
         assertThat(fallbackApproved.name()).isEqualTo("Lá chúc");
+        verify(repository, never()).allAllergensExist(List.of());
 
         assertThatThrownBy(() -> service.approveProposal(
                 45L, 10L, new ApproveIngredientProposalRequest(null, "INVALID_KIND", null, null)))

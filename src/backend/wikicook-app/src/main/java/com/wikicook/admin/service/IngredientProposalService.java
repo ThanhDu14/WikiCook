@@ -80,7 +80,7 @@ public class IngredientProposalService {
             throw AdminDomainException.validationError("Quầy siêu thị được chọn không tồn tại.");
         }
         List<Long> allergenIds = request.allergenIds() != null ? request.allergenIds() : List.of();
-        if (!repository.allAllergensExist(allergenIds)) {
+        if (!allergenIds.isEmpty() && !repository.allAllergensExist(allergenIds)) {
             throw AdminDomainException.validationError("Danh sách chất gây dị ứng có mã không hợp lệ.");
         }
 
