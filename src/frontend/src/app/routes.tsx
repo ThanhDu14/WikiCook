@@ -10,6 +10,8 @@ import { ResetPasswordPage } from '@/features/auth/pages/ResetPasswordPage';
 import { VerifyEmailPage } from '@/features/auth/pages/VerifyEmailPage';
 import { RedirectIfAuthenticated, RequireAuth, RequireRole } from '@/features/auth/guards';
 import { AdminLayout } from '@/features/admin/components/AdminLayout';
+import { AdminAuditLogsPage } from '@/features/admin/pages/AdminAuditLogsPage';
+import { AdminDashboardPage } from '@/features/admin/pages/AdminDashboardPage';
 import { AdminFeaturedPage } from '@/features/admin/pages/AdminFeaturedPage';
 import { AdminNutritionSlotPage } from '@/features/admin/pages/AdminNutritionSlotPage';
 import { AdminTaxonomyPage } from '@/features/admin/pages/AdminTaxonomyPage';
@@ -56,7 +58,7 @@ export const routes: RouteObject[] = [
       {
         element: <AdminLayout />,
         children: [
-          { index: true, element: <div>Bảng điều khiển</div> },
+          { index: true, element: <AdminDashboardPage /> },
           { path: 'moderation', element: <ModerationQueuePage /> },
           { path: 'moderation/:id', element: <ModerationDetailPage /> },
           { path: 'reports', element: <ReportsQueuePage /> },
@@ -69,7 +71,7 @@ export const routes: RouteObject[] = [
               { path: 'taxonomy', element: <AdminTaxonomyPage /> },
               { path: 'featured', element: <AdminFeaturedPage /> },
               { path: 'nutrition', element: <AdminNutritionSlotPage /> },
-              { path: 'audit-logs', element: <div>Nhật ký kiểm toán</div> },
+              { path: 'audit-logs', element: <AdminAuditLogsPage /> },
               { path: 'audit', element: <Navigate to="/admin/audit-logs" replace /> },
             ],
           },
