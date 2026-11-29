@@ -104,6 +104,9 @@ export const adminApi = {
   rejectIngredientProposal: (proposalId: number, body: RejectIngredientProposalRequest) =>
     api.post<void>(`/admin/ingredient-proposals/${proposalId}/reject`, body),
 
+  suggestApprovedIngredients: (q: string) =>
+    api.get<Array<{ id: number; name: string }>>(`/ingredients/suggestions${toQueryString({ q })}`),
+
   // Reports Processing Queue (US2 — AD05, AD06)
   listOpenReports: (params: {
     targetType?: ReportTargetType | '';

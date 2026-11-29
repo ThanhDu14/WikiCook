@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { routes } from '@/app/routes';
@@ -145,5 +145,117 @@ describe('ReportsQueuePage & ReportDetailPage (AD05 & AD06)', () => {
         suspensionDays: 7,
       }),
     );
+  });
+
+  it('triages IngredientProposalsPage (AD11): approve with aisle & allergens, merge into nearestMatch, and reject', async () => {
+    const user = userEvent.setup();
+    let approvePayload: unknown = null;
+    let mergePayload: unknown = null;
+    let rejectPayload: unknown = null;
+
+    server.use(
+      signedInHandler({ role: 'MODERATOR' }),
+      http.get('/api/v1/admin/dashboard', () => HttpResponse.json(metrics)),
+      http.get('/api/v1/admin/taxonomies/lookups', () =>
+        HttpResponse.json({
+          allergens: [{ id: 8, code: 'SOY', nameVi: 'Đậu nành' }],
+          aisleCategories: [{ id: 2, code: 'PRODUCE', nameVi: 'Rau củ' }],
+        }),
+      ),
+      http.get('/api/v1/admin/ingredient-proposals', () =>
+        HttpResponse.json({
+          items: [
+            {
+              id: 501,
+              proposedName: 'ngò om',
+              nearestMatch: { id: 44, name: 'Ngò om (rau om)', similarity: 0.91 },
+              recipes: [{ id: 105, title: 'Bò kho bánh mì', status: 'PENDING' }],
+              proposerId: 12,
+              proposerDisplayName: 'Thanh Du',
+              createdAt: '2026-10-25T10:00:00Z',
+            },
+          ],
+          totalElements: 1,
+          totalPages: 1,
+          page: 0,
+          size: 20,
+        }),
+      ),
+      http.post('/api/v1/admin/ingredient-proposals/501/approve', async ({ request }) => {
+        approvePayload = await request.json();
+        return HttpResponse.json({
+          id: 501,
+          taxonomyKind: 'INGREDIENT',
+          name: 'Ngò om tươi',
+          slug: null,
+          subKind: 'PLANT',
+          aisleCategoryId: 2,
+          aisleCategoryName: 'Rau củ',
+          allergens: [{ id: 8, code: 'SOY', nameVi: 'Đậu nành' }],
+          publishedRecipeCount: 0,
+          totalReferenceCount: 1,
+          active: true,
+          position: 0,
+          updatedAt: '2026-10-27T11:00:00Z',
+        });
+      }),
+      http.post('/api/v1/admin/ingredient-proposals/501/merge', async ({ request }) => {
+        mergePayload = await request.json();
+        return HttpResponse.json({
+          id: 44,
+          taxonomyKind: 'INGREDIENT',
+          name: 'Ngò om (rau om)',
+          slug: null,
+          subKind: 'PLANT',
+          aisleCategoryId: 2,
+          aisleCategoryName: 'Rau củ',
+          allergens: [],
+          publishedRecipeCount: 3,
+          totalReferenceCount: 3,
+          active: true,
+          position: 0,
+          updatedAt: '2026-10-27T11:00:00Z',
+        });
+      }),
+      http.post('/api/v1/admin/ingredient-proposals/501/reject', async ({ request }) => {
+        rejectPayload = await request.json();
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+
+    renderWithAuth(routes, '/admin/ingredient-proposals');
+
+    expect(await screen.findByText('ngò om')).toBeInTheDocument();
+    expect(screen.getByText('Ngò om (rau om) (91%)')).toBeInTheDocument();
+
+    // Approve flow
+    await user.click(screen.getByRole('button', { name: 'Duyệt' }));
+    const approveDialog = await screen.findByRole('dialog');
+    await user.clear(within(approveDialog).getByLabelText('Tên chuẩn hóa'));
+    await user.type(within(approveDialog).getByLabelText('Tên chuẩn hóa'), 'Ngò om tươi');
+    await user.selectOptions(within(approveDialog).getByLabelText('Quầy siêu thị'), '2');
+    await user.click(within(approveDialog).getByLabelText('Đậu nành'));
+    await user.click(within(approveDialog).getByRole('button', { name: 'Xác nhận duyệt' }));
+    await waitFor(() =>
+      expect(approvePayload).toEqual({
+        canonicalName: 'Ngò om tươi',
+        kind: 'PLANT',
+        aisleCategoryId: 2,
+        allergenIds: [8],
+      }),
+    );
+
+    // Merge flow
+    await user.click(screen.getByRole('button', { name: 'Gộp vào có sẵn' }));
+    const mergeDialog = await screen.findByRole('dialog');
+    await user.click(within(mergeDialog).getByRole('button', { name: 'Xác nhận gộp' }));
+    await waitFor(() => expect(mergePayload).toEqual({ targetIngredientId: 44 }));
+
+    // Reject flow
+    await user.click(screen.getByRole('button', { name: 'Từ chối' }));
+    const rejectDialog = await screen.findByRole('dialog');
+    await user.type(within(rejectDialog).getByLabelText('Lý do từ chối (tối thiểu 5 ký tự)'), 'Tên chưa rõ ràng');
+    await user.click(within(rejectDialog).getByRole('button', { name: 'Xác nhận từ chối' }));
+    await waitFor(() => expect(rejectPayload).toEqual({ reason: 'Tên chưa rõ ràng' }));
   });
 });
