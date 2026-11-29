@@ -8,7 +8,9 @@ import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { RegisterPage } from '@/features/auth/pages/RegisterPage';
 import { ResetPasswordPage } from '@/features/auth/pages/ResetPasswordPage';
 import { VerifyEmailPage } from '@/features/auth/pages/VerifyEmailPage';
-import { RedirectIfAuthenticated, RequireAuth } from '@/features/auth/guards';
+import { RedirectIfAuthenticated, RequireAuth, RequireRole } from '@/features/auth/guards';
+import { AdminLayout } from '@/features/admin/components/AdminLayout';
+import { AdminNutritionSlotPage } from '@/features/admin/pages/AdminNutritionSlotPage';
 import { MealPlannerPage } from '@/features/meal-planner/pages/MealPlannerPage';
 import { HomePage } from '@/features/search/pages/HomePage';
 import { SearchResultsPage } from '@/features/search/pages/SearchResultsPage';
@@ -37,6 +39,35 @@ export const routes: RouteObject[] = [
   {
     path: 'cooking/:recipeId',
     element: <CookingPage />,
+  },
+  // Admin Dashboard & Content Moderation (spec 100): RequireRole defense-in-depth at both /admin and Admin-only sections.
+  {
+    path: 'admin',
+    element: <RequireRole minRole="MODERATOR" />,
+    children: [
+      {
+        element: <AdminLayout />,
+        children: [
+          { index: true, element: <div>Bảng điều khiển</div> },
+          { path: 'moderation', element: <div>Hàng đợi duyệt</div> },
+          { path: 'moderation/:id', element: <div>Chi tiết kiểm duyệt</div> },
+          { path: 'reports', element: <div>Xử lý báo cáo</div> },
+          { path: 'reports/:id', element: <div>Chi tiết báo cáo</div> },
+          { path: 'ingredient-proposals', element: <div>Nguyên liệu đề xuất</div> },
+          { path: 'users', element: <div>Người dùng</div> },
+          {
+            element: <RequireRole minRole="ADMINISTRATOR" />,
+            children: [
+              { path: 'taxonomy', element: <div>Danh mục</div> },
+              { path: 'featured', element: <div>Công thức nổi bật</div> },
+              { path: 'nutrition', element: <AdminNutritionSlotPage /> },
+              { path: 'audit-logs', element: <div>Nhật ký kiểm toán</div> },
+              { path: 'audit', element: <Navigate to="/admin/audit-logs" replace /> },
+            ],
+          },
+        ],
+      },
+    ],
   },
   // Sign-in screens (spec 010): outside the app shell, with their own two-column layout. A signed-in user is sent on.
   {
