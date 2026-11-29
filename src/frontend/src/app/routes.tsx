@@ -11,6 +11,7 @@ import { VerifyEmailPage } from '@/features/auth/pages/VerifyEmailPage';
 import { RedirectIfAuthenticated, RequireAuth, RequireRole } from '@/features/auth/guards';
 import { AdminLayout } from '@/features/admin/components/AdminLayout';
 import { AdminNutritionSlotPage } from '@/features/admin/pages/AdminNutritionSlotPage';
+import { AdminUsersPage } from '@/features/admin/pages/AdminUsersPage';
 import { IngredientProposalsPage } from '@/features/admin/pages/IngredientProposalsPage';
 import { ModerationDetailPage } from '@/features/admin/pages/ModerationDetailPage';
 import { ModerationQueuePage } from '@/features/admin/pages/ModerationQueuePage';
@@ -59,7 +60,7 @@ export const routes: RouteObject[] = [
           { path: 'reports', element: <ReportsQueuePage /> },
           { path: 'reports/:id', element: <ReportDetailPage /> },
           { path: 'ingredient-proposals', element: <IngredientProposalsPage /> },
-          { path: 'users', element: <div>Người dùng</div> },
+          { path: 'users', element: <AdminUsersPage /> },
           {
             element: <RequireRole minRole="ADMINISTRATOR" />,
             children: [
