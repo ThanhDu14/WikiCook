@@ -13,6 +13,8 @@ import { AdminLayout } from '@/features/admin/components/AdminLayout';
 import { AdminNutritionSlotPage } from '@/features/admin/pages/AdminNutritionSlotPage';
 import { ModerationDetailPage } from '@/features/admin/pages/ModerationDetailPage';
 import { ModerationQueuePage } from '@/features/admin/pages/ModerationQueuePage';
+import { ReportDetailPage } from '@/features/admin/pages/ReportDetailPage';
+import { ReportsQueuePage } from '@/features/admin/pages/ReportsQueuePage';
 import { MealPlannerPage } from '@/features/meal-planner/pages/MealPlannerPage';
 import { HomePage } from '@/features/search/pages/HomePage';
 import { SearchResultsPage } from '@/features/search/pages/SearchResultsPage';
@@ -53,8 +55,8 @@ export const routes: RouteObject[] = [
           { index: true, element: <div>Bảng điều khiển</div> },
           { path: 'moderation', element: <ModerationQueuePage /> },
           { path: 'moderation/:id', element: <ModerationDetailPage /> },
-          { path: 'reports', element: <div>Xử lý báo cáo</div> },
-          { path: 'reports/:id', element: <div>Chi tiết báo cáo</div> },
+          { path: 'reports', element: <ReportsQueuePage /> },
+          { path: 'reports/:id', element: <ReportDetailPage /> },
           { path: 'ingredient-proposals', element: <div>Nguyên liệu đề xuất</div> },
           { path: 'users', element: <div>Người dùng</div> },
           {
