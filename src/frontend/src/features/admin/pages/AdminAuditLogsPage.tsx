@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Banner } from '@/shared/ui/Banner';
 import { adminApi } from '../api/adminApi';
 import { formatShortDateTime, getErrorMessage } from '../lib/adminFormat';
@@ -31,6 +31,7 @@ export function AdminAuditLogsPage() {
     to: '',
   });
   const [page, setPage] = useState(0);
+  const [reloadTick, setReloadTick] = useState(0);
 
   const [data, setData] = useState<AuditLogPageDto | null>(null);
   const [actorNames, setActorNames] = useState<Record<string, string>>({});
@@ -38,44 +39,49 @@ export function AdminAuditLogsPage() {
   const [error, setError] = useState<string | null>(null);
   const [selectedEntry, setSelectedEntry] = useState<AuditLogDto | null>(null);
 
-  const loadLogs = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await adminApi.listAuditLogs({
-        actorId: appliedFilters.actorId,
-        action: appliedFilters.action || undefined,
-        targetType: appliedFilters.targetType || undefined,
-        from: appliedFilters.from ? `${appliedFilters.from}T00:00:00Z` : undefined,
-        to: appliedFilters.to ? `${appliedFilters.to}T23:59:59Z` : undefined,
-        page,
-        size: PAGE_SIZE,
-      });
-      setData(response);
-
-      const distinctActorIds = Array.from(
-        new Set(
-          response.content
-            .map((row) => row.actorId)
-            .filter((id): id is number => id !== null && id > 0),
-        ),
-      );
-      if (distinctActorIds.length > 0) {
-        const names = await adminApi.lookupAuditActorNames(distinctActorIds);
-        setActorNames(names);
-      } else {
-        setActorNames({});
-      }
-    } catch (err) {
-      setError(getErrorMessage(err, strings.common.loadError));
-    } finally {
-      setLoading(false);
-    }
-  }, [appliedFilters, page]);
-
   useEffect(() => {
-    void loadLogs();
-  }, [loadLogs]);
+    let active = true;
+    Promise.resolve()
+      .then(async () => {
+        if (!active) return;
+        setLoading(true);
+        setError(null);
+        const response = await adminApi.listAuditLogs({
+          actorId: appliedFilters.actorId,
+          action: appliedFilters.action || undefined,
+          targetType: appliedFilters.targetType || undefined,
+          from: appliedFilters.from ? `${appliedFilters.from}T00:00:00Z` : undefined,
+          to: appliedFilters.to ? `${appliedFilters.to}T23:59:59Z` : undefined,
+          page,
+          size: PAGE_SIZE,
+        });
+        if (!active) return;
+        setData(response);
+
+        const distinctActorIds = Array.from(
+          new Set(
+            response.content
+              .map((row) => row.actorId)
+              .filter((id): id is number => id !== null && id > 0),
+          ),
+        );
+        if (distinctActorIds.length > 0) {
+          const names = await adminApi.lookupAuditActorNames(distinctActorIds);
+          if (active) setActorNames(names);
+        } else {
+          setActorNames({});
+        }
+      })
+      .catch((err) => {
+        if (active) setError(getErrorMessage(err, strings.common.loadError));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [appliedFilters, page, reloadTick]);
 
   const resolveActorLabel = (actorId: number | null): string => {
     if (actorId === null) return strings.common.systemActor;
@@ -209,7 +215,7 @@ export function AdminAuditLogsPage() {
       {error ? (
         <Banner tone="danger" alert title={strings.common.loadError}>
           <p>{error}</p>
-          <button type="button" className="wk-link" onClick={() => void loadLogs()}>
+          <button type="button" className="wk-link" onClick={() => setReloadTick((t) => t + 1)}>
             {strings.common.retry}
           </button>
         </Banner>

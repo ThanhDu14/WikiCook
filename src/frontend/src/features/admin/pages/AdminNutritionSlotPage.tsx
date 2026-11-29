@@ -1,15 +1,15 @@
 import { Banner } from '@/shared/ui/Banner';
-import { getNutritionAdminPage } from '../lib/adminSlotRegistry';
+import { renderNutritionAdminPage } from '../lib/adminSlotRegistry';
 import { strings } from '../strings.vi';
 
 /**
  * Extension point rendered at {@code /admin/nutrition}. Renders the component registered by
- * Spec {@code 090-nutrition-analysis} via {@link getNutritionAdminPage}, or a neutral placeholder when detached.
+ * Spec {@code 090-nutrition-analysis} via {@link renderNutritionAdminPage}, or a neutral placeholder when detached.
  */
 export function AdminNutritionSlotPage() {
-  const RegisteredPage = getNutritionAdminPage();
-  if (RegisteredPage) {
-    return <RegisteredPage />;
+  const slotContent = renderNutritionAdminPage();
+  if (slotContent) {
+    return <>{slotContent}</>;
   }
   return (
     <section className="sx-stack">

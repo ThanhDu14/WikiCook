@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Banner } from '@/shared/ui/Banner';
 import { adminApi } from '../api/adminApi';
@@ -21,31 +21,38 @@ export function ReportsQueuePage() {
   const [targetType, setTargetType] = useState<ReportTargetType | ''>('');
   const [reason, setReason] = useState<ReportReason | ''>('');
   const [page, setPage] = useState(0);
+  const [reloadTick, setReloadTick] = useState(0);
   const [data, setData] = useState<ReportQueuePageDto | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const loadReports = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await adminApi.listOpenReports({
-        targetType,
-        reason,
-        page,
-        size: PAGE_SIZE,
-      });
-      setData(response);
-    } catch (err) {
-      setError(getErrorMessage(err, strings.common.loadError));
-    } finally {
-      setLoading(false);
-    }
-  }, [targetType, reason, page]);
-
   useEffect(() => {
-    void loadReports();
-  }, [loadReports]);
+    let active = true;
+    Promise.resolve()
+      .then(() => {
+        if (!active) return undefined;
+        setLoading(true);
+        setError(null);
+        return adminApi.listOpenReports({
+          targetType,
+          reason,
+          page,
+          size: PAGE_SIZE,
+        });
+      })
+      .then((response) => {
+        if (active && response !== undefined) setData(response);
+      })
+      .catch((err) => {
+        if (active) setError(getErrorMessage(err, strings.common.loadError));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [targetType, reason, page, reloadTick]);
 
   return (
     <section className="sx-stack">
@@ -100,7 +107,7 @@ export function ReportsQueuePage() {
       {error ? (
         <Banner tone="danger" alert title={strings.common.loadError}>
           <p>{error}</p>
-          <button type="button" className="wk-link" onClick={() => void loadReports()}>
+          <button type="button" className="wk-link" onClick={() => setReloadTick((t) => t + 1)}>
             {strings.common.retry}
           </button>
         </Banner>

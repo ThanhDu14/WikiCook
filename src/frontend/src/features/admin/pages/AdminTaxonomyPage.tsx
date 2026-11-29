@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Banner } from '@/shared/ui/Banner';
 import { adminApi } from '../api/adminApi';
 import { getErrorMessage } from '../lib/adminFormat';
@@ -49,28 +49,45 @@ export function AdminTaxonomyPage() {
       .catch(() => {});
   }, []);
 
-  const loadList = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  useEffect(() => {
+    let active = true;
     const activeParam = activeFilter === 'ALL' ? null : activeFilter === 'ACTIVE';
-    try {
-      const response = await adminApi.listTaxonomyItems(activeTab, {
-        query,
-        active: activeParam,
-        page,
-        size: PAGE_SIZE,
+    Promise.resolve()
+      .then(() => {
+        if (!active) return undefined;
+        setLoading(true);
+        setError(null);
+        return adminApi.listTaxonomyItems(activeTab, {
+          query,
+          active: activeParam,
+          page,
+          size: PAGE_SIZE,
+        });
+      })
+      .then((response) => {
+        if (active && response !== undefined) setData(response);
+      })
+      .catch((err) => {
+        if (active) setError(getErrorMessage(err, strings.common.loadError));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
       });
-      setData(response);
-    } catch (err) {
-      setError(getErrorMessage(err, strings.common.loadError));
-    } finally {
-      setLoading(false);
-    }
+    return () => {
+      active = false;
+    };
   }, [activeTab, query, activeFilter, page]);
 
-  useEffect(() => {
-    void loadList();
-  }, [loadList]);
+  const refreshList = async () => {
+    const activeParam = activeFilter === 'ALL' ? null : activeFilter === 'ACTIVE';
+    const response = await adminApi.listTaxonomyItems(activeTab, {
+      query,
+      active: activeParam,
+      page,
+      size: PAGE_SIZE,
+    });
+    setData(response);
+  };
 
   const openCreateModal = () => {
     setEditingItem(null);
@@ -142,7 +159,7 @@ export function AdminTaxonomyPage() {
         else await adminApi.createIngredient(body);
       }
       setModalOpen(false);
-      await loadList();
+      await refreshList();
     } catch (err) {
       setModalError(getErrorMessage(err, strings.common.actionError));
     } finally {
@@ -155,7 +172,7 @@ export function AdminTaxonomyPage() {
     setActionWarning(null);
     try {
       await adminApi.changeTaxonomyStatus(activeTab, item.id, { active: !item.active });
-      await loadList();
+      await refreshList();
     } catch (err) {
       setActionWarning(getErrorMessage(err, strings.common.actionError));
     } finally {
@@ -168,7 +185,7 @@ export function AdminTaxonomyPage() {
     setActionWarning(null);
     try {
       await adminApi.deleteUnusedTaxonomyItem(activeTab, item.id);
-      await loadList();
+      await refreshList();
     } catch (err) {
       setActionWarning(getErrorMessage(err, strings.common.actionError));
     } finally {

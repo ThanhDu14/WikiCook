@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+import { createElement, type ComponentType, type ReactNode } from 'react';
 
 let registeredNutritionAdminPage: ComponentType | null = null;
 
@@ -12,4 +12,8 @@ export function registerNutritionAdminPage(component: ComponentType | null): voi
 
 export function getNutritionAdminPage(): ComponentType | null {
   return registeredNutritionAdminPage;
+}
+
+export function renderNutritionAdminPage(): ReactNode {
+  return registeredNutritionAdminPage ? createElement(registeredNutritionAdminPage) : null;
 }

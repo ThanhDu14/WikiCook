@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Banner } from '@/shared/ui/Banner';
 import { adminApi } from '../api/adminApi';
@@ -24,30 +24,45 @@ export function ReportDetailPage() {
   const [suspensionDays, setSuspensionDays] = useState<number>(7);
   const [reason, setReason] = useState('');
 
-  const loadDetail = useCallback(async () => {
-    if (!Number.isFinite(reportId) || reportId <= 0) {
-      setError(strings.common.loadError);
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
-    setError(null);
+  useEffect(() => {
+    let active = true;
+    Promise.resolve()
+      .then(() => {
+        if (!active) return undefined;
+        if (!Number.isFinite(reportId) || reportId <= 0) {
+          throw new Error(strings.common.loadError);
+        }
+        setLoading(true);
+        setError(null);
+        return adminApi.getReportDetail(reportId);
+      })
+      .then((response) => {
+        if (active && response !== undefined) {
+          setDetail(response);
+          if (response.targetType === 'USER') {
+            setAction('SUSPEND_USER');
+          }
+        }
+      })
+      .catch((err) => {
+        if (active) setError(getErrorMessage(err, strings.common.loadError));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [reportId]);
+
+  const refreshDetail = async () => {
     try {
       const response = await adminApi.getReportDetail(reportId);
       setDetail(response);
-      if (response.targetType === 'USER') {
-        setAction('SUSPEND_USER');
-      }
-    } catch (err) {
-      setError(getErrorMessage(err, strings.common.loadError));
-    } finally {
-      setLoading(false);
+    } catch {
+      // Keep conflict banner visible.
     }
-  }, [reportId]);
-
-  useEffect(() => {
-    void loadDetail();
-  }, [loadDetail]);
+  };
 
   const handleResolve = async () => {
     if (!detail) return;
@@ -73,7 +88,7 @@ export function ReportDetailPage() {
       if (isConflictError(err)) {
         setConflictBanner(getErrorMessage(err, strings.common.conflictFallback));
         emitBadgesRefresh();
-        await loadDetail();
+        await refreshDetail();
       } else {
         setError(getErrorMessage(err, strings.common.actionError));
       }

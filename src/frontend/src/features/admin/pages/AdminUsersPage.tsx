@@ -64,28 +64,45 @@ export function AdminUsersPage() {
     return () => window.clearTimeout(timer);
   }, [rawQuery]);
 
-  const loadUsers = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await adminApi.searchUsers({
-        query: debouncedQuery,
-        role: roleFilter,
-        status: statusFilter,
-        page,
-        size: PAGE_SIZE,
+  useEffect(() => {
+    let active = true;
+    Promise.resolve()
+      .then(() => {
+        if (!active) return undefined;
+        setLoading(true);
+        setError(null);
+        return adminApi.searchUsers({
+          query: debouncedQuery,
+          role: roleFilter,
+          status: statusFilter,
+          page,
+          size: PAGE_SIZE,
+        });
+      })
+      .then((response) => {
+        if (active && response !== undefined) setData(response);
+      })
+      .catch((err) => {
+        if (active) setError(getErrorMessage(err, strings.common.loadError));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
       });
-      setData(response);
-    } catch (err) {
-      setError(getErrorMessage(err, strings.common.loadError));
-    } finally {
-      setLoading(false);
-    }
+    return () => {
+      active = false;
+    };
   }, [debouncedQuery, roleFilter, statusFilter, page]);
 
-  useEffect(() => {
-    void loadUsers();
-  }, [loadUsers]);
+  const loadUsers = useCallback(async () => {
+    const response = await adminApi.searchUsers({
+      query: debouncedQuery,
+      role: roleFilter,
+      status: statusFilter,
+      page,
+      size: PAGE_SIZE,
+    });
+    setData(response);
+  }, [debouncedQuery, roleFilter, statusFilter, page]);
 
   const loadDossier = useCallback(async (userId: number) => {
     setDossierLoading(true);

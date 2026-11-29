@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Banner } from '@/shared/ui/Banner';
 import { adminApi } from '../api/adminApi';
 import { emitBadgesRefresh, getErrorMessage, isConflictError } from '../lib/adminFormat';
@@ -21,6 +21,7 @@ type ModalState =
 
 export function IngredientProposalsPage() {
   const [page, setPage] = useState(0);
+  const [reloadTick, setReloadTick] = useState(0);
   const [data, setData] = useState<IngredientProposalPageDto | null>(null);
   const [lookups, setLookups] = useState<TaxonomyLookupsDto>({ allergens: [], aisleCategories: [] });
   const [loading, setLoading] = useState(true);
@@ -45,26 +46,39 @@ export function IngredientProposalsPage() {
   const [rejectReason, setRejectReason] = useState('');
   const [modalError, setModalError] = useState<string | null>(null);
 
-  const loadData = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const [proposals, meta] = await Promise.all([
-        adminApi.listIngredientProposals(page, PAGE_SIZE),
-        adminApi.getTaxonomyLookups(),
-      ]);
-      setData(proposals);
-      setLookups(meta);
-    } catch (err) {
-      setError(getErrorMessage(err, strings.common.loadError));
-    } finally {
-      setLoading(false);
-    }
-  }, [page]);
-
   useEffect(() => {
-    void loadData();
-  }, [loadData]);
+    let active = true;
+    Promise.resolve()
+      .then(() => {
+        if (!active) return undefined;
+        setLoading(true);
+        setError(null);
+        return Promise.all([
+          adminApi.listIngredientProposals(page, PAGE_SIZE),
+          adminApi.getTaxonomyLookups(),
+        ]);
+      })
+      .then((res) => {
+        if (active && res !== undefined) {
+          setData(res[0]);
+          setLookups(res[1]);
+        }
+      })
+      .catch((err) => {
+        if (active) setError(getErrorMessage(err, strings.common.loadError));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [page, reloadTick]);
+
+  const refreshProposals = async () => {
+    const proposals = await adminApi.listIngredientProposals(page, PAGE_SIZE);
+    setData(proposals);
+  };
 
   useEffect(() => {
     if (modal?.type !== 'MERGE') return;
@@ -158,13 +172,13 @@ export function IngredientProposalsPage() {
       }
       setModal(null);
       emitBadgesRefresh();
-      await loadData();
+      await refreshProposals();
     } catch (err) {
       if (isConflictError(err)) {
         setModal(null);
         setConflictBanner(getErrorMessage(err, strings.common.conflictFallback));
         emitBadgesRefresh();
-        await loadData();
+        await refreshProposals().catch(() => {});
       } else {
         setModalError(getErrorMessage(err, strings.common.actionError));
       }
@@ -189,7 +203,7 @@ export function IngredientProposalsPage() {
       {error ? (
         <Banner tone="danger" alert title={strings.common.loadError}>
           <p>{error}</p>
-          <button type="button" className="wk-link" onClick={() => void loadData()}>
+          <button type="button" className="wk-link" onClick={() => setReloadTick((t) => t + 1)}>
             {strings.common.retry}
           </button>
         </Banner>

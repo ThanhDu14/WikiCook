@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Banner } from '@/shared/ui/Banner';
 import { adminApi } from '../api/adminApi';
 import { formatShortDate, getErrorMessage } from '../lib/adminFormat';
@@ -15,29 +15,36 @@ export function AdminFeaturedPage() {
   const [actionError, setActionError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const loadFeatured = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await adminApi.listFeaturedRecipes();
-      setItems(response);
-      setOrderDirty(false);
-    } catch (err) {
-      setError(getErrorMessage(err, strings.common.loadError));
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    void loadFeatured();
-  }, [loadFeatured]);
+    let active = true;
+    Promise.resolve()
+      .then(() => {
+        if (!active) return undefined;
+        setLoading(true);
+        setError(null);
+        return adminApi.listFeaturedRecipes();
+      })
+      .then((response) => {
+        if (active && response !== undefined) {
+          setItems(response);
+          setOrderDirty(false);
+        }
+      })
+      .catch((err) => {
+        if (active) setError(getErrorMessage(err, strings.common.loadError));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const q = searchQuery.trim();
     if (!q) {
-      setCandidates([]);
-      return;
+      return undefined;
     }
     const timer = window.setTimeout(() => {
       adminApi
@@ -47,6 +54,8 @@ export function AdminFeaturedPage() {
     }, 250);
     return () => window.clearTimeout(timer);
   }, [searchQuery]);
+
+  const visibleCandidates = searchQuery.trim() ? candidates : [];
 
   const nextAvailableSlot = (): number => {
     const used = new Set(items.map((it) => it.position));
@@ -79,7 +88,9 @@ export function AdminFeaturedPage() {
     setActionError(null);
     try {
       await adminApi.unpinFeaturedRecipe(recipeId);
-      await loadFeatured();
+      const refreshed = await adminApi.listFeaturedRecipes();
+      setItems(refreshed);
+      setOrderDirty(false);
     } catch (err) {
       setActionError(getErrorMessage(err, strings.common.actionError));
     } finally {
@@ -134,7 +145,13 @@ export function AdminFeaturedPage() {
               placeholder={strings.featured.searchPlaceholder}
               aria-label={strings.featured.searchAria}
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                const next = e.target.value;
+                setSearchQuery(next);
+                if (!next.trim()) {
+                  setCandidates([]);
+                }
+              }}
             />
           </div>
           {orderDirty ? (
@@ -158,11 +175,11 @@ export function AdminFeaturedPage() {
         </Banner>
       ) : null}
 
-      {candidates.length > 0 ? (
+      {visibleCandidates.length > 0 ? (
         <section className="sx-card sx-stack">
           <h2 className="wk-h3">{strings.featured.candidatesHeading}</h2>
           <div className="sx-list">
-            {candidates.map((cand) => (
+            {visibleCandidates.map((cand) => (
               <div key={cand.recipeId} className="sx-between">
                 <div>
                   <strong>{cand.title}</strong>

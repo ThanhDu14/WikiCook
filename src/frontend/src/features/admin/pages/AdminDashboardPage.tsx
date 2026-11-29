@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Banner } from '@/shared/ui/Banner';
 import { adminApi } from '../api/adminApi';
 import { formatRelativeAge, getErrorMessage } from '../lib/adminFormat';
@@ -9,23 +9,30 @@ export function AdminDashboardPage() {
   const [data, setData] = useState<DashboardMetricsDto | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  const loadMetrics = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await adminApi.getDashboardMetrics();
-      setData(response);
-    } catch (err) {
-      setError(getErrorMessage(err, strings.common.loadError));
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const [reloadTick, setReloadTick] = useState(0);
 
   useEffect(() => {
-    void loadMetrics();
-  }, [loadMetrics]);
+    let active = true;
+    Promise.resolve()
+      .then(() => {
+        if (!active) return undefined;
+        setLoading(true);
+        setError(null);
+        return adminApi.getDashboardMetrics();
+      })
+      .then((response) => {
+        if (active && response !== undefined) setData(response);
+      })
+      .catch((err) => {
+        if (active) setError(getErrorMessage(err, strings.common.loadError));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [reloadTick]);
 
   return (
     <section className="sx-stack">
@@ -37,7 +44,7 @@ export function AdminDashboardPage() {
       {error ? (
         <Banner tone="danger" alert title={strings.common.loadError}>
           <p>{error}</p>
-          <button type="button" className="wk-link" onClick={() => void loadMetrics()}>
+          <button type="button" className="wk-link" onClick={() => setReloadTick((t) => t + 1)}>
             {strings.common.retry}
           </button>
         </Banner>

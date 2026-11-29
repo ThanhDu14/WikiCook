@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Banner } from '@/shared/ui/Banner';
 import { adminApi } from '../api/adminApi';
@@ -19,27 +19,40 @@ export function ModerationDetailPage() {
   const [busy, setBusy] = useState(false);
   const [dialogMode, setDialogMode] = useState<'REJECT' | 'REVISION' | null>(null);
 
-  const loadDetail = useCallback(async () => {
-    if (!Number.isFinite(recipeId) || recipeId <= 0) {
-      setError(strings.common.loadError);
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
-    setError(null);
+  useEffect(() => {
+    let active = true;
+    Promise.resolve()
+      .then(() => {
+        if (!active) return undefined;
+        if (!Number.isFinite(recipeId) || recipeId <= 0) {
+          throw new Error(strings.common.loadError);
+        }
+        setLoading(true);
+        setError(null);
+        return adminApi.getRecipeModerationDetail(recipeId);
+      })
+      .then((response) => {
+        if (active && response !== undefined) setDetail(response);
+      })
+      .catch((err) => {
+        if (active) setError(getErrorMessage(err, strings.common.loadError));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [recipeId]);
+
+  const refreshDetail = async () => {
     try {
       const response = await adminApi.getRecipeModerationDetail(recipeId);
       setDetail(response);
-    } catch (err) {
-      setError(getErrorMessage(err, strings.common.loadError));
-    } finally {
-      setLoading(false);
+    } catch {
+      // Keep conflict banner visible even if item is no longer pending.
     }
-  }, [recipeId]);
-
-  useEffect(() => {
-    void loadDetail();
-  }, [loadDetail]);
+  };
 
   const handleApprove = async () => {
     if (!detail || detail.ownSubmission) return;
@@ -58,7 +71,7 @@ export function ModerationDetailPage() {
       if (isConflictError(err)) {
         setConflictBanner(getErrorMessage(err, strings.common.conflictFallback));
         emitBadgesRefresh();
-        await loadDetail();
+        await refreshDetail();
       } else {
         setError(getErrorMessage(err, strings.common.actionError));
       }
@@ -97,7 +110,7 @@ export function ModerationDetailPage() {
       if (isConflictError(err)) {
         setConflictBanner(getErrorMessage(err, strings.common.conflictFallback));
         emitBadgesRefresh();
-        await loadDetail();
+        await refreshDetail();
       } else {
         setError(getErrorMessage(err, strings.common.actionError));
       }

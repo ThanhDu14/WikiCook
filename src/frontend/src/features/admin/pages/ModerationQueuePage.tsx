@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Banner } from '@/shared/ui/Banner';
 import { adminApi } from '../api/adminApi';
@@ -12,6 +12,7 @@ const MAX_BULK_ITEMS = 20;
 
 export function ModerationQueuePage() {
   const [page, setPage] = useState(0);
+  const [reloadTick, setReloadTick] = useState(0);
   const [data, setData] = useState<ModerationQueuePageDto | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -22,23 +23,37 @@ export function ModerationQueuePage() {
 
   const [bulkMode, setBulkMode] = useState<'APPROVE' | 'REJECT' | null>(null);
 
-  const loadQueue = useCallback(async (targetPage: number) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await adminApi.listModerationQueue(targetPage, PAGE_SIZE);
-      setData(response);
-      setSelectedIds(new Set());
-    } catch (err) {
-      setError(getErrorMessage(err, strings.common.loadError));
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    void loadQueue(page);
-  }, [page, loadQueue]);
+    let active = true;
+    Promise.resolve()
+      .then(() => {
+        if (!active) return undefined;
+        setLoading(true);
+        setError(null);
+        return adminApi.listModerationQueue(page, PAGE_SIZE);
+      })
+      .then((response) => {
+        if (active && response !== undefined) {
+          setData(response);
+          setSelectedIds(new Set());
+        }
+      })
+      .catch((err) => {
+        if (active) setError(getErrorMessage(err, strings.common.loadError));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [page, reloadTick]);
+
+  const refreshQueue = async () => {
+    const response = await adminApi.listModerationQueue(page, PAGE_SIZE);
+    setData(response);
+    setSelectedIds(new Set());
+  };
 
   const toggleItem = (item: ModerationQueueItemDto) => {
     if (item.ownSubmission) return;
@@ -71,13 +86,13 @@ export function ModerationQueuePage() {
       setBulkMode(null);
       setSuccessMessage(strings.moderation.bulkSuccess(result.processedCount));
       emitBadgesRefresh();
-      await loadQueue(page);
+      await refreshQueue();
     } catch (err) {
       setBulkMode(null);
       if (isConflictError(err)) {
         setConflictBanner(getErrorMessage(err, strings.common.conflictFallback));
         emitBadgesRefresh();
-        await loadQueue(page);
+        await refreshQueue().catch(() => {});
       } else {
         setError(getErrorMessage(err, strings.common.actionError));
       }
@@ -125,7 +140,7 @@ export function ModerationQueuePage() {
       {error ? (
         <Banner tone="danger" alert title={strings.common.loadError}>
           <p>{error}</p>
-          <button type="button" className="wk-link" onClick={() => void loadQueue(page)}>
+          <button type="button" className="wk-link" onClick={() => setReloadTick((t) => t + 1)}>
             {strings.common.retry}
           </button>
         </Banner>
