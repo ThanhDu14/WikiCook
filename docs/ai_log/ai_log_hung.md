@@ -1702,3 +1702,26 @@ Tiến hành triển khai SCRUM 87 giúp tôi, đồng thời gợi ý lệnh co
 ### Kiểm chứng đã thực hiện:
 - Script Python kiểm tra toàn bộ link tương đối (0 link hỏng) và số cột của mọi bảng Markdown (0 bảng lệch cột) trên 7 tài liệu PA4.
 - Đối chiếu phiên bản thư viện trong `src/backend/pom.xml` / `wikicook-app/pom.xml` (`imageio-webp` `3.15.3`, `org.sejda.imageio:webp-imageio`, `caffeine`) và số lượng file Flyway trong `wikicook-db/src/main/resources/db/migration/` (20 files `V001`–`V501`).
+
+## Mục 39: Soạn thảo & rà soát bộ test case thủ công UC-031-01 và đối chiếu test Spec Kit (SCRUM-103)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ & nền tảng** | OpenAI Codex desktop trên Linux và Google Antigravity (rà soát chéo) |
+| **Thời gian truy cập** | 2026-12-01, khoảng 20:30 – 21:25 (UTC+7) |
+| **Người phụ trách** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ Jira liên quan** | SCRUM-103 (Test Cases & Execution: `UC-031-01`), SCRUM-108 (Execution Log & Retest) |
+| **Nhánh Git** | `docs/SCRUM-103-ai-meal-plan-tests` |
+| **Minh chứng** | `docs/test/test-cases.md` (Section 4.1–4.4, `TC-UC-031-01-01` – `TC-UC-031-01-14`) |
+
+### Yêu cầu và nội dung được AI hỗ trợ
+
+- Soạn thảo bộ 14 ca kiểm thử thủ công bằng tiếng Anh cho `UC-031-01` dựa trên `docs/requirements/use-case-specification.md`, `specs/031-ai-weekly-meal-planner/spec.md`, `contracts/openapi.yaml` và `quickstart.md`, bao phủ đủ ràng buộc dị ứng, không đủ công thức (`422 NOT_ENOUGH_RECIPES`), LLM lỗi/timeout/JSON hỏng → bản nháp dự phòng `AUTO`, hết daily quota hệ thống vs giới hạn 5 lượt/giờ, lưu xác nhận vs bỏ nháp, công thức mới publish vào tập ứng viên, và kiểm tra không lộ khóa/PII (`TC-UC-031-01-14`, NFR-002/003).
+- Rà soát toàn bộ 51 file test Spec Kit hiện có của `031` (13 file ở `wikicook-ai`, 25 file ở `aiplanner`, 13 file ở `ai-planner`) cùng các file fixture/fake hỗ trợ để lập bảng phân loại `Reviewed / Refined / Added` ở mục 4.3.
+- Bổ sung khung bảng `4.4. Execution Log` với đủ các cột bắt buộc của PA5 ở trạng thái `Not Run` để sẵn sàng ghi nhận kết quả chạy trên release candidate.
+
+### Kiểm chứng và phần sinh viên xác nhận
+
+- Rà soát chéo chuẩn hóa dòng `Performed by / Reviewed by / Edited by` về đúng tên thành viên kèm GitHub handle (`Lê Quốc Hưng (LqHung06)`, `Nguyễn Thành Dự (ThanhDu14), pending`), tách phần AI hỗ trợ sang mục AI log này.
+- Kiểm tra toàn bộ 21/21 liên kết tương đối trong `docs/test/test-cases.md` bằng script Python (0 link hỏng) và đối chiếu nhãn giao diện (`Tạo bằng AI`, `Nới điều kiện`, `Chọn món`, `Lưu thực đơn`) khớp trực tiếp với mã nguồn frontend `ai-planner`.
+- Chờ Nguyễn Thành Dự (`@ThanhDu14`) review bộ test case và cập nhật kết quả thực thi thực tế khi chạy trên release candidate.
