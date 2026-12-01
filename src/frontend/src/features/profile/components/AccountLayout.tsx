@@ -13,7 +13,7 @@ const ITEMS: ReadonlyArray<{ label: string; icon: IconName; to?: string; end?: b
   { label: strings.nav.overview, icon: 'user', to: '/profile', end: true },
   { label: strings.nav.publicProfile, icon: 'eye', to: '/profile/edit' },
   { label: strings.nav.dietary, icon: 'salad', to: '/profile/dietary' },
-  { label: strings.nav.myRecipes, icon: 'chef' },
+  { label: strings.nav.myRecipes, icon: 'chef', to: '/me/recipes' },
   { label: strings.nav.shoppingHistory, icon: 'history', to: '/shopping-list/history' },
   { label: strings.nav.security, icon: 'lock' },
 ];

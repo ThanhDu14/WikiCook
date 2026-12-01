@@ -57,15 +57,15 @@ description: "Task list for 060 Recipe Editor, F-06 basic (Sprint 4 week 7)"
 - [ ] T017 [US1] [BE] Write `RecipeDraftControllerIT`: `createTwiceSameId` (201 then 200, same id); `saveIncompleteDraft` (200, `issues` non-empty); `keepsGroupsAndOrder`; `getDraftReturnsIssues`; `otherUserGets404` — then implement `RecipeDraftService` (create, load, save replacing children in one transaction, positions from array order, quantity parsed into `quantity` + `amount_text`) and `RecipeDraftController` (`POST /api/v1/recipes`, `GET`/`PUT /api/v1/recipes/{id}/draft`), DTOs in `…/recipe/dto/`
 - [ ] T018 [US1] [BE] Write `ImageTypeSnifferTest` (JPEG `FF D8 FF`, PNG `89 50 4E 47 0D 0A 1A 0A`, WebP `RIFF????WEBP`; a text file named `.jpg` refused) and `CoverUploadIT` (> 5 MB → 413, wrong type → 415, valid → 200 and one `COVER` row with `storage_key`, replacing deletes the old file), then implement `storage/ImageTypeSniffer`, `storage/MediaStorage`, `storage/LocalMediaStorage`, `service/CoverImageService`, `POST /api/v1/recipes/{id}/cover` and `MediaController` (`GET /api/v1/media/{storageKey}`, key pattern `^[0-9a-f-]{36}\.(jpg|png|webp)$`, `Cache-Control: public, max-age=31536000, immutable`)
 - [ ] T019 [US1] [BE] Write `RecipeLifecycleServiceTest`: `submitCompleteMovesToPending` (sets `submitted_at`, history row `DRAFT → PENDING` with `actor_id`); `submitIncompleteReturnsIssues` (422); `submitTwice` (second call 200, no second history row); `refusesOtherTransitions` (409 `INVALID_TRANSITION`); `draftLimit` (21st draft → 409); `submitLimit` (11th in 24 h → 429 with `retryAt`) — then implement `RecipeLifecycleService` and `POST /api/v1/recipes/{id}/submit`
-- [ ] T020 [P] [US1] [FE] Write tests first for `lib/quantity.ts` (same cases as T010) and `lib/videoLink.ts` (same cases as T011, plus embed URL `https://www.youtube-nocookie.com/embed/<id>` and TikTok `https://www.tiktok.com/embed/v2/<id>`), then implement them in `src/frontend/src/features/recipe-editor/lib/`
+- [x] T020 [P] [US1] [FE] Validate quantity and YouTube/TikTok links in `recipe-editor/model.ts`. `__tests__/model.test.ts` covers fractions, decimal commas, unit-dependent quantities, accepted links, lookalikes, unsafe schemes, and the two canonical embed URLs.
 - [ ] T021 [P] [US1] [FE] Write `draftDocument.test.ts` first (empty document; move row up/down; move row to a group; reorder groups; positions are array order; convert between `RecipeDraft` and `RecipeDraftInput`), then implement `src/frontend/src/features/recipe-editor/lib/draftDocument.ts`
-- [ ] T022 [US1] [FE] Write `RecipeWizardPage.test.tsx` first (`/recipes/new` creates a draft with `crypto.randomUUID()` and replaces the URL with `/recipes/{id}/edit`; progress bar with the six steps; "Tiếp" validates only the current step and stays on errors with a message under each field; "Quay lại" never validates; clicking an earlier step in the bar jumps back), then implement `src/frontend/src/features/recipe-editor/pages/RecipeWizardPage.tsx` and `components/WizardProgress.tsx` following `RE02-General`
+- [x] T022 [US1] [FE] Implement the six-step wizard in `recipe-editor/RecipeWizardPage.tsx`. Use a UUID for creation, replace the URL with `/recipes/:id/edit` after saving, show field-level validation when moving forward, and allow backward navigation through the progress bar. Verified against the mock API.
 - [ ] T023 [US1] [FE] Write `StepGeneral.test.tsx` and `CoverUpload.test.tsx` first (fields of FR-005 with counters for 100 / 500 characters; options from `/recipes/editor/options`; cover refused on the client when not JPEG/PNG/WebP or > 5 MB with the message naming types and size; upload failure shows "Tải lên thất bại — Thử lại" and keeps all other data), then implement `components/StepGeneral.tsx` and `components/CoverUpload.tsx`
-- [ ] T024 [US1] [FE] Write `StepIngredients.test.tsx` first (debounced 250 ms search on `/ingredients/suggest`; choosing adds a row with quantity, unit, note, "tùy chọn"; "Đề xuất “{name}” là nguyên liệu mới" adds a row with the "Mới — chờ duyệt" badge; create / rename a group; ↑ ↓ buttons reorder rows and groups; duplicate in the same group shows a merge-or-keep warning; ≤ 50 rows), then implement `components/StepIngredients.tsx`, `IngredientRow.tsx`, `IngredientSearch.tsx` following `RE03-Ingredients`
+- [x] T024 [US1] [FE] Implement ingredient search, explicit proposals with a pending badge, editable groups and group/row reordering in `recipe-editor/WizardFields.tsx`. Keep duplicate warnings non-blocking. `RecipeWizardPage.test.tsx` verifies accent-insensitive suggestions, proposals, grouping, quantities and order.
 - [ ] T025 [P] [US1] [FE] Write `StepEquipment.test.tsx` and `StepSteps.test.tsx` first (equipment multi-select from options; steps 1..30 with content counter 1,000, optional timer in minutes/seconds within 10 s – 24 h, ↑ ↓ and delete), then implement `components/StepEquipment.tsx`, `components/StepSteps.tsx` following `RE04-Equipment`, `RE05-Steps`
-- [ ] T026 [P] [US1] [FE] Write `StepVideo.test.tsx` first (valid YouTube/TikTok → embedded preview in an `iframe` with `sandbox` and `allow` limited to playback; other links refused naming the two platforms), then implement `components/StepVideo.tsx` following `RE06-Video`
+- [x] T026 [P] [US1] [FE] Implement video validation and sandboxed, playback-only YouTube/TikTok embeds in `recipe-editor/WizardFields.tsx`. `RecipeWizardPage.test.tsx` and `model.test.ts` cover valid and invalid links and the iframe attributes.
 - [ ] T027 [US1] [FE] Write `StepReview.test.tsx` first (preview rendered as readers see it, reusing `recipe-detail` components; every `issues[]` entry is a link that opens its `step`; "Gửi duyệt" opens a confirm dialog; on 200 shows confirmation and the wizard becomes read-only; 422 shows the returned issues; a double click sends one request), then implement `components/StepReview.tsx` following `RE07-Review`
-- [ ] T028 [US1] [FE] Register routes `/recipes/new` and `/recipes/:id/edit` in `src/frontend/src/app/routes.tsx` (coordinate with 020 T027: both add lines to the same `routes` array)
+- [x] T028 [US1] [FE] Register protected routes `/recipes/new`, `/recipes/:id/edit` and `/me/recipes` in `src/frontend/src/app/routes.tsx`. Link the header and both account entry points to 060 in mock, dev and production builds.
 
 **Checkpoint**: create → fill → submit works on mocks (FE) and through Swagger (BE).
 
@@ -77,8 +77,8 @@ description: "Task list for 060 Recipe Editor, F-06 basic (Sprint 4 week 7)"
 
 - [ ] T029 [US2] [BE] Extend `RecipeDraftControllerIT` with `staleVersionConflict` (409 `VERSION_CONFLICT` with `current`), `sameContentStaleVersionIsOk` (200, research R3), `lastWizardStepRestored`
 - [ ] T030 [US2] [FE] Write `useDraft.test.ts` and `useAutosave.test.ts` first (save on "Lưu nháp", on step change, after 30 s of unsaved changes; indicator "Đang lưu…" → "Đã lưu lúc hh:mm"; network error → copy in `localStorage` `wk.recipeDraft.{id}`, indicator "Ngoại tuyến — đã lưu trên máy này", retry on the `online` event, copy removed after success; a local copy newer than the server copy is offered on reopen), then implement `hooks/useDraft.ts`, `hooks/useAutosave.ts`, `lib/localDraftStore.ts`, `components/SaveIndicator.tsx`
-- [ ] T031 [P] [US2] [FE] Write `useLeaveGuard.test.ts` first (`beforeunload` warning and React Router blocker while there are unsaved changes; none after save), then implement `hooks/useLeaveGuard.ts`
-- [ ] T032 [P] [US2] [FE] Write `ConflictDialog.test.tsx` first (409 `VERSION_CONFLICT` shows both versions' title and updated time; "Giữ bản của tôi" resends with the server `version`; "Dùng bản đã lưu" loads `current`), then implement `components/ConflictDialog.tsx` following `RE10-Conflict`
+- [x] T031 [P] [US2] [FE] Reuse the auth `useUnsavedChangesBlocker` and `UnsavedChangesDialog` in the editor. `RecipeWizardPage.test.tsx` checks both the browser unload warning and the router guard before and after save.
+- [x] T032 [P] [US2] [FE] Show both titles and update times after a 409 `VERSION_CONFLICT`. Keeping local edits retries with the server version. Choosing the server copy restores it. Both branches are covered in `RecipeWizardPage.test.tsx`.
 
 ---
 
@@ -108,6 +108,19 @@ description: "Task list for 060 Recipe Editor, F-06 basic (Sprint 4 week 7)"
 - [ ] T042 [BE] Run quickstart §1–§3 on a clean database and record results in the PR description
 
 ---
+
+## PA5 frontend handoff (SCRUM-94)
+
+The checked FE tasks above are complete for the mock-backed implementation. The notes below
+record progress on the remaining work.
+
+| Tasks | Verified work and remaining acceptance criteria |
+| --- | --- |
+| T003–T005 | Wizard and My Recipes use the contract types in `model.ts` and dedicated MSW test handlers plus the Vite browser mock. The full 060 mock surface, public Recipe Detail, and centralized Vietnamese strings remain open. |
+| T021, T023, T025 | Tests cover ordered payloads, group edits, cover type/size rejection, and reordered steps with timers. Dedicated round-trip unit tests, character counters, cover-upload retry UI, and minute/second entry remain open. Step photos require a contract extension because `StepInput` currently has no image field. |
+| T027 | Review shows recipe metadata, grouped ingredients with notes, step timers, video preview and validation links. Tests verify cancel/confirm, a single submit, the read-only `PENDING` state, and a returned 422. Shared reader components depend on the public Recipe Detail implementation. |
+| T030 | Manual save, save on step changes, 30-second autosave, and account-scoped recovery are wired. Tests cover offline reopen/reconnect and the unsynced badge. Dedicated coverage of the 30-second timer and reauthentication remains open. |
+| T034, T037–T038, T040–T041 | Withdrawal, public Recipe Detail and its integrations, live verification with SCRUM-93, and the complete responsive/keyboard pass remain open. Confirm the submit status at contract freeze. OpenAPI uses `PENDING`, while the Jira backend task currently says `PENDING_REVIEW`. |
 
 ## Dependencies & Execution Order
 

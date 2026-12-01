@@ -1,0 +1,254 @@
+import { useEffect, useId, useState, type ReactNode } from 'react';
+import { recipeEditorApi } from './api';
+import { difficultyNames, ingredientGroups, issueMessage, videoPreview } from './model';
+import type { Difficulty, EditorOptions, General, Ingredient, IngredientSuggestion, Issue, Option, Step } from './model';
+
+type ErrorAt = (name: string) => Issue | undefined;
+
+function Field({ label, issue, children }: { label: string; issue?: Issue; children: ReactNode }) {
+  return (
+    <label className="re-field">
+      <span>{label}</span>
+      {children}
+      {issue && <small className="re-error" role="alert">{issueMessage(issue)}</small>}
+    </label>
+  );
+}
+
+function Pick({ label, options, value, change, issue }: { label: string; options: { id: number | string; name: string }[]; value?: number | string | null; change: (value: string) => void; issue?: Issue }) {
+  return (
+    <Field label={label} issue={issue}>
+      <select value={value ?? ''} onChange={event => change(event.target.value)} aria-invalid={Boolean(issue)}>
+        <option value="">Chọn {label.toLocaleLowerCase('vi')}</option>
+        {options.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
+      </select>
+    </Field>
+  );
+}
+
+export function Picks({ label, options, selected = [], change, limit, issue }: { label: string; options: Option[]; selected?: number[]; change: (values: number[]) => void; limit?: number; issue?: Issue }) {
+  return (
+    <fieldset className="re-picks">
+      <legend>{label}</legend>
+      <div className="re-pick-list">
+        {options.map(({ id, name }) => (
+          <label key={id}>
+            <input type="checkbox" checked={selected.includes(id)} disabled={limit != null && selected.length >= limit && !selected.includes(id)}
+              onChange={event => change(event.target.checked ? [...selected, id] : selected.filter(value => value !== id))} />
+            {name}
+          </label>
+        ))}
+      </div>
+      {issue && <small className="re-error" role="alert">{issueMessage(issue)}</small>}
+    </fieldset>
+  );
+}
+
+function NumberField({ label, value, set, min, max, issue }: { label: string; value?: number | null; set: (value: number | null) => void; min: number; max: number; issue?: Issue }) {
+  return <Field label={label} issue={issue}>
+    <input type="number" min={min} max={max} value={value ?? ''} aria-invalid={Boolean(issue)}
+      onChange={event => set(Number.isNaN(event.target.valueAsNumber) ? null : event.target.valueAsNumber)} />
+  </Field>;
+}
+
+const difficulties = Object.entries(difficultyNames).map(([id, name]) => ({ id, name }));
+
+export function GeneralFields({ value, options, change, cover, onCover, errorAt, saving }: {
+  value: General; options: EditorOptions; change: (value: General) => void; cover?: string | null;
+  onCover: (file: File) => void; errorAt: ErrorAt; saving: boolean;
+}) {
+  return (
+    <div className="re-stack">
+      <Field label="Tên công thức" issue={errorAt('general.title')}>
+        <input value={value.title ?? ''} maxLength={100} placeholder="Ví dụ: Canh chua cá lóc"
+          onChange={event => change({ ...value, title: event.target.value })} aria-invalid={Boolean(errorAt('general.title'))} />
+      </Field>
+      <Field label="Mô tả ngắn">
+        <textarea value={value.description ?? ''} rows={3} maxLength={500}
+          onChange={event => change({ ...value, description: event.target.value })} />
+      </Field>
+      <div className="re-cover">
+        {cover && <img src={cover} alt="Ảnh bìa công thức" />}
+        <Field label="Ảnh bìa" issue={errorAt('cover')}>
+          <input type="file" accept="image/jpeg,image/png,image/webp" disabled={saving}
+            onChange={event => { const file = event.currentTarget.files?.[0]; if (file) onCover(file); }} />
+          <small>JPEG, PNG hoặc WebP, tối đa 5 MB.</small>
+        </Field>
+      </div>
+      <div className="re-grid">
+        <Pick label="Ẩm thực" options={options.cuisines} value={value.cuisineId} issue={errorAt('general.cuisineId')}
+          change={id => change({ ...value, cuisineId: id ? Number(id) : null })} />
+        <Pick label="Danh mục" options={options.categories} value={value.categoryId} issue={errorAt('general.categoryId')}
+          change={id => change({ ...value, categoryId: id ? Number(id) : null })} />
+        <Pick label="Độ khó" options={difficulties} value={value.difficulty} issue={errorAt('general.difficulty')}
+          change={id => change({ ...value, difficulty: id ? id as Difficulty : null })} />
+        <NumberField label="Khẩu phần" min={1} max={50} value={value.servings} issue={errorAt('general.servings')}
+          set={servings => change({ ...value, servings })} />
+        <NumberField label="Sơ chế (phút)" min={0} max={1440} value={value.prepTimeMinutes} issue={errorAt('general.prepTimeMinutes')}
+          set={prepTimeMinutes => change({ ...value, prepTimeMinutes })} />
+        <NumberField label="Nấu (phút)" min={0} max={1440} value={value.cookTimeMinutes} issue={errorAt('general.cookTimeMinutes')}
+          set={cookTimeMinutes => change({ ...value, cookTimeMinutes })} />
+      </div>
+      <Picks label="Phương pháp nấu" options={options.methods} selected={value.methodIds} issue={errorAt('general.methodIds')}
+        change={methodIds => change({ ...value, methodIds })} />
+      <Picks label="Thẻ" options={options.tags} selected={value.tagIds} limit={10} change={tagIds => change({ ...value, tagIds })} />
+    </div>
+  );
+}
+
+function IngredientName({ row, change, issue, offline }: { row: Ingredient; change: (row: Ingredient) => void; issue?: Issue; offline: boolean }) {
+  const id = useId();
+  const query = row.ingredientId ? row.ingredientName ?? '' : row.proposedName ?? '';
+  const [suggestions, setSuggestions] = useState<{ query: string; items: IngredientSuggestion[] }>();
+  const [expanded, setExpanded] = useState(false);
+  const isProposed = Boolean(row.proposed);
+  useEffect(() => {
+    const value = query.trim();
+    if (!expanded || row.ingredientId || isProposed || !value || offline) return;
+    let ignore = false;
+    const timer = window.setTimeout(() => {
+      void recipeEditorApi.suggestions(value).then(({ items }) => {
+        if (!ignore) setSuggestions({ query: value, items });
+      }).catch(() => { if (!ignore) setSuggestions(undefined); });
+    }, 250);
+    return () => { ignore = true; window.clearTimeout(timer); };
+  }, [expanded, isProposed, offline, query, row.ingredientId]);
+
+  const searched = !offline && suggestions?.query === query.trim();
+  const items = searched ? suggestions.items : [];
+  const canPropose = expanded && !isProposed && !row.ingredientId && query.trim()
+    && (offline || (searched && items.length === 0));
+  return (
+    <div className="re-ingredient-name">
+      <Field label="Tên nguyên liệu" issue={issue}>
+        <input value={query} maxLength={100} placeholder="Tìm nguyên liệu"
+          aria-invalid={Boolean(issue)} aria-describedby={query && !row.ingredientId && !isProposed ? id : undefined}
+          onFocus={() => setExpanded(true)} onKeyDown={event => { if (event.key === 'Escape') setExpanded(false); }}
+          onChange={event => {
+            setExpanded(true);
+            change({ ...row, ingredientId: null, ingredientName: undefined, proposed: false, proposedName: event.target.value });
+          }} />
+      </Field>
+      {expanded && !row.ingredientId && items.length > 0 && (
+        <ul className="re-suggestions" aria-label="Nguyên liệu gợi ý">
+          {items.map(item => (
+            <li key={item.id}><button type="button" onClick={() => {
+              change({ ...row, ingredientId: item.id, ingredientName: item.name, proposed: item.proposed, proposedName: null });
+              setExpanded(false);
+            }}>{item.name}{item.proposed ? ' · chờ duyệt' : ''}</button></li>
+          ))}
+        </ul>
+      )}
+      {canPropose && <button type="button" className="re-text-button" onClick={() => {
+        change({ ...row, proposed: true, proposedName: query.trim() });
+        setExpanded(false);
+      }}>Đề xuất “{query.trim()}” là nguyên liệu mới</button>}
+      {isProposed && <small className="re-proposed">Mới — chờ duyệt</small>}
+      {!row.ingredientId && !isProposed && query && <small id={id}>Chọn nguyên liệu gợi ý hoặc đề xuất tên mới.</small>}
+    </div>
+  );
+}
+
+function move<T>(items: T[], index: number, delta: number) {
+  const next = [...items];
+  [next[index], next[index + delta]] = [next[index + delta], next[index]];
+  return next;
+}
+
+function RowActions({ index, total, shift, remove }: { index: number; total: number; shift: (delta: number) => void; remove?: () => void }) {
+  return <div className="re-row-actions">
+    <button type="button" className="wk-btn wk-btn--secondary wk-btn--sm" disabled={index === 0} onClick={() => shift(-1)}>Lên</button>
+    <button type="button" className="wk-btn wk-btn--secondary wk-btn--sm" disabled={index === total - 1} onClick={() => shift(1)}>Xuống</button>
+    {remove && <button type="button" className="wk-btn wk-btn--secondary wk-btn--sm" onClick={remove}>Xóa</button>}
+  </div>;
+}
+
+export function IngredientFields({ rows, options, change, errorAt, warnings, offline }: {
+  rows: Ingredient[]; options: EditorOptions; change: (rows: Ingredient[]) => void; errorAt: ErrorAt; warnings: Issue[]; offline: boolean;
+}) {
+  const groups = ingredientGroups(rows);
+  return <div className="re-stack">
+    {groups.some(group => group.name) && <fieldset className="re-item">
+      <legend>Thứ tự nhóm nguyên liệu</legend>
+      {groups.map((group, index) => <div key={group.key} className="re-group" role="group" aria-label={group.name || 'Không phân nhóm'}>
+        {group.name ? <input type="text" aria-label={`Đổi tên nhóm ${group.name}`} defaultValue={group.name} maxLength={60}
+          onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); }}
+          onBlur={event => {
+            const groupName = event.currentTarget.value.trim();
+            if (groupName !== group.name) change(rows.map(row => group.rows.includes(row) ? { ...row, groupName } : row));
+          }} /> : <span>Không phân nhóm</span>}
+        <RowActions index={index} total={groups.length}
+          shift={delta => change(move(groups, index, delta).flatMap(entry => entry.rows))} />
+      </div>)}
+    </fieldset>}
+    {rows.map((row, index) => {
+      const replace = (draftRow: Ingredient) => change(rows.map((entry, position) => position === index ? draftRow : entry));
+      const issue = (name: string) => errorAt(`ingredients[${index}].${name}`);
+      const warning = warnings.find(entry => entry.field === `ingredients[${index}]` || entry.field.startsWith(`ingredients[${index}].`));
+      return <fieldset key={row.clientKey} className="re-item">
+        <legend>Nguyên liệu {index + 1}</legend>
+        <div className="re-grid">
+          <IngredientName row={row} change={replace} issue={issue('name')} offline={offline} />
+          <Field label="Nhóm">
+            <input value={row.groupName ?? ''} maxLength={60} placeholder="Ví dụ: Nước dùng"
+              onChange={event => replace({ ...row, groupName: event.target.value })} />
+          </Field>
+          <Field label="Lượng" issue={issue('quantityText')}>
+            <input value={row.quantityText ?? ''} maxLength={20} onChange={event => replace({ ...row, quantityText: event.target.value })} />
+          </Field>
+          <Pick label="Đơn vị" options={options.units} value={row.unitId} issue={issue('unitId')}
+            change={id => replace({ ...row, unitId: id ? Number(id) : null })} />
+          <Field label="Ghi chú"><input value={row.note ?? ''} maxLength={100} onChange={event => replace({ ...row, note: event.target.value })} /></Field>
+          <label className="re-check"><input type="checkbox" checked={row.optional ?? false}
+            onChange={event => replace({ ...row, optional: event.target.checked })} /> Không bắt buộc</label>
+        </div>
+        {warning && <p className="re-notice re-warning">{issueMessage(warning)}</p>}
+        <RowActions index={index} total={rows.length} shift={delta => change(move(rows, index, delta))}
+          remove={() => change(rows.filter((_, position) => position !== index))} />
+      </fieldset>;
+    })}
+    {errorAt('ingredients') && <small className="re-error" role="alert">Thêm ít nhất một nguyên liệu.</small>}
+    <button type="button" className="wk-btn wk-btn--secondary" disabled={rows.length >= 50}
+      onClick={() => change([...rows, { clientKey: crypto.randomUUID(), quantityText: '', optional: false }])}>Thêm nguyên liệu</button>
+  </div>;
+}
+
+export function StepFields({ rows, change, errorAt }: { rows: Step[]; change: (rows: Step[]) => void; errorAt: ErrorAt }) {
+  return <div className="re-stack">
+    {rows.map((step, index) => {
+      const update = (value: Step) => change(rows.map((entry, position) => position === index ? value : entry));
+      return <fieldset key={step.clientKey} className="re-item">
+        <legend>Bước {index + 1}</legend>
+        <Field label="Cách thực hiện" issue={errorAt(`steps[${index}].content`)}>
+          <textarea value={step.content ?? ''} rows={4} maxLength={1000} onChange={event => update({ ...step, content: event.target.value })} />
+        </Field>
+        <NumberField label="Hẹn giờ (giây, tùy chọn)" min={10} max={86400} value={step.timerSeconds}
+          issue={errorAt(`steps[${index}].timerSeconds`)} set={timerSeconds => update({ ...step, timerSeconds })} />
+        <RowActions index={index} total={rows.length} shift={delta => change(move(rows, index, delta))}
+          remove={() => change(rows.filter((_, position) => position !== index))} />
+      </fieldset>;
+    })}
+    {errorAt('steps') && <small className="re-error" role="alert">Thêm ít nhất một bước nấu.</small>}
+    <button type="button" className="wk-btn wk-btn--secondary" disabled={rows.length >= 30}
+      onClick={() => change([...rows, { clientKey: crypto.randomUUID() }])}>Thêm bước nấu</button>
+  </div>;
+}
+
+export function VideoPreview({ src }: { src: string }) {
+  const [open, setOpen] = useState(false);
+  return open
+    ? <iframe title="Xem trước video công thức" className="re-video" src={src} loading="lazy"
+        sandbox="allow-scripts allow-same-origin allow-presentation" allow="encrypted-media; fullscreen; picture-in-picture"
+        referrerPolicy="strict-origin-when-cross-origin" />
+    : <button type="button" className="wk-btn wk-btn--secondary" onClick={() => setOpen(true)}>Xem trước video</button>;
+}
+
+export function VideoFields({ url, change, issue }: { url: string; change: (url: string) => void; issue?: Issue }) {
+  const preview = videoPreview(url.trim());
+  return <div className="re-stack">
+    <Field label="Video YouTube hoặc TikTok (tùy chọn)" issue={issue}>
+      <input type="url" value={url} maxLength={400} placeholder="https://…" onChange={event => change(event.target.value)} />
+    </Field>
+    {preview && <VideoPreview key={preview} src={preview} />}
+  </div>;
+}

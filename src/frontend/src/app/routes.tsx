@@ -18,6 +18,8 @@ import { CookingPage } from '@/features/cooking-mode/pages/CookingPage';
 import { DietaryProfilePage } from '@/features/profile/pages/DietaryProfilePage';
 import { EditProfilePage } from '@/features/profile/pages/EditProfilePage';
 import { MyAccountPage } from '@/features/profile/pages/MyAccountPage';
+import { RecipeWizardPage } from '@/features/recipe-editor/RecipeWizardPage';
+import { MyRecipesPage } from '@/features/recipe-editor/MyRecipesPage';
 import { RecipeReviewsPage } from '@/features/reviews/RecipeReviewsPage';
 import { PublicProfilePage } from '@/features/profile/pages/PublicProfilePage';
 import { AppLayout } from './AppLayout';
@@ -70,6 +72,9 @@ export const routes: RouteObject[] = [
           { path: 'profile', element: <MyAccountPage /> },
           { path: 'profile/edit', element: <EditProfilePage /> },
           { path: 'profile/dietary', element: <DietaryProfilePage /> },
+          { path: 'me/recipes', element: <MyRecipesPage /> },
+          { path: 'recipes/new', element: <RecipeWizardPage /> },
+          { path: 'recipes/:id/edit', element: <RecipeWizardPage /> },
         ],
       },
       // Offline-first pages (040): the list stays usable without a session, so no dialog covers it.

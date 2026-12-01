@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { http } from 'msw';
 import { type RouteObject } from 'react-router-dom';
 import { problem, signedInHandler } from '@/features/auth/__tests__/handlers';
@@ -23,6 +23,8 @@ describe('MyAccountPage (spec 011 T062, FR-001)', () => {
     expect(screen.getAllByRole('link', { name: /Hồ sơ ăn uống/ })[0]).toHaveAttribute('href', '/profile/dietary');
     expect(screen.getAllByRole('link', { name: /Hồ sơ công khai/ })[0]).toHaveAttribute('href', '/profile/edit');
     expect(screen.getAllByRole('link', { name: /Lịch sử mua sắm/ })[0]).toHaveAttribute('href', '/shopping-list/history');
+    expect(within(screen.getByRole('navigation', { name: 'Tài khoản' })).getByRole('link', { name: 'Công thức của tôi' })).toHaveAttribute('href', '/me/recipes');
+    expect(screen.getByRole('link', { name: /Công thức của tôi Bản nháp/ })).toHaveAttribute('href', '/me/recipes');
   });
 
   it('"Xem hồ sơ công khai" is a link to the public page of the signed-in person', async () => {
@@ -81,7 +83,7 @@ describe('MyAccountPage (spec 011 T062, FR-001)', () => {
     renderWithAuth(routes, '/profile');
 
     const menu = await screen.findByRole('navigation', { name: 'Tài khoản' });
-    for (const label of ['Công thức của tôi', 'Mật khẩu và bảo mật', 'Xóa tài khoản']) {
+    for (const label of ['Mật khẩu và bảo mật', 'Xóa tài khoản']) {
       const item = screen.getAllByText(label).find((node) => menu.contains(node))!;
       expect(item.closest('a')).toBeNull();
       expect(item.closest('[aria-disabled="true"]')).not.toBeNull();

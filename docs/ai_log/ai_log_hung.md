@@ -1702,3 +1702,27 @@ Tiến hành triển khai SCRUM 87 giúp tôi, đồng thời gợi ý lệnh co
 ### Kiểm chứng đã thực hiện:
 - Script Python kiểm tra toàn bộ link tương đối (0 link hỏng) và số cột của mọi bảng Markdown (0 bảng lệch cột) trên 7 tài liệu PA4.
 - Đối chiếu phiên bản thư viện trong `src/backend/pom.xml` / `wikicook-app/pom.xml` (`imageio-webp` `3.15.3`, `org.sejda.imageio:webp-imageio`, `caffeine`) và số lượng file Flyway trong `wikicook-db/src/main/resources/db/migration/` (20 files `V001`–`V501`).
+
+## Mục 40: Rà soát wizard công thức và bộ test mock PA5 (SCRUM-94)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ & nền tảng** | OpenAI Codex desktop trên Linux, Vitest/React Testing Library, Playwright Chromium, Docker và Atlassian MCP |
+| **Thời gian truy cập** | 2026-12-01, từ khoảng 20:57 (UTC+7) |
+| **Người phụ trách** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ Jira liên quan** | SCRUM-94 (frontend 060), SCRUM-93 (backend 060), SCRUM-110 (C4 và contract freeze) |
+| **Nhánh Git** | `feature/SCRUM-94-recipe-editor-wizard` |
+| **Minh chứng** | `specs/060-recipe-editor/tasks.md`, `RecipeWizardPage.test.tsx`, `model.test.ts`, và [danh sách route/component gửi Hiển](https://wikicook.atlassian.net/browse/SCRUM-110?focusedCommentId=10042) |
+
+### Yêu cầu và nội dung được AI hỗ trợ
+
+- Hưng đưa danh sách rà soát về điều hướng production, nội dung bước Xem lại, cảnh báo nguyên liệu trùng, khóa React của các dòng động, xung đột bản nháp, video, thay đổi chưa đồng bộ, test và checklist.
+- Codex đối chiếu với spec, OpenAPI và Jira, cập nhật điều hướng và wizard, triển khai xác nhận gửi duyệt, hộp thoại so sánh hai bản khi gặp 409, nhãn bản nháp chưa đồng bộ và kiểm thử hồi quy. Kiểm tra trình duyệt phát hiện focus về `body` sau khi đóng xác nhận bằng Escape. Codex sửa focus quay về nút Gửi duyệt và chạy lại bài kiểm tra.
+- Các mục trong Spec Kit được đối chiếu với phần đã chạy trên mock. Tích hợp thật, chia sẻ component với trang chi tiết công khai và ảnh từng bước vẫn được theo dõi trong checklist.
+
+### Kiểm chứng và phần sinh viên xác nhận
+
+- Codex chạy Vitest trên frontend (122 tệp, 956 ca đạt), build TypeScript/Vite thành công và ESLint không báo lỗi. Hai cảnh báo Fast Refresh hiện có thuộc cooking mode.
+- Chromium chạy luồng mock từ đăng nhập, nhập sáu bước và tải ảnh bìa đến xác nhận và công thức chỉ đọc trong tab Chờ duyệt. Có kiểm tra Escape, trả focus về nút gửi, chiều rộng 360 px và mục Công thức của tôi từ hồ sơ.
+- Ảnh Docker frontend build thành công. Nginx trả SPA khi mở trực tiếp cả ba route 060. Chromium chạy lại luồng trên build production với API mock, gồm bàn phím và viewport 360 px.
+- Góp ý đầu vào do Hưng cung cấp. Nghiệm thu của Hưng, review của Duy và chạy với API thật của SCRUM-93 sẽ được ghi bổ sung khi có kết quả.

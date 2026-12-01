@@ -66,10 +66,10 @@ function Header() {
           <input className="wk-input" placeholder="Tìm món, nguyên liệu…" aria-label="Tìm kiếm" title={SOON} disabled />
         </div>
         <div className="wx-nav__end ml-auto min-[901px]:ml-0">
-          <span className="wk-btn wk-btn--secondary wk-btn--sm cursor-default max-[900px]:!hidden" aria-disabled="true" title={SOON}>
+          <NavLink to="/recipes/new" className="wk-btn wk-btn--secondary wk-btn--sm max-[900px]:!hidden">
             <PenIcon />
             Viết công thức
-          </span>
+          </NavLink>
           <button className="wk-icon-btn wk-icon-btn--plain" type="button" aria-label="Thông báo" title={SOON} disabled>
             <BellIcon />
           </button>
