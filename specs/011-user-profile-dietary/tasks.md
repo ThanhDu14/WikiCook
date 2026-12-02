@@ -36,7 +36,7 @@ ghi mã acceptance scenario (`US1-3`…) hoặc edge case (`Edge: …`) mà nó 
   `DietRestrictions.hardRules` (T107b).
 - `userId` lấy qua `com.wikicook.common.security.CurrentUser`. Test dùng `HeaderCurrentUser` +
   `X-Test-User`, kế thừa `com.wikicook.support.AbstractPostgresIT`, dùng `RecipeFixtures` có sẵn.
-- 010 chưa có code. **Không tạo `com.wikicook.auth.api` giả trong nhánh 011** (research R19).
+- 010 đã vào `main` (SCRUM-74, PR #89, #96, #97): `com.wikicook.auth.api` có `AuditWriter`, `BlockedEmails`, `ClosureTokens`, `ReauthService`, `AccountResetEvent`; **chưa có** `AccountGuard`, `SessionControl`, `PasswordService` (010 T168) và `PasswordCheckLimiter` (010 T168a), nên US3, US4 làm kèm các task đó (T072a). Vẫn **không tạo `com.wikicook.auth.api` giả trong nhánh 011** (research R19): thêm đúng interface của 010 vào package đó như 010 T168 ghi. *(Cập nhật 2026-12-02, SCRUM-100.)*
 - Giao diện: class `wk-`, màn `PF01`–`PF08` trong `docs/analysis-and-design/ui-ux/screens/`; Tailwind
   chỉ dùng cho bố cục.
 
@@ -47,6 +47,7 @@ ghi mã acceptance scenario (`US1-3`…) hoặc edge case (`Edge: …`) mà nó 
 | SCRUM-72 | Tài liệu Spec Kit 010 + 011 | spec, plan, research, data-model, contracts, quickstart, tasks; T001 | Hiển; Hưng; 13/11 |
 | SCRUM-75 | Backend 011 | Mọi task sửa `src/backend/**`: T002–T005, T007–T013, T016–T024, T027–T034a, T039–T047, phần backend của Phase 4–8, T134 | Hiển; Hưng; 18/11 |
 | SCRUM-76 | Frontend 010 + 011 | Mọi task sửa `src/frontend/**`: T006, T014, T015, T025, T026, T035–T038, T048–T051, phần frontend của Phase 4–8, T131–T133 | Hưng; Hiển; 18/11 |
+| SCRUM-100 | Đóng known gap Sprint 04 mục 4.5 (Sprint 05): US3, US4 backend và frontend | T072a, T073–T102, T110, T114, T116, T118 (phần `account-closure`), T130a (phần bảng đã có), T131 (US3, US4) | Hiển; Hưng; 06/12 |
 
 - Task tài liệu và kiểm chứng (T108, T130, T130a, T130b, T135–T140) ghi mã của phần chúng kiểm; T135 (thử với người dùng) chưa có mã trong Sprint 04.
 - **Đề xuất phạm vi cho PA4, cần nhóm chốt**: SCRUM-75 yêu cầu hồ sơ và hồ sơ ăn uống lưu được qua API, có kiểm tra quyền và riêng tư, tương ứng Phase 1–4 và Phase 7 (US1, US2, US5), cộng T112 khi 010 Phase 2 đã merge. US3, US4 (Phase 5, 6) cần Phase 8 của 010, nên để sau 18/11.
@@ -189,7 +190,9 @@ ghi mã acceptance scenario (`US1-3`…) hoặc edge case (`Edge: …`) mà nó 
 
 **Independent Test**: Đăng nhập hai trình duyệt, đổi mật khẩu ở một bên, bên kia bị đăng xuất; tài khoản chỉ Google thấy "Đặt mật khẩu". Quickstart Q18–Q20.
 
-**Cần 010**: backend chờ Phase 8 của 010. Frontend làm trước trên `msw`.
+**Cần 010**: 010 đã vào `main` nhưng còn thiếu `AccountGuard`, `SessionControl`, `PasswordService`, `PasswordCheckLimiter` (010 T158, T158a, T168, T168a); làm chúng trước trong cùng nhánh (T072a). Frontend làm trước trên `msw`. Phần Google của US3-6 làm với WireMock qua 010 T144, T149a; chỉ tính là chạy được với Google thật sau 010 T149b (🕓 #20).
+
+- [ ] T072a [US3] ⛓ A (Sprint 05, SCRUM-100; làm đầu tiên, commit riêng) Điều kiện của US3, US4 còn thiếu ở 010, theo đúng task của 010: T158 và T158a (test), T168 (`AccountGuard`, `SessionControl`, `PasswordService`, `PasswordServiceImpl`), T168a (`PasswordCheckLimiter`, `POST /auth/reauthenticate` đếm sai và trả 429). Kèm hai điểm nối của 011: T116 (adapter `ProfileAuditPort` → `AuditWriter`, hiện `noAudit()` không ghi gì nên `PASSWORD_CHANGED`, `PASSWORD_SET`, `ACCOUNT_DELETED` sẽ mất) và phần `POST /api/v1/account-closure` của T118 (đưa vào `BEARER_IGNORED` ở src/backend/wikicook-app/src/main/java/com/wikicook/auth/security/PublicRoutes.java vì dùng `closureToken`, không dùng bearer; `RouteProtectionIT` xanh). Tick các task này ở tasks.md của 010 và 011 chỉ khi test của chúng chạy xanh
 
 ### Tests for User Story 3 ⚠️ (viết trước, phải FAIL)
 
@@ -198,7 +201,7 @@ ghi mã acceptance scenario (`US1-3`…) hoặc edge case (`Edge: …`) mà nó 
 - [ ] T075 [P] [US3] ⛓ A 🕓 #12 Integration test `PasswordCheckLimitIT` – US3-2, FR-030: lần sai thứ 5 trong 15 phút vẫn trả 422 `INVALID_CURRENT_PASSWORD`, lần thử kế tiếp trả 429 `PASSWORD_CHECK_LIMITED` có `retryAfterSeconds`; đăng nhập không bị khóa trong src/backend/wikicook-app/src/test/java/com/wikicook/profile/controller/PasswordCheckLimitIT.java
 - [ ] T076 [P] [US3] ⛓ A Integration test `PasswordSessionRevocationIT` – **SC-005**, US3-4, FR-028: hai phiên JWT thật, đổi mật khẩu ở phiên A, 100% phiên khác bị từ chối ở request kế tiếp, phiên A tiếp tục; đặt mật khẩu cũng vậy trong src/backend/wikicook-app/src/test/java/com/wikicook/profile/controller/PasswordSessionRevocationIT.java
 - [ ] T077 [P] [US3] ⛓ A Integration test `PasswordAuditIT` – FR-042: `PASSWORD_CHANGED`, `PASSWORD_SET` không có `details`, không có mật khẩu trong log trong src/backend/wikicook-app/src/test/java/com/wikicook/profile/controller/PasswordAuditIT.java
-- [ ] T078 [P] [US3] Test `SecurityPage.test.tsx` trên `msw` – US3-1, US3-2, US3-3, US3-4, US3-5, US3-6 (`?reauth=cancelled` hiện lý do), `Edge: Stale tab`, `Edge: Network loss` (ô mật khẩu bị xóa), `Edge: Repeated clicks`, Gap 011-G, H, I trong src/frontend/src/features/profile/__tests__/SecurityPage.test.tsx
+- [ ] T078 [P] [US3] Test `SecurityPage.test.tsx` trên `msw` – US3-1, US3-2, US3-3, US3-4, US3-5, US3-6 (`?reauth=cancelled` hiện lý do), `Edge: Stale tab`, `Edge: Network loss` (ô mật khẩu bị xóa), `Edge: Repeated clicks`, Gap 011-G, H, I; mục "Mật khẩu và bảo mật" ở menu tài khoản và thẻ ở trang tổng quan là link tới `/profile/security`, không còn "Sắp có" trong src/frontend/src/features/profile/__tests__/SecurityPage.test.tsx
 
 ### Implementation for User Story 3
 
@@ -207,7 +210,7 @@ ghi mã acceptance scenario (`US1-3`…) hoặc edge case (`Edge: …`) mà nó 
 - [ ] T081 [US3] ⛓ A Cài `PasswordChangeService` theo bảng research R10, dùng `PasswordService`, `ReauthService`, `SessionControl`, `CurrentAccount.sessionId()` trong src/backend/wikicook-app/src/main/java/com/wikicook/profile/service/PasswordChangeService.java (làm T073 xanh; cần T168, T117 của 010)
 - [ ] T082 [US3] ⛓ A Tạo `PasswordController` (`POST /me/password`, `POST /me/password/initial`) trong src/backend/wikicook-app/src/main/java/com/wikicook/profile/controller/PasswordController.java (làm T074, T075, T076, T077 xanh)
 - [ ] T083 [P] [US3] Tạo `accountApi.ts` trong src/frontend/src/features/profile/api/accountApi.ts
-- [ ] T084 [US3] ⛓ A Tạo `ChangePasswordForm`, `SetPasswordForm` trong src/frontend/src/features/profile/components/, `SecurityPage` theo `PF06` trong src/frontend/src/features/profile/pages/SecurityPage.tsx, route `profile/security` trong src/frontend/src/app/routes.tsx. Tạm: `<input type="password">` tới khi có `PasswordField` (T055 của 010); làm T078 xanh
+- [ ] T084 [US3] ⛓ A Tạo `ChangePasswordForm`, `SetPasswordForm` trong src/frontend/src/features/profile/components/, `SecurityPage` theo `PF06` trong src/frontend/src/features/profile/pages/SecurityPage.tsx, route `profile/security` trong src/frontend/src/app/routes.tsx. Tạm: `<input type="password">` tới khi có `PasswordField` (T055 của 010); nối mục "Mật khẩu và bảo mật" của `ITEMS` trong src/frontend/src/features/profile/components/AccountLayout.tsx (hiện không có `to`, hiện "Sắp có") và thẻ `securityCard` trong src/frontend/src/features/profile/pages/MyAccountPage.tsx tới `/profile/security`, sửa `MyAccountPage.test.tsx`; làm T078 xanh
 
 **Checkpoint**: Quickstart Q18–Q20 đạt, cần 010.
 
@@ -219,31 +222,31 @@ ghi mã acceptance scenario (`US1-3`…) hoặc edge case (`Edge: …`) mà nó 
 
 **Independent Test**: Tài khoản có công thức đã xuất bản, bản nháp, công thức chờ duyệt, review, cooksnap, meal plan, shopping list, bộ sưu tập; xóa sau khi xác thực lại, mỗi mục đúng trạng thái, không đăng nhập lại được. Quickstart Q21–Q26.
 
-**Cần 010**: như Phase 5.
+**Cần 010**: như Phase 5 (T072a). Từ 2026-12-02 bảng `cooksnaps` đã có ở `V501` (xem T088, T098); `collections` (`V502`, SCRUM-99) chưa có.
 
 ### Tests for User Story 4 ⚠️ (viết trước, phải FAIL)
 
 - [ ] T085 [P] [US4] ⛓ A Unit test `AccountDeletionServiceTest` (mock) – `InOrder` đúng bảng research R11: `confirmation` → xác thực lại hoặc `consume` → `AccountGuard` → khóa dòng → `BlockedEmails` chỉ khi `BANNED` → audit → hai port → `DELETE users`; `delete` thường sai → 422 `CONFIRMATION_MISMATCH` trong src/backend/wikicook-app/src/test/java/com/wikicook/profile/service/AccountDeletionServiceTest.java
 - [ ] T086 [P] [US4] ⛓ A, B Integration test `AccountDeletionIT` – US4-3, US4-4 (`author_id` NULL), US4-5, US4-7, US4-12 (đăng ký lại được, không có hash), `Edge: Other session` (phiên khác 401) trong src/backend/wikicook-app/src/test/java/com/wikicook/profile/controller/AccountDeletionIT.java
 - [ ] T087 [P] [US4] ⛓ B 🕓 #6 Integration test `ArchivedRecipesOnDeletionIT` – US4-5, FR-033: `ARCHIVED` ở lại, tác giả NULL, vẫn ẩn; review và `collection_recipes` của người khác còn; revision đang mở của công thức được giữ bị xóa trong src/backend/wikicook-app/src/test/java/com/wikicook/profile/controller/ArchivedRecipesOnDeletionIT.java
-- [ ] T088 [P] [US4] ⛓ E 🕓 #4 Integration test `ReviewCooksnapOnDeletionIT` – US4-6: `CooksnapCleanupPort.deleteAll` được gọi trong transaction. Tạm: mock port vì `V501` chưa có; khi có 070 kiểm tra thật review ẩn danh, điểm không đổi, cooksnap và file mất, trong src/backend/wikicook-app/src/test/java/com/wikicook/profile/controller/ReviewCooksnapOnDeletionIT.java
+- [ ] T088 [P] [US4] ⛓ E 🕓 #4 Integration test `ReviewCooksnapOnDeletionIT` – US4-6: `CooksnapCleanupPort.deleteAll` được gọi trong transaction. `V501` đã có (2026-12-02): test **thật** trên `reviews`, `cooksnaps` của 070 – review ở lại ẩn danh (`reviews.user_id` NULL), điểm và số review của công thức không đổi, cooksnap của người xóa mất cả dòng lẫn file (kiểm `storage_key` không còn trong `StorageService`), cooksnap của người khác còn; port ném lỗi → cả hai còn nguyên. Bản mock giữ lại cho kiểm tra thứ tự `InOrder` ở T085 trong src/backend/wikicook-app/src/test/java/com/wikicook/profile/controller/ReviewCooksnapOnDeletionIT.java
 - [ ] T089 [P] [US4] ⛓ A Integration test `AccountDeletionGuardIT` – US4-2 (sai chữ, chưa xác thực lại → không xóa gì), US4-8 (409 `LAST_ADMINISTRATOR`), US4-10, `Edge: Suspended deletes` (403 `ACCOUNT_SUSPENDED` có `endsAt`; hết hạn thì xóa được; bị đình chỉ giữa lúc xóa → từ chối) trong src/backend/wikicook-app/src/test/java/com/wikicook/profile/controller/AccountDeletionGuardIT.java
 - [ ] T090 [P] [US4] ⛓ A Integration test `AccountClosureIT` – US4-11, FR-037b, `Edge: Banned deletes`: `closureToken` thay bearer, hash vào `blocked_emails`, không có email rõ, đăng ký lại bị từ chối; token dùng lại → 410 `TOKEN_INVALID`; được gỡ cấm khi token còn hạn → 409 `ACCOUNT_STATE_CHANGED`; bị đình chỉ khi token còn hạn → 403 `ACCOUNT_SUSPENDED` trong src/backend/wikicook-app/src/test/java/com/wikicook/profile/controller/AccountClosureIT.java
 - [ ] T091 [P] [US4] ⛓ A **SC-006**, US4-9 Integration test `AccountDeletionFailureIT` – buộc `AuthoredRecipeCleanupPort`, `CooksnapCleanupPort`, `BlockedEmails` và `DELETE users` lần lượt ném lỗi: mọi dòng còn nguyên, `closureToken` chưa bị tiêu thụ, file avatar còn, thử lại xóa được; kết thúc mỗi lần chạy kiểm FR-033–FR-036 trên các bảng đã có, `reviews`, `cooksnaps`, `collections` thêm ở T130a, trong src/backend/wikicook-app/src/test/java/com/wikicook/profile/controller/AccountDeletionFailureIT.java
 - [ ] T092 [P] [US4] ⛓ A Integration test `AccountDeletionRepeatIT` – `Edge: Repeated clicks`: hai request đồng thời chỉ xóa một lần, một dòng audit; hai Administrator tự xóa đồng thời không deadlock trong src/backend/wikicook-app/src/test/java/com/wikicook/profile/controller/AccountDeletionRepeatIT.java
 - [ ] T093 [P] [US4] ⛓ A 🕓 #12 Integration test `DeletionReauthLimitIT` – US4-13: sai mật khẩu ở `POST /auth/reauthenticate` cộng chung với đổi mật khẩu, 429 `PASSWORD_CHECK_LIMITED`, không xóa gì, đăng nhập không bị khóa trong src/backend/wikicook-app/src/test/java/com/wikicook/profile/controller/DeletionReauthLimitIT.java
-- [ ] T094 [P] [US4] Test `DeleteAccountPage.test.tsx` trên `msw` – US4-1 (nút tắt tới khi gõ đúng `DELETE`; hai danh sách dữ liệu, có "đã lưu trữ"), US4-2, US4-3, US4-8, US4-10, US4-13, `Edge: Repeated clicks`, Gap 011-J, K, L, M trong src/frontend/src/features/profile/__tests__/DeleteAccountPage.test.tsx
+- [ ] T094 [P] [US4] Test `DeleteAccountPage.test.tsx` trên `msw` – US4-1 (nút tắt tới khi gõ đúng `DELETE`; hai danh sách dữ liệu, có "đã lưu trữ"), US4-2, US4-3, US4-8, US4-10, US4-13, `Edge: Repeated clicks`, Gap 011-J, K, L, M; mục "Xóa tài khoản" ở menu là link tới `/profile/delete` trong src/frontend/src/features/profile/__tests__/DeleteAccountPage.test.tsx
 - [ ] T095 [P] [US4] Test `AccountClosurePage.test.tsx` trên `msw` – US4-11: đọc `#token=`, xóa khỏi URL bằng `history.replaceState`; không có token thì không xóa được trong src/frontend/src/features/profile/__tests__/AccountClosurePage.test.tsx
 
 ### Implementation for User Story 4
 
 - [ ] T096 [P] [US4] Tạo record `DeleteAccountRequest`, `AccountClosureRequest` trong src/backend/wikicook-app/src/main/java/com/wikicook/profile/dto/
 - [ ] T097 [US4] ⛓ B 🕓 #6 Tạo `AuthoredRecipeCleanupPort` và stand-in `JdbcAuthoredRecipeCleanup`: xóa `DRAFT`, `PENDING`, `REVISION_REQUESTED`, `REJECTED` và revision `DRAFT`, `PENDING`, `REVISION_REQUESTED` của công thức được giữ, khai báo trong `ProfileDefaultsConfig`, trong src/backend/wikicook-app/src/main/java/com/wikicook/profile/port/ (060 cài bean thật, gồm xóa ảnh)
-- [ ] T098 [US4] ⛓ E 🕓 #4 Tạo `CooksnapCleanupPort`, bean mặc định không làm gì trong src/backend/wikicook-app/src/main/java/com/wikicook/profile/port/CooksnapCleanupPort.java (070 cài khi có `V501`)
+- [ ] T098 [US4] ⛓ E 🕓 #4 Tạo `CooksnapCleanupPort` trong src/backend/wikicook-app/src/main/java/com/wikicook/profile/port/CooksnapCleanupPort.java. **Đề xuất mới 2026-12-02, chờ duyệt (🕓 #4):** `V501` đã vào `main` và đặt `cooksnaps.user_id` là `ON DELETE SET NULL` (không phải `CASCADE` như dòng 4 của bảng chờ chốt từng giả định), nên bean mặc định "không làm gì" sẽ để lại ảnh cá nhân ẩn danh, trái FR-035 và SC-006. Thay bằng stand-in `JdbcCooksnapCleanup` (khai báo trong `ProfileDefaultsConfig`, `@ConditionalOnMissingBean`): `SELECT storage_key FROM cooksnaps WHERE user_id = ?`, `DELETE`, rồi `StorageService.registerPostCommitDeletion` của `review.service` cho từng khóa; 070 có thể thay bằng bean của mình
 - [ ] T099 [US4] Tạo `AccountRowRepository` (`SELECT email, status, avatar_storage_key … FOR UPDATE`, `DELETE FROM users`) trong src/backend/wikicook-app/src/main/java/com/wikicook/profile/repository/AccountRowRepository.java
 - [ ] T100 [US4] ⛓ A Cài `AccountDeletionService` một `@Transactional` theo bảng research R11, `afterCommit` xóa avatar; audit `ACCOUNT_DELETED` với `{"banned": …}` trong src/backend/wikicook-app/src/main/java/com/wikicook/profile/service/AccountDeletionService.java (làm T085 xanh; cần T168, T166, T117, T092 của 010)
 - [ ] T101 [US4] ⛓ A Tạo `AccountDeletionController` (`POST /me/deletion`), `AccountClosureController` (`POST /account-closure`) trong src/backend/wikicook-app/src/main/java/com/wikicook/profile/controller/ (làm T086, T087, T088, T089, T090, T091, T092, T093 xanh)
-- [ ] T102 [US4] Tạo `DeletionSummary`, `ConfirmDeletionForm` trong src/frontend/src/features/profile/components/; `DeleteAccountPage`, `AccountClosurePage`, `GoodbyePage` theo `PF07`, `PF08` trong src/frontend/src/features/profile/pages/; route `profile/delete`, `account-closure`, `goodbye` trong src/frontend/src/app/routes.tsx; sau khi xóa xóa token, báo tab khác, `location.replace('/goodbye')` (làm T094, T095 xanh)
+- [ ] T102 [US4] Tạo `DeletionSummary`, `ConfirmDeletionForm` trong src/frontend/src/features/profile/components/; `DeleteAccountPage`, `AccountClosurePage`, `GoodbyePage` theo `PF07`, `PF08` trong src/frontend/src/features/profile/pages/; route `profile/delete`, `account-closure`, `goodbye` trong src/frontend/src/app/routes.tsx; sau khi xóa xóa token, báo tab khác, `location.replace('/goodbye')`; nối mục "Xóa tài khoản" trong menu của src/frontend/src/features/profile/components/AccountLayout.tsx (hiện là `<span>` "Sắp có") tới `/profile/delete`, và đảm bảo `/goodbye`, `/account-closure` là route công khai trong src/frontend/src/app/routes.tsx (người bị cấm và người vừa xóa không có phiên) (làm T094, T095 xanh)
 
 **Checkpoint**: Quickstart Q21–Q26 đạt, cần 010; SC-006 xanh trên các bảng đã có, đóng hẳn ở T130a.
 
@@ -308,7 +311,7 @@ ghi mã acceptance scenario (`US1-3`…) hoặc edge case (`Edge: …`) mà nó 
 
 ### 8d. Bàn giao dữ liệu và kịch bản phụ thuộc module khác (SC-002, SC-006, SC-008)
 
-- [ ] T130a ⛓ B, E Bàn giao US4-4, US4-6, FR-033, FR-035, FR-036: 060 và trang công thức hiện "Người dùng đã xóa", không tên, ảnh, link, kèm test; 070 cài `CooksnapCleanupPort`, mở rộng T088 với bảng thật (review ẩn danh, điểm không đổi, cooksnap và file mất); 080 khai báo `CASCADE` ở `V502`, thêm `collections` vào T086. Khi xong chạy lại T091, Q22 đủ mọi mục. SC-006, SC-008 chỉ đóng ở bước này
+- [ ] T130a ⛓ B, E Bàn giao US4-4, US4-6, FR-033, FR-035, FR-036: 060 và trang công thức hiện "Người dùng đã xóa", không tên, ảnh, link, kèm test; 070: `V501` đã có nên T088 chạy với bảng thật ngay trong SCRUM-100 (stand-in T098 hoặc bean của 070); 080 (SCRUM-99, cũng do Hiển làm trong Sprint 05) khai báo `CASCADE` ở `V502`, rồi mới thêm `collections` vào T086, T091. Khi xong chạy lại T091, Q22 đủ mọi mục. SC-006, SC-008 chỉ đóng ở bước này
 - [ ] T130b ⛓ B, C 🕓 #18 Điền `kind` và `ingredient_allergens` cho khoảng 2.900 nguyên liệu qua tools/angingon-scraper/mappings/ingredients.csv, moderator duyệt; chạy lại T103 trên dữ liệu đã duyệt. Trước đó không tuyên bố lọc dị ứng an toàn trên dữ liệu cào (FR-010a, SC-002)
 
 ---
@@ -364,7 +367,7 @@ Thứ tự chạy: Phase 1 → 2 → 3, 4 → 7, 8b, 8c → (010 merge) → 8a �
 | T040 | B, E | `JdbcIngredientCatalog`, `JdbcCuisineCatalog` | Bean thật tự thay |
 | T064 | B | `JdbcPublicRecipes` | 060 cài bean thật |
 | T097, T086, T087 | B | `JdbcAuthoredRecipeCleanup`, chưa xóa file ảnh | 060 cài bean thật, gồm file |
-| T098, T088 | E | Port không làm gì, test mock | 070 cài port khi có `V501` |
+| T098, T088 | E | `V501` đã có: stand-in `JdbcCooksnapCleanup` xóa dòng và file (đề xuất 2026-12-02, chờ duyệt); nếu không được duyệt thì port không làm gì và SC-006 phần cooksnap **không** đóng | 070 thay bằng bean của mình |
 | T122, T125 | B, E | Test gọi trực tiếp interface | 100 gọi khi merge, gộp `ingredient_allergens` |
 | T128, T129 | B, E | 060, 070 chưa gọi | Dùng khi có màn tác giả |
 | T034, T034a, T042a, T046, T047 | C, D | Không cần: chữ ký port giữ nguyên | C sửa test theo T047 nếu xung đột |
@@ -380,7 +383,7 @@ Thứ tự chạy: Phase 1 → 2 → 3, 4 → 7, 8b, 8c → (010 merge) → 8a �
 |---|---|---|---|
 | #1 | T001 | Duyệt PR SCRUM-72 (mã Jira đã có) | Không bắt đầu code khi PR chưa được duyệt |
 | #2 | T106, T109 | Dự sửa 030, 031 | 011 không sửa `ServingsPolicy` |
-| #4 | T088, T098 | Chung sửa 070, chốt cấu trúc `cooksnaps` | Không viết query cooksnap trước khi có `V501` |
+| #4 | T088, T098 | Chung sửa 070, chốt cấu trúc `cooksnaps`. `V501` đã vào `main` với `user_id ON DELETE SET NULL` (khác giả định `CASCADE`); chờ duyệt stand-in `JdbcCooksnapCleanup` | Không coi cooksnap đã xóa theo tài khoản nếu chưa có test thật trên `V501` |
 | #6 | T087, T097 | Duy duyệt FR-034, B xác nhận | Giữ `ARCHIVED` mới là quyết định chờ duyệt, đổi lại một điều kiện SQL |
 | #7 | T105 | Dự sửa 031, 030 | Không đổi code picker trong nhánh 011 |
 | #8 | T122, T125 | Chung thêm merge vào 100 | Không viết thao tác merge ở 011 |
@@ -389,7 +392,7 @@ Thứ tự chạy: Phase 1 → 2 → 3, 4 → 7, 8b, 8c → (010 merge) → 8a �
 | #12 | T075, T093, T138 | Duy duyệt; T168a của 010 | Không đếm mật khẩu sai ở 011 |
 | #17 | T137 | Spec được duyệt, Dự cập nhật một lượt cùng 010 | Không coi `full-schema.md` đã phản ánh `V211` trước khi cập nhật |
 | #18 | T103, T130b | B, C điền mapping, chưa có người nhận và hạn | Không coi SC-002 đạt trên dữ liệu cào |
-| #20 | Phần Google của T074 (US3-6), T084, T089, T094, T102 | 010 T149b thử xác thực lại với Google thật | Không coi xác thực lại bằng Google đã chạy được chỉ vì WireMock xanh; tài khoản có mật khẩu không bị chặn |
+| #20 | Phần Google của T074 (US3-6), T084, T089, T094, T102 | 010 T149b thử xác thực lại với Google thật | Không coi xác thực lại bằng Google đã chạy được chỉ vì WireMock xanh; tài khoản có mật khẩu không bị chặn. Từ 2026-12-02 code làm với WireMock (010 T144, T149a); T149b chỉ còn chặn kết luận "Google thật chạy được" |
 
 ### Parallel Opportunities
 

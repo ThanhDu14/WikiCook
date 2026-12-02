@@ -439,6 +439,12 @@ is reused.
 - **NFR-009 (Data protection)**: A user's email and account information MUST be visible only to the
   account owner and Administrators. The dietary profile and household size MUST be visible only to
   the owner, Administrators excluded. Display name, avatar and bio are public (as defined in spec 011).
+- **NFR-010 (Security – browser hardening)**: Every response the web server (nginx) gives for the pages and
+  assets of the application, including error pages, MUST carry a `Content-Security-Policy` that allows
+  only the sources the application needs (its own origin, `https:` and `data:` and `blob:` images) and
+  forbids framing, and `Referrer-Policy: no-referrer`. Pictures of recipes, avatars, Cooksnaps and the
+  Google sign-in link MUST keep working. *(Added 2026-12-02 for SCRUM-100, from research R2; needs the
+  approval of the Product Owner like the other changes of this spec.)*
 
 ### Key Entities
 
