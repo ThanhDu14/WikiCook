@@ -9,7 +9,7 @@ import { FakeAuthApi } from './fakeAuthApi';
 type Seen = { method: string; path: string; body: unknown };
 
 /** Opens `path` with a signed-in fake backend whose password, deletion and closure endpoints answer as the server would. */
-async function open(page: Page, path: string, afterRoutes?: () => Promise<void>) {
+async function open(page: Page, path: string, afterRoutes?: () => Promise<unknown>) {
   const api = new FakeAuthApi({ signedIn: true });
   await api.install(page);
   const seen: Seen[] = [];
