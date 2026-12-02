@@ -1,0 +1,76 @@
+# SCRUM-100 – Close the known gaps of Sprint 04 (`010` + `011`)
+
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Lê Quốc Hưng (LqHung06, pending) | Edited by: Mai Văn Hiển (MaiHien3507)*
+
+> **Where this goes.** `docs/management/reports/sprint-05/sprint-05-report.md` exists only on the unmerged branch `origin/docs/SCRUM-91-sprint-05-planning` (v0.2, Hưng). To avoid editing an unmerged file of someone else, this part is a separate file. Hưng can paste Section 1 into the Sprint 05 report (Section 4, "Known gaps and limits") when that branch is merged. Sections 2 and 3 are handover notes for the Definition of Done of `SCRUM-100`.
+>
+> **Status of this file (02/12/2026): draft.** The three branches below are **not pushed and have no PR yet**; the PR numbers and the review of Hưng are left empty on purpose.
+
+## 1. Closing the known gaps of Sprint 04 (`sprint-04-report.md`, Section 4.5)
+
+Source of the gaps: `docs/management/reports/sprint-04/sprint-04-report.md`, Section 4.5, as merged at `main @ da8ed04`. Jira: `SCRUM-100` (due 06/12/2026). Spec Kit changes and the acceptance criteria: `specs/010-user-authentication-roles/`, `specs/011-user-profile-dietary/`, `docs/test/scrum-100-acceptance-criteria.md`.
+
+| Gap (Section 4.5) | Status | Branch / PR | Evidence measured on 02/12/2026 | What remains |
+|---|---|---|---|---|
+| Google `intent=reauth` (T149a, T144) | **Built and tested with a fake Google (WireMock). Not shown with the real Google.** | `feature/SCRUM-100-google-reauth` (`442a93e`); PR: not opened | `GoogleReauthIT` 16 tests; with the Google, takeover, unavailable and not-configured tests: 54 integration tests green; `mvn clean verify`: `wikicook-app` 656 unit + 686 integration tests, JaCoCo thresholds met | **T149b stays blocked** (needs the real Google OAuth client of T178, still open): whether the real Google returns `auth_time` for `claims` and honours `prompt=login` has not been checked. A token without `auth_time` is refused, so a real Google that does not return it makes every Google re-authentication fail, never succeed by mistake. Quickstart Q42 counts as passed with the fake Google only |
+| Password change, first password for a Google account, account deletion, account closure (011 US3, US4), and the "coming soon" menu entries | **Built, back end and front end** | `feature/SCRUM-100-password-account-deletion` (`eaba418`, `e3a896f`, `4e2d376`, `b957767`, `af855d9`); PR: not opened | Back end `mvn clean verify`: `wikicook-app` **672 unit + 744 integration tests**, JaCoCo met. Front end: Vitest **123 files / 955 tests**, `eslint` 0 errors (2 old warnings), `tsc -b` and `vite build` clean; Playwright `account-security.spec.ts` 5/5 on the fake API. On the Docker Compose stack from clean data (`docker compose down -v` then `up -d --build`): wrong current password ×5 → 422, sixth try 429 `PASSWORD_CHECK_LIMITED` with `Retry-After: 900`, sign-in still 200, the counter is shared with `/auth/reauthenticate` (Q41); after a change the second session gets 401 and the first 200; delete → account, draft recipe and meal plan gone, same email registers again (201); a banned account closes itself with the `closureToken` (204, reuse 410, only a hash in `blocked_emails`, register again refused) | `collections` (spec 080, `V502`) do not exist on `main`: **SC-006 and SC-008 of 011 are not closed**, T130a stays open. Showing "Người dùng đã xóa" on the recipe page belongs to spec 060. Google re-authentication for US3-6 and US4-1 is covered with the fake Google only (T149b). Decision pending: stand-in `JdbcCooksnapCleanup` (see Section 3) |
+| `Content-Security-Policy` (T175) | **Done and checked in a real browser** | `feature/SCRUM-100-nginx-csp` (`e3d8224`, `0413ea5`); PR: not opened | `curl -I` on `/`, `/shopping-list`, `/assets/<hashed file>`, a 404 asset, `/api/…` and `/actuator/health`: all carry the CSP and `Referrer-Policy: no-referrer`. Playwright against the nginx of the Compose stack: `csp.spec.ts` 12/12 and `stack-account.spec.ts` 3/3 (US3/US4 in a real browser) in the last run; `csp.spec.ts` was also run twice before the second spec existed. A real recipe photo from `cdn.angingon.com` loads under `no-referrer` (800 px wide, no CSP violation) | Google Sign-In is a top-level navigation (research R7), so the CSP lists no Google source; with no real Google client the button was checked only up to `/login?error=google_unavailable`. Real Cooksnap photos could not be shown (the clean stack has no recipe); the `blob:` preview and the same-origin media paths are covered by probes. `meal-planner.spec.ts` has two failures that are on `main` already (see Section 4) |
+| Report to Duy (`SCRUM-109`): `UC-011-03`, `UC-011-04`, `[OQ-011-09]` | **Draft ready, not sent** | Section 2 below | – | Hiển sends it |
+
+**Gap not in this issue.** Moderator hide/restore of reviews (spec 100), the post-cooking review prompt, and the meal planner expired-session handling (T026a, T054a) were not part of `SCRUM-100` and are unchanged.
+
+## 2. Draft note for Duy (`SCRUM-109`) – to be sent by Hiển *(Vietnamese, for the team chat)*
+
+> **Gửi Duy (SCRUM-109)** – SCRUM-100 đổi gì với `UC-011-03`, `UC-011-04` và `[OQ-011-09]` trong `use-case-specification.md`. *Chỉ ghi "đã chạy" cho điều đã có test xanh ngày 02/12/2026; PR chưa mở nên chưa có số PR.*
+>
+> **UC-011-03 – Đổi hoặc đặt mật khẩu**
+> - Dòng "Implementation status" nay đã sai (ghi chưa có endpoint). Thực tế có `POST /api/v1/me/password` và `POST /api/v1/me/password/initial`, trả `204`.
+> - Mã lỗi thật: `INVALID_CURRENT_PASSWORD` (422), `PASSWORD_SAME_AS_CURRENT` (422), `PASSWORD_NOT_SET` và `PASSWORD_ALREADY_SET` (409), `REAUTH_REQUIRED` (403), `VALIDATION_ERROR` (400, `errors[]` theo trường `newPassword`, `confirmPassword`), `PASSWORD_CHECK_LIMITED` (429, có `retryAfterSeconds` và header `Retry-After`).
+> - AF 3.2 (429) nay chạy thật: 5 lần sai trong 15 phút, lần thứ 6 bị chặn 15 phút, không khóa đăng nhập, bộ đếm dùng chung với `POST /auth/reauthenticate` (bảng `password_check_failures`).
+> - AF 3.6, 3.7 (xác thực lại bằng Google): backend đã xử lý `intent=reauth` (`prompt=login`, `claims` xin `auth_time`, từ chối khi thiếu `auth_time` hoặc `auth_time` sớm hơn lúc bắt đầu hoặc `google_sub` khác tài khoản; không tạo phiên mới). **Mới kiểm với Google giả (WireMock).** Chưa kiểm với Google thật vì chưa có OAuth client (T178, T149b). Xin giữ câu này, đừng ghi "đã chạy với Google".
+>
+> **UC-011-04 – Xóa tài khoản**
+> - Nay có `POST /api/v1/me/deletion` (bearer, cần xác thực lại trong 5 phút) và `POST /api/v1/account-closure` (route công khai, thay bearer bằng `closureToken`), cùng trả `204`.
+> - Mã lỗi thật: `CONFIRMATION_MISMATCH` (422), `REAUTH_REQUIRED` (403), `ACCOUNT_SUSPENDED` (403, có `endsAt`), `LAST_ADMINISTRATOR` (409), `ACCOUNT_STATE_CHANGED` (409), `TOKEN_INVALID` (410), `PASSWORD_CHECK_LIMITED` (429), `USER_NOT_FOUND` (404).
+> - `POST /auth/reauthenticate` nay đếm mật khẩu sai và trả 429 (AF 4.12).
+> - Một transaction duy nhất; lỗi giữa chừng thì tài khoản và `closureToken` còn nguyên (kiểm bằng test buộc từng bước ném lỗi). Công thức đã xuất bản và đã lưu trữ ở lại, tác giả NULL; bản nháp, chờ duyệt, cần sửa, bị từ chối và revision đang mở bị xóa; review ở lại ẩn danh, điểm công thức không đổi; cooksnap bị xóa cả file; hồ sơ ăn uống, meal plan, shopping list xóa theo `CASCADE`. Tài khoản bị cấm chỉ để lại hash email trong `blocked_emails`.
+> - **Chưa kiểm:** bộ sưu tập (spec 080, `V502` chưa có) nên SC-006 và SC-008 của 011 chưa đóng hẳn; hiển thị "Người dùng đã xóa" ở trang công thức thuộc spec 060.
+> - `[OQ-011-07]` (cooksnap): `V501` đặt `cooksnaps.user_id` là `SET NULL`, không phải `CASCADE`. Hiển đề xuất stand-in xóa dòng và file trong 011 cho tới khi 070 có bean riêng – **cần Duy và Chung xác nhận** (🕓 #4 của 011).
+>
+> **`[OQ-011-09]`**
+> - Mục 1 (4 endpoint chưa có): **đóng**.
+> - Mục 2 (`/auth/reauthenticate` chưa đếm sai): **đóng**.
+> - Mục 3 (`intent=reauth`): **đổi** – code đã có, còn mở một phần vì chưa kiểm với Google thật (T149b).
+> - Mục 4, 5: không đổi (ngoài phạm vi SCRUM-100).
+> - Status: giữ **Open (một phần)** cho tới khi T149b xong.
+>
+> **NFR mới của spec 010:** Hiển thêm `NFR-010` (CSP và `Referrer-Policy` ở nginx). Spec này cần Duy duyệt cùng các thay đổi còn chờ.
+
+## 3. Handover note for the C4 model (`SCRUM-110`, "báo Hiển") *(Vietnamese)*
+
+Component mới sau SCRUM-100, để vẽ vào C4 Level 3 (Backend) và Level 2 (Frontend, hạ tầng):
+
+**Backend – module `auth` (010)**
+- `auth.api`: `AccountGuard`, `SessionControl`, `PasswordService` (interface mới cho 011).
+- `auth.service`: `AccountGuardImpl`, `SessionControlImpl`, `PasswordServiceImpl`, `PasswordCheckLimiter` (bảng `password_check_failures`), `GoogleReauthService` (đóng dấu `user_sessions.reauthenticated_at`); `ReauthServiceImpl` nay gọi `PasswordService.checkCurrent`.
+- `auth.security`: `GoogleAuthorizationRequestResolver` (nhánh `intent=reauth`: `prompt=login`, `claims` xin `auth_time`), `CookieOAuth2AuthorizationRequestRepository` (lưu `sid` và thời điểm bắt đầu trong cookie `wc_oauth` ký HMAC), `GoogleLoginHandlers` (kết thúc reauth: không tạo phiên), `PublicRoutes` (thêm `POST /api/v1/account-closure`); `GoogleStartController`.
+
+**Backend – module `profile` (011)**
+- `controller`: `PasswordController` (`/me/password`, `/me/password/initial`), `AccountDeletionController` (`/me/deletion`), `AccountClosureController` (`/account-closure`).
+- `service`: `PasswordChangeService`, `AccountDeletionService` (một `@Transactional`, thứ tự theo research R11).
+- `port`: `AuthoredRecipeCleanupPort` + `JdbcAuthoredRecipeCleanup`, `CooksnapCleanupPort` + `JdbcCooksnapCleanup` (stand-in, chờ 060 và 070), `AuditWriterAdapter` (`ProfileAuditPort` → `AuditWriter`).
+- `repository`: `UserCredentialRepository`, `AccountRowRepository`.
+- Phụ thuộc mới: `profile` → `auth.api` (`AccountGuard`, `SessionControl`, `PasswordService`, `ReauthService`, `ClosureTokens`, `BlockedEmails`, `AuditWriter`) và → `review.service.StorageService` (xóa file cooksnap, tạm thời).
+
+**Frontend**
+- `features/profile`: `SecurityPage`, `DeleteAccountPage`, `AccountClosurePage`, `GoodbyePage`; component `ChangePasswordForm`, `SetPasswordForm`, `GoogleReauthStep`, `DeletionSummary`, `ConfirmDeletionForm`; `api/accountApi.ts`; route `profile/security`, `profile/delete` (cần đăng nhập), `account-closure`, `goodbye` (công khai); `AccountStatusPage` thêm link đóng tài khoản.
+
+**Hạ tầng**
+- `src/frontend/nginx.conf` + `nginx-security-headers.conf` (CSP và `Referrer-Policy: no-referrer`, một file `include` ở cấp `server` và ở `/`, `/assets/`; `Dockerfile` copy file này).
+- Luồng mới cần vẽ: SPA → `GET /api/v1/auth/oauth2/google?intent=reauth` → Google → callback → `reauthenticated_at` (không tạo phiên).
+
+## 4. Test state not caused by this work
+
+- `e2e/meal-planner.spec.ts` has two failing tests on `main` (checked by running them with the original Playwright config): "says how many dishes are left out, then opens the import" (known: `routes.tsx` redirects `shopping-list/import`) and "keeps the name, explains the removal and offers Thay món / Xóa" (US6-1, US6-2). The second one is **not** in the list that was recorded before; it fails without any change of this work. Neither is counted against `SCRUM-100`.
+- `mvn clean verify` on the merged state of the three branches: `wikicook-app` **674 unit + 761 integration tests**, `BUILD SUCCESS`, JaCoCo met (`wikicook-ai` 60 unit + 27 integration, 2 skipped, as before).
+- The Compose stack was started from clean data (`docker compose down -v`) and all three branches were merged on a throwaway local branch (`tmp/scrum-100-integration`, not pushed) for the checks above. Each branch alone builds and passes its own tests; the stack checks need the three together.

@@ -53,6 +53,7 @@ Mỗi thành viên ghi log vào một file riêng; file này là của **Mai Vă
 | 47 | 2026-11-19 | Review PR #104 và #105 (SCRUM-76) | PR #104, #105 |
 | 48 | 2026-11-19 | Task SCRUM-81 – kiểm tra, soạn prompt, viết C4 Level 2 và Backend Level 3, PR #106 | `architecture.md` |
 | 49 | 2026-11-19 | Viết các mục AI log còn thiếu (Mục 39 – 49) | `ai_log_hien.md` |
+| 50 | 2026-12-02 | Task SCRUM-100 – đóng known gap Sprint 04 mục 4.5 cho 010 và 011: Spec Kit (giai đoạn A), `intent=reauth`, đổi/đặt mật khẩu, xóa và đóng tài khoản, CSP ở nginx, kiểm chứng trên Docker Compose (giai đoạn B) | 010, 011, `src/backend`, `src/frontend`, `docs/test/scrum-100-acceptance-criteria.md`, `docs/management/reports/sprint-05/` |
 
 ---
 
@@ -3016,3 +3017,55 @@ hãy viết những phần AI log chưa có và tự điền cho tôi
 ### Cách kiểm chứng
 
 - Đối chiếu từng mục với file transcript có ID nêu trong cột "Công cụ AI", `git log` và `gh pr view` (PR #94 – #97, #104 – #106).
+
+---
+
+## Mục 50: Task SCRUM-100 – đóng known gap Sprint 04 (mục 4.5) cho 010 và 011
+
+**Task: SCRUM-100 (Hiển làm, Hưng duyệt, hạn 06/12/2026)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-02 |
+| Giờ truy cập | Theo giờ máy: các lần chạy `mvn` trong phiên có dấu thời gian từ 16:54 đến 17:31 (log Maven) và các bước Docker, Playwright sau đó; giờ bắt đầu phiên không được ghi trong mục này (chưa đọc lại transcript để lấy giờ chính xác) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `specs/010-user-authentication-roles/` (T144, T149a, T149b, T158, T158a, T168, T168a, T175, T175a, NFR-010, research R2, R7, R17), `specs/011-user-profile-dietary/` (US3, US4, T072a – T102, T130a, research R10, R11), `docs/management/reports/sprint-04/sprint-04-report.md` mục 4.5, `docs/requirements/use-case-specification.md` (UC-011-03, UC-011-04, `[OQ-011-09]`), `pa4-guide.md` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), file transcript `477f7d31` |
+| Mục đích | Giai đoạn A: đối chiếu spec, plan, tasks với code và viết tiêu chí nghiệm thu, rồi dừng chờ duyệt; giai đoạn B: cài đặt theo TDD ba lát (reauth, US3 + US4, CSP), chạy test, kiểm chứng trên Docker Compose từ dữ liệu sạch, soạn báo cáo và ghi chú bàn giao |
+| Nhánh Git | `docs/SCRUM-100-close-gap-spec-kit` (Spec Kit, tiêu chí nghiệm thu, báo cáo, mục này), `feature/SCRUM-100-google-reauth`, `feature/SCRUM-100-password-account-deletion`, `feature/SCRUM-100-nginx-csp`; nhánh tạm `tmp/scrum-100-integration` chỉ để kiểm tra tích hợp, không push. Chưa nhánh nào được push, chưa có PR |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code trong VS Code trên Windows 11*, truy cập ngày 02/12/2026, prompt: "Nhiệm vụ: Đóng known gap Sprint 04 (mục 4.5) cho spec 010 + 011" (prompt dài, dán nguyên khối, ID `51f6`, nêu hai giai đoạn, quy tắc làm việc, nguồn cần đọc, điều kiện kiểm chứng và yêu cầu tài liệu), rồi "hãy tiếp tục", dùng để làm giai đoạn A (đọc spec, plan, tasks, code, chạy `speckit-analyze`, sửa Spec Kit, viết tiêu chí nghiệm thu) và giai đoạn B (viết test trước, cài đặt, `mvn clean verify`, Vitest, Playwright, Docker Compose); AI sửa và tạo nhiều file ở `src/backend`, `src/frontend`, `specs/`, `docs/`; Hiển cần đọc lại trước khi nộp.
+
+### Prompt đã dùng
+
+1. Prompt nhiệm vụ SCRUM-100 (ID `51f6`): hai giai đoạn, giai đoạn A phải dừng để Hiển duyệt; không thêm `Co-Authored-By`; không push, không mở PR; không tự quyết điểm 🚧 CHẶN; không tick `tasks.md` cho việc chưa chạy; không coi WireMock xanh là Google thật; làm trên nhánh tạo từ `main`.
+2. "hãy tiếp tục" (sau khi AI trình giai đoạn A và đặt bốn câu hỏi cần Hiển quyết định; Hiển không trả lời từng câu).
+
+### Tóm tắt phản hồi của AI
+
+- **Giai đoạn A (đã dừng chờ duyệt):** `specs/` là bản chính, `src/specs/` là bản chép PA2 cũ. AI chạy `speckit-analyze` rồi sửa 010 và 011: thêm `NFR-010` (CSP), task `T072a` (làm trước `T158`, `T158a`, `T168`, `T168a` của 010 vì 011 US3 và US4 cần `AccountGuard`, `SessionControl`, `PasswordService`, `PasswordCheckLimiter` mà `main` chưa có), `T175a` (kiểm CSP trên Compose), Q47, cập nhật R2 (`blob:` cho xem trước ảnh Cooksnap; đăng nhập Google là điều hướng nên CSP không cần nguồn Google) và `T149a` làm được với WireMock mà không chờ `T149b`. Viết `docs/test/scrum-100-acceptance-criteria.md` (bốn bảng) và bản nháp báo Duy. Phát hiện `V501` đặt `cooksnaps.user_id` là `SET NULL` (khác giả định `CASCADE`).
+- **Giai đoạn B, lát 1 (reauth):** `GoogleReauthService`, nhánh `intent=reauth` trong resolver, cookie `wc_oauth` lưu `sid` và thời điểm bắt đầu, handler kết thúc reauth (không tạo phiên); `GoogleReauthIT` 16 test. Test viết trước và chạy FAIL (15 trên 16) trước khi có code. `mvn clean verify`: 656 unit và 686 IT.
+- **Lát 2 (US3 + US4):** viết test trước (Red do không biên dịch được), rồi `AccountGuardImpl`, `SessionControlImpl`, `PasswordServiceImpl`, `PasswordCheckLimiter`, `PasswordChangeService`, `AccountDeletionService`, hai controller, cổng dọn dẹp công thức và cooksnap, adapter audit. Sửa test cũ có sẵn bị ảnh hưởng (hai test cấu trúc route cho phép riêng `/account-closure`; adapter audit chuyển thành bean mặc định để `ProfileConflictIT` không bị hai bean trùng). `mvn clean verify`: 672 unit và 744 IT. Frontend: `SecurityPage`, `DeleteAccountPage`, `AccountClosurePage`, `GoodbyePage`, nối menu và link đóng tài khoản; Vitest 123 file / 955 test, eslint 0 lỗi, build OK, Playwright `account-security` 5/5. Test frontend được viết trước trang, nhưng AI không chạy riêng một lượt Red cho chúng (lần chạy đầu tiên là sau khi trang đã có).
+- **Lát 3 (CSP):** `e2e/csp.spec.ts` viết trước và chạy FAIL (8 trên 12) trên stack Compose; sau đó thêm `nginx-security-headers.conf` (`include` ở cấp server và ở `/`, `/assets/`), `Dockerfile` copy file; 12/12 xanh; một ảnh thật từ `cdn.angingon.com` tải được dưới `no-referrer`.
+- **Kiểm chứng tích hợp:** gộp ba nhánh vào nhánh tạm, `docker compose down -v` rồi `up -d --build`, đi qua US3, US4, đóng tài khoản bị cấm và Google chưa cấu hình bằng `curl` (kết quả trong `docs/management/reports/sprint-05/scrum-100-close-gaps.md`); Playwright `csp.spec.ts` 12/12 và `stack-account.spec.ts` 3/3 trên stack thật.
+- **Lỗi AI gặp và tự sửa:** `mvn clean` một lần không xóa được `target` (chạy lại được); build web trong Docker fail vì lỗi kiểu trong spec e2e (`tsc -b` kiểm cả `e2e/`), sửa và commit; thử `AuthApiContractIT` sai dữ liệu (mật khẩu không có chữ số nên không tới quy tắc "trùng email").
+- **Không đạt hoặc chưa kiểm:** Google thật chưa được thử (T149b chờ T178); `collections` của spec 080 chưa có nên SC-006 và SC-008 của 011 chưa đóng; Cooksnap thật chưa hiển thị được trên stack sạch (không có công thức mẫu); test `meal-planner.spec.ts` có hai test fail sẵn trên `main` (AI chạy lại với cấu hình Playwright gốc để chắc chắn).
+- **Môi trường máy:** AI bật Docker Desktop, tạo `src/backend/.env` (đã git-ignore, secret sinh ngẫu nhiên, mật khẩu Administrator khởi tạo cho test local) và dùng Playwright Chromium ở `D:\dev\playwright`.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Bốn đề xuất AI nêu ở cuối giai đoạn A (stand-in cooksnap, chia ba PR, nginx `include`, báo cáo sprint-05 ở file riêng) | AI làm theo đề xuất sau câu "hãy tiếp tục"; **Hiển cần xác nhận lại từng điểm** | Hiển không trả lời riêng từng câu; câu trả lời duy nhất là "hãy tiếp tục" |
+| `JdbcCooksnapCleanup` (xóa dòng và file) thay bean "không làm gì" | Chờ Hiển, Duy, Chung duyệt (🕓 #4) | `V501` là `SET NULL`, nên không có cổng thì ảnh cá nhân còn lại ẩn danh |
+| `T149a` làm với WireMock, không chờ `T149b` | Theo chỉ thị trong prompt | Thiếu `auth_time` thì từ chối, nên không chấp nhận nhầm |
+| `NFR-010` trong spec 010 | Chờ Duy duyệt | Đổi yêu cầu phải vào spec trước (constitution I) |
+| Báo cáo ở file riêng, không sửa `sprint-05-report.md` của Hưng | Dùng | File đó chưa merge (`origin/docs/SCRUM-91-sprint-05-planning`) |
+| Commit không có dòng `Co-Authored-By` hay "Generated with Claude Code" | Theo quy tắc của Hiển | Quy tắc trong memory và prompt |
+| Các chuỗi giao diện mới (`strings.vi.ts`) | Cần Hiển hoặc Hưng đọc lại | AI tự viết tiếng Việt, chưa ai duyệt |
+
+### Cách kiểm chứng
+
+- `git log` của bốn nhánh `SCRUM-100` và `tmp/scrum-100-integration`; `mvn clean verify` (nhánh reauth: 656 + 686; nhánh US3/US4: 672 + 744; nhánh tích hợp gộp ba nhánh: 674 unit + 761 IT, JaCoCo đạt), `npx vitest run`, `npx playwright test` (có và không có `E2E_BASE_URL`), `docker compose` và `curl` trong transcript `477f7d31`.

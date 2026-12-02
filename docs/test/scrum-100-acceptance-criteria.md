@@ -124,3 +124,17 @@ CSP đề xuất: `default-src 'self'; img-src 'self' https: data: blob:; style-
 | `[OQ-011-09]` mục 4, 5 | Người đọc hồ sơ thêm là 040; comment "not approved yet" | **Không đổi** (ngoài phạm vi SCRUM-100) | |
 | `[OQ-011-09]` Status | Open | Chuyển **Open (một phần)** nếu mục 3 còn mở; **Closed** khi T149b xong | |
 | Phụ: `UC-010` về CSP | – | Không có use case; ghi ở NFR-010 (spec 010) để Duy duyệt cùng PR spec | Duy |
+
+---
+
+## 5. Kết quả chạy thật (02/12/2026)
+
+*Cột "Kết quả" ở các bảng trên được giữ trống; kết quả theo nhóm tiêu chí nằm ở đây. "Đạt" nghĩa là test hoặc bước kiểm tương ứng đã chạy xanh; không có chữ "Đạt" cho điều chưa chạy.*
+
+| Nhóm | Kết quả | Bằng chứng | Chưa kiểm / chặn |
+|---|---|---|---|
+| Reauth R-1 … R-13 | **Đạt với Google giả (WireMock)** | `GoogleReauthIT` 16 test; `CookieOAuth2AuthorizationRequestRepositoryTest` 12; `GoogleSignInIT`, `GoogleTakeoverIT`, `GoogleUnavailableIT`, `GoogleNotConfiguredIT` vẫn xanh; Red: 15/16 FAIL trước khi có code. R-9 (hết 5 phút) dùng chung cột `reauthenticated_at` với `ReauthenticationIT` (đã có); `GoogleReauthIT` kiểm `isRecent` ngay sau khi đóng dấu | **R-14 Google thật: 🚧 chặn** (T149b, cần client của T178) |
+| US3 P-1 … P-12 | **Đạt** | `PasswordChangeServiceTest` 10, `PasswordChangeIT` 11, `PasswordCheckLimitIT` 2, `PasswordSessionRevocationIT` 3, `PasswordAuditIT` 2, `RestrictedAccountWriteIT`; `SecurityPage.test.tsx` 14; `account-security.spec.ts` 5/5; Docker Compose từ dữ liệu sạch: P-1, P-2, P-3 (429 + `Retry-After: 900`), P-5 (phiên 2 → 401) | P-7 và P-13 với Google thật |
+| US4 D-1 … D-16 | **Đạt** (D-4 chỉ phần dữ liệu) | `AccountDeletionServiceTest` 8, `AccountDeletionIT` 6, `ArchivedRecipesOnDeletionIT` 3, `ReviewCooksnapOnDeletionIT` 3 (bảng thật của `V501`), `AccountDeletionGuardIT` 6, `AccountClosureIT` 7, `AccountDeletionFailureIT` 5 (buộc từng bước ném lỗi), `AccountDeletionRepeatIT` 2, `DeletionReauthLimitIT` 3; `DeleteAccountPage.test.tsx` 13, `AccountClosurePage.test.tsx` 7; Docker Compose: xóa → hết tài khoản, bản nháp, meal plan; đăng ký lại 201; tài khoản bị cấm đóng bằng token (204, dùng lại 410, chỉ có hash, đăng ký lại bị từ chối) | **D-17 (SC-006, SC-008 đầy đủ): chưa đóng**, thiếu `collections` (`V502`, spec 080) và "Người dùng đã xóa" ở trang công thức (060). D-6 dùng stand-in `JdbcCooksnapCleanup`, **chờ duyệt** (🕓 #4) |
+| Điều kiện chung G-1 … G-5 | G-1, G-2 **đạt**; G-3, G-5 một phần | `AuthApiContractIT` 10, `PasswordCheckLimiterIT` 8; `mvn clean verify` ba cấu hình: nhánh reauth 656 + 686; nhánh US3/US4 672 + 744; nhánh gộp 674 + 761 (JaCoCo đạt) | G-3: ma trận truy vết (T139) chưa viết; G-4: T133 chưa rà hết chuỗi; G-5: Q18–Q26 chỉ chạy phần API/giao diện ở trên, Q22 chưa có công thức/review/cooksnap thật trên stack sạch |
+| CSP C-1 … C-11 | **Đạt**, trừ phần ghi bên cạnh | `curl -I` và `csp.spec.ts` 12/12 trên nginx của Compose; `blob:`/`data:`/`https:` không vi phạm; một ảnh thật từ `cdn.angingon.com` tải được dưới `no-referrer`; avatar thật hiển thị; chặn iframe | C-6: ảnh Cooksnap đã lưu thật chưa kiểm (stack sạch không có công thức), chỉ kiểm xem trước `blob:` và đường dẫn cùng origin; C-8: nút Google chỉ kiểm tới `/login?error=google_unavailable`, **chưa kiểm với Google thật** |
