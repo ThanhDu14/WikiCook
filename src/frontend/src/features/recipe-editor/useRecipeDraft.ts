@@ -36,6 +36,7 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
   const [offline, setOffline] = useState(!navigator.onLine);
   const [error, setError] = useState('');
   const [storageError, setStorageError] = useState(false);
+  const [coverUploadFailed, setCoverUploadFailed] = useState(false);
   const [conflict, setConflict] = useState<RecipeDraft>();
   const pendingConflict = useRef(false);
   const [coverPreview, setCoverPreview] = useState<{ key: string; url: string }>();
@@ -97,6 +98,8 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
     busy.current = true;
     setSaving(true);
     setError('');
+    setCoverUploadFailed(false);
+    let uploadingCover = false;
     try {
       let id = initial.id;
       if (id == null) {
@@ -122,6 +125,7 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
         };
         remember(afterSave);
         if (snapshot.coverPending && snapshot.coverPending === current.current?.coverPending) {
+          uploadingCover = true;
           const file = await pendingCovers.get(snapshot.coverPending);
           if (!file) throw new Error('Cover unavailable');
           const uploaded = await recipeEditorApi.cover(id, file);
@@ -147,6 +151,7 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
         setError('Bản nháp vừa thay đổi. Hãy kiểm tra lại trước khi gửi.');
       }
     } catch (cause) {
+      setCoverUploadFailed(uploadingCover && Boolean(current.current?.coverPending));
       if (cause instanceof ApiError && cause.problem.code === 'VERSION_CONFLICT' && cause.problem.current) {
         pendingConflict.current = true;
         setConflict(cause.problem.current as RecipeDraft);
@@ -154,7 +159,9 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
         if (cause instanceof ApiError && Array.isArray(cause.problem.issues) && current.current) {
           remember({ ...current.current, issues: cause.problem.issues as Issue[] });
         }
-        const message = cause instanceof ApiError && cause.problem.code === 'INCOMPLETE'
+        const message = uploadingCover && current.current?.coverPending
+          ? 'Tải ảnh bìa thất bại. Ảnh vẫn được giữ trên máy này; hãy thử tải lại.'
+          : cause instanceof ApiError && cause.problem.code === 'INCOMPLETE'
           ? 'Cần bổ sung các mục được đánh dấu trước khi gửi duyệt.'
           : 'Chưa đồng bộ được. Hãy thử lại sau khi kết nối hoặc đăng nhập lại.';
         setError(navigator.onLine ? message : '');
@@ -205,6 +212,7 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
       if (value.coverPending) void pendingCovers.delete(value.coverPending).catch(() => undefined);
       remember({ ...value, coverPending: fileKey, dirty: true, editedAt: new Date().toISOString(), issues: [] });
       setError('');
+      setCoverUploadFailed(false);
     } catch {
       setError('Không lưu được ảnh bìa trên máy. Hãy kiểm tra dung lượng trình duyệt.');
     }
@@ -226,6 +234,7 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
 
   return {
     draft, options, save, edit, selectCover, saving, offline, error, storageError, conflict, resolveConflict,
+    coverUploadFailed,
     cover: coverPreview && coverPreview.key === draft?.coverPending ? coverPreview.url : draft?.coverImageUrl,
   };
 }

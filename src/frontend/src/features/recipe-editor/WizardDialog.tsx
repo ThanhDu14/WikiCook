@@ -16,7 +16,23 @@ export function WizardDialog({ title, children, onCancel }: {
   }, []);
 
   return <dialog ref={dialog} className="wk-dialog re-dialog" aria-labelledby={id}
-    onCancel={event => { event.preventDefault(); onCancel?.(); }}>
+    onCancel={event => { event.preventDefault(); onCancel?.(); }}
+    onKeyDown={event => {
+      if (event.key !== 'Tab') return;
+      const controls = [...event.currentTarget.querySelectorAll<HTMLElement>(
+        'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]',
+      )];
+      const first = controls[0];
+      const last = controls.at(-1);
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }}>
     <h2 className="wk-h3" id={id}>{title}</h2>
     {children}
   </dialog>;

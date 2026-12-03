@@ -11,7 +11,7 @@ import { recipeEditorApi } from '../api';
 import { MyRecipesPage } from '../MyRecipesPage';
 import { RecipeWizardPage } from '../RecipeWizardPage';
 import { draftInput, emptyDraft, type DraftInput, type RecipeDraft } from '../model';
-import { checkpoint, recoverDrafts } from '../recovery';
+import { checkpoint, pendingCovers, recoverDrafts } from '../recovery';
 
 const owner = `${member.id}:${member.email}`;
 const routes = [{
@@ -186,7 +186,7 @@ describe('the 060 recipe editor preview', () => {
     await screen.findByText(/Đã lưu lúc/);
     await user.click(within(step).getByRole('button', { name: 'Xuống' }));
     expect(screen.getByRole('group', { name: 'Bước 2' })).toBe(step);
-    expect(within(step).getByRole('spinbutton', { name: /Hẹn giờ/ })).toHaveValue(900);
+    expect(within(step).getByRole('spinbutton', { name: 'Phút hẹn giờ' })).toHaveValue(15);
     await user.click(screen.getByRole('button', { name: /^Tiếp$/ }));
     await screen.findByText(/Đã lưu lúc/);
     const saved = await mockRequest<RecipeDraft>(`/recipes/${draft.id}/draft`);
@@ -220,6 +220,42 @@ describe('the 060 recipe editor preview', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Chọn ảnh JPEG, PNG hoặc WebP không quá 5 MB.');
     expect(screen.getByDisplayValue('Canh rau củ')).toBeInTheDocument();
     expect(upload).not.toHaveBeenCalled();
+  });
+
+  it('retains a failed cover upload and retries the same file without losing the draft', async () => {
+    const { draft, path } = await createDraft({ general: { title: 'Canh giữ nguyên' } });
+    const files = new Map<string, File>();
+    vi.spyOn(pendingCovers, 'put').mockImplementation(async (key, file) => { files.set(key, file); });
+    vi.spyOn(pendingCovers, 'get').mockImplementation(async key => files.get(key));
+    vi.spyOn(pendingCovers, 'delete').mockImplementation(async key => { files.delete(key); });
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:cover-preview');
+    let attempts = 0;
+    const uploads: File[] = [];
+    server.use(http.post('*/api/v1/recipes/:id/cover', async ({ request }) => {
+      uploads.push((await request.formData()).get('file') as File);
+      attempts += 1;
+      return attempts === 1 ? new HttpResponse(null, { status: 503 })
+        : HttpResponse.json({ coverImageUrl: '/cover-retried.png' });
+    }));
+    renderWithAuth(routes, path);
+    fireEvent.change(await screen.findByLabelText(/^Ảnh bìa/), {
+      target: { files: [new File(['cover data'], 'cover.png', { type: 'image/png' })] },
+    });
+    await waitFor(() => expect(files.size).toBe(1));
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu nháp' }));
+    const retry = await screen.findByRole('button', { name: 'Thử tải lại ảnh bìa' });
+    expect(screen.getByRole('alert')).toHaveTextContent('Tải ảnh bìa thất bại.');
+    expect(screen.getByDisplayValue('Canh giữ nguyên')).toBeInTheDocument();
+    expect(recoverDrafts(owner)[0].coverPending).toBeTruthy();
+    fireEvent.click(retry);
+    await waitFor(() => expect(recoverDrafts(owner)[0].coverPending).toBeUndefined());
+    expect(attempts).toBe(2);
+    expect(uploads.map(file => [file.name, file.type, file.size])).toEqual([
+      ['cover.png', 'image/png', 10], ['cover.png', 'image/png', 10],
+    ]);
+    expect(files.size).toBe(0);
+    expect((await mockRequest<RecipeDraft>(`/recipes/${draft.id}/draft`)).general.title).toBe('Canh giữ nguyên');
+    expect(screen.queryByRole('button', { name: 'Thử tải lại ảnh bìa' })).not.toBeInTheDocument();
   });
 
   it('rejects other video links and previews only allowed YouTube and TikTok embeds', async () => {

@@ -1726,3 +1726,42 @@ Tiến hành triển khai SCRUM 87 giúp tôi, đồng thời gợi ý lệnh co
 - Chromium chạy luồng mock từ đăng nhập, nhập sáu bước và tải ảnh bìa đến xác nhận và công thức chỉ đọc trong tab Chờ duyệt. Có kiểm tra Escape, trả focus về nút gửi, chiều rộng 360 px và mục Công thức của tôi từ hồ sơ.
 - Ảnh Docker frontend build thành công. Nginx trả SPA khi mở trực tiếp cả ba route 060. Chromium chạy lại luồng trên build production với API mock, gồm bàn phím và viewport 360 px.
 - Góp ý đầu vào do Hưng cung cấp. Nghiệm thu của Hưng, review của Duy và chạy với API thật của SCRUM-93 sẽ được ghi bổ sung khi có kết quả.
+
+
+## Mục 41: Hoàn thiện phần wizard độc lập và mở PR test 031 (`SCRUM-94`, `SCRUM-103`)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ & nền tảng** | OpenAI Codex desktop (Linux), GitHub CLI, Vitest / React Testing Library, Playwright / Chromium 156 |
+| **Ngày thực hiện** | 03/12/2026 (UTC+7) |
+| **Người phụ trách** | Lê Quốc Hưng (`@LqHung06`) |
+| **Nhánh Git** | `feature/SCRUM-94-recipe-editor-wizard`; PR test trên `docs/SCRUM-103-ai-meal-plan-tests` |
+| **Tác vụ liên quan** | SCRUM-94; SCRUM-103; tích hợp thật vẫn thuộc phối hợp với SCRUM-93 |
+| **Minh chứng** | PR #127; `WizardFields.test.tsx`, `useRecipeDraft.test.ts`, `RecipeWizardPage.test.tsx`, `e2e/recipe-editor.spec.ts`; checklist `specs/060-recipe-editor/tasks.md` và bản mirror |
+
+### Prompt đã sử dụng
+
+“Tạo PR cho SCRUM-103 vào main và gán Dự làm reviewer, rồi tiếp tục hoàn thiện các phần SCRUM-94 có thể làm độc lập.”
+
+### Nội dung AI sinh và hiệu chỉnh
+
+- Mở [PR #127](https://github.com/ThanhDu14/WikiCook/pull/127) vào `main`, yêu cầu `ThanhDu14` review bộ 14 ca kiểm thử. Không ghi kết quả chạy tay khi chưa chạy.
+- Thêm bộ đếm ký tự có mô tả truy cập được cho tên/mô tả/nội dung bước/ghi chú; giữ giới hạn nhập. Đổi nhập hẹn giờ sang phút/giây, lưu đúng `timerSeconds`, có nút bỏ hẹn giờ.
+- Khi tải ảnh bìa thất bại, giữ tệp trong kho cục bộ, báo lỗi cụ thể và cung cấp nút tải lại không cần chọn ảnh lần nữa. Bài test kiểm tra hai lần upload dùng cùng tên/loại/kích thước và giữ tên bản nháp.
+- Bổ sung kiểm thử mốc 29/30 giây, lưu nội dung mới nhất, ngừng timer khi sạch/unmount, giữ dữ liệu khi chưa xác thực và đồng bộ khi xác thực trở lại. Đây là bằng chứng hook/mocks, không phải kiểm chứng phiên hết hạn trên backend thật.
+- Thêm bài kiểm tra Chromium cho sáu bước bằng bàn phím và màn hình 360 px. Lượt đầu phát hiện Tab đưa focus về body ở vòng lặp của hộp xác nhận; sửa vòng Tab/Shift+Tab trong `WizardDialog`, giữ Escape và trả focus về nút gửi.
+- Cập nhật checklist và mirror, giữ mở các tiêu chí còn thiếu; chưa xác nhận đồng bộ API SCRUM-93 hoặc chuyển trạng thái PENDING/PENDING_REVIEW.
+
+### Phần sinh viên cần xác nhận
+
+- Hưng kiểm tra giao diện và nội dung thay đổi; Duy review frontend, Dự review PR #127. Chưa ghi nhận approval của các thành viên trong phiên này.
+- Chạy nghiệm thu với API thật và tài khoản thật sau khi contract 060 được chốt; kiểm tra responsive/keyboard của trang Recipe Detail khi phần đó sẵn sàng.
+
+
+### Kiểm chứng bổ sung trong phiên 03/12
+
+- Vitest riêng recipe-editor: 4 tệp / 46 ca đạt; các ca mới kiểm chứng timer, reauthentication, retry ảnh và counters. Kiểm chứng expired-session ở đây dùng mock của hook, chưa gọi backend thật.
+- Playwright `e2e/recipe-editor.spec.ts`: 2/2 ca đạt trên Chromium 156, gồm Tab/Shift+Tab, Escape và trả focus, gửi PENDING, sáu màn wizard và My Recipes ở 360 px. Có xem ảnh chụp General, Steps, Review và My Recipes. Lượt chạy cuối dùng giới hạn 60 giây cho hành trình nhiều bước để phù hợp máy/CI chậm; một lượt trước bị timeout tổng 30 giây trong lúc chạy song song toàn bộ Vitest.
+- `npm run build`: TypeScript + Vite thành công; Vite còn cảnh báo kích thước bundle >500 kB. `npm run lint`: 0 lỗi, 2 cảnh báo Fast Refresh có sẵn ở cooking mode; ESLint riêng toàn bộ file frontend thay đổi cũng đạt.
+- Lượt `npm test` toàn frontend: 123/124 tệp và 963/964 ca đạt. Ca `AuthProvider > asks again when the browser comes back online and then is authenticated` không đổi từ offline sang authenticated trong thời gian chờ. Chạy lại nguyên suite AuthProvider cùng toàn bộ recipe-editor: 5/5 tệp, 58/58 ca đạt. Không sửa mã auth/shared API; chưa kết luận chắc chắn nguyên nhân và chưa coi lượt full ban đầu là xanh.
+- Kết quả trên mock không thay cho CI, reviewer approval, API tích hợp và nghiệm thu Docker trên RC.

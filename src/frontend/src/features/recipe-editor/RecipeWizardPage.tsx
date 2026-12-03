@@ -15,7 +15,7 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
   owner: string; recipeId?: number; draftKey: string; emailVerified: boolean; authenticated: boolean;
 }) {
   const navigate = useNavigate();
-  const { draft, options, save, edit, selectCover, saving, offline, error, storageError, conflict, resolveConflict, cover } =
+  const { draft, options, save, edit, selectCover, saving, offline, error, storageError, conflict, resolveConflict, cover, coverUploadFailed } =
     useRecipeDraft(owner, recipeId, draftKey, authenticated);
   const [validateStep, setValidateStep] = useState<number>();
   const [linkedIssue, setLinkedIssue] = useState<Issue>();
@@ -92,6 +92,11 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
         <section className="re-panel" aria-labelledby="recipe-step-title">
           <h2 id="recipe-step-title" ref={sectionTitle} tabIndex={-1}>{stepNames[step - 1]}</h2>
           {error && <p className="re-notice re-error" role="alert">{error}</p>}
+          {coverUploadFailed && draft.coverPending && <div className="re-notice">
+            <p>Ảnh bìa vẫn được giữ trên máy này. Bạn có thể tải lại mà không cần chọn lại ảnh.</p>
+            <button type="button" className="wk-btn wk-btn--secondary" disabled={saving || offline || !authenticated || Boolean(conflict)}
+              onClick={() => void save()}>Thử tải lại ảnh bìa</button>
+          </div>}
           {step === 1 && <GeneralFields value={document.general} options={options} change={general => change({ general })}
             cover={cover} onCover={file => void selectCover(file)} errorAt={errorAt} saving={saving} />}
           {step === 2 && <IngredientFields rows={document.ingredients} options={options} change={ingredients => change({ ingredients })} errorAt={errorAt} warnings={warnings} offline={offline} />}

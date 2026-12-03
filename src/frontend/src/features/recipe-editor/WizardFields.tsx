@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ChangeEvent, type ReactNode } from 'react';
 import { recipeEditorApi } from './api';
 import { difficultyNames, ingredientGroups, issueMessage, videoPreview } from './model';
 import type { Difficulty, EditorOptions, General, Ingredient, IngredientSuggestion, Issue, Option, Step } from './model';
@@ -13,6 +13,24 @@ function Field({ label, issue, children }: { label: string; issue?: Issue; child
       {issue && <small className="re-error" role="alert">{issueMessage(issue)}</small>}
     </label>
   );
+}
+
+function CountedText({ label, value, limit, change, issue, rows, placeholder }: {
+  label: string; value?: string | null; limit: number; change: (value: string) => void;
+  issue?: Issue; rows?: number; placeholder?: string;
+}) {
+  const id = useId();
+  const attributes = {
+    value: value ?? '', maxLength: limit, placeholder, 'aria-describedby': id,
+    'aria-invalid': Boolean(issue),
+    onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => change(event.target.value),
+  };
+  return <div className="re-counted">
+    <Field label={label} issue={issue}>
+      {rows ? <textarea {...attributes} rows={rows} /> : <input {...attributes} />}
+    </Field>
+    <small id={id} className="re-counter">{(value ?? '').length}/{limit} ký tự</small>
+  </div>;
 }
 
 function Pick({ label, options, value, change, issue }: { label: string; options: { id: number | string; name: string }[]; value?: number | string | null; change: (value: string) => void; issue?: Issue }) {
@@ -59,14 +77,10 @@ export function GeneralFields({ value, options, change, cover, onCover, errorAt,
 }) {
   return (
     <div className="re-stack">
-      <Field label="Tên công thức" issue={errorAt('general.title')}>
-        <input value={value.title ?? ''} maxLength={100} placeholder="Ví dụ: Canh chua cá lóc"
-          onChange={event => change({ ...value, title: event.target.value })} aria-invalid={Boolean(errorAt('general.title'))} />
-      </Field>
-      <Field label="Mô tả ngắn">
-        <textarea value={value.description ?? ''} rows={3} maxLength={500}
-          onChange={event => change({ ...value, description: event.target.value })} />
-      </Field>
+      <CountedText label="Tên công thức" value={value.title} limit={100} placeholder="Ví dụ: Canh chua cá lóc"
+        change={title => change({ ...value, title })} issue={errorAt('general.title')} />
+      <CountedText label="Mô tả ngắn" value={value.description} limit={500} rows={3}
+        change={description => change({ ...value, description })} />
       <div className="re-cover">
         {cover && <img src={cover} alt="Ảnh bìa công thức" />}
         <Field label="Ảnh bìa" issue={errorAt('cover')}>
@@ -198,7 +212,7 @@ export function IngredientFields({ rows, options, change, errorAt, warnings, off
           </Field>
           <Pick label="Đơn vị" options={options.units} value={row.unitId} issue={issue('unitId')}
             change={id => replace({ ...row, unitId: id ? Number(id) : null })} />
-          <Field label="Ghi chú"><input value={row.note ?? ''} maxLength={100} onChange={event => replace({ ...row, note: event.target.value })} /></Field>
+          <CountedText label="Ghi chú" value={row.note} limit={100} change={note => replace({ ...row, note })} />
           <label className="re-check"><input type="checkbox" checked={row.optional ?? false}
             onChange={event => replace({ ...row, optional: event.target.checked })} /> Không bắt buộc</label>
         </div>
@@ -213,17 +227,42 @@ export function IngredientFields({ rows, options, change, errorAt, warnings, off
   </div>;
 }
 
+function StepTimer({ value, change, issue }: { value?: number | null; change: (value: number | null) => void; issue?: Issue }) {
+  const id = useId();
+  const minutes = value == null ? '' : Math.floor(value / 60);
+  const seconds = value == null ? '' : value % 60;
+  const update = (raw: string, other: number, factor: number) => {
+    const part = Math.max(0, Math.min(factor === 60 ? 1440 : 59, Math.trunc(Number(raw))));
+    change(raw === '' && other === 0 ? null : part * factor + other);
+  };
+  return <fieldset className="re-item" aria-describedby={id}>
+    <legend>Hẹn giờ (tùy chọn)</legend>
+    <div className="re-grid">
+      <Field label="Phút hẹn giờ">
+        <input type="number" min={0} max={1440} step={1} value={minutes} aria-invalid={Boolean(issue)}
+          onChange={event => update(event.target.value, Number(seconds), 60)} />
+      </Field>
+      <Field label="Giây hẹn giờ">
+        <input type="number" min={0} max={59} step={1} value={seconds} aria-invalid={Boolean(issue)}
+          onChange={event => update(event.target.value, Number(minutes) * 60, 1)} />
+      </Field>
+    </div>
+    <small id={id}>Từ 10 giây đến 24 giờ. Để trống nếu không cần hẹn giờ.</small>
+    {value != null && <button type="button" className="re-text-button" onClick={() => change(null)}>Bỏ hẹn giờ</button>}
+    {issue && <small className="re-error" role="alert">{issueMessage(issue)}</small>}
+  </fieldset>;
+}
+
 export function StepFields({ rows, change, errorAt }: { rows: Step[]; change: (rows: Step[]) => void; errorAt: ErrorAt }) {
   return <div className="re-stack">
     {rows.map((step, index) => {
       const update = (value: Step) => change(rows.map((entry, position) => position === index ? value : entry));
       return <fieldset key={step.clientKey} className="re-item">
         <legend>Bước {index + 1}</legend>
-        <Field label="Cách thực hiện" issue={errorAt(`steps[${index}].content`)}>
-          <textarea value={step.content ?? ''} rows={4} maxLength={1000} onChange={event => update({ ...step, content: event.target.value })} />
-        </Field>
-        <NumberField label="Hẹn giờ (giây, tùy chọn)" min={10} max={86400} value={step.timerSeconds}
-          issue={errorAt(`steps[${index}].timerSeconds`)} set={timerSeconds => update({ ...step, timerSeconds })} />
+        <CountedText label="Cách thực hiện" value={step.content} limit={1000} rows={4}
+          issue={errorAt(`steps[${index}].content`)} change={content => update({ ...step, content })} />
+        <StepTimer value={step.timerSeconds} change={timerSeconds => update({ ...step, timerSeconds })}
+          issue={errorAt(`steps[${index}].timerSeconds`)} />
         <RowActions index={index} total={rows.length} shift={delta => change(move(rows, index, delta))}
           remove={() => change(rows.filter((_, position) => position !== index))} />
       </fieldset>;

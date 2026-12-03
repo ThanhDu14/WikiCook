@@ -117,10 +117,18 @@ record progress on the remaining work.
 | Tasks | Verified work and remaining acceptance criteria |
 | --- | --- |
 | T003–T005 | Wizard and My Recipes use the contract types in `model.ts` and dedicated MSW test handlers plus the Vite browser mock. The full 060 mock surface, public Recipe Detail, and centralized Vietnamese strings remain open. |
-| T021, T023, T025 | Tests cover ordered payloads, group edits, cover type/size rejection, and reordered steps with timers. Dedicated round-trip unit tests, character counters, cover-upload retry UI, and minute/second entry remain open. Step photos require a contract extension because `StepInput` currently has no image field. |
+| T021, T023, T025 | Tests cover ordered payloads, group edits, cover type/size rejection, reordered steps, accessible live counters (100/500/1000/100 characters), minute/second timer entry, and retrying the retained cover after an upload failure. Dedicated round-trip unit tests remain open. Step photos require a contract extension because `StepInput` currently has no image field. Implementation is consolidated in `WizardFields.tsx` and tested in `WizardFields.test.tsx` / `RecipeWizardPage.test.tsx`, rather than the originally planned per-step files. |
 | T027 | Review shows recipe metadata, grouped ingredients with notes, step timers, video preview and validation links. Tests verify cancel/confirm, a single submit, the read-only `PENDING` state, and a returned 422. Shared reader components depend on the public Recipe Detail implementation. |
-| T030 | Manual save, save on step changes, 30-second autosave, and account-scoped recovery are wired. Tests cover offline reopen/reconnect and the unsynced badge. Dedicated coverage of the 30-second timer and reauthentication remains open. |
-| T034, T037–T038, T040–T041 | Withdrawal, public Recipe Detail and its integrations, live verification with SCRUM-93, and the complete responsive/keyboard pass remain open. Confirm the submit status at contract freeze. OpenAPI uses `PENDING`, while the Jira backend task currently says `PENDING_REVIEW`. |
+| T030 | Manual save, step-change save, 30-second autosave, and account-scoped recovery are wired. `useRecipeDraft.test.ts` checks the 29/30-second boundary, latest edits, stopping clean/unmounted timers, keeping changes without authentication and retrying after authentication returns. `RecipeWizardPage.test.tsx` covers offline reopen/reconnect and the unsynced badge. This is mocked hook/component evidence; end-to-end expired-session verification with SCRUM-93 remains open. The implementation uses `useRecipeDraft.ts` / `recovery.ts`, retains a clean account-scoped recovery checkpoint after synchronization, and still needs the complete local-newer/server comparison acceptance before T030 is closed. |
+| T034, T037–T038, T040–T041 | `e2e/recipe-editor.spec.ts` traverses all six wizard steps using the keyboard, checks confirmation focus containment (Tab/Shift+Tab), Escape/restore focus and submit to read-only PENDING. It checks all wizard steps and My Recipes at 360 px against a per-test mock. Withdrawal, public Recipe Detail and its integrations, its responsive/keyboard pass, and live verification with SCRUM-93 remain open. Confirm the submit status at contract freeze. OpenAPI uses `PENDING`, while the Jira backend task currently says `PENDING_REVIEW`. |
+
+### Independent frontend follow-up — 03/12/2026
+
+- Local `npx vitest run src/features/auth/__tests__/AuthProvider.test.tsx src/features/recipe-editor`: 5 files / 58 tests passed (46 editor tests plus 12 auth tests).
+- `npx playwright test e2e/recipe-editor.spec.ts --workers=1`: desktop keyboard and 360 px phone journeys passed with per-test fake APIs. The local run reused installed Chromium 156 through a temporary launch configuration; no backend was exercised.
+- Production build passed; full ESLint had zero errors and the two existing Cooking Mode Fast Refresh warnings. ESLint on changed frontend files also passed.
+- The broad `npm test` run had 963/964 passing tests; one existing AuthProvider online-recovery expectation failed, then the entire AuthProvider suite passed on the focused rerun above. CI/full-suite stability remains a release gate.
+- No backend contract change or RC acceptance is claimed by these results.
 
 ## Dependencies & Execution Order
 

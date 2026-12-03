@@ -60,3 +60,14 @@
 .re-dialog[open] { position: fixed; inset: 0; margin: auto; max-height: calc(100% - 32px); overflow: auto; }
 .re-dialog::backdrop { background: rgb(0 0 0 / 45%); }
 .re-dialog .wk-dialog__actions { flex-wrap: wrap; }
+
+.re-counted { min-width: 0; display: grid; gap: var(--space-1); align-content: start; }
+.re-counter { color: var(--color-ink-muted); text-align: end; font: var(--text-small); }
+.re-shell :is(button, a, input, select, textarea):focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+.re-progress li { min-width: 0; }
+.re-save-status { overflow-wrap: anywhere; }
+@media (max-width: 400px) {
+  .re-actions > button { flex: 1 1 auto; }
+  .re-progress button { padding-inline: var(--space-1); }
+  .re-shell input[type="file"] { padding-inline: 4px; }
+}
