@@ -57,7 +57,7 @@
 
 **Needs a decision.** `JdbcCooksnapCleanup` deletes the user's Cooksnap rows and files. It exists because `V501` made `cooksnaps.user_id` `ON DELETE SET NULL`; without it the pictures would outlive the account. Spec 070 may replace it with its own `CooksnapCleanupPort` bean.
 
-**Not done.** `collections` (spec 080, `V502`) do not exist, so SC-006 and SC-008 of 011 are **not closed** (T130a). "Người dùng đã xóa" on the recipe page is spec 060. Google re-authentication for US3-6 and US4-1 is covered with the fake Google only (T149b). **Found, not fixed:** an ended suspension still blocks e-mail sign-in and deletion (010 T164, see `docs/test/010-user-authentication-roles-acceptance.md`).
+**Not done.** `collections` (spec 080, `V502`) do not exist, so SC-006 and SC-008 of 011 are **not closed** (T130a). "Người dùng đã xóa" on the recipe page is spec 060. Google re-authentication for US3-6 and US4-1 is covered with the fake Google only (T149b). **Found here, fixed in PR E:** an ended suspension still blocked e-mail sign-in and deletion (010 T164, see `docs/test/010-user-authentication-roles-acceptance.md`). Without PR E, "an account whose suspension has ended can delete itself" (011 FR-037a) does not hold on the real stack, so merge E together with C.
 
 ---
 
@@ -74,3 +74,25 @@
 **Tests.** `curl -I` on `/`, `/shopping-list`, a hashed `/assets/` file, a 404 asset, `/api/…`, `/actuator/health`. `E2E_BASE_URL=http://localhost:3000 npx playwright test --project=desktop`: `csp.spec.ts` 13/13 and `stack-account.spec.ts` 3/3 in the last run (16 together; headers on every location; no violation on the sign-in page, for `https:`, `data:`, `blob:` and same-origin pictures; a real avatar and a real Cooksnap are shown; a plain `http:` picture and a foreign script are blocked; the page cannot be framed) and `stack-account.spec.ts` 3/3. A real recipe photo from `cdn.angingon.com` loads under `no-referrer`. Written first and failing (8 of 12) before the nginx change.
 
 **Not shown.** The Google button was checked only up to `/login?error=google_unavailable` (no Google client). `stack-account.spec.ts` needs the endpoints of PR C, so merge C first. `e2e/meal-planner.spec.ts` has two failures that exist on `main` (checked with the original Playwright config); they are not caused by this PR.
+
+---
+
+## PR E – `feature/SCRUM-100-suspension-expiry`
+
+**Title:** `fix(auth): close ended suspensions on a schedule, at sign-in and at the bearer check (SCRUM-100)`
+
+**What.** Spec 010 T155 and T164. Found by quickstart Q24 on the Compose stack: after `ends_at`, e-mail sign-in, `GET /auth/me` and `POST /me/deletion` still answered 403 `ACCOUNT_SUSPENDED`, because `SuspensionExpiryJob` had no `@Scheduled` and neither `SignInService` nor `SessionJwtAuthenticationConverter` called `finishExpired`. Now:
+
+- `SuspensionExpiryJob.run()` sweeps the due suspensions in batches of 100, one short `REQUIRES_NEW` transaction per account (`TransactionTemplate`, so it also works when called from `run()` itself), idempotent, so several instances send one `SUSPENSION_ENDED` e-mail. `scheduled()` is `@Scheduled(cron = "0 */5 * * * *", zone = "Asia/Ho_Chi_Minh")` and only runs when `wikicook.auth.jobs.enabled` is true (R9).
+- `SignInService` closes an ended suspension after the password was right and before the status is read; no transaction is held during BCrypt; a wrong password never reaches it (FR-013).
+- `SessionJwtAuthenticationConverter` closes a suspension that has ended and reads the session again. A ban is never lifted there.
+- Spec 010 T155 and T164 ticked. No spec text changed.
+
+**Commit.** `fc9a792` `fix(auth): close ended suspensions on a schedule, at sign-in and at the bearer check (SCRUM-100)`. Branched from `feature/SCRUM-100-password-account-deletion` (it needs the deletion endpoint), so merge C first.
+
+**Traceability.** `SCRUM-100`; finding recorded in `docs/test/010-user-authentication-roles-acceptance.md`; spec 010 FR-013, FR-024a, research R1 and R9; spec 011 FR-037a, quickstart Q24.
+
+**Tests.** `SuspensionExpiryJobIT` (new, 12 tests; 9 failed before the code): the sweep closes every ended suspension and only those, is idempotent, handles more than one batch, two sweeps at once give one e-mail and one audit row per account; e-mail sign-in, the old bearer and `POST /me/deletion` after `ends_at` work without the job; a running suspension and a ban still block as before; a wrong password stays 401. `SignInServiceTest` only got the new constructor arguments. `mvn clean verify`: `wikicook-app` 672 unit + 756 integration, JaCoCo met. On Docker Compose from clean data (script: suspend, move `ends_at` to the past, sign in, delete): all as expected; the 5-minute schedule closed an untouched account after 253 s; Q23 still 409.
+
+**Needs a decision.** Suspending through the admin API revokes every session of the user, so their old bearer is 401 `UNAUTHENTICATED` after the end (the account is ACTIVE and they can sign in). The old bearer is accepted again only when the session was not revoked. The spec only requires that the account can sign in and delete itself after the end (FR-013, FR-037a), so this was left as is. **Not done:** the full Q22 data set (recipes, review, Cooksnap file) was not re-run on Compose in this round; `AccountDeletionIT` and the other deletion ITs are green.
+

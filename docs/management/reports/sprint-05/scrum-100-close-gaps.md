@@ -69,7 +69,9 @@ Component mới sau SCRUM-100, để vẽ vào C4 Level 3 (Backend) và Level 2 
 - `src/frontend/nginx.conf` + `nginx-security-headers.conf` (CSP và `Referrer-Policy: no-referrer`, một file `include` ở cấp `server` và ở `/`, `/assets/`; `Dockerfile` copy file này).
 - Luồng mới cần vẽ: SPA → `GET /api/v1/auth/oauth2/google?intent=reauth` → Google → callback → `reauthenticated_at` (không tạo phiên).
 
-## 3b. Finding while checking US4 on the Compose stack (03/12/2026)
+## 3b. Finding while checking US4 on the Compose stack (03/12/2026) – fixed (T164)
+
+**Fixed the same day** on `feature/SCRUM-100-suspension-expiry` (`fc9a792`, see PR E in `scrum-100-pr-descriptions.md`): a scheduled sweep every 5 minutes, `finishExpired` at e-mail sign-in and at the bearer check, test first (`SuspensionExpiryJobIT`, 9 of 12 red before the code), Q24 re-run green on a clean Compose stack. The text below describes the state before the fix.
 
 Quickstart Q24 ("an account whose suspension has ended can delete itself", 011 FR-037a) **does not hold on the real stack**: after `ends_at` has passed, e-mail sign-in, the old bearer and `POST /me/deletion` all still answer 403 `ACCOUNT_SUSPENDED`, because `SuspensionExpiryJob` has no `@Scheduled` and `SignInService` never calls `finishExpired` (spec 010 task T164, not built). The integration tests are green only because they set the state directly. This is not part of the `SCRUM-100` list; details and a proposal are in `docs/test/010-user-authentication-roles-acceptance.md`. Decision needed: fix it inside `SCRUM-100` or open a separate issue.
 
