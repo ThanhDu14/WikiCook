@@ -3,6 +3,8 @@ package com.wikicook.auth.service;
 import com.wikicook.auth.api.AuditWriter;
 import com.wikicook.auth.domain.UserAccount;
 import com.wikicook.auth.domain.UserSuspension;
+import com.wikicook.auth.job.SuspensionExpiryJob;
+import com.wikicook.auth.repository.UserAccountRepository;
 import com.wikicook.auth.repository.UserSuspensionRepository;
 import com.wikicook.auth.security.BcryptBulkhead;
 import com.wikicook.auth.service.SessionService.NewSession;
@@ -27,6 +29,10 @@ import org.springframework.stereotype.Service;
  * account (suspended, banned) is looked at only <em>after</em> the password was right, so it is not revealed to someone
  * who does not know it (FR-013); a banned account then also gets a closure token (R16). Google is never called here
  * (NFR-005).
+ *
+ * <p>A suspension whose end has passed is closed by {@link SuspensionExpiryJob#finishExpired} (its own short
+ * transaction) once the password was right and before the status is looked at, so the account signs in without waiting
+ * for the sweep (FR-013, R9). A wrong password never reaches that step.
  */
 @Service
 public class SignInService {
@@ -40,11 +46,14 @@ public class SignInService {
     private final EmailHasher hasher;
     private final UserSuspensionRepository suspensions;
     private final ClosureTokenService closureTokens;
+    private final SuspensionExpiryJob expiry;
+    private final UserAccountRepository users;
     private final String dummyHash;
 
     public SignInService(SignInThrottle throttle, PasswordEncoder encoder, BcryptBulkhead bulkhead,
             SessionService sessions, AccessTokenService tokens, AuditWriter audit, EmailHasher hasher,
-            UserSuspensionRepository suspensions, ClosureTokenService closureTokens) {
+            UserSuspensionRepository suspensions, ClosureTokenService closureTokens, SuspensionExpiryJob expiry,
+            UserAccountRepository users) {
         this.throttle = throttle;
         this.encoder = encoder;
         this.bulkhead = bulkhead;
@@ -54,6 +63,8 @@ public class SignInService {
         this.hasher = hasher;
         this.suspensions = suspensions;
         this.closureTokens = closureTokens;
+        this.expiry = expiry;
+        this.users = users;
         byte[] random = new byte[16];
         new SecureRandom().nextBytes(random);
         this.dummyHash = encoder.encode(HexFormat.of().formatHex(random));
@@ -64,8 +75,8 @@ public class SignInService {
         String emailHash = hasher.hash(email);
 
         Attempt attempt = begin(emailHash, email, command.ip());
-        UserAccount user = attempt.user();
-        String storedHash = user == null ? null : user.getPasswordHash();
+        UserAccount loaded = attempt.user();
+        String storedHash = loaded == null ? null : loaded.getPasswordHash();
 
         // one comparison on every path; a missing account or password compares against the dummy and never succeeds
         String compareWith = storedHash != null ? storedHash : dummyHash;
@@ -74,6 +85,7 @@ public class SignInService {
             throw failed(attempt, emailHash);
         }
 
+        UserAccount user = withEndedSuspensionClosed(loaded);
         boolean active = user.getStatus() == AccountStatus.ACTIVE;
         throttle.recordCorrectPassword(attempt, active);
         if (!active) {
@@ -86,6 +98,15 @@ public class SignInService {
         audit.write("SIGN_IN_SUCCEEDED", user.getId(), "USER", user.getId(),
                 Map.of("sessionId", session.session().getId()));
         return new SignInResult(user, session, accessToken);
+    }
+
+    /** Closes a suspension that has run out and returns the account as it is now (no transaction is held here). */
+    private UserAccount withEndedSuspensionClosed(UserAccount user) {
+        if (user.getStatus() != AccountStatus.SUSPENDED) {
+            return user;
+        }
+        expiry.finishExpired(user.getId());
+        return users.findById(user.getId()).orElse(user);
     }
 
     private Attempt begin(String emailHash, String email, InetAddress ip) {
