@@ -30,6 +30,16 @@ Run by Hiển by hand against the real Google (steps in `docs/test/google-real-c
 
 **Decision (research 010 R7, item 40, option A).** A Google-only account re-authenticates with a **one-time link sent to the e-mail of the account**, instead of re-authenticating with Google. The specs 010 (FR-022b, R7, R10) and 011 (FR-029, FR-031, US3-6, US4-1, R10, R11) were changed first and are **marked "waiting for Duy's approval"**; the work continues without waiting. The new acceptance criteria are E-1 … E-12 in `docs/test/scrum-100-acceptance-criteria.md`, Section 1b. `intent=reauth` (T149a) stays in the code, unused by the UI, until the team decides to keep or remove it (proposal in 010 `tasks.md`, T149a).
 
+### 1b. Built after the decision (03/12/2026)
+
+| Item | Status | Branch | Evidence |
+|---|---|---|---|
+| `?reauth=done&reauth=cancelled` bug in `GoogleLoginHandlers.reauthTarget` | **Fixed**, test first | `feature/SCRUM-100-google-reauth` (`b7431ee`) | `GoogleReauthIT` 17 tests (the new one failed before the fix); `mvn clean verify` 656 unit + 687 integration, JaCoCo met |
+| E-mail link re-authentication for Google-only accounts | **Built, back end and front end** | `feature/SCRUM-100-reauth-email-link` (`78e3f14`, from the password/deletion branch) | `ReauthEmailLinkIT` 14 (12 of 12 failed before the code), `ReauthEmailLinkServiceTest` 5; `mvn clean verify` 678 unit + 758 integration, JaCoCo met; Vitest 124 files / 963 tests, `eslint` 0 errors, `tsc -b` clean, Playwright 45 passed (2 failures of `meal-planner.spec.ts` already on `main`); `e2e/reauth-email.spec.ts` 4/4 on the fake API |
+| Same flow on Docker Compose from clean data | **Checked with `curl` and Mailpit, not in a browser** | same | link mailed to the account address, confirm without bearer 204, reuse 410, hash only in the database, 4th request 429, password account 409, set password 204 and delete 204 after the link |
+
+**Not done.** `e2e/stack-account.spec.ts` (browser on Compose) is on the nginx-csp branch, so the browser check of the link flow on Compose was not run. `intent=reauth` (T149a) is kept, unused by the UI; keep or remove is open (010 T197, 011 T148). The Spec changes of Section 1a wait for Duy's approval.
+
 **Gap not in this issue.** Moderator hide/restore of reviews (spec 100), the post-cooking review prompt, and the meal planner expired-session handling (T026a, T054a) were not part of `SCRUM-100` and are unchanged.
 
 ## 2. Draft note for Duy (`SCRUM-109`) – to be sent by Hiển *(Vietnamese, for the team chat)*
@@ -56,6 +66,14 @@ Run by Hiển by hand against the real Google (steps in `docs/test/google-real-c
 > - Mục 3 (`intent=reauth`): **đổi** – code đã có, còn mở một phần vì chưa kiểm với Google thật (T149b).
 > - Mục 4, 5: không đổi (ngoài phạm vi SCRUM-100).
 > - Status: giữ **Open (một phần)** cho tới khi T149b xong.
+>
+> **Cập nhật 03/12/2026 – thay đổi spec cần Duy duyệt (xác thực lại của tài khoản chỉ Google).** Google thật trả `auth_time` không có (T149b không đạt), nên AF 3.6, 3.7 của `UC-011-03` và bước xác thực lại của `UC-011-04` đổi từ "xác thực lại với Google" sang "link một lần gửi tới email của tài khoản". Danh sách thay đổi spec đã làm trước, chờ duyệt:
+> 1. 010 `spec.md`: Clarification mới; FR-022a (Administrator không có mật khẩu); FR-022b (link email: hiệu lực 10 phút, dùng một lần, chỉ lưu hash, gắn với phiên đã xin, giới hạn 3 lần/15 phút, thông báo trung tính, một lỗi chung).
+> 2. 010 `research.md`: R7 (kết quả T149b và quyết định, bảng luồng), R10, bảng cuối mục 40.
+> 3. 010 `data-model.md`: `one_time_tokens.session_id`, purpose `REAUTH_EMAIL`, `email_send_requests` purpose `REAUTH_EMAIL` (`V105`); `contracts/openapi.yaml`: `POST /auth/reauth/email-link` (202, 409 `REAUTH_PASSWORD_REQUIRED`, 429), `POST /auth/reauth/email-link/confirm` (công khai, 204, 410); `contracts/integration.md`; `quickstart.md` Q42; `plan.md` giai đoạn 11; `tasks.md` T149a, T149b, T190–T199.
+> 4. 011 `spec.md`: Clarification, FR-029, FR-030, FR-031, US3-6, US4-1, US4-2, Assumptions; `research.md` R10, R11, mục 20; `contracts/integration.md`, `openapi.yaml`; `quickstart.md` Q20, Q21; `plan.md` giai đoạn 10; `tasks.md` 🕓 #20, T141–T148.
+> 5. Cần Duy nói: giữ hay gỡ `intent=reauth` (010 T197, 011 T148). Đề xuất: gỡ sau khi cách A được duyệt, vì Google thật không trả `auth_time`.
+> 6. `UC-011-03` AF 3.6, 3.7 và `[OQ-011-09]` mục 3: nên sửa theo cách A; mục 3 có thể **đóng** khi cách A chạy trên Compose bằng trình duyệt (hiện mới kiểm bằng `curl` và Mailpit).
 >
 > **NFR mới của spec 010:** Hiển thêm `NFR-010` (CSP và `Referrer-Policy` ở nginx). Spec này cần Duy duyệt cùng các thay đổi còn chờ.
 

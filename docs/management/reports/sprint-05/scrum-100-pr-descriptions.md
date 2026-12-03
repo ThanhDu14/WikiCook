@@ -29,6 +29,8 @@
 
 **What.** Spec 010 T144 and T149a. `GET /api/v1/auth/oauth2/google?intent=reauth` (any letter case) now starts a re-authentication instead of answering "cancelled": the browser goes to Google with `prompt=login` and `claims={"id_token":{"auth_time":{"essential":true}}}`; the session that asked and the start time travel in the signed `wc_oauth` cookie (`wc_rt` is `SameSite=Strict`, so it is not there at the callback). The callback stamps `user_sessions.reauthenticated_at` of that session only when the session is still open, the Google person is the owner (`google_sub`), and `auth_time` is present and not before the start. It never creates a session or sets `wc_rt`. Any other outcome returns to the page that asked with `?reauth=cancelled`; no open session at the start goes to `/login?redirect=…`; Google not configured keeps answering `?reauth=cancelled`.
 
+**Update 03/12/2026.** T149b ran with the real Google and failed (no `auth_time`); the UI no longer uses this flow (PR F). Commit `b7431ee` `fix(auth): a refused Google re-authentication returns exactly one reauth=cancelled (SCRUM-100)` fixes `?reauth=done&reauth=cancelled`; `GoogleReauthIT` now has 17 tests, `mvn clean verify` 656 unit + 687 integration. Keep or remove the flow: open (010 T197).
+
 **Commits.** `442a93e` `feat(auth): re-authenticate a Google-only account with intent=reauth (SCRUM-100)`; `e299d12` `feat(auth): log why a Google re-authentication is refused (SCRUM-100)` (the reason only, never a subject or an e-mail, so the first run with the real Google can tell "no `auth_time`" from "another account"; asserted in `GoogleReauthIT`).
 
 **Traceability.** `SCRUM-100`; Sprint 04 report Section 4.5, first item; spec 010 T144, T149a (ticked), FR-022a, FR-022b, research R7. T139 – T143, T147, T149 of 010 are ticked too: their tests already existed and ran green in the same `mvn clean verify`.
@@ -36,6 +38,24 @@
 **Tests.** `GoogleReauthIT` (new, 16 tests; 15 failed before the code existed), `CookieOAuth2AuthorizationRequestRepositoryTest` (+2), `GoogleNotConfiguredIT` (+1), `GoogleSignInIT` (one test changed to the new behaviour), `FakeGoogle` can sign `auth_time`. `mvn clean verify`: `wikicook-app` 656 unit + 686 integration, JaCoCo met.
 
 **Not shown / risk.** Only a fake Google (WireMock) was used. **T149b stays blocked:** whether the real Google honours `prompt=login` and returns `auth_time` is not checked (needs a Google OAuth client, T178). A real Google that does not return `auth_time` makes every Google re-authentication fail; it can never succeed by mistake. Google and our clocks may differ by a few seconds; the check is strict ("not before the start") as the spec says, so T149b should also watch for that.
+
+---
+
+## PR F – `feature/SCRUM-100-reauth-email-link` (added 03/12/2026; branched from PR C's branch)
+
+**Title:** `feat(auth): Google-only accounts re-authenticate with a one-time e-mail link (SCRUM-100)`
+
+**Why.** T149b ran with the real Google on 03/12/2026: `prompt=login` is honoured but the ID token has no `auth_time`, so re-authentication with Google can never succeed (it is refused, safely). Decision (research 010 R7, option A): the account proves its mailbox instead.
+
+**What.** `POST /auth/reauth/email-link` (bearer; Google-only, `ACTIVE`; `202`; `409 REAUTH_PASSWORD_REQUIRED`; `429 EMAIL_RATE_LIMITED`) mails a 10 minute single-use link tied to the session that asked; `POST /auth/reauth/email-link/confirm` (public, so another browser works) stamps that session only; one generic `410 TOKEN_INVALID`. `V105`, `ReauthEmailLinkService`, `ReauthEmailLinkController`, mail template `reauth-email`, `PublicRoutes`. Front end: `EmailReauthStep` replaces `GoogleReauthStep` on `SecurityPage` and `DeleteAccountPage`; public page `/reauth/confirm`.
+
+**Commits.** `78e3f14` (the merge of the docs branch, `3e82c5b`, brings the spec).
+
+**Tests.** `ReauthEmailLinkIT` 14 (12 of 12 failed first), `ReauthEmailLinkServiceTest` 5; `mvn clean verify` 678 unit + 758 integration, JaCoCo met; Vitest 124 files / 963 tests, `eslint` 0 errors, `tsc -b` clean, Playwright 45 passed + 2 known failures of `meal-planner.spec.ts` on `main`; `e2e/reauth-email.spec.ts` 4/4. Docker Compose from clean data: checked with `curl` and Mailpit.
+
+**Needs a decision.** The spec changes wait for Duy's approval (PR A). Keep or remove `intent=reauth` (PR B).
+
+**Not done.** The browser check on Compose (`stack-account.spec.ts` is on the nginx-csp branch). `NoSecretInLogsIT` (T176) does not exist.
 
 ---
 

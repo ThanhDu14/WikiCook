@@ -323,8 +323,7 @@ thì ghi ở bảng cuối.
     trên ở phía server (vẫn `requireRecent`); chỉ đổi giao diện. `SecurityPage` (tài khoản `hasPassword = false`):
     bấm "Gửi link xác nhận" → `POST /auth/reauth/email-link` (010; 202 thông báo trung tính, 429 có
     `retryAfterSeconds`); người dùng mở link trong email (cùng trình duyệt hay khác trình duyệt đều đóng dấu đúng
-    phiên đã xin), quay lại trang, gửi `POST /me/password/initial` trong 5 phút. Form giữ nguyên các ô đã nhập; nếu
-    đã quá 5 phút thì 403 `REAUTH_REQUIRED` và hiện lại nút gửi link. Component `EmailReauthStep` thay `GoogleReauthStep`.
+    phiên đã xin), quay lại trang, gửi `POST /me/password/initial` trong 5 phút. Form vẫn hiện (ô mật khẩu bị xóa khi lỗi, như `OQ-011-04`); nếu chưa mở link hoặc đã quá 5 phút thì 403 `REAUTH_REQUIRED`, trang hiện lý do cùng nút gửi link. Component `EmailReauthStep` thay `GoogleReauthStep`.
 - **Rationale**: FR-027–FR-030, US3. So khớp hash cũ ở bước 6 làm cho hai lần gửi đồng thời không
   cùng thành công, mà không phải giữ khóa trong lúc chạy BCrypt.
 - **Alternatives considered**: Thêm `PasswordService.matches` không tính lỗi – đổi interface 010 khi

@@ -134,7 +134,7 @@ CSP đề xuất: `default-src 'self'; img-src 'self' https: data: blob:; style-
 | Mục | Hiện ở v2.0 (18/11/2026) | Thay đổi dự kiến sau SCRUM-100 | Kèm |
 |---|---|---|---|
 | `UC-011-03`, dòng "Implementation status" | "`POST /me/password`, `/me/password/initial` chưa có trên `main` (T073–T084)" | Đã có; `204` khi thành công; mã lỗi `INVALID_CURRENT_PASSWORD` (422), `PASSWORD_SAME_AS_CURRENT` (422), `PASSWORD_NOT_SET` và `PASSWORD_ALREADY_SET` (409), `REAUTH_REQUIRED` (403), `PASSWORD_CHECK_LIMITED` (429, `retryAfterSeconds`), `VALIDATION_ERROR` (400) | PR của US3+US4 |
-| `UC-011-03` AF 3.6, AF 3.7 (xác thực lại Google) | "`intent=reauth` chưa có, trả `?reauth=cancelled`" | Backend xử lý `intent=reauth` theo R7 (`prompt=login`, `claims` xin `auth_time`, từ chối khi thiếu `auth_time`); **mới kiểm với WireMock**, chưa kiểm với Google thật (T149b chờ T178). Giữ câu này, không ghi "đã chạy với Google" | PR reauth |
+| `UC-011-03` AF 3.6, AF 3.7 (xác thực lại Google) | "`intent=reauth` chưa có, trả `?reauth=cancelled`" | **Đổi (03/12/2026)**: T149b với Google thật không đạt (có `prompt=login`, không có `auth_time`); tài khoản chỉ Google xác thực lại bằng link một lần gửi tới email của tài khoản (spec 010 FR-022b, R7). Đã triển khai và kiểm bằng test, và bằng `curl` và Mailpit trên Compose (chưa qua trình duyệt). `intent=reauth` giữ, giao diện không dùng; giữ hay gỡ chờ quyết định. Thay đổi spec chờ Duy duyệt | PR F |
 | `UC-011-03` AF 3.2 | `429 PASSWORD_CHECK_LIMITED` chưa trả | Trả khi lần thử kế tiếp sau 5 lần sai trong 15 phút (bộ đếm `password_check_failures`, không khóa đăng nhập) | 010 T168a |
 | `UC-011-04`, dòng "Implementation status" | "`POST /me/deletion`, `POST /account-closure` chưa có (T085–T102); `/auth/reauthenticate` chưa đếm sai" | Đã có `POST /api/v1/me/deletion` (bearer) và `POST /api/v1/account-closure` (`closureToken`, route công khai) → `204`; mã lỗi `CONFIRMATION_MISMATCH` (422), `REAUTH_REQUIRED` (403), `ACCOUNT_SUSPENDED` (403, `endsAt`), `LAST_ADMINISTRATOR` (409), `ACCOUNT_STATE_CHANGED` (409), `TOKEN_INVALID` (410), `PASSWORD_CHECK_LIMITED` (429); `/auth/reauthenticate` đếm sai và trả 429 | PR US3+US4 |
 | `UC-011-04`, `[OQ-011-07]` (cooksnap) | Mâu thuẫn với spec 070 | Cooksnap bị xóa cùng tài khoản, cả file; V501 đặt `user_id` là `SET NULL` nên cần port/stand-in (chờ quyết định T098, 🕓 #4) | Chung (070) |
@@ -173,6 +173,16 @@ CSP đề xuất: `default-src 'self'; img-src 'self' https: data: blob:; style-
 | **T183** (010, cùng cách) | 16 chênh lệch về tài liệu API, không có thao tác nào thiếu | `docs/test/010-user-authentication-roles-acceptance.md` |
 | **G-3** ma trận truy vết | **Có ma trận** (T139) | `docs/test/011-traceability.md`: 40/40 scenario, 46/46 FR, 8/8 NFR, 13/17 edge case, 6/8 SC có test mang mã; các mã thiếu và lý do ở đầu file |
 | **Red của ba trang frontend** | Đã có | Gỡ tạm `SecurityPage`, `DeleteAccountPage`, `AccountClosurePage`, `GoodbyePage`: `SecurityPage.test`, `DeleteAccountPage.test`, `AccountClosurePage.test` đều FAIL ("Failed to resolve import"), rồi khôi phục |
+
+## 6c. Link email cho tài khoản chỉ Google (03/12/2026, nhánh `feature/SCRUM-100-reauth-email-link`, `78e3f14`)
+
+| Mục | Kết quả | Bằng chứng |
+|---|---|---|
+| **E-1 … E-8** | **Đạt** | `ReauthEmailLinkIT` 14 test (Red trước: 12/12 FAIL khi chưa có code), `ReauthEmailLinkServiceTest` 5, `FlywayOutOfOrderIT` và `AuthExceptionHandlerTest` cập nhật cho `V105` và mã `REAUTH_PASSWORD_REQUIRED`; `mvn clean verify` **678 unit + 758 integration**, JaCoCo đạt |
+| **E-9** | Một phần | Link dùng fragment và trang xóa fragment: `ReauthConfirmPage.test.tsx` đạt; token không vào log: kiểm trong `ReauthEmailLinkIT` (một lần xin link); `NoSecretInLogsIT` (T176) chưa có |
+| **E-10, E-11** | **Đạt** | Vitest 124 file / 963 test; `SecurityPage`, `DeleteAccountPage`, `ReauthConfirmPage` (Red trước: 11 test FAIL cộng một suite không biên dịch); Playwright `reauth-email.spec.ts` 4/4 trên fake API; `eslint` 0 lỗi, `tsc -b` sạch. Playwright toàn bộ: 45 đạt, 2 lỗi `meal-planner` có sẵn từ `main` |
+| **E-12** (Compose, từ dữ liệu sạch) | **Một phần** | Bằng `curl` và Mailpit: xin link 202, mail tới đúng địa chỉ, xóa trước khi mở link 403, xác nhận không bearer 204 và đóng dấu, dùng lại 410 `TOKEN_INVALID`, token trong DB chỉ là hash 64 ký tự gắn `session_id`, đặt mật khẩu 204, xóa tài khoản 204, lần xin thứ 4 là 429, tài khoản có mật khẩu 409, `/reauth/confirm` do nginx trả 200. **Chưa chạy qua giao diện trình duyệt trên Compose** |
+| **Sửa `?reauth=done&reauth=cancelled`** | **Đạt** | Nhánh `feature/SCRUM-100-google-reauth`, `b7431ee`: `GoogleReauthIT` 17 test (test mới FAIL trước khi sửa); `mvn clean verify` 656 unit + 687 integration, JaCoCo đạt. Test frontend `?reauth=cancelled` nằm ở nhánh email-link, vì hai trang chỉ có ở đó |
 
 ## 6b. Google thật (03/12/2026)
 
