@@ -26,9 +26,30 @@ Quy ước cột **Loại**: `WM` = chạy với WireMock (không chứng minh G
 | R-11 | Chưa cấu hình `WIKICOOK_GOOGLE_CLIENT_ID` thì `intent=reauth` vẫn về `?reauth=cancelled` (hành vi hiện có giữ nguyên) và ứng dụng khởi động | `GoogleNotConfiguredIT` | IT | |
 | R-12 | Đăng nhập Google thường (`intent` vắng hoặc `sign_in`) không đổi: `GoogleSignInIT`, `GoogleTakeoverIT`, `GoogleUnavailableIT` vẫn xanh | `mvn verify` | IT | |
 | R-13 | T144 xanh; test được viết trước và đã chạy FAIL trước khi có code (ghi output) | Log chạy Red → Green | IT | |
-| R-14 | **Google thật** trả `auth_time` khi gửi `claims` và `prompt=login` ép đăng nhập lại (research R7, mục 40) | T149b, Q42 | GOOGLE | **🚧 CHẶN** (cần T178). Báo cáo ghi "chưa kiểm với Google thật"; WireMock xanh không thay thế |
+| R-14 | **Google thật** trả `auth_time` khi gửi `claims` và `prompt=login` ép đăng nhập lại (research R7, mục 40) | T149b, Q42 | GOOGLE | **Không đạt (03/12/2026)**: Google ép nhập lại mật khẩu (`prompt=login` được tôn trọng) nhưng ID token **không có `auth_time`**; log: "Google re-authentication refused: the ID token has no auth_time". Xem mục 6. Nhóm chọn cách A (link email, mục 1b) |
 
-Quickstart: Q42 đạt với `WM` ở T149a; chỉ tính là đạt với Google thật sau R-14. Ràng buộc an toàn: nếu R-14 thất bại thì R-5 làm mọi lần xác thực lại Google bị từ chối, không có đường chấp nhận nhầm.
+Quickstart: Q42 đạt với `WM` ở T149a; **R-14 không đạt với Google thật (03/12/2026), nên Q42 không đạt theo thiết kế cũ** và được thay bằng cách A ở mục 1b. Ràng buộc an toàn đã đúng như thiết kế: R-14 thất bại thì R-5 làm mọi lần xác thực lại Google bị từ chối, không có đường chấp nhận nhầm.
+
+---
+
+## 1b. Xác thực lại bằng link email cho tài khoản chỉ Google (cách A) – spec 010 FR-022b, R7; spec 011 FR-029, FR-031, R10, R11
+
+*Thêm 03/12/2026 sau kết quả T149b. **Spec đổi này chờ Duy duyệt** (không chờ để làm tiếp). Cột "Kết quả" để trống tới khi chạy thật.*
+
+| # | Tiêu chí | Cách kiểm | Loại | Kết quả |
+|---|---|---|---|---|
+| E-1 | `POST /auth/reauth/email-link` (bearer) với tài khoản chỉ Google: `202` thông báo trung tính, một email tới đúng địa chỉ của tài khoản, link chứa token một lần; chỉ hash token vào `one_time_tokens` (`purpose = REAUTH_EMAIL`, `session_id` của phiên đã xin) | `ReauthEmailLinkIT` | IT | |
+| E-2 | Tài khoản có mật khẩu gọi endpoint → `409 REAUTH_PASSWORD_REQUIRED`, không gửi email; không bearer → 401 | `ReauthEmailLinkIT` | IT | |
+| E-3 | Chống lạm dụng: dùng lại `EmailRequestLimiter` (3 email / 15 phút / địa chỉ, riêng `REAUTH_EMAIL`); lần thứ 4 → `429 EMAIL_RATE_LIMITED` kèm `retryAfterSeconds` (mã có sẵn của 010), không gửi email và không tạo token; hết 15 phút gửi lại được | `ReauthEmailLinkIT`, `EmailRequestLimiterTest` | IT, UT | |
+| E-4 | `POST /auth/reauth/email-link/confirm` (công khai, không bearer) với token hợp lệ → `204`, đặt `reauthenticated_at` của **đúng phiên đã xin**; không tạo phiên, không đổi `wc_rt`, không ghi `SIGN_IN_SUCCEEDED` | `ReauthEmailLinkIT` | IT | |
+| E-5 | **Cùng trình duyệt hay khác trình duyệt** cho kết quả như nhau: xác nhận khi không có bearer vẫn đóng dấu phiên đã xin; một phiên khác của cùng người dùng không được đóng dấu | `ReauthEmailLinkIT` | IT | |
+| E-6 | Token dùng lại, hết hạn (10 phút), sai, của phiên đã bị thu hồi hoặc hết hạn → `410 TOKEN_INVALID`, thông báo chung, không đổi `reauthenticated_at`; token mới thay token cũ (token cũ chưa dùng bị vô hiệu) | `ReauthEmailLinkIT` | IT | |
+| E-7 | Sau E-4, `ReauthService.requireRecent(sessionId, 5 phút)` qua; quá 5 phút thì `403 REAUTH_REQUIRED` | `ReauthEmailLinkIT` với `Clock` cố định | IT | |
+| E-8 | Tài khoản bị khóa, đình chỉ, cấm hoặc đã xóa giữa lúc xin và xác nhận → `410 TOKEN_INVALID` | `ReauthEmailLinkIT` | IT | |
+| E-9 | Token không vào log, không vào audit `details`, không vào URL gửi tới máy chủ (link dùng fragment `#token=`, trang xóa fragment bằng `history.replaceState`) | `NoSecretInLogsIT`, `ReauthConfirmPage.test.tsx` | IT, FE | |
+| E-10 | Giao diện: tài khoản chỉ Google thấy "Gửi link xác nhận" thay nút "Xác thực lại với Google" ở `SecurityPage` và `DeleteAccountPage`; sau khi gửi hiện thông báo trung tính, đếm lùi gửi lại, và thao tác tiếp tục khi người dùng quay lại sau khi xác nhận | `SecurityPage.test.tsx`, `DeleteAccountPage.test.tsx` | FE | |
+| E-11 | Trang `/reauth/confirm#token=…` (công khai) cần bấm "Xác nhận" mới gọi API (tránh trình quét link tự tiêu thụ token); thành công và lỗi đều có thông báo; không có lỗi CSP | `ReauthConfirmPage.test.tsx`, `reauth-email.spec.ts` | FE, E2E | |
+| E-12 | Luồng đủ trên Docker Compose từ dữ liệu sạch, link lấy từ Mailpit (<http://localhost:8025>): đặt mật khẩu (US3-6) và xóa tài khoản (US4-1, US4-2) bằng tài khoản chỉ Google | Q42 (bản mới) | MAN | |
 
 ---
 
@@ -44,13 +65,13 @@ Quickstart: Q42 đạt với `WM` ở T149a; chỉ tính là đạt với Google
 | P-4 | **US3-3** Mật khẩu mới vi phạm quy tắc của 010 → `400 VALIDATION_ERROR` theo trường; trùng mật khẩu hiện tại sau NFC → `422 PASSWORD_SAME_AS_CURRENT`, `checkCurrent` gọi đúng một lần (không tính lỗi giả) | `PasswordChangeServiceTest`, `PasswordChangeIT` | UT, IT | |
 | P-5 | **US3-4 / SC-005 / FR-028** Hai phiên JWT thật, đổi ở phiên A: 100% phiên khác bị từ chối ở request kế tiếp, phiên A tiếp tục | `PasswordSessionRevocationIT` | IT | |
 | P-6 | **US3-5** Tài khoản chỉ Google (`password_hash` NULL): `/me/password` → `409 PASSWORD_NOT_SET`; màn hiện "Đặt mật khẩu" không có ô mật khẩu hiện tại; `POST /me/password/initial` → `204`, sau đó đăng nhập email được, màn đổi thành "Đổi mật khẩu"; phiên khác bị đăng xuất | `PasswordChangeIT`, `PasswordSessionRevocationIT`, `SecurityPage.test.tsx` | IT, FE | |
-| P-7 | **US3-6** Đặt mật khẩu cần xác thực lại trong 5 phút: thiếu → `403 REAUTH_REQUIRED`, giao diện chuyển tới `GET /auth/oauth2/google?intent=reauth`; `?reauth=cancelled` hiện lý do | `PasswordChangeIT` (`ReauthService` thật + WireMock), `SecurityPage.test.tsx` | IT, FE, WM | |
+| P-7 | **US3-6** Đặt mật khẩu cần xác thực lại trong 5 phút: thiếu → `403 REAUTH_REQUIRED`, giao diện chuyển tới `GET /auth/oauth2/google?intent=reauth` *(thiết kế cũ, bị thay bằng link email ở mục 1b sau T149b; bản mới: giao diện gửi link xác nhận tới email của tài khoản)*; `?reauth=cancelled` hiện lý do | `PasswordChangeIT` (`ReauthService` thật + WireMock), `SecurityPage.test.tsx` | IT, FE, WM | |
 | P-8 | Tab cũ: đã có mật khẩu mà gọi `/initial` → `409 PASSWORD_ALREADY_SET`; hai request đồng thời chỉ một thắng (`UPDATE … WHERE password_hash = :hashCũ`) | `PasswordChangeIT` | IT | |
 | P-9 | FR-042: audit `PASSWORD_CHANGED`, `PASSWORD_SET` không có `details`; không có mật khẩu trong log | `PasswordAuditIT`, `ProfileLogLeakIT` | IT | |
 | P-10 | Không giữ transaction trong lúc chạy BCrypt (R10) | `PasswordChangeServiceTest` | UT | |
 | P-11 | Tài khoản `SUSPENDED`, `BANNED` nhận 403 ở `POST /me/password`, `/me/password/initial` | `RestrictedAccountWriteIT` | IT | |
 | P-12 | Menu "Mật khẩu và bảo mật" (`AccountLayout`) và thẻ `securityCard` (`MyAccountPage`) là link tới `/profile/security`, không còn "Sắp có" | `SecurityPage.test.tsx`, `MyAccountPage.test.tsx` | FE | |
-| P-13 | **Google thật** cho US3-6 | T149b | GOOGLE | **🚧 CHẶN** |
+| P-13 | **Google thật** cho US3-6 | T149b | GOOGLE | **Không đạt (03/12/2026)**: Google không trả `auth_time`. US3-6 chuyển sang link email, tiêu chí E-1 … E-12 ở mục 1b |
 
 ### 2.2. US4 – xóa và đóng tài khoản
 
@@ -124,3 +145,44 @@ CSP đề xuất: `default-src 'self'; img-src 'self' https: data: blob:; style-
 | `[OQ-011-09]` mục 4, 5 | Người đọc hồ sơ thêm là 040; comment "not approved yet" | **Không đổi** (ngoài phạm vi SCRUM-100) | |
 | `[OQ-011-09]` Status | Open | Chuyển **Open (một phần)** nếu mục 3 còn mở; **Closed** khi T149b xong | |
 | Phụ: `UC-010` về CSP | – | Không có use case; ghi ở NFR-010 (spec 010) để Duy duyệt cùng PR spec | Duy |
+
+---
+
+## 5. Kết quả chạy thật (02/12/2026)
+
+*Cột "Kết quả" ở các bảng trên được giữ trống; kết quả theo nhóm tiêu chí nằm ở đây. "Đạt" nghĩa là test hoặc bước kiểm tương ứng đã chạy xanh; không có chữ "Đạt" cho điều chưa chạy.*
+
+| Nhóm | Kết quả | Bằng chứng | Chưa kiểm / chặn |
+|---|---|---|---|
+| Reauth R-1 … R-13 | **Đạt với Google giả (WireMock)** | `GoogleReauthIT` 16 test; `CookieOAuth2AuthorizationRequestRepositoryTest` 12; `GoogleSignInIT`, `GoogleTakeoverIT`, `GoogleUnavailableIT`, `GoogleNotConfiguredIT` vẫn xanh; Red: 15/16 FAIL trước khi có code. R-9 (hết 5 phút) dùng chung cột `reauthenticated_at` với `ReauthenticationIT` (đã có); `GoogleReauthIT` kiểm `isRecent` ngay sau khi đóng dấu | **R-14 Google thật: 🚧 chặn** (T149b, cần client của T178) |
+| US3 P-1 … P-12 | **Đạt** | `PasswordChangeServiceTest` 10, `PasswordChangeIT` 11, `PasswordCheckLimitIT` 2, `PasswordSessionRevocationIT` 3, `PasswordAuditIT` 2, `RestrictedAccountWriteIT`; `SecurityPage.test.tsx` 14; `account-security.spec.ts` 5/5; Docker Compose từ dữ liệu sạch: P-1, P-2, P-3 (429 + `Retry-After: 900`), P-5 (phiên 2 → 401) | P-7 và P-13 với Google thật |
+| US4 D-1 … D-16 | **Đạt** (D-4 chỉ phần dữ liệu) | `AccountDeletionServiceTest` 8, `AccountDeletionIT` 6, `ArchivedRecipesOnDeletionIT` 3, `ReviewCooksnapOnDeletionIT` 3 (bảng thật của `V501`), `AccountDeletionGuardIT` 6, `AccountClosureIT` 7, `AccountDeletionFailureIT` 5 (buộc từng bước ném lỗi), `AccountDeletionRepeatIT` 2, `DeletionReauthLimitIT` 3; `DeleteAccountPage.test.tsx` 13, `AccountClosurePage.test.tsx` 7; Docker Compose: xóa → hết tài khoản, bản nháp, meal plan; đăng ký lại 201; tài khoản bị cấm đóng bằng token (204, dùng lại 410, chỉ có hash, đăng ký lại bị từ chối) | **D-17 (SC-006, SC-008 đầy đủ): chưa đóng**, thiếu `collections` (`V502`, spec 080) và "Người dùng đã xóa" ở trang công thức (060). D-6 dùng stand-in `JdbcCooksnapCleanup`, **chờ duyệt** (🕓 #4) |
+| Điều kiện chung G-1 … G-5 | G-1, G-2 **đạt**; G-3, G-5 một phần | `AuthApiContractIT` 10, `PasswordCheckLimiterIT` 8; `mvn clean verify` ba cấu hình: nhánh reauth 656 + 686; nhánh US3/US4 672 + 744; nhánh gộp 674 + 761 (JaCoCo đạt) | G-3: ma trận truy vết (T139) chưa viết; G-4: T133 chưa rà hết chuỗi; G-5: Q18–Q26 chỉ chạy phần API/giao diện ở trên, Q22 chưa có công thức/review/cooksnap thật trên stack sạch |
+| CSP C-1 … C-11 | **Đạt**, trừ phần ghi bên cạnh | `curl -I` và `csp.spec.ts` 12/12 trên nginx của Compose; `blob:`/`data:`/`https:` không vi phạm; một ảnh thật từ `cdn.angingon.com` tải được dưới `no-referrer`; avatar thật hiển thị; chặn iframe | C-6: ảnh Cooksnap đã lưu thật chưa kiểm (stack sạch không có công thức), chỉ kiểm xem trước `blob:` và đường dẫn cùng origin; C-8: nút Google chỉ kiểm tới `/login?error=google_unavailable`, **chưa kiểm với Google thật** |
+
+## 6. Cập nhật ngày 03/12/2026
+
+| Mục | Kết quả | Bằng chứng |
+|---|---|---|
+| **C-6** ảnh Cooksnap đã lưu thật | **Đạt** | Seed công thức, review và cooksnap bằng SQL, copy một PNG (320×240) vào volume `media`; `/api/v1/media/cooksnaps/cs_seed_real.png` trả 200 `image/png`; `csp.spec.ts` có thêm test chạy khi đặt `E2E_COOKSNAP_RECIPE_ID`: ảnh hiện trên `/recipes/:id`, `naturalWidth > 0`, không có vi phạm CSP. 13/13 trên stack Compose |
+| **D-1 … D-13 trên Compose (Q22)** | **Đạt** | Tài khoản có avatar thật, công thức `PUBLISHED`, `ARCHIVED`, `DRAFT`, `PENDING`, revision mở, review kèm cooksnap (file thật), hồ sơ dị ứng, meal plan, shopping list: sau `POST /me/deletion` 204 → công thức đã xuất bản và lưu trữ còn, tác giả NULL; bản nháp, chờ duyệt và revision mở mất; review còn ẩn danh với điểm 4; `rating_avg`/`review_count` của công thức giữ nguyên (5.00 / 2); dòng và file cooksnap mất (`ls` trong container), file avatar mất; cooksnap của người khác vẫn tải được (200) |
+| **D-8** (Q23, Quản trị viên cuối cùng) | **Đạt** | `LAST_ADMINISTRATOR`, quản trị viên còn nguyên |
+| **D-10** (Q24, đang đình chỉ) | **Đạt** | `ACCOUNT_SUSPENDED` kèm `endsAt` (2026-12-08), tài khoản còn nguyên |
+| **Q24, phần "hết hạn thì xóa được"** | **Đạt sau khi sửa T164** (nhánh `feature/SCRUM-100-suspension-expiry`, `fc9a792`) | Lần chạy đầu (trước khi sửa) không đạt: đình chỉ đã hết hạn vẫn chặn đăng nhập, bearer và xóa, vì không có `@Scheduled` và `SignInService` không gọi `finishExpired`. Sau khi sửa, trên Compose từ dữ liệu sạch: đăng nhập sau `ends_at` 200 (`ACTIVE`, `EXPIRED`, một email, một audit); `GET /auth/me` 200 với phiên không bị thu hồi; `POST /me/deletion` 204 (cả khi là lời gọi đầu tiên); cấm và đình chỉ chưa hết vẫn bị chặn; lịch 5 phút tự đóng sau 253 s; Q23 vẫn 409. Test `SuspensionExpiryJobIT` đỏ 9/12 trước khi cài, xanh sau đó. Chi tiết ở `docs/test/010-user-authentication-roles-acceptance.md` |
+| **T136** (011: `/v3/api-docs` so với `openapi.yaml`) | **Đạt**, không chênh lệch | `tools/openapi-compare/compare.mjs`: 14 thao tác của hợp đồng đều có, `operationId`, mã thành công và field của body khớp, không có route thừa |
+| **T183** (010, cùng cách) | 16 chênh lệch về tài liệu API, không có thao tác nào thiếu | `docs/test/010-user-authentication-roles-acceptance.md` |
+| **G-3** ma trận truy vết | **Có ma trận** (T139) | `docs/test/011-traceability.md`: 40/40 scenario, 46/46 FR, 8/8 NFR, 13/17 edge case, 6/8 SC có test mang mã; các mã thiếu và lý do ở đầu file |
+| **Red của ba trang frontend** | Đã có | Gỡ tạm `SecurityPage`, `DeleteAccountPage`, `AccountClosurePage`, `GoodbyePage`: `SecurityPage.test`, `DeleteAccountPage.test`, `AccountClosurePage.test` đều FAIL ("Failed to resolve import"), rồi khôi phục |
+
+## 6b. Google thật (03/12/2026)
+
+*Người dùng chạy tay với Google thật theo `docs/test/google-real-client-guide.md`. Chỉ ghi kết quả và điều người dùng đã nêu; các chi tiết khác (số tài khoản, giờ chạy, loại client) chưa được ghi ở đây.*
+
+| Mục | Kết quả | Ghi chú |
+|---|---|---|
+| **Q30, Q31, Q32, Q33, Q34, Q43** (quickstart 010) | **Đạt với Google thật** (03/12/2026) | – |
+| **C-8** nút Google ở CSP | **Đạt với Google thật** (03/12/2026) | – |
+| **R-14, T149b** (`auth_time`) | **Không đạt** (03/12/2026) | Google **ép nhập lại mật khẩu** (`prompt=login` được tôn trọng) nhưng ID token **không có `auth_time`**; log: "Google re-authentication refused: the ID token has no auth_time" |
+| **Q42** (xác thực lại bằng Google) | **Không đạt theo thiết kế hiện tại** | Hệ quả của R-14: mọi lần xác thực lại Google bị từ chối (R-5). Đóng an toàn, không chấp nhận nhầm |
+| **Quyết định** | Cách A (research 010 R7, bảng mục 40) | Tài khoản chỉ Google xác thực lại bằng link một lần gửi tới email của tài khoản, thay cho xác thực lại với Google. Tiêu chí ở mục 1b. Thay đổi spec 010, 011 **chờ Duy duyệt**; việc làm tiếp không chờ |
+| **R-1 … R-13** | Vẫn đạt với WireMock | Không đổi; chỉ chứng minh logic phía ta, không chứng minh Google thật. Phần `intent=reauth` không còn được giao diện dùng khi cách A xong; giữ hay gỡ là đề xuất ở 010 T149a |

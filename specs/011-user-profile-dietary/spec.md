@@ -53,7 +53,8 @@ moderation); changing the email address; two-factor authentication; data export;
 
 - Q: Besides allergens and excluded ingredients, are diet type and maximum cooking time hard rules for search (020) and the AI planner (031)? → A: No. Only allergens and excluded ingredients are hard rules; diet type, maximum cooking time and preferred cuisines are preferences (ranking / pre-fill). In the AI planner dialog (031) the user may confirm diet type and maximum cooking time as hard rules for that one generation only.
 - Q: What is the default number of servings when the user has not entered a household size? → A: 2 in every spec. Household size stays optional (whole number 1–20); when empty, specs 030, 031 and 040 all use 2, never the recipe's own servings.
-- Q: What happens to the user's recipes, reviews, cooksnaps and personal data when they delete their account? → A: After re-authentication (password or Google) and typing `DELETE`, the account is deleted immediately. PUBLISHED recipes stay, author shown as "Người dùng đã xóa"; ARCHIVED recipes stay hidden with no author (changed 2026-11-06, see below); recipes in draft, pending, revision requested or rejected are deleted; reviews stay anonymously and the recipe's stored average rating and review count stay unchanged; cooksnaps (personal photos) are deleted; dietary profile, meal plans, shopping lists and collections are deleted; the last Administrator cannot delete their own account.
+- Q: What happens to the user's recipes, reviews, cooksnaps and personal data when they delete their account? → A: After re-authentication (password, or the e-mail link of spec 010 FR-022b for a Google-only account) and typing `DELETE`, the account is deleted immediately. PUBLISHED recipes stay, author shown as "Người dùng đã xóa"; ARCHIVED recipes stay hidden with no author (changed 2026-11-06, see below); recipes in draft, pending, revision requested or rejected are deleted; reviews stay anonymously and the recipe's stored average rating and review count stay unchanged; cooksnaps (personal photos) are deleted; dietary profile, meal plans, shopping lists and collections are deleted; the last Administrator cannot delete their own account.
+- Q: (SCRUM-100, 2026-12-03) How does a Google-only account re-authenticate for "Set password" and for deletion, now that the real Google returned no `auth_time` (spec 010 research R7, item 40)? → A: With a one-time link sent to the e-mail address of the account, valid 10 minutes, usable once, stored only as a hash, tied to the session that asked for it, so opening it in the same or another browser stamps that session (spec 010 FR-022b; FR-029, FR-031). *Spec change waiting for Duy's approval; the work goes on without waiting.*
 - Q: Do the Assumptions defaults stand (bio 300 characters, 50 excluded ingredients, no email change, fixed allergen / diet lists changed only by migration), and who may see what? → A: Defaults stand except: excluded ingredients are limited to **50** per user (a longer list leaves 020 and 031 with almost no results). Administrators see only email and account information — NOT the dietary profile or household size (least privilege, health information) — and cannot edit another user's profile, dietary profile or password. Account deletion requires re-authentication AND typing `DELETE`, on a screen that lists the data deleted and the data kept anonymously.
 - Q: What happens to a user's excluded ingredient when it is merged into another ingredient or deleted from the catalogue? → A: Merge: the exclusion moves to the target ingredient, keeping a single entry if the target was already excluded. Delete: removed from the profile; the catalogue only allows deleting an ingredient that no recipe uses, so nothing unsafe slips through. The owner is told at the next visit, and the merge operation of spec 100 triggers the move.
 - Q: How do suspended and banned accounts behave when deleting, and who owns the account rules? → A: Spec 011 owns editing the display name, changing / setting a password, deleting the account and the dietary profile (matches spec 010 Clarifications 2026-10-18). A temporarily suspended account cannot delete itself until the suspension ends. A banned account may delete itself, and only a one-way hash of its email goes on the block list (spec 010 Blocked Email), so the same email cannot register again; for every other deleted account nothing is kept and the email is free at once.
@@ -175,7 +176,10 @@ in; with a Google-only account confirm the screen offers "Set password".
    security settings, **Then** they see "Set password" (no current-password field); after setting it every other session is signed out, the account can sign in with email and
    password and the screen shows "Change password" from then on.
 6. **Given** a Google-only account, **When** the user chooses "Set password", **Then** they must first
-   re-authenticate with Google (recent sign-in) before the password is accepted.
+   re-authenticate with a one-time link sent to the e-mail address of the account (opened within 10
+   minutes, in this browser or another) before the password is accepted; the password is accepted for 5
+   minutes after the link is opened. *(Changed 2026-12-03 from "re-authenticate with Google" after the real
+   Google returned no `auth_time`; waiting for Duy's approval.)*
 
 ---
 
@@ -194,9 +198,9 @@ sign in.
 **Acceptance Scenarios**:
 
 1. **Given** the account section, **When** the user chooses "Delete account", **Then** a confirmation
-   screen lists the data that will be deleted and the data kept in anonymous form (published and archived recipes, reviews and ratings), and asks the user to re-authenticate (password, or Google for Google-only
-   accounts) and to type `DELETE`; the delete button stays disabled until `DELETE` is typed exactly.
-2. **Given** wrong credentials, a cancelled Google sign-in or a confirmation word other than `DELETE`,
+   screen lists the data that will be deleted and the data kept in anonymous form (published and archived recipes, reviews and ratings), and asks the user to re-authenticate (password, or a one-time link sent to the e-mail address of the account for Google-only
+   accounts; *changed 2026-12-03, waiting for Duy's approval*) and to type `DELETE`; the delete button stays disabled until `DELETE` is typed exactly.
+2. **Given** wrong credentials, a confirmation link that was not opened, expired or already used, or a confirmation word other than `DELETE`,
    **When** the user confirms, **Then** nothing is deleted and the user is told why.
 3. **Given** successful re-authentication and the word `DELETE`, **When** the deletion runs, **Then** the
    account is removed immediately, all sessions end, and the user sees a goodbye page; signing in with
@@ -391,19 +395,23 @@ about allergens, excluded ingredients, diet type, cooking time, cuisines and ser
 - **FR-028**: A successful password change or first-time set MUST sign out all the user's other
   sessions and keep the current one.
 - **FR-029**: A user who signs in only with Google (no password) MUST see "Set password" instead of
-  "Change password"; setting a password MUST require a recent Google re-authentication, and afterwards
-  the account behaves as a password account.
+  "Change password"; setting a password MUST require a recent re-authentication, and afterwards
+  the account behaves as a password account. A Google-only account re-authenticates with a one-time link
+  sent to the e-mail address of the account (spec 010 FR-022b; *changed 2026-12-03 after the real Google
+  returned no `auth_time`, waiting for Duy's approval*): the screen offers "Send confirmation link" instead of a
+  Google button, shows a neutral message after sending, and the link, opened in this browser or another,
+  lets the user set the password within 5 minutes in the session that asked for it.
 - **FR-030**: Wrong passwords on "Change password" and on every re-authentication of spec 010
   FR-022b (account deletion here, and Administrator actions on another Administrator in 010)
   MUST share one counter per user: after 5 wrong passwords within 15 minutes all of them MUST be
   refused for 15 minutes, stating when to retry. The counter is separate from the sign-in counter of
   spec 010 and MUST NOT lock signing in. Messages MUST NOT reveal anything beyond "incorrect".
-  Google-only accounts have no password and re-authenticate with Google.
+  Google-only accounts have no password and re-authenticate with the e-mail link of spec 010 FR-022b.
 
 **Account deletion**
 
 - **FR-031**: A user MUST be able to delete their own account only after BOTH re-authenticating
-  (password, or Google for Google-only accounts) AND typing the confirmation word `DELETE` in a
+  (password, or the e-mail link of spec 010 FR-022b for Google-only accounts) AND typing the confirmation word `DELETE` in a
   confirmation screen. That screen MUST list the data that will be deleted (dietary profile, meal plans,
   shopping lists, collections, cooksnaps, drafts and recipes in review or rejected) and the data
   that will be kept in anonymous form (published and archived recipes, reviews and ratings), and the delete button MUST stay
@@ -565,6 +573,7 @@ about allergens, excluded ingredients, diet type, cooking time, cuisines and ser
 - Sprint 04 (`pa4-guide.md`) assigns SCRUM-72 to these Spec Kit artifacts, SCRUM-75 to the 011 backend
   and SCRUM-76 to the 010 + 011 frontend; branch names and commits carry these keys (constitution
   Principle I).
-- Google re-authentication (US3 AS6, FR-029, FR-031 for Google-only accounts) depends on spec 010's
-  Google re-authentication, which is not yet verified against a real Google client (010 research,
-  "Điểm cần chốt với nhóm" item 40).
+- Re-authentication of a Google-only account (US3 AS6, US4 AS1, FR-029, FR-031) uses the one-time e-mail
+  link of spec 010 FR-022b. The earlier plan, re-authentication with Google, failed with the real Google on
+  2026-12-03 (no `auth_time` in the ID token; 010 research R7, item 40). This change of spec 011 is
+  *waiting for Duy's approval*; the work goes on without waiting.

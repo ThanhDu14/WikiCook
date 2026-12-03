@@ -179,7 +179,8 @@ paths:
       tags: [auth]
       summary: Xác thực lại bằng mật khẩu, hiệu lực 5 phút (FR-022a; 011 FR-031)
       description: |
-        Tài khoản chỉ Google dùng `GET /auth/oauth2/google?intent=reauth`. Mật khẩu sai dùng chung bộ đếm
+        Tài khoản chỉ Google dùng link email: `POST /auth/reauth/email-link` rồi `POST /auth/reauth/email-link/confirm`
+        (SCRUM-100, 2026-12-03, chờ Duy duyệt). Mật khẩu sai dùng chung bộ đếm
         với đổi mật khẩu của spec 011, tách khỏi đăng nhập (FR-022b).
       operationId: reauthenticate
       requestBody:
@@ -201,6 +202,48 @@ paths:
           content:
             application/problem+json:
               schema: { $ref: '#/components/schemas/RateLimitedProblem' }
+
+  /auth/reauth/email-link:
+    post:
+      tags: [auth]
+      summary: Xin link xác thực lại gửi tới email của tài khoản chỉ Google (FR-022b, research R7; chờ Duy duyệt)
+      description: |
+        Chỉ tài khoản `ACTIVE` không có mật khẩu. Tạo token một lần (32 byte, chỉ lưu hash, hiệu lực 10 phút), gắn với
+        phiên của bearer đang gọi, và gửi link `{public-base-url}/reauth/confirm#token=…` tới email của tài khoản. Token cũ
+        chưa dùng của người dùng bị vô hiệu. Tối đa 3 lần trong 15 phút mỗi địa chỉ (`EmailRequestLimiter`, riêng
+        `REAUTH_EMAIL`). `202` không kèm nội dung; giao diện hiện thông báo trung tính, không nêu địa chỉ.
+      operationId: requestReauthEmailLink
+      responses:
+        '202': { description: Đã nhận yêu cầu }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountRestricted' }
+        '409':
+          description: REAUTH_PASSWORD_REQUIRED – tài khoản có mật khẩu, dùng `POST /auth/reauthenticate`; không gửi email
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '429': { $ref: '#/components/responses/EmailRateLimited' }
+
+  /auth/reauth/email-link/confirm:
+    post:
+      tags: [auth]
+      summary: Xác nhận link xác thực lại, đóng dấu phiên đã xin link (FR-022b; chờ Duy duyệt)
+      description: |
+        **Công khai, không bearer**, vì link có thể mở ở trình duyệt khác. Tiêu thụ token nguyên tử rồi đặt
+        `user_sessions.reauthenticated_at` của đúng phiên ghi trong token, không phải phiên của người gọi. Không tạo
+        phiên, không đổi `wc_rt`. Token sai, đã dùng, hết hạn, của phiên đã thu hồi hoặc của tài khoản không còn
+        `ACTIVE` đều trả cùng một lỗi `TOKEN_INVALID`.
+      operationId: confirmReauthEmailLink
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ConfirmTokenRequest' }
+      responses:
+        '204': { description: Đã đóng dấu xác thực lại cho phiên đã xin link }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '410': { $ref: '#/components/responses/TokenGone' }
 
   /auth/verification/confirm:
     post:
@@ -330,7 +373,9 @@ paths:
         Email khớp tài khoản chưa xác minh đang `ACTIVE`: tài khoản cũ bị xóa và tạo lại, được hoặc mất cả.
         Tài khoản đang đình chỉ, cấm, kể cả chưa xác minh: không tiếp quản, không đổi gì (FR-019).
         Với `intent=reauth`: không tạo phiên; thành công chuyển về `redirect`; hủy, lỗi hoặc tài khoản Google
-        khác với phiên chuyển về `redirect` có thêm `?reauth=cancelled` (FR-022b, research R7).
+        khác với phiên chuyển về `redirect` có thêm `?reauth=cancelled` (FR-022b, research R7). Khi `redirect` đã có
+        tham số `reauth`, tham số cũ bị bỏ để chỉ còn một `reauth=cancelled`. *Từ 2026-12-03 giao diện không còn dùng
+        `intent=reauth` (Google không trả `auth_time`); giữ hay gỡ: tasks T149a, T197.*
       operationId: googleCallback
       security: []
       parameters:
@@ -700,6 +745,7 @@ components:
             - EMAIL_NOT_VERIFIED
             - ACCESS_DENIED
             - REAUTH_REQUIRED
+            - REAUTH_PASSWORD_REQUIRED
             - SELF_ACTION_FORBIDDEN
             - LAST_ADMINISTRATOR
             - ACCOUNT_NOT_ACTIVE

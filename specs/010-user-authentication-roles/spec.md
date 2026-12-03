@@ -70,6 +70,7 @@ authentication, the admin dashboard UI itself (Module 3.10).
 - Q: (Maintainer instruction) Language of messages? → A: Messages quoted in this spec give the meaning; the interface shows them in Vietnamese (NFR-006).
 - Q: (OQ-011-05) Are wrong passwords limited during re-authentication? → A: Yes, with one counter per user shared with the password change of spec 011, separate from sign-in (FR-022b).
 - Q: (Maintainer instruction) What happens when Google re-authentication is cancelled, fails or uses another Google account? → A: The user returns to the page that asked, still signed in (FR-022b).
+- Q: (SCRUM-100, 2026-12-03) The real Google honoured `prompt=login` but returned no `auth_time` in the ID token (research R7, item 40), so how does a Google-only account re-authenticate? → A: With a one-time link sent to the e-mail address of the account, valid 10 minutes, tied to the session that asked for it (FR-022b). *Spec change waiting for Duy's approval; the work goes on without waiting.*
 
 ### Session 2026-11-07
 
@@ -366,14 +367,24 @@ is reused.
   Moderator or an Administrator. An Administrator MAY act on another Administrator, but MUST NOT
   suspend, ban, demote or delete themselves. Any action on another Administrator, and any promotion
   to Administrator, MUST require the acting Administrator to re-authenticate and MUST always be
-  audited (FR-025).
+  audited (FR-025). An Administrator with no password re-authenticates as in FR-022b (e-mail link).
 - **FR-022b**: Wrong passwords during **any** re-authentication (including an Administrator acting on
   another Administrator, FR-022a) MUST share one counter per user with the
   password change of spec 011: after 5 wrong passwords within 15 minutes both MUST be refused for 15
   minutes, stating when to retry. This counter is separate from FR-012 and MUST NOT lock signing in.
-  Re-authentication with Google MUST be done with the Google account of the signed-in user; when it is
-  cancelled, fails or uses another account, the user MUST return to the page that asked, still signed
-  in, and be told why.
+  An account with no password (Google-only) MUST re-authenticate with a **one-time link sent to the
+  e-mail address of the account** instead of re-authenticating with Google (research R7, decision of
+  2026-12-03 after the real Google returned no `auth_time`; *waiting for Duy's approval*). The link MUST
+  be valid for 10 minutes, usable once, stored only as a hash, and tied to the session that asked for it:
+  opening it in the same browser or in another one MUST stamp that session and no other. Asking for
+  links MUST be limited like the other e-mails of FR-017 (3 per address per 15 minutes, counted apart),
+  a refused request MUST say when to retry, and the screen MUST show a neutral message that reveals
+  nothing about the address. A link that is wrong, used, expired, or of a session that has ended MUST be
+  refused with one generic message. When the link is never opened the user stays signed in on the page
+  that asked and can ask again. Accounts with a password keep `POST /auth/reauthenticate`. If
+  `intent=reauth` with Google stays in the code (tasks T149a, T197), it keeps the earlier rule: Google
+  account of the signed-in user; cancelled, failed or another account returns to the page that asked, still
+  signed in, with a reason.
 - **FR-023**: System MUST prevent removing the Administrator role from, suspending, banning or
   deleting the last remaining **active** Administrator. "Active Administrator" means an
   Administrator account that is not suspended, banned or deleted; the system MUST always keep at
