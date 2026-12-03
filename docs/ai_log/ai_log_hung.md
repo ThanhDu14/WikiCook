@@ -1702,3 +1702,32 @@ Tiến hành triển khai SCRUM 87 giúp tôi, đồng thời gợi ý lệnh co
 ### Kiểm chứng đã thực hiện:
 - Script Python kiểm tra toàn bộ link tương đối (0 link hỏng) và số cột của mọi bảng Markdown (0 bảng lệch cột) trên 7 tài liệu PA4.
 - Đối chiếu phiên bản thư viện trong `src/backend/pom.xml` / `wikicook-app/pom.xml` (`imageio-webp` `3.15.3`, `org.sejda.imageio:webp-imageio`, `caffeine`) và số lượng file Flyway trong `wikicook-db/src/main/resources/db/migration/` (20 files `V001`–`V501`).
+
+
+## Mục 39: Dry run xuất PDF và kiểm tra bố cục (`SCRUM-117`)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ & nền tảng** | OpenAI Codex desktop (Linux), Node.js 22, Markdown-it 14.1.0, Mermaid 11.12.2, Playwright 1.61.0 / Chromium 156; PyMuPDF 1.26.6, Pillow 13.0.0 |
+| **Ngày thực hiện** | 03/12/2026 (UTC+7) |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ liên quan** | `SCRUM-117`: phần dry run trước 05/12; Nguyễn Thành Dự phụ trách xuất/đóng gói cuối, Mai Văn Hiển review |
+| **Nhánh Git** | `docs/SCRUM-117-pdf-dry-run` |
+| **Minh chứng** | `tools/pdf/`, `docs/management/reports/sprint-05/scrum-117-pdf-dry-run.md`; PDF, manifest và inspection JSON cục bộ trong `output/pdf/` |
+
+### Prompt đã sử dụng
+
+“Tiến hành dry run xuất PDF cho architecture.md và use-case-specification.md theo SCRUM-117, kiểm tra Mermaid, bảng rộng và ngắt trang.”
+
+### Nội dung do AI sinh và kiểm chứng bằng công cụ
+
+- Đọc phạm vi SCRUM-117 trên Jira; tạo công cụ xuất PDF bằng thư viện cục bộ, khóa phiên bản phụ thuộc và hướng dẫn chạy lại. Giữ nguyên nội dung hai Markdown nguồn trên baseline `da8ed04`.
+- Chuyển bảng từ sáu cột sang A4 ngang; lặp header, giữ tiêu đề với bảng; dành trang A3/A2 ngang cho Mermaid. Sửa lỗi phân mảnh hai sơ đồ lớn và trang chỉ có đường phân cách quan sát ở các bản thử.
+- Xuất Architecture 48 trang và Use-Case Specification 397 trang; render thành công 5/5 Mermaid và tải đủ 181/181 lượt ảnh. Kiểm tự động không có tràn ngang hoặc chữ ra ngoài trang, không có ứng viên trang trắng theo tiêu chí đã ghi trong báo cáo.
+- Dựng ảnh toàn bộ 445 trang, xem 16 contact sheets và phóng to sơ đồ/bảng mẫu. Ghi nhận nhãn đường nối C4 còn chật tại một số giao điểm, cần Hiển review; không coi kết quả tự động là xác nhận chất lượng tuyệt đối.
+
+### Phần sinh viên cần tự kiểm tra / nghiệm thu tiếp
+
+- Hưng đọc lại hai PDF và báo cáo trước khi bàn giao; chưa ghi nhận người dùng đã duyệt trong phiên này.
+- Hiển review bố cục, nhãn đường nối và việc dùng khổ A4/A3/A2; chưa có review độc lập.
+- Dự chạy lại trên máy khác và RC đã chốt, xuất toàn bộ tài liệu, Git log và gói ZIP theo SCRUM-117. Chưa đánh dấu hoàn tất tác vụ phát hành hoặc QA gói cuối.
