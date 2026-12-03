@@ -111,8 +111,10 @@ public interface ClosureTokens {
 ```
 
 011 trực tiếp: `PF06`, `W-PF06` (đổi, đặt mật khẩu) dùng lại `PasswordField` và `POST
-/auth/reauthenticate`; tài khoản chỉ Google chuyển tới `GET /auth/oauth2/google?intent=reauth&redirect=…`; hủy hoặc lỗi thì
-quay về `redirect` với `?reauth=cancelled` (research R7). Sau khi
+/auth/reauthenticate`; tài khoản chỉ Google bấm "Gửi link xác nhận" (`POST /auth/reauth/email-link`), mở link trong email
+(trang `/reauth/confirm`, gọi `POST /auth/reauth/email-link/confirm`) rồi làm lại thao tác trong 5 phút
+(research R7, cách A, 2026-12-03, chờ Duy duyệt; `intent=reauth` không còn được dùng). 011 vẫn chỉ gọi
+`ReauthService.requireRecent`. Sau khi
 011 xóa `users`, email đăng ký lại được ngay (FR-002): `login_attempts` đi theo `CASCADE`; bộ đếm
 `email_send_requests` không gắn tài khoản và tự hết tác dụng sau 15 phút.
 

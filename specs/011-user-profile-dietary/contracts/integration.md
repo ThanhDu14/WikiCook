@@ -24,8 +24,8 @@ không định nghĩa lại:
 | `CurrentUser`, `CurrentAccount.sessionId()` | Mọi controller `/me/**` | FR-006 |
 | `AccountResetEvent`, `AccountPurgedEvent` | `AvatarCleanupListener`: `@EventListener`, xóa file ở `afterCommit` (research R16) | 010 FR-005, FR-019 |
 
-REST của 010 mà frontend 011 gọi: `POST /auth/reauthenticate`, `GET
-/auth/oauth2/google?intent=reauth&redirect=…`, `GET /admin/users/{id}` (Administrator, US2 AS8). Route công
+REST của 010 mà frontend 011 gọi: `POST /auth/reauthenticate`, `POST /auth/reauth/email-link` (tài khoản chỉ Google;
+link mở trang `/reauth/confirm`, gọi `POST /auth/reauth/email-link/confirm`), `GET /admin/users/{id}` (Administrator, US2 AS8). Route công
 khai của 011 đăng ký vào `PublicRoutes`: `GET /api/v1/profiles/*`, `GET /api/v1/profiles/*/recipes`,
 `GET /api/v1/media/avatars/*`, `POST /api/v1/account-closure`.
 
@@ -198,7 +198,7 @@ public interface MediaStorage {
 | `useAuth()`, `RequireAuth` | 010 → 011 | Bọc `/profile*`; `account.role` để hiện `AdminAccountPanel`, server vẫn kiểm tra |
 | `PasswordField`, `TextField` | 010 → 011 | `shared/ui`, gồm checklist quy tắc FR-004 của 010 |
 | `SessionExpiredDialog`, `useUnsavedChangesBlocker()` | 010 → 011 | Dialog gắn sẵn ở `AppLayout` của 010, mở khi hết phiên, form giữ nguyên; 011 không gắn thêm, chỉ dùng hook để cảnh báo khi rời trang (Edge Cases) |
-| `/auth/reauthenticate`, `intent=reauth` | 011 → 010 | `SecurityPage`, `DeleteAccountPage`; quay lại `/profile/security`, `/profile/delete`, hủy hoặc lỗi thì có thêm `?reauth=cancelled` |
+| `/auth/reauthenticate`, `/auth/reauth/email-link` | 011 → 010 | `SecurityPage`, `DeleteAccountPage`: tài khoản có mật khẩu dùng `POST /auth/reauthenticate`; tài khoản chỉ Google dùng "Gửi link xác nhận" (`POST /auth/reauth/email-link`), link mở trang `/reauth/confirm` của 010. Thay `intent=reauth` sau T149b (2026-12-03, chờ Duy duyệt). `?reauth=cancelled` vẫn được hiểu nếu 010 còn `intent=reauth` |
 | `/account-closure#token=…` | 010 → 011 | Màn AU07 dẫn tới route này; trang đọc fragment rồi xóa khỏi URL |
 | `/profile/dietary` | 020, 030, 031 → 011 | Link "hoàn thiện hồ sơ" khi hồ sơ trống (FR-026) |
 | Avatar, tên tác giả | 011 → 020, 060, 070 | `/users/:id` là link hồ sơ công khai; tác giả đã xóa không có link |

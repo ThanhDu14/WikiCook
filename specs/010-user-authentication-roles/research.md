@@ -305,7 +305,7 @@ nào chưa vào spec thì ghi rõ ở bảng cuối.
     | Bước | Việc | Lý do |
     |---|---|---|
     | Xin link | `POST /auth/reauth/email-link` (bearer); chỉ tài khoản `ACTIVE` không có mật khẩu; tạo token 32 byte ngẫu nhiên, **chỉ lưu hash**, `purpose = REAUTH_EMAIL`, hiệu lực **10 phút**, gắn `session_id` của phiên đã xin; token cũ chưa dùng của cùng người dùng bị vô hiệu | Token chỉ chứng minh quyền đọc email, nên phải buộc vào đúng phiên đã xin |
-    | Gửi | Qua `EmailRequestLimiter` (3 / 15 phút / địa chỉ, tách theo `purpose`) và hàng đợi email như R8; **luôn trả `202` cùng một thông báo trung tính**, kể cả khi vượt giới hạn (không gửi, không tạo token) | Chống lạm dụng gửi email tới hộp thư của chủ tài khoản; không lộ trạng thái |
+    | Gửi | Qua `EmailRequestLimiter` (3 / 15 phút / địa chỉ, tách theo `purpose`) và hàng đợi email như R8; thành công trả `202` không kèm nội dung, giao diện hiện **một thông báo trung tính** ("Nếu hộp thư nhận được, link đang trên đường tới"), không nêu địa chỉ; vượt giới hạn trả `429 EMAIL_RATE_LIMITED` kèm `retryAfterSeconds` như các email khác của 010 (không gửi, không tạo token) | Chống lạm dụng gửi email tới hộp thư của chủ tài khoản; người dùng đã đăng nhập nên nói được khi nào thử lại |
     | Link | `{public-base-url}/reauth/confirm#token=…` (fragment, như `ACCOUNT_CLOSURE`); trang công khai, cần bấm "Xác nhận" mới gọi API | Fragment không vào log proxy hay `Referer`; bấm tay để trình quét link không tiêu thụ token |
     | Xác nhận | `POST /auth/reauth/email-link/confirm` (**công khai**, không bearer): tiêu thụ nguyên tử (`UPDATE … SET used_at … WHERE used_at IS NULL AND expires_at > now()`), kiểm tra phiên còn hiệu lực và tài khoản còn `ACTIVE`, đặt `reauthenticated_at` của **đúng `session_id` trong token**, chuyển `204` | Cùng trình duyệt hay trình duyệt khác (mở link trên điện thoại) đều đóng dấu đúng phiên đã xin; phiên khác của người dùng không được đóng dấu |
     | Thất bại | `410 TOKEN_INVALID` thông báo chung cho token sai, dùng rồi, hết hạn, phiên đã thu hồi, tài khoản đổi trạng thái | Không lộ lý do |
@@ -456,7 +456,7 @@ nào chưa vào spec thì ghi rõ ở bảng cuối.
   - **Đình chỉ, cấm** (`AccountAdminService`): trong một transaction đổi `users.status`, chèn
     `user_suspensions`, thu hồi mọi phiên, thêm outbox, audit.
   - **Đổi vai trò**: đổi `users.role`, audit; đặt `pending_role_notice_from` (R11). Không gửi email.
-  - **Xác thực lại**: `POST /auth/reauthenticate` (hoặc `intent=reauth` với Google) đặt
+  - **Xác thực lại**: `POST /auth/reauthenticate` (tài khoản chỉ Google: link email, `POST /auth/reauth/email-link/confirm`, R7) đặt
     `user_sessions.reauthenticated_at`; `ReauthService.requireRecent(sessionId, 5 phút)`. Mật khẩu sai đi qua bộ đếm của R17.
   - **Ranh giới REST với 100**: 010 cung cấp `/api/v1/admin/users/{id}/…` và `GET
     /api/v1/admin/audit-logs` không có UI, để US3 AS4, NFR-008 có bằng chứng trước khi 100 làm. Màn
