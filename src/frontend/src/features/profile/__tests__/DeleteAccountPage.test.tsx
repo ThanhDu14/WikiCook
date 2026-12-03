@@ -194,27 +194,36 @@ describe('DeleteAccountPage (spec 011 T094): delete my account', () => {
     expect(leaveTo).not.toHaveBeenCalled();
   });
 
-  it('US4-1: a Google-only account has no password field: it re-authenticates with Google and returns to this page', async () => {
+  it('US4-1: a Google-only account has no password field and no Google button: it asks for a confirmation link (E-10)', async () => {
     open('/profile/delete', googleOnly);
 
-    const link = await screen.findByRole('link', { name: 'Xác thực lại với Google' });
-
-    expect(decodeURIComponent(link.getAttribute('href') ?? '')).toContain('intent=reauth');
-    expect(decodeURIComponent(link.getAttribute('href') ?? '')).toContain('redirect=/profile/delete?reauth=done');
+    expect(await screen.findByRole('button', { name: 'Gửi link xác nhận' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Xác thực lại với Google' })).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Mật khẩu của bạn')).not.toBeInTheDocument();
   });
 
-  it('US4-2: Google re-authentication cancelled: the page says so and nothing is deleted', async () => {
+  it('US4-1: sending the link answers with a neutral message', async () => {
+    const user = userEvent.setup();
+    open('/profile/delete', googleOnly);
+    server.use(http.post('/api/v1/auth/reauth/email-link', () => new HttpResponse(null, { status: 202 })));
+
+    await user.click(await screen.findByRole('button', { name: 'Gửi link xác nhận' }));
+
+    expect(await screen.findByText(/link xác nhận đang trên đường tới/)).toBeInTheDocument();
+  });
+
+  it('US4-2: ?reauth=cancelled (an old Google link): the page says so and nothing is deleted', async () => {
     open('/profile/delete?reauth=cancelled', googleOnly);
 
-    expect(await screen.findByText(/Chưa xác thực lại được với Google/)).toBeInTheDocument();
+    expect(await screen.findByText(/Chưa xác nhận được/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Gửi link xác nhận' })).toBeInTheDocument();
     expect(leaveTo).not.toHaveBeenCalled();
   });
 
-  it('US4-3: after the Google re-authentication the Google-only account deletes with the word alone, no password call', async () => {
+  it('US4-3: after the link was opened the Google-only account deletes with the word alone, no password call', async () => {
     const user = userEvent.setup();
     let reauthCalls = 0;
-    open('/profile/delete?reauth=done', googleOnly);
+    open('/profile/delete', googleOnly);
     server.use(
       http.post('/api/v1/auth/reauthenticate', () => {
         reauthCalls += 1;
@@ -230,15 +239,16 @@ describe('DeleteAccountPage (spec 011 T094): delete my account', () => {
     expect(reauthCalls).toBe(0);
   });
 
-  it('US4-2: when the Google re-authentication has run out (403 REAUTH_REQUIRED) the page asks for Google again', async () => {
+  it('US4-2: a link not opened yet, or older than 5 minutes (403 REAUTH_REQUIRED): nothing is deleted and the page asks for a link', async () => {
     const user = userEvent.setup();
-    open('/profile/delete?reauth=done', googleOnly);
+    open('/profile/delete', googleOnly);
     server.use(http.post('/api/v1/me/deletion', () => problem(403, 'REAUTH_REQUIRED')));
     await confirmWith(user, 'DELETE');
 
     await user.click(await deleteButton());
 
-    expect(await screen.findByText(/Phiên xác thực đã hết hạn/)).toBeInTheDocument();
-    expect(await screen.findByRole('link', { name: 'Xác thực lại với Google' })).toBeInTheDocument();
+    expect(await screen.findByText(/Chưa xác nhận hoặc đã quá 5 phút/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Gửi link xác nhận' })).toBeInTheDocument();
+    expect(leaveTo).not.toHaveBeenCalled();
   });
 });

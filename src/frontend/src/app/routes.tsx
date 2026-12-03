@@ -7,6 +7,7 @@ import { ForgotPasswordPage } from '@/features/auth/pages/ForgotPasswordPage';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { RegisterPage } from '@/features/auth/pages/RegisterPage';
 import { ResetPasswordPage } from '@/features/auth/pages/ResetPasswordPage';
+import { ReauthConfirmPage } from '@/features/auth/pages/ReauthConfirmPage';
 import { VerifyEmailPage } from '@/features/auth/pages/VerifyEmailPage';
 import { RedirectIfAuthenticated, RequireAuth } from '@/features/auth/guards';
 import { MealPlannerPage } from '@/features/meal-planner/pages/MealPlannerPage';
@@ -55,6 +56,8 @@ export const routes: RouteObject[] = [
   { path: 'auth/callback', element: <AuthCallbackPage /> },
   { path: 'check-email', element: <CheckEmailPage /> },
   { path: 'verify-email', element: <VerifyEmailPage /> },
+  // 010 FR-022b: the link of the e-mail re-authentication of a Google-only account; public, it may be opened in another browser.
+  { path: 'reauth/confirm', element: <ReauthConfirmPage /> },
   { path: 'account-status', element: <AccountStatusPage /> },
   // 011 US4: a banned user closes the account with the closure token of the link (no session), and everyone lands on /goodbye.
   { path: 'account-closure', element: <AccountClosurePage /> },
