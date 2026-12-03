@@ -1702,3 +1702,27 @@ Tiến hành triển khai SCRUM 87 giúp tôi, đồng thời gợi ý lệnh co
 ### Kiểm chứng đã thực hiện:
 - Script Python kiểm tra toàn bộ link tương đối (0 link hỏng) và số cột của mọi bảng Markdown (0 bảng lệch cột) trên 7 tài liệu PA4.
 - Đối chiếu phiên bản thư viện trong `src/backend/pom.xml` / `wikicook-app/pom.xml` (`imageio-webp` `3.15.3`, `org.sejda.imageio:webp-imageio`, `caffeine`) và số lượng file Flyway trong `wikicook-db/src/main/resources/db/migration/` (20 files `V001`–`V501`).
+
+## PA5 session — SCRUM-92 repository reconciliation (2026-12-03)
+
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+| Field | Record |
+| --- | --- |
+| Tool and platform | OpenAI Codex desktop on Linux, git, GitHub CLI, Python source/document checks and Vitest. |
+| Access time | 03/12/2026, from approximately 22:20 ICT; verification completed at 22:25 ICT. |
+| User request | Begin SCRUM-92, reconciling work outside Jira and Spec Kit with the repository. |
+| Branch | `docs/SCRUM-92-spec-kit-reconciliation`, based on the planning report branch awaiting PR #124. |
+| Sources | `main @ da8ed04`, PR metadata and git history, Spec Kit trees, shopping-list code/tests and cooking-mode implementation/verification notes. |
+
+### AI assistance and corrections
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Codex prepared Sprint 05 report §3, corrected stale BE 040 status notes, checked the Maven setup task, documented 050's merged independent implementation and remaining live/device gates, and copied the reviewed feature artifacts to the submission mirror. The source audit found existing SCRUM-55/56 references and avoided treating their full original scope as untracked. Task counting accepts uppercase `[X]`, which is used by 050 and parts of 070.
+
+### Verification and human review
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Codex checked GitHub merge/review metadata, source assertions, mirror equality and document structure. The cooking-mode feature tree in the SCRUM-94 worktree matches main. Running its existing Vitest suite there passed 23 files / 230 tests. Backend findings are based on source review and historical PR evidence. Duy's review, the other owners' reconciliation and RC acceptance remain pending.
+
+Jira access was initially unavailable, then restored in the follow-up on 03/12/2026. Codex read all 115 existing issues, retained SCRUM-55/56 for original Shopping List delivery, and created six retrospective tasks (SCRUM-118–123) plus five assigned subtasks (SCRUM-124–128) under SCRUM-92. Read-back verified all assignees, parent links, Sprint 38, deadlines and empty start dates. Historical tasks are Done with actual recording dates and source implementation dates in their descriptions. Hưng’s subtask SCRUM-127 is In Progress. The Jira create metadata omitted subtask due dates; creating first and editing the due-date field afterward succeeded and was verified. Duy is the parent reviewer, with Hiển proposed for Duy’s own subtask. The [SCRUM-92 audit comment](https://wikicook.atlassian.net/browse/SCRUM-92?focusedCommentId=10043) records the completed operations. Peer approval and remaining owners’ reconciliation are pending.

@@ -24,6 +24,21 @@
 
 ---
 
+## PA5 reconciliation snapshot (SCRUM-92, 2026-12-03)
+
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+PR #86 was approved by Duy and merged on 2026-11-12. The pre-implementation approval above records the historical decision. The checked 54 tasks describe the independent frontend implementation and its local checks. See `verification-2026-11-11.md` for the original evidence and remaining integration/device gates.
+
+| Area | Source evidence and current boundary |
+| --- | --- |
+| Cooking UI and navigation | `pages/CookingPage.tsx`, `components/CookingView.tsx`, `StepNavigation.tsx` and the feature tests are on main. |
+| Timers, alarms, speech and persistence | `domain/timerEngine.ts`, `runtime/alarmCoordinator.ts`, `adapters/speechAdapter.ts` and `sessionPersistence.ts` implement the independent feature. |
+| Live recipe input (G02/G03) | `adapters/recipeReader.ts` still constructs a `MockRecipeReader` with static snapshots. Contract and live API wiring remain open. |
+| Review handoff (G07) | `CookingPage.tsx` uses a local completion summary and shopping-list navigation. The real 070 review handoff remains open. |
+| Manual/performance gates (T050–T052, G06/G10) | Unit and component checks establish modeled behavior. Physical microphone, fullscreen, Wake Lock, autoplay, timing and manual acceptance still need recorded results under SCRUM-106. |
+| Traceability (G01) | PR #86 preserves the actual implementation history. SCRUM-92 tracks reconciliation. The live duplicate check produced SCRUM-121 for the independent implementation and SCRUM-122 for Hưng’s 040 toggle. Shared UX is SCRUM-123. Reconciliation is tracked by SCRUM-127 under SCRUM-92. |
+
 ## Path Conventions
 
 - **Frontend Source Root**: `src/frontend/src/`
