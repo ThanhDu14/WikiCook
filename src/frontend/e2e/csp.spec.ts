@@ -203,9 +203,10 @@ test.describe('what the policy must not break (C-4 – C-9)', () => {
 
     await page.getByRole('link', { name: 'Tiếp tục với Google' }).first().click();
 
-    // Google is not configured on the local stack: the backend sends the user back with a neutral message.
-    await page.waitForURL(/\/login\?error=google_unavailable/);
-    expect(await violations(page)).toEqual([]);
+    // Without a Google client the backend sends the user back with a neutral message; with one (a local OAuth client, see
+    // docs/test/google-real-client-guide.md) the browser lands on accounts.google.com. Either way the click is a plain navigation.
+    await page.waitForURL(/accounts\.google\.com|\/login\?error=google_unavailable/);
+    if (page.url().includes('/login')) expect(await violations(page)).toEqual([]);
   });
 
   test('C-9: the page cannot be framed (frame-ancestors none)', async ({ page, baseURL }) => {
