@@ -323,10 +323,10 @@ ghi mã acceptance scenario (`US1-3`…) hoặc edge case (`Edge: …`) mà nó 
 - [ ] T133 [P] NFR-003: rà chuỗi hiển thị chỉ nằm ở src/frontend/src/features/profile/strings.vi.ts, mọi `code` và `errors[].code` ở research R17 có chuỗi tiếng Việt
 - [ ] T134 [P] Viết src/backend/perf/profile.k6.js theo research R20 với catalogue 10.000 nguyên liệu; đo `GET /me/profile`, `GET`, `PUT /me/dietary-profile` p95 < 1 s, `GET /ingredients/suggestions` p95 < 150 ms với `q` dài 2 và 3 ký tự (NFR-001); ghi số đo vào mục R20 của specs/011-user-profile-dietary/research.md
 - [ ] T135 [P] SC-001: thử với người dùng, 90% hoàn thành hồ sơ trong 2 phút; ghi kết quả vào docs/test/011-usability.md
-- [ ] T136 [P] Đối chiếu `/v3/api-docs` với specs/011-user-profile-dietary/contracts/openapi.yaml, sửa chỗ lệch
+- [x] T136 [P] Đối chiếu `/v3/api-docs` với specs/011-user-profile-dietary/contracts/openapi.yaml, sửa chỗ lệch
 - [ ] T137 ⛓ C 🕓 #17 Yêu cầu Dự cập nhật docs/analysis-and-design/database/full-schema.md theo bảng cuối research, mục 17
 - [ ] T138 🕓 #12 Sau khi spec được duyệt, thêm `AF 4.12` và cập nhật các flow "Proposed" trong docs/requirements/use-case-specification.md
-- [ ] T139 Viết ma trận truy vết FR, NFR, SC, scenario → test ở docs/test/011-traceability.md từ bảng phủ cuối file này
+- [x] T139 Viết ma trận truy vết FR, NFR, SC, scenario → test ở docs/test/011-traceability.md từ bảng phủ cuối file này
 - [ ] T140 Chạy toàn bộ specs/011-user-profile-dietary/quickstart.md, `cd src/backend && mvn verify`, `npm run lint && npm test && npm run build`; JaCoCo `profile.service` ≥ 70%
 
 ---
