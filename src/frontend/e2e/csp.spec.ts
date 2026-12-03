@@ -232,3 +232,22 @@ test.describe('what the policy must not break (C-4 – C-9)', () => {
     expect(framed).toBe(false);
   });
 });
+
+/**
+ * C-6 with a real Cooksnap: the clean stack has no recipe, so this test runs only when `E2E_COOKSNAP_RECIPE_ID` names a published
+ * recipe whose review has a Cooksnap. Seed it with SQL (cuisine and category rows, a PUBLISHED recipe, a review, a `cooksnaps` row
+ * with `storage_key = 'cs_seed_real.png'`) and copy a PNG to `/var/lib/wikicook/media/cooksnaps/cs_seed_real.png` and
+ * `thumb_cs_seed_real.png` in the `app` container (owner `wikicook`).
+ */
+test('C-6: a real Cooksnap of a review is shown on the recipe page, without a policy violation', async ({ page }) => {
+  const recipeId = process.env.E2E_COOKSNAP_RECIPE_ID;
+  test.skip(!recipeId, 'set E2E_COOKSNAP_RECIPE_ID to a recipe with a real Cooksnap');
+  await watchViolations(page);
+
+  await page.goto(`/recipes/${recipeId}`);
+  const picture = page.locator('img[src*="/api/v1/media/cooksnaps/"]').first();
+
+  await expect(picture).toBeVisible();
+  await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  expect(await violations(page)).toEqual([]);
+});
