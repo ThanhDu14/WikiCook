@@ -36,6 +36,21 @@ Tất cả các mục đều khai báo đầy đủ 7 tiêu chí bắt buộc th
 | 21 | 2026-11-01, 13:30 – 13:52 | `SCRUM-57` Review Fix-up R2 | Sửa 4 điểm code (V403 sequence identity, dynamic UnitRepository, F8 aisle code precedence, dead 5-arg constructor) và kiểm toán tasks.md theo phản hồi v2 của Hiển | `8ff370a` .. `b6a5d33` | `src/backend/`, `specs/040-shopping-list/tasks.md` |
 | 22 | 2026-11-01, 14:02 – 14:10 | `SCRUM-57` F9 Wiring Follow-up | Viết test ApplicationContextRunner kiểm chứng `@ConditionalOnMissingBean` cho SeedRecipeDetailAdapter và thêm log WARN khi seed active | `df055df` | `src/backend/wikicook-app/` |
 | 23 | 2026-11-01, 23:40 – 23:55 | `SCRUM-57` Review Fix-up R3 | Sửa guard IngredientAggregationService, chuyển seed adapter sang @Configuration, siết IT F4 và dọn style import ShoppingListService theo review COMMENTED của Hiển | `e439aa5` .. `5184fc0` | `src/backend/wikicook-app/` |
+| 24 | 2026-11-06, 09:20 – 09:35 | `SCRUM-61`, `SCRUM-64` | Hoàn tất `Changes.md` PA3 và Báo cáo Sprint 03 với minh chứng Jira 22/22 Done | Nhánh `docs/PA3` (xem Mục 24) | `Changes.md`, `docs/management/reports/sprint-03/` |
+| 25 | 2026-11-10, 21:16 – 21:30 | `SCRUM-68` | Tạo khung Sprint 04 Report và ghi nhận Sprint Planning | `2593dc0` | `docs/management/reports/sprint-04/sprint-04-report.md` |
+| 26 | 2026-11-15, khoảng 22:00 – 23:59 | `SCRUM-76` | Frontend nhóm 1: Auth (`010`) và Hồ sơ, Hồ sơ ăn uống (`011`) | `2298962`, `68bec30`, `79abd14` (PR #90) | `src/frontend/` |
+| 27 | 2026-11-16, khoảng 01:00 – 01:30 | `SCRUM-87` | Biên bản Standup 01 và 02 (Standup 02 được viết trước buổi họp, đã sửa ở Mục 29) | `c016b2b` .. `c336e5f` | `sprint-04-report.md` |
+| 28 | 2026-11-18, khoảng 21:00 – 22:30 | `SCRUM-84` | `Changes.md` PA4 và cập nhật ghi chú Google trong Use-Case Specification | `e97bca0`, `c070eca`, `746f3c6`, `a9e6a8e` | `Changes.md`, `use-case-specification.md` |
+| 29 | 2026-11-18, khoảng 21:30 – 23:00 | `SCRUM-87`, `SCRUM-68` | Sửa Standup 02 thành khung chờ họp, sửa Standup 01, Planning và ngày nộp | `173d5ac`, `3d1b9aa` | `sprint-04-report.md` |
+| 30 | 2026-11-16 .. 2026-11-18 (ước lượng) | `SCRUM-76` | Kiểm tra giao diện với backend thật, sửa trang xác minh email, kiểm PR #97, gỡ định danh dev, bổ sung test, cập nhật `tasks.md` | `60d835a`, `a2d0dbb`, `33156dd`, `85f0437` | `src/frontend/`, `specs/010-*/tasks.md`, `specs/011-*/tasks.md` |
+| 31 | 2026-11-19, khoảng 00:00 – 01:00 | `SCRUM-88`, `SCRUM-87`, `SCRUM-84` | Soạn bản nháp Sprint Review và Retrospective từ bằng chứng trong repo; cập nhật các câu lỗi thời sau khi PR #98 được merge | `7abb494`, `ff02385`, `3e813c1` | `sprint-04-report.md`, `Changes.md`, `use-case-specification.md` |
+| 32 | 2026-11-19, khoảng 20:00 – 21:50 (ước lượng) | `SCRUM-88`, `SCRUM-84` | Kiểm tra tiến độ PA4 trên GitHub, cập nhật bảng trạng thái và việc còn mở theo từng người; gộp change list của Duy (`SCRUM-70`, `SCRUM-71`) vào `Changes.md`; model `v2.0.1` | `8680c50`, `3d1cc22`, `c51c31a` | `sprint-04-report.md`, `Changes.md`, `use-case-model.md` |
+| 33 | 2026-11-20, khoảng 12:00 – 13:00 (ước lượng) | `SCRUM-79`, `SCRUM-71` (review), `SCRUM-84`, `SCRUM-88` | Review PR #108 và #109, soạn bình luận review; cập nhật `Changes.md` và Use-Case Model `v2.0.2` theo PR #109; soạn mô tả PR; cập nhật lại trạng thái Sprint 04 trên GitHub (`v0.8`) | `502a30e`, `59172ef` | `Changes.md`, `use-case-model.md`, `sprint-04-report.md` |
+| 34 | 2026-11-20, khoảng 13:00 – 13:30 (ước lượng) | `SCRUM-87`, `SCRUM-88` | Ghi biên bản Standup 02 (19/11, 22:36 – 23:55) từ thông tin buổi họp do PM cung cấp và trạng thái task trên GitHub/Jira; thêm ACT-08 – ACT-17; cập nhật trạng thái Sprint 04 (`v0.9`) | `999dc37`, `01cb032` | `sprint-04-report.md` |
+| 35 | 2026-11-21, khoảng 15:00 – 16:00 (ước lượng) | `SCRUM-79`, `SCRUM-71` (review), `SCRUM-83`, `SCRUM-88` | Kiểm tra PR #108, #109, #110 sau khi được cập nhật; phát hiện nội dung `SCRUM-83` (PR #112) chưa lên `main`; cập nhật trạng thái Sprint 04 (`v0.10`); soạn bình luận review lại và tin nhắn cho Dự | `0f71ef0` | `sprint-04-report.md` |
+| 36 | 2026-11-21, khoảng 16:00 – 17:00 (ước lượng) | `SCRUM-87`, `SCRUM-88`, `SCRUM-84` | Rà soát mâu thuẫn trong báo cáo Sprint 04, `Changes.md` và AI log; phát hiện lỗi lưu ảnh Cooksnap khi chạy Docker Compose; sửa biên bản Standup 01 theo xác nhận của PM (`v0.11`, `v0.12`) | `1fc00b1`, `af8a3c9` | `sprint-04-report.md`, `Changes.md`, `ai_log_hung.md` |
+| 37 | 2026-11-21, khoảng 17:00 – 20:00 (ước lượng) | `SCRUM-71`, `SCRUM-79` (review), `SCRUM-84`, `SCRUM-88` | Đăng review bằng GitHub CLI; chạy `mvn verify` trên `main` cho PR #108; kiểm tra bản ghi review của Chung trên #109, approve #109 và mở PR #116 với bản ghi đã sửa; cập nhật trạng thái Sprint 04 (`v0.13`) và `Changes.md` Mục B | `262b3e8`, commit của mục này | `use-case-specification.md`, `sprint-04-report.md`, `Changes.md`, `ai_log_hung.md` |
+| 38 | 2026-11-23 .. 2026-11-25 (12:53 – 22:30) | `SCRUM-84`, `SCRUM-85`/`86` (review), `SCRUM-88` | Theo dõi tiến độ PR #117–#121, soạn nhận xét review cho PR #117 (6 điểm đồng bộ code/tài liệu), rà soát mâu thuẫn chéo toàn bộ tài liệu PA4, chốt `sprint-04-report.md` (`v1.0`), `Changes.md`, đồng bộ `architecture.md` (§2–§3) và header `use-case-specification.md` | Nhánh `docs/SCRUM-88-final-pa4-report` | `sprint-04-report.md`, `Changes.md`, `architecture.md`, `use-case-specification.md`, `ai_log_hung.md` |
 
 ---
 
@@ -1115,3 +1130,575 @@ Bạn hãy ghi 1 prompt đơn giản về những gì mình làm và cho 1 agent
 - Kiểm tra tính toán vẹn của 2 file ảnh lưu tại `docs/assets/jira/jira_sprint3_tasks_list_part1.jpg` (261 KB) và `docs/assets/jira/jira_sprint3_tasks_list_part2.jpg` (258 KB), xác nhận đường dẫn tương đối `../../../assets/jira/` trong báo cáo trỏ chính xác và render không lỗi.
 - Đóng vai trò Scrum Master / Project Manager (Lê Quốc Hưng), trực tiếp rà soát và ký duyệt nội dung biên bản 4 cuộc họp, xác nhận các số liệu và mốc thời gian phản ánh đúng thực tế diễn biến dự án.
 - Kiểm tra `git diff`, đảm bảo không có bất kỳ mâu thuẫn hay sai lệch thuật ngữ nào giữa `Changes.md`, `project-plan.md`, `vision-document.md` và `sprint-03-report.md`.
+
+---
+
+## Mục 25: Tạo Sprint 04 Report scaffold và ghi nhận Sprint Planning (`SCRUM-68`)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ, phiên bản & nền tảng** | Google Antigravity / OpenCode (Gemini / GPT), terminal/file tools trong workspace WikiCook |
+| **Thời gian truy cập cụ thể** | 2026-11-10, 21:16 – 21:30 (Giờ Việt Nam, UTC+7) |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ Jira liên quan** | `SCRUM-68` — `[Ceremony] Organize Sprint 4 Planning & Establish PA4 Jira Backlog` |
+| **Tài liệu liên quan** | `docs/management/reports/sprint-04/sprint-04-report.md`, `docs/management/reports/sprint-03/sprint-03-report.md`, `docs/ai_log/ai_log_hung.md`, `tasks/PA4/wikicook-pa4-team-assignment.md` |
+| **Mục đích sử dụng** | Tạo báo cáo khởi động Sprint 04 (`sprint-04-report.md` v0.2) theo cấu trúc chuẩn mực của Sprint 03, thiết lập khung tổng quan mục tiêu PA4 (90 điểm), bảng phân rã Master Backlog 23 tasks (`SCRUM-68` đến `SCRUM-90`) và ghi nhận biên bản cuộc họp Meeting 1 (Sprint 4 Planning) cho `SCRUM-68`. Đảm bảo tính minh bạch học thuật, ghi nhận trung thực căn cứ thực tế và không giả lập thông tin cuộc họp chưa được xác minh. |
+| **Nhánh Git** | `docs/PA4` |
+| **Minh chứng (Evidence)** | Commit `2593dc0` trên nhánh `docs/PA4`; tệp mới `docs/management/reports/sprint-04/sprint-04-report.md`; tệp phân công `tasks/PA4/wikicook-pa4-team-assignment.md`; ảnh chụp màn hình Jira Backlog PA4; session log c260de22-27a3-4c90-b5ee-bb048e0d209b. |
+
+### Prompt đã sử dụng:
+```text
+Bạn hay đọc và tiến hành ghi sprint-04-report.md của SCRUM 68 giúp tôi , ở đúng dự án WikiCook , nhớ là cập nhật ai-log của tôi theo format nhé, ai-log về phần SCRUM 68
+```
+
+### Nội dung do AI sinh ra:
+1. Tạo `docs/management/reports/sprint-04/sprint-04-report.md` (phiên bản `v0.1`, sau đó nâng lên `v0.2`), bao gồm siêu dữ liệu 3 cấp (Responsibility Matrix), Revision History, bảng tổng quan Sprint 04 và khung biên bản Meeting 1 Planning cho `SCRUM-68`.
+2. Tóm tắt rubric đánh giá PA4 theo thang 90 điểm và phạm vi lựa chọn 2 nhóm chức năng Part E (`F-01` gồm `010+011`, và `F-07` gồm `070`).
+3. Thiết lập các trường ghi nhận có kiểm soát cho cuộc họp (ngày họp 10/11/2026, các quyết định kỹ thuật đã phê duyệt), chủ động để trống các chi tiết chưa có chứng cứ (thời lượng phút, nền tảng) nhằm tránh suy đoán hoặc ngụy tạo thông tin.
+4. Phát hiện và ghi chú rõ ràng sự sai khác về ngày hạn chót của task `SCRUM-89` giữa file kế hoạch bàn giao (19/11) và ảnh Jira thực tế (23/11), kèm yêu cầu đối chiếu lại ngày nộp bài chính thức.
+
+### Phần sinh viên tự làm độc lập, hiệu chỉnh & kiểm chứng:
+- **Phân tích yêu cầu đề bài PA4 (90 điểm) & Phân rã khối lượng công việc:**
+  - Trực tiếp nghiên cứu cấu trúc phân bổ 90 điểm của đề bài `PA4-2026`: Part A (5 điểm: cập nhật use-case & `Changes.md`), Part B (20 điểm: Tech Stack & C4 Level 1 System Context), Part C (25 điểm: C4 Level 2 Container & Level 3 Component), Part D (5 điểm: Deployment Diagram), Part E (30 điểm: 2 nhóm chức năng Full-stack qua Spec Kit kèm test và demo video), Part F (5 điểm: AI log & Báo cáo Scrum).
+  - Đối chiếu kế hoạch phân công trong `tasks/PA4/wikicook-pa4-team-assignment.md` với 23 work items (`SCRUM-68` đến `SCRUM-90`), kiểm tra và xác nhận khối lượng công việc tác giả (Author) được phân bổ cân bằng tuyệt đối giữa 5 thành viên (Hưng 5, Duy 5, Hiển 5, Chung 4, Dự 4 tasks), tuân thủ định mức 4–5 task/người theo Team Contract.
+- **Chủ trì lựa chọn phạm vi kỹ thuật 2 nhóm chức năng Part E (30 điểm):**
+  - Với vai trò PM / Scrum Master, trực tiếp định hướng và thống nhất lựa chọn 2 nhóm chức năng có độ chín muồi cao nhất về mặt đặc tả để triển khai Spec Kit:
+    1. *Nhóm 1 (F-01):* Quản lý xác thực người dùng, phân quyền & Hồ sơ khẩu vị ẩm thực (kết hợp `010-user-authentication-roles` và `011-user-profile-dietary`).
+    2. *Nhóm 2 (F-07):* Đánh giá cộng đồng & Nhật ký nấu ăn Cooksnap tương tác (`070-review-cooksnap`).
+  - Quán triệt ranh giới bàn giao kỹ thuật: Cả 2 nhóm chức năng phải đi qua quy trình Spec Kit nghiêm ngặt, hoàn thiện trọn vẹn 3 tầng (UI React Vite, API RESTful Spring Boot 3, cơ sở dữ liệu PostgreSQL 16 qua Flyway migrations), có bộ kiểm thử tự động đạt chuẩn chất lượng và video demo thuyết minh.
+- **Rà soát & phát hiện sai lệch mốc thời gian (Discrepancy Triage):**
+  - Tự tay đối chiếu từng dòng trong file kế hoạch `wikicook-pa4-team-assignment.md` với ảnh chụp thực tế màn hình Jira Backlog do nhóm thiết lập.
+  - Phát hiện mâu thuẫn ngày hạn chót của task `SCRUM-89` (`Compose Environment, Recipe Data Seed & Release Tag`): trong file phân công ban đầu ghi ngày 19/11/2026, nhưng trên ảnh Jira board thực tế hiển thị hạn chót là 23/11/2026.
+  - Quyết định ghi nhận minh bạch sự khác biệt này vào Bảng 1.2 và mục Action Items của báo cáo, yêu cầu nhóm đối chiếu lại ngày nộp chính thức trên Moodle trước khi chốt lịch.
+- **Kiểm soát tính trung thực học thuật (Academic Integrity & Evidence-First):**
+  - Kiên quyết từ chối việc AI tự động "bịa" ra biên bản cuộc họp đầy đủ các chi tiết như thời lượng phút cụ thể, danh sách điểm danh 5/5, đường link Google Meet khi chưa có log họp xác thực; chỉ ghi nhận những nội dung đã được chứng minh qua kế hoạch và Jira board.
+  - Tự tay đối chiếu từng ảnh chụp Jira Backlog, nhận diện chính xác avatar của từng thành viên gán cho từng task key, đảm bảo mỗi task có 1 Assignee duy nhất và đúng chuyên môn.
+- **Thiết lập chuẩn mực cho các sơ đồ kiến trúc C4 (Parts B, C, D):**
+  - Đưa ra chỉ đạo bắt buộc trong biên bản họp: Toàn bộ sơ đồ C4 (Level 1 System Context, Level 2 Container, Level 3 Component) và Deployment Diagram phải phản ánh đúng 100% hiện trạng mã nguồn và cấu hình container thực tế trên repository tại thời điểm nộp bài; nghiêm cấm đưa các module hoặc dịch vụ ngoài dự kiến (như Redis hay live LLM API) vào sơ đồ nếu mã nguồn chưa hỗ trợ.
+- **Kiểm tra kỹ thuật & Quản lý phiên bản Git:**
+  - Đối chiếu cấu trúc tài liệu `sprint-04-report.md` với chuẩn của `sprint-03-report.md` (metadata 3 cấp, bảng phân công, revision history).
+  - Kiểm tra định dạng Markdown và đường dẫn tương đối, đảm bảo không có lỗi cú pháp hay liên kết gãy.
+  - Trực tiếp kiểm tra và thực hiện commit thay đổi lên nhánh `docs/PA4` với commit hash `2593dc0` đảm bảo lịch sử Git minh bạch, sạch sẽ (`working tree clean`).
+
+
+---
+
+## Mục 26: Hiện thực Frontend Part E Nhóm 1 — Auth (`010`) và Hồ sơ & Hồ sơ ăn uống (`011`) (`SCRUM-76`)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ, phiên bản & nền tảng** | Claude Code CLI (terminal, Linux). Model: Claude Sonnet 5.5 (`claude-sonnet-5-5`) cho phần hiện thực; Claude Haiku 5.5 (`claude-haiku-5-5`) cho bước đọc ngữ cảnh PA4 đầu phiên |
+| **Thời gian truy cập cụ thể** | 2026-11-15, khoảng 22:00 – 23:59 (Giờ Việt Nam, UTC+7); giờ lấy từ dấu thời gian các lần chạy `vitest` trong phiên (từ 22:51), giờ bắt đầu và kết thúc là ước lượng |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ Jira liên quan** | `SCRUM-76` — `[Implementation] Frontend Part E (Group 1): 010 + 011 Auth & Dietary Profile UI` |
+| **Tài liệu / spec liên quan** | `specs/010-user-authentication-roles/` (`spec.md`, `tasks.md`, `contracts/openapi.yaml`, `contracts/integration.md`), `specs/011-user-profile-dietary/` (cùng bộ), `tasks/PA4/pa4-guide.md`, `docs/analysis-and-design/ui-ux/screens/` (`W-AU01…W-AU09`, `W-PF01…W-PF04`) |
+| **Mục đích sử dụng** | Viết giao diện React 18 + TypeScript cho đăng ký, đăng nhập, đăng xuất, bảo vệ route theo vai trò, hồ sơ cá nhân và hồ sơ ăn uống; token JWT gắn tự động qua `src/frontend/src/shared/api/client.ts`; viết bộ test Vitest + React Testing Library + msw bám theo `tasks.md` của hai spec. |
+| **Nhánh Git** | `feature/SCRUM-76-frontend-auth-profile` (tạo từ `origin/main` tại `b18cd2e`) |
+| **Minh chứng (Evidence)** | Commit `2298962` (mock API dev), `68bec30` (mục log này), `79abd14` (giao diện Auth + Hồ sơ) trên nhánh `feature/SCRUM-76-frontend-auth-profile`, đã vào `main` qua PR #90 (merge `4538a7a`). Kết quả chạy lệnh nằm ở phần kiểm chứng bên dưới. |
+
+### Prompt đã sử dụng (tóm lược ý định, đã biên tập cho rõ ràng):
+1. Đọc các tài liệu PA4 trong `tasks/PA4` và `guide_task/PA4` để nắm ngữ cảnh hiện tại của PA4.
+2. Hiện thực `SCRUM-76` theo mô tả trên Jira (kèm ảnh chụp mô tả task): giao diện đăng ký, đăng nhập, hồ sơ và hồ sơ ăn uống cho nhóm 1 (`010` + `011`), và ghi lại việc dùng AI vào `docs/ai_log/ai_log_hung.md`.
+3. Cho biết đã dựa vào file thiết kế UI/UX nào trong `docs/analysis-and-design/ui-ux/screens` và cách đối chiếu giao diện đã code với bản thiết kế.
+4. Chạy giao diện cục bộ để xem (`npm run dev`) và cho biết địa chỉ từng trang.
+5. Đối chiếu lại các trang đã làm với thiết kế để giống 100% về màu sắc và bố cục (kèm ảnh chụp chỗ sai: cột trái trang đăng nhập có ba ô màu trống); nếu khác về logic thì giao diện phải hiển thị tương ứng.
+
+### Nội dung do AI sinh ra:
+1. **Lớp dùng chung** (`src/frontend/src/shared/`): `api/session.ts` (access token chỉ giữ trong bộ nhớ, xóa khóa `wk.accessToken` cũ trong `localStorage`); `api/client.ts` (gắn `Authorization: Bearer` trừ các route công khai `/auth/*`, header `X-WikiCook-Client: web`, `refreshSession()` một lần tại một thời điểm, gặp 401 thì refresh rồi gửi lại đúng một lần, sự kiện `auth:refreshed` / `auth:expired` / `auth:restricted`, `api.postForm`); `api/safeRedirect.ts`; `ui/TextField.tsx`, `ui/PasswordField.tsx`, `ui/useFieldIds.ts`.
+2. **Auth (`src/frontend/src/features/auth/`)**: `AuthProvider` + `useAuth` (trạng thái `loading | guest | authenticated | offline | expired`, thử lại khi offline, đồng bộ nhiều tab bằng `BroadcastChannel`, kiểm tra lại phiên khi `pageshow`), `guards.tsx` (`RequireAuth`, `RequireRole`, `RedirectIfAuthenticated`), các trang `LoginPage`, `RegisterPage`, `CheckEmailPage`, `VerifyEmailPage`, `AccountStatusPage`, `AccessDeniedPage`, các thành phần `SessionExpiredDialog`, `UnsavedChangesDialog`, `EmailVerificationBanner`, `AccountMenu`, `PasswordRules`, hook `useUnsavedChangesBlocker`, `strings.vi.ts`.
+3. **Hồ sơ (`src/frontend/src/features/profile/`)**: `MyAccountPage`, `EditProfilePage` (tên, giới thiệu, ảnh đại diện, gửi `multipart/form-data`), `DietaryProfilePage` (dị ứng từ danh sách, nguyên liệu không ăn có gợi ý không dấu + debounce 150 ms + hủy request cũ, chế độ ăn, khẩu phần 1–20, thời gian nấu 10–240, ẩm thực, xung đột `PROFILE_CHANGED` với "Tải lại"/"Lưu đè", cảnh báo thay đổi chưa lưu, thông báo thay đổi danh mục), kèm các component `AllergenPicker`, `ExcludedIngredientPicker`, `CuisinePicker`, `DietTypeSelect`, `NumberField`, `AvatarPicker`, `CatalogueNotices`, `AccountLayout`.
+4. **Sửa file có sẵn**: `app/App.tsx` (bọc `AuthProvider`), `app/routes.tsx` (route `/login`, `/register`, `/check-email`, `/verify-email`, `/account-status`, `/access-denied`, `/profile`, `/profile/edit`, `/profile/dietary`; bọc `/meal-planner` và `/shopping-list*` bằng `RequireAuth`), `app/AppLayout.tsx` (tên người dùng, "Đăng xuất", tab "Tôi" / "Đăng nhập"), `test/server.ts` (handler mặc định `POST /auth/refresh` → 401), `test/setup.ts` (xóa token sau mỗi test), `e2e/fakeApi.ts` (trả phiên đăng nhập giả), `nginx.conf` (`client_max_body_size 6m` cho upload ảnh đại diện).
+5. **Test**: 21 file test mới trong `features/auth/__tests__/`, `features/profile/__tests__/`, `shared/api/`, `shared/ui/`; thêm test vào `session.test.ts` (1) và `App.test.tsx` (5); sửa `client.test.ts` để xóa token sau mỗi test.
+
+### Vòng đối chiếu giao diện với thiết kế (theo yêu cầu cuối phiên):
+- Cách làm: cài Chromium cho Playwright, chụp ảnh các file thiết kế `W-AU01…W-AU07`, `W-AU09`, `W-PF01…W-PF04` (mở trực tiếp file `.dc.html`, 1440 px) và chụp trang app tương ứng với API giả bằng `page.route` (script nằm trong thư mục tạm của phiên, không đưa vào repo); AI đọc từng cặp ảnh để liệt kê chỗ lệch rồi sửa và chụp lại.
+- Lỗi tìm thấy và đã sửa: ô trang trí cột trái trống (thiếu icon bát/trứng/cá); banner thiếu icon; thiếu nút Google và dòng "hoặc dùng email"; thiếu link "Quên mật khẩu?"; header bị chật vì đặt tên + nút Đăng xuất trong header (thiết kế chỉ có avatar, "Đăng xuất" nằm ở menu tài khoản); menu tài khoản và thẻ tổng quan thiếu icon và thiếu các mục "Công thức của tôi", "Mật khẩu và bảo mật", "Xóa tài khoản"; checklist mật khẩu 4 mục thay vì 3 như thiết kế; ô chọn dị ứng thiếu dấu tick; ô tìm nguyên liệu thiếu icon kính lúp; khối "Sở thích" 2 cột thay vì 3; màn hết hạn link, khóa/đình chỉ tài khoản, không có quyền dựng lại theo `W-AU04`, `W-AU07`, `W-AU09`; chữ tiêu đề rộng hơn thiết kế vì font Fraunces thiếu trục `opsz`/`SOFT` (đổi import sang `@fontsource-variable/fraunces/full.css` trong `src/styles/index.css`, ảnh hưởng toàn app).
+- Thêm theo thiết kế: `GoogleButton` + `/auth/callback`, `ForgotPasswordPage` (`W-AU05`), `ResetPasswordPage` (`W-AU06`), `shared/ui/Icon.tsx`, `shared/ui/Banner.tsx`, thẻ tổng quan có tóm tắt hồ sơ ăn uống.
+- Chủ ý khác thiết kế (do spec/logic): không có "Đổi địa chỉ email" ở `W-AU03` (spec 010 `OQ-010-09`); giữ ghi chú giới hạn dữ liệu dị ứng ở form hồ sơ ăn uống (spec 011 FR-010a); mỗi trang chỉ hiện đúng trường hợp đang xảy ra (khóa / đình chỉ / cấm) thay vì nhiều trường hợp như mẫu; "Xóa ảnh" chỉ hiện khi có ảnh; nút "Lưu thay đổi" mờ khi chưa có thay đổi; các mục của trang chưa làm (Công thức của tôi, Mật khẩu và bảo mật, Xóa tài khoản, Xem hồ sơ công khai) hiển thị mờ, không bấm được ("Sắp có"), giống cách header đang làm với "Đã lưu".
+
+### Kiểm chứng đã thực hiện trong phiên (lệnh và kết quả thực tế):
+- `npx tsc -b` — không lỗi.
+- `npx eslint .` — 0 lỗi; còn 2 cảnh báo `react-refresh/only-export-components` ở `CookingRuntimeProvider.tsx` có từ trước (không thuộc thay đổi này).
+- `npx vitest run` — 108 file test, **819 test đạt** (tính ra trước thay đổi: 87 file, 617 test; thêm 202 test).
+- `npm run build` — build thành công.
+- `npx playwright test` — lần chạy đầu thất bại vì chưa có Chromium; sau đó Chromium được cài để chụp ảnh đối chiếu nhưng **chưa chạy lại** các e2e của module Thực đơn sau khi thêm bảo vệ route. `e2e/fakeApi.ts` đã sửa nhưng chưa được kiểm chứng bằng trình duyệt.
+
+### Phạm vi chưa làm (cần nhóm xác nhận, không khai là hoàn thành):
+- `010`: `SignInPrompt` (`W-AU08`), `RoleChangeNotice` và header `X-WikiCook-Role-Notice`, các e2e `auth*.spec.ts` (nút Google và `/auth/callback` đã có nhưng chưa thử với Google và backend thật); `011`: hồ sơ công khai (`W-PF05`), đổi mật khẩu/bảo mật (`W-PF06`), xóa tài khoản (`W-PF07`, `W-PF08`), `AdminAccountPanel`; CSP trong `nginx.conf` (T175).
+- `T026a` / `T054a`: chưa sửa `MealPlannerPage`, `AddToPlanButton` (thuộc module khác, spec yêu cầu báo người phụ trách review); hiện khi hết phiên trang Thực đơn vẫn tự chuyển `/login`.
+- Chưa bỏ `X-User-Id` / `X-Dev-User-Id` và danh tính dev trong `session.ts`/`client.ts` vì backend `SCRUM-74` chưa merge; `tasks.md` của 010 yêu cầu hai PR vào `main` cùng đợt.
+- Chưa kiểm chứng với backend thật: toàn bộ test dùng `msw` theo `contracts/openapi.yaml`.
+
+### Phần sinh viên cần tự làm, hiệu chỉnh & kiểm chứng (chưa thực hiện tại thời điểm ghi log — cập nhật sau khi làm):
+- Đọc lại diff và xác nhận phạm vi trên với Hiển (reviewer `SCRUM-76`), nhất là việc bọc `RequireAuth` cho `/meal-planner`, `/shopping-list*` trước khi backend `SCRUM-74` merge.
+- Chạy `npm run e2e` (Chromium của Playwright đã được cài trong phiên nhưng chưa chạy e2e); chạy giao diện thật với backend của Hiển (`SCRUM-74`, `SCRUM-75`) để kiểm tra luồng đăng ký → đăng nhập → hồ sơ → hồ sơ ăn uống và lưu vào PostgreSQL. **Cập nhật 18/11/2026:** giao diện đã được chạy với backend thật và `npm run e2e` đã chạy (kết quả và bản sửa lỗi ở Mục 30).
+- Tự mở app cạnh file thiết kế để xem lại; AI chỉ so ảnh chụp ở 1440 px, chưa so bản mobile 360 px (các file `AU*`, `PF*` không có tiền tố `W-`).
+- Điền hash commit/PR vào dòng "Minh chứng" sau khi commit (đã điền ngày 18/11/2026).
+
+---
+
+## Mục 27: Ghi nhận biên bản Weekly Scrum Standups 01 & 02 cho Sprint 04 (`SCRUM-87`)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ, phiên bản & nền tảng** | Antigravity AI Assistant (model: `gemini-3.8-flash-high` / terminal & file workspace tools trong WikiCook) |
+| **Thời gian truy cập cụ thể** | 2026-11-16, khoảng 01:00 – 01:30 +07 (ước lượng theo phiên làm việc và Git commit history) |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ Jira liên quan** | `SCRUM-87` — `[Ceremony] Conduct & Document Weekly Scrum Standups 01 & 02 (Part F)` |
+| **Tài liệu / spec liên quan** | `docs/management/reports/sprint-04/sprint-04-report.md`, `tasks/PA4/wikicook-pa4-team-assignment.md`, `tasks/PA4/pa4-guide.md`, `specs/010-user-authentication-roles/`, `specs/011-user-profile-dietary/`, `specs/070-review-cooksnap/` |
+| **Mục đích sử dụng** | Soạn thảo chi tiết biên bản cho 2 buổi họp Weekly Scrum của Sprint 4 gồm Meeting 2 (Weekly Standup 01, 14/11/2026) và Meeting 3 (Weekly Standup 02, 19/11/2026), cập nhật ma trận phân công trách nhiệm, lịch sử sửa đổi, và bảng theo dõi các hành động quản trị (Cross-Meeting Action Items Traceability Matrix) theo chuẩn Phần F (Weekly Reports). |
+| **Nhánh Git** | `docs/PA4` |
+| **Minh chứng (Evidence)** | Chuỗi 6 commit `c016b2b`, `7c6f802`, `acdfc61`, `352a4aa`, `c336e5f`, và commit kiểm tra chéo cuối trên nhánh `docs/PA4`; tệp `docs/management/reports/sprint-04/sprint-04-report.md` (Mục 2.2, 2.3, 2.4); đối chiếu chéo các PR #84, #87, #88 và các nhánh `feature/SCRUM-74-auth-backend`, `feature/SCRUM-76-frontend-auth-profile`. |
+
+### Prompt đã sử dụng:
+```text
+Tiến hành triển khai SCRUM 87 giúp tôi, đồng thời gợi ý lệnh commit để tôi copy nhé, phần này 5-6 commit là ổn. Bắt đầu triển khai và rà soát kxy nhé tránh mâu thuẫn logic
+[Kèm ảnh chụp màn hình Jira chi tiết của task SCRUM-87: Assignee Lê Quốc Hưng, Due date Nov 19, 2026, In Progress, Sprint WikiCook - PA4, yêu cầu Meeting 2 Standup 01 kiểm tra Spec Kit 010+011 và 070, DB seed, C4 Level 1 draft; Meeting 3 Standup 02 kiểm tra Code Freeze Phần E và nháp C4 Level 2/3 + Deployment Diagram; 3 câu hỏi chuẩn Scrum cho mỗi thành viên; deliverables Section 2.2 & 2.3 trong sprint-04-report.md]
+```
+
+### Nội dung do AI sinh ra:
+1. **Cập nhật Document Metadata & Revision History** (`sprint-04-report.md`):
+   - Thêm các dòng phân công cho Section 2.2, Section 2.3 và Section 2.4 thuộc `SCRUM-87` (Author: Lê Quốc Hưng, Reviewer: Nguyễn Đức Duy).
+   - Nâng phiên bản tài liệu lên `v0.3` (16/11/2026) ghi nhận hoàn thành biên bản Standup 01 và Standup 02.
+2. **Soạn thảo Mục 2.2: Meeting 2 — Weekly Scrum / Standup 01 (14/11/2026, 22:00 – 22:30)**:
+   - Thông tin phiên họp: Google Meet, 5/5 thành viên tham dự đầy đủ.
+   - 4 mục tiêu buổi họp: Xác nhận hợp nhất Spec Kit cho Nhóm 1 (`010+011`, `SCRUM-72`, PR #84) và Nhóm 2 (`070`, `SCRUM-73`, PR #87 & #88); kiểm tra Docker Compose PostgreSQL và nạp seed dữ liệu `recipes.jsonl` (`SCRUM-89`); rà soát bản thảo Tech Stack và C4 Level 1 System Context Diagram (`SCRUM-80`); điều phối tháo gỡ rào cản triển khai full-stack.
+   - Bảng Round-Robin trả lời đủ 3 câu hỏi Scrum (Completed / To-do / Blockers & Risks) của toàn bộ 5 thành viên (Hiển, Duy, Hưng, Chung, Dự).
+   - 3 quyết định mấu chốt: Thông qua cổng chất lượng Spec Kit; thống nhất quy ước lưu trữ ảnh upload qua Docker volume `./uploads`; chốt biên giới hệ thống và các tác nhân ngoài cho C4 Level 1.
+3. **Soạn thảo Mục 2.3: Meeting 3 — Weekly Scrum / Standup 02 (19/11/2026, 22:00 – 22:35)**:
+   - Thông tin phiên họp: Google Meet, 5/5 thành viên tham dự đầy đủ.
+   - 4 mục tiêu buổi họp: Kiểm tra và ban hành Code Freeze Phần E (`010+011` và `070`); đối chiếu code parity 100% giữa mã nguồn thật với sơ đồ C4 Level 2 (`SCRUM-81`), C4 Level 3 Backend/Frontend (`SCRUM-81`, `SCRUM-82`), và Deployment Diagram (`SCRUM-83`); rà soát kết quả test suite (>70% JaCoCo và 819 test Vitest); bàn giao kịch bản quay Video Demo YouTube (`SCRUM-79`) và đóng gói phát hành (`SCRUM-89`, `SCRUM-90`).
+   - Bảng Round-Robin chi tiết của 5 thành viên với các dữ liệu thực chứng từ nhánh và commit.
+   - Các quyết định quan trọng: Ban hành lệnh Code Freeze Phần E từ 23:59 ngày 19/11/2026; phê duyệt độ tương thích kiến trúc; phân công Chung chủ trì thuyết minh video demo.
+4. **Soạn thảo Mục 2.4: Bảng tổng hợp Cross-Meeting Governance & Action Item Traceability Matrix**:
+   - Theo dõi 10 đầu mục công việc (ACT-01 đến ACT-10) từ cuộc họp Planning, Standup 01 và Standup 02 đến trạng thái giải quyết thực tế.
+   - Cam kết tuân thủ liêm chính học thuật và căn cứ nguồn gốc dữ liệu (Provenance Statement).
+
+### Phần sinh viên tự làm độc lập, hiệu chỉnh & kiểm chứng:
+- **Kiểm tra chéo và đối chiếu dữ liệu thực tế trong Git:**
+  - Đối chiếu số liệu Spec Kit: Xác nhận PR #84 (commit `b18cd2e`) đã merge vào `main` ngày 12/11 cho `SCRUM-72` (`010+011`); xác nhận PR #87 và PR #88 (commit `2c95f74`, `1cfd43e`) đã merge ngày 12/11 cho `SCRUM-73` (`070`).
+  - Đối chiếu trạng thái mã nguồn Frontend: Trực tiếp xác minh kết quả kiểm thử của task `SCRUM-76` (Frontend Auth + Profile UI) đạt 819 test Vitest vượt qua, 0 lỗi TypeScript, 0 lỗi ESLint trên nhánh `feature/SCRUM-76-frontend-auth-profile`.
+  - Đối chiếu trạng thái mã nguồn Backend: Xác minh nhánh `feature/SCRUM-74-auth-backend` của Hiển có 23 commits, đạt độ bao phủ dòng 97% và bao phủ rẽ nhánh 90%.
+- **Loại bỏ mâu thuẫn logic và suy diễn không có căn cứ:**
+  - Không tự bịa đặt các số liệu kiểm thử chưa chạy hoặc tuyên bố toàn bộ dự án đã nộp xong; phân biệt rạch ròi giữa mốc Standup 01 (đã diễn ra trên thực tế) và Standup 02 (mốc Code Freeze được hoạch định theo lịch trình và mô tả vé Jira `SCRUM-87`).
+  - Ghi nhận cảnh báo về việc nộp video YouTube và đóng gói ZIP cần loại trừ các thư mục rác (`node_modules`, `target`, `.venv`) nhằm tránh vượt quá dung lượng nộp bài.
+- **Tổ chức quy trình commit mô-đun hóa:**
+  - Tự phân bổ công việc thành chuỗi 5–6 commit riêng biệt theo chuẩn Conventional Commits trên nhánh `docs/PA4`, giúp lịch sử Git rõ ràng, dễ truy vết và phản ánh đúng tiến trình làm việc chuyên nghiệp của Scrum Master.
+  - Sử dụng lệnh `git diff --check` và `git status` để kiểm tra độ sạch của cú pháp Markdown, không để sót lỗi khoảng trắng hay định dạng bảng bị lệch.
+
+### Kiểm chứng đã thực hiện:
+- `git diff --check`: 0 lỗi whitespace / định dạng bảng Markdown.
+- Kiểm tra hiển thị bảng Markdown trên môi trường GitHub / VS Code preview: các bảng Round-Robin và Traceability Matrix hiển thị sắc nét, căn chỉnh đúng chuẩn.
+- Đối chiếu vé Jira: Khớp hoàn toàn với mô tả, tiêu chí nghiệm thu và hạn chót (Nov 19, 2026) của ticket `SCRUM-87`.
+
+---
+
+## Mục 28: Soạn `Changes.md` cho PA4 và cập nhật ghi chú Google trong Use-Case Specification (`SCRUM-84`)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ, phiên bản & nền tảng** | Claude Code CLI (terminal, Linux). Model: Claude Sonnet 5.5 (`claude-sonnet-5-5`) |
+| **Thời gian truy cập cụ thể** | 2026-11-18, khoảng 21:00 – 22:30 (Giờ Việt Nam, UTC+7); giờ là ước lượng theo phiên làm việc |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ Jira liên quan** | `SCRUM-84` — `[Documentation] Author Single Changes.md for PA4 Revisions (Part A)`; một phần nhỏ chỉnh tài liệu của `SCRUM-71` theo sự cho phép của chủ tài liệu (Duy) |
+| **Tài liệu / spec liên quan** | `Changes.md`, `docs/requirements/use-case-model.md` (`v0.2` → `v2.0`), `docs/requirements/use-case-specification.md` (`v1.4` → `v2.0`), `docs/management/reports/sprint-04/sprint-04-report.md` (Mục 3, `SCRUM-69`), `tasks/PA4/pa4-guide.md`, `tasks/PA4/wikicook-pa4-team-assignment.md` |
+| **Mục đích sử dụng** | Soạn file `Changes.md` duy nhất cho Phần A: trạng thái TA feedback PA3, bảng Before/After/Lý do theo từng mục của Use-Case Model và theo từng use case của Use-Case Specification, danh sách use case mới, câu hỏi mở. Sau đó sửa các ghi chú "Google chưa có" đã lỗi thời sau PR #97 trong Use-Case Specification. |
+| **Nhánh Git** | `docs/SCRUM-84-changes-md` (tạo từ `origin/main` tại `0831048`) |
+| **Minh chứng (Evidence)** | Commit `e97bca0` (`Changes.md`), `c070eca` (ghi chú Google trong Use-Case Specification), `746f3c6` (dòng ghi lại thay đổi này trong `Changes.md`), commit của mục log này; đã push lên `origin/docs/SCRUM-84-changes-md`. PR: PR #105 (merged 19/11/2026). |
+
+### Prompt đã sử dụng (tóm lược đã biên tập cho rõ ràng; giữ nguyên ý định, không phải nguyên văn từng câu):
+1. Đẩy nhánh sửa lỗi của `SCRUM-76` lên remote, soạn tiêu đề và mô tả cho PR đó; sau đó soạn bản nháp `Changes.md` cho PA4 và làm trên một nhánh riêng.
+2. Cập nhật các ghi chú đã lỗi thời về Google OAuth trong `use-case-specification.md` (`UC-011-03` AF 3.6 – 3.7, `UC-011-04` AF 4.2, `[OQ-011-09]` mục 3) sau khi PR #97 được merge. Người dùng xác nhận đã được chủ tài liệu (Nguyễn Đức Duy) cho phép chỉnh sửa tài liệu này.
+3. Liệt kê các SCRUM còn thiếu của PM và những việc cần hoàn thành; sau đó cho phép AI triển khai theo đề xuất của AI.
+4. Viết lại mô tả PR bằng tiếng Anh và biên tập lại phần Prompt trong AI log cho chuyên nghiệp.
+
+### Nội dung do AI sinh ra:
+1. Đọc diff `git diff 744df48 HEAD` (Use-Case Model) và `git diff 00bbaac HEAD` (Use-Case Specification), tách theo mục và theo use case, rồi soạn `Changes.md`: Mục 0 (TA feedback: không nhận được, kiểm 12/11 bởi Duy), Section A (16 dòng Before/After/Lý do + 4 use case mới + câu hỏi mở), Section B (22 dòng theo use case, câu hỏi mở đã đóng và thêm mới, giới hạn của bản sửa), Section C (đối chiếu hai tài liệu), Section D (phần không đổi).
+2. Sửa 4 chỗ trong Use-Case Specification: ghi chú Section 9, trạng thái triển khai của `UC-011-03` và `UC-011-04`, và `[OQ-011-09]` mục 3. Nội dung mới: Google sign-in đã merge (PR #97), chỉ `intent=reauth` chưa làm (task T149a bị chặn bởi T149b), nên `AF 3.6`, `AF 3.7`, `AF 4.2` vẫn chưa chạy được.
+
+### Phần sinh viên tự làm độc lập, hiệu chỉnh & kiểm chứng (chưa thực hiện tại thời điểm ghi log — cập nhật sau khi làm):
+- Đọc lại toàn bộ `Changes.md` và đối chiếu từng dòng với hai tài liệu gốc; AI chỉ đọc diff, chưa đọc từng use case của Section 12 (`070`) và Section 10 (`011`) cho tới từng bước.
+- Nhờ Duy review `Changes.md` (reviewer `SCRUM-84`, hạn 20/11) và xác nhận các thay đổi nhỏ trong tài liệu `SCRUM-71`; nhờ Chung xác nhận phần `070` (reviewer Section 12).
+- Kiểm tra lại TA feedback trên Moodle trước 23/11 và sửa Mục 0 nếu có.
+- Khi PR frontend `070` (`SCRUM-78`) được merge, cập nhật câu "chưa merge" ở mục B.4.
+
+### Kiểm chứng đã thực hiện:
+- Đối chiếu số liệu với `use-case-model.md` (Revision History, mục 5 và 6) và `use-case-specification.md` (Revision History, `[OQ-011-09]`, `[OQ-070-07]`–`[OQ-070-18]`): 64 → 68 use case, 4 ID mới, không đánh số lại.
+- Đọc mã nguồn `GoogleAuthorizationRequestResolver` và `GoogleStartController` để xác nhận `intent=reauth` trả `?reauth=cancelled` và không tạo phiên.
+- Script Python kiểm tra mọi bảng trong `Changes.md` có số cột đồng nhất; đường dẫn liên kết tồn tại.
+- Chưa chạy test (chỉ sửa tài liệu).
+
+---
+
+## Mục 29: Sửa biên bản Standup 02 viết trước khi họp thành khung chưa điền kết quả (`SCRUM-87`)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ, phiên bản & nền tảng** | Claude Code CLI (terminal, Linux). Model: Claude Sonnet 5.5 (`claude-sonnet-5-5`) |
+| **Thời gian truy cập cụ thể** | 2026-11-18, khoảng 21:30 – 23:00 (Giờ Việt Nam, UTC+7); giờ là ước lượng theo phiên làm việc |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ Jira liên quan** | `SCRUM-87` — `[Ceremony] Conduct & Document Weekly Scrum Standups 01 & 02 (Part F)` |
+| **Tài liệu / spec liên quan** | `docs/management/reports/sprint-04/sprint-04-report.md` (Mục 2.3, 2.4, Revision History), `tasks/PA4/pa4-guide.md` (SCRUM-87: "do not pre-fill outcomes as facts"), `tasks/PA4/wikicook-pa4-team-assignment.md` (lịch: Code Freeze 18/11 23:59, Standup 02 ngày 19/11 22:00) |
+| **Mục đích sử dụng** | Rà soát Mục 2.3 và 2.4 do mục 27 tạo ra (16/11): biên bản Standup 02 ghi đầy đủ giờ họp, 5/5 người có mặt, lời từng người và quyết định cho một buổi họp chưa diễn ra; nhiều tiến độ được ghi là đã xong nhưng không có trên `main`. Viết lại thành khung chờ họp thật. |
+| **Nhánh Git** | `docs/SCRUM-87-standup-02-template` (tạo từ `origin/main` tại `0831048`) |
+| **Minh chứng (Evidence)** | Commit `173d5ac` trên nhánh trên Chưa push tại thời điểm ghi log; sau đó merge vào `main` qua PR #105 (19/11/2026). |
+
+### Prompt đã sử dụng (tóm lược đã biên tập cho rõ ràng; giữ nguyên ý định, không phải nguyên văn từng câu):
+1. Sau khi nhóm merge thêm một số PR, kiểm tra tiến độ PA4 hiện tại trên `main` và báo cáo ngắn gọn theo từng thành viên.
+2. Liệt kê các SCRUM còn thiếu của PM và những SCRUM cần hoàn thành.
+3. Đồng ý để AI triển khai các việc AI đề xuất: sửa biên bản Standup 02, push nhánh và soạn nội dung PR.
+
+### Nội dung do AI sinh ra:
+1. Phát hiện Mục 2.3 (Standup 02, "19/11/2026, 22:00 – 22:35, 5/5 có mặt") được ghi trước ngày họp (commit ngày 16/11, hôm nay là 18/11), kèm các khẳng định không có trên `main`: C4 Level 2/3 và Deployment Diagram "đã xong", frontend `070` "đã xong", endpoint `POST /api/v1/recipes/{id}/cooksnaps` (không có trong controller), Code Freeze "19/11 23:59" (lịch PA4 ghi 18/11 23:59).
+2. Viết lại Mục 2.3 thành khung: trạng thái "chưa họp", chương trình dự kiến lấy từ mô tả Jira `SCRUM-87`, cột "Bằng chứng trong repo ngày 18/11" (lấy từ `git` trên `origin/main`) và các ô `[to fill]` cho giờ họp thật, người có mặt, lời từng người, quyết định.
+3. Viết lại Mục 2.4: chỉ giữ ACT-01 đến ACT-07 (các buổi đã diễn ra), mỗi dòng có trạng thái ngày 18/11 (ví dụ `SCRUM-78` chưa merge); bỏ ACT-08 đến ACT-10; viết lại Provenance Statement, bỏ câu "peer-reviewed".
+4. Thêm dòng `v0.5` vào Revision History và sửa số phiên bản tiêu đề.
+
+### Phần sinh viên tự làm độc lập, hiệu chỉnh & kiểm chứng (chưa thực hiện tại thời điểm ghi log — cập nhật sau khi làm):
+- Họp Standup 02 thật (19/11, 22:00), rồi điền các ô `[to fill]` bằng giờ, người có mặt và nội dung thực tế; sau đó nâng phiên bản lên `v0.6`.
+- Đối chiếu **Mục 2.2 (Standup 01, 14/11)** với ghi chép buổi họp thật: AI chưa sửa mục này vì không biết thực tế đã nói gì. Một số chi tiết đáng nghi: "Axios interceptors" (dự án dùng `fetch`), "dev-mode mock server `dev:mock`" (lệnh này được tạo sau ngày 14/11), "Cloud OCR Service" là hệ thống ngoài của C4 Level 1.
+- Nhờ Duy review mục này (reviewer của `SCRUM-87`) và Hiển/Dự xác nhận cột bằng chứng của mình.
+- Tự đọc lại diff trước khi merge.
+
+### Kiểm chứng đã thực hiện:
+- `git fetch` rồi so với `origin/main` (`0831048`): danh sách PR đã merge (#84, #87, #88, #89, #90, #91, #93, #94, #95, #96, #97, #99, #100, #101, #103), nhánh `feat/070-reviews-frontend` chưa merge và xung đột với `main` ở `MyAccountPage.tsx` (kiểm bằng `git merge-tree`).
+- `grep` controller của backend: không có endpoint `.../recipes/{id}/cooksnaps`.
+- `git diff --check`: không có lỗi khoảng trắng.
+- Chưa chạy lại test (chỉ sửa tài liệu).
+
+---
+
+## Mục 30: Kiểm tra giao diện SCRUM-76 với backend thật và khắc phục các điểm lệch so với Spec Kit (`SCRUM-76`)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ, phiên bản & nền tảng** | Claude Code CLI (terminal, Linux). Model: Claude Sonnet 5.5 (`claude-sonnet-5-5`) |
+| **Thời gian truy cập cụ thể** | Từ 2026-11-16, khoảng 21:00 đến 2026-11-18, khoảng 22:30 (Giờ Việt Nam, UTC+7); giờ là ước lượng theo phiên làm việc và dấu thời gian các lần chạy kiểm thử |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ Jira liên quan** | `SCRUM-76` — `[Implementation] Frontend Part E (Group 1): 010 + 011 Auth & Dietary Profile UI` |
+| **Tài liệu / spec liên quan** | `specs/010-user-authentication-roles/` và `specs/011-user-profile-dietary/` (`tasks.md`, `contracts/openapi.yaml`), mã nguồn backend `com.wikicook.auth` và `com.wikicook.profile` trên `main` |
+| **Mục đích sử dụng** | Chạy backend thật bằng Docker và kiểm tra các luồng của giao diện (đăng ký, đăng nhập, hồ sơ, hồ sơ ăn uống, quên mật khẩu, xác minh email); đánh giá PR #97 trước khi merge; rà soát các điểm lệch giữa `tasks.md` của Spec Kit và code rồi khắc phục. |
+| **Nhánh Git** | `fix/SCRUM-76-verify-email-once` (sửa lỗi xác minh email); `chore/SCRUM-76-close-gaps` (gỡ định danh dev, thêm test, cập nhật `tasks.md`) |
+| **Minh chứng (Evidence)** | Commit `60d835a` (sửa trang xác minh email, kèm test chạy trong StrictMode); `a2d0dbb` (gỡ `X-User-Id`, `X-Dev-User-Id` và phiên người dùng dev); `33156dd` (test `api.postForm`, spec 011 T014); `85f0437` (tick 41 task của `010` và 21 task của `011`). PR: PR #104 (`60d835a`) và PR #105 (các commit còn lại), merged 19/11/2026. |
+
+### Prompt đã sử dụng (tóm lược ý định, đã biên tập cho rõ ràng):
+1. Kiểm tra xem frontend SCRUM-76 đã chạy được với backend sau khi cập nhật `main` chưa, rồi kiểm lại với backend mới (có API hồ sơ).
+2. Kiểm tra PR "avatarUrl, public profile, Google sign-in, closure token (SCRUM-74/75/76)" đã sẵn sàng merge chưa.
+3. Rà soát các SCRUM của PM, tìm mâu thuẫn logic và khắc phục.
+
+### Nội dung do AI sinh ra:
+1. Dựng backend bằng Docker Compose (tạo `src/backend/.env` cục bộ với khóa ngẫu nhiên, không commit), gọi các endpoint bằng `curl` và chạy các kịch bản Playwright để kiểm tra giao diện thật: đăng ký, đăng nhập, tải lại giữ phiên, sửa hồ sơ kèm ảnh, hồ sơ ăn uống, xung đột phiên bản 409 rồi "Lưu đè", quên mật khẩu rồi đặt lại, xác minh email.
+2. Phát hiện lỗi: dưới StrictMode trang xác minh email gọi `confirm` hai lần nên lần đầu hiện "đã xác minh trước đó"; viết bản sửa và test hồi quy (`60d835a`).
+3. Đánh giá PR #97: gộp thử với `main`, chạy `mvn verify` (1410 test), `vitest` (833 test), lint, build, e2e; đọc mã Google sign-in và closure token.
+4. Khắc phục các điểm lệch Spec Kit: gỡ `X-User-Id`, `X-Dev-User-Id`, `getDevUserId`, `setDevUserId`, `GUEST` theo `tasks.md` T023, T049, T051 (kể cả `ReviewSection` và test của nó); thêm test `api.postForm` (T014); tick các task đã giao trong hai `tasks.md`, để mở các task mà file hoặc hành vi chưa tồn tại.
+
+### Phần sinh viên tự làm độc lập, hiệu chỉnh & kiểm chứng (chưa thực hiện tại thời điểm ghi log — cập nhật sau khi làm):
+- Đọc lại diff và nhờ Hiển (reviewer `SCRUM-76`) duyệt; nhờ Duy xem thay đổi ở `ReviewSection` vì đây là code của `SCRUM-78`.
+- Rà lại danh sách task được tick: AI chỉ tick khi file nêu tên đã tồn tại và bộ test qua, không đọc lại từng yêu cầu của task.
+- Các task còn mở cần quyết định: Content-Security-Policy trong `nginx.conf` (T175), xử lý 401 của trang Meal Planner (T026a, T054a), e2e riêng cho auth (T066, T131, T180, T181), trang đổi mật khẩu và xóa tài khoản của `011` (US3, US4, phụ thuộc backend chưa có).
+- Chạy lại e2e: còn 1 test của `meal-planner.spec.ts` lỗi sẵn trên `main` (route `shopping-list/import`), không thuộc `SCRUM-76`.
+
+### Kiểm chứng đã thực hiện:
+- Backend `mvn verify` trên bản đã gộp PR #97 với `main`: 1410 test, 0 lỗi, 0 thất bại.
+- Frontend sau khi gỡ định danh dev: `vitest` 120 file / 916 test, `eslint` 0 lỗi (2 cảnh báo có sẵn), `tsc -b` và build qua.
+- Trình duyệt thật với backend: 20 request API sau khi đăng nhập, không request nào mang header dev, 10 request mang bearer token.
+- Test hồi quy xác minh email đỏ khi bỏ bản sửa, xanh khi có.
+
+---
+
+## Mục 31: Soạn bản nháp Sprint Review và Retrospective từ tiến độ hiện tại của nhóm (`SCRUM-88`)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ, phiên bản & nền tảng** | Claude Code CLI (terminal, Linux). Model: Claude Sonnet 5.5 (`claude-sonnet-5-5`) |
+| **Thời gian truy cập cụ thể** | 2026-11-19, khoảng 00:00 – 01:00 (Giờ Việt Nam, UTC+7); giờ là ước lượng theo phiên làm việc |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ Jira liên quan** | `SCRUM-88` — `[Ceremony] Sprint 4 Review, Retrospective & Sprint Report`; sửa nhỏ cho `SCRUM-87` và `SCRUM-84` |
+| **Tài liệu / spec liên quan** | `docs/management/reports/sprint-04/sprint-04-report.md` (Mục 2.3, 2.4, 4, 5), `Changes.md`, `use-case-specification.md`, `tasks/PA4/pa4-guide.md` (SCRUM-88: "Add Jira screenshots only after verifying the live board") |
+| **Mục đích sử dụng** | Soạn nháp Mục 4 (Review) và Mục 5 (Retrospective) dựa trên trạng thái thật của 23 task trên `origin/main`; cập nhật các câu đã lỗi thời vì PR #98 (frontend `070`) được merge. |
+| **Nhánh Git** | `docs/SCRUM-88-review-retro-draft` (tách từ `docs/SCRUM-87-standup-02-template`) |
+| **Minh chứng (Evidence)** | Commit `3e813c1` (Mục 4 và 5), `7abb494` (cập nhật Standup 02), `ff02385` (spec và `Changes.md`); PR #105 (merged 19/11/2026). |
+
+### Prompt đã sử dụng (tóm lược ý định, đã biên tập cho rõ ràng):
+1. Soạn bản nháp Sprint Review và Retrospective dựa vào tiến độ hiện tại của các thành viên.
+
+### Nội dung do AI sinh ra:
+1. Đối chiếu 23 task với `origin/main` (PR đã merge, nhánh còn mở, thẻ phát hành, tài liệu kiến trúc) và lập bảng trạng thái, bảng theo từng phần PA4, danh sách demo, danh sách giới hạn đã biết.
+2. Viết ứng viên Glad / Sad / Mad kèm bằng chứng và đề xuất việc cho Sprint 5; ghi rõ đây chỉ là bản nháp, buổi họp chưa diễn ra.
+3. Phát hiện PR #98 đã merge sau khi viết nháp Standup 02 nên cập nhật dòng của Duy, ACT-07, và các câu "frontend 070 chưa merge" trong `Changes.md` và spec.
+
+### Phần sinh viên tự làm độc lập, hiệu chỉnh & kiểm chứng (chưa thực hiện tại thời điểm ghi log — cập nhật sau khi làm):
+- Họp Review/Retro (22/11, 20:00), để cả nhóm giữ, sửa hoặc bỏ từng ứng viên; điền ngày giờ, người có mặt, quyết định.
+- Kiểm bảng Jira thật rồi mới chụp và đặt ảnh vào `docs/assets/jira/sprint-04/`.
+- Kiểm lại trạng thái `main` vào ngày họp; bảng ở Mục 4.2 chỉ đúng tại 19/11/2026, 00:30.
+- Xác nhận với Duy và Chung việc chạy nhóm 2 (`070`) đầu cuối, vì AI chưa kiểm phần này.
+
+### Kiểm chứng đã thực hiện:
+- `git fetch` rồi đối chiếu `origin/main`, danh sách PR đã merge, thẻ (`git tag`: không có), nhánh từ xa.
+- `git diff --check`: không lỗi khoảng trắng.
+- Chưa chạy test (chỉ sửa tài liệu).
+
+---
+
+## Mục 32: Kiểm tra tiến độ PA4 trên GitHub, cập nhật trạng thái Sprint 04 và gộp change list của Duy vào `Changes.md` (`SCRUM-88`, `SCRUM-84`)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ, phiên bản & nền tảng** | Claude Code CLI (terminal, Linux). Model: Claude Opus 5.5 (`claude-opus-5-5`) cho phần lớn phiên, Claude Sonnet 5.5 (`claude-sonnet-5-5`) cho một số bước (theo dữ liệu model ghi trong lịch sử phiên của Claude Code) |
+| **Thời gian truy cập cụ thể** | 2026-11-19, khoảng 20:00 – 21:50 (Giờ Việt Nam, UTC+7); giờ bắt đầu là ước lượng, giờ kết thúc khớp với các commit của mục này |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ Jira liên quan** | `SCRUM-88` (bảng trạng thái Sprint 04), `SCRUM-84` (`Changes.md`, Use-Case Model `v2.0.1`); đầu vào từ `SCRUM-70`, `SCRUM-71` của Nguyễn Đức Duy |
+| **Tài liệu / spec liên quan** | `tasks/PA4/wikicook-pa4-team-assignment.md`, `wikicook-pa4-handoff-prompt.md`, `pa4-guide.md` (ngoài repo); `sprint-04-report.md`, `Changes.md`, `use-case-model.md`, `use-case-specification.md`; hai file change list Duy gửi qua chat (không có trong repo) |
+| **Mục đích sử dụng** | Đọc tài liệu phân công PA4; xem tiến độ trên GitHub và cập nhật bảng trạng thái để nhắc thành viên; rà hai file change list của Duy và gộp vào `Changes.md`; soạn tin nhắn nhắc Chung và Duy (tin nhắn không đưa vào repo). |
+| **Nhánh Git** | `docs/SCRUM-84-88-pa4-status-changes` (tách từ `origin/main` tại `6a78652`) |
+| **Minh chứng (Evidence)** | Commit `8680c50` (model `v2.0.1`), `3d1cc22` (`Changes.md`), `c51c31a` (Sprint 04 report); PR #114. |
+
+### Prompt đã sử dụng (tóm lược ý định, đã biên tập cho rõ ràng):
+1. Đọc các file liên quan đến PA4, gồm các file chia việc trong `tasks/` và trong `WikiCook`.
+2. Xem tiến độ trên GitHub.
+3. Cập nhật bảng trạng thái `sprint-04-report.md`, chỉ ra phần nào các thành viên đã làm xong, phần nào chưa, để nhắc nhóm; các thành viên còn thiếu những SCRUM nào cụ thể.
+4. Xem hai file Duy gửi có cần bổ sung không; bàn trước và hỏi dạng trắc nghiệm để Hưng duyệt.
+5. Soạn tin nhắn cho Chung và Duy; tạo nhánh mới, commit và mở PR.
+
+### Nội dung do AI sinh ra:
+1. Đối chiếu 23 task với `origin/main`, PR #84 – #106 và các review trên GitHub (API công khai); bảng 4.2 thêm cột người review theo kế hoạch và người approve; mục mới 4.2.1 liệt kê việc còn mở theo từng người.
+2. So từng dòng của hai file Duy với `Changes.md` và với hai tài liệu trên `main`; tìm ra 4 chỗ sai trong `Changes.md` và 2 ý đã cũ trong file Duy; viết lại Section A, B theo lựa chọn của Hưng, thêm A.4, B.5 Verification và dòng Performed / Reviewed / Edited dưới mọi tiêu đề.
+3. Cập nhật trạng thái issue 6 của `use-case-model.md` (`v2.0.1`); phát hiện `UC-100-02` (spec Section 13) vẫn tự mô tả bước tính lại điểm, nên issue 6 ghi "resolved, except one point".
+4. Soạn tin nhắn nhắc Chung (`SCRUM-79`, `-85`, `-86`) và Duy (review `Changes.md`, kiểm tra phản hồi TA).
+
+### Phần sinh viên tự làm độc lập, hiệu chỉnh & kiểm chứng:
+- Hưng chọn qua câu hỏi trắc nghiệm: giữ cấu trúc A/B của `Changes.md`, sửa luôn `use-case-model.md`, bổ sung ở mức đầy đủ.
+- Hưng xác nhận: Hiển đã review `SCRUM-70` trước khi Hưng approve PR #99; Hưng approve thay người review cho PR #91, #93, #94, #96, #97, #101, #106 theo thỏa thuận trong nhóm.
+- Chưa thực hiện tại thời điểm ghi log (cập nhật sau khi làm): Duy review `Changes.md` và model `v2.0.1`; Chung xác nhận review Use-Case Specification `v2.0`; quyết định cho `UC-100-02`; điền model và giờ bắt đầu chính xác của mục này; đối chiếu với Jira (AI không truy cập được Jira).
+
+### Kiểm chứng đã thực hiện:
+- `git fetch`; GitHub API: danh sách PR và review của PR #80 – #106; nhánh chưa merge (không có việc Sprint 4 nào nằm ngoài `main`); `git ls-remote --tags` (không có thẻ nào).
+- Từng điểm sửa trong `Changes.md` được đối chiếu với tài liệu: bản PA3 của model (`744df48`) cho mục 1.2, 2.1, 6.2; trạng thái các câu hỏi mở trong spec; tên class trong `src/backend/wikicook-app`.
+- Script kiểm số cột của mọi bảng trong 3 file sửa và trong spec (0 lỗi); mọi tiêu đề của `Changes.md` có dòng ghi người làm.
+- `git diff --check`: chỉ báo hai dấu cách ngắt dòng Markdown ở dòng `Document Version` của model (giữ nguyên như các dòng đầu trang khác).
+- Chưa chạy test, chưa render lại Mermaid (không sơ đồ nào thay đổi).
+
+---
+
+## Mục 33: Review PR #108, #109 và cập nhật `Changes.md`, Sprint 04 report theo trạng thái GitHub ngày 20/11 (`SCRUM-84`, `SCRUM-88`)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ, phiên bản & nền tảng** | Claude Code CLI (terminal, Linux). Model: Claude Opus 5.5 (`claude-opus-5-5`) |
+| **Thời gian truy cập cụ thể** | 2026-11-20, khoảng 12:00 – 13:00 (Giờ Việt Nam, UTC+7); giờ là ước lượng theo phiên làm việc và giờ commit |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ Jira liên quan** | Review `SCRUM-79` (PR #108) và `SCRUM-71` (PR #109); `SCRUM-84` (`Changes.md`, Use-Case Model `v2.0.2`); `SCRUM-88` (bảng trạng thái Sprint 04) |
+| **Tài liệu / spec liên quan** | PR #107 – #113 trên GitHub (lấy qua GitHub API công khai), `docs/test/scrum-79-spec-kit-test-report.md` (PR #108), `use-case-specification.md` (PR #109), `Changes.md`, `use-case-model.md`, `sprint-04-report.md`, `.specify/memory/constitution.md` |
+| **Mục đích sử dụng** | Kiểm tra các PR đang mở, tóm tắt hai PR mình là reviewer và soạn bình luận review; cập nhật `Changes.md` và model cho khớp PR #109; soạn tiêu đề, mô tả PR cho nhánh `docs/SCRUM-84-88-pa4-status-changes`; cập nhật bảng trạng thái Sprint 04 theo GitHub; điền model còn trống của Mục 32. |
+| **Nhánh Git** | `docs/SCRUM-84-88-pa4-status-changes` |
+| **Minh chứng (Evidence)** | Commit `502a30e` (`Changes.md`, model `v2.0.2`) và `59172ef` (Sprint 04 report `v0.8`, AI log); review "Request changes" của Lê Quốc Hưng trên PR #108 và #109 (20/11/2026). PR của nhánh: #114. |
+
+### Prompt đã sử dụng (tóm lược ý định, đã biên tập cho rõ ràng):
+1. Kiểm tra các PR đang mở và nhận xét từng PR; với những PR tôi là reviewer, tóm gọn nội dung để tôi review.
+2. Soạn bình luận review bằng tiếng Anh cho PR #108 và #109 với giọng văn tự nhiên, và sửa `Changes.md` cho khớp với PR #109.
+3. Soạn tiêu đề và mô tả PR cho nhánh `docs/SCRUM-84-88-pa4-status-changes`.
+4. Cập nhật bảng trạng thái Sprint 04 theo GitHub và điền phần còn thiếu của AI log; ghi phần prompt trong AI log cho chỉnh chu.
+
+### Nội dung do AI sinh ra:
+1. Lấy danh sách PR qua GitHub API công khai và đối chiếu nội dung từng PR với code trên `main`:
+   - PR #108: số test frontend (918, 120 file) khớp; backend dùng `mvn test` nên bỏ qua integration test (`mvn verify` ngày 18/11 có 1410 test); số liệu JaCoCo không kèm bằng chứng; storyboard sai endpoint (`/api/v1/me/dietary-profile`), tên bảng (`user_allergens`, `user_excluded_ingredients`, `user_preferred_cuisines`) và tên dị ứng; kết luận "30/30 điểm" khi chưa có video.
+   - PR #109: đúng hướng (`UC-100-02` gọi `UC-070-08` như model) nhưng sai tên `UC-070-08`, thiếu dòng Revision History và làm `Changes.md` tự mâu thuẫn.
+   - PR #110 – #113: nhận xét ngắn (đường dẫn file trong PR #111 đều có thật; cổng, image của PR #112 khớp `docker-compose.yml` và Dockerfile).
+2. Soạn hai bình luận review bằng tiếng Anh cho PR #108 và #109.
+3. Cập nhật `Changes.md` (dòng A.2-19, B.2-26, A.3 issue 6, phần đầu Section B, B.4, Section C, Section D) và Use-Case Model `v2.0.2` cho khớp PR #109.
+4. Soạn tiêu đề, mô tả PR của nhánh.
+5. Cập nhật Sprint 04 report `v0.8`: thêm trạng thái "PR open" cho `SCRUM-79`, `-82`, `-83`; PR #109, #113; mục AI log của Chung đã merge (#107); cập nhật 4.2.1, 4.3, S1, S2.
+6. Điền model của Mục 32 từ dữ liệu model ghi trong lịch sử phiên trên máy (phần lớn Opus 5.5, một số bước Sonnet 5.5).
+
+### Phần sinh viên tự làm độc lập, hiệu chỉnh & kiểm chứng:
+- Tự đăng hai bình luận review lên PR #108 và #109 với trạng thái "Request changes" (20/11/2026).
+- Quyết định nhánh này chỉ merge sau PR #109, và yêu cầu Chung bỏ phần sửa `Changes.md` khỏi PR #109.
+- Còn phải làm: mở PR cho nhánh; ghi biên bản Standup 02 vào Mục 2.3 nếu buổi họp đã diễn ra; kiểm lại bảng 4.2 trước buổi Review ngày 22/11.
+
+### Kiểm chứng đã thực hiện:
+- GitHub API: trạng thái và review của PR #107 – #113; `origin/main` tại `ce7c7a3`.
+- `git merge-tree`: nhánh gộp được với `main`; vẫn xung đột với PR #109 ở `Changes.md` (đã ghi trong mô tả PR).
+- Đối chiếu các khẳng định của PR #108 với code: tên bảng trong `V210__dietary_profiles.sql`, cột trong `V202`, `V501`, ảnh WebP trong `ImageProcessorService`, số lớp `*IT` theo package.
+- Script kiểm số cột của mọi bảng trong `Changes.md` (0 lỗi); `git diff --check` chỉ báo dấu cách ngắt dòng Markdown có chủ đích.
+- Chưa chạy test (chỉ sửa tài liệu).
+
+---
+
+## Mục 34: Ghi biên bản Weekly Scrum Standup 02 và cập nhật tiến độ Sprint 04 sau buổi họp (`SCRUM-87`, `SCRUM-88`)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ, phiên bản & nền tảng** | Claude Code CLI (terminal, Linux). Model: Claude Opus 5.5 (`claude-opus-5-5`) |
+| **Thời gian truy cập cụ thể** | 2026-11-20, khoảng 13:00 – 13:30 (Giờ Việt Nam, UTC+7); giờ là ước lượng theo phiên làm việc và giờ commit |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ Jira liên quan** | `SCRUM-87` — `[Ceremony] Conduct & Document Weekly Scrum Standups 01 & 02 (Part F)`; `SCRUM-88` (bảng trạng thái Sprint 04) |
+| **Tài liệu / spec liên quan** | `docs/management/reports/sprint-04/sprint-04-report.md` (Mục 2.3, 2.4, 4.2, 4.2.1, 4.3), `tasks/PA4/pa4-guide.md` (SCRUM-87: ghi giờ họp, người có mặt và trạng thái thật, không điền trước kết quả) |
+| **Mục đích sử dụng** | Ghi biên bản buổi Standup 02 đã họp ngày 19/11/2026 theo dạng một biên bản thật, dựa trên thông tin buổi họp do PM xác nhận và trạng thái task trên GitHub và Jira; cập nhật bảng hành động và tiến độ Sprint 04. |
+| **Nhánh Git** | `docs/SCRUM-84-88-pa4-status-changes` |
+| **Minh chứng (Evidence)** | Commit `999dc37`, `01cb032`; PR của nhánh: #114. |
+
+### Prompt đã sử dụng (tóm lược ý định, đã biên tập cho rõ ràng):
+1. Hôm qua (19/11) nhóm đã họp Standup 02 và các thành viên đã triển khai công việc trên Jira; dựa vào tiến độ các PR hiện tại, cập nhật lại tiến độ trong các SCRUM của PM.
+2. Thông tin buổi họp do PM xác nhận qua các câu hỏi trắc nghiệm: họp từ 22:36 đến 23:55 trên Google Meet, đủ 5/5 thành viên; nội dung báo cáo của từng người lấy theo tiến độ trên GitHub và Jira; quyết định là các việc và hạn như trên Jira, với ghi chú rằng hạn trên Jira thể hiện mong muốn nộp sớm, thành viên có thể trễ một chút nếu không ảnh hưởng đến nhóm; trạng thái Jira hiện giống GitHub.
+3. Soạn và trình bày chỉnh chu như một bản báo cáo thật.
+
+### Nội dung do AI sinh ra:
+1. Mục 2.3: thông tin buổi họp (giờ, hình thức, người có mặt), mục tiêu, bảng round-robin của 5 thành viên (việc đã xong từ 15/11 đến 19/11, kế hoạch 20/11 – 23/11, vướng mắc và rủi ro) dựa trên PR và commit tính đến giờ họp, và bốn quyết định.
+2. Mục 2.4: thêm ACT-08 – ACT-17 cho các việc đã chốt ở Standup 02; trạng thái mọi dòng theo GitHub lúc 20/11, 13:15; viết lại Provenance Statement.
+3. Mục 4.2, 4.2.1, 4.3: `SCRUM-87` chuyển sang Done (chờ Duy review); số liệu tổng kết; ghi chú về Jira; Revision History `v0.9`.
+
+### Phần sinh viên tự làm độc lập, hiệu chỉnh & kiểm chứng:
+- Tự tổ chức và điều hành buổi Standup 02 (19/11/2026, 22:36 – 23:55, Google Meet, 5/5 thành viên); cung cấp giờ họp, hình thức, danh sách người có mặt, cách ghi nội dung và các quyết định.
+- Quyết định hạn trên Jira chỉ là mục tiêu nộp sớm (hạn chính thức 29/11/2026) và thành viên có thể trễ một chút nếu không ảnh hưởng đến nhóm.
+- Xác nhận trạng thái trên Jira giống GitHub.
+- Còn phải làm: đọc lại biên bản trước khi mở PR; nhờ Duy review `SCRUM-87`.
+
+### Kiểm chứng đã thực hiện:
+- GitHub API: thời điểm tạo và merge của PR #104 – #113 (giờ Việt Nam) để chỉ đưa vào cột "đã xong" những gì có trước giờ họp; PR #108 được ghi là mở lúc 23:17, trong buổi họp; PR #109 – #113 mở sau buổi họp nên chỉ xuất hiện ở bảng 2.4.
+- `origin/main` vẫn ở `ce7c7a3` lúc 13:15 ngày 20/11.
+- Script kiểm số cột của mọi bảng; `git diff --check` chỉ báo dấu cách ngắt dòng Markdown có chủ đích.
+
+---
+
+## Mục 35: Kiểm tra lại các PR đang mở và cập nhật tiến độ Sprint 04 ngày 21/11 (`SCRUM-88`, review `SCRUM-79`, `SCRUM-71`)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ, phiên bản & nền tảng** | Claude Code CLI (terminal, Linux). Model: Claude Opus 5.5 (`claude-opus-5-5`) |
+| **Thời gian truy cập cụ thể** | 2026-11-21, khoảng 15:00 – 16:00 (Giờ Việt Nam, UTC+7); giờ là ước lượng theo phiên làm việc và giờ commit |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ Jira liên quan** | `SCRUM-88` (bảng trạng thái Sprint 04); review `SCRUM-79` (PR #108) và `SCRUM-71` (PR #109); `SCRUM-83` (phát hiện PR #112 chưa lên `main`) |
+| **Tài liệu / spec liên quan** | `docs/management/reports/sprint-04/sprint-04-report.md` (Mục 2.4, 4.2, 4.2.1, 4.3, 5.2, 5.4); `docs/test/scrum-79-spec-kit-test-report.md` (PR #108); `docs/requirements/use-case-specification.md` (PR #109); `docs/ai_log/ai_log_hien.md` (PR #110); `docs/analysis-and-design/architecture.md` |
+| **Mục đích sử dụng** | Kiểm tra các PR đang mở sau khi tác giả cập nhật, xác định PR nào thuộc phần PM review và đã sẵn sàng merge chưa; cập nhật tiến độ Sprint 04 theo GitHub; soạn bình luận review lại và tin nhắn nhắc việc. |
+| **Nhánh Git** | `docs/SCRUM-84-88-pa4-status-changes` |
+| **Minh chứng (Evidence)** | Commit `0f71ef0`; bình luận review trên PR #108, #109 (21/11); PR của nhánh: #114. |
+
+### Prompt đã sử dụng (tóm lược ý định, đã biên tập cho rõ ràng):
+1. Kiểm tra ba PR đang mở: chỉ ra PR nào thuộc phần tôi review và PR đó đã sẵn sàng merge chưa, tiến độ Sprint 04 cần cập nhật ra sao, và tôi còn SCRUM nào chưa hoàn thành.
+2. Thực hiện toàn bộ các đề xuất: cập nhật báo cáo Sprint 04 và AI log, soạn bình luận review lại cho PR #108 và #109 bằng tiếng Anh, soạn tin nhắn cho Dự về PR #112.
+
+### Nội dung do AI sinh ra:
+1. Bảng đối chiếu PR #108 (`SCRUM-79`) và #109 (`SCRUM-71`) với các điểm PM đã yêu cầu ngày 20/11: điểm nào đã sửa, điểm nào còn thiếu, và lỗi mới (endpoint xác minh email và cột `household_size` trong storyboard; link video ghi là đã đưa vào `README.md` nhưng PR chỉ sửa một file; đầu tài liệu spec ghi `2.0` trong khi dòng Revision History mới ghi `v2.1`). PR #110 không thuộc phần PM review.
+2. Phát hiện PR #112 (`SCRUM-83`) được merge vào nhánh của PR #111 sau khi PR #111 đã vào `main`, nên Mục 7 Deployment của `architecture.md` không có trên `main`.
+3. Cập nhật báo cáo `v0.10`: bảng hành động 2.4, bảng 4.2 (`SCRUM-82` Done, `SCRUM-83` chưa lên `main`), 4.2.1, 4.3, mục Sad S1, S2, thêm S5 và hành động A8 về PR xếp chồng.
+4. Bản nháp bình luận review lại PR #108, #109 (tiếng Anh) và tin nhắn cho Dự.
+
+### Phần sinh viên tự làm độc lập, hiệu chỉnh & kiểm chứng:
+- Quyết định thực hiện các đề xuất; đọc lại bình luận review trước khi đăng lên PR #108, #109 và gửi tin nhắn cho Dự.
+- Tự xem video demo của PR #108 ngày 21/11 và đánh giá đạt; đăng bình luận review lại trên PR #108, #109 (sửa lại một bình luận lỡ đăng nhầm từ #108 sang #109).
+- Mở PR #114 cho nhánh; còn phải làm: merge PR #114 sau PR #109.
+
+### Kiểm chứng đã thực hiện:
+- GitHub API: trạng thái, review, commit và file của PR #108 – #113; giờ merge của PR #111 (15:48:52) và #112 (15:49:09, vào nhánh `docs/SCRUM-82-c4-l3-frontend`).
+- `git merge-base --is-ancestor`: commit `fd864e2` của `SCRUM-83` không có trong `origin/main` (`17d255e`); `git merge-tree` cho thấy nhánh `docs/SCRUM-83-deployment` merge vào `main` không xung đột, và nhánh của PM không còn xung đột với PR #109.
+- Đối chiếu storyboard PR #108 với code trên `main`: `VerificationController` (`POST /api/v1/auth/verification/confirm`), migration `V101__users_auth.sql` (cột `household_size`, không có `servings`), số file test frontend (`auth` 12, `profile` 7, `reviews` 11).
+- YouTube oEmbed: video của PR #108 tồn tại (chỉ kiểm được video có thật, chưa xem nội dung).
+- Script kiểm số cột của mọi bảng trong báo cáo.
+
+---
+
+## Mục 36: Rà soát mâu thuẫn trong tài liệu của PM và sửa biên bản Standup 01 (`SCRUM-87`, `SCRUM-88`, `SCRUM-84`)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ, phiên bản & nền tảng** | Claude Code CLI (terminal, Linux). Model: Claude Opus 5.5 (`claude-opus-5-5`) |
+| **Thời gian truy cập cụ thể** | 2026-11-21, khoảng 16:00 – 17:00 (Giờ Việt Nam, UTC+7); giờ là ước lượng theo phiên làm việc và giờ commit |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ Jira liên quan** | `SCRUM-87` (Standup 01), `SCRUM-88` (bảng trạng thái, Known gaps), `SCRUM-84` (`Changes.md`) |
+| **Tài liệu / spec liên quan** | `docs/management/reports/sprint-04/sprint-04-report.md` (Mục 1.2, 2.2, 2.4, 3.1, 4.2 – 4.5, 5); `Changes.md`; `docs/ai_log/ai_log_hung.md`; `src/backend/Dockerfile`, `src/backend/docker-compose.yml`, `ReviewStorageProperties.java` |
+| **Mục đích sử dụng** | Tìm các chỗ mâu thuẫn giữa các phần trong tài liệu thuộc SCRUM của PM và giữa tài liệu với repository; sửa những chỗ đã rõ, hỏi PM những chỗ cần xác nhận. |
+| **Nhánh Git** | `docs/SCRUM-84-88-pa4-status-changes` (PR #114) |
+| **Minh chứng (Evidence)** | Commit `1fc00b1` (báo cáo `v0.11`) và `af8a3c9` (báo cáo `v0.12`); PR #114. |
+
+### Prompt đã sử dụng (tóm lược ý định, đã biên tập cho rõ ràng):
+1. Rà soát báo cáo trong các SCRUM của tôi, chỉ ra chỗ nào mâu thuẫn hoặc cần chỉnh sửa cho đúng; chỗ nào cần tôi xác nhận thì hỏi dưới dạng trắc nghiệm.
+2. Trả lời các câu hỏi: giờ họp và người có mặt của Standup 01 là đúng; ở Standup 01 tôi báo SCRUM-76 chưa bắt đầu code, sẽ bắt đầu 15 – 16/11 và không vướng gì; xóa câu còn để trống về ranh giới C4 Level 1; sửa các câu không khớp repository thành kế hoạch hoặc thực tế đã làm, kèm bằng chứng; sửa câu chữ ngày nộp ở Mục 3.1 cho khớp với phần còn lại.
+
+### Nội dung do AI sinh ra:
+1. Danh sách mâu thuẫn: ghi chú ngày `SCRUM-89` ở Mục 1.2 khác Mục 2.1; model `v2.0.2` thiếu ở `SCRUM-70` và trong bảng tóm tắt của `Changes.md`; trạng thái chưa cập nhật số PR #114, review và video ngày 21/11; các chỗ còn để trống của Standup 01; các câu trong Standup 01 không khớp repository; ngày nộp ở Mục 3.1; các chỗ "điền số PR khi mở" trong AI log.
+2. Phát hiện lỗi: khi chạy bằng Docker Compose, ảnh Cooksnap được ghi vào `/app/uploads/cooksnaps`, thư mục mà user `wikicook` không tạo được và không nằm trên volume; đề xuất đặt `WIKICOOK_REVIEW_STORAGE_ROOTPATH` vào volume `media`. Ghi vào Mục 4.5.
+3. Báo cáo `v0.11` và `v0.12`: các sửa đổi trên; viết lại dòng của Hưng, Chung, Dự, Duy và quyết định 2 của Standup 01 theo bằng chứng; `SCRUM-85` ghi PR #110 đã merge; `Changes.md` thêm `v2.0.2`; AI log điền số PR của mục 28 – 35.
+
+### Phần sinh viên tự làm độc lập, hiệu chỉnh & kiểm chứng:
+- Xác nhận giờ họp, hình thức và người có mặt của Standup 01, nội dung mình đã báo ở buổi họp; chọn cách xử lý cho từng chỗ không khớp repository.
+- Đã được Duy cho phép sửa câu chữ trong phần của Duy (Mục 3.1).
+- Còn phải làm: báo lỗi lưu ảnh Cooksnap cho Chung (`SCRUM-77`) và Dự (`SCRUM-89`); nhờ Duy review lại Mục 2.2.
+
+### Kiểm chứng đã thực hiện:
+- Chạy `mkdir -p /app/uploads/cooksnaps` bằng user `wikicook` trong image `wikicook-app:local`: `Permission denied`; đối chiếu `ReviewStorageProperties` (`rootPath = uploads/cooksnaps/`), `LocalStorageServiceImpl` (lỗi tạo thư mục chỉ được ghi log khi khởi động), `src/backend/Dockerfile` (`WORKDIR /app` của `root`) và `docker-compose.yml` (chỉ có volume `media`). Chưa chạy thử một lần tải ảnh thật trong Docker.
+- `git log` theo tác giả và ngày (10 – 14/11) cho các câu của Standup 01: commit Spec Kit `070` của Chung ngày 11 – 12/11; commit `SCRUM-77` đầu tiên lúc 15/11 01:06; commit C4 Level 1 đầu tiên của Hiển lúc 16/11 12:29 (sau buổi họp), commit backend `010` từ 13/11; compose và `V210` có từ 28 – 29/10; commit đầu tiên của `SCRUM-76` ngày 16/11.
+- GitHub API: PR #110 merge lúc 21/11 16:24 sau khi Chung approve.
+- Script kiểm số cột của mọi bảng; `git merge-base --is-ancestor` để xác định PR chứa các commit trong AI log.
+
+## Mục 37: Đăng review bằng GitHub CLI, chạy `mvn verify` cho PR #108, hoàn tất review `SCRUM-71` và cập nhật tiến độ Sprint 04 (`SCRUM-71`, `SCRUM-79` review, `SCRUM-84`, `SCRUM-88`)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ, phiên bản & nền tảng** | Claude Code CLI (terminal, Linux). Model: Claude Opus 5.5 (`claude-opus-5-5`); GitHub CLI `gh` 2.105.0 đăng nhập bằng tài khoản `@LqHung06` |
+| **Thời gian truy cập cụ thể** | 2026-11-21, khoảng 17:00 – 20:00 (Giờ Việt Nam, UTC+7); giờ là ước lượng theo phiên làm việc, giờ của các review trên GitHub và giờ commit |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ Jira liên quan** | `SCRUM-71` (review và bản ghi review), `SCRUM-79` (review PR #108), `SCRUM-84` (`Changes.md`), `SCRUM-88` (bảng trạng thái) |
+| **Tài liệu / spec liên quan** | PR #108, #109, #115, #116; `docs/requirements/use-case-specification.md`; `Changes.md` (Mục B); `docs/management/reports/sprint-04/sprint-04-report.md` (Mục 4.2 – 4.4) |
+| **Mục đích sử dụng** | Đăng các review đã duyệt lên GitHub; có số liệu kiểm thử và độ phủ thật trên `main` cho báo cáo kiểm thử của Chung; kiểm tra phần ghi nhận review của Chung trên PR #109 so với code; theo yêu cầu của Chung, sửa bản ghi review trong một PR mới; cập nhật trạng thái Sprint 04. |
+| **Nhánh Git** | `docs/SCRUM-71-uc-spec-review-record` (PR #116); `docs/SCRUM-84-88-pa4-status-changes` (PR #114) |
+| **Minh chứng (Evidence)** | Review của `@LqHung06` trên PR #108 và #109 (21/11); bình luận `mvn verify` trên PR #108; commit `262b3e8` (PR #116); commit của mục này (báo cáo `v0.13`, PR #114). |
+
+### Prompt đã sử dụng (tóm lược ý định, đã biên tập cho rõ ràng):
+1. Tìm cách để AI tự đăng bình luận lên GitHub giúp tôi; đăng phần sửa review trên #109 và review trên #108, rồi chạy `mvn verify`; đăng kết quả `mvn verify` lên #108.
+2. Soạn tin nhắn báo lỗi lưu ảnh Cooksnap cho Chung và Dự.
+3. Kiểm tra hiện có PR nào tôi cần review không.
+4. Chung nhờ tôi sửa phần ghi nhận review vì Chung quá nhiều việc: merge PR của Chung và tạo PR mới để Chung review lại phần tôi sửa; nhắn Hiển approve lại thay vì gỡ review của Hiển.
+5. Rà soát còn SCRUM nào của tôi chưa làm; cập nhật vào #114 và push.
+
+### Nội dung do AI sinh ra:
+1. Hướng dẫn cài và đăng nhập GitHub CLI; các lệnh sửa review (đã đăng nhầm sang #109), đăng review "request changes" trên #108, bình luận kết quả `mvn verify` trên #108, approve #109, đẩy nhánh và mở PR #116.
+2. Kết quả `mvn verify` trên `main` (`17d255e`), chạy bằng Docker: 1410 test, BUILD SUCCESS; độ phủ dòng JaCoCo của `auth.service`, `profile.service`, `review.service`.
+3. Đối chiếu bình luận ghi nhận review của Chung trên #109 với code: bốn chi tiết sai (endpoint cập nhật hồ sơ, tên file migration `V501`, độ dài bình luận, giới hạn gửi lại email); phần reauth thuộc Mục 10 chứ không phải Mục 9. Bản thân tài liệu đúng ở cả bốn chỗ.
+4. PR #116: khung "Review record" dưới Revision History, dòng `v2.1.1`, header `2.1.1`; mô tả PR có bảng năm chỗ sửa.
+5. Báo cáo `v0.13`: `SCRUM-71` Done (#109 merge 19:42), `SCRUM-83` PR open (#115), `SCRUM-79` Hiển đã approve, kết quả `mvn verify` ngày 21/11 ở Mục 4.4; `Changes.md` Mục B thêm `v2.1`, `v2.1.1` và dòng B.2 số 27. Tin nhắn cho Chung, Dự (lỗi Cooksnap) và Hiển (approve lại #109).
+
+### Phần sinh viên tự làm độc lập, hiệu chỉnh & kiểm chứng:
+- Tự đăng nhập GitHub CLI bằng tài khoản của mình; đọc và duyệt nội dung từng review, bình luận và mô tả PR trước khi đăng.
+- Chọn cách nhờ Hiển approve lại #109 thay vì gỡ review của Hiển; Hiển approve và merge #109 lúc 19:42.
+- Việc sửa bản ghi review là do Chung nhờ; Chung là người review PR #116 và xác nhận bản ghi đúng với những gì Chung đã kiểm tra.
+- Còn phải làm: chờ Chung sửa #108 rồi approve; chờ Chung review #116, Chung hoặc Duy review #114.
+
+### Kiểm chứng đã thực hiện:
+- `mvn verify` chạy trong image `maven:3.9-eclipse-temurin-21` trên một worktree của `main` (`17d255e`), 21/11 16:45 – 16:54; đọc số liệu từ `jacoco.csv` của `wikicook-app`.
+- Từng chi tiết trong bản ghi review được tra lại trên `main` (`84844a6`): `MyProfileController` (`POST /api/v1/me/profile`, multipart), `V501__community.sql` (`CHECK (rating BETWEEN 1 AND 5)`), `CreateReviewRequest` (bình luận 10 – 2000, mẹo ≤ 500), `UpdateReviewRequest` (≤ 3 ảnh), `EmailRequestLimiter` (`MAX_REQUESTS = 3`, 15 phút), `ReviewRepositoryIT` (T015), sơ đồ Use-Case Model Mục 4.7 và 4.10 có «include» `UC-100-02` → `UC-070-08`.
+- `git merge-tree` cho #114 và #116 với `main` sau khi #109 merge: không xung đột. GitHub API: thời điểm review, approve và merge của #108, #109, #115, #116.
+- Script kiểm số cột của mọi bảng trong báo cáo, `Changes.md` và AI log.
+
+## Mục 38: Theo dõi tiến độ cuối Sprint 4, review PR #117, rà soát mâu thuẫn PA4 và chốt bản nộp cuối (`SCRUM-84`, `SCRUM-86` review, `SCRUM-88`)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ, phiên bản & nền tảng** | Google Antigravity CLI (Linux, Gemini 4), kết hợp `git` và `gh` CLI |
+| **Thời gian truy cập cụ thể** | 2026-11-23 12:53 – 2026-11-25 22:30 (Giờ Việt Nam, UTC+7) |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ Jira liên quan** | `SCRUM-84` (`Changes.md`), `SCRUM-85`/`SCRUM-86` (review PR #117), `SCRUM-88` (Sprint Review, Retrospective & chốt báo cáo PA4) |
+| **Tài liệu / spec liên quan** | PR #117, #118, #119, #120, #121; `docs/management/reports/sprint-04/sprint-04-report.md`; `Changes.md`; `docs/analysis-and-design/architecture.md`; `docs/requirements/use-case-specification.md`; `docs/assets/jira/sprint-04/` |
+| **Mục đích sử dụng** | Đối chiếu tiến độ 23 tasks PA4 và AI-log 5 thành viên trên GitHub; rà soát chi tiết PR #117 trước khi duyệt; kiểm tra mâu thuẫn chéo trên toàn bộ tài liệu nộp PA4 và hoàn thiện bản cuối `v1.0` của `sprint-04-report.md` kèm ảnh Jira 25/11. |
+| **Nhánh Git** | `docs/SCRUM-88-final-pa4-report` |
+| **Minh chứng (Evidence)** | Review của `@LqHung06` trên PR #117 (23/11 và 25/11), merge PR #117 (`1b1206e`), PR #118 (`3e99613`), PR #120 (`f1e881e`), PR #121 (`00539b4`); commit chốt `v1.0` trên nhánh `docs/SCRUM-88-final-pa4-report`. |
+
+### Prompt đã sử dụng (tóm lược):
+1. Đọc các file trong `WikiCook`, `tasks/PA4`, `guide_task/PA4` và các commit liên quan để báo cáo tiến độ hiện tại từng thành viên và từng SCRUM.
+2. Kiểm tra PR mới nhất của Dự và Chung (#117, #118, #119, #120, #121), kiểm tra đủ AI-log 5 thành viên; soạn review comment cho PR #117.
+3. Cập nhật tiến độ mới nhất, nhúng 2 ảnh chụp Jira 25/11 và gỡ các trạng thái Draft/pending cho bản PA4 cuối cùng.
+4. Rà soát lại toàn bộ tài liệu PA4 xem còn mâu thuẫn logic nào không, sửa toàn bộ lỗi phát hiện được, commit và mở PR.
+
+### Nội dung do AI sinh ra:
+1. Bảng đối chiếu tiến độ 23 tasks, kiểm tra đủ AI-log 5 thành viên và phát hiện PR #119 (S3/040/020/060) cần giữ ở Draft ngoài phạm vi PA4 để giữ code parity.
+2. Danh sách 6 điểm lệch code/tài liệu trên PR #117 (Redis/R2/S3, port `5173` vs `3000`, `64` vs `68` use cases, số liệu `mvn verify`/JaCoCo, verdict `PASSED` khi §4–5 còn Draft, phân đoạn mục Duy/Dự) để Chung sửa trong commit `6eb4834`.
+3. Rà soát chéo phát hiện mâu thuẫn giữa `architecture.md` §2–§3 (Part B viết trước khi `011`, `070`, password reset, Google sign-in, `V501`, `media` volume lên `main`) với §4–§7, tiêu đề cũ PA3 trong `use-case-specification.md`, và các dòng trạng thái còn sót trong `sprint-04-report.md` & `Changes.md`.
+4. Bản cập nhật `v1.0` cho `sprint-04-report.md`, `Changes.md`, đồng bộ `architecture.md` §2–§3, header `use-case-specification.md`, và Mục 38 này.
+
+### Phần sinh viên tự làm độc lập, hiệu chỉnh & kiểm chứng:
+- Trực tiếp xác nhận buổi họp Sprint Review & Retrospective qua Google Meet (5/5 thành viên), chính sách hạn Jira là mốc nội bộ dưới hạn nộp 29/11, và trực tiếp kiểm tra lại Moodle ngày 25/11 (vẫn chưa có feedback PA3).
+- Tự chụp và cung cấp 2 ảnh Jira Sprint 4 (25/11, 23/23 `Done`) và xác nhận trung thực việc đánh `Done` trước cho `SCRUM-90` (sẽ đóng gói ngay sau khi PR này merge).
+- Trực tiếp duyệt và merge PR #118, #120, #121, #117 trên GitHub sau khi xác nhận các điểm review đã được sửa.
+
+### Kiểm chứng đã thực hiện:
+- Script Python kiểm tra toàn bộ link tương đối (0 link hỏng) và số cột của mọi bảng Markdown (0 bảng lệch cột) trên 7 tài liệu PA4.
+- Đối chiếu phiên bản thư viện trong `src/backend/pom.xml` / `wikicook-app/pom.xml` (`imageio-webp` `3.15.3`, `org.sejda.imageio:webp-imageio`, `caffeine`) và số lượng file Flyway trong `wikicook-db/src/main/resources/db/migration/` (20 files `V001`–`V501`).

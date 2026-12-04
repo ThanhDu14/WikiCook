@@ -36,6 +36,12 @@ Mỗi thành viên ghi log vào một file riêng; file này là của **Nguyễ
 | 18 | 2026-11-09, 02:06 – 03:16 | Gemini làm frontend tìm kiếm 020 (US1–US4) trên mock MSW, Claude Code kiểm chứng | 020 frontend |
 | 19 | 2026-11-09, 03:00 – 04:02 | Gemini làm frontend 060 (wizard đăng công thức, trang chi tiết) trên mock MSW, Claude Code kiểm chứng | 060 frontend |
 | 20 | 2026-11-09, 04:20 – 04:45 | Backend tìm kiếm 020 và ACT-01 (header API dùng chung) | 020 backend, client API |
+| 21 | 2026-11-09, 04:48 – 11:45 | Claude Code làm backend 060 (wizard đăng công thức, "Công thức của tôi") chạy một mình qua đêm | 060 backend |
+| 22 | 2026-11-10, 22:43 – 23:55 | Gemini Argon làm trang chủ SR-01, đưa backend 020 lên main (PR #81), nạp dữ liệu công thức để chạy thử | 020 frontend, 020 backend |
+| 23 | 2026-11-18, 15:20 – 16:00 | Hoàn thiện frontend Reviews & Cooksnap 070, chạy thử với API thật, mở PR #98 (`SCRUM-78`) | 070 frontend |
+| 24 | 2026-11-18, 15:50 – 16:10 | Hoàn tất Use-Case Model / Specification v2.0, ghi trạng thái feedback PA3 và self-audit, mở PR #99 – #101 (`SCRUM-69`, `SCRUM-70`, `SCRUM-71`) | Use-Case Model, UC Specification, Sprint 04 Report |
+| 25 | 2026-11-18, 16:00 – 17:10 | Gemini 4 Hydrogen cải thiện UX toàn bộ frontend theo 20 nguyên tắc, Claude Code kiểm chứng và quay video so sánh trước/sau (PR #102) | Frontend (tất cả feature) |
+| 26 | 2026-11-20 | Sửa lỗi ảnh Cooksnap bị lệch xuống dưới trong lightbox (070) | 070 frontend |
 
 ---
 
@@ -1299,3 +1305,348 @@ Kết quả mong muốn: danh sách commit, kết quả test/coverage, việc c�
 - `mvn verify` toàn module `wikicook-app`: 155 test pass, mọi rule coverage đạt; `com.wikicook.search.service` dòng 100%, nhánh 92,6%.
 - Frontend: 233 test pass, `npm run lint` sạch, `npm run build` thành công.
 - Khi test thứ tự tên dị ứng fail, đọc lại thì thấy câu truy vấn trả đúng thứ tự tiếng Việt (Đ trước G); lỗi nằm ở kỳ vọng trong test, đã sửa test.
+
+## Mục 21: Claude Code làm backend 060 (wizard đăng công thức, "Công thức của tôi") chạy một mình qua đêm
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-11-09, 04:48 – 11:45 (giờ Việt Nam, UTC+7); commit từ 04:50 đến 11:27 |
+| Người thực hiện | Nguyễn Đức Duy |
+| Tài liệu liên quan | `src/backend/wikicook-app/src/main/java/com/wikicook/recipe/`, test tương ứng, `src/backend/wikicook-db/.../V205__*.sql`, `R__seed_recipe_taxonomy.sql`, `src/backend/docker-compose.yml` (task [BE] trong `specs/060-recipe-editor/tasks.md`; Jira Sprint 4 chưa có mã) |
+| Công cụ AI, phiên bản, nền tảng | Claude Code (Claude Opus 5.5) trong VS Code trên Windows 11, chạy không có người trả lời |
+| Mục đích | Làm backend 060 theo plan và contract đã chốt ở mục 17 để frontend 060 (mục 19) chuyển sang gọi API thật |
+| Nhánh Git | `feat/060-recipe-backend` (tách từ `feat/020-search-backend`), 21 commit `b68f9f3`..`1d135c3`, chưa push |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `d6abcd7c-9360-4aad-9d0e-11ede9fdc183` |
+
+### Prompt đã dùng
+
+Prompt do phiên Claude Code trước soạn, mình dán nguyên văn. Tóm tắt các phần:
+
+```text
+Bối cảnh: đồ án WikiCook, B phụ trách 060. Backend 020 đã xong trên feat/020-search-backend. Làm
+BACKEND 060 (task [BE] trong specs/060-recipe-editor/tasks.md), chạy một mình qua đêm.
+Đọc trước: plan.md, research.md, data-model.md, contracts/openapi.yaml, contracts/integration.md,
+tasks.md, constitution, và code com.wikicook.search để làm theo cách nhóm viết repository và test.
+Cách làm: tạo feat/060-recipe-backend từ feat/020-search-backend; làm lần lượt T001 → T019, T029,
+T033, T035, T036, T039, T042; test trước, thấy FAIL rồi mới code, không xoá hay nới test để cho qua;
+/api/v1/recipes/{id} chỉ nhận số để không đụng /recipes/search, /featured; không sửa migration đã
+merge, chỉ thêm V205 và seed taxonomy; chỉ sửa src/backend/**.
+Quy tắc: commit nhỏ theo task, không ghi tên AI, không push, không PR, không ghi AI log; task kẹt
+sau 3 lần sửa hoặc contract mâu thuẫn thì ghi lại, bỏ qua, làm task sau.
+Kiểm tra: mvn -pl wikicook-app -am verify, JaCoCo ≥ 70% line + branch cho com.wikicook.recipe.service.
+Báo cáo: bảng task → commit, output verify, chỗ contract cần Duy quyết định, bản nháp AI log.
+```
+
+### Nội dung do AI tạo
+
+- Khung package `com.wikicook.recipe`, volume media và giới hạn upload 5 MB (T001, T002); migration V205 `recipes.client_draft_id` và seed taxonomy (T006, T007); entity, enum, repository và `RecipeFixtures` (T008, T009).
+- Phần lõi: đọc số lượng kiểu "1/2", "0,5", "1 1/2" (T010); chỉ nhận link YouTube và TikTok (T011); kiểm tra tài liệu wizard ở mức lưu nháp và mức gửi duyệt (T012); lỗi trả về `ProblemDetail` có mã theo contract (T013).
+- API: `GET /recipes/editor/options` (T014); gợi ý nguyên liệu không dấu, ưu tiên khớp đầu chuỗi (T015); xử lý tên nguyên liệu đề xuất (T016); tạo, tải, lưu nháp như một tài liệu (T017); upload ảnh bìa kiểm tra theo nội dung file (T018); gửi duyệt có lịch sử và giới hạn số nháp, số lần gửi (T019); xung đột phiên bản khi sửa trên hai thiết bị (T029); rút công thức đang chờ duyệt (T033); `GET /recipes/{id}` cho khách, tác giả và công thức import (T035); `GET /me/recipes` có phân trang, lọc trạng thái, đếm số lượng (T036).
+- Cổng coverage 70% cho `recipe.service` (T039) và tăng `max_connections` của DB test dùng chung.
+- Kiểm tra dữ liệu: trên máy chưa có file dữ liệu cào; DB demo `wikicook020-db-1` chỉ có 22 món; DB sạch không có category nên không ai gửi duyệt được.
+- Danh sách chỗ contract cần quyết định, ví dụ: dòng nguyên liệu chưa chọn đơn vị bị từ chối ngay khi lưu nháp vì cột `NOT NULL`; seed chưa có đơn vị "vừa đủ"; lưu nháp với lựa chọn admin đã tắt trả `INACTIVE_OPTION`.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Cách chạy | Cho Claude Code chạy một mình qua đêm, task kẹt thì ghi lại và bỏ qua | Tận dụng thời gian, không dừng cả đêm vì một chỗ |
+| Nhánh | Tách từ `feat/020-search-backend` | 060 cần `SearchViewerPort` và `RecipeSearchIndexFacade` của 020 |
+| Phạm vi | Chỉ `src/backend/**`, không đụng frontend, specs, docs | Frontend 060 do Gemini làm ở worktree riêng |
+| T042 (quickstart trên DB sạch) | Để lại | Docker Desktop tự khởi động lại giữa lúc build image (exit 255) |
+| Chỗ contract mâu thuẫn | Backend chọn tạm, mình quyết sau, không tự sửa `specs/` | Contract là thứ nhóm đã chốt |
+
+### Cách sinh viên kiểm chứng
+
+- `mvn -pl wikicook-app -am verify`: BUILD SUCCESS; coverage `com.wikicook.recipe.service` dòng 98,9%, nhánh 93,0% (ngưỡng 70%).
+- Mỗi task có test viết trước, chạy thấy FAIL rồi mới code; đối chiếu `git log` với danh sách task: 21 commit đúng thứ tự, working tree sạch.
+- Đọc lại các endpoint so với `contracts/openapi.yaml`: `/recipes/{id}` chỉ nhận số nên không chặn `/recipes/search`, `/recipes/featured`.
+- Phần chưa làm (T042, nối frontend với API thật, mở PR) sẽ ghi ở mục sau khi làm.
+
+## Mục 22: Gemini Argon làm trang chủ SR-01 (020), đưa backend 020 lên main (PR #81), nạp dữ liệu công thức để chạy thử
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-11-10, 22:43 – 23:55 (giờ Việt Nam, UTC+7); Gemini Argon chạy 23:15 – 23:31 |
+| Người thực hiện | Nguyễn Đức Duy |
+| Tài liệu liên quan | `src/frontend/src/features/search/pages/HomePage.tsx`, `components/SearchBox.tsx`, `components/QuickFilters.tsx`, `strings.vi.ts`, `src/frontend/src/shared/ui/RecipeCard.tsx`, `src/frontend/src/app/routes.tsx`, `AppLayout.tsx`, `src/frontend/src/test/setup.ts`; `RecipeSearchQueryRepositoryIT.java`, `tools/angingon-scraper/data/` (task T026, T027, T033 trong `specs/020-recipe-search-filter/tasks.md`; nhóm nhờ làm thêm, không có mã Jira Sprint 4) |
+| Công cụ AI, phiên bản, nền tảng | Claude Code (Claude Opus 5.5) trong VS Code: kiểm tra phân công, soạn prompt, sửa CI, review và dọn code, bật server và nạp dữ liệu. Google Antigravity trên Windows 11, model Gemini 4 Argon (Medium), 23:15 – 23:31: merge main, code trang chủ, viết test, commit |
+| Mục đích | Làm trang chủ theo màn hình SR-01 / W-SR01 nối API thật, không đè lên phần việc của thành viên khác trong tuần; đưa backend 020 lên `main` để trang chủ có API gọi |
+| Nhánh Git | `feat/020-060-plan` → PR #81 (merge `main`, commit `45ccb06`); `feat/020-home-page` (từ `feat/020-search-frontend`), commit `2c60dc0`, `a8f0f81`, `0e0895e`, `bf803a7`, `904731f` → PR #82 |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `5b44b34c-6d19-4af5-9967-1bc42f6be719`; cuộc trò chuyện Antigravity chạy prompt trang chủ |
+
+### Prompt đã dùng
+
+Prompt gửi Claude Code (viết lại cho đầy đủ ý):
+
+```text
+Bối cảnh: đồ án WikiCook còn vài tuần, nhóm nhờ mình (B, phụ trách 020 và 060) làm dần giao diện
+trang chủ. Sprint 4 (10/11 – 23/11) mỗi người đang có task riêng.
+Yêu cầu:
+1. Pull main mới nhất về trước khi làm.
+2. Kiểm tra trang chủ thuộc màn hình và spec nào, và trong tuần này có đụng file hay task của ai
+   không (đối chiếu Sprint 04 report, các nhánh và commit mới trên main).
+3. Soạn một prompt cho Gemini 4 Argon làm trọn trong một lượt: dòng đầu ghi rõ model và loại việc;
+   bám màn hình W-SR01-Home / SR01-Home và class wk-/wx-; gọi API thật, không dùng mock trên trình
+   duyệt; chỉ sửa tối thiểu app shell của Dự; chỗ nào contract không có dữ liệu thì ẩn, không làm giả;
+   test trước rồi code; chạy test, lint, build; commit nhỏ, không ghi tên AI, không push.
+4. Backend 020 chưa lên main: merge main vào nhánh, chạy toàn bộ test backend và frontend rồi mở PR;
+   CI đỏ thì tìm nguyên nhân và sửa.
+5. Sau khi Gemini làm xong: tự kiểm tra lại trên repo (không dựa vào báo cáo của Gemini), sửa các lỗi
+   nhỏ, bật backend + frontend với DB có dữ liệu để mình xem bằng mắt.
+6. Nạp 3 file dữ liệu công thức mình vừa tải về (recipes.jsonl, recipes.jsonl.bak,
+   recipes.skipped.txt) vào thư mục tools/angingon-scraper/data như nhóm dặn, rồi import vào DB
+   đang chạy theo các bước của import.sh để trang chủ có dữ liệu thật.
+```
+
+Prompt gửi Gemini 4 Argon do Claude Code soạn, dán nguyên văn vào Antigravity. Tóm tắt:
+
+```text
+MODEL: Gemini Argon 4 — việc CODE frontend trang chủ SR-01, một lượt.
+Git: tạo feat/020-home-page từ feat/020-search-frontend, merge main; giữ app shell và các route của
+main, route / → HomePage, thêm /search; main.tsx không bật MSW trên trình duyệt.
+Đọc: W-SR01-Home, SR01-Home, CSS wikicook-web / soft-editorial, contract openapi.yaml, research R7, R9.
+Trang chủ: lời chào "Chào bạn", ô tìm kiếm, 3 chip nhanh (ẩn chip kcal), thẻ nổi bật từ
+/recipes/featured, mục "Mới đăng" 4 món từ /recipes/search?sort=NEWEST; không render "Được nấu nhiều
+tuần này" và nút lưu; mỗi mục có trạng thái tải / lỗi + thử lại / rỗng; bỏ inline style.
+AppLayout: chỉ cho "Khám phá" trỏ về /. Cấm đụng backend, docs, specs, feature khác.
+Kiểm chứng: npm run test, lint, build. Commit nhỏ, không ghi tên AI, không push. Báo cáo ngắn.
+```
+
+### Nội dung do AI tạo
+
+- Claude Code: xác định trang chủ là SR-01 của chính feature 020 và chỉ ra chỗ có thể đụng việc người khác (app shell Dự vừa merge, `AppLayout` Hưng sẽ sửa ở SCRUM-76); phát hiện backend 020 chưa lên `main` vì PR #78 merge vào `feat/020-060-plan` sau khi nhánh này đã vào `main`; soạn prompt cho Argon.
+- Claude Code: merge `main` vào `feat/020-060-plan`, mở PR #81; tìm ra lỗi CI ở test `dietVegetarianExcludesMeatAndSeafoodKinds` (DB test dùng chung, suite 030 tạo sẵn "Thịt bò" loại `OTHER` nên test dùng lại) và sửa test bằng tên nguyên liệu riêng.
+- Gemini Argon: merge `main`, gỡ conflict ở `routes.tsx`, `App.test.tsx`, `main.tsx`; viết lại `HomePage` theo SR-01, chỉnh `RecipeCard`, `SearchBox`, `QuickFilters`, chuỗi tiếng Việt; thêm `localStorage` in-memory trong `setup.ts` cho Node 26; link "Khám phá" trỏ `/`; test kèm theo.
+- Claude Code: xoá phần MSW trên trình duyệt còn sót (`mocks/browser.ts`, `public/mockServiceWorker.js`, `mocks/handlers/index.ts`, khối `msw` trong `package.json`, README chế độ mock); gộp code tải dữ liệu bị lặp trong `HomePage` (commit `904731f`).
+- Claude Code: build backend 020 trong worktree tạm, chạy backend + frontend nối DB demo `wikicook020-db-1`; copy 3 file dữ liệu vào `tools/angingon-scraper/data/` (thư mục bị git bỏ qua), chạy các bước của `import.sh` với container này (1647 món, 88 món thành nháp vì thiếu khẩu phần), rồi tính `search_vector` cho 1559 món mới vì `import.sql` chưa làm việc này (T041).
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Nơi làm | Làm tiếp nhánh `feat/020-search-frontend` thay vì viết mới | Trang chủ bản nháp đã có từ mục 18 |
+| Dữ liệu | Gọi API thật, bỏ mock trên trình duyệt | Demo phải chạy với backend thật |
+| Chỗ lệch màn hình | Ẩn "Được nấu nhiều tuần này", chip "Dưới 500 kcal", nút lưu; badge chỉ ghi "Nổi bật tuần này"; lời chào "Chào bạn" | Contract 020 không có dữ liệu lượt nấu, lọc calo hoãn (R9), 080 và đăng nhập chưa có; không làm giả dữ liệu |
+| App shell của Dự | Chỉ đổi link "Khám phá" | Không đè lên phần việc của Dự và Hưng |
+| Model | Một lượt Argon, các sửa nhỏ do Claude Code làm | Quota Argon có hạn |
+| Dữ liệu chạy thử | Import vào DB demo đang chạy, không vào DB compose chính; chạy tay lệnh tính `search_vector` | Xem được ngay; T041 (thêm dòng này vào `import.sql`) để làm riêng |
+| PR #81 | Mở PR riêng cho backend 020 trước, trang chủ push sau khi PR này merge | Trang chủ cần API `/recipes/featured`, `/recipes/search` |
+
+### Cách sinh viên kiểm chứng
+
+- Claude Code đọc diff `main...feat/020-home-page`: `AppLayout.tsx` chỉ đổi link "Khám phá", `main.tsx` giống `main`, không sửa file ngoài phạm vi.
+- Frontend sau khi dọn: `npm run test` 63 file, 376 test pass; `npm run lint` không lỗi, không warning; `npm run build` thành công.
+- Backend: `mvn -pl wikicook-app -am verify` BUILD SUCCESS (165 integration test); CI của PR #81 xanh cả backend và frontend sau commit `45ccb06`.
+- Import: `import.sql` báo 1647 dòng trong file, 1647 món được thêm; sau khi tính `search_vector`, DB có 1581 món đã xuất bản và đều có `search_vector`; tìm "pho", "chao thit bo" qua API đều ra kết quả.
+- Chạy thật: backend 020 nối DB demo; `/api/v1/recipes/featured` và `/api/v1/recipes/search?sort=NEWEST` qua proxy của vite đều trả dữ liệu; Claude Code bật backend + frontend tại `http://localhost:5173/`, mình mở xem bằng mắt và đối chiếu với W-SR01 / SR01.
+
+## Mục 23: Hoàn thiện frontend Reviews & Cooksnap 070, chạy thử với API thật, mở PR #98 (SCRUM-78)
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-11-18, 15:20 – 16:00 (giờ Việt Nam, UTC+7); sửa thêm lúc 16:50 |
+| Người thực hiện | Nguyễn Đức Duy |
+| Tài liệu liên quan | `src/frontend/src/features/reviews/` (`ReviewSection.tsx`, `RecipeReviewsPage.tsx`, `strings.vi.ts`, `components/ReviewCard.tsx` + test), `src/frontend/src/app/routes.tsx`, `src/frontend/src/shared/ui/RecipeCard.tsx` + test, `specs/070-review-cooksnap/tasks.md` (T003, T049 – T063, T065, T079) |
+| Công cụ AI, phiên bản, nền tảng | Claude Code (Claude Opus 5.5) trong VS Code, Windows 11; MCP Atlassian (Jira) qua Claude Code |
+| Mục đích | Làm xong phần frontend còn dở của SCRUM-78 (ReviewList, ReviewSection, gắn vào trang công thức), nối với backend 070 của Chung (PR #93) và kiểm tra luồng UI → API → DB thật |
+| Nhánh Git | `feat/070-reviews-frontend` (worktree `WikiCook-s78`), rebase lên `main`; commit `9ac4aac`, `d27f030` → PR #98 |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `f642bf0b-95e4-4463-a16e-7fb56d741a0b` (tiếp nối các commit WIP của phiên 13/11) |
+
+### Prompt đã dùng
+
+Prompt gửi Claude Code (viết lại cho đầy đủ ý):
+
+```text
+Bối cảnh: PA4 Sprint 4, mình (B) phụ trách SCRUM-69, 70, 71, 73, 78. Frontend 070 (SCRUM-78) đang làm
+dở ở worktree WikiCook-s78; backend 070 của Chung (SCRUM-77) đã merge vào main. Jira đã nối MCP với
+Claude Code.
+Yêu cầu:
+1. Pull main mới nhất trước, đọc PA4 guide và Jira để biết trạng thái thật của từng task.
+2. Rebase nhánh feat/070-reviews-frontend lên main; đối chiếu types và API service của frontend với
+   DTO/controller backend thật của Chung, chỗ lệch thì sửa theo code.
+3. Làm nốt ReviewSection theo test đã viết sẵn và màn hình W-RV01 – W-RV06 (class wk-/wx-): tổng quan
+   điểm + lọc sao, danh sách, form viết/sửa, xoá có xác nhận, báo cáo, bình chọn hữu ích, lightbox,
+   mời khách đăng nhập (dùng AuthContext của 010). Gắn vào trang công thức.
+4. Chạy npm test, lint, build; kiểm tra luồng thật với backend + PostgreSQL (đăng ký, xác minh email,
+   đăng nhập JWT, tạo/sửa/xoá review, ảnh Cooksnap, điểm trung bình của món).
+5. Đánh dấu task trong tasks.md, commit không ghi tên AI, mở PR cho reviewer Chung, cập nhật Jira.
+```
+
+### Nội dung do AI tạo
+
+- Phát hiện `main` chưa có trang chi tiết công thức (thuộc 060, còn ở nhánh local) nên đề xuất và làm trang `/recipes/:id` đúng màn hình W-RV01 ("Đánh giá cho …"); tên món trên thẻ công thức (`RecipeCard`) thành link tới trang này.
+- Viết `ReviewSection.tsx` nối toàn bộ component đã có; khách được nhận biết qua `AuthContext` của 010 (fallback dev identity khi test). 83 test của `features/reviews` pass, sửa test cũ "thẻ chưa phải link" của `RecipeCard`.
+- Dựng môi trường chạy thử riêng (Docker project `wikicook-e2e`: PostgreSQL + Mailpit, backend chạy bằng jar vì build image Docker lỗi exit 255), seed món mẫu, viết script Python gọi API thật.
+- Khi quay video (Mục 25) phát hiện lỗi review vừa tạo đã hiện "· đã sửa" do backend ghi `createdAt` / `updatedAt` lệch vài micro giây; sửa so sánh với ngưỡng 1 giây và thêm 2 test (commit `d27f030`).
+- Mở PR #98, chuyển SCRUM-78 sang In Review và ghi comment kết quả trên Jira.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Trang chứa review | Làm trang `/recipes/:id` theo W-RV01 thay vì kéo cả 060 lên main | 060 chưa review, quá lớn để gộp vào SCRUM-78; khi 060 lên main chỉ cần gắn `<ReviewSection>` |
+| Tên món trên trang | Lấy từ thẻ đã bấm (router state), không gọi API mới | Chưa có `GET /recipes/{id}` trên main; không làm giả dữ liệu |
+| Kiểm tra tác giả món | Không truyền `isRecipeAuthor`, để server trả 403 | Server đã chặn tự đánh giá; frontend chưa có dữ liệu tác giả |
+| Môi trường chạy thử | DB riêng `wikicook-e2e`, không đụng DB chính và DB demo 020 | Không làm hỏng dữ liệu của nhóm |
+
+### Cách sinh viên kiểm chứng
+
+- `npm test`: 119 file, 903 test pass (sau sửa "đã sửa": 905); `npm run lint` 0 lỗi; `npm run build` thành công.
+- Gọi API thật qua script (JWT thật sau khi đăng ký và xác minh email qua Mailpit): tạo review 201, tạo trùng 409 `review-already-exists`, nhận xét quá ngắn 400, khách xem danh sách và điểm tổng, sửa kèm ảnh Cooksnap (ảnh trả về dạng WebP), lọc "Chỉ có Cooksnap", tự báo cáo 403, tự bình chọn 403, xoá 204, điểm trung bình về 0; `recipes.rating_avg` / `review_count` trong DB cập nhật đúng.
+- Xem bằng mắt qua video quay bằng Playwright (Mục 25): luồng khách → mời đăng nhập → đăng nhập → viết đánh giá → badge "Mới" → bình chọn hữu ích chạy đúng.
+
+## Mục 24: Hoàn tất Use-Case Model / Specification v2.0, ghi trạng thái feedback PA3 và self-audit, mở PR #99 – #101 (SCRUM-69, SCRUM-70, SCRUM-71)
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-11-18, 15:50 – 16:10 (giờ Việt Nam, UTC+7); tiếp nối bản nháp làm ngày 13/11 |
+| Người thực hiện | Nguyễn Đức Duy |
+| Tài liệu liên quan | `docs/requirements/use-case-model.md` v2.0, `docs/requirements/use-case-specification.md` v2.0, `docs/management/reports/sprint-04/sprint-04-report.md` (Section 3); danh sách thay đổi cho `Changes.md`: `changes-scrum70.md`, `changes-scrum71.md` (giao cho Hưng, SCRUM-84) |
+| Công cụ AI, phiên bản, nền tảng | Claude Code (Claude Opus 5.5) trong VS Code, Windows 11; một subagent Claude Code viết phần còn lại của SCRUM-71; MCP Atlassian (Jira) |
+| Mục đích | Hoàn tất Part A của PA4: tài liệu use case v2.0 khớp spec và code thật của 010, 011, 070; ghi trung thực trạng thái feedback PA3 |
+| Nhánh Git | `docs/scrum-70-use-case-model-v2` → PR #99; `docs/scrum-71-uc-spec-v2` (commit `1cef757`, `a3bb24d`, `e1a7c3e`, `3faab16`) → PR #101; `docs/scrum-69-feedback-audit` → PR #100 |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `f642bf0b-95e4-4463-a16e-7fb56d741a0b`; phiên ngày 13/11 cho bản nháp SCRUM-70/71 |
+
+### Prompt đã dùng
+
+Prompt gửi Claude Code (viết lại cho đầy đủ ý):
+
+```text
+Bối cảnh: PA4 Part A (5 điểm) gồm Use-Case Model và Use-Case Specification bản sửa, kèm Changes.md
+do Hưng tổng hợp. Chưa nhận được feedback PA3 của TA. Bản nháp SCRUM-70 (xong) và SCRUM-71 (dở, tới
+UC-011-03) đang ở hai worktree từ ngày 13/11.
+Yêu cầu:
+1. SCRUM-71: làm nốt 011 (UC-011-03 – 05), thêm UC-010-05 Sign Out, UC-011-06 View Public Profile,
+   UC-070-07 Mark Review as Helpful, UC-070-08 Update Recipe Rating Summary; viết lại 070 theo spec,
+   contract và controller thật của Chung. Chỗ spec và code lệch nhau thì ghi vào open questions, không
+   khẳng định hành vi chưa có trong code. Giữ mẫu UC, tiếng Anh, dòng Performed/Reviewed/Edited by,
+   Revision History v2.0; viết danh sách thay đổi cho Changes.md.
+2. SCRUM-70: rebase lên main, mở PR.
+3. SCRUM-69: ghi vào Sprint 04 report trạng thái feedback PA3 (không bịa feedback) và checklist
+   self-audit, chỉ rõ việc chuyển cho SCRUM-70, 71, 84.
+4. Mở PR với đúng reviewer theo PA4 guide, cập nhật Jira (In Review + comment link PR).
+```
+
+### Nội dung do AI tạo
+
+- Subagent Claude Code viết phần còn lại của `use-case-specification.md` v2.0: 011, UC-010-05, UC-011-06, viết lại UC-070-01 – 06 theo code, thêm UC-070-07 / 08, cập nhật bảng truy vết, Revision History; ghi 13 điểm lệch spec – code thành `[OQ-011-09]`, `[OQ-070-07]` – `[OQ-070-18]` (ví dụ: món chưa xuất bản trả 404 thay vì 422, rate limit đếm trong bộ nhớ, chưa kiểm tra email đã xác minh khi viết review); viết `changes-scrum71.md`.
+- Claude Code viết Section 3 của Sprint 04 report: bảng trạng thái feedback, checklist self-audit 9 mục, phần chuyển giao.
+- Rebase, mở PR #99, #100, #101; chuyển SCRUM-70, 71 sang In Review, SCRUM-73 sang Done (Chung đã approve và merge PR #88), comment link PR trên Jira.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Feedback PA3 | Ghi "không nhận được, ngày kiểm tra 12/11, sẽ kiểm tra lại trước 23/11"; bỏ câu "đã xác nhận lại 18/11" Claude Code viết lúc đầu | Mình chưa kiểm tra lại Moodle ngày 18/11, không ghi điều chưa xảy ra |
+| Chỗ spec lệch code | Ghi thành open question, không sửa spec 070 | Spec là của nhóm và Chung; tài liệu use case chỉ mô tả cái đã có |
+| `Changes.md` | Không tự viết, chỉ giao danh sách thay đổi cho Hưng | Đó là SCRUM-84 của Hưng |
+| Reviewer | Theo PA4 guide: Hiển (70), Chung (71), Hưng (69) | Mỗi task một người review khác người làm |
+
+### Cách sinh viên kiểm chứng
+
+- Use-Case Model: 13 sơ đồ Mermaid render không lỗi bằng `@mermaid-js/mermaid-cli`; 64 ID cũ trùng khớp với bản specification.
+- Use-Case Specification: 68 use case (`grep "^### UC-"`), các bảng ở mục 9, 10, 12 đủ cột; điểm lệch spec – code đã được Claude Code đối chiếu với kết quả gọi API thật ở Mục 23 (409, 403, 404).
+- Đọc lại Section 3 của report trước khi push.
+
+## Mục 25: Gemini 4 Hydrogen cải thiện UX toàn bộ frontend theo 20 nguyên tắc, Claude Code kiểm chứng và quay video so sánh trước/sau (PR #102)
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-11-18, 16:00 – 17:10 (giờ Việt Nam, UTC+7); Gemini 4 Hydrogen chạy khoảng 16:00 – 16:40, bị ngắt một lần do máy tắt |
+| Người thực hiện | Nguyễn Đức Duy |
+| Tài liệu liên quan | `src/frontend/src/styles/motion.css`, `tokens.css`, `app/AppLayout.tsx` và 57 file trong `src/frontend/src/features/*` (search, reviews, meal-planner, ai-planner, shopping-list, cooking-mode, auth, profile); video `D:\HK1-26-27\SE\ux-video\wikicook-ux-so-sanh.mp4` |
+| Công cụ AI, phiên bản, nền tảng | Gemini 4 Hydrogen (High) qua Antigravity CLI `agy` 1.5.11, gọi từ Claude Code; Claude Code (Claude Opus 5.5) trong VS Code soạn prompt, review code, chạy test, quay và dựng video bằng Playwright + ffmpeg |
+| Mục đích | Cải thiện UX toàn bộ đồ án theo 20 nguyên tắc (12 nguyên tắc hoạt hình + 8 luật UX: Fitts, Hick, Miller, Doherty, Postel, Jakob, Frequency of use, Bigger hit areas) mà không đổi logic; có video trước/sau gửi nhóm |
+| Nhánh Git | `feat/ux-20-principles` (worktree `WikiCook-ux`, từ `feat/070-reviews-frontend`), 10 commit `608e7d0` … `3e9fdda` + cherry-pick `d27f030` → PR #102 (stacked trên #98) |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `f642bf0b-95e4-4463-a16e-7fb56d741a0b`; output của `agy` lưu ở `hydrogen-ux-report.txt`, `hydrogen-ux-report2.txt` |
+
+### Prompt đã dùng
+
+Prompt gửi Claude Code (viết lại cho đầy đủ ý):
+
+```text
+Bối cảnh: mình muốn cải thiện UX đồ án theo 20 nguyên tắc trong ảnh (Squash & stretch, Anticipation,
+Staging, Pose to pose, Follow through, Slow in & out, Arcs, Secondary action, Snappy timing,
+Exaggerated feedback, Solid drawing, Appeal, Fitts, Bigger hit areas, Hick, Miller, Doherty, Postel,
+Jakob, Frequency of use). Mình dùng Gemini qua lệnh agy.
+Yêu cầu:
+1. Đánh giá nguyên tắc nào hợp với web, nguyên tắc nào nên bỏ.
+2. Sau khi xong các SCRUM, nhờ Gemini 4 Hydrogen làm cho toàn bộ frontend, trong worktree riêng:
+   bám màn hình đồ án và class wk-/wx-, chuyển động gom vào một file CSS, tắt khi
+   prefers-reduced-motion, không thêm thư viện, không đổi API/hooks/types/route, giữ accessibility,
+   chạy test/lint/build sau mỗi feature, commit theo feature, không push, cuối cùng báo cáo bảng
+   nguyên tắc → thay đổi → file.
+3. Tự kiểm tra lại code Gemini viết, không tin báo cáo của Gemini.
+4. Quay video trước khi thay đổi và sau khi thay đổi, ghép thành video so sánh chỉ về UX, làm chuyên
+   nghiệp; tự xem lại và chấm điểm, chỉ dừng khi đạt từ 8/10.
+```
+
+Prompt gửi Gemini 4 Hydrogen do Claude Code soạn (dòng đầu: `[MODEL: Gemini 4 Hydrogen] [TASK: CODE — UX polish of the whole WikiCook frontend, NO logic/API changes]`), tóm tắt: áp dụng 20 nguyên tắc dưới dạng micro-interaction CSS 120 – 300 ms và luật UX; phạm vi `src/frontend/src/features/*`, `app`, `shared/ui`; 6 quy tắc bắt buộc như yêu cầu 2 ở trên; báo cáo cuối gồm bảng, nguyên tắc bỏ qua, kết quả test/lint/build, chỗ lệch màn hình. Lần chạy lại: "Continue the same task from where you stopped …".
+
+### Nội dung do AI tạo
+
+- Gemini 4 Hydrogen: `motion.css` (keyframe hộp thoại/sheet/drawer/toast, nhún khi bấm nút/chip, nhấc thẻ khi hover, sao phóng khi hover, tắt khi reduced-motion), token chuyển động, skip link; theo từng feature: skeleton khi tải, spinner trong nút gửi, vùng bấm ≥ 44 px, Esc/focus quay về nút gốc, xoá lỗi khi sửa ô, chia nhóm form. Bỏ qua 2 nguyên tắc: Pose to pose, Moving in arcs.
+- Claude Code: soạn prompt; khi `agy` headless bị chặn quyền chạy lệnh thì cho chạy tiếp với danh sách lệnh được phép hẹp (npm test/lint/build, git add/commit/status/diff/log) thay vì cờ bỏ qua mọi quyền.
+- Claude Code: viết script Playwright quay cùng một kịch bản trên hai bản (con trỏ chuột hiển thị, mốc đồng bộ màu), script ffmpeg ghép video A/B 1920×1080 có tiêu đề, nhãn TRƯỚC/SAU, chú thích nguyên tắc; tự chấm qua 8 phiên bản (6 → 7 → 7,5 → 8 → 8,5/10), sửa: giao diện quá nhỏ, menu xuống dòng ở 1024 px, chú thích tràn và sai sự thật, video lệch thời gian, khung trắng khi tải trang, tìm kiếm ra 0 kết quả.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Cách gọi Gemini | Không dùng `--dangerously-skip-permissions`; cấp danh sách lệnh hẹp | Không để AI chạy lệnh tuỳ ý trên máy |
+| Phạm vi | Chỉ CSS và giao diện, không đổi logic; làm trên nhánh riêng, PR riêng | Giảm rủi ro xung đột với PR của các thành viên khác |
+| Chú thích video | Bỏ cảnh Lightbox, Tài khoản, Đi chợ; chỉ ghi thay đổi có thật trong code | Lightbox không có hiệu ứng mới; hai cảnh kia không thấy khác biệt trên desktop |
+| Video | So sánh A/B theo từng cảnh thay vì hai khung cạnh nhau | Hai khung cạnh nhau quá nhỏ, không thấy được hiệu ứng |
+
+### Cách sinh viên kiểm chứng
+
+- Claude Code tự chạy lại trên nhánh UX (không dựa vào báo cáo của Gemini): `npm test` 119 file, 905 test pass; `npm run lint` 0 lỗi (2 warning có từ trước); `npm run build` thành công.
+- Đọc diff: không file nào trong `api/`, `hooks/`, `services/`, `lib/`, `types.ts`, `routes.tsx` hay test bị sửa; các thuộc tính `aria-label`, `onClick` bị xoá trong diff đều còn nguyên sau khi viết lại nút.
+- Đối chiếu chú thích video với `motion.css` (sao `scale(1.1)` khi hover, chip `scale(0.95)` khi bấm, thẻ `translateY(-2px)`, hộp thoại `wk-pop-in`), bỏ chú thích không đúng.
+- Xem video so sánh: trích khung đầu và giữa của từng clip để kiểm tra đồng bộ và nội dung.
+
+## Mục 26: Sửa lỗi ảnh Cooksnap bị lệch xuống dưới trong lightbox (070)
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-11-20 (giờ Việt Nam, UTC+7) |
+| Người thực hiện | Nguyễn Đức Duy |
+| Tài liệu liên quan | `src/frontend/src/features/reviews/components/CooksnapLightbox.tsx`, màn hình `W-RV03-Lightbox` |
+| Công cụ AI, phiên bản, nền tảng | Claude Code (Claude Opus 5.5) trong VS Code |
+| Mục đích | Nhóm báo: bấm vào ảnh Cooksnap thì ảnh trong lightbox bị lệch xuống dưới. Tìm nguyên nhân và sửa |
+| Nhánh Git | `fix/070-cooksnap-lightbox-layout` (từ `origin/main`) |
+
+### Prompt đã dùng
+
+Prompt gửi Claude Code (viết lại cho đầy đủ ý):
+
+```text
+Bối cảnh: tính năng 070 Reviews & Cooksnap đã merge vào main (PR #98). Nhóm báo lỗi: trên web, bấm vào
+ảnh Cooksnap ở bài đánh giá thì lightbox mở ra nhưng ảnh bị lệch xuống dưới.
+Yêu cầu:
+1. Giải thích Cooksnap là gì và luồng mở ảnh trong lightbox.
+2. Tìm nguyên nhân lỗi trong code trên origin/main, tái hiện được trước khi kết luận.
+3. Sửa với thay đổi nhỏ nhất, không đổi logic hay giao diện của màn W-RV03.
+4. Tự kiểm tra lại trên app thật ở nhiều kích thước màn hình, so sánh trước và sau khi sửa, chạy
+   test của reviews; thấy ổn thì ghi AI log, commit và push.
+```
+
+### Nội dung do AI tạo
+
+- Nguyên nhân: ảnh dùng `maxHeight: min(640px, 100%)` nhưng khung chứa nằm trong hàng grid cao `auto`, nên `100%` không tính được; ảnh luôn cao 640 px, tràn xuống dưới và đè dải thumbnail.
+- Cách sửa: thêm `gridTemplateRows: 'minmax(0, 1fr)'` cho 2 khung chứa ảnh để hàng có chiều cao xác định.
+- Script Playwright giả lập API review, đo vị trí ảnh ở 4 kích thước màn hình với ảnh dọc và ảnh ngang.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Cách sửa | Chỉ sửa style grid, không dùng chiều cao trừ cứng theo `vh` | Dải thumbnail đổi chiều cao khi xuống dòng trên màn nhỏ |
+| Nhánh | Tạo nhánh fix riêng từ `origin/main` | Tách khỏi các PR đang mở |
+
+### Cách sinh viên kiểm chứng
+
+- Đo trên app thật trước và sau khi sửa: ở 1366×768, ảnh dọc trước nằm ở 531–1171 (tràn khỏi màn cao 768), sau nằm ở 84–656, vừa giữa thanh trên và dải thumbnail; 1280×650 và 1920×1080 cũng hết lỗi; điện thoại 390×844 không đổi.
+- Xem ảnh chụp màn hình lightbox sau khi sửa.
+- `npx vitest run src/features/reviews`: 11 file, 85 test pass.

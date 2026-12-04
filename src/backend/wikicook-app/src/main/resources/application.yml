@@ -18,23 +18,33 @@ spring:
       ddl-auto: validate
   flyway:
     locations: classpath:db/migration
+    # V102-V104 (spec 010) are lower than V403 that already ran (research R11)
+    out-of-order: true
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
   mvc:
     problemdetails:
       enabled: true
-  # Cover photos are at most 5 MB (060 FR-014); the request may carry a little more than the file.
+  # Uploads: avatars (spec 011 R7) and recipe covers (060 FR-014) are at most 5 MB; the request may carry a little more.
+  # resolve-lazily: the size error is raised inside the handler, so each module's advice answers it
+  # (AVATAR_TOO_LARGE, FILE_TOO_LARGE).
   servlet:
     multipart:
       max-file-size: 5MB
       max-request-size: 6MB
-      # Parse uploads inside the controller call, so a too-large file reaches RecipeExceptionHandler (FILE_TOO_LARGE).
       resolve-lazily: true
   # "servings": 2.5 is a 400, not silently 2 (030 edge case servings).
   jackson:
     deserialization:
       accept-float-as-int: false
 
+# Correct client IP behind nginx (sign-in throttle, audit ip_address).
 # Read the rest of a refused upload (up to 10 MB) so the client gets the 413 instead of a reset connection.
 server:
+  forward-headers-strategy: native
   tomcat:
     max-swallow-size: 10MB
 
@@ -43,6 +53,10 @@ management:
     web:
       exposure:
         include: health,info
+  health:
+    # An unreachable SMTP server must not turn /actuator/health DOWN (research R8)
+    mail:
+      enabled: false
 
 wikicook:
   # Defaults live in AiProperties (wikicook-ai); every key can be overridden by its WIKICOOK_AI_* variable.
@@ -66,6 +80,34 @@ wikicook:
   # Uploaded recipe images (060 research R7); docker-compose mounts the "media" volume here.
   media:
     dir: ${WIKICOOK_MEDIA_DIR:${java.io.tmpdir}/wikicook-media}
+  # Spec 010 (com.wikicook.auth). Secrets come only from the environment.
+  # No spring.security.oauth2.client.registration here: Spring Boot rejects an empty client-id at startup,
+  # so the Google registration is built in code when the id is set. No issuer-uri either (research R7, NFR-005).
+  auth:
+    jwt-secret: ${WIKICOOK_JWT_SECRET:}
+    email-hash-key: ${WIKICOOK_EMAIL_HASH_KEY:}
+    public-base-url: ${WIKICOOK_PUBLIC_BASE_URL:http://localhost:3000}
+    cookie-secure: ${WIKICOOK_AUTH_COOKIE_SECURE:true}
+    bcrypt-strength: 12
+    access-token-ttl: 15m
+    mail-from: ${WIKICOOK_MAIL_FROM:no-reply@wikicook.local}
+    # Compose passes an unset variable as an empty string; AuthProperties.appealContact() falls back to mail-from.
+    appeal-contact: ${WIKICOOK_APPEAL_CONTACT:}
+    sign-in:
+      ip-limit: ${WIKICOOK_AUTH_SIGN_IN_IP_LIMIT:100}
+    jobs:
+      enabled: true
+    google:
+      client-id: ${WIKICOOK_GOOGLE_CLIENT_ID:}
+      client-secret: ${WIKICOOK_GOOGLE_CLIENT_SECRET:}
+    # First Administrator: created at startup only when both are set and no active Administrator exists (spec 010).
+    bootstrap-admin:
+      email: ${WIKICOOK_BOOTSTRAP_ADMIN_EMAIL:}
+      password: ${WIKICOOK_BOOTSTRAP_ADMIN_PASSWORD:}
+  # Spec 011 (com.wikicook.profile): where avatars are stored, and writes per hour per kind (NFR-008).
+  profile:
+    media-dir: ${WIKICOOK_MEDIA_DIR:./.media}
+    write-limit-per-hour: 20
   # Dev stand-ins for 010/011 (com.wikicook.devstub); never enable in production.
   dev-stubs:
     enabled: ${WIKICOOK_DEV_STUBS_ENABLED:false}

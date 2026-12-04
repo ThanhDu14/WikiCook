@@ -1,40 +1,152 @@
-import { NavLink, Outlet, useMatches } from 'react-router-dom';
+import type { ReactNode } from 'react';
+import { NavLink, Outlet } from 'react-router-dom';
+import { AccountMenu } from '@/features/auth/components/AccountMenu';
+import { EmailVerificationBanner } from '@/features/auth/components/EmailVerificationBanner';
+import { SessionExpiredDialog } from '@/features/auth/components/SessionExpiredDialog';
+import { strings as authStrings } from '@/features/auth/strings.vi';
+import { useAuth } from '@/features/auth/useAuth';
 import { HealthBadge } from './HealthBadge';
+import { BagIcon, BellIcon, BookmarkIcon, CalendarIcon, CompassIcon, PenIcon, SearchIcon, UserIcon } from './navIcons';
 
-/** Routes with `handle: { wide: true }` (the week planner) use the screen width instead of the reading column. */
-function useWide() {
-  return useMatches().some((match) => (match.handle as { wide?: boolean } | undefined)?.wide);
+type Icon = (props: { size?: 24 }) => ReactNode;
+
+/** The main destinations of the screens; those without `to` belong to modules that are not built yet. */
+const MAIN: { label: string; icon: Icon; to?: string }[] = [
+  { label: 'Khám phá', icon: CompassIcon, to: '/' },
+  { label: 'Thực đơn', icon: CalendarIcon, to: '/meal-planner' },
+  { label: 'Đi chợ', icon: BagIcon, to: '/shopping-list' },
+  { label: 'Đã lưu', icon: BookmarkIcon },
+];
+
+const SOON = 'Sắp có';
+
+/** `.wk-bottomnav a` of the design, for the tabs that are not links yet. */
+const SOON_TAB = {
+  display: 'grid',
+  justifyItems: 'center',
+  gap: 2,
+  minHeight: 56,
+  paddingTop: 'var(--space-2)',
+  color: 'var(--color-ink-muted)',
+  font: 'var(--text-caption)',
+  cursor: 'default',
+} as const;
+
+function Logo({ small }: { small?: boolean }) {
+  return (
+    <NavLink to="/" className="wk-logo" aria-label="WikiCook" style={small ? { fontSize: 20 } : undefined}>
+      Wiki<span>Cook</span>
+    </NavLink>
+  );
+}
+
+/** Desktop header of W-MP01: logo, main links, search, "Viết công thức", notifications and account. */
+function Header() {
+  return (
+    <header className="wx-nav">
+      <div className="wx-wrap wx-nav__in">
+        <Logo />
+        <nav className="wx-nav__links" aria-label="Điều hướng chính">
+          {MAIN.map(({ label, icon: ItemIcon, to }) =>
+            to ? (
+              <NavLink key={label} to={to} end={to === '/'} className="wk-navlink">
+                <ItemIcon />
+                {label}
+              </NavLink>
+            ) : (
+              <span key={label} className="wk-navlink cursor-default" aria-disabled="true" title={SOON}>
+                <ItemIcon />
+                {label}
+              </span>
+            ),
+          )}
+        </nav>
+        <div className="wk-search wx-nav__search max-[900px]:!hidden">
+          <SearchIcon />
+          <input className="wk-input" placeholder="Tìm món, nguyên liệu…" aria-label="Tìm kiếm" title={SOON} disabled />
+        </div>
+        <div className="wx-nav__end ml-auto min-[901px]:ml-0">
+          <span className="wk-btn wk-btn--secondary wk-btn--sm cursor-default max-[900px]:!hidden" aria-disabled="true" title={SOON}>
+            <PenIcon />
+            Viết công thức
+          </span>
+          <button className="wk-icon-btn wk-icon-btn--plain" type="button" aria-label="Thông báo" title={SOON} disabled>
+            <BellIcon />
+          </button>
+          <AccountMenu />
+        </div>
+      </div>
+    </header>
+  );
+}
+
+/** Footer of the desktop screens (W-MP01); the backend status stays visible for the FE ↔ BE wiring. */
+function Footer() {
+  return (
+    <footer className="wx-foot max-[900px]:hidden">
+      <div className="wx-wrap wx-foot__in">
+        <Logo small />
+        <span>Công thức nấu ăn do cộng đồng biên soạn</span>
+        <nav aria-label="Liên kết chân trang">
+          {['Giới thiệu', 'Quy tắc cộng đồng', 'Điều khoản', 'Quyền riêng tư'].map((label) => (
+            <span key={label} title={SOON}>
+              {label}
+            </span>
+          ))}
+        </nav>
+        <HealthBadge />
+      </div>
+    </footer>
+  );
+}
+
+/** Bottom navigation of the mobile screens (MP01), under 900px where the header links are hidden. */
+function BottomNav() {
+  const { account } = useAuth();
+  // the last tab is the account: "Tôi" when signed in, "Đăng nhập" for a guest
+  const MOBILE: typeof MAIN = [
+    ...MAIN,
+    account
+      ? { label: authStrings.nav.me, icon: UserIcon, to: '/profile' }
+      : { label: authStrings.nav.signIn, icon: UserIcon, to: '/login' },
+  ];
+  return (
+    <nav className="wk-bottomnav fixed inset-x-0 bottom-0 z-40 min-[901px]:!hidden" aria-label="Điều hướng chính">
+      {MOBILE.map(({ label, icon: ItemIcon, to }) =>
+        to ? (
+          <NavLink key={label} to={to} end={to === '/'}>
+            <ItemIcon size={24} />
+            {label}
+          </NavLink>
+        ) : (
+          <span key={label} style={SOON_TAB} aria-disabled="true" title={SOON}>
+            <ItemIcon size={24} />
+            {label}
+          </span>
+        ),
+      )}
+    </nav>
+  );
 }
 
 export function AppLayout() {
-  const wide = useWide();
   return (
-    <div className="min-h-screen bg-bg text-ink">
-      <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex max-w-content items-center justify-between gap-ds-4 px-ds-4 py-ds-3">
-          <NavLink to="/" className="font-display text-2xl font-semibold text-primary">
-            WikiCook
-          </NavLink>
-          <nav aria-label="Chính" className="flex items-center gap-ds-4">
-            <NavLink
-              to="/meal-planner"
-              className={({ isActive }) => (isActive ? 'font-semibold text-primary' : 'text-ink-muted')}
-            >
-              Thực đơn
-            </NavLink>
-            <NavLink
-              to="/shopping-list"
-              className={({ isActive }) => (isActive ? 'font-semibold text-primary' : 'text-ink-muted')}
-            >
-              Danh sách đi chợ
-            </NavLink>
-            <HealthBadge />
-          </nav>
+    <div className="wx-page min-h-screen">
+      <a href="#main-content" className="wk-skip-link">
+        Bỏ qua đến nội dung chính
+      </a>
+      <Header />
+      {/* under 900px the bottom navigation covers the last 64px */}
+      <main id="main-content" tabIndex={-1} className="flex-1 pb-[88px] pt-ds-6 min-[901px]:pb-ds-6 focus:outline-none">
+        {/* every page in the 1264px column of the screens (W-MP01 too) */}
+        <div className="wx-wrap">
+          <EmailVerificationBanner />
+          <Outlet />
         </div>
-      </header>
-      <main className={wide ? 'mx-auto w-full max-w-[1680px] px-ds-4 py-ds-6 lg:px-ds-6' : 'mx-auto max-w-content px-ds-4 py-ds-6'}>
-        <Outlet />
       </main>
+      <Footer />
+      <BottomNav />
+      <SessionExpiredDialog />
     </div>
   );
 }

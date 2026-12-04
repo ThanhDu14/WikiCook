@@ -1,6 +1,6 @@
 # Nhật ký sử dụng AI – Mai Văn Hiển
 
-Mỗi thành viên ghi log vào một file riêng; file này là của **Mai Văn Hiển** (mã **A**, AI Architect & Technical Lead, phụ trách spec `010-user-authentication-roles` (làm rõ bằng `/speckit-clarify`), `011-user-profile-dietary` và `080-bookmark-collection` theo [phân công tuần 12/10 – 18/10](../management/w1-spec-design-assignment.md), và `SCRUM-29`, `SCRUM-36`, `SCRUM-45` của Sprint 2 trong [project plan](../management/project-plan.md), và `SCRUM-59` của Sprint 3 (sửa project plan lần 2 và `Changes.md` section A)). Mỗi lần dùng AI là một mục mới, mục mới nhất ở cuối.
+Mỗi thành viên ghi log vào một file riêng; file này là của **Mai Văn Hiển** (mã **A**, AI Architect & Technical Lead, phụ trách spec `010-user-authentication-roles` (làm rõ bằng `/speckit-clarify`), `011-user-profile-dietary` và `080-bookmark-collection` theo [phân công tuần 12/10 – 18/10](../management/w1-spec-design-assignment.md), và `SCRUM-29`, `SCRUM-36`, `SCRUM-45` của Sprint 2 trong [project plan](../management/project-plan.md), và `SCRUM-59` của Sprint 3 (sửa project plan lần 2 và `Changes.md` section A); từ Sprint 4: `SCRUM-72`, `SCRUM-74` (backend 010), `SCRUM-80` (Part B) và các lần review PR của nhóm, xem Mục 28 – 38). Mỗi lần dùng AI là một mục mới, mục mới nhất ở cuối.
 
 | # | Ngày | Nội dung | Spec / Tài liệu |
 |---|---|---|---|
@@ -29,6 +29,30 @@ Mỗi thành viên ghi log vào một file riêng; file này là của **Mai Vă
 | 23 | 2026-10-30 | Task SCRUM-50 – nhận xét AI log, hướng dẫn chuyển nhánh, chuẩn bị push và mô tả PR | `ai_log_hien.md`, `use-case-specification.md` §9–§11 |
 | 24 | 2026-11-04 → 2026-11-06 | Task SCRUM-59 – sửa Project Plan lần 2 (bản nháp phần A) và lập `Changes.md` section A | `project-plan.md`, `Changes.md` |
 | 25 | 2026-11-06 | Task SCRUM-67 – chốt Project Plan `v2.0` (phần A), đối chiếu Vision, Use-Case Model, Sprint 03 report và code, viết lại `Changes.md` section A | `project-plan.md`, `Changes.md` |
+| 26 | 2026-11-07 → 2026-11-11 | Task SCRUM-72 – `/speckit-analyze` spec 010 ba lượt, sửa các lỗi tìm được, rà chéo 011 với 010, gắn mã Jira, tạo nhánh tài liệu | 010, 011 (spec, plan, research, data-model, contracts, quickstart, tasks) |
+| 27 | 2026-11-12 | Task SCRUM-72 – đọc review PR #84, sửa theo 8 góp ý của Duy, gộp `origin/main` và giải quyết xung đột ở spec 100 | 010, 011, 100, `ai_log_hien.md` |
+| 28 | 2026-10-31 | Review PR #52 (SCRUM-55): chạy build trong WSL, tái hiện 4 lỗi, soạn comment và 4 issue | spec 040, PR #52 |
+| 29 | 2026-11-01 → 2026-11-03 | Review PR #59, #61, #63 và phản hồi review của Hưng (AI đăng review lên PR #61 và #63 bằng tài khoản của Hiển) | PR #59, #61, #63, spec 040, 070, 100 |
+| 30 | 2026-11-06 | Thử nối 030 với 040 và giải xung đột merge; AI làm hỏng bước giải xung đột, không có code mới | 030, 031, 040 |
+| 31 | 2026-11-06 → 2026-11-07 | Task SCRUM-72 – tạo plan, research, data model, contracts, quickstart, tasks cho 010 và 011; chạy `/speckit-analyze` và sửa lỗi | 010, 011, 100 |
+| 32 | 2026-11-11 | Review PR #83 (spec 070 và 100) và soạn comment | PR #83, `full-schema.md` |
+| 33 | 2026-11-11 | Task SCRUM-74 (chuẩn bị) – kiểm tra tiến độ, cập nhật `main`, tạo nhánh, commit, merge, soạn prompt triển khai | `pa4-guide.md`, 010 `tasks.md` |
+| 34 | 2026-11-12 | Task SCRUM-72 – `/speckit-analyze` lần 4 sau review PR #84 và sửa F1 – F9 | 010, 011, 100 |
+| 35 | 2026-11-12 → 2026-11-15 | Task SCRUM-74 – triển khai backend 010 (Phase 1 – 5), kiểm tra hoàn thành, soạn mô tả PR | 010, code `src/backend` |
+| 36 | 2026-11-15 | Task SCRUM-80 – kiểm tra, soạn prompt và viết Part B (Tech Stack, C4 Level 1) | `architecture.md` |
+| 37 | 2026-11-16 | Review PR #90 (SCRUM-76, SCRUM-87) | PR #90, `sprint-04-report.md` |
+| 38 | 2026-11-16 | Rà soát AI log và bổ sung Mục 28 – 38 | `ai_log_hien.md` |
+| 39 | 2026-11-16 → 2026-11-17 | Task SCRUM-80 – chọn cách commit, cập nhật trạng thái auth sau PR #89, push và mở PR #94 | `architecture.md`, PR #91, #94 |
+| 40 | 2026-11-16 | Task SCRUM-75 – kiểm tra tiến độ và soạn prompt triển khai backend 011 | `pa4-guide.md`, 011 `tasks.md` |
+| 41 | 2026-11-16 → 2026-11-17 | Task SCRUM-75 – triển khai backend 011 (Phase 1 – 4, 7, T112), 5 commit, mô tả PR | 011, code `src/backend` |
+| 42 | 2026-11-17 | Task SCRUM-75 – đối chiếu danh sách thiếu của Hưng, soạn prompt hai giai đoạn, thêm endpoint `notices/ack` | 011 contracts, `tasks.md` |
+| 43 | 2026-11-17 | Task SCRUM-74/75 – quên mật khẩu (PR #96), hợp nhất `main` vào nhánh SCRUM-75, sửa lỗi đọc ảnh | 010, 011, PR #93, #95, #96 |
+| 44 | 2026-11-17 | Task SCRUM-75 – sửa test lỗi trên CI của PR #95 | PR #95, `DietaryPortsIT` |
+| 45 | 2026-11-17 → 2026-11-18 | Kiểm tra bốn việc còn thiếu sau tích hợp F-01 và soạn prompt hoàn thiện | 010, 011, `src/frontend` |
+| 46 | 2026-11-18 | Task SCRUM-74/75/76 – `avatarUrl`, hồ sơ công khai, đăng nhập Google, `closureToken`, e2e, PR #97 | 010, 011, code `src/backend`, `src/frontend` |
+| 47 | 2026-11-19 | Review PR #104 và #105 (SCRUM-76) | PR #104, #105 |
+| 48 | 2026-11-19 | Task SCRUM-81 – kiểm tra, soạn prompt, viết C4 Level 2 và Backend Level 3, PR #106 | `architecture.md` |
+| 49 | 2026-11-19 | Viết các mục AI log còn thiếu (Mục 39 – 49) | `ai_log_hien.md` |
 
 ---
 
@@ -1633,7 +1657,7 @@ Tóm lược (nguyên văn nằm trong hội thoại):
 - `grep -c "pending review" docs/management/project-plan.md` ra 7 và trong `Changes.md` ra 2; `grep -n "NFR-REL-10\|Sprint 3 — Build v0.5" docs/requirements/vision-document.md` ra hai dòng 532 và 612 còn ghi `redis` và 13/11/2026.
 - Giờ: lệnh `date` lúc ghi mục này ra `2026-11-06 07:55`.
 - Version Claude Code: 2.1.296.
-- Screenshot / lịch sử chat: Hiển điền (đính kèm export hội thoại).
+- Lịch sử chat: phiên bắt đầu 10:37 ngày 04/11 là `1800126c-f01b-4535-8fd7-021d93d2f4bb.jsonl` (đến 08:19 ngày 06/11); phiên 07:41 – 08:25 ngày 06/11 có cùng prompt mở đầu là `7a740ef7-cb04-4173-b129-5dca86f9b2f9.jsonl`. Không có ảnh chụp màn hình; bằng chứng là file transcript Claude Code trong `C:\Users\DMX\.claude\projects\d--HK1-N-m-3-Nh-p-m-n-CNPM-----n-WikiCook\` (mỗi dòng của file là một lượt hội thoại, kèm dấu thời gian UTC). Hiển có thể đính kèm bản export từ file này khi nộp.
 - Hiển cần tự đối chiếu trước khi nộp: (1) giờ bắt đầu phiên ngày 04/11 và phiên bản Claude Code của từng phiên; (2) từng thay đổi trong bảng A.2 của `Changes.md` với `project-plan.md` đã merge; (3) bốn quyết định AI tự chốt ở mục A.4; (4) câu "all remote branches" ở A.1; (5) hai chỗ Vision (`vision-document.md:532`, `:612`) sau khi lấy PR #71 về, và các câu ở `Changes.md` section A (A.1, A.5 mục 2 và 5) đã lỗi thời so với PR #71; (6) 7 chỗ "pending review" sau khi Hưng đã Approve.
 
 ---
@@ -1721,5 +1745,1274 @@ Tóm lược (nguyên văn nằm trong hội thoại):
 - Mermaid: `mermaid.parse` với `mermaid@10.9.1` (cài ở thư mục tạm, không vào repo): 6 khối, 0 lỗi. Số cột bảng Markdown: 0 dòng lệch ở `project-plan.md` và `Changes.md`.
 - Chưa render PDF và chưa chạy `markdownlint`.
 - Version Claude Code: 2.1.296; model theo từng lượt lấy từ transcript phiên.
-- Screenshot / lịch sử chat: Hiển điền (đính kèm export hội thoại).
+- Lịch sử chat: phiên bắt đầu 08:25 ngày 06/11 (`2026-11-06T01:25:39Z`) là `015c2cd7-ca18-4ff0-a9f3-9f9a054dce7f.jsonl` (đến 09:11). Không có ảnh chụp màn hình; bằng chứng là file transcript Claude Code trong `C:\Users\DMX\.claude\projects\d--HK1-N-m-3-Nh-p-m-n-CNPM-----n-WikiCook\` (mỗi dòng của file là một lượt hội thoại, kèm dấu thời gian UTC). Hiển có thể đính kèm bản export từ file này khi nộp.
 - Hiển cần tự đối chiếu trước khi nộp: (1) sửa "all remote branches" ở `Changes.md` A.1; (2) sửa dòng lỗi và thêm `45b1d07` vào mô tả PR #72, đổi tiêu đề PR; (3) từng thay đổi trong bảng A.2 với `project-plan.md`; (4) các nhãn pending review sau khi Hưng duyệt, gồm cả dòng 7 của `Changes.md`; (5) chạy thật gate `Build v0.5`; (6) các mục cần xem trên Jira ở A.5 mục 4.
+
+---
+
+## Mục 26: Task SCRUM-72 – phân tích, sửa và gắn mã Jira cho tài liệu Spec Kit 010, 011
+
+**Task: SCRUM-72**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-07 (phân tích lượt 1), 2026-11-09 (sửa lỗi, phân tích lượt 2 và 3), 2026-11-11 (đối chiếu `pa4-guide.md`, rà 011, gắn mã Jira, tạo nhánh) |
+| Giờ truy cập | Phiên bắt đầu 09:12 ngày 07/11 (timestamp đầu của transcript: `2026-11-07T02:12:45Z`); cùng một phiên kéo dài tới 11/11, mục này ghi ngày 11/11 |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `specs/010-user-authentication-roles/` (spec, plan, research, data-model, `contracts/openapi.yaml`, `contracts/integration.md`, quickstart, tasks, checklists), `specs/011-user-profile-dietary/` (cùng bộ file), `.specify/memory/constitution.md`, `pa4-guide.md`, `docs/requirements/use-case-specification.md` (UC-010-01 – UC-010-04), `docs/analysis-and-design/database/full-schema.md`, specs 030, 040, 050, 100; để đối chiếu code: migration `V101`–`V403`, `docker-compose.yml`, `src/backend/docker-compose.yml`, `application.yml`, `application-local.yml`, `nginx.conf`, `GlobalExceptionHandler`, các advice của 030, 031, 040, `AiAsyncConfig`, `StubCurrentUser`, các test đang gọi HTTP, `routes.tsx`, `client.ts`, `MealPlannerPage.tsx` |
+| Công cụ AI | Claude Code (tiện ích mở rộng VS Code, Windows 11), phiên bản 2.1.296 (trường `version` trong transcript). Mọi lượt dùng Opus 5.5 (`claude-opus-5-5`). Skill `speckit-analyze` chạy ba lần. Một subagent `web-fetch` đọc tài liệu OpenID Connect và discovery document của Google |
+| Mục đích | Chạy `/speckit-analyze` cho 010 sau các bản sửa ngày 07/11; sửa các lỗi tìm được; kiểm tra SCRUM-72 theo `pa4-guide.md`; rà chéo 011 với các thay đổi của 010; gắn mã Jira SCRUM-72, 74, 75, 76; tạo nhánh tài liệu, đề xuất file cần add và thông điệp commit |
+| Nhánh Git | Sửa trong thư mục làm việc chính (đang ở `feature/030-040-meal-plan-import`, có một lần merge `origin/main` chưa commit). Nhánh tài liệu `feature/SCRUM-72-spec-kit-010-011` tạo từ `origin/main` (`544bb37`) trong worktree `../WikiCook-SCRUM-72`, đã chép thư mục 010, 011 sang. Chưa commit, chưa push |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Opus 5.5 (claude-opus-5-5), Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập ngày 07/11, 09/11 và 11/11/2026 (phiên bắt đầu 09:12 ngày 07/11), prompt: xem phần "Prompt đã dùng" bên dưới, dùng để phân tích chéo và sửa tài liệu Spec Kit của 010, 011 cho SCRUM-72; AI đối chiếu tài liệu với nhau và với migration, cấu hình, code, sửa 9 file của 010 và 6 file của 011, gắn mã Jira, tạo nhánh tài liệu trong một worktree riêng.
+
+### Prompt đã dùng
+
+Tóm lược (nguyên văn nằm trong hội thoại):
+
+1. (07/11) `/speckit-analyze` cho `specs/010-user-authentication-roles`, kèm yêu cầu: không sửa file; đọc lại bản trên đĩa; phạm vi đối chiếu (tài liệu 010, constitution, migration, full-schema, specs 011, 030, 040, 050, 100, UC-010-01 – UC-010-04, `routes.tsx`, `client.ts`, Compose, `application.yml`, test gọi HTTP); 5 trọng tâm (FR/NFR/SC/scenario/edge case thiếu task; endpoint, header, mã lỗi, DTO lệch openapi; cột chưa có migration và map được với `ddl-auto: validate`; mâu thuẫn giữa các spec và với use case; thứ tự task, ID, đường dẫn); kiểm chứng từng bản sửa ngày 07/11 (lần 1 HIGH, lần 2 MEDIUM và LOW); danh sách điểm đã biết không báo lại; báo cáo tiếng Việt, có bảng trạng thái các lỗi cũ C1, I1–I10, U1–U8, G1–G3, L1–L5, phân biệt điều đã xác minh bằng code với điều suy luận, kết luận có chạy `/speckit-implement` được chưa.
+2. (09/11) ```text
+   hãy đề xuất nội dung sửa cho các lỗi. Hãy sửa cho tôi
+   ```
+3. (09/11) `/speckit-analyze` (không kèm nội dung).
+4. (09/11) ```text
+   hãy tiếp tục sửa. Tôi cần tạo nhánh khác không
+   ```
+5. (09/11) ```text
+   nếu tôi implement liền thì có được không
+   ```
+6. (11/11) ```text
+   @pa4-guide.md hãy xem Scrum 72 và kiểm tra xem tôi đã hoàn thành chưa
+   ```
+7. (11/11) ```text
+   hãy làm bước 1 và 2 rồi tạo nhánh cho tôi. Chỉ đề xuất nên add file nào, commit như nào và chưa push, tôi sẽ tự add và commit
+   ```
+8. (11/11) ```text
+   hãy viết AI log cho tôi và tôi cần tạo branch mới không
+   ```
+   Hiển từ chối lệnh AI định chạy (đọc và so sánh `ai_log_hien.md` giữa thư mục chính và worktree), rồi gửi lại:
+   ```text
+   hãy viết AI log cho tôi
+   ```
+
+### Tóm tắt phản hồi của AI
+
+- **Phân tích lượt 1 (07/11)**: 28 phát hiện, gồm 1 CRITICAL (C1: chưa có mã Jira, spec chưa được duyệt), 6 HIGH, 14 MEDIUM, 7 LOW, kèm bảng kiểm chứng 19 bản sửa ngày 07/11 và bảng trạng thái 27 lỗi cũ. Các phát hiện HIGH:
+  - I11: T026 chuyển `/login` khi hết phiên, mâu thuẫn với T065 (giữ form, hiện hộp thoại);
+  - U9: client gắn JWT hết hạn vào `/auth/refresh` thì Spring Security trả 401, mọi phiên chết sau 15 phút;
+  - U10: `GlobalExceptionHandler` bắt `Exception.class`, lỗi thiếu quyền ở module khác thành 500;
+  - U11: tài liệu Google không có `max_age`, `prompt=login`; `auth_time` phải xin riêng;
+  - U12: repo không có service worker, nên "mở app khi mất mạng" và Q44 không kiểm được;
+  - I12: giới hạn 100 lần đăng nhập mỗi IP làm T061 và k6 (T173) không chạy đúng.
+- **Sửa (09/11)**: AI sửa spec, plan, research, data-model, hai file contracts, quickstart và tasks của 010 theo từng phát hiện. Ví dụ:
+  - `expired` không chuyển trang, `SessionExpiredDialog` gắn ở `AppLayout`;
+  - `PublicRouteBearerTokenResolver` và client không gắn bearer cho `/auth/*` công khai;
+  - giới hạn IP thành cấu hình `wikicook.auth.sign-in.ip-limit`;
+  - `@MaxCodePoints`, `RegisterResponse.retryAfterSeconds`, fragment cho trang trạng thái tài khoản sau Google;
+  - `management.health.mail.enabled: false`, cờ job kiểm tra trong phương thức `@Scheduled`;
+  - nginx lặp header ở từng `location`;
+  - thêm task chặn T149b.
+  Bốn điểm cần nhóm chốt được ghi thành mục 40–43 ở research (Google, app shell offline, tên `action` của 100, sửa use case).
+- **Phân tích lượt 2 (09/11)**: bản sửa sinh 3 lỗi mới:
+  - I15: `MealPlannerPage` của 030 tự chuyển `/login`, trái với hộp thoại mới;
+  - I16: advice toàn cục cùng mức ưu tiên tranh lỗi validation với 030, 031;
+  - L13: T141 kiểm `finishExpired` trước khi có T164.
+  AI sửa cả ba (thêm T026a, T054a ⛓ C; tách `SecurityExceptionAdvice` chỉ bắt lỗi thiếu quyền; chuyển ca kiểm sang T155).
+- **Tư vấn**: cần nhánh mới theo constitution, nhưng phải có mã Jira trước; khuyên không implement ngay vì vi phạm Nguyên tắc I, có thể phải làm lại, và đụng code của 030, 031, 040.
+- **SCRUM-72 (11/11)**: đối chiếu `pa4-guide.md` và kết luận chưa xong (011 chưa rà, chưa gắn mã Jira, chưa commit, chưa có PR).
+  - Rà 011 với 010, sửa 5 chỗ: 011 không tự gắn thêm `SessionExpiredDialog`, dùng `useUnsavedChangesBlocker()`; mục chờ chốt #20 cho xác thực lại bằng Google; `api.postForm` đi qua `fetchJson`; `@MaxCodePoints` cho mật khẩu hiện tại; Status 011 đổi thành In Review.
+  - Thêm mục "Mã Jira" vào tasks của cả hai spec; thay `SCRUM-xx` ở spec, plan, tasks, checklists; đánh dấu T001 của 010 đã xong.
+  - Ghi hai đề xuất cần nhóm chốt: người duyệt (Hưng theo guide, Duy cho các quyết định) và phạm vi PA4 (010 Phase 1–5; 011 Phase 1–4 và 7).
+  - Tạo nhánh trong worktree vì thư mục chính đang dở merge, chép 010, 011 sang, đề xuất hai commit.
+- Sai sót và hạn chế của AI cần ghi nhận:
+  1. Bản sửa lượt đầu sinh thêm 3 lỗi (I15, I16, L13), chỉ lộ ra khi phân tích lại.
+  2. Mọi kết luận về hành vi Spring Security, Spring Boot, nginx, Compose là suy luận từ hiểu biết về framework và từ đọc file. AI không chạy `mvn verify`, `npm test`, `docker compose` hay thử Google thật. Báo cáo có gắn nhãn [CODE], [HV], [TL], [GOOGLE] để phân biệt.
+  3. Đã đọc tài liệu Google ngày 07/11. Lời khuyên dùng tham số `claims` để xin `auth_time` chưa được thử.
+  4. Prompt 1 yêu cầu không dùng kết quả phân tích trước. AI chỉ đọc transcript phiên cũ để lấy **định nghĩa** các mã C1, I1–L5 cho bảng trạng thái; mọi trạng thái đều kiểm lại trên bản hiện tại.
+  5. Rà 011 là rà chéo với 010 và kiểm độ phủ, không phải một lượt `/speckit-analyze` đầy đủ cho 011.
+  6. Khi sửa, `tasks.md` của 010 báo đã thay đổi trên đĩa so với lần AI đọc. AI kiểm lại số dòng và mã task, không thấy thay đổi lạ. Mô tả `ClosureTokens.consume` "chạy trong transaction của bên gọi" vốn đã có từ 07/11; AI thêm một ý trùng vào T157.
+  7. Lệnh `git switch -c` thất bại vì thư mục chính đang dở merge; AI dùng `git worktree add` thay vì nhánh thường mà không hỏi trước.
+  8. Hai dòng `checklists/requirements.md` được sửa bằng `sed -i`; git báo các file này đang dùng LF.
+  9. Đề xuất phạm vi PA4 (010 Phase 1–5; 011 Phase 1–4 và 7) là ý của AI, chưa được nhóm chốt.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Báo cáo phân tích lượt 1, 2, 3 | Dùng làm căn cứ sửa | Hiển yêu cầu sửa sau mỗi lượt |
+| Sửa 9 file của 010: spec, plan, research, data-model, hai file contracts, quickstart, tasks, checklists (09/11, 11/11) | Dùng, chưa commit | Chờ Hiển tự add và commit ở nhánh `feature/SCRUM-72-spec-kit-010-011` |
+| Sửa 011: spec, plan, research, tasks, `contracts/integration.md`, checklists (11/11) | Dùng, chưa commit | Như trên |
+| Mục "Mã Jira", phân chia SCRUM-74, 75, 76 | Dùng; phần phạm vi PA4 và người duyệt ghi là đề xuất | Theo `pa4-guide.md`; nhóm phải chốt |
+| Lời khuyên không implement ngay | Theo | Constitution Nguyên tắc I |
+| Nhánh trong worktree `../WikiCook-SCRUM-72` | Dùng | Thư mục chính đang dở merge `origin/main` |
+| Hai thông điệp commit đề xuất | Chờ Hiển dùng | Hiển tự commit |
+| Sửa spec 100 (`specs/100-admin-moderation/spec.md`: Clarifications 07/11, FR-010, FR-011, bảng `user_suspensions`, `audit_logs`) | Dùng; Hiển thêm vào PR #84 ở bước 4. Mục 27 ghi tiếp việc gộp với `main` ở ngày 12/11 | Khớp với 010; chờ E xác nhận |
+| Sửa use case, spec 030 | Bỏ (không làm) | Thuộc người khác hoặc chờ duyệt; ghi thành mục 42, 43 ở research 010 và task ⛓ |
+| Dòng Co-Authored-By và "Generated with Claude Code" | Bỏ | Hiển yêu cầu không thêm |
+
+### Cách kiểm chứng
+
+- Hai file `contracts/openapi.yaml` (010, 011) parse được bằng PyYAML; openapi của 010 có 20 path.
+- `grep -rn "SCRUM-xx"` trong `specs/010-…` và `specs/011-…`: chỉ còn trong Clarification lịch sử của spec 010 và trong mô tả T001 đã xong.
+- Danh sách mã task trong `tasks.md` của 010: T001–T189 cùng các task hậu tố `a`, `b`; không trùng mã, thứ tự đúng.
+- `git status --short` trong worktree: 4 file đã có trên `main` bị sửa (hai file checklists, `spec.md` của 010 và của 011), 12 mục mới chưa theo dõi của 010 và 011. Sau khi Hiển chép thêm spec 100 và AI log, PR #84 có 6 file đã có trên `main` bị sửa: `ai_log_hien.md`, hai file checklists, spec 010, spec 011 và spec 100 (góp ý của Duy trên PR).
+- Chưa chạy `mvn verify`, `npm test`, chưa render Markdown sang PDF.
+- Version Claude Code: 2.1.296; model theo từng lượt lấy từ transcript phiên.
+- Lịch sử chat: phiên bắt đầu 09:12 ngày 07/11 (`2026-11-07T02:12:45Z`) là `56ae6b34-69eb-4a98-8e81-afc76d9207fc.jsonl` (kéo dài đến 13:55 ngày 12/11); Mục 27 dùng cùng phiên này. Không có ảnh chụp màn hình; bằng chứng là file transcript Claude Code trong `C:\Users\DMX\.claude\projects\d--HK1-N-m-3-Nh-p-m-n-CNPM-----n-WikiCook\` (mỗi dòng của file là một lượt hội thoại, kèm dấu thời gian UTC). Hiển có thể đính kèm bản export từ file này khi nộp.
+- Hiển cần tự làm trước khi đóng SCRUM-72:
+  1. Commit trong worktree theo hai thông điệp đề xuất, push, mở PR vào `main`.
+  2. Chốt người duyệt (Hưng, Duy) và phạm vi PA4.
+  3. Quyết định có đưa spec 100 vào cùng PR không.
+  4. Chạy lại `/speckit-analyze` cho 011 nếu muốn có báo cáo đầy đủ.
+  5. Xóa bản copy chưa commit ở thư mục chính sau khi PR đã có các file đó.
+
+---
+
+## Mục 27: Task SCRUM-72 – xử lý review PR #84 và xung đột với `main`
+
+**Task: SCRUM-72**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-12 |
+| Giờ truy cập | Cùng phiên Claude Code của Mục 26 (bắt đầu 09:12 ngày 07/11); phần này sau khi Hiển chạy `/model sonnet` |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `specs/010-user-authentication-roles/`, `specs/011-user-profile-dietary/`, `specs/100-admin-moderation/spec.md` và `research.md`, PR #84 (review của Hưng và Duy) |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`) cho toàn bộ mục này |
+| Mục đích | Đọc review PR #84; sửa theo góp ý; gộp `origin/main` vào nhánh `feature/SCRUM-72-spec-kit-010-011` và giải quyết xung đột |
+| Nhánh Git | `feature/SCRUM-72-spec-kit-010-011` trong worktree `../WikiCook-SCRUM-72`; đang dở một lần merge `origin/main`, chưa commit |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5 (claude-sonnet-5-5), Anthropic, Claude Code trong VS Code trên Windows 11*, truy cập ngày 12/11/2026, prompt: "hãy lên xem review PR #84. Kiểm tra lại cần sửa điều gì, và giải quyết conflic cho tôi", dùng để xử lý review và xung đột của PR #84; AI đọc review bằng `gh`, gộp `origin/main` thử trong worktree, giải quyết 7 vùng xung đột ở `specs/100-admin-moderation/spec.md` và sửa 8 góp ý của Duy.
+
+### Prompt đã dùng
+
+```text
+hãy lên xem review PR #84. Kiểm tra lại cần sửa điều gì, và giải quyết conflic cho tôi
+```
+
+### Tóm tắt phản hồi của AI
+
+- Review: Hưng APPROVED ("Ok!!"); Duy để lại 8 góp ý. PR không merge được (`CONFLICTING`).
+- Xung đột: chỉ `specs/100-admin-moderation/spec.md`, 7 vùng. `main` đã có bản spec 100 viết lại (Duy). AI lấy bản của `main` làm nền, rồi áp lại các điểm cần khớp với 010: hiệu lực đình chỉ ở request kế tiếp (bản của `main` ghi chờ JWT hết hạn), giới hạn 30 ngày cho mọi vai trò, tên `action` theo 010, thao tác đình chỉ, cấm, gỡ đi qua API của 010, xóa tài khoản là xóa hẳn dòng `users` (không dùng `[DELETED_USER_xxxxx]`). Sửa cả `specs/100-admin-moderation/research.md` (không xung đột nhưng mâu thuẫn).
+- 8 góp ý của Duy đều được sửa:
+  1. `audit_logs.actor_id` bỏ khóa ngoại `SET NULL` (khóa này chạy UPDATE khi xóa người dùng, trigger của 100 sẽ từ chối); thêm trigger vào `V102` (T028, T012).
+  2. Thêm cột `lift_reason` (`EXPIRED`, `LIFTED`, `REPLACED_BY_BAN`) thay cho suy từ `lifted_by NULL`.
+  3. `AccountAdminService` gọi `finishExpired` trong cùng transaction trước khi đọc `users.status` (T118, T105).
+  4. Đổi `USER_SUSPENDED` thành `ACCOUNT_SUSPENDED` ở spec 100.
+  5. Thêm dòng `created_at` vào bảng `audit_logs` của data-model.
+  6. `/reinstatement` thêm 400; gỡ tài khoản đang `ACTIVE` trả 409 `ACCOUNT_NOT_SANCTIONED` (chọn phương án 409 trong hai phương án Duy nêu).
+  7. FR-030 của 011 tính mọi lần xác thực lại theo 010 FR-022b; FR-022b của 010 ghi rõ "any re-authentication".
+  8. AI log cập nhật dòng về spec 100 và số file.
+- Sai sót và hạn chế của AI cần ghi nhận:
+  1. Bản gộp là quyết định ngữ nghĩa, không phải chọn một bên: AI chọn bản của `main` làm nền và đổi các câu mâu thuẫn với 010. Những chỗ đó thuộc Duy và E, cần họ xác nhận, đặc biệt: `details` của `ROLE_CHANGED` là `{old, new}` (bản của `main` ghi `{old_role, new_role}`) và bỏ chuỗi `[DELETED_USER_xxxxx]`.
+  2. Bỏ khóa ngoại `actor_id` làm bảng `audit_logs` trong `full-schema.md` (mục 4.10) và trong `V503` lệch; chưa sửa các file đó (của Dự và E), chỉ ghi trong research.
+  3. AI không chạy `mvn`, `npm`, hay kiểm thử trigger trên PostgreSQL; kết luận về `UPDATE` do khóa ngoại `SET NULL` là hiểu biết về PostgreSQL, chưa kiểm chứng bằng DB.
+  4. Lần gộp kéo thêm nhiều thay đổi của người khác (spec 050, 070, code tìm kiếm và chế độ nấu) vào PR; AI không đọc những phần này.
+  5. Hai lệnh heredoc bị shell báo lỗi; AI chuyển sang ghi file script rồi chạy.
+  6. AI chưa chạy lại `/speckit-analyze` sau các sửa đổi này.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Gộp `origin/main`, giải quyết xung đột spec 100 | Dùng, chưa commit | Hiển tự `git add` và commit |
+| Sửa theo 8 góp ý của Duy | Dùng, chưa commit | Chờ Duy xem lại |
+| Sửa `specs/100-admin-moderation/research.md` | Dùng | Cùng chủ đề với spec 100, tránh mâu thuẫn trong một thư mục |
+| Sửa `full-schema.md`, `V503` | Bỏ (không làm) | Thuộc Dự và E |
+| Dòng Co-Authored-By và "Generated with Claude Code" | Bỏ | Hiển yêu cầu không thêm |
+
+### Cách kiểm chứng
+
+- `git diff --name-only --diff-filter=U`: chỉ còn `specs/100-admin-moderation/spec.md` (chưa `git add`); không còn dấu `<<<<<<<`, `>>>>>>>` trong `specs/` và `docs/ai_log/`.
+- Hai file `openapi.yaml` (010, 011) parse được bằng PyYAML; `/admin/users/{id}/reinstatement` có phản hồi 200, 400, 401, 403, 404, 409.
+- `grep` không còn `USER_SUSPENDED` (trừ ghi chú), `DELETED_USER`, `old_role` trong 010, 011, 100.
+- Chưa chạy `/speckit-analyze` lại, chưa render PDF.
+- Lịch sử chat: cùng file transcript `56ae6b34-69eb-4a98-8e81-afc76d9207fc.jsonl` của Mục 26 (phần xử lý review PR #84 ngày 11 – 12/11). Không có ảnh chụp màn hình; bằng chứng là file transcript Claude Code trong `C:\Users\DMX\.claude\projects\d--HK1-N-m-3-Nh-p-m-n-CNPM-----n-WikiCook\` (mỗi dòng của file là một lượt hội thoại, kèm dấu thời gian UTC). Hiển có thể đính kèm bản export từ file này khi nộp.
+
+---
+
+> **Ghi chú về các Mục 28–38 (bổ sung ngày 2026-11-16).** Các mục này được lập sau khi đối chiếu AI log với transcript Claude Code trong `C:\Users\DMX\.claude\projects\...` và lịch sử Git. Chúng ghi lại các lần dùng AI đã xảy ra từ 31/10 đến 16/11 nhưng chưa có trong log. Mục được sắp theo thời gian làm việc, không theo thời điểm viết. Giờ ghi theo múi giờ Việt Nam (UTC+7; transcript lưu UTC). Những chỗ chỉ Hiển biết (đã chỉnh sửa gì, đã đăng gì) được để **Hiển điền**; các mục này không khẳng định thay Hiển điều transcript không cho thấy.
+
+## Mục 28: Review PR #52 (SCRUM-55, spec 040 Shopping List): chạy build, tái hiện lỗi, soạn comment và issue
+
+**Task: SCRUM-55 (Hiển là reviewer)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-10-31 |
+| Giờ truy cập | 08:06 – 08:21 (phiên giải thích cách kiểm tra), 08:27 – 14:27 (phiên review chính) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `specs/040-shopping-list/`, PR #52 (Hưng, đã merge 30/10), `wikicook-pa3-team-assignment.md` (SCRUM-55, SCRUM-56) |
+| Công cụ AI | Claude Code (VS Code, Windows 11), phiên bản 2.1.296, Sonnet 5.5 (`claude-sonnet-5-5`) |
+| Mục đích | Review kỹ thuật PR #52: kiểm tra code khớp spec 040 và kiến trúc Controller → Service → Repository, chạy `mvn clean verify`, tái hiện các lỗi tìm được, soạn comment và issue |
+| Nhánh Git | Không sửa repo. Build chạy trên bản clone riêng `~/wikicook-review` trong WSL Ubuntu (commit `56c2d6a`, merge PR #54 chứa PR #52) |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 08:27 – 14:27 ngày 31/10/2026, prompt: "# Nhiệm vụ: Review PR #52 (shopping list, spec 040) của WikiCook …" (brief dài dán vào, tóm lược bên dưới), dùng để review PR #52; AI đọc PR và code, cài JDK 21 và Maven trong WSL, chạy `mvn -B clean verify`, viết một integration test tạm trong bản clone để tái hiện 4 lỗi, publish báo cáo lên một trang Artifact riêng tư và soạn sẵn comment cùng 4 issue; Hiển tự đăng comment và 4 issue lên GitHub.
+
+### Prompt đã dùng
+
+Tóm lược (nguyên văn nằm trong hội thoại):
+
+1. (08:27) Brief review PR #52: đọc PR `feature/SCRUM-55-backend-sh…`, đối chiếu spec 040 và kiến trúc, chạy kiểm tra, **chỉ đọc và báo cáo, không sửa code, không comment**.
+2. (09:41, 09:44) Hỏi mục "việc chưa kiểm tra được", rồi "hãy làm mục 1. trước" (dựng môi trường chạy `mvn clean verify`).
+3. (10:00, 13:15) Báo đã chạy xong từng bước cài đặt.
+4. (13:25) "hãy thực hiện" (tái hiện các phát hiện F1–F4 trên PostgreSQL thật).
+5. (13:37 – 13:46) Hỏi có cần đợi SCRUM-56 không; "hãy làm theo như bạn đề xuất" (viết báo cáo cuối).
+6. (13:50 – 14:16) "hãy publish báo cáo trang và chỉ tôi các bước để soạn nội dung comment lên PR", "hãy tiếp tục", "tôi không biết cách làm bước 4", hỏi về nhãn `gh issue create`.
+7. (14:23, 14:27) "tôi đã đưa lên github rồi", "hãy dọn file tạm cho tôi".
+8. Phiên 08:06: hỏi cách thực hiện việc kiểm tra spec 040 và kiến trúc; gặp lỗi `gh auth login` và hỏi mã 8 ký tự lấy ở đâu (mã thiết bị).
+
+### Tóm tắt phản hồi của AI
+
+- Máy chỉ có Java 1.8, không có `mvn`, không có Docker, nên báo cáo đầu ghi rõ chưa chạy được build và dùng log CI. Sau khi Hiển làm các bước cài, AI chạy `mvn -B clean verify` trong WSL: BUILD SUCCESS; `wikicook-ai` 18 unit và 4 IT, `wikicook-app` 39 unit và 3 IT, 0 lỗi, khớp log CI.
+- AI viết `ShoppingListReproIT` tạm (chỉ nằm trong bản clone) và tái hiện được cả 4 phát hiện F1–F4 trên PostgreSQL 16, 7/7 test chạy, để loại trừ khả năng lỗi do cách dựng test. Ví dụ F1: `unitName` là `@Transient` nên không gộp được nguyên liệu qua nhiều request.
+- Báo cáo cuối được publish lên Artifact riêng tư (`https://claude.ai/artifact/QdUk8tVZeT4PEQsuXP2MV3`); Hiển phải tự chia sẻ cho Hưng, Duy.
+- AI soạn `comment.md` và `issue-F1.md` … `issue-F4.md` trong thư mục tạm ngoài repo. **AI không đăng gì lên GitHub.** Hiển đăng comment lên PR #52 (tài khoản `MaiHien3507`, 07:22 UTC ngày 31/10) và tạo issue #55 – #58, gán `LqHung06`, nhãn `bug`. AI chỉ đọc lại để xác nhận (kiểm 150 ký tự đầu của comment).
+- Sai sót của AI cần ghi nhận:
+  1. Ở 13:37 AI nói không tìm thấy SCRUM-56 trong repo và kết luận review PR #52 không bị ảnh hưởng. Sau khi Hiển chọn đoạn SCRUM-56 trong `wikicook-pa3-team-assignment.md`, AI sửa lại: SCRUM-56 là frontend US1 + US2 của Duy và cần backend được sửa trước.
+  2. WSL ban đầu chưa có Docker; AI báo `apt-get install docker.io` chưa chạy thật sau khi Hiển báo "đã chạy xong bước 2", và phải đợi Hiển cài lại.
+  3. Mạng chậm (khoảng 120 KB/s) làm một lần tải JDK bị ngắt.
+- Dọn dẹp: AI xóa 8 script tạm trong `%TEMP%`, thư mục `C:\Users\DMX\pr52-post` và các file log, theo yêu cầu của Hiển. `git status` của repo không đổi.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Kết quả `mvn clean verify` trong WSL | Dùng làm bằng chứng cho báo cáo | Số test khớp log CI của PR; tự chạy lại được |
+| Bốn phát hiện F1–F4 | Dùng, đăng thành issue #55 – #58 | Đã tái hiện trên PostgreSQL 16 thật, không chỉ đọc code |
+| Trang Artifact báo cáo | Dùng để gửi nhóm | Riêng tư theo mặc định, Hiển tự cấp quyền xem |
+
+### Cách kiểm chứng
+
+- Issue #55 – #58 và comment trên PR #52 tồn tại trên GitHub (AI đã kiểm bằng `gh`).
+- Chưa kiểm lại: phần bảng phía dưới trong comment hiển thị đúng hay không (AI chỉ đọc 150 ký tự đầu).
+
+---
+
+## Mục 29: Review PR #59, #61, #63 và phản hồi review của Hưng (SCRUM-54, 55, 56, 57)
+
+**Task: SCRUM-54, SCRUM-55, SCRUM-56, SCRUM-57 (Hiển là reviewer)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-01, 2026-11-02, 2026-11-03 |
+| Giờ truy cập | 01/11: 09:31 – 09:49; 02/11: 07:51 – 20:30 (PR #59, #61) và 16:52 – 18:02 (PR #63); 03/11: 09:31 – 09:34 |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | PR #59 (Hưng, sửa blocker shopping list), PR #61 (Chung, UC specification 070 và 100), PR #63 (Duy, frontend shopping list, SCRUM-56); `specs/040`, `specs/070`, `specs/100`, `docs/analysis-and-design/database/full-schema.md` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Sonnet 5.5 |
+| Mục đích | Soạn và đăng review cho PR của bạn cùng nhóm; đối chiếu phản hồi của Hưng với commit sửa lỗi; chạy lại test frontend của PR #63 |
+| Nhánh Git | Không sửa repo. PR #59 được `fetch` về ref local `pr59` (không checkout). PR #63 được kiểm trong thư mục tạm ngoài repo |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập từ 01/11 đến 03/11/2026 (khung giờ ở bảng trên), prompt: "hãy vào github để check PR của Hưng và Chung", "hãy lên github đọc và review PR #63 của Scrum 56 của Duy", "hãy viết review lại và thay thế cái comment cũ" (danh sách đầy đủ bên dưới), dùng để review các PR của Hưng, Chung và Duy; AI đọc diff bằng `gh`, đối chiếu với spec và schema, soạn review, và **AI đã đăng hai review lên GitHub bằng tài khoản `MaiHien3507` của Hiển** (PR #61 và PR #63) theo yêu cầu của Hiển.
+
+### Prompt đã dùng
+
+1. (01/11 09:31) Gửi file phản hồi của Hưng sau review vòng 1 của Hiển (`wikicook-scrum57-reply-to-hien-v2.md`, nằm ở thư mục dự án, chưa commit) và nhờ đối chiếu; 09:49: "hãy soạn bản trả lời".
+2. (02/11 07:51) "hãy vào github để check PR của Hưng và Chung"; 08:01: "hãy review của Hưng trước"; 08:58: "hãy review của Chung"; 09:03: "hãy viết review trong đoạn chat này để tôi gửi cho Chung"; 09:06: "hãy viết phần review lên github (ngắn gọn chỉ 6 mục chính)"; 20:30: "review lại của Chung".
+3. (02/11 16:52) "hãy lên github đọc và review PR #63 của Scrum 56 của Duy"; 16:57: hỏi hai mức Comment và Request changes khác nhau thế nào; 16:59: "hãy viết comment".
+4. (02/11 17:05) Brief: "Review kỹ thuật toàn bộ code phần E ở SCRUM-55 và SCRUM-56, không phải viết thêm code …: kiểm tra code khớp spec và acceptance criteria" (dán vào); 17:12: làm rõ chỉ cần SCRUM-56, chuẩn tiếng Anh kỹ thuật chỉ áp dụng cho `specs/`, `docs/` và `tasks.md`, hỏi cách xóa comment cũ; 17:58: "hãy viết review lại và thay thế cái comment cũ".
+5. (03/11 09:31) "hãy lên github đọc và nhận xét feat(shopping-list): frontend for US1 and US2 (SCRUM-56) - #63" (lần 1 lỗi OAuth tạm thời, lần 2 chạy được).
+
+### Tóm tắt phản hồi của AI
+
+- **Phản hồi của Hưng (01/11):** AI đối chiếu với commit `679f86a` trên nhánh sửa. Khớp: F2 (V402 seed 6 aisle, 7 unit, `ON CONFLICT DO NOTHING`), F3 (bỏ `readOnly` ở `getActiveShoppingList`), F4 (`saveAndFlush`), F5 (9 chỗ `X-User-Id` là `required = true`), F9. AI chỉ ra các chỗ chưa khớp, gồm V402 chưa đẩy sequence identity, `IngredientAggregationService` còn hardcode id↔tên 7 unit, constructor `ShoppingListService` truyền `unitRepository = null`. AI ghi rõ chỉ đọc diff, chưa chạy `mvn verify` nên "7 test, 0 failure" là của Hưng. Bản trả lời cho Hưng soạn ở file local, chưa commit, chưa gửi.
+- **PR #59 (Round 3, HEAD `36266bd`):** kết luận nên merge, 3 mục "nên sửa" của review trước đã xử lý; CI `verify` xanh. AI chưa chạy lại test. Trong lúc review, Hưng đã merge PR #59.
+- **PR #61 (Chung, UC 070 và 100):** AI đối chiếu Section 12 – 13 với `specs/070`, `specs/100`, `full-schema.md`; đề nghị sửa 6 mục (tên cột lệch schema, auto-hide kích hoạt lại sau khi khôi phục, mass-report cho Cooksnap sai logic, UC-070-01 gửi JSON còn UC-070-02 gửi multipart, v.v.) và **đăng lên PR #61 dạng Comment bằng tài khoản `MaiHien3507`**. Re-review (20:30, HEAD `56cb0af`): 6 mục đã xử lý, còn 3 chỗ sửa nhanh. PR có thêm một review APPROVED của `MaiHien3507` lúc 13:28 không phải do AI bấm.
+- **PR #63 (Duy, SCRUM-56):** lượt đầu AI đọc code frontend, đối chiếu DTO và controller backend, kết luận "nên Approve sau khi sửa vài chỗ nhỏ" và **đăng review dạng Comment**. Sau brief 17:05, AI tự nhận review đầu "chỉ phủ khoảng một phần ba": chưa đối chiếu spec và acceptance criteria. AI chạy `npm ci`, `npm test` (87/87 pass), `npm run lint`, build trong thư mục tạm, viết "Biên bản review PR #63 (SCRUM-56)" với kết luận **REQUEST CHANGES** và **thay nội dung review cũ** (id `5734820980`) bằng biên bản này, rồi dọn thư mục tạm. 03/11 AI đọc lại PR sau các commit sửa của Duy (HEAD `2ff8e7e`, CI xanh), không đăng gì.
+- Sai sót của AI cần ghi nhận:
+  1. Review PR #63 lần đầu thiếu phạm vi (xem trên) và đã được đăng trước khi AI tự phát hiện; phải thay bằng bản đầy đủ.
+  2. Lần 1 ngày 03/11 thất bại vì lỗi làm mới OAuth token (`another Claude Code process is refreshing it`), chạy lại sau 2 phút.
+  3. Với PR #63, lần đầu AI chưa chạy test frontend vì chưa có `node_modules`; bản thay thế mới chạy.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Review PR #61 (6 mục) đăng bằng tài khoản của Hiển | Dùng; Hiển yêu cầu đăng và rút gọn còn 6 mục | Đối chiếu được với `specs/070`, `specs/100` và `full-schema.md` |
+| Review PR #63 lần đầu (Comment) | Bỏ, thay bằng biên bản đầy đủ | Thiếu đối chiếu spec và acceptance criteria |
+| Biên bản review PR #63 (REQUEST CHANGES) | Dùng | AI tự chạy test 87/87, lint, build trước khi kết luận |
+
+### Cách kiểm chứng
+
+- Review `5734820980` trên PR #63, comment trên PR #61, trạng thái các PR đối chiếu được trên GitHub.
+
+---
+
+## Mục 30: Thử nối 030 với 040 và giải xung đột merge `main` (không có code mới)
+
+**Task: không gắn mã Jira (thử nghiệm tích hợp 030 → 040)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-06 |
+| Giờ truy cập | 09:13 – 09:36 |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `specs/030-meal-planner/`, `specs/040-shopping-list/`, `specs/031-ai-weekly-meal-planner/tasks.md` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Opus 5.5 (`claude-opus-5-5`) |
+| Mục đích | Nối lịch tuần của 030 với shopping list của 040 (đưa dữ liệu từ lịch tuần sang shopping list) và giải xung đột khi merge |
+| Nhánh Git | `feature/030-040-meal-plan-import`, tạo từ `origin/feature/030-meal-planner`; đang dở một lần merge `origin/main` |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Opus 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 09:13 ngày 06/11/2026, prompt: "liên kết phần 030 lại với phần 040 được chưa bạn. đưa dữ liệu từ lịch tuần sang shopping list", dùng để nối 030 và 040 và giải xung đột merge; AI chưa viết dòng code nào cho việc nối và làm hỏng bước giải xung đột (xem bên dưới), Hiển dừng phiên.
+
+### Prompt đã dùng
+
+```text
+liên kết phần 030 lại với phần 040 được chưa bạn. đưa dữ liệu từ lịch tuần sang shopping list
+```
+
+(Hiển ngắt phiên lúc 09:21.)
+
+### Tóm tắt phản hồi của AI
+
+- AI viết script gộp `specs/031-ai-weekly-meal-planner/tasks.md` đang có 9 dòng conflict marker. File dùng CRLF nên regex không khớp (`hunks 0`), lần sửa thứ hai vẫn không có tác dụng.
+- **Lỗi của AI (tự nhận):** lệnh tiếp theo vẫn chạy `git add`, nên file còn nguyên 9 dòng conflict marker đã bị stage. `git diff --diff-filter=U` báo 0 conflict nhưng thực tế chưa giải quyết. AI khuyên không commit merge này.
+- Kết quả: 030 và 040 vẫn chưa được nối, chưa có dòng code nào cho việc này, chưa commit, chưa push. Về sau (11/11, Mục 33) merge này được hoàn tất thành commit `82d3c70`; AI đã kiểm tra ngoài 3 file Hiển giải xung đột (`spec.md` và `tasks.md` của 031, `docker-compose.yml`) không có thay đổi lạ.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Script gộp `tasks.md` của 031 | Bỏ | Làm file lỗi bị stage; Hiển tự giải xung đột (xem Mục 33) |
+| Việc nối 030 và 040 | Chưa làm | Hiển dừng phiên |
+
+### Cách kiểm chứng
+
+- Mục 33 xác nhận kết quả merge cuối; `git log` có commit `82d3c70` (merge).
+
+---
+
+## Mục 31: Task SCRUM-72 – tạo plan, research, data model, contracts, quickstart và tasks cho 010 và 011
+
+**Task: SCRUM-72**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-06 (tối) và 2026-11-07 (sáng) |
+| Giờ truy cập | 06/11: 19:44 – 22:15 (010), 21:22 – 22:08 (011); 07/11: 08:18 – 08:57 |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `specs/010-user-authentication-roles/` và `specs/011-user-profile-dietary/` (plan, research, data-model, quickstart, `contracts/openapi.yaml`, `contracts/integration.md`, tasks), `specs/030-meal-planner/` làm mẫu, `specs/100-admin-moderation/` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Opus 5.5 (`claude-opus-5-5`); skill `speckit-plan`, `speckit-tasks`, `speckit-analyze` |
+| Mục đích | Sinh bộ tài liệu Spec Kit còn thiếu của 010 và 011 theo mẫu của 030; chốt các điểm còn mở; sửa các lỗi `/speckit-analyze` phát hiện |
+| Nhánh Git | `feature/030-040-meal-plan-import` (theo yêu cầu "không tạo branch mới", plan ghi `feature/SCRUM-xx-…` chờ mã Jira) |
+
+Mục này là phần chuẩn bị của Mục 26 (Mục 26 bắt đầu bằng `/speckit-analyze` lúc 09:12 ngày 07/11, sau các bản sửa dưới đây).
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Opus 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 19:44 ngày 06/11 đến 08:57 ngày 07/11/2026, prompt: "hãy viết prompt cho tôi để có thể tạo ra các file của thư mục specs/010-user-authentication-roles giống như trong thư mục specs/030-meal-planner", sau đó `/speckit-plan`, `/speckit-tasks`, `/speckit-analyze` cho 010 và 011 (nguyên văn trong hội thoại), dùng để tạo tài liệu thiết kế; AI tạo 6 file thiết kế và `tasks.md` cho mỗi spec (010: 189 task; 011: 140 task), chốt hàng chục điểm còn mở và sửa các lỗi phân tích; Hiển ra các yêu cầu bổ sung (ví dụ quy tắc hoãn xóa) và chỉ định các dòng cần sửa ngày 07/11; các quyết định AI chốt thay Hiển xem bảng cuối.
+
+### Prompt đã dùng
+
+Tóm lược:
+
+1. (19:44) Nhờ viết prompt tạo các file của 010 giống 030. AI đề xuất hai prompt chạy lần lượt (`/speckit-plan` rồi `/speckit-tasks`) và một prompt rà soát; lưu ý `.specify/feature.json` đang trỏ sang 011 nên đặt `SPECIFY_FEATURE_DIRECTORY`. Tương tự cho 011 lúc 21:22 (3 prompt).
+2. (19:53) `/speckit-plan` cho 010 (chỉ tạo file trong thư mục 010, không sửa `spec.md`, code, migration, `full-schema.md`; trả lời 14 câu research; mẫu 030).
+3. (20:22) Dán lại kết quả plan và yêu cầu **chốt các mục còn mở**; (20:41) bổ sung quy tắc: tài khoản chưa xác minh đang bị đình chỉ không bị xóa sau 7 ngày khi còn án.
+4. (20:45) `/speckit-tasks` cho 010 (chỉ tạo `tasks.md`, mẫu `specs/030-meal-planner/tasks.md`).
+5. (21:34) `/speckit-plan` cho 011; (22:08) "hãy chốt các vấn đề cho tôi".
+6. (22:15) `/speckit-analyze` cho 010 (không sửa file).
+7. (07/11 08:18) "Sửa spec 011 theo các dòng 1, 3, 6, 10, 11, 12, 16. Sửa spec 010 theo dòng 12, 13."
+8. (07/11 08:23) "hãy đề xuất nội dung sửa cụ thể cho 8 lỗi HIGH và sửa cho tôi"; 08:43: "hãy sửa lỗi medium và low xong viết cho tôi prompt để tôi chạy speckit-analyze"; 08:57: `/speckit-tasks` cho 011.
+
+### Tóm tắt phản hồi của AI
+
+- **010:** `plan.md`, `research.md` (R1 – R16, cộng bảng 26 điểm cần chốt, sau thêm điểm 27), `data-model.md` (đề xuất `V102` – `V104`), `quickstart.md`, `contracts/openapi.yaml`, `contracts/integration.md`, `tasks.md` (189 task, 126 task `[P]`; T001 mã Jira và T002 duyệt PR đang chặn mọi task từ T003). Script đối chiếu: đủ 37 FR/NFR và 7 SC; 26 acceptance scenario và 15 edge case đều có task test.
+- **011:** 6 file thiết kế (`research.md` R1 – R20, 14 endpoint trong `openapi.yaml`, bảng 19 điểm cần chốt), `tasks.md` 140 task (40/40 acceptance scenario và 18/18 edge case có task test), sửa `checklists/requirements.md` từ 200 xuống 50 nguyên liệu loại trừ.
+- **`/speckit-analyze` 010 (22:15):** 1 CRITICAL, 8 HIGH, 13 MEDIUM, 5 LOW. AI sửa 8 HIGH (ví dụ I1 mất mạng khi mở app bị đẩy về `/login`, I2 đăng nhập Google xóa án của tài khoản chưa xác minh, I3 spec 100 không có quy trình khiếu nại, I4 spec 100 ghi cấm "không thể hoàn tác"), rồi 9 MEDIUM và 5 LOW (4 MEDIUM đã được bản trước xử lý).
+- **Các quyết định do AI chốt thay Hiển** theo yêu cầu "hãy chốt các vấn đề cho tôi" (24/26 mục của 010 và 17/19 mục của 011; hai mục còn mở là mã Jira và hosting/mapping dị ứng, cần người thật): Moderator đình chỉ Member và Contributor tối đa 30 ngày; đình chỉ có hiệu lực ở request kế tiếp (spec 100 phải sửa theo); đóng tài khoản cho người bị cấm; household trống dùng 2 ở mọi spec; diet type có 4 giá trị, không có Keto; **công thức `ARCHIVED` được giữ lại khi xóa tài khoản (khác chữ của FR-034 và khác đề xuất trước của chính AI)**. AI tự ghi rằng đây là lựa chọn của AI nên Hiển phải đọc lại và Duy phải duyệt qua PR; AI đổi Status của 010 thành "In Review".
+- Hạn chế: không chạy code, migration hay `openapi.yaml` (chưa có `node_modules` để parse); các sửa đổi spec 100 chờ Duy (E) xác nhận.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Bộ tài liệu plan, research, data-model, contracts, quickstart, tasks của 010 và 011 | Dùng làm bản nháp, đưa vào PR #84 | Sau đó được rà qua `/speckit-analyze` nhiều lượt (Mục 26, 27, 34) và Duy, Hưng review |
+| Các quyết định AI chốt thay Hiển | Dùng tạm, chờ Duy duyệt PR | Không phải quyết định đã được nhóm duyệt |
+| Quy tắc hoãn xóa tài khoản chưa xác minh đang bị đình chỉ | Dùng | Do Hiển yêu cầu thêm (20:41) |
+
+### Cách kiểm chứng
+
+- Số liệu task, số FR/NFR đếm bằng script của AI; Mục 26 và 27 ghi các lượt kiểm chứng tiếp theo.
+
+---
+
+## Mục 32: Review PR #83 (spec 070 và 100, research) và soạn comment
+
+**Task: review PR #83 của Chung (transcript không ghi mã Jira)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-11 |
+| Giờ truy cập | 20:28 – 20:31 |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | PR #83 "docs(specs): ratify spec 070 & 100 and add technical research documents (Phase 1 & 2)", `docs/analysis-and-design/database/full-schema.md` §4.9 và §4.10, nhánh `feature/SCRUM-72-spec-kit-010-011` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Opus 5.5 |
+| Mục đích | Review PR #83 và viết comment để Hiển đăng |
+| Nhánh Git | Không sửa repo |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Opus 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 20:28 ngày 11/11/2026, prompt: "hãy vào review PR docs(specs): ratify spec 070 & 100 and add technical research documents (Phase 1 & 2)- #83", rồi "hãy viết comment chô tôi", dùng để review PR #83; AI đọc diff bằng `gh` (9 lệnh Bash, 1 lần đọc file) và soạn comment; Hiển tự đăng.
+
+### Prompt đã dùng
+
+```text
+hãy vào review PR docs(specs): ratify spec 070 & 100 and add technical research documents (Phase 1 & 2)- #83
+```
+
+```text
+hãy viết comment chô tôi
+```
+
+### Tóm tắt phản hồi của AI
+
+- Kết luận: **Request changes**, chưa nên merge. Nghiệp vụ mới hợp lý (chặn tác giả tự đánh giá, giới hạn tốc độ đăng, nút "Hữu ích", tự ẩn khi đủ 10 báo cáo, khóa lạc quan bằng `version`) nhưng spec chuyển "Ratified" khi còn lệch.
+- Lỗi chặn: (1) lệch `full-schema.md` §4.9, §4.10 (`reviews`/`cooksnaps` dùng `status VISIBLE/HIDDEN`, không `deleted_at`; `reports` dùng cột FK riêng và `CHECK num_nonnulls = 1`, status `OPEN`; `audit_logs` có `actor_id` NULL được); (2) tên cột viết kiểu "a / b" (ví dụ `photo_url` / `image_url`); (3) xung đột với nhánh `feature/SCRUM-72-spec-kit-010-011` (commit `a9b92cc`).
+- Comment gửi tác giả (`itzchugnn`) viết giọng đồng đội, dán thẳng vào ô review. AI không đăng gì.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Các lỗi lệch schema | Dùng, đối chiếu được với `full-schema.md` | Có số mục và tên cột cụ thể |
+| Nội dung comment | đăng nguyên văn | Transcript chỉ cho thấy bản nháp |
+
+### Cách kiểm chứng
+
+- Đối chiếu với `full-schema.md` §4.9, §4.10 và PR #83 trên GitHub.
+
+---
+
+## Mục 33: Task SCRUM-74 (chuẩn bị) – kiểm tra tiến độ, cập nhật `main`, tạo nhánh, merge và soạn prompt triển khai
+
+**Task: SCRUM-74, SCRUM-75**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-11 |
+| Giờ truy cập | 12:45 – 13:06 (phiên riêng, còn mở tới 14:01 ngày 12/11); 20:45 (một câu hỏi trong phiên SCRUM-72 của Mục 26) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `pa4-guide.md` (SCRUM-74, 75), `specs/010-user-authentication-roles/tasks.md`, `.specify/memory/constitution.md` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Opus 5.5 (một lượt cuối ngày 12/11 sau khi Hiển chạy `/model sonnet`) |
+| Mục đích | Kiểm tra SCRUM-74, 75 đã làm chưa; kéo `main` mới; tạo nhánh `feature/SCRUM-74-auth-backend`; commit, merge; viết prompt `/speckit-implement`; trả lời có nên chạy implement trước khi PR SCRUM-72 được duyệt |
+| Nhánh Git | `feature/030-040-meal-plan-import` → `feature/SCRUM-74-auth-backend` |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Opus 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 12:45 ngày 11/11/2026, prompt: "@pa4-guide.md hãy xem file và kiểm tra xem Scrum 74 và 75 tôi đã làm được chưa", "hãy tạo nhánh cho tôi", "hãy commit trước rồi chuyển qua cho tôi", "hãy merge", "hãy viết prompt cho tôi để thực hiện Scrum 74", dùng để chuẩn bị SCRUM-74; AI quét các nhánh, cập nhật `main`, tạo nhánh, **chạy `git commit`, `git stash` và `git merge`** trên máy của Hiển và soạn prompt triển khai; Hiển ra từng lệnh.
+
+### Prompt đã dùng
+
+1. (12:45) "@pa4-guide.md hãy xem file và kiểm tra xem Scrum 74 và 75 tôi đã làm được chưa".
+2. (12:59) "hãy kiểm tra code mới nhất trên main và pull về cho tôi".
+3. (13:00) "hãy tạo nhánh cho tôi"; (13:02) "hãy commit trước rồi chuyển qua cho tôi"; (13:05) "hãy merge".
+4. (13:06) "hãy viết prompt cho tôi để thực hiện Scrum 74".
+5. (20:45, phiên SCRUM-72) "nếu chưa được approve thì tôi chạy trước speckit implememt được không".
+
+### Tóm tắt phản hồi của AI
+
+- SCRUM-74 và 75 chưa có dòng code nào; thứ đã có là tài liệu Spec Kit của SCRUM-72, `V101__users_auth.sql`, và `CurrentUser` vẫn ghi "Spec 010 will implement it…". `tasks.md` của 010 mới xong T001.
+- `main` ở máy cũ; AI cập nhật lên `544bb37` (PR #81, thêm 76 commit gồm search 020, AI planner 031, frontend shell). Tạo nhánh `feature/SCRUM-74-auth-backend` từ đó nhưng **chưa chuyển** vì nhánh 030-040 còn 178 file chưa commit, đưa ra 3 cách và Hiển chọn commit trước.
+- **Phát hiện và xử lý:** nhánh 030-040 đang có một merge `main` làm dở (PR #72). AI định tách 4 commit nhưng Git không cho; lệnh commit cuối hoàn tất merge thành commit `82d3c70`, AI sửa lại thông điệp. Các thay đổi chưa staged được cất vào `stash@{0}`; trong đó có phần sửa `ai_log_hien.md` làm mất cột cuối của 3 dòng bảng (AI báo Hiển xem lại) và spec 080 chỉ có ở máy.
+- "hãy merge": nhánh SCRUM-74 được fast-forward lên `bd611ff` (chứa nhánh SCRUM-72), không có conflict.
+- Prompt `/speckit-implement` cho SCRUM-74 (Phase 1 – 5 backend, TDD, không push, không merge vào `main`, không thêm dòng Co-Authored-By) được soạn và Hiển dán vào phiên mới (Mục 35).
+- Câu hỏi 20:45: AI trả lời **không nên** chạy implement trước khi PR SCRUM-72 được duyệt (vi phạm nguyên tắc I của constitution; T002 sẽ phải bị đánh dấu sai sự thật), và nếu nhóm vẫn quyết định làm trước thì phải ghi rõ trong Sprint 4 report và AI log. Hiển bắt đầu implement ngày 12/11 lúc 14:01; khi đó PR #84 đã vào `main` (merge commit `b18cd2e`, 14:05) và AI merge `origin/main` vào nhánh SCRUM-74 (Mục 35).
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Nhánh `feature/SCRUM-74-auth-backend` | Dùng | Tạo từ `main` mới, sau đó nhận SCRUM-72 qua merge |
+| Lời khuyên không implement trước khi PR được duyệt | Dùng (Hiển implement sau khi PR #84 merge) | Theo constitution nguyên tắc I |
+
+### Cách kiểm chứng
+
+- `git reflog` có `82d3c70` (merge) và việc fast-forward lên `bd611ff`.
+
+---
+
+## Mục 34: Task SCRUM-72 – `/speckit-analyze` lần 4 sau review PR #84 và sửa F1 – F9
+
+**Task: SCRUM-72**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-12 |
+| Giờ truy cập | 13:48 – 13:55 (cùng phiên Claude Code của Mục 26 và 27) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `specs/010-user-authentication-roles/`, `specs/011-user-profile-dietary/`, `specs/100-admin-moderation/`; code `main` (`RecipeSearchController`, `PublicRoutes`, `session.ts`, `DevHeaderSearchViewer`) |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Sonnet 5.5 |
+| Mục đích | Chạy lại `/speckit-analyze` cho 010 sau khi gộp `main` và sửa theo review PR #84; sửa các phát hiện |
+| Nhánh Git | `feature/SCRUM-72-spec-kit-010-011` (worktree `../WikiCook-SCRUM-72`); kết quả được commit `7ca0520` lúc 13:54 |
+
+Cập nhật Mục 27: dòng "AI chưa chạy lại `/speckit-analyze`" đúng tại thời điểm viết Mục 27; sau đó AI đã chạy lại như mô tả dưới đây.
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 13:48 ngày 12/11/2026, prompt: "có" (đồng ý chạy `/speckit-analyze` do AI đề nghị), rồi "hãy sửa cho tôi", dùng để phân tích lại 010 sau review; AI chạy `/speckit-analyze` (lần 4), tìm F1 – F9 và sửa trong tài liệu 010, 011, 100.
+
+### Prompt đã dùng
+
+```text
+có
+```
+
+(AI đề nghị chạy lại `/speckit-analyze` sau khi Hiển báo "tôi đã push rồi" lúc 13:47; skill chạy với feature `specs/010-user-authentication-roles` trong worktree SCRUM-72.)
+
+```text
+hãy sửa cho tôi
+```
+
+```text
+cần push lên nhánh khác không, hiện  tại đang ở nhánh Scrum 74
+```
+
+### Tóm tắt phản hồi của AI
+
+- Kiểm chứng 7 mục sửa từ Mục 27 đều khớp; phát hiện mới do `main` đổi: **F1 (HIGH)** `main` đã có `RecipeSearchController` (`GET /api/v1/recipes/search`, `/search/options`, `/featured`), nhưng 010 mặc định từ chối mọi `/api/**` chưa khai báo, nên Phase 2 sẽ làm trang chủ và tìm kiếm trả 401 cho khách; **F2 (HIGH)** dev identity của `session.ts`, `addIdentity` và `DevHeaderSearchViewer` chưa được tính; F3 `finishExpired` trong cùng giao dịch sẽ bị rollback khi lỗi 409; F4 – F9 (enum `LiftReason`, test `audit_logs` không dọn được, danh sách việc của Dự, spec 100 gọi `AccountAdminFacade.suspend`, header đăng xuất và route công khai, dòng "Trang chủ" lỗi thời).
+- Sửa: `PublicRoutes` (T043) khai báo 3 route tìm kiếm công khai; thêm T019a, T042a (`AuthSearchViewer`); `finishExpired` chạy `REQUIRES_NEW`; thêm `LiftReason`; tổng 202 task, mã không trùng.
+- Hạn chế: AI không chạy lại `/speckit-analyze` sau lượt sửa này; AI ghi nhận các nhãn **[CODE]/[TL]/[HV]** để phân biệt điều đã đọc từ code, từ tài liệu và suy luận từ hiểu biết về framework.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Sửa F1 – F9 | Dùng, đã commit `7ca0520` | Là cơ sở để triển khai Phase 2 đúng với `main` mới |
+| Quyết định `finishExpired` dùng `REQUIRES_NEW` | Dùng | Về sau được hiện thực ở Mục 35 |
+
+### Cách kiểm chứng
+
+- `git show 7ca0520`; PR #84 đã merge lúc 14:05 ngày 12/11 (commit `b18cd2e`).
+- Chưa chạy lại `/speckit-analyze` sau lượt sửa.
+
+---
+
+## Mục 35: Task SCRUM-74 – triển khai backend 010 (Phase 1 – 5), kiểm tra hoàn thành và soạn mô tả PR
+
+**Task: SCRUM-74**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-12, 2026-11-13, 2026-11-15 |
+| Giờ truy cập | 12/11 14:01 – 14:31 (Phase 1); 13/11 07:47 – 09:56 (Phase 2 – 4, chuyển ổ D); 15/11 09:28 – 09:59 (Phase 5, T184, mô tả PR) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `specs/010-user-authentication-roles/` (`tasks.md`, `plan.md`, `contracts/openapi.yaml`), `pa4-guide.md` (SCRUM-74), code 030, 031, 040 (chỉ phần định danh) |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Sonnet 5.5 (`claude-sonnet-5-5`), skill `speckit-implement` |
+| Mục đích | Hiện thực phần backend của 010: Phase 1 Setup, Phase 2 Foundational, US1 Sign in, US2 Register + verify email, US3 Role-based access; T184 (JaCoCo) |
+| Nhánh Git | `feature/SCRUM-74-auth-backend`, 23 commit đi trước `origin/main` (`b18cd2e`), toàn bộ tác giả Git là Hiển, không có dòng Co-Authored-By theo yêu cầu. PR #89 "Feature/scrum 74 auth backend" |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5 (claude-sonnet-5-5), Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập từ 14:01 ngày 12/11 đến 09:59 ngày 15/11/2026, prompt: `/speckit-implement` kèm brief "Thực hiện SCRUM-74: Backend cho spec 010 User Authentication & Roles" (nguyên văn trong hội thoại, tóm lược bên dưới), dùng để hiện thực backend 010 theo TDD; AI cài môi trường (JDK 21, Maven, Docker), viết test trước rồi code cho Phase 1 – 5, chạy `mvn verify` sau mỗi phase, tạo 23 commit và soạn mô tả PR; Hiển xác nhận từng phase bằng lệnh kế tiếp; việc push và mở PR do Hiển thực hiện.
+
+### Prompt đã dùng
+
+Brief ban đầu (14:01), tóm lược: nhánh `feature/SCRUM-74-auth-backend`; đọc `specs/010…` và `constitution.md`; phạm vi MVP chỉ backend: Phase 1 (T003 – T009, bỏ T010 frontend), Phase 2 (T011 – T022, T028 – T047), backend của Phase 3 – 5, cuối cùng T184 (JaCoCo `com.wikicook.auth.service` ≥ 70% line và branch); **không làm** frontend (SCRUM-76 của Hưng), Phase 6 – 9, T170; riêng T002 phải hỏi Hiển đã duyệt chưa; TDD bắt buộc (test trước, FAIL, rồi GREEN); IT dùng `AbstractPostgresIT` (Testcontainers pgvector, không H2); task ⛓ (T022, T044 – T047) chỉ đổi phần định danh; Conventional Commits có mã Jira; commit nhỏ; **không** thêm Co-Authored-By hay "Generated with Claude Code"; **không push, không merge vào `main`**; báo cáo tiếng Việt sau mỗi phase (task xong, kết quả `mvn verify`, file người khác đã sửa, điểm cần Hiển quyết) rồi dừng chờ xác nhận.
+
+Các lượt sau của Hiển: "hãy cài giúp tôi" (14:11), "hãy chạy phase 2" (13/11 07:47), "có thể chuyển hết qua ổ D không" (08:31), "chuyển docker sang ổ D" (08:35), "sang phase 3" (08:48), "hãy sang phase 4" (09:09; lượt này bị cắt giữa chừng do lỗi mạng `ENOTFOUND` lúc 09:14, Hiển gửi lại "tiếp tục" lúc 09:20), "chuyển sang phase 5" (15/11 09:28), "hãy kiểm tra xem tôi đã hoàn thành Scrum 74 chưa, có cần push lên hay pull từ main về không" (09:52), "bạn hãy tick T184." (09:56), "hãy viết cho tôi phần description" (09:57).
+
+### Tóm tắt phản hồi của AI
+
+- **Điểm lệch so với brief:** nhánh SCRUM-74 chưa có tài liệu SCRUM-72 như brief nói; AI `git fetch` thấy PR #84 đã vào `origin/main` và merge (fast-forward, HEAD `b18cd2e`). Checklist `requirements.md` còn 1 mục chưa tick (AI báo, không chặn code). AI hỏi Hiển về T002 trước khi bắt đầu T003 như brief yêu cầu.
+- **Môi trường:** cài JDK 21.0.13, Maven 3.9.11, Docker Desktop 29.9.3 bằng PowerShell. Ổ `C:` gần đầy nên Docker báo `read-only file system` lần đầu; AI chuyển dữ liệu Docker sang `D:\DockerWSL`, sau đó theo yêu cầu chuyển JDK, Maven, kho Maven, junction `D:\wk` và cả chương trình Docker sang ổ D (gỡ rồi cài lại, image cũ mất và tải lại). Đường dẫn dự án có tiếng Việt làm JaCoCo crash nên Maven chạy qua junction ASCII.
+- **Phase 1 (T002 – T009):** thêm starter `oauth2-resource-server`, `oauth2-client`, `mail`; `spring-security-test`, `wiremock-standalone`; luật JaCoCo ≥ 0,70 cho `com.wikicook.auth.service`; biến môi trường trong `.env.example` (không có giá trị thật), service `mailpit`, `FLYWAY_OUT_OF_ORDER`. Mốc trước khi sửa: `mvn verify` xanh; sau khi bật security, 25/266 unit và 67/165 IT đỏ (92 lỗi) do mọi `/api/**` bị chặn, đúng như dự kiến.
+- **Phase 2 (T011 – T022, T028 – T047):** migration `V102` – `V104` (`audit_logs` có trigger chỉ-thêm, `user_suspensions`, `blocked_emails`, bảng email, cột phiên), 10 entity, `PrehashedBCryptPasswordEncoder`, `BcryptBulkhead`, `EmailHasher`, `AccessTokenService`, `SecurityConfig`, `SessionJwtAuthenticationConverter` (kiểm phiên đúng 4 bước, mỗi request đúng một query, có test đếm), `AuditService`, bỏ `X-User-Id` ở `ShoppingListController`. Kết quả: app 344 unit và 206 IT, **0 đỏ** (trước 92 đỏ).
+- **Phase 3 (US1 Sign in):** `SignInThrottle` (khóa 5 lần trong 15 phút), `SessionService` (refresh token 256 bit chỉ lưu SHA-256, xoay vòng, ân hạn 10 giây, phát hiện dùng lại), `SignInService`, `AuthController` (`/auth/login`, `/auth/refresh`, `/auth/logout`, `/auth/me`). App: 371 unit và 246 IT, 0 đỏ.
+- **Phase 4 (US2 Register + verify email):** `@ValidPassword`, `EmailRequestLimiter` (advisory lock), `OneTimeTokenService`, `LinkMailer`, mẫu email tiếng Việt, `RegistrationService`, `POST /auth/register`, `/confirm`, `/resend`. App: 401 unit và 289 IT, 0 đỏ.
+- **Phase 5 (US3 Role-based access):** `PermissionMatrixIT` 45 ca (58 test kể cả ca Member chưa xác minh), `AccountActionPolicy` (33 test), `AccountAdminService` (đổi vai trò, đình chỉ, cấm, gỡ án trong một transaction), `POST /auth/reauthenticate`, `AuditLogController` chỉ đọc, `AdminBootstrapRunner`, sửa `openapi.yaml` (T114). App: 434 unit và 413 IT, 0 đỏ.
+- **Kết quả cuối:** `mvn verify` BUILD SUCCESS; AI 60 unit và 27 IT (2 skipped); app 434 unit và 413 IT; JaCoCo `com.wikicook.auth.service` **97,4% line (673/691), 90,5% branch (257/284)**, vượt ngưỡng 70%. T184 được tick ở commit `bc6aa8c` theo yêu cầu của Hiển.
+- **File của người khác đã sửa (⛓), chỉ đổi phần định danh:** 040: `ShoppingListController`, `ShoppingListControllerTest`, `F1_CrossRequestImportMergesIT`, `F3_GetActiveCreatesListForNewUserIT`, `F4_ArchiveRestoreIT`; 030: `HeaderCurrentUser` chuyển từ `mealplan/support` sang `support/` (thêm `@Primary` và filter chain permit-all cho `/api/**`), đổi import ở 5 IT và `addFilters = false` ở `MealPlanExceptionHandlerTest`; 020 và 031: các IT chuyển sang `HeaderCurrentUser` và JWT thật (commit `badbe92`).
+- **Điểm AI nêu cho Hiển quyết định (còn chờ khi viết mục này):** route tìm kiếm là "đăng nhập tùy chọn"; tắt CSRF toàn bộ; ranh giới khóa 15 phút đọc là "ngặt nhỏ hơn 15 phút"; tên audit `SUSPENSION_EXPIRED` khi án tự hết hạn; `finishExpired` đã làm trước hạn (một phần T164); `closureToken` cho tài khoản bị cấm (R16) và `OutboxDispatcher` gửi email thật chưa có, để Phase 8.
+- **Kiểm tra hoàn thành (09:52):** AI kết luận code và test xong nhưng chưa "Done" theo `pa4-guide.md` vì PR chưa tồn tại (nhánh chưa push); khuyên push nhánh và **không merge vào `main`** trước SCRUM-76 vì frontend hiện tại sẽ hỏng (mọi `/api/**` không JWT trả 401). T170 (xóa dev stub) chưa làm. AI không tự push; sau đó nhánh được đẩy lên và PR #89 được mở.
+- **Mô tả PR (09:57):** AI soạn mô tả tiếng Việt cho Dự (reviewer) và chủ module 020/030/031/040, có cảnh báo "KHÔNG merge vào `main` trước SCRUM-76" và danh sách file ⛓; AI bỏ dòng "Generated with Claude Code" theo quy tắc của Hiển.
+- Sai sót và hạn chế của AI cần ghi nhận:
+  1. Các kịch bản Checkpoint chạy tay (ví dụ Q1 – Q18, Q46) **chưa được chạy** vì chưa có frontend; mới được kiểm bằng test tự động.
+  2. Tại thời điểm kết thúc, Phase 6 – 9 (đặt lại mật khẩu, Google sign-in, tích hợp, polish) và T170 chưa làm; chỉ phạm vi Phase 1 – 5 và T184 đã xong.
+  3. AI thêm một số test ngoài `tasks.md` (ví dụ `AuthPropertiesTest`, `AuditServiceTest`, `BlockedEmailServiceTest`); cần Hiển xác nhận là chấp nhận được.
+  4. Lần chạy `mvn verify` đầu tiên dùng `maven.test.failure.ignore` chỉ để lấy số liệu cơ sở, không phải bản build đạt.
+  5. Hai quyết định thiết kế (đọc "trong 15 phút" là ngặt nhỏ hơn; route tìm kiếm đăng nhập tùy chọn) là cách đọc của AI, chưa có người duyệt.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Toàn bộ code, test và migration Phase 1 – 5 | Dùng | Test chạy xanh; chờ review của Dự |
+| 23 commit do AI tạo (không có Co-Authored-By) | Dùng | Theo yêu cầu của Hiển trong brief |
+| File ⛓ của 030, 031, 040 | Dùng, cần chủ module xem lại | Chỉ đổi phần định danh, theo `tasks.md` |
+| T170 (xóa dev stub), Phase 6 – 9 | Chưa làm | Ngoài phạm vi brief |
+| Mô tả PR | Dùng | AI bỏ dòng attribution theo yêu cầu |
+
+### Cách kiểm chứng
+
+- `mvn verify` (Maven qua junction `D:\wk`): BUILD SUCCESS, số test như trên; JaCoCo `com.wikicook.auth.service` 97,4% line, 90,5% branch.
+- `git log b18cd2e..feature/SCRUM-74-auth-backend`: 23 commit, 185 file thay đổi (+13.052/−237).
+- Chưa kiểm: Checkpoint chạy tay, hành vi với frontend (chờ SCRUM-76).
+
+---
+
+## Mục 36: Task SCRUM-80 – kiểm tra SCRUM-80, 81, soạn prompt và viết Part B (Tech Stack và C4 Level 1)
+
+**Task: SCRUM-80**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-15 |
+| Giờ truy cập | 10:00 – 10:03 (kiểm tra và soạn prompt), 10:07 – 10:15 (thực hiện) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `pa4-guide.md` (SCRUM-80, 81), `docs/analysis-and-design/architecture.md`, `.specify/memory/constitution.md`, `src/backend/pom.xml`, `application.yml`, `docker-compose.yml` (gốc và backend), `src/backend/Dockerfile`, `src/frontend/package.json` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Sonnet 5.5 (hai phiên: soạn prompt, thực hiện) |
+| Mục đích | Kiểm tra SCRUM-80 và 81 đã làm chưa; viết prompt cho SCRUM-80; viết Part B của `architecture.md`: tech stack thực tế và C4 Level 1 System Context bằng Mermaid |
+| Nhánh Git | `docs/SCRUM-80-tech-stack-c4-l1` (AI fast-forward lên `origin/main` `b18cd2e` trước khi làm); thay đổi ở `architecture.md` chưa commit khi viết mục này |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 10:00 và 10:07 ngày 15/11/2026, prompt: "hãy kiểm tra xem tôi đã làm được SCRUM 80 và 81 chưa", "hãy viết prompt đề làm Scrum 80", rồi dán prompt đó vào phiên mới (nguyên văn trong hội thoại), dùng để làm Part B; AI kiểm chứng tech stack theo cấu hình thật, viết lại `architecture.md` (+176/−65 dòng) và render thử sơ đồ; Hiển review và là người quyết định nội dung nộp.
+
+### Prompt đã dùng
+
+1. (10:00) "hãy kiểm tra xem tôi đã làm được SCRUM 80 và 81 chưa".
+2. (10:02) "hãy viết prompt đề làm Scrum 80".
+3. (10:07, phiên mới) Prompt do AI soạn ở bước 2, tóm lược: làm SCRUM-80 (Part B), người làm Hiển, reviewer Duy, hạn 17/11; file đích `docs/analysis-and-design/architecture.md` (bản PA1, 102 dòng); **không làm Part C** (SCRUM-81); đọc trước khi sửa; kiểm chứng từng dòng tech stack với `pom.xml`, `application.yml`, Compose, Dockerfile, `package.json` thay vì tin tài liệu PA1; vẽ C4 Level 1 bằng Mermaid; giải thích bằng tiếng Anh; phân biệt dịch vụ hiện có và dự kiến.
+
+### Tóm tắt phản hồi của AI
+
+- **Kiểm tra SCRUM-80 và 81 (10:00):** chưa làm. `architecture.md` 102 dòng, lần sửa cuối là commit PA1 `af3a9f3`, không có commit nào mang mã SCRUM-80 hay 81. AI lưu ý tài liệu PA1 ghi Redis, pgvector, Gemini Pro/GPT-4 và Text Embedding Model như đã có và cần kiểm chứng.
+- **Part B (10:07 – 10:15):** AI fast-forward nhánh lên `origin/main` (`b18cd2e`) rồi viết lại `architecture.md`. Bảng kiểm chứng (đối chiếu với `origin/main`): Java 21, Spring Boot 3.5.16, Hibernate 6.6.53, springdoc 2.8.13, Maven 3.9; PostgreSQL 16 với pgvector (client 0.1.6), `pg_trgm`, `unaccent`, Flyway 11.7.2 (15 migration `V001` – `V403`); React 18.3.1, Vite 6.4.5, Tailwind 3.4.19, TypeScript 5.9.3, React Router 6.30.6, nginx 1.27; Gemini API (LLM `gemini-3.5-flash`, embedding `gemini-embedding-001` 768 chiều; mặc định `mode=mock`, cần key mới gọi thật); Docker Compose (`db`, `app`, `web`, `migrate`), GitHub Actions, JUnit/Testcontainers/JaCoCo, Vitest/Playwright; scraper Python angingon.com chạy offline, không nằm trong app.
+- **Quyết định của AI:** vẽ bằng `flowchart` mô phỏng C4 thay vì `C4Context`, vì theo hiểu biết của AI `C4Context` không vẽ được nét đứt phân biệt hiện có và dự kiến; AI ghi lý do vào tài liệu và nói thẳng rằng chưa thử lại bằng `mmdc`. Sơ đồ render thử bằng `mmdc` 11 qua Edge, AI đã xem ảnh. File giữ CRLF toàn bộ.
+- Hạn chế: chưa commit, chưa push; không chạy ứng dụng để xác nhận từng dịch vụ hoạt động, chỉ đọc cấu hình; phần "dự kiến" phụ thuộc vào phạm vi PA4 mà Duy (reviewer) cần xác nhận.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Bảng kiểm chứng tech stack | Dùng | Số liệu lấy từ cấu hình thật; AI không chạy ứng dụng |
+| Sơ đồ C4 L1 dạng `flowchart` | Dùng | AI nêu lý do và giới hạn của quyết định này |
+| Part C (SCRUM-81) | Không làm | Theo brief, làm sau code freeze |
+
+### Cách kiểm chứng
+
+- `git diff docs/analysis-and-design/architecture.md`: +176/−65 dòng; Mermaid render bằng `mmdc`.
+
+---
+
+## Mục 37: Review PR #90 (SCRUM-76 giao diện đăng nhập/hồ sơ và SCRUM-87 biên bản standup)
+
+**Task: SCRUM-76, SCRUM-87 (Hiển là reviewer của SCRUM-76)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-16 |
+| Giờ truy cập | 11:56 – 11:57 |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | PR #90 (+6.987/−39 dòng, 102 file, từ `docs/PA4` vào `main`), `docs/management/reports/sprint-04/sprint-04-report.md` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Sonnet 5.5 |
+| Mục đích | Đọc PR #90 trên GitHub và nhận xét |
+| Nhánh Git | `docs/SCRUM-80-tech-stack-c4-l1`; không sửa repo |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 11:56 ngày 16/11/2026, prompt: "hãy lên github kiểm tra và nhận xét PR #90", dùng để review PR #90; AI đọc metadata và diff bằng `gh` (7 lệnh Bash) và viết nhận xét trong hội thoại; AI không đăng gì lên GitHub.
+
+### Prompt đã dùng
+
+```text
+hãy lên github kiểm tra và nhận xét PR #90
+```
+
+### Tóm tắt phản hồi của AI
+
+- Trạng thái lúc đọc: OPEN, MERGEABLE, CI `verify` xanh, chưa có review.
+- **Đề nghị chặn merge:** `sprint-04-report.md` mục 2.3 ghi Standup 02 ngày 19/11/2026 "5/5 có mặt" cùng nhiều kết quả chưa có thật tại ngày 16/11 (Backend 010 "hoàn thành 23 commit, 97% coverage" khi PR #89 còn OPEN; Frontend 070 và Backend 070 "hoàn thành"; C4 L3 và Deployment "hoàn thành"; "Code Freeze nhất trí 23:59 19/11"; ACT-04 – ACT-07 đánh dấu RESOLVED). AI đánh giá đây là biên bản viết trước cho tương lai, trái nguyên tắc "Evidence must be genuine" của `pa4-guide.md` và quy định AI usage, và đề xuất tách phần docs ra PR riêng, chỉ ghi Standup 02 sau khi họp thật. Standup 01 (14/11) cũng có chi tiết không kiểm chứng được (giờ họp, "BCrypt salt rounds").
+- Hạn chế: phiên chỉ gồm 7 lệnh Bash đọc dữ liệu từ `gh` và repo; không có bước chạy test hay build, nên phần giao diện SCRUM-76 (React) chưa được kiểm chứng bằng cách chạy.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Nhận xét về biên bản Standup 02 | Không đăng lên PR | `gh pr view 90` (kiểm ngày 19/11): không có bình luận hay review nào của `MaiHien3507`; chỉ có approve của `ThanhDu14` lúc 11:58 ngày 16/11 và PR được merge cùng lúc (04:58 UTC). Nhận xét chỉ nằm trong hội thoại. Việc có chuyển tới Hưng bằng kênh khác hay không thì transcript không cho biết |
+
+### Cách kiểm chứng
+
+- Đối chiếu `sprint-04-report.md` mục 2.3 với trạng thái PR #89 và ngày hiện tại (16/11/2026).
+
+---
+
+## Mục 38: Rà soát AI log và bổ sung các mục còn thiếu (Mục 28 – 38)
+
+**Task: SCRUM-85 (AI Usage Report, phần log cá nhân của Hiển)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-16 |
+| Giờ truy cập | Từ 11:59 ngày 16/11 (phiên hiện tại) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/ai_log/ai_log_hien.md`, `AI Usage Guidelines.pdf`, `pa4-guide.md` (SCRUM-85), transcript Claude Code, lịch sử Git |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Sonnet 5.5 |
+| Mục đích | Kiểm tra AI log đã đầy đủ chưa; bổ sung các lần dùng AI còn thiếu |
+| Nhánh Git | `docs/SCRUM-80-tech-stack-c4-l1`; chỉ sửa `docs/ai_log/ai_log_hien.md`, chưa commit |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập ngày 16/11/2026, prompt: "hãy kiểm tra xem hiện tại AI log của tôi đầy đủ chưa, nếu chưa thì hãy bổ sung cho tôi", dùng để đối chiếu AI log với các yêu cầu và với bằng chứng thật; AI đọc log, hướng dẫn của giảng viên, `pa4-guide.md`, lịch sử Git và các file transcript của Claude Code, rồi viết Mục 28 – 38 và thêm các dòng tương ứng vào bảng đầu file.
+
+### Prompt đã dùng
+
+```text
+hãy kiểm tra xem hiện tại AI log của tôi đầy đủ chưa, nếu chưa thì hãy bổ sung cho tôi
+```
+
+### Tóm tắt phản hồi của AI
+
+- Đối chiếu với `AI Usage Guidelines.pdf` (mục 5): mỗi lần dùng AI cần tên công cụ, phiên bản, nền tảng; thời gian truy cập; prompt; mục đích; phần nào do AI tạo; phần nào làm độc lập, đã chỉnh sửa hoặc kiểm chứng ra sao; ảnh chụp hoặc lịch sử chat. Log đang có Mục 1 – 27 (đến 12/11) đáp ứng cấu trúc này.
+- Phát hiện thiếu: toàn bộ công việc từ 12/11 (SCRUM-74, SCRUM-80, review PR #83, #90), và các phiên trước đó chưa có mục: review PR #52, #59, #61, #63 và phản hồi cho Hưng, thử nối 030 – 040, tạo tài liệu Spec Kit 010/011 ngày 06 – 07/11, chuẩn bị SCRUM-74, `/speckit-analyze` lần 4.
+- Cách làm: đọc các file transcript `.jsonl` bằng một script tạm (trích prompt người dùng, model, nhánh, công cụ đã gọi, câu trả lời cuối của mỗi lượt); đối chiếu với `git log`, `git reflog` và `gh pr list`; viết mục chỉ với dữ kiện nhìn thấy trong transcript. Không sửa Mục 1 – 27.
+- Hạn chế: các mục được viết sau khi sự việc xảy ra; những chỗ chỉ Hiển biết (đã chỉnh sửa gì, đã đăng gì) được để **Hiển điền**. Một số phiên nhỏ chưa được xem xét kỹ và chưa có mục riêng (ví dụ hỏi cách xử lý lỗi `git pull` ngày 19/10, soạn lại cấu trúc log ngày 20 – 22/10, các câu hỏi ngắn ngày 01 – 02/11 về `use-case-specification.md` và `wikicook-pa3-team-assignment.md`); Hiển cần xem lại và ghi thêm nếu các phiên này có tạo nội dung nộp.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Các ô "Hiển điền" | Bắt buộc điền hoặc xóa trước khi nộp | AI không biết Hiển đã làm gì ngoài transcript |
+
+### Cách kiểm chứng
+
+- Đối chiếu từng mục với file transcript, `git log` và GitHub.
+
+---
+
+## Mục 39: Task SCRUM-80 – chọn cách commit, cập nhật trạng thái auth sau PR #89, push và mở PR #94
+
+**Task: SCRUM-80**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-16 (commit, sửa tài liệu) và 2026-11-17 (push, mở PR) |
+| Giờ truy cập | 12:26 – 12:47 ngày 16/11; 14:49 – 14:51 ngày 17/11 |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/analysis-and-design/architecture.md`, `docs/ai_log/ai_log_hien.md`, PR #89, #91, #94 |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Sonnet 5.5; cùng hội thoại với Mục 36 (file transcript `1a8fe054`) |
+| Mục đích | Kiểm tra quyền push, tách commit, cập nhật `architecture.md` khi PR #89 vào `main`, viết mô tả PR, push và mở PR |
+| Nhánh Git | `docs/SCRUM-80-tech-stack-c4-l1` |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập từ 12:26 ngày 16/11/2026, prompt: "kiểm tra xem tôi đã có thể push code lên được chưa", "hãy chọn cách 2 và commit cho tôi nhưng chưa push", "đã merge vào main", "hãy push cho tôi", dùng để đưa Part B (SCRUM-80) lên GitHub; AI chạy `git`, `gh` và `mmdc`, sửa `architecture.md` (+37/−35 dòng) cho khớp `main` sau PR #89, và viết mô tả PR; Hiển chọn phương án và là người quyết định commit, push.
+
+### Prompt đã dùng
+
+1. (16/11 12:26) "kiểm tra xem tôi đã có thể push code lên được chưa"
+2. (12:28) "phần này đã viết AI log chưa, đã add và commit chưa"
+3. (12:29) "hãy chọn cách 2 và commit cho tôi nhưng chưa push"
+4. (12:31) "bây giờ tôi cần merge trước rồi mới push không"
+5. (12:35) "viết phần description cho tôi"
+6. (12:38) "đã merge vào main"
+7. (12:47) "hãy làm cho tôi"
+8. (17/11 14:49) "hãy push cho tôi"
+9. (14:50) "có"
+
+### Tóm tắt phản hồi của AI
+
+- **Quyền push (12:26):** `MaiHien3507` có `push: true` trên `ThanhDu14/WikiCook`, `main` được bảo vệ; `git push --dry-run` chạy được. Nhánh chậm 34 commit so với `origin/main`; email `git config` (`hien.hu20p390@gmail.com`) khác email của tài khoản `gh`.
+- **Tình trạng commit (12:28):** `architecture.md` và `ai_log_hien.md` (+567 dòng, Mục 28 – 38 do phiên khác viết) chưa commit. AI đưa 3 cách; Hiển chọn cách 2 (hai commit tách).
+- **Commit (12:29):** `48c5d7c` `docs(architecture): add tech stack and C4 level 1 (SCRUM-80)` (+176/−65) và `d75af28` `docs(ai-log): add AI log entries 28-38 for Hien (SCRUM-80)` (+567/−1). Mỗi commit chỉ `git add` một file, không có dòng Co-Authored-By; ba file untracked không đưa vào.
+- **Merge trước push?** Không cần: dùng `git merge-tree` mô phỏng với `origin/main`, kết quả sạch.
+- **PR #89 đã vào `main` (12:38 – 12:41):** AI đọc `origin/main` (`4538a7a`) và sửa `architecture.md`: Spring Security/JWT/BCrypt, SMTP xác minh, Moderator suspension, Administrator, Flyway 18 migration chuyển sang Current; Google sign-in và backend 011 vẫn Planned (khi đó chỉ có dependency, cấu hình và nút ở frontend). Render lại sơ đồ bằng `mmdc`. Commit `b9ff03e` `docs(architecture): mark auth as current after SCRUM-74 merge (SCRUM-80)` (12:47).
+- **Push và PR (17/11):** push `d75af28..b9ff03e`. Khi kiểm tra, AI phát hiện PR #91 từ chính nhánh này đã được merge vào `main` (chỉ gồm hai commit đầu), nên `b9ff03e` chưa có trên `main`. AI viết lại mô tả theo hướng "bổ sung cho #91" và mở **PR #94** với reviewer `DucDuyNguyen15-IT`; kiểm tra PR chỉ chứa `b9ff03e` (1 file, +37/−35) và merge thử sạch.
+- Hạn chế: AI không xác nhận Duy đã thực sự được gắn làm reviewer sau khi tạo PR; chưa có mục AI log cho phần cập nhật ngày 16/11 tại thời điểm đó (mục này bù lại).
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Cách 2: hai commit tách (kiến trúc, AI log) | Dùng | Hiển chọn ở prompt 3; PR không mang log của task khác |
+| Mô tả PR viết lúc 12:35 | Chỉnh sửa | PR #89 đã merge nên mục "cần reviewer chốt" cũ không còn đúng; AI viết lại ở 12:47 và lại viết lại ở 14:50 vì PR #91 đã merge |
+| Cập nhật auth thành Current (`b9ff03e`) | Dùng | Hiển báo PR #89 đã merge; AI kiểm chứng trên `origin/main` |
+| Merge `origin/main` vào nhánh | Bỏ | Không bắt buộc, chỉ thêm merge commit vào PR docs |
+
+### Cách kiểm chứng
+
+- `git log` và `gh pr view 94`: PR chỉ có `b9ff03e`; `git merge-tree` không báo xung đột; transcript `1a8fe054` (12:26 – 14:51).
+
+---
+
+## Mục 40: Task SCRUM-75 – kiểm tra tiến độ và soạn prompt triển khai backend 011
+
+**Task: SCRUM-75**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-16 |
+| Giờ truy cập | 12:49 – 12:50 |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `pa4-guide.md` (SCRUM-75), `specs/011-user-profile-dietary/tasks.md` (dòng 52), `.specify/memory/constitution.md` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Sonnet 5.5 (file transcript `b11eb30f`) |
+| Mục đích | Biết SCRUM-75 đã làm chưa; nếu chưa thì có prompt để làm |
+| Nhánh Git | `docs/SCRUM-80-tech-stack-c4-l1`; không sửa repo |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 12:49 ngày 16/11/2026, prompt: "Scrum 75 tôi đã làm chưa, nếu chưa thì viết prompt cho tôi để làm", dùng để kiểm tra tiến độ và soạn prompt `/speckit-implement`; AI chạy 6 lệnh Bash chỉ đọc (git, find) và viết prompt; không sửa file nào.
+
+### Prompt đã dùng
+
+```text
+Scrum 75 tôi đã làm chưa, nếu chưa thì viết prompt cho tôi để làm
+```
+
+### Tóm tắt phản hồi của AI
+
+- **Kết luận:** SCRUM-75 chưa làm. Không có commit hoặc nhánh nào mang mã SCRUM-75; `origin/main` chưa có package `com.wikicook.profile`, dietary profile còn là `devstub/StubDietaryProfile`. Hạn 18/11, reviewer Lê Quốc Hưng.
+- **Phạm vi đề xuất theo `tasks.md` dòng 52:** Phase 1 – 4 và Phase 7 (US1, US2, US5) cộng T112; không làm US3, US4 (đổi mật khẩu, xóa tài khoản).
+- **Prompt do AI soạn** (gọi `/speckit-implement`): đọc đủ tài liệu spec 011 trước; test-first (đỏ rồi xanh); dùng `CurrentUser` thật của 010; không tạo lại V010/V101/V210; thay stub bằng adapter thật nhưng không phá mealplan, shoppinglist, search; giữ riêng tư (email và dữ liệu ăn uống); các dòng 🕓 chưa duyệt làm theo quyết định ghi sẵn nhưng không đóng task; commit theo Conventional Commits có mã `(SCRUM-75)`, không Co-Authored-By; chỉ đánh `[x]` khi test xanh; báo kết quả `mvn verify` thật.
+- Hạn chế: nhánh hiện tại có `architecture.md` đang sửa dở nên AI hướng dẫn stash trước khi chuyển nhánh; AI không tự chuyển nhánh.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Prompt `/speckit-implement` | Dùng | Hiển dán nguyên khối vào phiên mới lúc 12:52 (Mục 41) |
+
+### Cách kiểm chứng
+
+- `git branch -a` và `find` trong transcript `b11eb30f`; so với kết quả ở Mục 41.
+
+---
+
+## Mục 41: Task SCRUM-75 – triển khai backend 011 (Phase 1 – 4, Phase 7, T112), kiểm tra hoàn thành và soạn mô tả PR
+
+**Task: SCRUM-75**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-16 và 2026-11-17 |
+| Giờ truy cập | 12:52 – 13:42 ngày 16/11 (phiên dừng vì hết hạn mức); 14:44 – 15:27 ngày 17/11 |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `specs/011-user-profile-dietary/` (tasks, spec, plan, research, data-model, contracts, quickstart), `src/backend`, `docker-compose.yml`, `Dockerfile` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Sonnet 5.5 (file transcript `5c84bfda`; lượt đầu dùng kỹ năng `/speckit-implement`) |
+| Mục đích | Làm SCRUM-75: backend spec 011 theo phạm vi PA4, chạy test thật, push, viết mô tả PR, hướng dẫn chạy |
+| Nhánh Git | `feature/SCRUM-75-profile-backend` (từ `main` cập nhật) |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 12:52 ngày 16/11/2026 và 14:44 ngày 17/11/2026, prompt: "/speckit-implement Làm SCRUM-75: backend cho spec 011 …" (prompt do AI soạn ở Mục 40), "tiếp tục", "hãy push lên và viết phần description cho tôi", "hãy add và commit cho tôi để tôi tự push lên", "làm sao để chạy được", dùng để triển khai backend hồ sơ và dietary profile; AI viết 52 file ở lượt đầu (90 lần `Write`, 96 lệnh Bash, 21 lệnh PowerShell), chạy test và tạo 5 commit; Hiển giao phạm vi, quyết định push và là người duyệt kết quả.
+
+### Prompt đã dùng
+
+1. (16/11 12:52) Prompt `/speckit-implement` tóm lược ở Mục 40 (phạm vi Phase 1 – 4, 7 và T112; test-first; không Co-Authored-By; mvn qua PowerShell trên `D:\wk`).
+2. (17/11 14:44) "tiếp tục" (sau khi phiên trước dừng vì hết hạn mức; hệ thống báo một lệnh nền chưa kết thúc).
+3. (15:14) "hãy push lên và viết phần description cho tôi"
+4. (15:25) "hãy add và commit cho tôi để tôi tự push lên"
+5. (15:26) "làm sao để chạy được"
+
+### Tóm tắt phản hồi của AI
+
+- **Lượt 12:52 – 13:42:** AI kiểm tra Docker/`D:\wk`, viết test trước rồi code theo từng phase; phiên dừng với thông báo "You've hit your session limit". Đã có commit đầu (Phase 1 – 2).
+- **Lượt 14:44 – 15:06:** tiếp tục, đánh `[x]` cho các task xong (T027 – T034a, T039 – T047, …), bật Docker Desktop, chạy `mvn clean verify`, tạo các commit còn lại và ghi bài học build vào memory (`project_mvn-pitfalls-011.md`).
+- **5 commit (đều có `(SCRUM-75)`, không Co-Authored-By):** `f605dc0` (V211, `UserProfile`, handler lỗi, limiter, media), `25b7985` (US1 dietary API, hai adapter port thật, gỡ `StubDietaryProfile`), `9a96865` (US2 hồ sơ công khai, avatar), `1d5eee4` (`DietRestrictions.hardRules`, `DietRuleContractIT`), `6263765` (T112 `DataBoundaryIT` với JWT thật).
+- **Kết quả `mvn clean verify` (bản cuối):** wikicook-ai 60 unit và 27 IT (2 skipped từ trước); wikicook-app 531 unit và 568 IT, 0 lỗi; JaCoCo đạt, gồm rule mới cho `profile.service`. Baseline trước khi sửa: 434 unit và 413 IT.
+- **Task đóng `[x]`:** 55. Để `[ ]`: frontend (SCRUM-76), US3/US4 (Phase 5 – 6), Phase 8 ngoài T112, các task gắn 🕓 (T057, T067, T103, T105, T106, T109) và T108, T134.
+- **Điểm AI tự nêu:** (1) thêm 3 route GET vào `PublicRoutes` của 010; (2) `ProfileAuditPort` mặc định không làm gì nên FR-042 chưa đạt ở môi trường thật (T116); (3) test Phase 4 được viết trước code nhưng chưa có lần chạy đỏ riêng; (4) sửa hạ tầng test dùng chung vì bộ IT vượt giới hạn cache 32 context (`spring.properties` cache 100, pool Hikari 6, `max_connections=500`); (5) lỗi thật phát hiện nhờ test: ảnh quá cỡ trả 500 thay vì 413 (đã sửa trong `ProfileExceptionHandler`); (6) màu JPEG CMYK chưa so với bản gốc.
+- **15:14:** push nhánh (5 commit), AI viết mô tả PR (tóm tắt, thay đổi chính, kiểm thử, phạm vi, mục cần reviewer soi, cách chạy) nhưng chưa tạo PR.
+- **15:25:** không còn gì để commit. **15:26:** AI hướng dẫn chạy bằng Docker Compose và curl, và nói rõ chưa chạy thử từng bước trong hướng dẫn đó.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Phạm vi (Phase 1 – 4, 7, T112) | Dùng | Do Hiển giao; AI không làm US3, US4, frontend |
+| Task gắn 🕓 | Để mở | Theo prompt: làm theo quyết định ghi sẵn nhưng không đóng task |
+| Sửa hạ tầng test dùng chung | Dùng, cần review | AI ghi rõ file này dùng chung với module khác |
+| Mô tả PR (15:14) | Dùng | PR #95 đã tồn tại trước 15:44 (theo Mục 43); AI không tạo PR nào, nên PR do Hiển tạo |
+| Hướng dẫn chạy bằng curl | Dùng để tham khảo | AI chưa chạy thử từng bước |
+
+### Cách kiểm chứng
+
+- `git log feature/SCRUM-75-profile-backend`: 5 commit nêu trên; `mvn clean verify` trong transcript `5c84bfda` (BUILD SUCCESS, 531 unit và 568 IT); PR #95 trên GitHub.
+
+---
+
+## Mục 42: Task SCRUM-75 – đối chiếu danh sách thiếu của Hưng, soạn prompt hai giai đoạn và thêm endpoint `notices/ack`
+
+**Task: SCRUM-75 (và SCRUM-74 giai đoạn B)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-17 |
+| Giờ truy cập | 15:28 – 15:41 |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | Ghi chú tích hợp của Hưng (SCRUM-76, dán vào hội thoại), `specs/011-user-profile-dietary/contracts/openapi.yaml`, `tasks.md` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Sonnet 5.5 (file transcript `b2d98f09`) |
+| Mục đích | Xem backend còn thiếu gì so với danh sách Hưng báo; làm endpoint còn thiếu |
+| Nhánh Git | `feature/SCRUM-75-profile-backend` |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 15:28 ngày 17/11/2026, prompt: ghi chú của Hưng (dán nguyên văn), "hãy viết prompt để thực hiện công việc", rồi dán prompt hai giai đoạn do AI soạn, dùng để làm endpoint `POST /me/dietary-profile/notices/ack`; AI đối chiếu code với danh sách, viết test `DietaryNoticeAckIT` trước, cài endpoint, chạy `mvn clean verify` và commit `5268572`; Hiển quyết định phạm vi và việc push.
+
+### Prompt đã dùng
+
+1. (15:28) Ghi chú của Hưng, tóm lược: frontend SCRUM-76 đã vào `main` (PR #90); backend còn thiếu 7 nhóm endpoint của 011 và adapter `DietaryProfilePort`, kèm quên mật khẩu và Google của 010; cần `WIKICOOK_AUTH_COOKIE_SECURE=false` khi chạy local.
+2. (15:29) "hãy viết prompt để thực hiện công việc"
+3. (15:32) Prompt do AI soạn ở bước 2, tóm lược: giai đoạn A (bắt buộc): endpoint ack theo hợp đồng, viết test trước, chỉ đánh `[x]` cho task thật sự làm, chạy toàn bộ test, commit không Co-Authored-By, dừng hỏi trước khi push; giai đoạn B (chỉ sau khi A xong): quên mật khẩu (T126 – T135 của 010) trên nhánh riêng; không làm Google (US5).
+
+### Tóm tắt phản hồi của AI
+
+- **Đối chiếu (15:29):** trừ `POST /me/dietary-profile/notices/ack`, mọi endpoint Hưng nêu đã có trên nhánh SCRUM-75 (chưa vào `main`). Quên mật khẩu và Google chưa có ở bất kỳ nhánh nào; AI nhắc đừng nhận ngầm nếu không phải việc của Hiển.
+- **Cài đặt (15:32 – 15:41):** `POST /api/v1/me/dietary-profile/notices/ack` trả 204; chỉ đóng thông báo của chính người gọi, id lạ bị bỏ qua, gọi lặp an toàn; `ids` rỗng hoặc quá 100 phần tử trả 400 `VALIDATION_ERROR`; không qua `ProfileWriteLimiter`. `DietaryNoticeAckIT` 8 test: lần đầu 7/8 đỏ (404), sau khi cài 8/8 xanh.
+- **Kiểm thử:** `mvn clean verify` đầy đủ: 576 IT, 0 lỗi, JaCoCo đạt. Commit `5268572` (chưa push); `tasks.md` đánh `[x]` T123 và T126.
+- **Điểm lệch AI nêu:** `tasks.md` ghi T126 trả `notices[]` còn hợp đồng ghi 204 (AI theo hợp đồng); giới hạn 100 id không có trong hợp đồng; trường hợp 403 `AccountRestricted` chưa có test riêng vì test dùng `HeaderCurrentUser`; chưa thử với frontend thật hay Docker stack.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Endpoint ack theo hợp đồng (204) | Dùng | Khớp `openapi.yaml` và frontend của Hưng |
+| Giới hạn `ids` 1..100 do AI tự chọn | Dùng, ghi vào hợp đồng ở Mục 43 | Hợp đồng im lặng; Hiển đồng ý ở Mục 43 ("hãy làm theo ý bạn") |
+| Giai đoạn B | Chưa làm trong phiên này | Prompt yêu cầu dừng hỏi sau giai đoạn A; làm ở Mục 43 |
+
+### Cách kiểm chứng
+
+- Commit `5268572`; chạy `DietaryNoticeAckIT`; `mvn clean verify` (transcript `b2d98f09`).
+
+---
+
+## Mục 43: Task SCRUM-74/75 – quên mật khẩu (PR #96), hợp nhất `main` vào nhánh SCRUM-75, sửa xung đột và lỗi đọc ảnh
+
+**Task: SCRUM-74 (giai đoạn B), SCRUM-75**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-17 |
+| Giờ truy cập | 15:44 – 16:43 |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `specs/010-user-authentication-roles/` (contracts dòng 246 – 301, `tasks.md` T126 – T135), `specs/011-user-profile-dietary/contracts/openapi.yaml`, PR #93, #95, #96 |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Sonnet 5.5 (file transcript `cda06df1`) |
+| Mục đích | Chạy lại giai đoạn A, làm giai đoạn B (quên mật khẩu), push hai nhánh, xử lý xung đột với `main` |
+| Nhánh Git | `feature/SCRUM-75-profile-backend`; `feature/SCRUM-74-password-reset` (từ `main`) |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 15:44 ngày 17/11/2026, prompt: prompt hai giai đoạn của Mục 42 (dán vào phiên mới), "tiếp tục", "ý tôi là tiếp tục làm giai đoạn B rồi push 1 lần luôn", "hãy đề xuất quyết đinh", "hãy làm theo ý bạn và push", dùng để làm quên mật khẩu và đưa hai nhánh lên GitHub; AI viết 20 file cho giai đoạn B, chạy `mvn clean verify` ba lần, hợp nhất `origin/main`, sửa một lỗi do hợp nhất, đăng comment lên PR #95; Hiển quyết định đồng ý push và chọn đề xuất của AI.
+
+### Prompt đã dùng
+
+1. (15:44) Prompt hai giai đoạn của Mục 42 (dán lại).
+2. (15:59) "tiếp tục" (bị ngắt), rồi "ý tôi là tiếp tục làm giai đoạn B rồi push 1 lần luôn".
+3. (16:21) "hãy đề xuất quyết đinh"
+4. (16:25) "hãy làm theo ý bạn và push"
+
+### Tóm tắt phản hồi của AI
+
+- **Giai đoạn A (15:44 – 15:49):** endpoint ack đã có trong `5268572` nên AI không viết lại, chỉ chạy lại và đối chiếu: wikicook-ai 27 test (2 skipped), wikicook-app 531 unit và 576 IT, BUILD SUCCESS.
+- **Giai đoạn B (15:59 – 16:17):** tạo nhánh `feature/SCRUM-74-password-reset` từ `main`; thêm `PasswordResetController`, `PasswordResetService`, 3 DTO, mẫu mail `reset-password`, `OneTimeTokenService.inspect()`, `PasswordPair.passwordField()`. Test mới: `PasswordResetServiceTest` (14), `PasswordResetRequestsTest` (6), `PasswordResetIT` (20), `ForgotPasswordTimingIT` (1) và test bổ sung. AI kiểm tra thêm: tạm cho tra tài khoản chạy đồng bộ thì `ForgotPasswordTimingIT` đỏ (15,8 ms so với 12,1 ms), rồi hoàn tác. `mvn clean verify`: wikicook-app 461 unit và 435 IT, 0 lỗi. Commit `ce6f59b`; push cả hai nhánh; PR **#96** (SCRUM-74). PR #95 (SCRUM-75) đã có sẵn (AI chưa tạo PR nào cho nhánh này ở Mục 41, nên PR do Hiển tạo); AI thêm comment thay vì ghi đè mô tả.
+- **Lệch so với yêu cầu, AI nêu rõ:** dùng executor virtual thread thay cho `@Async` (vì `@EnableAsync` nằm ở module ai); link cấp trước khi tài khoản bị đình chỉ/cấm sẽ trả 410 `TOKEN_INVALID` (suy từ FR-014, spec không nói rõ); frontend T129 – T131 của Hưng, không đánh dấu; Google (US5) không làm.
+- **Đề xuất quyết định (16:21):** thêm `minItems: 1, maxItems: 100` cho `AckNoticesRequest.ids` vào `openapi.yaml`; giữ 204 cho T126, không sửa dòng task; merge #95 trước #96.
+- **Làm theo (16:25 – 16:43):** commit `f9fcf6e` (hợp đồng). PR #95 xung đột với `main` vì PR #93 vừa merge; AI hợp nhất `origin/main` (xung đột ở `pom.xml` và `PublicRoutes.java`, mỗi bên thêm một khối, giữ cả hai). Sau hợp nhất, 2 test ảnh của `AvatarImageProcessor` lỗi `AVATAR_NOT_AN_IMAGE` vì #93 thêm reader JPEG (TwelveMonkeys) và reader WebP (Luciad); AI sửa để `AvatarImageProcessor` ưu tiên các reader đã kiểm chứng ở 011. Commit merge `b2d3b4d`; kết quả: 584 unit và 593 IT, 0 lỗi, JaCoCo đạt. GitHub báo #95 và #96 `MERGEABLE`.
+- **Lỗi của chính AI:** hai lần `mvn verify` lỗi do AI (IDE biên dịch lại `target/classes` giữa chừng; shell đứng trong `target/failsafe-reports` nên `clean` không xóa được); chạy lại sạch thì xanh.
+- **Rủi ro còn lại AI nêu:** classpath trộn TwelveMonkeys (`imageio-core` 3.15.3, `imageio-jpeg` và `imageio-metadata` 3.10.1); #96 chưa chạy test trên kết quả hợp nhất với `main`.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Quên mật khẩu (`ce6f59b`, PR #96) | Dùng | Hiển yêu cầu làm giai đoạn B và push cùng lúc |
+| `minItems/maxItems` cho ack (`f9fcf6e`) | Dùng | Hiển: "hãy làm theo ý bạn" |
+| Giữ 204 cho T126, không sửa dòng task | Dùng | Theo đề xuất của AI, được Hiển chấp nhận |
+| Hợp nhất `main` vào nhánh SCRUM-75 | Dùng | AI nêu rõ việc này vượt phần Hiển đã duyệt và đề nghị xem lại |
+| Google sign-in | Chưa làm ở Mục 43 | Làm ở Mục 46 |
+
+### Cách kiểm chứng
+
+- `git log`: `5268572`, `ce6f59b`, `f9fcf6e`, `b2d3b4d`; `gh pr view 95`, `gh pr view 96`; `mvn clean verify` trong transcript `cda06df1`.
+
+---
+
+## Mục 44: Task SCRUM-75 – sửa test lỗi trên CI của PR #95
+
+**Task: SCRUM-75**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-17 |
+| Giờ truy cập | 17:08 – 17:11 |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | PR #95, `DietaryPortsIT.java` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Sonnet 5.5 (file transcript `296fe35d`) |
+| Mục đích | Tìm và sửa check `verify` đang đỏ của PR #95 |
+| Nhánh Git | `feature/SCRUM-75-profile-backend` |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 17:08 ngày 17/11/2026, prompt: "hãy vào PR #95 kiểm tra và sửa Failing", dùng để sửa test lỗi trên CI; AI đọc kết quả check bằng `gh`, sửa một dòng assertion trong `DietaryPortsIT`, commit và push; Hiển giao việc và nhận kết quả.
+
+### Prompt đã dùng
+
+```text
+hãy vào PR #95 kiểm tra và sửa Failing
+```
+
+### Tóm tắt phản hồi của AI
+
+- **Nguyên nhân:** chỉ 1 test lỗi, `DietaryPortsIT.shoppingGetsIngredientIds`: mong đợi đúng 2 nguyên liệu gắn PEANUT nhưng có 5, vì các IT khác (`RecipeFixtures`, `SearchFixtures`, `DietRuleContractIT`) dùng chung container Postgres và gắn tag PEANUT mà không dọn, nên kết quả phụ thuộc thứ tự chạy.
+- **Sửa:** đổi `containsExactlyInAnyOrder(peanutButter, peanutOil)` thành `contains(peanutButter, peanutOil).doesNotContain(butter)`; các assertion khác giữ nguyên. Commit `04843ea` `test(profile): make DietaryPortsIT allergen ids robust to PEANUT tags left by other ITs (SCRUM-75)`, push.
+- **Kết quả:** hai check `verify` của PR #95 đều pass sau khi sửa.
+- Hạn chế: AI không chạy test ở máy (Docker đang tắt) nên chỉ xác nhận qua CI; lỗi gốc là dữ liệu dùng chung giữa các IT chưa được dọn, bản sửa chỉ làm test này không phụ thuộc.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Nới assertion thay vì dọn dữ liệu của các IT khác | Dùng | Test chỉ kiểm tra dữ liệu do chính nó tạo; không sửa IT của module khác |
+
+### Cách kiểm chứng
+
+- `gh pr checks 95` (hai run `verify` pass); commit `04843ea`.
+
+---
+
+## Mục 45: Task SCRUM-76/74/75 – kiểm tra bốn việc còn thiếu sau tích hợp F-01 và soạn prompt hoàn thiện
+
+**Task: SCRUM-74, SCRUM-75 (phối hợp với SCRUM-76 của Hưng)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-17 và 2026-11-18 |
+| Giờ truy cập | 22:09 – 22:17 ngày 17/11; 11:52 ngày 18/11 |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | Ghi chú kiểm tra tích hợp của Hưng (dán vào hội thoại), `pa4-guide.md`, `specs/010`, `specs/011`, `src/frontend/src/features/{auth,profile}` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Sonnet 5.5 (file transcript `4d9d1978`) |
+| Mục đích | Xác định bốn việc Hưng nêu đã hoàn thiện chưa, việc nào thuộc Hiển, và soạn prompt để làm |
+| Nhánh Git | `feature/SCRUM-75-profile-backend`; không sửa repo |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 22:09 ngày 17/11/2026, prompt: ghi chú của Hưng (dán nguyên văn) kèm "kiểm tra xem các phần trên hoàn thiện chưa", "phần này có thuộc nhiệm vụ của tôi không", "tôi là Hiển", "hãy viết prompt để hoàn thiện 4 phần trên", dùng để kiểm tra và chia việc; AI đọc code backend, frontend và `pa4-guide.md` (5 lệnh Bash, 9 lần Grep), không chạy ứng dụng hay test, và soạn prompt; Hiển xác nhận danh tính và quyết định làm.
+
+### Prompt đã dùng
+
+1. (22:09) Ghi chú của Hưng, tóm lược 4 mục: (1) backend Google chưa có; (2) nút "Xem hồ sơ công khai" chưa gắn vì chưa có trang; (3) avatar ở header và thanh bên vẫn là chữ cái vì `/auth/me` không trả `avatarUrl`; (4) chưa kiểm tài khoản bị đình chỉ/cấm, đổi vai trò, mobile 360px và E2E. Kèm: "kiểm tra xem các phần trên hoàn thiện chưa".
+2. (22:16) "phần này có thuộc nhiệm vụ của tôi không"
+3. (22:16) "tôi là Hiển"
+4. (18/11 11:52) "hãy viết prompt để hoàn thiện 4 phần trên"
+
+### Tóm tắt phản hồi của AI
+
+- **Kiểm tra (22:10):** cả bốn mục chưa hoàn thiện, đúng như ghi chú. Google: chỉ có dependency, cấu hình và `UserAccount.googleSub`, chưa có endpoint; frontend (`GoogleButton`, `AuthCallbackPage`) đã xong. Nút hồ sơ công khai là `<span aria-disabled>`; `CurrentAccountDto` không có `avatarUrl`; thư mục `e2e/` chỉ có `meal-planner.spec.ts`. AI nói rõ chỉ đọc code, không chạy gì.
+- **Ai làm gì (22:16 – 22:17):** AI hỏi Hiển là Hưng hay Hiển vì ghi chú nói "Hiển làm ở SCRUM-75". Sau khi Hiển xác nhận, AI phân loại: mục 1 (Google, SCRUM-74, US5 ưu tiên P3, hạn đã qua) và phần backend của mục 3 là của Hiển; trang hồ sơ công khai, E2E, 360px là của Hưng; đề xuất thêm `avatarUrl` và để Hiển quyết định có làm Google không.
+- **Prompt (18/11 11:52):** làm theo thứ tự 3 → 2 → 1 → 4; mỗi việc đọc code trước, viết test, chạy test thật và chỉ báo "xong" khi có bằng chứng; không commit nếu chưa được bảo; không đổi hay xóa field của `/auth/me`; việc 2 phải hỏi Hiển tự làm hay để Hưng; Google theo authorization code + PKCE, liệt kê quy tắc của spec 010 trước khi code; hỏi trước khi bật Docker.
+- Hạn chế: kết luận của AI dựa trên đọc code, chưa kiểm bằng chạy.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Phân loại việc theo vai trò | Dùng | Hiển xác nhận là chủ SCRUM-74 và SCRUM-75 |
+| Prompt bốn việc | Dùng | Hiển dán vào phiên mới lúc 11:55 (Mục 46) |
+
+### Cách kiểm chứng
+
+- Đối chiếu với `pa4-guide.md` (phân công SCRUM-74, 75, 76) và kết quả ở Mục 46.
+
+---
+
+## Mục 46: Task SCRUM-74/75/76 – `avatarUrl`, trang hồ sơ công khai, đăng nhập Google, `closureToken`, kiểm thử e2e và mở PR #97
+
+**Task: SCRUM-74, SCRUM-75 (phần frontend thuộc SCRUM-76 của Hưng, tách commit riêng)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-18 |
+| Giờ truy cập | 11:55 – 14:33 |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `specs/010-user-authentication-roles/` (US5, FR-018, FR-019, NFR-005, research R7), `specs/011`, `src/backend/wikicook-app`, `src/frontend` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Sonnet 5.5 (file transcript `9b694bda`) |
+| Mục đích | Làm bốn việc còn thiếu (Mục 45) và hai việc phát sinh, chạy test thật, commit, push, viết mô tả và mở PR |
+| Nhánh Git | `feature/SCRUM-75-profile-backend` |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 11:55 ngày 18/11/2026, prompt: prompt bốn việc do AI soạn ở Mục 45 (dán nguyên khối), "hãy push lên và viết description cho tôi", "những việc chưa làm thì khi nào làm được", "có", "hãy commit và push", dùng để hoàn thiện F-01; AI sửa 39 file ở lượt đầu (94 lệnh Bash, 25 PowerShell, 27 `Write`, 18 `Edit`) và thêm backend `closureToken`, chạy `mvn clean verify`, Vitest và Playwright; Hiển trả lời ba câu hỏi thiết kế và quyết định commit, push, mở PR.
+
+### Prompt đã dùng
+
+1. (11:55) Prompt bốn việc tóm lược ở Mục 45 (ID `9c75`).
+2. (14:11) "hãy push lên và viết description cho tôi"
+3. (14:13) "những việc chưa làm thì khi nào làm được"
+4. (14:14) "có" (đồng ý làm `closureToken` và lỗi `AccountStatusPage`)
+5. (14:31) "hãy commit và push"
+6. (14:33) "có" (đồng ý mở PR)
+
+Ba câu hỏi AI đặt qua công cụ hỏi: (1) bật Docker Desktop? Hiển chọn "Bật Docker (Recommended)"; (2) trang hồ sơ công khai tự làm hay để Hưng? Hiển chọn "Tôi tự làm"; (3) chuyển `AvatarUrls` từ `profile.service` sang `common.media` và map `avatar_storage_key` chỉ đọc? Hiển chọn "Đồng ý (Recommended)".
+
+### Tóm tắt phản hồi của AI
+
+- **Việc 3 – `avatarUrl` (backend và frontend):** `CurrentAccountDto` thêm `avatarUrl` (chỉ thêm field); `AvatarUrls` chuyển sang `common.media`; `UserAccount` map `avatar_storage_key` chỉ đọc nên không thêm query; cập nhật hợp đồng OpenAPI 010; `CurrentAccountAvatarIT` (4 test). Frontend: component `AccountAvatar` (ảnh hoặc initials, fallback khi ảnh lỗi) dùng ở header và thanh bên; `EditProfilePage` làm mới account.
+- **Việc 2 – hồ sơ công khai:** route `/profiles/:id` không cần đăng nhập, `PublicProfilePage`, hook `usePublicProfile`, chuỗi tiếng Việt, nút "Xem hồ sơ công khai" thành link; có trạng thái loading, 404 (kể cả hồ sơ bị cấm) và lỗi; test khẳng định UI không hiện email hay dữ liệu dietary; `vite.mock-api.ts` thêm `/profiles/1`, `/2`, `/500`.
+- **Việc 1 – Google:** authorization code + PKCE S256, cookie `wc_oauth` ký HMAC (không dùng HttpSession), không dùng `issuer-uri`, timeout 5 giây, registration chỉ dựng khi có đủ client id và secret, chống open redirect; listener `AccountResetCleaner` xóa avatar của tài khoản bị tiếp quản. Test dùng Google giả (WireMock, ký ID token bằng khóa test): `GoogleSignInIT` (22), `GoogleTakeoverIT` (6), `GoogleUnavailableIT` (5), `GoogleNotConfiguredIT` (4). Không gọi Google thật.
+- **Việc 4:** thêm 2 test backend (refresh tài khoản bị cấm, `endsAt` của đình chỉ); `e2e/auth-profile.spec.ts` và `fakeAuthApi.ts`; kiểm tra 360×640 cho 7 màn; sửa CSS tràn ngang 41px ở `MyAccountPage`.
+- **Kết quả test (lượt đầu):** `mvn clean verify`: wikicook-app 627 unit và 636 IT, JaCoCo đạt; wikicook-ai 60 unit và 27 IT (2 skipped). Vitest 109 file / 832 test pass, build OK, eslint 0 lỗi. Playwright: 36 pass, 2 skip, 1 fail (test meal-planner có sẵn, do `routes.tsx` chủ ý chuyển hướng `shopping-list/import`).
+- **Chưa làm, AI đề nghị ghi vào báo cáo PA4:** `intent=reauth` (T149a, cần Google thật), `closureToken` (khi đó chưa làm), listener của 060 và 080 cho `AccountResetEvent`; thông báo đổi vai trò ở frontend (có `test.fixme`).
+- **Lỗi ngoài danh sách (AI không tự sửa):** `AccountStatusPage` đọc fragment trong lúc render nên hỏng dưới StrictMode ở dev server; test `CheckEmailPage` flaky khi máy tải nặng; một lần `mvn clean verify` nền báo exit 1 với log rỗng, chưa rõ nguyên nhân (chạy lại sạch).
+- **Thay đổi môi trường máy:** AI bật Docker Desktop, chạy `npm ci` ở frontend, cài Chromium cho Playwright vào `D:\dev\playwright`.
+- **14:11 – 14:13:** 6 commit (`c6509b7`, `64f3426`, `2c8e3b1`, `134a469`, `ed89f86`, `2a28245`) được push; AI viết mô tả PR. Khi Hiển hỏi "khi nào làm được", AI trả lời theo điều kiện chặn (Google thật cần OAuth client; `closureToken` làm được ngay; listener 060/080 chờ module đó; hai việc frontend làm được ngay).
+- **14:14 – 14:33:** AI thêm `closureToken` (`ClosureTokenService`, token một lần hiệu lực 10 phút chỉ lưu hash, cấp sau khi mật khẩu hoặc Google đúng và chỉ cho tài khoản bị cấm; `AccountClosureTokenIT` 11 test; `mvn clean verify`: 627 unit và 647 IT) và sửa `AccountStatusPage` (đọc fragment bằng `useState`, xóa fragment bằng `useEffect`, test StrictMode, bỏ một `test.fixme`, sửa CSS tràn 22px ở 360px; Vitest 833 test, e2e 36 pass, 1 skip, 1 fail có sẵn). Hai commit `44c600a` và `40c05d7`, push, tạo **PR #97** (không có dòng "Generated with Claude Code").
+- Hạn chế: Google thật chưa được thử; giao diện thông báo đổi vai trò chưa có; AI chưa tick T157 và T166 cho đến lúc commit (rồi tick trong `44c600a`).
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Chuyển `AvatarUrls` sang `common.media` | Dùng | Hiển chọn "Đồng ý"; auth không phải import profile |
+| Hiển tự làm trang hồ sơ công khai | Dùng | Hiển chọn "Tôi tự làm"; commit frontend tách riêng và ghi rõ là file của Hưng |
+| Google với Google giả (WireMock) | Dùng | Không có client id; Google thật để Hiển thử sau (T178, T149b) |
+| `closureToken` và sửa `AccountStatusPage` | Dùng | Hiển trả lời "có" |
+| Mục "Hồ sơ công khai" ở thanh bên | Không đổi | Nó trỏ `/profile/edit`, là trang sửa cùng tên theo thiết kế |
+| `intent=reauth`, listener 060/080, giao diện thông báo vai trò | Chưa làm | Bị chặn bởi Google thật hoặc module khác; ghi vào PR |
+
+### Cách kiểm chứng
+
+- `git log`: `c6509b7`, `64f3426`, `2c8e3b1`, `134a469`, `ed89f86`, `2a28245`, `44c600a`, `40c05d7`; PR #97; `mvn clean verify`, `npx vitest run`, `npm run e2e` trong transcript `9b694bda`.
+
+---
+
+## Mục 47: Review PR #104 và #105 (SCRUM-76, hồ sơ PM của PA4)
+
+**Task: SCRUM-76 (Hiển là reviewer của SCRUM-76)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-19 |
+| Giờ truy cập | 08:34 |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | PR #104 (xác nhận link verify chỉ một lần dưới StrictMode), PR #105 (`pa4/hung-consolidated`, 22 commit, 14 file) |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Sonnet 5.5 (file transcript `3c5e5728`) |
+| Mục đích | Đọc hai PR đang mở và nhận xét |
+| Nhánh Git | `feature/SCRUM-75-profile-backend`; không sửa repo |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 08:34 ngày 19/11/2026, prompt: "lên github review 2 PR cho tôi", dùng để review PR #104 và #105; AI đọc metadata, diff và kết quả CI bằng `gh` (7 lệnh Bash) và grep nhánh `pa4/hung-consolidated`; AI không đăng gì lên GitHub.
+
+### Prompt đã dùng
+
+```text
+lên github review 2 PR cho tôi
+```
+
+### Tóm tắt phản hồi của AI
+
+- **PR #104:** nên approve. `request.current ??= confirmVerification(value)` giữ một request cho mỗi link nên StrictMode không làm request thứ hai (`ALREADY_VERIFIED`) che kết quả `VERIFIED`; có test chạy trong `<StrictMode>`; CI `verify` pass; lỗi chỉ ở chế độ dev.
+- **PR #105:** nên approve kèm nhận xét. Frontend bỏ hẳn dev identity (`X-User-Id`, `X-Dev-User-Id`, `getDevUserId`, `setDevUserId`, `GUEST`), AI grep nhánh không còn chỗ dùng sót; CI `verify` pass.
+- **Nhận xét của AI:** (1) #105 chứa nguyên fix của #104, nên merge #104 trước hoặc đóng một PR; (2) backend còn `StubCurrentUser` và `DevHeaderSearchViewer` đọc `X-Dev-User-Id` khi bật dev stubs, nên khi bật dev stubs frontend không còn gửi header, search và AI planner rơi về user 1 (không ảnh hưởng production); (3) PR trộn tài liệu PA4, code frontend và tick task trong `specs/`; (4) phần tài liệu chỉ đọc lướt, chưa kiểm chứng các con số (use case 64 → 68, 918 test, ngày 22/11 và 23/11).
+- Hạn chế: không chạy build hay test; chỉ dựa vào CI của GitHub.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Nhận xét về #104 và #105 | Dùng làm cơ sở review | Transcript chỉ cho thấy nhận xét trong hội thoại, không cho thấy đã đăng lên GitHub; #105 được merge lúc 08:37 (commit `b259a6a`) |
+
+### Cách kiểm chứng
+
+- `gh pr checks 104` và `gh pr checks 105` (cả hai pass); `git log origin/main`: #105 merge lúc 08:37 ngày 19/11.
+
+---
+
+## Mục 48: Task SCRUM-81 – kiểm tra, soạn prompt, viết C4 Level 2 và Backend Level 3 (Part C), push và mở PR #106
+
+**Task: SCRUM-81**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-19 |
+| Giờ truy cập | 08:39 – 09:06 |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `pa4-guide.md` (SCRUM-81, 82), `docs/analysis-and-design/architecture.md`, `docs/management/reports/sprint-04/sprint-04-report.md`, hai file `docker-compose.yml`, hai Dockerfile, `src/frontend/nginx.conf`, 3 pom backend, `application.yml`, mã nguồn `com.wikicook.*` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Sonnet 5.5 (file transcript `c0d8bdc1`) |
+| Mục đích | Kiểm tra SCRUM-81 đã làm chưa; soạn prompt; viết Section 4 (C4 L2) và Section 5 (Backend L3) của `architecture.md`; push và tạo PR |
+| Nhánh Git | `docs/SCRUM-81-c4-l2-l3` (tạo từ `origin/main` `b259a6a`; AI không làm trên `feature/SCRUM-75-profile-backend`) |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 08:39 ngày 19/11/2026, prompt: "tôi đã làm phần SCRUM 81 chưa, nếu chưa thì hãy viết prompt để thực hiện", rồi dán prompt đó (nguyên văn trong hội thoại), "Hãy push và tạo PR", dùng để viết Part C; AI đọc cấu hình và mã nguồn, viết 322 dòng vào `architecture.md`, kiểm chứng bằng script và `mermaid.parse`, commit `e60091c`, push và tạo PR #106; Hiển giao việc, quyết định push và tạo PR.
+
+### Prompt đã dùng
+
+1. (08:39) "tôi đã làm phần SCRUM 81 chưa, nếu chưa thì hãy viết prompt để thực hiện"
+2. (08:44) Prompt do AI soạn ở bước 1, tóm lược: làm SCRUM-81 (Part C), reviewer Dự, hạn 20/11; file đích duy nhất `architecture.md`, thay mục 4 "Reserved for Part C"; không tin mục 4 cũ mà kiểm chứng từ cấu hình thật; mọi container, component phải kiểm chứng được; không trình bày module chưa xây như đã xây; không sửa mục 1 – 3 (chỉ dòng metadata); tạo nhánh từ `origin/main`; không commit các file untracked; Mermaid hợp lệ; một commit `docs(architecture): …(SCRUM-81)`, không Co-Authored-By, chưa push; báo dòng 191 của `sprint-04-report.md` thay vì sửa.
+3. (09:06) "Hãy push và tạo PR"
+
+### Tóm tắt phản hồi của AI
+
+- **Kiểm tra (08:39):** chưa làm. `architecture.md` còn mục 4 "Reserved for Part C" và dòng metadata ghi `SCRUM-81 (not started)`; không có commit nào mang mã SCRUM-81. AI nêu `sprint-04-report.md` dòng 191 ghi SCRUM-81 "Completed" là chưa đúng tại thời điểm đó.
+- **Part C (08:44 – 08:51):** Section 4 gồm sơ đồ container (`web`, `app`, `db`, `mailpit` dev only, `migrate` on demand, volume `pgdata` và `media`, Gemini và Google có điều kiện), bảng container, bảng quan hệ, ánh xạ Tech Stack, và mục 4.6 liệt kê chỗ Section 2 và 3 lệch với `main` hiện tại. Section 5 gồm sơ đồ component (7 feature, `recipe`, `common`, `devstub`, thư viện `ai`, `db/migration`), quy tắc phụ thuộc đã kiểm bằng cách quét import, bảng class, 5 vi phạm đã biết (D1 – D5) và bảng port/adapter có đánh dấu Stand-in.
+- **Phát hiện chính:** `common` và `mealplan` phụ thuộc vòng qua `DietType`; `aiplanner`, `profile`, `search` import trực tiếp `domain`/`controller`/`service` của feature khác; `ProfileAuditPort` chỉ là no-op; `RecipeDetailPort` của shopping list đọc recipe cứng trong bộ nhớ; `MealPlanHandoffPort` và `RecipeSearchIndexFacade` không có implementer; ảnh Cooksnap ghi vào `uploads/cooksnaps/` trong container, không nằm trên volume `media`; nginx chỉ phục vụ HTTP cổng 80 (mục 2 ghi HTTPS); Flyway có 20 migration (mục 3 ghi 18).
+- **Kiểm chứng:** script trích 188 token trong backtick của Section 4 – 5, kiểm lớp và file có tồn tại; 7 token không khớp chỉ là từ không phải tên lớp (`GET`, `Host`, `JavaMailSender`, `NUTRITION`, `V001`, `V211`, `V501`). Cả hai sơ đồ Mermaid qua `mermaid.parse` (mermaid 11.4.1 với jsdom). Lần đầu AI viết "bốn slot mỗi ngày" cho meal planner; sau khi đọc `Meal.java` đã sửa thành ba bữa, tối đa bốn món mỗi bữa; cũng sửa câu về chu trình `common`↔`mealplan` và bỏ nhận định về frontend không có căn cứ.
+- **Commit và PR:** `e60091c` `docs(architecture): add C4 level 2 and backend level 3 (SCRUM-81)` (+322/−3, chỉ `architecture.md`); push nhánh và tạo **PR #106** vào `main` với reviewer `ThanhDu14`; mô tả PR không có dòng "Generated with Claude Code".
+- **Hạn chế:** chưa render sơ đồ ra hình (chỉ kiểm cú pháp); không chạy ứng dụng để xác nhận từng container, chỉ đọc cấu hình và mã; mục 2 – 3 và dòng 191 của `sprint-04-report.md` chưa sửa; Section 4 – 5 mô tả `main` tại `b259a6a`, nếu code đổi sau commit đó thì cần kiểm lại.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Prompt do AI soạn | Dùng | Hiển dán nguyên khối vào lượt 08:44 |
+| Section 4 – 5 và dòng metadata | Dùng | Hiển yêu cầu push và tạo PR ở 09:06 sau khi nhận báo cáo. PR #106 được `LqHung06` approve và merge lúc 19:48 ngày 19/11 (merge commit `6a78652`); `ThanhDu14`, reviewer theo phân công, không có review trên PR (kiểm bằng `gh pr view 106` ngày 20/11) |
+| Sửa mục 2 – 3 và dòng 191 của `sprint-04-report.md` | Chưa làm | Brief cấm sửa; AI hỏi Hiển có muốn làm không |
+
+### Cách kiểm chứng
+
+- `git show --stat e60091c` (+322/−3); `gh pr view 106`; script kiểm tên lớp và `mermaid.parse` trong scratchpad của phiên (`c0d8bdc1`).
+
+---
+
+## Mục 49: Viết các mục AI log còn thiếu (Mục 39 – 49)
+
+**Task: SCRUM-85 (AI Usage Report, phần log cá nhân của Hiển)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-11-19 |
+| Giờ truy cập | Từ 09:16 (phiên hiện tại, cùng hội thoại với Mục 48) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/ai_log/ai_log_hien.md`, `AI Usage Guidelines.pdf`, 10 file transcript Claude Code (`b11eb30f`, `5c84bfda`, `b2d98f09`, `cda06df1`, `296fe35d`, `4d9d1978`, `9b694bda`, `3c5e5728`, `1a8fe054`, `c0d8bdc1`), lịch sử Git |
+| Công cụ AI | Claude Code (VS Code, Windows 11), 2.1.296, Sonnet 5.5 |
+| Mục đích | Bổ sung các lần dùng AI từ 16/11 đến 19/11 chưa có trong log và điền các ô theo bằng chứng trong transcript |
+| Nhánh Git | `docs/SCRUM-81-c4-l2-l3`; chỉ sửa `docs/ai_log/ai_log_hien.md`, chưa commit khi viết mục này |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 09:16 ngày 19/11/2026, prompt: "hãy viết những phần AI log chưa có và tự điền cho tôi", dùng để viết Mục 39 – 49; AI đọc phần cuối AI log, các file transcript `.jsonl` bằng script tạm (trích prompt, lệnh git, mvn, gh, tệp đã sửa, câu trả lời cuối của mỗi lượt) và lịch sử Git, rồi viết các mục và thêm dòng vào bảng đầu file; Hiển cần đọc lại trước khi nộp.
+
+### Prompt đã dùng
+
+```text
+hãy viết những phần AI log chưa có và tự điền cho tôi
+```
+
+### Tóm tắt phản hồi của AI
+
+- **Đối chiếu:** log đang dừng ở Mục 38 (16/11 12:17). Từ đó đến 19/11 có 10 hội thoại Claude Code chưa có mục: tiếp phần SCRUM-80 (commit, push, PR #94), SCRUM-75 (kiểm tra, triển khai, `notices/ack`), SCRUM-74 giai đoạn B (quên mật khẩu), sửa CI của PR #95, kiểm tra tích hợp F-01, bốn việc hoàn thiện (`avatarUrl`, hồ sơ công khai, Google, `closureToken`), review PR #104 và #105, và SCRUM-81.
+- **Cách làm:** mỗi mục chỉ ghi điều thấy trong transcript, `git log` và GitHub: prompt, lệnh đã chạy, số test, commit, và câu trả lời cuối của AI. Các ô "Phần đã sử dụng / chỉnh sửa / bỏ" được điền theo quyết định thể hiện trong prompt của Hiển ("chọn cách 2", "Tôi tự làm", "hãy làm theo ý bạn và push"); không có bằng chứng trong transcript thì ghi rõ như vậy thay vì suy diễn.
+- **Điểm cần Hiển kiểm:** transcript không cho thấy Hiển tự đọc hay sửa code do AI viết ngoài các lần trả lời ở trên; nếu có thì Hiển cần bổ sung vào cột "Quyết định" của từng mục. Giờ trong log là giờ máy (UTC+7), quy đổi từ dấu thời gian của transcript. Mục 41, 43 và 46 gộp các lượt trong nhiều giờ nên thời gian truy cập ghi theo khoảng.
+- Hạn chế: không có ảnh chụp màn hình; bằng chứng là file transcript, commit và PR. Chưa kiểm lại từng con số test bằng cách chạy lại; các con số lấy từ báo cáo trong transcript.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Các mục 39 – 49 | Cần Hiển đọc lại | Viết sau sự việc, dựa trên transcript |
+| Mục 28 – 38 và 1 – 27 | Không sửa | Đã có từ trước |
+
+### Cách kiểm chứng
+
+- Đối chiếu từng mục với file transcript có ID nêu trong cột "Công cụ AI", `git log` và `gh pr view` (PR #94 – #97, #104 – #106).

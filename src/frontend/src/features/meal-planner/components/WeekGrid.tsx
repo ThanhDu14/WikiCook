@@ -6,6 +6,7 @@ import { MAX_DISHES, MEALS, type Day, type DraftChange, type DraftItem, type Mea
 import { ClearDayDialog } from './ClearDayDialog';
 import { DayNutritionBadge } from './DayNutritionBadge';
 import { useDraftLayer } from '../hooks/useDraftLayer';
+import { isChooseSlot } from '../lib/draft';
 import { ChooseDishButton } from './ChooseDishButton';
 import { EmptySlot } from './EmptySlot';
 import { Icon } from './Icon';
@@ -59,7 +60,7 @@ export function WeekGrid({ week, onAdd, onOpenItem, onReplaceItem, onRemoveItem,
                     className="wk-icon-btn wk-icon-btn--plain opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100"
                     aria-label={vi.clearDayOf(vi.dayLong[d.day])}
                     onClick={() => setConfirmDay(d.day)}
-                    style={{ position: 'absolute', top: 0, right: 0, width: 32, height: 32, minHeight: 32 }}
+                    style={{ position: 'absolute', top: -4, right: -4, width: 44, height: 44, minHeight: 44 }}
                   >
                     <Icon name="trash" size={16} />
                   </button>
@@ -119,10 +120,10 @@ function MealCell({ slot, items, onAdd, onOpenItem, onReplaceItem, onRemoveItem,
   if (items.length === 0) return <EmptySlot day={slot.day} meal={slot.meal} onAdd={onAdd} />;
   const dense = items.length > 1;
   return (
-    <div className={items.some((i) => !i.available) ? 'wk-slot wk-slot--needs' : 'wk-slot'} style={{ gap: 0, padding: 8 }}>
+    <div className={items.some((i) => !i.available || isChooseSlot(i)) ? 'wk-slot wk-slot--needs' : 'wk-slot'} style={{ gap: 0, padding: 8 }}>
       {items.map((item, index) => (
         <div key={item.id} style={index > 0 ? { borderTop: '1px dashed var(--color-border)', marginTop: 10, paddingTop: 10 } : undefined}>
-          {item.draftKey && item.recipeId === null ? (
+          {isChooseSlot(item) ? (
             <ChooseDishButton item={item} day={slot.day} meal={slot.meal} onChoose={() => onChoose(item)} />
           ) : (
             <SlotCard
@@ -143,7 +144,7 @@ function MealCell({ slot, items, onAdd, onOpenItem, onReplaceItem, onRemoveItem,
           className="sx-row wk-caption wk-muted"
           aria-label={`${vi.addDish}: ${vi.dayLong[slot.day]}, ${vi.mealLong[slot.meal]}`}
           onClick={onAdd}
-          style={{ gap: 4, marginTop: 6, padding: '4px 0', border: 0, background: 'transparent', cursor: 'pointer' }}
+          style={{ gap: 4, marginTop: 4, padding: '8px 0', minHeight: 44, width: '100%', border: 0, background: 'transparent', cursor: 'pointer' }}
         >
           <Icon name="plus" size={16} />
           {vi.addDish}

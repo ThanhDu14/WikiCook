@@ -54,14 +54,19 @@ export function WeekHeader({ weekStart, currentWeek, onChange, aiAction, actions
             <Icon name="chevronRight" />
           </button>
           {weekStart !== currentWeek && (
-            <button type="button" className="wk-link wk-small" style={{ marginLeft: 8 }} onClick={() => onChange(currentWeek)}>
+            <button
+              type="button"
+              className="wk-link wk-small"
+              style={{ marginLeft: 8, minHeight: 44, display: 'inline-flex', alignItems: 'center' }}
+              onClick={() => onChange(currentWeek)}
+            >
               {vi.thisWeek}
             </button>
           )}
         </div>
       </div>
       {(actions || aiAction) && (
-        <div className="sx-row" role="group" aria-label={vi.weekActions} style={{ flexWrap: 'wrap' }}>
+        <div className="sx-row" role="group" aria-label={vi.weekActions} style={{ display: 'flex', flexWrap: 'wrap' }} /* .wx-head>div is a grid */>
           {actions}
           {aiAction}
         </div>
