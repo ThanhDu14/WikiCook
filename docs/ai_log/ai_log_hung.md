@@ -1726,3 +1726,20 @@ Codex prepared Sprint 05 report §3, corrected stale BE 040 status notes, checke
 Codex checked GitHub merge/review metadata, source assertions, mirror equality and document structure. The cooking-mode feature tree in the SCRUM-94 worktree matches main. Running its existing Vitest suite there passed 23 files / 230 tests. Backend findings are based on source review and historical PR evidence. Duy's review, the other owners' reconciliation and RC acceptance remain pending.
 
 Jira access was initially unavailable, then restored in the follow-up on 03/12/2026. Codex read all 115 existing issues, retained SCRUM-55/56 for original Shopping List delivery, and created six retrospective tasks (SCRUM-118–123) plus five assigned subtasks (SCRUM-124–128) under SCRUM-92. Read-back verified all assignees, parent links, Sprint 38, deadlines and empty start dates. Historical tasks are Done with actual recording dates and source implementation dates in their descriptions. Hưng’s subtask SCRUM-127 is In Progress. The Jira create metadata omitted subtask due dates; creating first and editing the due-date field afterward succeeded and was verified. Duy is the parent reviewer, with Hiển proposed for Duy’s own subtask. The [SCRUM-92 audit comment](https://wikicook.atlassian.net/browse/SCRUM-92?focusedCommentId=10043) records the completed operations. Peer approval and remaining owners’ reconciliation are pending.
+
+
+## PA5 session — SCRUM-92 review corrections (2026-12-04)
+
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending re-review | Edited by: Lê Quốc Hưng (LqHung06)*
+
+| Field | Record |
+|---|---|
+| Tool and platform | OpenAI Codex desktop on Linux, git, GitHub CLI and Atlassian MCP. |
+| Date | 04/12/2026 (ICT). |
+| User request | Address Duy's comments on PR #125, commit/push on the existing branch and request re-review. |
+| Branch | `docs/SCRUM-92-spec-kit-reconciliation`; stacked on open PR #124. |
+| Sources | Duy's review of `5f27e7b`, commit history/file changes, PR #64/#118/#120 merge metadata, live Jira sprint and parent queries, and SCRUM-125 description. |
+
+Codex corrected the Sprint 05 report to v0.4. The 030 row now cites the 030 calendar/date, entity and endpoint commits by Dự; `d8dfb5e` is attributed to 031 and `25b7985` to Hiển's 011/SCRUM-75 integration dependency. The report discloses the v0.3 Codex session, marks issue creation completed on 03/12 and retains reconciliation/approval as open work. It distinguishes the 01/12 snapshot of 27 planned issues from 38 tracked work items: the current sprint query returns 33 parent-level issues and the parent query returns five children. Jira confirms Hiển reviews SCRUM-125. The BE 070 row distinguishes #118 (fix) from #120 (docs).
+
+Verification covers source hashes/authors/dates, Jira count arithmetic/reviewer, Markdown structure, links and existing 040/050 mirror equality. No application code or feature acceptance status is changed. PR #124 is still open, so PR #125 retains its current base until #124 merges; retargeting to main is still required then. Human re-review/approval is not claimed.
