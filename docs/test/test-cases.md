@@ -124,3 +124,59 @@ The cases in §5.2 follow the specification. The source review of `origin/main` 
 | G-010-07 | AF 1.5, FR-001: display name of 1–50 characters. The frontend counts code points. | `RegisterRequest.displayName` uses `@Size(max = 50)`, which counts UTF-16 units. A name of 26 emoji passes the UI counter (`26/50`) and the `VARCHAR(50)` column but is refused by the API with `TOO_LONG`. | 09 (add an emoji name when checking boundaries) |
 | G-010-08 | AF 1.3, FR-004: the password must not be "identical to the email". | `ValidPasswordPairValidator` compares the trimmed, lower-cased password with the email, so `PW7@WIKICOOK.TEST` is refused. This is stricter than the wording. The UC text should state the case-insensitive rule. | 07 |
 | G-010-09 | Basic flow 9: the **Gửi lại email** button has a countdown, and the UC note says the backend has no fixed 60-second cooldown. | The backend has none. `CheckEmailPage` adds a client-only 60-second wait after a successful resend and shows no countdown right after registration. A direct API client is limited only by FR-017. | 13 and 14 |
+
+### 5.4. Existing Spec Kit test review and expected checks
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
+Source baseline is `origin/main` at `da8ed04`. The [010 spec](../../specs/010-user-authentication-roles/spec.md), [Spec Kit tasks](../../specs/010-user-authentication-roles/tasks.md), [contract](../../specs/010-user-authentication-roles/contracts/openapi.yaml) and [quickstart](../../specs/010-user-authentication-roles/quickstart.md) are the references. **Reviewed** retains an existing expectation. **Refined** sharpens a PA5 expected result or setup. **Added** covers a gap with a PA5 case. Hiển's review and the manual execution remain pending.
+
+| Suite and source | What the existing tests check | PA5 disposition | Expected check and remaining evidence |
+| --- | --- | --- | --- |
+| [`RegistrationIT`](../../src/backend/wikicook-app/src/test/java/com/wikicook/auth/controller/RegistrationIT.java) | `201` unverified Member with BCrypt hash, no session and one email; unverified sign-in; `409 EMAIL_TAKEN`; rule codes; equals-email and mismatch; parallel double submit; registration above the limit without email; registration email counts; too-long input; trimmed name; normalized email; `INVALID_EMAIL`/`REQUIRED`; blocked email `422`; 128-code-point password; `created_at` stamp. | **Reviewed** 01, 03–05, 07–12, 15. **Refined** 09 with an emoji name (G-010-07). | Source covers the API answers. The manual runs still need the UI messages, the Mailpit count and the stored row on the RC. |
+| [`EmailVerificationIT`](../../src/backend/wikicook-app/src/test/java/com/wikicook/auth/controller/EmailVerificationIT.java) | Verify within 24 hours without a session; one second before expiry; `ALREADY_VERIFIED`; `TOKEN_EXPIRED` and resend by token; unknown and blank tokens; resend replaces the older link; `created_at` unchanged; neutral `202`; fourth request `429` for registered and unknown addresses; exactly one identifier; SMTP failure then resend. | **Reviewed** 02, 13, 14, 16, 17. **Refined** 18 for the UI wording (G-010-04) and 13 for a replaced link after verification (G-010-06). | Source asserts the backend codes. The manual cases check the pages, the `Retry-After` header and the email count. |
+| [`EmailRequestLimiterIT`](../../src/backend/wikicook-app/src/test/java/com/wikicook/auth/service/EmailRequestLimiterIT.java), [`OneTimeTokenServiceIT`](../../src/backend/wikicook-app/src/test/java/com/wikicook/auth/service/OneTimeTokenServiceIT.java) | 3 per 15 minutes, purposes apart, sliding window, refused requests not counted, 8 parallel requests let 3 through; 32-byte token stored as SHA-256, single use, atomic consumption, expiry, replacement, purpose isolation. | **Reviewed** 13–15, 17, 23. | No further manual evidence beyond the DB check of case 23. |
+| [`ValidPasswordValidatorTest`](../../src/backend/wikicook-app/src/test/java/com/wikicook/auth/validation/ValidPasswordValidatorTest.java), [`EmailNormalizerTest`](../../src/backend/wikicook-app/src/test/java/com/wikicook/auth/service/EmailNormalizerTest.java), [`BlockedEmailServiceTest`](../../src/backend/wikicook-app/src/test/java/com/wikicook/auth/service/BlockedEmailServiceTest.java) | 7/8 and 128/129 code points after NFC, any-script letters and digits, spaces kept, equals-email ignoring case and spaces, mismatch on `confirmPassword`; trim and locale-safe lower case; only the hash of the normalized email is blocked. | **Reviewed** 03, 05–08, 11. **Refined** 07 to record the case-insensitive rule (G-010-08). | The UC text should name the case-insensitive comparison. |
+| [`LinkMailerTest`](../../src/backend/wikicook-app/src/test/java/com/wikicook/auth/mail/LinkMailerTest.java), `MailRendererTest` | Link built from the public base URL with the token in the fragment, three SMTP attempts, sent only after commit, never for a rollback, off the request thread, escaped Vietnamese templates. | **Reviewed** 01, 09, 23. | Check the rendered email in Mailpit, including an HTML-like name. |
+| [`PermissionMatrixIT`](../../src/backend/wikicook-app/src/test/java/com/wikicook/auth/controller/PermissionMatrixIT.java), `RouteProtectionIT` | `403 EMAIL_NOT_VERIFIED` for an unverified Member on the probe routes `/probe/review` and `/probe/submit`; public auth routes. | **Added** 19. | The probe proves the annotation, not the real `070` and `060` endpoints (G-010-01). Case 19 must call the real review and Cooksnap endpoints. |
+| Unverified purge (tasks T146, T154, T163) | No test and no code. | **Added** 22. | Expected `Blocked` or `Fail` until the purge job exists (G-010-02). |
+| [`RegisterPage.test.tsx`](../../src/frontend/src/features/auth/__tests__/RegisterPage.test.tsx), [`passwordRules.test.ts`](../../src/frontend/src/features/auth/__tests__/passwordRules.test.ts) | Navigation to the check-email page, `9/50` counter and checklist, error on leaving the field, equals-email message, Google link with redirect, client checks, `409` keeps name and email and offers sign-in, server field errors, neutral blocked refusal, locked button. | **Reviewed** 01, 05, 07–12. **Refined** 04: the test asserts only the sign-in link, the spec needs the reset link too (G-010-03). | MSW fixtures cover the page. The RC run confirms the real answers. |
+| [`CheckEmailPage.test.tsx`](../../src/frontend/src/features/auth/__tests__/CheckEmailPage.test.tsx), [`VerifyEmailPage.test.tsx`](../../src/frontend/src/features/auth/__tests__/VerifyEmailPage.test.tsx) | Address, 24 hours and posting warning; Gmail button; redirect without state; resend and countdown; wait after `verificationEmailSent = false`; `429` minutes; fragment read and removed; one request under StrictMode; already used; expired with 7-day note; missing token. | **Reviewed** 01, 02, 13–15, 17. **Added** 18 for `TOKEN_INVALID` and 17 for a `429` on the expired page (G-010-04, G-010-05). | No frontend test covers `TOKEN_INVALID` wording or the resend limit on `/verify-email`. |
+| [`guards.test.tsx`](../../src/frontend/src/features/auth/__tests__/guards.test.tsx), [`AppLayout.auth.test.tsx`](../../src/frontend/src/features/auth/__tests__/AppLayout.auth.test.tsx) | Signed-in user sent home or to a safe redirect; unverified banner with resend; banner absent for verified users and guests. | **Reviewed** 19, 20. | Task T088 (`EmailVerificationBanner.test.tsx`, `403 EMAIL_NOT_VERIFIED` handling) is still open; the banner is covered only through `AppLayout.auth.test.tsx`. |
+
+Spec Kit artifact notes for this UC:
+
+- `specs/010-user-authentication-roles/` is the maintained set. `src/specs/010-user-authentication-roles/` holds an older copy of `spec.md` and `checklists/requirements.md` only (no plan, tasks or contract) and differs from it. Test links in this section use `specs/`.
+- The `spec.md` header still reads "Status: In Review (revised 2026-11-09; needs Duy's approval by PR before implementation)" although the backend and frontend of US2 are merged.
+- `tasks.md` marks T086 done although the reset-password link it names is missing (G-010-03).
+
+### 5.5. Execution Log
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
+Fill one row per execution per build on the integrated release candidate. Record the local date, build tag/SHA, browser and viewport or API client, tester, actual result and redacted evidence (Mailpit message IDs, response codes, screenshots without tokens). Match each result to its expected result in §5.2. Use `Pass` or `Fail` for completed runs and `Blocked` or `Not Run` while prerequisites are unavailable. Link every `Fail` to a Jira issue of type `Bug` and name the gap from §5.3 when it applies. Add a fresh row for each retest, reference the original failed run and retain both rows for [SCRUM-108](https://wikicook.atlassian.net/browse/SCRUM-108).
+
+| Test case ID | Execution date | Build tag / SHA | Test environment / fixture | Tester | Status | Actual result | Redacted evidence | Jira Bug key | Retest of |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| TC-UC-010-01-01 | | | | | Not Run | | | | |
+| TC-UC-010-01-02 | | | | | Not Run | | | | |
+| TC-UC-010-01-03 | | | | | Not Run | | | | |
+| TC-UC-010-01-04 | | | | | Not Run | | | | |
+| TC-UC-010-01-05 | | | | | Not Run | | | | |
+| TC-UC-010-01-06 | | | | | Not Run | | | | |
+| TC-UC-010-01-07 | | | | | Not Run | | | | |
+| TC-UC-010-01-08 | | | | | Not Run | | | | |
+| TC-UC-010-01-09 | | | | | Not Run | | | | |
+| TC-UC-010-01-10 | | | | | Not Run | | | | |
+| TC-UC-010-01-11 | | | | | Not Run | | | | |
+| TC-UC-010-01-12 | | | | | Not Run | | | | |
+| TC-UC-010-01-13 | | | | | Not Run | | | | |
+| TC-UC-010-01-14 | | | | | Not Run | | | | |
+| TC-UC-010-01-15 | | | | | Not Run | | | | |
+| TC-UC-010-01-16 | | | | | Not Run | | | | |
+| TC-UC-010-01-17 | | | | | Not Run | | | | |
+| TC-UC-010-01-18 | | | | | Not Run | | | | |
+| TC-UC-010-01-19 | | | | | Not Run | | | | |
+| TC-UC-010-01-20 | | | | | Not Run | | | | |
+| TC-UC-010-01-21 | | | | | Not Run | | | | |
+| TC-UC-010-01-22 | | | | | Not Run | | | | |
+| TC-UC-010-01-23 | | | | | Not Run | | | | |
+| TC-UC-010-01-24 | | | | | Not Run | | | | |
