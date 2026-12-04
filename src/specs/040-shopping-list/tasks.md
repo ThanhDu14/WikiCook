@@ -38,7 +38,7 @@ The detailed owner assignments and mirror inventory are in Sprint 05 report §3.
 
 ### Frontend reconciliation (SCRUM-125, 2026-12-04)
 
-*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Lê Quốc Hưng (LqHung06), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 Baseline is `main @ da8ed04`; only the frontend tasks (`src/frontend/src/features/shopping-list/`) were verified, and the backend rows above are unchanged. The US1/US2 frontend was delivered by SCRUM-56 (PRs #63, with the local toggle in #68). The shared UX pass is SCRUM-123 (PR #102, commit `13591d8`). SCRUM-101 covers the integration with the recipe/meal-plan modules, and SCRUM-107 is the RC test where UC-040 acceptance is recorded.
 

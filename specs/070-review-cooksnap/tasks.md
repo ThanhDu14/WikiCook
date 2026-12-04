@@ -35,7 +35,7 @@
 
 ## PA5 reconciliation snapshot — frontend (SCRUM-125, 2026-12-04)
 
-*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Lê Quốc Hưng (LqHung06), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 Baseline is `main @ da8ed04`. Only the frontend tasks were verified against `src/frontend/src/features/reviews/`; backend check marks belong to Chung (SCRUM-128) and are unchanged. Delivery: SCRUM-78 (PR #98, reviews frontend), shared UX pass SCRUM-123 (PR #102, commit `30e2eb9`), SCRUM-101 (integration), SCRUM-107 (RC test of UC-070-01). PR #118 only moved Cooksnap storage to the media volume (`docker-compose.yml`, backend/infra, no frontend change).
 
