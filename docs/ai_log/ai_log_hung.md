@@ -1765,3 +1765,52 @@ Tiến hành triển khai SCRUM 87 giúp tôi, đồng thời gợi ý lệnh co
 - `npm run build`: TypeScript + Vite thành công; Vite còn cảnh báo kích thước bundle >500 kB. `npm run lint`: 0 lỗi, 2 cảnh báo Fast Refresh có sẵn ở cooking mode; ESLint riêng toàn bộ file frontend thay đổi cũng đạt.
 - Lượt `npm test` toàn frontend: 123/124 tệp và 963/964 ca đạt. Ca `AuthProvider > asks again when the browser comes back online and then is authenticated` không đổi từ offline sang authenticated trong thời gian chờ. Chạy lại nguyên suite AuthProvider cùng toàn bộ recipe-editor: 5/5 tệp, 58/58 ca đạt. Không sửa mã auth/shared API; chưa kết luận chắc chắn nguyên nhân và chưa coi lượt full ban đầu là xanh.
 - Kết quả trên mock không thay cho CI, reviewer approval, API tích hợp và nghiệm thu Docker trên RC.
+
+## Mục 42: Review SCRUM-96 / PR #132 và sửa requested changes của PR #128
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ & nền tảng** | OpenAI Codex desktop (Linux), GitHub CLI, Python, Docker Compose, Vitest/RTL, Playwright Chromium 156 |
+| **Ngày thực hiện** | 04/12/2026 (UTC+7) |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ / nhánh** | Review SCRUM-96 / PR #132; sửa SCRUM-94 trên `feature/SCRUM-94-recipe-editor-wizard` |
+| **Nguồn đối chiếu** | #132 `33cefcb`; #128 `c92f028`; backend #129 `e8058d8` và moderation #123 `07b10d9`; prototype RE/W-RE01–09 và CSS dùng chung |
+| **Minh chứng** | `docs/test/scrum-94-review-response.md`, các test recipe-editor và `e2e/recipe-editor-live.spec.ts`; bản review #132 nằm ở worktree riêng `review-132/docs/test/scrum-96-review-notes.md` cùng JSON kết quả |
+
+### Prompt đã sử dụng
+
+“Review kỹ PR #132 theo SCRUM-96, đối chiếu code và kết quả kiểm thử, chỉ ra điểm cần sửa trước khi approve; sau đó sửa requested changes PR #128 của Duy.”
+
+### Nội dung AI phân tích, sinh và hiệu chỉnh
+
+- Đọc báo cáo/script #132 và code #123/#129. Tái hiện helper đọc PNG 200 bị UnicodeDecodeError; xác nhận hàm check chỉ ghi FAIL mà không làm chương trình trả mã lỗi; chỉ ra các ca chỉ kiểm HTTP hoặc dùng literal True thay vì kiểm dữ liệu được nêu trong checklist.
+- Dựng stack **riêng** `wikicook-s94-review` trên API 18080/Mailpit 18025/DB 15432; merge nguồn backend #129 + #123 trong worktree tạm, không đưa backend vào nhánh frontend. Không thay đổi stack WikiCook dùng cổng 8080 của người dùng.
+- Chạy script gốc #132 trên stack riêng (chỉ đổi địa chỉ BASE/MAIL qua namespace Python): **38/39 PASS**, F04=401, main vẫn trả bình thường. Lưu JSON và khuyến nghị request changes; chưa đăng review/approve lên GitHub.
+- Sửa mã lỗi/path theo contract; tách validate save/submit; bổ sung message theo field, dừng autosave sau lỗi 4xx, hiển thị issues từ server; sửa timer tổng tối đa 86400 giây và parser video/quantity theo nguồn backend.
+- Thêm withdraw trên editor/card, đủ sáu tab có thao tác phím mũi tên/Home/End, nhãn chưa đồng bộ cho bản sửa cần chỉnh sửa; refetch/read-only khi NOT_EDITABLE; từ chối UUID sai trước khi gọi create.
+- Bỏ ảnh pending trên 413/415; giữ retry khi lỗi mạng/5xx; xóa checkpoint/blob khi submit/withdraw/404 và logout/chuyển tài khoản. Chặn phản hồi trễ ghi lại storage sau unmount. Tách labels khỏi lỗi để tên truy cập không đổi khi có thông báo.
+- Dùng wk-/wx- cho primitives và bố cục theo prototype; RE08 lấy ghi chú kiểm duyệt từ My Recipes, RE09 chỉ đọc và sao chép nội dung sang nháp mới (ảnh bìa phải tải lại vì API không hỗ trợ clone ảnh). Cập nhật checklist và mirror, không tích các tiêu chí còn thiếu.
+
+### Kiểm chứng bằng công cụ
+
+- `npm test -- --maxWorkers=2`: **126 tệp / 999 ca đạt**, có AuthProvider. Sau các tinh chỉnh cuối và thêm ca nháp REVISION_REQUESTED chưa đồng bộ, chạy lại toàn bộ recipe-editor: **6 tệp / 82 ca đạt**.
+- Chromium mock: luồng sáu bước bằng bàn phím/Tab/Shift+Tab/Escape và màn hình 360 px; có ảnh chụp để xem lại. Live Chromium: lưu 400 và sửa lại, gửi ở thiết bị khác trước lần lưu cục bộ → readonly, withdraw, submit, revision/resubmit, reject và copy thành recipe ID mới ở DRAFT, không tự clone cover. Luồng API thật dùng DB/PostgreSQL và Mailpit thật, AI mode mock.
+- TypeScript/Vite build đạt; ESLint sửa sạch lỗi mới, hai cảnh báo Fast Refresh cũ ở Cooking Mode vẫn còn. Các lần thử sai/timeout trong quá trình sửa không được tính là lần nghiệm thu đạt.
+
+### Phần sinh viên cần xác nhận
+
+- Hưng đọc các findings #132 và quyết định đăng review; các findings chưa phải review đã gửi. Duy cần re-review #128; chưa có approval mới của người thật.
+- CI, thứ tự merge backend/frontend và RC/device acceptance vẫn là cổng kiểm soát. Lỗi URL ảnh admin thuộc #123 chưa sửa trong nhánh này. Public Recipe Detail, authoring revision của món đã xuất bản và step-photo contract chưa được tuyên bố hoàn tất.
+
+
+## Mục 43: Đăng review PR #132 và bàn giao bản sửa PR #128
+
+| Trường | Nội dung |
+|---|---|
+| **Ngày / công cụ** | 04/12/2026 (UTC+7), OpenAI Codex desktop và GitHub CLI |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Yêu cầu** | Đăng Request changes cho #132, commit/push SCRUM-94 và yêu cầu Duy review lại #128. |
+| **Minh chứng** | [Review #132](https://github.com/ThanhDu14/WikiCook/pull/132#pullrequestreview-6192319696), commit chứa mục này trên `feature/SCRUM-94-recipe-editor-wizard`, `docs/test/scrum-94-review-response.md` |
+
+- Đã đăng review `CHANGES_REQUESTED` trên #132 tại head `33cefcb`, gồm ba inline comments về binary response, mã thoát/ca bị bỏ qua và assertion dữ liệu. Nội dung dựa trên các kiểm chứng ở Mục 42; không approve PR.
+- Chuẩn bị commit toàn bộ bản sửa SCRUM-94 đã kiểm chứng ở Mục 42, cập nhật mô tả PR #128 theo bản sửa và gửi lại yêu cầu review tới `DucDuyNguyen15-IT`. Việc người review duyệt và merge vẫn chờ kết quả thực tế, không tự ghi nhận hoàn tất.

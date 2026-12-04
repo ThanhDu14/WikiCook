@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type ChangeEvent, type ReactNode } from 'react';
+import { Children, cloneElement, isValidElement, useEffect, useId, useState, type ChangeEvent, type ReactNode } from 'react';
 import { recipeEditorApi } from './api';
 import { difficultyNames, ingredientGroups, issueMessage, videoPreview } from './model';
 import type { Difficulty, EditorOptions, General, Ingredient, IngredientSuggestion, Issue, Option, Step } from './model';
@@ -6,13 +6,17 @@ import type { Difficulty, EditorOptions, General, Ingredient, IngredientSuggesti
 type ErrorAt = (name: string) => Issue | undefined;
 
 function Field({ label, issue, children }: { label: string; issue?: Issue; children: ReactNode }) {
-  return (
-    <label className="re-field">
-      <span>{label}</span>
-      {children}
-      {issue && <small className="re-error" role="alert">{issueMessage(issue)}</small>}
-    </label>
-  );
+  const id = useId();
+  const errorId = `${id}-error`;
+  return <div className={`wk-field re-field${issue ? ' is-error' : ''}`}>
+    <label className="wk-label" htmlFor={id}>{label}</label>
+    {Children.map(children, child => isValidElement<Record<string, unknown>>(child) &&
+      ['input', 'textarea', 'select'].includes(String(child.type)) ? cloneElement(child, {
+        id, 'aria-invalid': Boolean(issue),
+        'aria-describedby': [child.props['aria-describedby'], issue ? errorId : undefined].filter(Boolean).join(' ') || undefined,
+      }) : child)}
+    {issue && <small id={errorId} className="wk-error" role="alert">{issueMessage(issue)}</small>}
+  </div>;
 }
 
 function CountedText({ label, value, limit, change, issue, rows, placeholder }: {
@@ -27,16 +31,16 @@ function CountedText({ label, value, limit, change, issue, rows, placeholder }: 
   };
   return <div className="re-counted">
     <Field label={label} issue={issue}>
-      {rows ? <textarea {...attributes} rows={rows} /> : <input {...attributes} />}
+      {rows ? <textarea className="wk-textarea" {...attributes} rows={rows} /> : <input className="wk-input" {...attributes} />}
     </Field>
-    <small id={id} className="re-counter">{(value ?? '').length}/{limit} ký tự</small>
+    <small id={id} className="wk-helper re-counter">{(value ?? '').length}/{limit} ký tự</small>
   </div>;
 }
 
 function Pick({ label, options, value, change, issue }: { label: string; options: { id: number | string; name: string }[]; value?: number | string | null; change: (value: string) => void; issue?: Issue }) {
   return (
     <Field label={label} issue={issue}>
-      <select value={value ?? ''} onChange={event => change(event.target.value)} aria-invalid={Boolean(issue)}>
+      <select className="wk-select" value={value ?? ''} onChange={event => change(event.target.value)} aria-invalid={Boolean(issue)}>
         <option value="">Chọn {label.toLocaleLowerCase('vi')}</option>
         {options.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
       </select>
@@ -50,21 +54,21 @@ export function Picks({ label, options, selected = [], change, limit, issue }: {
       <legend>{label}</legend>
       <div className="re-pick-list">
         {options.map(({ id, name }) => (
-          <label key={id}>
+          <label className="wk-check" key={id}>
             <input type="checkbox" checked={selected.includes(id)} disabled={limit != null && selected.length >= limit && !selected.includes(id)}
               onChange={event => change(event.target.checked ? [...selected, id] : selected.filter(value => value !== id))} />
             {name}
           </label>
         ))}
       </div>
-      {issue && <small className="re-error" role="alert">{issueMessage(issue)}</small>}
+      {issue && <small className="wk-error" role="alert">{issueMessage(issue)}</small>}
     </fieldset>
   );
 }
 
 function NumberField({ label, value, set, min, max, issue }: { label: string; value?: number | null; set: (value: number | null) => void; min: number; max: number; issue?: Issue }) {
   return <Field label={label} issue={issue}>
-    <input type="number" min={min} max={max} value={value ?? ''} aria-invalid={Boolean(issue)}
+    <input className="wk-input" type="number" min={min} max={max} value={value ?? ''} aria-invalid={Boolean(issue)}
       onChange={event => set(Number.isNaN(event.target.valueAsNumber) ? null : event.target.valueAsNumber)} />
   </Field>;
 }
@@ -79,12 +83,12 @@ export function GeneralFields({ value, options, change, cover, onCover, errorAt,
     <div className="re-stack">
       <CountedText label="Tên công thức" value={value.title} limit={100} placeholder="Ví dụ: Canh chua cá lóc"
         change={title => change({ ...value, title })} issue={errorAt('general.title')} />
-      <CountedText label="Mô tả ngắn" value={value.description} limit={500} rows={3}
+      <CountedText label="Mô tả ngắn" value={value.description} limit={500} rows={3} issue={errorAt('general.description')}
         change={description => change({ ...value, description })} />
       <div className="re-cover">
         {cover && <img src={cover} alt="Ảnh bìa công thức" />}
         <Field label="Ảnh bìa" issue={errorAt('cover')}>
-          <input type="file" accept="image/jpeg,image/png,image/webp" disabled={saving}
+          <input className="wk-input" type="file" accept="image/jpeg,image/png,image/webp" disabled={saving}
             onChange={event => { const file = event.currentTarget.files?.[0]; if (file) onCover(file); }} />
           <small>JPEG, PNG hoặc WebP, tối đa 5 MB.</small>
         </Field>
@@ -105,7 +109,7 @@ export function GeneralFields({ value, options, change, cover, onCover, errorAt,
       </div>
       <Picks label="Phương pháp nấu" options={options.methods} selected={value.methodIds} issue={errorAt('general.methodIds')}
         change={methodIds => change({ ...value, methodIds })} />
-      <Picks label="Thẻ" options={options.tags} selected={value.tagIds} limit={10} change={tagIds => change({ ...value, tagIds })} />
+      <Picks label="Thẻ" options={options.tags} selected={value.tagIds} limit={10} issue={errorAt('general.tagIds')} change={tagIds => change({ ...value, tagIds })} />
     </div>
   );
 }
@@ -135,7 +139,7 @@ function IngredientName({ row, change, issue, offline }: { row: Ingredient; chan
   return (
     <div className="re-ingredient-name">
       <Field label="Tên nguyên liệu" issue={issue}>
-        <input value={query} maxLength={100} placeholder="Tìm nguyên liệu"
+        <input className="wk-input" value={query} maxLength={100} placeholder="Tìm nguyên liệu"
           aria-invalid={Boolean(issue)} aria-describedby={query && !row.ingredientId && !isProposed ? id : undefined}
           onFocus={() => setExpanded(true)} onKeyDown={event => { if (event.key === 'Escape') setExpanded(false); }}
           onChange={event => {
@@ -153,11 +157,11 @@ function IngredientName({ row, change, issue, offline }: { row: Ingredient; chan
           ))}
         </ul>
       )}
-      {canPropose && <button type="button" className="re-text-button" onClick={() => {
+      {canPropose && <button type="button" className="wk-link" onClick={() => {
         change({ ...row, proposed: true, proposedName: query.trim() });
         setExpanded(false);
       }}>Đề xuất “{query.trim()}” là nguyên liệu mới</button>}
-      {isProposed && <small className="re-proposed">Mới — chờ duyệt</small>}
+      {isProposed && <small className="wk-badge wk-badge--revision">Mới — chờ duyệt</small>}
       {!row.ingredientId && !isProposed && query && <small id={id}>Chọn nguyên liệu gợi ý hoặc đề xuất tên mới.</small>}
     </div>
   );
@@ -185,7 +189,7 @@ export function IngredientFields({ rows, options, change, errorAt, warnings, off
     {groups.some(group => group.name) && <fieldset className="re-item">
       <legend>Thứ tự nhóm nguyên liệu</legend>
       {groups.map((group, index) => <div key={group.key} className="re-group" role="group" aria-label={group.name || 'Không phân nhóm'}>
-        {group.name ? <input type="text" aria-label={`Đổi tên nhóm ${group.name}`} defaultValue={group.name} maxLength={60}
+        {group.name ? <input className="wk-input" type="text" aria-label={`Đổi tên nhóm ${group.name}`} defaultValue={group.name} maxLength={60}
           onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); }}
           onBlur={event => {
             const groupName = event.currentTarget.value.trim();
@@ -202,26 +206,26 @@ export function IngredientFields({ rows, options, change, errorAt, warnings, off
       return <fieldset key={row.clientKey} className="re-item">
         <legend>Nguyên liệu {index + 1}</legend>
         <div className="re-grid">
-          <IngredientName row={row} change={replace} issue={issue('name')} offline={offline} />
-          <Field label="Nhóm">
-            <input value={row.groupName ?? ''} maxLength={60} placeholder="Ví dụ: Nước dùng"
+          <IngredientName row={row} change={replace} issue={issue('ingredientId') ?? issue('proposedName')} offline={offline} />
+          <Field label="Nhóm" issue={issue('groupName')}>
+            <input className="wk-input" value={row.groupName ?? ''} maxLength={60} placeholder="Ví dụ: Nước dùng"
               onChange={event => replace({ ...row, groupName: event.target.value })} />
           </Field>
           <Field label="Lượng" issue={issue('quantityText')}>
-            <input value={row.quantityText ?? ''} maxLength={20} onChange={event => replace({ ...row, quantityText: event.target.value })} />
+            <input className="wk-input" value={row.quantityText ?? ''} maxLength={20} onChange={event => replace({ ...row, quantityText: event.target.value })} />
           </Field>
           <Pick label="Đơn vị" options={options.units} value={row.unitId} issue={issue('unitId')}
             change={id => replace({ ...row, unitId: id ? Number(id) : null })} />
-          <CountedText label="Ghi chú" value={row.note} limit={100} change={note => replace({ ...row, note })} />
-          <label className="re-check"><input type="checkbox" checked={row.optional ?? false}
+          <CountedText label="Ghi chú" value={row.note} limit={100} issue={issue('note')} change={note => replace({ ...row, note })} />
+          <label className="wk-check"><input type="checkbox" checked={row.optional ?? false}
             onChange={event => replace({ ...row, optional: event.target.checked })} /> Không bắt buộc</label>
         </div>
-        {warning && <p className="re-notice re-warning">{issueMessage(warning)}</p>}
+        {warning && <p className="wk-banner wk-banner--warning">{issueMessage(warning)}</p>}
         <RowActions index={index} total={rows.length} shift={delta => change(move(rows, index, delta))}
           remove={() => change(rows.filter((_, position) => position !== index))} />
       </fieldset>;
     })}
-    {errorAt('ingredients') && <small className="re-error" role="alert">Thêm ít nhất một nguyên liệu.</small>}
+    {errorAt('ingredients') && <small className="wk-error" role="alert">Thêm ít nhất một nguyên liệu.</small>}
     <button type="button" className="wk-btn wk-btn--secondary" disabled={rows.length >= 50}
       onClick={() => change([...rows, { clientKey: crypto.randomUUID(), quantityText: '', optional: false }])}>Thêm nguyên liệu</button>
   </div>;
@@ -233,23 +237,23 @@ function StepTimer({ value, change, issue }: { value?: number | null; change: (v
   const seconds = value == null ? '' : value % 60;
   const update = (raw: string, other: number, factor: number) => {
     const part = Math.max(0, Math.min(factor === 60 ? 1440 : 59, Math.trunc(Number(raw))));
-    change(raw === '' && other === 0 ? null : part * factor + other);
+    change(raw === '' && other === 0 ? null : Math.min(86400, part * factor + other));
   };
   return <fieldset className="re-item" aria-describedby={id}>
     <legend>Hẹn giờ (tùy chọn)</legend>
     <div className="re-grid">
       <Field label="Phút hẹn giờ">
-        <input type="number" min={0} max={1440} step={1} value={minutes} aria-invalid={Boolean(issue)}
+        <input className="wk-input" type="number" min={0} max={1440} step={1} value={minutes} aria-invalid={Boolean(issue)}
           onChange={event => update(event.target.value, Number(seconds), 60)} />
       </Field>
       <Field label="Giây hẹn giờ">
-        <input type="number" min={0} max={59} step={1} value={seconds} aria-invalid={Boolean(issue)}
+        <input className="wk-input" type="number" min={0} max={59} step={1} value={seconds} aria-invalid={Boolean(issue)}
           onChange={event => update(event.target.value, Number(minutes) * 60, 1)} />
       </Field>
     </div>
     <small id={id}>Từ 10 giây đến 24 giờ. Để trống nếu không cần hẹn giờ.</small>
-    {value != null && <button type="button" className="re-text-button" onClick={() => change(null)}>Bỏ hẹn giờ</button>}
-    {issue && <small className="re-error" role="alert">{issueMessage(issue)}</small>}
+    {value != null && <button type="button" className="wk-link" onClick={() => change(null)}>Bỏ hẹn giờ</button>}
+    {issue && <small className="wk-error" role="alert">{issueMessage(issue)}</small>}
   </fieldset>;
 }
 
@@ -267,7 +271,7 @@ export function StepFields({ rows, change, errorAt }: { rows: Step[]; change: (r
           remove={() => change(rows.filter((_, position) => position !== index))} />
       </fieldset>;
     })}
-    {errorAt('steps') && <small className="re-error" role="alert">Thêm ít nhất một bước nấu.</small>}
+    {errorAt('steps') && <small className="wk-error" role="alert">Thêm ít nhất một bước nấu.</small>}
     <button type="button" className="wk-btn wk-btn--secondary" disabled={rows.length >= 30}
       onClick={() => change([...rows, { clientKey: crypto.randomUUID() }])}>Thêm bước nấu</button>
   </div>;
@@ -286,7 +290,7 @@ export function VideoFields({ url, change, issue }: { url: string; change: (url:
   const preview = videoPreview(url.trim());
   return <div className="re-stack">
     <Field label="Video YouTube hoặc TikTok (tùy chọn)" issue={issue}>
-      <input type="url" value={url} maxLength={400} placeholder="https://…" onChange={event => change(event.target.value)} />
+      <input className="wk-input" type="url" value={url} maxLength={500} placeholder="https://…" onChange={event => change(event.target.value)} />
     </Field>
     {preview && <VideoPreview key={preview} src={preview} />}
   </div>;

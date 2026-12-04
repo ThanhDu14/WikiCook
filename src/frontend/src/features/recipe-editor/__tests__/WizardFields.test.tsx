@@ -59,6 +59,9 @@ describe('wizard text limits and timer input', () => {
     expect(screen.getByLabelText('Thời gian đã lưu')).toHaveTextContent('150');
     fireEvent.change(seconds, { target: { value: '90' } });
     expect(seconds).toHaveValue(59);
+    fireEvent.change(minutes, { target: { value: '1440' } });
+    expect(screen.getByLabelText('Thời gian đã lưu')).toHaveTextContent('86400');
+    expect(seconds).toHaveValue(0);
     await user.click(screen.getByRole('button', { name: 'Bỏ hẹn giờ' }));
     expect(minutes).toHaveValue(null);
     expect(seconds).toHaveValue(null);

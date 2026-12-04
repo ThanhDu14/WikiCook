@@ -12,6 +12,7 @@ export type RecoveryDraft = {
   savedAt?: string;
   editedAt?: string;
   issues: Issue[];
+  lastMessage?: string | null;
 };
 
 function prefix(owner: string) {
@@ -60,3 +61,27 @@ export const pendingCovers = {
     try { await database.delete('covers', key); } finally { database.close(); }
   },
 };
+
+/** Remove both private text checkpoints and orphaned/pending cover blobs for an account. */
+export async function removeDraft(owner: string, key: string, id?: number | null) {
+  const matches = recoverDrafts(owner).filter(draft => draft.key === key || (id != null && draft.id === id));
+  for (const draft of matches) {
+    localStorage.removeItem(prefix(owner) + draft.key);
+    if (draft.coverPending) await pendingCovers.delete(draft.coverPending);
+  }
+}
+
+export async function clearDrafts(owner: string) {
+  const keys: string[] = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key?.startsWith(prefix(owner))) keys.push(key);
+  }
+  keys.forEach(key => localStorage.removeItem(key));
+  const database = await fileStore();
+  try {
+    for (const key of await database.getAllKeys('covers')) {
+      if (typeof key === 'string' && key.startsWith(owner + '/')) await database.delete('covers', key);
+    }
+  } finally { database.close(); }
+}

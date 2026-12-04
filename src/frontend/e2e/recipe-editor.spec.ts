@@ -39,6 +39,7 @@ async function openEditor(page: Page) {
   });
   await page.goto(`/recipes/${draft.id}/edit`);
   await expect(page.getByLabel('Tên công thức')).toHaveValue('Canh rau củ');
+  await expect(page.getByLabel('Tên công thức')).toHaveClass(/wk-input/);
 }
 
 /** Reach controls through the actual tab order instead of programmatically focusing them. */
@@ -120,4 +121,6 @@ test('all wizard steps and My Recipes fit 360 px @phone', async ({ page }, testI
   await expect(page.getByRole('heading', { name: 'Công thức của tôi', exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('my-recipes-360.png'), fullPage: true });
+  await page.getByRole('link', { name: 'Tiếp tục chỉnh sửa' }).click();
+  await expect(page.getByRole('heading', { name: 'Xem lại', exact: true })).toBeVisible();
 });

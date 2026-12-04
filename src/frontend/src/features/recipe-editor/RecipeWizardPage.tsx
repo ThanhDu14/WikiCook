@@ -4,18 +4,19 @@ import { UnsavedChangesDialog } from '@/features/auth/components/UnsavedChangesD
 import { useUnsavedChangesBlocker } from '@/features/auth/hooks/useUnsavedChangesBlocker';
 import { useAuth } from '@/features/auth/useAuth';
 import { GeneralFields, IngredientFields, Picks, StepFields, VideoFields } from './WizardFields';
-import { statusNames, stepNames, validateDraft } from './model';
+import { draftInput as documentCopy, statusClass, statusNames, stepNames, validDraftKey, validateDraft } from './model';
 import type { DraftInput, Issue } from './model';
 import { RecipeReview } from './RecipeReview';
 import { DraftVersion, WizardDialog } from './WizardDialog';
 import { useRecipeDraft } from './useRecipeDraft';
+import { checkpoint } from './recovery';
 import './recipe-editor.css';
 
 function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
   owner: string; recipeId?: number; draftKey: string; emailVerified: boolean; authenticated: boolean;
 }) {
   const navigate = useNavigate();
-  const { draft, options, save, edit, selectCover, saving, offline, error, storageError, conflict, resolveConflict, cover, coverUploadFailed } =
+  const { draft, options, save, edit, selectCover, saving, offline, error, storageError, conflict, resolveConflict, cover, coverUploadFailed, paused, locked, refresh, withdraw } =
     useRecipeDraft(owner, recipeId, draftKey, authenticated);
   const [validateStep, setValidateStep] = useState<number>();
   const [linkedIssue, setLinkedIssue] = useState<Issue>();
@@ -35,26 +36,40 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
     previousStep.current = step;
   }, [step]);
 
-  if (!draft) return <div className="re-shell"><p role="status">{error || 'Đang mở bản nháp…'}</p><Link to="/me/recipes">Công thức của tôi</Link></div>;
-  if (!['DRAFT', 'REVISION_REQUESTED'].includes(draft.status)) {
-    return <div className="re-shell re-stack">
-      <Link to={`/me/recipes?status=${draft.status}`} className="re-back">‹ Công thức của tôi</Link>
-      <h1 className="wk-h2">{statusNames[draft.status]}</h1>
+  if (!draft) return <div className="recipe-editor re-shell"><p role="status">{error || 'Đang mở bản nháp…'}</p><Link to="/me/recipes">Công thức của tôi</Link></div>;
+  if (locked || !['DRAFT', 'REVISION_REQUESTED'].includes(draft.status)) {
+    return <div className="recipe-editor re-shell re-stack">
+      <Link to={`/me/recipes?status=${draft.status}`} className="wk-link">‹ Công thức của tôi</Link>
+      <h1 className="wk-h2">{locked ? 'Công thức hiện không thể chỉnh sửa' : statusNames[draft.status]}</h1>
+      <span className={statusClass(draft.status)}>{statusNames[draft.status]}</span>
+      {error && <p className="wk-error" role="alert">{error}</p>}
+      {draft.status === 'REJECTED' && <aside className="wk-banner wk-banner--danger" aria-label="Lý do từ chối">
+        <strong>Lý do từ chối</strong><p>{draft.lastMessage || 'Chưa tải được ghi chú kiểm duyệt.'}</p>
+        <p>Công thức bị từ chối chỉ có thể xem. Sao chép sang nháp mới để chỉnh sửa; ảnh bìa cần tải lại.</p>
+        <button type="button" className="wk-btn wk-btn--secondary" onClick={() => {
+          const key = crypto.randomUUID();
+          checkpoint(owner, { key, id: null, status: 'DRAFT', dirty: true, issues: [],
+            document: { ...documentCopy(draft.document), version: 0, lastWizardStep: 1 } });
+          navigate(`/recipes/new?draft=${key}`);
+        }}>Sao chép sang nháp mới</button>
+      </aside>}
+      {draft.status === 'PENDING' && <button type="button" className="wk-btn wk-btn--secondary" disabled={saving || offline || !authenticated}
+        onClick={() => void withdraw()}>Rút lại để sửa</button>}
+      {locked && <button type="button" className="wk-btn wk-btn--secondary" onClick={() => void refresh().catch(() => undefined)}>Tải lại trạng thái</button>}
       <p role="status">{draft.status === 'PENDING' ? 'Công thức đã được gửi duyệt.' : `Công thức đang ở trạng thái ${statusNames[draft.status].toLocaleLowerCase('vi')}.`}</p>
-      <div className="re-panel"><RecipeReview draft={draft.document} options={options} cover={cover} /></div>
+      <div className="wx-panel re-panel"><RecipeReview draft={draft.document} options={options} cover={cover} /></div>
     </div>;
   }
 
   const document = draft.document;
   const localIssues = validateDraft(document, draft.coverPending || draft.coverImageUrl, options);
   const codeIsWarning = (code: string) => code === 'DUPLICATE_INGREDIENT';
-  const allIssues = [...localIssues, ...draft.issues.filter(server => !localIssues.some(local =>
-    local.field === server.field && codeIsWarning(local.code) === codeIsWarning(server.code)))];
+  const allIssues = [...localIssues.filter(local => !draft.issues.some(server => server.field === local.field && codeIsWarning(local.code) === codeIsWarning(server.code))), ...draft.issues];
   const errors = allIssues.filter(issue => !codeIsWarning(issue.code));
   const warnings = allIssues.filter(issue => codeIsWarning(issue.code));
   const submitDisabled = saving || offline || !authenticated || !emailVerified || Boolean(conflict) || errors.length > 0;
-  const errorAt = (name: string) => validateStep === step
-    ? errors.find(issue => issue.field === name) ?? (linkedIssue?.field === name ? linkedIssue : undefined)
+  const errorAt = (name: string) => (validateStep === step || paused)
+    ? errors.find(issue => issue.field === name || issue.field.startsWith(name + '[')) ?? (linkedIssue?.field === name ? linkedIssue : undefined)
     : undefined;
   const change = (patch: Partial<DraftInput>) => {
     setLinkedIssue(undefined);
@@ -76,23 +91,27 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
       : draft.savedAt ? `Đã lưu lúc ${new Date(draft.savedAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}` : 'Bản nháp mới';
 
   return (
-    <div className="re-shell">
-      <Link to="/me/recipes" className="re-back">‹ Công thức của tôi</Link>
-      <header className="re-header">
+    <div className="recipe-editor re-shell">
+      <Link to="/me/recipes" className="wk-link">‹ Công thức của tôi</Link>
+      <header className="wx-head re-header">
         <div><h1>{document.general.title?.trim() || 'Viết công thức'}</h1></div>
-        <span className="re-save-status" role="status">{saveStatus}</span>
+        <span className="wk-caption wk-muted re-save-status" role="status">{saveStatus}</span>
       </header>
-      <div className="re-layout">
-        <nav className="re-progress" aria-label="Các bước soạn công thức">
+      {draft.status === 'REVISION_REQUESTED' && <aside className="wk-banner wk-banner--warning" aria-label="Ghi chú của kiểm duyệt viên">
+        <strong>Ghi chú của kiểm duyệt viên</strong><p>{draft.lastMessage || 'Chưa tải được ghi chú kiểm duyệt.'}</p>
+        <span className={statusClass(draft.status)}>Cần chỉnh sửa</span>
+      </aside>}
+      <div className="wx-split wx-split--left re-layout">
+        <nav className="wx-aside re-progress" aria-label="Các bước soạn công thức">
           <ol>{stepNames.map((name, index) => <li key={name}>
             <button type="button" disabled={index + 1 > step || saving} aria-current={index + 1 === step ? 'step' : undefined}
               onClick={() => { if (index + 1 < step) jump(index + 1); }}><span>{index + 1}</span>{name}</button>
           </li>)}</ol>
         </nav>
-        <section className="re-panel" aria-labelledby="recipe-step-title">
-          <h2 id="recipe-step-title" ref={sectionTitle} tabIndex={-1}>{stepNames[step - 1]}</h2>
-          {error && <p className="re-notice re-error" role="alert">{error}</p>}
-          {coverUploadFailed && draft.coverPending && <div className="re-notice">
+        <section className="wx-panel re-panel" aria-labelledby="recipe-step-title">
+          <h2 className="wk-h2" id="recipe-step-title" ref={sectionTitle} tabIndex={-1}>{stepNames[step - 1]}</h2>
+          {error && <p className="wk-banner wk-banner--danger" role="alert">{error}</p>}
+          {coverUploadFailed && draft.coverPending && <div className="wk-banner wk-banner--info">
             <p>Ảnh bìa vẫn được giữ trên máy này. Bạn có thể tải lại mà không cần chọn lại ảnh.</p>
             <button type="button" className="wk-btn wk-btn--secondary" disabled={saving || offline || !authenticated || Boolean(conflict)}
               onClick={() => void save()}>Thử tải lại ảnh bìa</button>
@@ -100,14 +119,14 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
           {step === 1 && <GeneralFields value={document.general} options={options} change={general => change({ general })}
             cover={cover} onCover={file => void selectCover(file)} errorAt={errorAt} saving={saving} />}
           {step === 2 && <IngredientFields rows={document.ingredients} options={options} change={ingredients => change({ ingredients })} errorAt={errorAt} warnings={warnings} offline={offline} />}
-          {step === 3 && <Picks label="Dụng cụ (tùy chọn)" options={options.equipment} selected={document.equipmentIds}
+          {step === 3 && <Picks label="Dụng cụ (tùy chọn)" options={options.equipment} selected={document.equipmentIds} issue={errorAt('equipmentIds')}
             change={equipmentIds => change({ equipmentIds })} />}
           {step === 4 && <StepFields rows={document.steps} change={steps => change({ steps })} errorAt={errorAt} />}
           {step === 5 && <VideoFields url={document.video?.url ?? ''} change={url => change({ video: url.trim() ? { url } : null })} issue={errorAt('video.url')} />}
           {step === 6 && <RecipeReview draft={document} options={options} cover={cover} issues={allIssues} jump={issue => jump(issue.step, false, issue)} />}
-          {step === 6 && !emailVerified && <div className="re-notice">
+          {step === 6 && !emailVerified && <div className="wk-banner wk-banner--info">
             <p>Xác minh email trước khi gửi duyệt. Bạn vẫn có thể lưu bản nháp.</p>
-            {authenticated && <a className="re-back" href="#email-verification">Đến mục xác minh email</a>}
+            {authenticated && <a className="wk-link" href="#email-verification">Đến mục xác minh email</a>}
           </div>}
           <footer className="re-actions">
             {step > 1 && <button type="button" className="wk-btn wk-btn--secondary" disabled={saving} onClick={() => jump(step - 1)}>Quay lại</button>}
@@ -115,7 +134,7 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
             {step < 6
               ? <button type="button" className="wk-btn wk-btn--primary" disabled={saving} onClick={() => jump(step + 1, true)}>Tiếp</button>
               : <button type="button" className="wk-btn wk-btn--primary"
-                  disabled={submitDisabled} onClick={() => setConfirmSubmit(true)}>Gửi duyệt</button>}
+                  disabled={submitDisabled} onClick={() => setConfirmSubmit(true)}>{draft.status === 'REVISION_REQUESTED' ? 'Gửi lại để duyệt' : 'Gửi duyệt'}</button>}
           </footer>
         </section>
       </div>
@@ -155,7 +174,7 @@ export function RecipeWizardPage() {
   const recipeId = id === undefined ? undefined : Number(id);
   if (!account) return null;
   if (recipeId !== undefined && (!Number.isSafeInteger(recipeId) || recipeId <= 0)) return <Navigate to="/me/recipes" replace />;
-  if (id === undefined && !localKey) return <Navigate to={`/recipes/new?draft=${newKey}`} replace />;
+  if (id === undefined && (!localKey || !validDraftKey(localKey))) return <Navigate to={`/recipes/new?draft=${newKey}`} replace />;
   const draftKey = localKey || newKey;
   const owner = `${account.id}:${account.email}`;
   return <Wizard key={JSON.stringify([owner, recipeId ?? draftKey])} owner={owner} recipeId={recipeId} draftKey={draftKey}

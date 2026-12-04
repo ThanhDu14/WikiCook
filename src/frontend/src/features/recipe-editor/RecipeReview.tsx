@@ -58,11 +58,11 @@ export function RecipeReview({ draft, options, cover, issues = [], jump }: {
       <h4>Video</h4>
       <VideoPreview key={video} src={video} />
     </section>}
-    {jump && issues.length > 0 && <section className="re-notice" aria-label="Thông tin cần kiểm tra">
+    {jump && issues.length > 0 && <section className="wk-banner wk-banner--info" aria-label="Thông tin cần kiểm tra">
       <h4>Kiểm tra trước khi gửi</h4>
       <ul className="re-review-list">{issues.map(issue =>
         <li key={`${issue.field}-${issue.code}`}>
-          <button type="button" className="re-text-button" onClick={() => jump(issue)}>
+          <button type="button" className="wk-link" onClick={() => jump(issue)}>
             {stepNames[issue.step - 1]} · {issueMessage(issue)}
           </button>
         </li>)}</ul>

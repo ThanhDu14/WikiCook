@@ -3,7 +3,7 @@ import { ApiError } from '@/shared/api/client';
 import { recipeEditorApi } from './api';
 import { draftInput, emptyDraft, withRowKeys } from './model';
 import type { DraftInput, EditorOptions, Issue, RecipeDraft } from './model';
-import { checkpoint, pendingCovers, recoverDrafts } from './recovery';
+import { checkpoint, pendingCovers, recoverDrafts, removeDraft } from './recovery';
 import type { RecoveryDraft } from './recovery';
 
 const SAVE_INTERVAL = 30_000;
@@ -16,8 +16,8 @@ function previousOptions(): EditorOptions {
 }
 
 function fromServer(key: string, value: RecipeDraft, previous?: DraftInput): RecoveryDraft {
-  const { id, status, coverImageUrl, issues, updatedAt, ...document } = value;
-  return { key, id, status, document: withRowKeys(document, previous), dirty: false, coverImageUrl, savedAt: updatedAt, issues };
+  const { id, status, coverImageUrl, issues, updatedAt, lastMessage, ...document } = value;
+  return { key, id, status, document: withRowKeys(document, previous), dirty: false, coverImageUrl, savedAt: updatedAt, issues, lastMessage };
 }
 
 function restore(owner: string, recipeId: number | undefined, key: string): RecoveryDraft | null {
@@ -31,6 +31,12 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
   const [draft, setDraft] = useState(() => restore(owner, recipeId, key));
   const current = useRef(draft);
   const busy = useRef(false);
+  const alive = useRef(true);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+  const blocked = useRef(false);
+  const [paused, setPaused] = useState(false);
+  const [locked, setLocked] = useState(false);
+  const pause = useCallback(() => { blocked.current = true; setPaused(true); }, []);
   const [options, setOptions] = useState(previousOptions);
   const [saving, setSaving] = useState(false);
   const [offline, setOffline] = useState(!navigator.onLine);
@@ -42,15 +48,27 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
   const [coverPreview, setCoverPreview] = useState<{ key: string; url: string }>();
 
   const remember = useCallback((value: RecoveryDraft) => {
+    if (!alive.current) return;
     current.current = value;
     setDraft(value);
     try {
-      checkpoint(owner, value);
+      if (['DRAFT', 'REVISION_REQUESTED'].includes(value.status)) checkpoint(owner, value);
+      else void removeDraft(owner, value.key, value.id).catch(() => setStorageError(true));
       setStorageError(false);
     } catch {
       setStorageError(true);
     }
   }, [owner]);
+
+  const refresh = useCallback(async () => {
+    const id = current.current?.id ?? recipeId;
+    if (id == null) return;
+    const value = await recipeEditorApi.get(id);
+    if (!alive.current) return;
+    remember(fromServer(current.current?.key ?? key, value));
+    setLocked(false);
+    return value;
+  }, [key, recipeId, remember]);
 
   useEffect(() => {
     if (!authenticated) return;
@@ -61,14 +79,21 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
       try { localStorage.setItem(OPTIONS_KEY, JSON.stringify(value)); } catch { /* the live options remain usable */ }
     }).catch(() => { if (!ignore && navigator.onLine && !previousOptions().units.length) setError('Không tải được danh mục. Hãy mở lại khi có kết nối.'); });
     if (recipeId != null) {
+      const beforeFetch = current.current;
       void recipeEditorApi.get(recipeId).then(value => {
-        if (ignore || current.current?.dirty || busy.current) return;
+        if (ignore || current.current !== beforeFetch || current.current?.dirty || busy.current) return;
         if (current.current?.document.version === value.version && current.current.status === value.status && current.current.savedAt === value.updatedAt) return;
         remember(fromServer(current.current?.key ?? key, value));
-      }).catch(() => { if (!ignore && !current.current) setError('Không mở được công thức này.'); });
+      }).catch(cause => {
+        if (ignore) return;
+        if (cause instanceof ApiError && cause.problem.code === 'NOT_FOUND') {
+          void removeDraft(owner, current.current?.key ?? key, recipeId).catch(() => setStorageError(true));
+          current.current = null; setDraft(null); setError('Công thức không còn tồn tại hoặc bạn không có quyền mở.');
+        } else if (!current.current) setError('Không mở được công thức này.');
+      });
     }
     return () => { ignore = true; };
-  }, [authenticated, key, recipeId, remember]);
+  }, [authenticated, key, owner, recipeId, remember]);
 
   const coverKey = draft?.coverPending;
   useEffect(() => {
@@ -100,6 +125,8 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
     setError('');
     setCoverUploadFailed(false);
     let uploadingCover = false;
+    let uploadedDocument: DraftInput | undefined;
+    let uploadKey: string | undefined;
     try {
       let id = initial.id;
       if (id == null) {
@@ -126,6 +153,8 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
         remember(afterSave);
         if (snapshot.coverPending && snapshot.coverPending === current.current?.coverPending) {
           uploadingCover = true;
+          uploadedDocument = afterSave.document;
+          uploadKey = snapshot.coverPending;
           const file = await pendingCovers.get(snapshot.coverPending);
           if (!file) throw new Error('Cover unavailable');
           const uploaded = await recipeEditorApi.cover(id, file);
@@ -147,45 +176,71 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
       }
       if (submit && !current.current?.dirty) {
         remember(fromServer(snapshot.key, await recipeEditorApi.submit(id, version), current.current?.document));
+        await removeDraft(owner, snapshot.key, id).catch(() => setStorageError(true));
       } else if (submit) {
         setError('Bản nháp vừa thay đổi. Hãy kiểm tra lại trước khi gửi.');
       }
     } catch (cause) {
-      setCoverUploadFailed(uploadingCover && Boolean(current.current?.coverPending));
-      if (cause instanceof ApiError && cause.problem.code === 'VERSION_CONFLICT' && cause.problem.current) {
+      if (!alive.current) return;
+      const problem = cause instanceof ApiError ? cause.problem : undefined;
+      const code = typeof problem?.code === 'string' ? problem.code : '';
+      const transient = !(cause instanceof ApiError) || cause.status >= 500;
+      setCoverUploadFailed(uploadingCover && transient && Boolean(current.current?.coverPending));
+      if (code === 'VERSION_CONFLICT' && problem?.current) {
         pendingConflict.current = true;
-        setConflict(cause.problem.current as RecipeDraft);
+        setConflict(problem.current as RecipeDraft);
       } else {
-        if (cause instanceof ApiError && Array.isArray(cause.problem.issues) && current.current) {
-          remember({ ...current.current, issues: cause.problem.issues as Issue[] });
+        if (cause instanceof ApiError && cause.status >= 400 && cause.status < 500 && cause.status !== 401) pause();
+        if (Array.isArray(problem?.issues) && current.current) remember({ ...current.current, issues: problem.issues as Issue[] });
+        if (code === 'NOT_EDITABLE' || code === 'INVALID_TRANSITION') {
+          setLocked(true);
+          try { await refresh(); } catch { /* Keep the form locked until an explicit reload succeeds. */ }
         }
-        const message = uploadingCover && current.current?.coverPending
+        if (code === 'NOT_FOUND') {
+          await removeDraft(owner, initial.key, current.current?.id).catch(() => setStorageError(true));
+          current.current = null; setDraft(null);
+        }
+        if (uploadingCover && ['FILE_TOO_LARGE', 'UNSUPPORTED_MEDIA_TYPE'].includes(code) && uploadKey) {
+          await pendingCovers.delete(uploadKey).catch(() => setStorageError(true));
+          const latest = current.current;
+          if (latest?.coverPending === uploadKey) remember({ ...latest, coverPending: undefined, dirty: latest.document !== uploadedDocument });
+        }
+        const messages: Record<string, string> = {
+          VALIDATION_ERROR: 'Bản nháp được giữ trên máy này. Sửa các mục được đánh dấu để tiếp tục đồng bộ.',
+          INCOMPLETE: 'Cần bổ sung các mục được đánh dấu trước khi gửi duyệt.',
+          NOT_EDITABLE: 'Công thức đã đổi trạng thái và hiện không thể chỉnh sửa. Hãy kiểm tra trạng thái mới nhất trên máy chủ.',
+          INVALID_TRANSITION: 'Không thể thực hiện thao tác ở trạng thái hiện tại. Hãy kiểm tra trạng thái công thức.',
+          DRAFT_LIMIT: 'Bạn đã có 20 bản nháp. Hãy hoàn tất hoặc xóa bớt trước khi tạo thêm.',
+          SUBMIT_LIMIT: 'Bạn đã đạt giới hạn 10 lần gửi trong 24 giờ.' + (typeof problem?.retryAt === 'string' ? ` Có thể gửi lại lúc ${new Date(problem.retryAt).toLocaleString('vi-VN')}.` : ''),
+          FILE_TOO_LARGE: 'Ảnh vượt quá 5 MB. Tệp bị từ chối đã được bỏ; hãy chọn ảnh nhỏ hơn.',
+          UNSUPPORTED_MEDIA_TYPE: 'Máy chủ từ chối định dạng ảnh. Hãy chọn ảnh JPEG, PNG hoặc WebP khác.',
+          NOT_FOUND: 'Công thức không còn tồn tại hoặc bạn không có quyền mở.',
+          EMAIL_NOT_VERIFIED: 'Xác minh email trước khi gửi duyệt. Bản nháp vẫn được giữ.',
+        };
+        setError(messages[code] ?? (uploadingCover && transient
           ? 'Tải ảnh bìa thất bại. Ảnh vẫn được giữ trên máy này; hãy thử tải lại.'
-          : cause instanceof ApiError && cause.problem.code === 'INCOMPLETE'
-          ? 'Cần bổ sung các mục được đánh dấu trước khi gửi duyệt.'
-          : 'Chưa đồng bộ được. Hãy thử lại sau khi kết nối hoặc đăng nhập lại.';
-        setError(navigator.onLine ? message : '');
+          : 'Chưa đồng bộ được. Hãy thử lại sau khi kết nối hoặc đăng nhập lại.'));
       }
     } finally {
       busy.current = false;
       setSaving(false);
     }
-  }, [authenticated, remember]);
+  }, [authenticated, owner, pause, refresh, remember]);
 
   const unsynced = Boolean(draft?.dirty);
   useEffect(() => {
-    if (!authenticated || !unsynced || offline) return;
+    if (!authenticated || !unsynced || offline || paused) return;
     const timer = window.setInterval(() => void save(), SAVE_INTERVAL);
     return () => window.clearInterval(timer);
-  }, [authenticated, offline, save, unsynced]);
+  }, [authenticated, offline, paused, save, unsynced]);
 
   useEffect(() => {
-    const online = () => { setOffline(false); if (current.current?.dirty) void save(); };
+    const online = () => { setOffline(false); if (current.current?.dirty && !blocked.current) void save(); };
     const disconnected = () => setOffline(true);
     window.addEventListener('online', online);
     window.addEventListener('offline', disconnected);
     // Retry after reauthentication or after opening a locally saved draft.
-    if (current.current?.dirty && navigator.onLine) void save();
+    if (current.current?.dirty && navigator.onLine && !blocked.current) void save();
     return () => {
       window.removeEventListener('online', online);
       window.removeEventListener('offline', disconnected);
@@ -194,6 +249,8 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
 
   const edit = (update: (value: DraftInput) => DraftInput) => {
     const value = current.current;
+    if (locked || !alive.current) return;
+    blocked.current = false; setPaused(false); setError('');
     if (value) remember({
       ...value, document: update(value.document), dirty: true, editedAt: new Date().toISOString(), issues: [],
     });
@@ -208,14 +265,30 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
     try {
       await pendingCovers.put(fileKey, file);
       const value = current.current;
-      if (!value) return;
+      if (!value || !alive.current) { await pendingCovers.delete(fileKey); return; }
       if (value.coverPending) void pendingCovers.delete(value.coverPending).catch(() => undefined);
       remember({ ...value, coverPending: fileKey, dirty: true, editedAt: new Date().toISOString(), issues: [] });
       setError('');
       setCoverUploadFailed(false);
+      blocked.current = false; setPaused(false);
     } catch {
       setError('Không lưu được ảnh bìa trên máy. Hãy kiểm tra dung lượng trình duyệt.');
     }
+  };
+
+  const withdraw = async () => {
+    const value = current.current;
+    if (!value?.id || busy.current) return;
+    busy.current = true; setSaving(true); setError('');
+    try {
+      const next = await recipeEditorApi.withdraw(value.id);
+      remember(fromServer(value.key, next));
+      await removeDraft(owner, value.key, value.id).catch(() => setStorageError(true));
+      blocked.current = false; setPaused(false); setLocked(false);
+    } catch (cause) {
+      setError(cause instanceof ApiError && cause.problem.code === 'NOT_FOUND'
+        ? 'Công thức không còn tồn tại.' : 'Không rút lại được công thức. Hãy tải lại trạng thái rồi thử lại.');
+    } finally { busy.current = false; setSaving(false); }
   };
 
   const resolveConflict = (keepLocal: boolean) => {
@@ -234,7 +307,7 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
 
   return {
     draft, options, save, edit, selectCover, saving, offline, error, storageError, conflict, resolveConflict,
-    coverUploadFailed,
+    coverUploadFailed, paused, locked, refresh, withdraw,
     cover: coverPreview && coverPreview.key === draft?.coverPending ? coverPreview.url : draft?.coverImageUrl,
   };
 }

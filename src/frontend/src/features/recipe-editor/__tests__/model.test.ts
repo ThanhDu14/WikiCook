@@ -12,7 +12,7 @@ const options: EditorOptions = {
 
 function quantityIssues(quantityText: string, unitId = 1) {
   const draft = { ...emptyDraft(), ingredients: [{ ingredientId: 100, unitId, quantityText }] };
-  return validateDraft(draft, null, options).filter(issue => issue.code === 'INVALID_QUANTITY');
+  return validateDraft(draft, null, options).filter(issue => issue.field.endsWith('quantityText') && ['REQUIRED', 'INVALID_QUANTITY'].includes(issue.code));
 }
 
 describe('060 editor input validation', () => {

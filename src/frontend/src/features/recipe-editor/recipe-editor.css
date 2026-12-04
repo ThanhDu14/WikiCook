@@ -1,34 +1,22 @@
-.re-shell { max-width: 1040px; margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-8); }
-.re-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin: var(--space-4) 0 var(--space-5); }
+.re-shell { padding-block: var(--space-4) var(--space-8); }
+.re-header { margin-block: var(--space-4) var(--space-5); }
 .re-header h1 { font: var(--text-display); overflow-wrap: anywhere; }
-.re-back, .re-text-button { color: var(--color-primary); font-weight: 600; }
-.re-layout { display: grid; grid-template-columns: minmax(165px, 210px) minmax(0, 1fr); align-items: start; gap: var(--space-5); }
 .re-progress ol { padding: 0; list-style: none; display: grid; gap: var(--space-2); }
-.re-progress button, .re-tabs button { text-align: left; background: transparent; padding: var(--space-2) var(--space-3); border: 1px solid transparent; border-radius: var(--radius-sm); }
+.re-progress button { text-align: left; background: transparent; padding: var(--space-2) var(--space-3); border: 1px solid transparent; border-radius: var(--radius-sm); }
 .re-progress button { width: 100%; display: flex; align-items: center; gap: var(--space-2); }
 .re-progress span { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 28px; background: var(--color-surface-alt); border-radius: 50%; }
-.re-progress button[aria-current], .re-tabs button[aria-pressed="true"] { background: var(--color-primary-tint); color: var(--color-primary-strong); font-weight: 600; }
+.re-progress button[aria-current] { background: var(--color-primary-tint); color: var(--color-primary-strong); font-weight: 600; }
 .re-progress button:disabled { color: var(--color-ink-muted); }
-.re-panel { min-width: 0; padding: clamp(16px, 4vw, 32px); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
 .re-panel > h2 { font: var(--text-h2); margin: 0 0 var(--space-5); }
 .re-panel h4 { font: var(--text-body-strong); }
 .re-stack { display: grid; gap: var(--space-4); }
-.re-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
-.re-field { display: grid; align-self: start; gap: var(--space-2); min-width: 0; }
 .re-field > span, .re-picks legend, .re-item legend { font: var(--text-small); font-weight: 600; }
-.re-field > :is(input, select, textarea) { width: 100%; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); padding: 10px 12px; background: var(--color-surface); color: var(--color-ink); }
 .re-field > [aria-invalid="true"] { border-color: var(--color-danger); }
 .re-picks, .re-item { min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-3); }
 .re-picks legend, .re-item legend { padding: 0 var(--space-1); }
 .re-pick-list, .re-actions, .re-row-actions, .re-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-.re-pick-list label, .re-check { display: inline-flex; gap: var(--space-2); align-items: center; padding: 6px 8px; }
 .re-actions, .re-row-actions { justify-content: flex-end; margin-top: var(--space-4); }
 .re-actions { border-top: 1px solid var(--color-border); padding-top: var(--space-4); }
-.re-notice, .re-save-status { padding: var(--space-2) var(--space-3); background: var(--color-surface-alt); border-radius: var(--radius-sm); font: var(--text-small); }
-.re-notice { margin: var(--space-2) 0; }
-.re-error { color: var(--color-danger); }
-.re-field small, .re-ingredient-name small { color: var(--color-ink-muted); }
-.re-field small.re-error { color: var(--color-danger); }
 .re-cover { display: grid; gap: var(--space-3); }
 .re-cover img, .re-review-cover { width: 100%; max-width: 460px; height: auto; max-height: 280px; object-fit: cover; border-radius: var(--radius-md); }
 .re-suggestions { display: grid; list-style: none; padding: 0; margin: var(--space-1) 0; border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
@@ -37,9 +25,8 @@
 .re-video { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius-md); }
 .re-review-list { margin: var(--space-2) 0; padding-inline-start: var(--space-5); }
 .re-recipes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); list-style: none; padding: 0; margin: var(--space-4) 0; gap: var(--space-3); }
-.re-recipes li { min-width: 0; display: grid; align-content: start; gap: var(--space-2); padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-surface); overflow-wrap: anywhere; }
+.re-recipes li { min-width: 0; overflow-wrap: anywhere; }
 .re-recipes img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-sm); }
-.re-recipes a, .re-text-button { text-decoration: underline; }
 
 @media (max-width: 700px) {
   .re-layout, .re-grid { grid-template-columns: minmax(0, 1fr); }
@@ -48,12 +35,10 @@
   .re-header h1 { font: var(--text-h1); }
 }
 
-.re-warning, .re-proposed { color: var(--color-ink); background: var(--color-primary-tint); }
-.re-proposed { display: inline-block; padding: 2px 6px; border-radius: var(--radius-sm); }
 .re-group { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); }
 .re-group + .re-group { margin-top: var(--space-2); }
 .re-group .re-row-actions { margin-top: 0; }
-.re-group input { min-width: 0; flex: 1; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 6px 8px; }
+.re-group input { min-width: 0; flex: 1; }
 .re-details { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
 .re-details dt { font-weight: 600; }
 .re-details dd, .re-panel { overflow-wrap: anywhere; }
@@ -62,7 +47,7 @@
 .re-dialog .wk-dialog__actions { flex-wrap: wrap; }
 
 .re-counted { min-width: 0; display: grid; gap: var(--space-1); align-content: start; }
-.re-counter { color: var(--color-ink-muted); text-align: end; font: var(--text-small); }
+.re-counter { justify-content: flex-end; }
 .re-shell :is(button, a, input, select, textarea):focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
 .re-progress li { min-width: 0; }
 .re-save-status { overflow-wrap: anywhere; }
@@ -71,3 +56,12 @@
   .re-progress button { padding-inline: var(--space-1); }
   .re-shell input[type="file"] { padding-inline: 4px; }
 }
+
+/* Editor-specific layout; inputs, cards, tabs, panels and badges use the shared wk-/wx- system. */
+.re-panel { min-width: 0; }
+.re-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.recipe-editor .wk-banner { display: grid; justify-items: start; gap: var(--space-2); margin-block: var(--space-4); }
+.recipe-editor .wk-tabs { flex-wrap: wrap; gap: var(--space-3); }
+@media (max-width: 700px) { .re-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.recipe-editor .wk-badge { justify-self: start; }

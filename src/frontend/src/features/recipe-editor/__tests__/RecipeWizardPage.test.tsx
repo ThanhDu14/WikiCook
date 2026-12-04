@@ -10,7 +10,7 @@ import { server } from '@/test/server';
 import { recipeEditorApi } from '../api';
 import { MyRecipesPage } from '../MyRecipesPage';
 import { RecipeWizardPage } from '../RecipeWizardPage';
-import { draftInput, emptyDraft, type DraftInput, type RecipeDraft } from '../model';
+import { draftInput, emptyDraft, statusNames, type DraftInput, type RecipeDraft } from '../model';
 import { checkpoint, pendingCovers, recoverDrafts } from '../recovery';
 
 const owner = `${member.id}:${member.email}`;
@@ -131,16 +131,18 @@ describe('the 060 recipe editor preview', () => {
     renderWithAuth(routes, '/me/recipes');
     expect(await screen.findByText('Canh rau củ')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Tiếp tục chỉnh sửa' })).toHaveAttribute('href', expect.stringMatching(/^\/recipes\/\d+\/edit$/));
-    expect(screen.getByRole('button', { name: /Chờ duyệt/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Đã xuất bản/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Từ chối/ })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Chờ duyệt/ })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Đã xuất bản/ })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Từ chối/ })).toBeInTheDocument();
   });
 
   it('keeps suggestions attached to the right row and marks a new proposal', async () => {
     const user = userEvent.setup();
-    const { path } = await createDraft({ lastWizardStep: 2, ingredients: [{}, {}] });
+    const { path } = await createDraft({ lastWizardStep: 2, ingredients: [] });
     renderWithAuth(routes, path);
-    const first = await screen.findByRole('group', { name: 'Nguyên liệu 1' });
+    await user.click(await screen.findByRole('button', { name: 'Thêm nguyên liệu' }));
+    await user.click(screen.getByRole('button', { name: 'Thêm nguyên liệu' }));
+    const first = screen.getByRole('group', { name: 'Nguyên liệu 1' });
     await user.type(within(first).getByRole('textbox', { name: 'Tên nguyên liệu' }), 'hanh la');
     await within(first).findByRole('button', { name: 'Hành lá' });
     await user.click(within(first).getByRole('button', { name: 'Xuống' }));
@@ -153,6 +155,7 @@ describe('the 060 recipe editor preview', () => {
     await user.type(within(newRow).getByRole('textbox', { name: 'Tên nguyên liệu' }), 'Lá thơm vườn nhà');
     await user.click(await within(newRow).findByRole('button', { name: /Đề xuất “Lá thơm vườn nhà”/ }));
     expect(within(newRow).getByText('Mới — chờ duyệt')).toBeInTheDocument();
+    for (const unit of screen.getAllByRole('combobox', { name: 'Đơn vị' })) await user.selectOptions(unit, '26');
     await user.click(screen.getByRole('button', { name: 'Lưu nháp' }));
     await screen.findByText(/Đã lưu lúc/);
     expect(within(newRow).getByText('Mới — chờ duyệt')).toBeInTheDocument();
@@ -347,13 +350,14 @@ describe('the 060 recipe editor preview', () => {
     expect(saved.version).toBe(serverDraft.version + Number(keepLocal));
   });
 
-  it('labels an existing draft with unsynced changes even after the server list loads', async () => {
+  it.each(['DRAFT', 'REVISION_REQUESTED'] as const)('labels an existing %s draft with unsynced changes after the server list loads', async status => {
     const user = userEvent.setup();
     const { draft, key, path } = await createDraft({ general: { title: 'Bản đã đồng bộ' } });
-    checkpoint(owner, { key, id: draft.id, status: 'DRAFT', dirty: true, issues: [],
+    if (status === 'REVISION_REQUESTED') server.use(...recipeEditorHandlers({ owner: 'recipe-test', emailVerified: true }, [{ ...draft, status }]));
+    checkpoint(owner, { key, id: draft.id, status, dirty: true, issues: [],
       document: { ...draftInput(draft), general: { title: 'Bản chỉnh ngoại tuyến' } } });
-    const view = renderWithAuth(routes, '/me/recipes');
-    await screen.findByRole('button', { name: 'Bản nháp (1)' });
+    const view = renderWithAuth(routes, `/me/recipes?status=${status}`);
+    await screen.findByRole('tab', { name: `${statusNames[status]} (1)` });
     expect(screen.getAllByRole('listitem')).toHaveLength(1);
     expect(screen.getByText('Có thay đổi chưa đồng bộ')).toBeInTheDocument();
     expect(screen.getByText('Bản chỉnh ngoại tuyến')).toBeInTheDocument();
@@ -386,4 +390,61 @@ describe('the 060 recipe editor preview', () => {
     expect(await screen.findByRole('heading', { name: 'Công thức của tôi' })).toBeInTheDocument();
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
   });
+  it('replaces a hand-edited draft query with a UUID before creating a draft', async () => {
+    const create = vi.spyOn(recipeEditorApi, 'create');
+    const view = renderWithAuth(routes, '/recipes/new?draft=not-a-uuid');
+    await screen.findByLabelText('Tên công thức');
+    expect(view.router.state.location.search).toMatch(/draft=[0-9a-f-]{36}/);
+    fireEvent.change(screen.getByLabelText('Tên công thức'), { target: { value: 'Bản nháp hợp lệ' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu nháp' }));
+    await waitFor(() => expect(create).toHaveBeenCalled());
+    expect(create.mock.calls[0][0]).toMatch(/^[0-9a-f-]{36}$/);
+  });
+
+  it('attaches 400 ingredient ID errors once and preserves input while autosave is paused', async () => {
+    const { path } = await createDraft({ ...complete, lastWizardStep: 2 });
+    server.use(http.put('*/api/v1/recipes/:id/draft', () => HttpResponse.json({ status: 400, code: 'VALIDATION_ERROR',
+      issues: [{ step: 2, field: 'ingredients[0].ingredientId', code: 'UNKNOWN_OPTION' }] }, { status: 400 })));
+    renderWithAuth(routes, path);
+    const row = await screen.findByRole('group', { name: 'Nguyên liệu 1' });
+    fireEvent.change(within(row).getByLabelText('Ghi chú'), { target: { value: 'Giữ ghi chú' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu nháp' }));
+    expect(await screen.findByText(/Bản nháp được giữ trên máy này/)).toBeInTheDocument();
+    expect(within(row).getByLabelText('Tên nguyên liệu')).toHaveAttribute('aria-invalid', 'true');
+    expect(within(row).getAllByText(/Lựa chọn này không còn tồn tại/)).toHaveLength(1);
+    expect(within(row).getByLabelText('Ghi chú')).toHaveValue('Giữ ghi chú');
+  });
+
+  it('shows all six status tabs and withdraws from a pending card', async () => {
+    const seed: RecipeDraft = { ...emptyDraft(), id: 81, status: 'PENDING', issues: [], updatedAt: '2026-12-04T00:00:00Z', general: { title: 'Canh chờ duyệt' } };
+    server.use(...recipeEditorHandlers({ owner: 'recipe-test', emailVerified: true }, [seed]));
+    renderWithAuth(routes, '/me/recipes?status=PENDING');
+    expect(await screen.findByText('Canh chờ duyệt')).toBeInTheDocument();
+    for (const name of ['Bản nháp', 'Chờ duyệt', 'Đã xuất bản', 'Cần chỉnh sửa', 'Từ chối', 'Đã lưu trữ']) {
+      expect(screen.getByRole('tab', { name: new RegExp(name) })).toHaveClass('wk-tab');
+    }
+    const pendingTab = screen.getByRole('tab', { name: /Chờ duyệt/ });
+    pendingTab.focus();
+    fireEvent.keyDown(pendingTab, { key: 'End' });
+    expect(screen.getByRole('tab', { name: /Đã lưu trữ/ })).toHaveAttribute('aria-selected', 'true');
+    fireEvent.keyDown(screen.getByRole('tab', { name: /Đã lưu trữ/ }), { key: 'Home' });
+    fireEvent.keyDown(screen.getByRole('tab', { name: /Bản nháp/ }), { key: 'ArrowRight' });
+    fireEvent.click(await screen.findByRole('button', { name: 'Rút lại để sửa' }));
+    expect(await screen.findByRole('link', { name: 'Tiếp tục chỉnh sửa' })).toHaveAttribute('href', '/recipes/81/edit');
+  });
+
+  it.each(['REJECTED', 'REVISION_REQUESTED'] as const)('shows the actual moderation note for %s and its valid action', async status => {
+    const seed: RecipeDraft = { ...emptyDraft(), ...complete, id: 82, status, issues: [], updatedAt: '2026-12-04T00:00:00Z', lastMessage: 'Bổ sung hướng dẫn sơ chế.' };
+    server.use(...recipeEditorHandlers({ owner: 'recipe-test', emailVerified: true }, [seed]));
+    renderWithAuth(routes, '/recipes/82/edit');
+    expect(await screen.findByText('Bổ sung hướng dẫn sơ chế.')).toBeInTheDocument();
+    if (status === 'REJECTED') {
+      expect(screen.queryByRole('button', { name: 'Lưu nháp' })).not.toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'Sao chép sang nháp mới' }));
+      expect(await screen.findByLabelText('Tên công thức')).toHaveValue('Canh gà gừng');
+    } else {
+      expect(screen.getByRole('button', { name: 'Gửi lại để duyệt' })).toBeInTheDocument();
+    }
+  });
+
 });

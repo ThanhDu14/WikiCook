@@ -1,3 +1,4 @@
+import { useDraftPrivacy } from '@/features/recipe-editor/useDraftPrivacy';
 import type { ReactNode } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { AccountMenu } from '@/features/auth/components/AccountMenu';
@@ -130,6 +131,7 @@ function BottomNav() {
 }
 
 export function AppLayout() {
+  useDraftPrivacy();
   return (
     <div className="wx-page min-h-screen">
       <a href="#main-content" className="wk-skip-link">
