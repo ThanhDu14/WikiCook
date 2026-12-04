@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wikicook.recipe.support.RecipeFixtures;
 import com.wikicook.support.AbstractPostgresIT;
+import com.wikicook.support.AuthTestSupport;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
@@ -15,13 +16,19 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.HttpHeaders;
+import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 
 /** {@code GET /api/v1/recipes/editor/options}: active rows only, ordered by position then name (T014). */
-@SpringBootTest(properties = "wikicook.dev-stubs.enabled=true")
+@SpringBootTest
+@Import(AuthTestSupport.class)
 @AutoConfigureMockMvc
 class EditorOptionsControllerIT extends AbstractPostgresIT {
+
+    @Autowired
+    AuthTestSupport auth;
 
     @Autowired
     MockMvc mvc;
@@ -108,6 +115,6 @@ class EditorOptionsControllerIT extends AbstractPostgresIT {
 
     @Test
     void guestsMayReadOptions() throws Exception {
-        mvc.perform(get("/api/v1/recipes/editor/options").header("X-Dev-User-Id", "2")).andExpect(status().isOk());
+        mvc.perform(get("/api/v1/recipes/editor/options")).andExpect(status().isOk());
     }
 }

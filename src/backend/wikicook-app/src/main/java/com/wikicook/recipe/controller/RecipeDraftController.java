@@ -1,5 +1,6 @@
 package com.wikicook.recipe.controller;
 
+import com.wikicook.common.security.VerifiedEmailRequired;
 import com.wikicook.recipe.dto.CreateDraftRequest;
 import com.wikicook.recipe.dto.RecipeDraftDto;
 import com.wikicook.recipe.dto.RecipeDraftInput;
@@ -64,8 +65,9 @@ public class RecipeDraftController {
         }
     }
 
+    @VerifiedEmailRequired // 060 FR: every member may save drafts, only a verified email may submit
     @PostMapping("/api/v1/recipes/{id:\\d+}/submit")
-    @Operation(operationId = "submitRecipe", summary = "DRAFT → PENDING (idempotent when already PENDING)")
+    @Operation(operationId = "submitRecipe", summary = "DRAFT or REVISION_REQUESTED → PENDING (idempotent when already PENDING)")
     public RecipeDraftDto submit(@PathVariable long id, @Valid @RequestBody SubmitRequest request) {
         long authorId = author.id();
         try {

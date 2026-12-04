@@ -14,6 +14,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wikicook.recipe.support.RecipeFixtures;
 import com.wikicook.support.AbstractPostgresIT;
+import com.wikicook.support.AuthTestSupport;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -24,17 +25,22 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.HttpHeaders;
+import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
 /** {@code POST /recipes/{id}/cover} and {@code GET /media/{storageKey}} (FR-014, NFR-003, research R7; T018). */
-@SpringBootTest(properties = "wikicook.dev-stubs.enabled=true")
+@SpringBootTest
+@Import(AuthTestSupport.class)
 @AutoConfigureMockMvc
 class CoverUploadIT extends AbstractPostgresIT {
 
-    static final String USER = "X-Dev-User-Id";
+    @Autowired
+    AuthTestSupport auth;
+
     static final int FIVE_MB = 5 * 1024 * 1024;
 
     @Autowired
@@ -78,7 +84,7 @@ class CoverUploadIT extends AbstractPostgresIT {
 
     ResultActions upload(long recipeId, String name, byte[] bytes, long user) throws Exception {
         return mvc.perform(multipart("/api/v1/recipes/{id}/cover", recipeId)
-                .file(new MockMultipartFile("file", name, "image/jpeg", bytes)).header(USER, user));
+                .file(new MockMultipartFile("file", name, "image/jpeg", bytes)).header(HttpHeaders.AUTHORIZATION, auth.bearer(user)));
     }
 
     String coverKey(long recipeId) {
@@ -106,7 +112,7 @@ class CoverUploadIT extends AbstractPostgresIT {
         assertThat(((Number) row.get("uploaded_by")).longValue()).isEqualTo(fx.user1);
         assertThat(row.get("external_url")).isNull();
 
-        mvc.perform(get("/api/v1/recipes/{id}/draft", draft).header(USER, fx.user1))
+        mvc.perform(get("/api/v1/recipes/{id}/draft", draft).header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user1)))
                 .andExpect(jsonPath("$.coverImageUrl").value("/api/v1/media/" + key))
                 .andExpect(jsonPath("$.issues[*].field").value(not(hasItem("cover"))));
     }
@@ -157,7 +163,7 @@ class CoverUploadIT extends AbstractPostgresIT {
 
     @Test
     void missingFilePartIs400() throws Exception {
-        mvc.perform(multipart("/api/v1/recipes/{id}/cover", draft).header(USER, fx.user1))
+        mvc.perform(multipart("/api/v1/recipes/{id}/cover", draft).header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user1)))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
     }
 
@@ -178,7 +184,8 @@ class CoverUploadIT extends AbstractPostgresIT {
     void unknownOrMalformedKeysAre404() throws Exception {
         mvc.perform(get("/api/v1/media/{key}", "00000000-0000-0000-0000-000000000000.jpg"))
                 .andExpect(status().isNotFound()).andExpect(jsonPath("$.code").value("NOT_FOUND"));
-        mvc.perform(get("/api/v1/media/{key}", "..%2F..%2Fetc%2Fpasswd")).andExpect(status().isNotFound());
+        // an encoded slash never reaches the controller: Spring Security's firewall refuses it with 400
+        mvc.perform(get("/api/v1/media/{key}", "..%2F..%2Fetc%2Fpasswd")).andExpect(status().isBadRequest());
         mvc.perform(get("/api/v1/media/{key}", "abc.gif")).andExpect(status().isNotFound());
     }
 }

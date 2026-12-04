@@ -9,6 +9,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wikicook.recipe.support.RecipeFixtures;
 import com.wikicook.support.AbstractPostgresIT;
+import com.wikicook.support.AuthTestSupport;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,13 +17,19 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.HttpHeaders;
+import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 
 /** {@code GET /api/v1/ingredients/suggest} (FR-007, research R6, T015). */
-@SpringBootTest(properties = "wikicook.dev-stubs.enabled=true")
+@SpringBootTest
+@Import(AuthTestSupport.class)
 @AutoConfigureMockMvc
 class IngredientSuggestIT extends AbstractPostgresIT {
+
+    @Autowired
+    AuthTestSupport auth;
 
     @Autowired
     MockMvc mvc;
@@ -42,7 +49,7 @@ class IngredientSuggestIT extends AbstractPostgresIT {
 
     private JsonNode suggest(String q, long user) throws Exception {
         String body = mvc.perform(get("/api/v1/ingredients/suggest").param("q", q)
-                        .header("X-Dev-User-Id", String.valueOf(user)))
+                        .header(HttpHeaders.AUTHORIZATION, auth.bearer(user)))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
         return json.readTree(body).get("items");
     }
@@ -107,11 +114,13 @@ class IngredientSuggestIT extends AbstractPostgresIT {
 
     @Test
     void blankOrTooLongQueryIsRefused() throws Exception {
-        mvc.perform(get("/api/v1/ingredients/suggest").param("q", "  "))
+        mvc.perform(get("/api/v1/ingredients/suggest").param("q", "  ")
+                        .header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user1)))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
-        mvc.perform(get("/api/v1/ingredients/suggest"))
+        mvc.perform(get("/api/v1/ingredients/suggest").header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user1)))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
-        mvc.perform(get("/api/v1/ingredients/suggest").param("q", "a".repeat(101)))
+        mvc.perform(get("/api/v1/ingredients/suggest").param("q", "a".repeat(101))
+                        .header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user1)))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
     }
 }

@@ -10,22 +10,28 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.wikicook.recipe.support.RecipeFixtures;
 import com.wikicook.support.AbstractPostgresIT;
+import com.wikicook.support.AuthTestSupport;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.HttpHeaders;
+import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
 /** {@code GET /api/v1/recipes/{id}}: content of the recipe detail page (research R12, NFR-004; T035). */
-@SpringBootTest(properties = "wikicook.dev-stubs.enabled=true")
+@SpringBootTest
+@Import(AuthTestSupport.class)
 @AutoConfigureMockMvc
 class RecipeDetailControllerIT extends AbstractPostgresIT {
 
-    static final String USER = "X-Dev-User-Id";
+    @Autowired
+    AuthTestSupport auth;
+
 
     @Autowired
     MockMvc mvc;
@@ -45,7 +51,7 @@ class RecipeDetailControllerIT extends AbstractPostgresIT {
 
     ResultActions detail(long id, Long user) throws Exception {
         return user == null ? mvc.perform(get("/api/v1/recipes/{id}", id))
-                : mvc.perform(get("/api/v1/recipes/{id}", id).header(USER, user));
+                : mvc.perform(get("/api/v1/recipes/{id}", id).header(HttpHeaders.AUTHORIZATION, auth.bearer(user)));
     }
 
     JsonNode problemWithoutInstance(ResultActions result) throws Exception {

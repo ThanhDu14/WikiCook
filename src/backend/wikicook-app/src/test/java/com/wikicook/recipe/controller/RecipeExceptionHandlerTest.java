@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
@@ -31,6 +32,7 @@ import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 /** Every 060 error is a ProblemDetail with a stable {@code code} and never a stack trace (T013). */
 @WebMvcTest(controllers = RecipeExceptionHandlerTest.FakeController.class)
+@AutoConfigureMockMvc(addFilters = false) // the handler is under test, not the security of 010
 @Import(RecipeExceptionHandlerTest.FakeController.class)
 class RecipeExceptionHandlerTest {
 

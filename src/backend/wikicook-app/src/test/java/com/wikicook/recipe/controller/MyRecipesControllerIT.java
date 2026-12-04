@@ -7,22 +7,28 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.wikicook.recipe.support.RecipeFixtures;
 import com.wikicook.support.AbstractPostgresIT;
+import com.wikicook.support.AuthTestSupport;
 import java.time.OffsetDateTime;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.HttpHeaders;
+import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
 /** {@code GET /api/v1/me/recipes} (FR-031, data-model 5; T036). */
-@SpringBootTest(properties = "wikicook.dev-stubs.enabled=true")
+@SpringBootTest
+@Import(AuthTestSupport.class)
 @AutoConfigureMockMvc
 class MyRecipesControllerIT extends AbstractPostgresIT {
 
-    static final String USER = "X-Dev-User-Id";
+    @Autowired
+    AuthTestSupport auth;
+
 
     @Autowired
     MockMvc mvc;
@@ -40,7 +46,7 @@ class MyRecipesControllerIT extends AbstractPostgresIT {
     }
 
     ResultActions mine(String query) throws Exception {
-        return mvc.perform(get("/api/v1/me/recipes" + query).header(USER, me));
+        return mvc.perform(get("/api/v1/me/recipes" + query).header(HttpHeaders.AUTHORIZATION, auth.bearer(me)));
     }
 
     @Test

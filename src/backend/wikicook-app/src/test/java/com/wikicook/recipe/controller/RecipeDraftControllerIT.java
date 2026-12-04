@@ -13,6 +13,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wikicook.recipe.support.RecipeFixtures;
 import com.wikicook.support.AbstractPostgresIT;
+import com.wikicook.support.AuthTestSupport;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -24,17 +25,22 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.HttpHeaders;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
 /** Create, load and save the wizard document (060 contracts/openapi.yaml; T017, T029, T033). */
-@SpringBootTest(properties = "wikicook.dev-stubs.enabled=true")
+@SpringBootTest
+@Import(AuthTestSupport.class)
 @AutoConfigureMockMvc
 class RecipeDraftControllerIT extends AbstractPostgresIT {
 
-    static final String USER = "X-Dev-User-Id";
+    @Autowired
+    AuthTestSupport auth;
+
 
     @Autowired
     MockMvc mvc;
@@ -53,7 +59,7 @@ class RecipeDraftControllerIT extends AbstractPostgresIT {
     }
 
     ResultActions create(UUID clientDraftId, long user) throws Exception {
-        return mvc.perform(post("/api/v1/recipes").header(USER, user).contentType(MediaType.APPLICATION_JSON)
+        return mvc.perform(post("/api/v1/recipes").header(HttpHeaders.AUTHORIZATION, auth.bearer(user)).contentType(MediaType.APPLICATION_JSON)
                 .content("{\"clientDraftId\":\"" + clientDraftId + "\"}"));
     }
 
@@ -64,7 +70,7 @@ class RecipeDraftControllerIT extends AbstractPostgresIT {
     }
 
     ResultActions save(long id, Map<String, Object> doc, long user) throws Exception {
-        return mvc.perform(put("/api/v1/recipes/{id}/draft", id).header(USER, user)
+        return mvc.perform(put("/api/v1/recipes/{id}/draft", id).header(HttpHeaders.AUTHORIZATION, auth.bearer(user))
                 .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(doc)));
     }
 
@@ -141,9 +147,9 @@ class RecipeDraftControllerIT extends AbstractPostgresIT {
 
     @Test
     void createNeedsAClientDraftId() throws Exception {
-        mvc.perform(post("/api/v1/recipes").header(USER, fx.user1).contentType(MediaType.APPLICATION_JSON)
+        mvc.perform(post("/api/v1/recipes").header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user1)).contentType(MediaType.APPLICATION_JSON)
                 .content("{}")).andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
-        mvc.perform(post("/api/v1/recipes").header(USER, fx.user1).contentType(MediaType.APPLICATION_JSON)
+        mvc.perform(post("/api/v1/recipes").header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user1)).contentType(MediaType.APPLICATION_JSON)
                 .content("{\"clientDraftId\":\"not-a-uuid\"}")).andExpect(status().isBadRequest());
     }
 
@@ -196,7 +202,7 @@ class RecipeDraftControllerIT extends AbstractPostgresIT {
         doc.put("steps", List.of(Map.of("content", "Bước B"), Map.of("content", "Bước A")));
 
         JsonNode saved = body(save(id, doc, fx.user1).andExpect(status().isOk()));
-        JsonNode loaded = body(mvc.perform(get("/api/v1/recipes/{id}/draft", id).header(USER, fx.user1))
+        JsonNode loaded = body(mvc.perform(get("/api/v1/recipes/{id}/draft", id).header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user1)))
                 .andExpect(status().isOk()));
 
         for (JsonNode result : List.of(saved, loaded)) {
@@ -232,7 +238,7 @@ class RecipeDraftControllerIT extends AbstractPostgresIT {
         long id = newDraft();
         save(id, fullDoc(0), fx.user1).andExpect(status().isOk());
 
-        mvc.perform(get("/api/v1/recipes/{id}/draft", id).header(USER, fx.user1)).andExpect(status().isOk())
+        mvc.perform(get("/api/v1/recipes/{id}/draft", id).header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user1))).andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(id))
                 .andExpect(jsonPath("$.coverImageUrl").isEmpty())
                 .andExpect(jsonPath("$.issues.length()").value(1))
@@ -271,10 +277,10 @@ class RecipeDraftControllerIT extends AbstractPostgresIT {
     void otherUserGets404() throws Exception {
         long id = newDraft();
 
-        mvc.perform(get("/api/v1/recipes/{id}/draft", id).header(USER, fx.user2)).andExpect(status().isNotFound())
+        mvc.perform(get("/api/v1/recipes/{id}/draft", id).header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user2))).andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value("NOT_FOUND"));
         save(id, doc(0, "Của người khác"), fx.user2).andExpect(status().isNotFound());
-        mvc.perform(get("/api/v1/recipes/{id}/draft", 999_999_999L).header(USER, fx.user1))
+        mvc.perform(get("/api/v1/recipes/{id}/draft", 999_999_999L).header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user1)))
                 .andExpect(status().isNotFound()).andExpect(jsonPath("$.code").value("NOT_FOUND"));
         assertThat(jdbc.queryForObject("SELECT title FROM recipes WHERE id = ?", String.class, id)).isNull();
     }
@@ -320,7 +326,7 @@ class RecipeDraftControllerIT extends AbstractPostgresIT {
         doc.put("lastWizardStep", 4);
         save(id, doc, fx.user1).andExpect(status().isOk());
 
-        mvc.perform(get("/api/v1/recipes/{id}/draft", id).header(USER, fx.user1)).andExpect(status().isOk())
+        mvc.perform(get("/api/v1/recipes/{id}/draft", id).header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user1))).andExpect(status().isOk())
                 .andExpect(jsonPath("$.lastWizardStep").value(4))
                 .andExpect(jsonPath("$.general.title").value("Canh chua"));
     }
@@ -335,8 +341,22 @@ class RecipeDraftControllerIT extends AbstractPostgresIT {
         save(published, doc(0, "Sửa bài đã đăng"), fx.user1).andExpect(status().isConflict())
                 .andExpect(jsonPath("$.code").value("NOT_EDITABLE"));
         // the author can still read it (the wizard opens read-only, T034)
-        mvc.perform(get("/api/v1/recipes/{id}/draft", pending).header(USER, fx.user1)).andExpect(status().isOk())
+        mvc.perform(get("/api/v1/recipes/{id}/draft", pending).header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user1))).andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("PENDING"));
+    }
+
+    @Test
+    void unverifiedAuthorSavesButCannotSubmit() throws Exception {
+        long author = fx.newUser("Chưa xác minh");
+        jdbc.update("UPDATE users SET email_verified_at = NULL WHERE id = ?", author);
+        long id = fx.draft(author).complete().create();
+        int version = jdbc.queryForObject("SELECT version FROM recipes WHERE id = ?", Integer.class, id);
+
+        mvc.perform(post("/api/v1/recipes/{id}/submit", id).header(HttpHeaders.AUTHORIZATION, auth.bearer(author))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"version\":" + version + "}"))
+                .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+        assertThat(jdbc.queryForObject("SELECT status FROM recipes WHERE id = ?", String.class, id))
+                .isEqualTo("DRAFT");
     }
 
     @Test
@@ -344,10 +364,10 @@ class RecipeDraftControllerIT extends AbstractPostgresIT {
         long id = fx.draft(fx.user1).complete().create();
         int version = jdbc.queryForObject("SELECT version FROM recipes WHERE id = ?", Integer.class, id);
 
-        mvc.perform(post("/api/v1/recipes/{id}/submit", id).header(USER, fx.user1)
+        mvc.perform(post("/api/v1/recipes/{id}/submit", id).header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user1))
                         .contentType(MediaType.APPLICATION_JSON).content("{\"version\":" + version + "}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("PENDING"));
-        mvc.perform(post("/api/v1/recipes/{id}/submit", id).header(USER, fx.user1)
+        mvc.perform(post("/api/v1/recipes/{id}/submit", id).header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user1))
                         .contentType(MediaType.APPLICATION_JSON).content("{\"version\":" + version + "}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("PENDING"));
         assertThat(jdbc.queryForObject("""
@@ -357,11 +377,11 @@ class RecipeDraftControllerIT extends AbstractPostgresIT {
         assertThat(jdbc.queryForObject("SELECT submitted_at IS NOT NULL FROM recipes WHERE id = ?", Boolean.class, id))
                 .isTrue();
 
-        mvc.perform(post("/api/v1/recipes/{id}/withdraw", id).header(USER, fx.user2))
+        mvc.perform(post("/api/v1/recipes/{id}/withdraw", id).header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user2)))
                 .andExpect(status().isNotFound());
-        mvc.perform(post("/api/v1/recipes/{id}/withdraw", id).header(USER, fx.user1))
+        mvc.perform(post("/api/v1/recipes/{id}/withdraw", id).header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user1)))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("DRAFT"));
-        mvc.perform(post("/api/v1/recipes/{id}/withdraw", id).header(USER, fx.user1))
+        mvc.perform(post("/api/v1/recipes/{id}/withdraw", id).header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user1)))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("DRAFT"));
         assertThat(jdbc.queryForObject("""
                 SELECT count(*) FROM recipe_status_history WHERE recipe_id = ? AND to_status = 'DRAFT'
@@ -371,12 +391,12 @@ class RecipeDraftControllerIT extends AbstractPostgresIT {
     @Test
     void submitIncompleteIs422() throws Exception {
         long id = newDraft();
-        mvc.perform(post("/api/v1/recipes/{id}/submit", id).header(USER, fx.user1)
+        mvc.perform(post("/api/v1/recipes/{id}/submit", id).header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user1))
                         .contentType(MediaType.APPLICATION_JSON).content("{\"version\":0}"))
                 .andExpect(status().isUnprocessableEntity())
                 .andExpect(jsonPath("$.code").value("INCOMPLETE"))
                 .andExpect(jsonPath("$.issues[*].field").value(hasItem("general.title")));
-        mvc.perform(post("/api/v1/recipes/{id}/submit", id).header(USER, fx.user1)
+        mvc.perform(post("/api/v1/recipes/{id}/submit", id).header(HttpHeaders.AUTHORIZATION, auth.bearer(fx.user1))
                         .contentType(MediaType.APPLICATION_JSON).content("{}"))
                 .andExpect(status().isBadRequest());
     }

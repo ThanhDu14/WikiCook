@@ -60,7 +60,7 @@ public final class RecipeFixtures {
     }
 
     public long newUser(String displayName) {
-        return insertId("INSERT INTO users (email, display_name) VALUES (?, ?) RETURNING id",
+        return insertId("INSERT INTO users (email, display_name, email_verified_at) VALUES (?, ?, now()) RETURNING id",
                 "u-" + UUID.randomUUID() + "@test.local", displayName);
     }
 
