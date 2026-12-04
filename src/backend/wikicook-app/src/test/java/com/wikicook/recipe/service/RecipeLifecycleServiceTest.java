@@ -152,8 +152,19 @@ class RecipeLifecycleServiceTest {
         verify(recipes, never()).saveAndFlush(any());
     }
 
+    @Test
+    void resubmitAfterRevisionRequestedMovesToPending() {
+        Recipe recipe = given(RecipeStatus.REVISION_REQUESTED, 2);
+        when(documents.issues(stored)).thenReturn(List.of());
+
+        service.submit(RECIPE, AUTHOR, 2);
+
+        assertThat(recipe.getStatus()).isEqualTo(RecipeStatus.PENDING);
+        assertThat(savedHistory().getFromStatus()).isEqualTo(RecipeStatus.REVISION_REQUESTED);
+    }
+
     @ParameterizedTest
-    @EnumSource(value = RecipeStatus.class, names = {"PUBLISHED", "REJECTED", "ARCHIVED", "REVISION_REQUESTED"})
+    @EnumSource(value = RecipeStatus.class, names = {"PUBLISHED", "REJECTED", "ARCHIVED"})
     void refusesOtherTransitions(RecipeStatus status) {
         given(status, 0);
 

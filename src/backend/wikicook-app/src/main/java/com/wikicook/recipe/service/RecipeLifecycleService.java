@@ -71,7 +71,9 @@ public class RecipeLifecycleService {
         if (recipe.getStatus() == RecipeStatus.PENDING) {
             return documents.toDto(recipe);
         }
-        if (recipe.getStatus() != RecipeStatus.DRAFT) {
+        // DRAFT → PENDING (submit) and REVISION_REQUESTED → PENDING (resubmit), FR-023
+        RecipeStatus from = recipe.getStatus();
+        if (!from.editableByAuthor()) {
             throw RecipeException.invalidTransition();
         }
         Stored stored = documents.load(recipe);
@@ -85,7 +87,7 @@ public class RecipeLifecycleService {
         Instant now = clock.instant();
         checkSubmitLimit(authorId, now);
         recipe.markSubmitted(now);
-        history.save(new RecipeStatusHistory(recipe.getId(), RecipeStatus.DRAFT, RecipeStatus.PENDING, authorId, now));
+        history.save(new RecipeStatusHistory(recipe.getId(), from, RecipeStatus.PENDING, authorId, now));
         recipes.saveAndFlush(recipe);
         return documents.toDto(recipe, stored);
     }
