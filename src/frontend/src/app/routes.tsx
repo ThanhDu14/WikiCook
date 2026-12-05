@@ -17,9 +17,13 @@ import { ShoppingListImportRedirect } from '@/features/shopping-list/ShoppingLis
 import { ShoppingListPage } from '@/features/shopping-list/ShoppingListPage';
 import { CookingPage } from '@/features/cooking-mode/pages/CookingPage';
 import { DietaryProfilePage } from '@/features/profile/pages/DietaryProfilePage';
+import { AccountClosurePage } from '@/features/profile/pages/AccountClosurePage';
+import { DeleteAccountPage } from '@/features/profile/pages/DeleteAccountPage';
 import { EditProfilePage } from '@/features/profile/pages/EditProfilePage';
+import { GoodbyePage } from '@/features/profile/pages/GoodbyePage';
 import { MyAccountPage } from '@/features/profile/pages/MyAccountPage';
 import { RecipeDetailPage } from '@/features/recipe-detail/pages/RecipeDetailPage';
+import { SecurityPage } from '@/features/profile/pages/SecurityPage';
 import { PublicProfilePage } from '@/features/profile/pages/PublicProfilePage';
 import { AppLayout } from './AppLayout';
 import { NotFoundPage } from './NotFoundPage';
@@ -53,13 +57,16 @@ export const routes: RouteObject[] = [
   { path: 'check-email', element: <CheckEmailPage /> },
   { path: 'verify-email', element: <VerifyEmailPage /> },
   { path: 'account-status', element: <AccountStatusPage /> },
+  // 011 US4: a banned user closes the account with the closure token of the link (no session), and everyone lands on /goodbye.
+  { path: 'account-closure', element: <AccountClosurePage /> },
+  { path: 'goodbye', element: <GoodbyePage /> },
   {
     element: <AppLayout />,
     children: [
       { index: true, element: <HomePage /> },
       { path: 'search', element: <SearchResultsPage /> },
       { path: 'access-denied', element: <AccessDeniedPage /> },
-      // Reviews & Cooksnap (070, W-RV01): public to read; writing asks a guest to sign in.
+      // Recipe detail (060), which mounts the reviews & Cooksnap (070), add-to-plan and shopping blocks.
       { path: 'recipes/:id', element: <RecipeDetailPage /> },
       // The public page of a person (011 FR-005): a guest may open it, so it is outside the member routes.
       { path: 'profiles/:id', element: <PublicProfilePage /> },
@@ -71,6 +78,8 @@ export const routes: RouteObject[] = [
           { path: 'profile', element: <MyAccountPage /> },
           { path: 'profile/edit', element: <EditProfilePage /> },
           { path: 'profile/dietary', element: <DietaryProfilePage /> },
+          { path: 'profile/security', element: <SecurityPage /> },
+          { path: 'profile/delete', element: <DeleteAccountPage /> },
         ],
       },
       // Offline-first pages (040): the list stays usable without a session, so no dialog covers it.

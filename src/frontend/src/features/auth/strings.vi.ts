@@ -107,6 +107,7 @@ export const strings = {
     bannedEyebrow: 'Bị cấm vĩnh viễn',
     bannedTitle: 'Tài khoản đã bị cấm',
     bannedNote: 'Tài khoản bị cấm vĩnh viễn sẽ thấy thông báo tương tự, không có ngày kết thúc.',
+    closeAccount: 'Đóng tài khoản',
     reason: (reason: string) => `Lý do: ${reason}`,
     toHome: 'Về trang chủ',
     toLogin: 'Về đăng nhập',

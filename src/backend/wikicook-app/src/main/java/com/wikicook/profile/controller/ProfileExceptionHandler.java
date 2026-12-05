@@ -3,6 +3,7 @@ package com.wikicook.profile.controller;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.exc.MismatchedInputException;
 import com.wikicook.profile.service.ProfileErrorCode;
+import com.wikicook.auth.service.AuthException;
 import com.wikicook.profile.service.ProfileException;
 import com.wikicook.profile.service.ProfileException.FieldCode;
 import java.util.ArrayList;
@@ -45,6 +46,20 @@ public class ProfileExceptionHandler {
     private static final Pattern CODE_LIKE = Pattern.compile("[A-Z][A-Z0-9_]+");
     private static final Set<Class<?>> WHOLE_NUMBERS = Set.of(Integer.class, int.class, Short.class, short.class,
             Long.class, long.class);
+
+    /**
+     * What spec 010 refuses on behalf of a profile action: REAUTH_REQUIRED, ACCOUNT_SUSPENDED (with endsAt), LAST_ADMINISTRATOR,
+     * PASSWORD_CHECK_LIMITED (with retryAfterSeconds and Retry-After), VALIDATION_ERROR for a new password. The advice of 010 only
+     * covers its own controllers, so the same ProblemDetail is built here from the exception.
+     */
+    @ExceptionHandler(AuthException.class)
+    ResponseEntity<ProblemDetail> handle(AuthException exception) {
+        ResponseEntity.BodyBuilder response = ResponseEntity.status(exception.code().status());
+        if (exception.retryAfterSeconds() != null) {
+            response.header("Retry-After", exception.retryAfterSeconds().toString());
+        }
+        return response.body(exception.problem());
+    }
 
     @ExceptionHandler(ProfileException.class)
     ResponseEntity<ProblemDetail> handle(ProfileException exception) {
