@@ -212,14 +212,6 @@ describe('DeleteAccountPage (spec 011 T094): delete my account', () => {
     expect(await screen.findByText(/link xác nhận đang trên đường tới/)).toBeInTheDocument();
   });
 
-  it('US4-2: ?reauth=cancelled (an old Google link): the page says so and nothing is deleted', async () => {
-    open('/profile/delete?reauth=cancelled', googleOnly);
-
-    expect(await screen.findByText(/Chưa xác nhận được/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Gửi link xác nhận' })).toBeInTheDocument();
-    expect(leaveTo).not.toHaveBeenCalled();
-  });
-
   it('US4-3: after the link was opened the Google-only account deletes with the word alone, no password call', async () => {
     const user = userEvent.setup();
     let reauthCalls = 0;

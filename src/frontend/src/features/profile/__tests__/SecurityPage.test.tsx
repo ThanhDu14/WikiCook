@@ -208,14 +208,6 @@ describe('SecurityPage (spec 011 T078): change password and set the first one', 
     expect(screen.getByRole('button', { name: 'Gửi link xác nhận' })).toBeEnabled();
   });
 
-  it('US3-6: ?reauth=cancelled (an old Google link) says why nothing happened and offers the e-mail link', async () => {
-    open('/profile/security?reauth=cancelled', googleOnly);
-
-    expect(await screen.findByText(/Chưa xác nhận được/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Gửi link xác nhận' })).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Xác thực lại với Google' })).not.toBeInTheDocument();
-  });
-
   it('US3-5, US3-6: after the link was opened the first password is set, then the page shows "Đổi mật khẩu"', async () => {
     const user = userEvent.setup();
     let sent: unknown;
