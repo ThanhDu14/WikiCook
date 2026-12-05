@@ -6,8 +6,8 @@ import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
- * The signed-in author of an editor call (research R11): spec 010's {@link CurrentUser}, or the dev stub
- * ({@code X-Dev-User-Id}, default user 1). Without one every editor call is a 401 {@code UNAUTHENTICATED}.
+ * The signed-in author of an editor call (research R11): spec 010's {@link CurrentUser}, set from the bearer
+ * session. Without one every editor call is a 401 {@code UNAUTHENTICATED}.
  */
 @Component
 class RecipeAuthor {

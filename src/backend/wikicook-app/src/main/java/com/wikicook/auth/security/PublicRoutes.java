@@ -56,7 +56,7 @@ public final class PublicRoutes {
             // images GET /api/v1/media/{storageKey}: one segment, so avatars and cooksnaps are not matched here
             PATHS.matcher(HttpMethod.GET, "/api/v1/recipes/{id:\\d+}"),
             PATHS.matcher(HttpMethod.GET, "/api/v1/media/*"),
-            // 060: the wizard's lookup lists (cuisines, units, tags…), catalogue data only
+            // 060: the wizard's lookup lists (cuisines, units, tags, ...), catalogue data only
             PATHS.matcher(HttpMethod.GET, "/api/v1/recipes/editor/options"),
             // 070: public recipe reviews
             PATHS.matcher(HttpMethod.GET, "/api/v1/recipes/*/reviews"));
