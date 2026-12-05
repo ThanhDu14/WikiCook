@@ -66,3 +66,13 @@ The test registers disposable users, creates recipes and may create a category; 
 | Version | Date | Change | Author |
 |---|---|---|---|
 | 0.1 | 04/12/2026 | Response to PR #128 review, mock/real API evidence and remaining gates. | Lê Quốc Hưng |
+
+
+## Main-only backend smoke — 05/12/2026
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending review of this evidence | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Frontend: PR #128 merge-resolution commit `2a960e4`; backend: unmodified application source from `main @ bfd930f` (includes #129). Built image `wikicook-s94-main-smoke:20261205`, then started a fresh, separate Compose project `wikicook-s94-main05` with PostgreSQL, app and Mailpit, private volumes, API port 18080 and Mailpit port 18025. Frontend uses Vite on 15175 and real API proxy; no MSW/page.route interception. AI mode is mock, with no live provider credentials. No admin/100 code from #123 was merged. One synthetic category was inserted directly because clean migrations do not seed categories; this is explicit test setup, not an admin UI or importer acceptance result.
+
+`e2e/recipe-editor-main.spec.ts` passed **1/1 Chromium journey** (16.7 seconds test time, 30.3 seconds including startup): unverified author creates/saves a draft, submit is refused with 403 EMAIL_NOT_VERIFIED, Mailpit verification succeeds, a real PNG uploads and its returned image URL serves nonempty image content, invalid save is corrected, offline edits survive a reload/reconnect and synchronize, My Recipes reopens the draft, confirmation submits to PENDING, and withdraw returns to editable DRAFT. No publication/revision/rejection/080/090/100 or final RC acceptance is claimed. Earlier combined #123 results above remain historical.
+
+Reproduction: use only a disposable database and Mailpit; apply the migrations and insert a synthetic category. Set RECIPE_EDITOR_MAIN=1, LIVE_API_URL, LIVE_MAIL_URL and VITE_API_PROXY_TARGET to the isolated API. Run `npx playwright test e2e/recipe-editor-main.spec.ts --project desktop --workers=1` with a separate Vite instance/config using the same proxy. This run used a temporary config with installed Chromium at /snap/bin/chromium. Never point this opt-in test at shared/demo data; it registers a synthetic account and writes a recipe. Stack cleanup is recorded in the session AI log.
