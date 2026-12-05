@@ -3,8 +3,8 @@
 
 - **Course** CS300 / CSC13002 — Introduction to Software Engineering
 - **Assignment** PA5-2026, Group 05
-- **Version** 0.4 — SCRUM-92 review corrections; reconciliation and approval remain in progress
-- **Snapshot** Repository reconciliation on 03/12/2026 (ICT), with review corrections and Jira read-back on 04/12/2026; the planning snapshot in §1.2 remains dated 01/12/2026
+- **Version** 0.5-draft — SCRUM-114 Standup 01 minutes; remaining details and peer review pending
+- **Snapshot** Repository reconciliation on 03/12/2026 (ICT), with review corrections and Jira read-back on 04/12/2026; the planning snapshot in §1.2 remains dated 01/12/2026. Standup 01 minutes were drafted on 04/12/2026 from Hưng’s confirmation of the 03/12 meeting; later source evidence is dated separately
 
 ## Document Responsibility and Revision History
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -15,6 +15,7 @@
 | 01/12/2026 | 0.2 | Recorded Meeting 1 (`01/12/2026, 18:01 – 19:23 ICT`, 5/5 present) and its sequence relative to Jira sprint activation. Documented the team decisions on scope, schedule, integration, testing and demo assignments, and verified that Jira's `Bug` issue type was added. | [SCRUM-91](https://wikicook.atlassian.net/browse/SCRUM-91) |
 | 03/12/2026 | 0.3 | Added the source audit, work outside Jira, owner handoff and 040/050 mirror reconciliation. Completed the live Jira duplicate check, created six historical records and five assigned subtasks; peer reconciliation/review remains in progress. | [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92) |
 | 04/12/2026 | 0.4 | Corrected 030/031 commit attribution after PR #125 review, completed the reconciliation-creation follow-up, distinguished the 27-item planning snapshot from 38 tracked items including subtasks, expanded AI usage disclosure and confirmed the subtask reviewer. | [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92), [PR #125](https://github.com/ThanhDu14/WikiCook/pull/125) |
+| 04/12/2026 | 0.5-draft | Drafted Standup 01 minutes from Hưng’s confirmation: 03/12, 19:30–21:00 ICT, Google Meet, five members present; member updates/next steps, unchanged owners/deadlines and outstanding TA questions recorded. Confirmed 060 draft/submission eligibility, 080 scope/contract follow-up and non-blocking 090 processing. Recorded the 03/12 agreement to use PENDING, confirmed by Hưng on 04/12; peer review remains pending and Standup 02 stays planned. | [SCRUM-114](https://wikicook.atlassian.net/browse/SCRUM-114) |
 
 ## 1. Sprint 05 Overview and Jira Backlog
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -104,7 +105,7 @@ The Jira sprint is active. Jira records its start as **1 December 2026 at 14:43 
 
 1. **Scope, Acceptance & TA Clarification (Agenda a — report §1.1 and PA5 team assignment §1.3):**
    - **Full 10-group target:** The team agreed to aim for full completion of all **10 functional groups** (`010`–`100`), with no deferral proposed at kickoff. The kickoff repository baseline was `main @ da8ed04`. Acceptance will be assessed on the integrated PA5 release candidate.
-   - **Acceptance baseline:** Confirmed `060` (draft save/restore for active signed-in users; submit to `PENDING_REVIEW` requires verified email), `080` (full save/reopen/manage collection workflow), `090` (US1–US4 on `V303`, keeping publication independent of AI failures/timeouts), and `100` (integrate and validate PR #123 US1–US6).
+   - **Acceptance baseline:** Confirmed `060` (draft save/restore for active signed-in users; submit to `PENDING_REVIEW` (the original Planning terminology, superseded by `PENDING` at Standup 01; see §2.2 D06) requires verified email), `080` (full save/reopen/manage collection workflow), `090` (US1–US4 on `V303`, keeping publication independent of AI failures/timeouts), and `100` (integrate and validate PR #123 US1–US6).
    - **TA confirmation items:** Hưng and Duy will confirm the PA5 scoring split (`130` in section headings vs. `160` in grading criteria), official Moodle submission deadline, and live demo schedule with the TA.
 2. **Jira Schedule & Sprint End Policy:**
    - The team agreed to keep Jira Sprint 5's scheduled end at **11 December 2026, 15:11 ICT**, with an extension if needed, and prioritize finishing tasks ahead of internal deadlines. Review and Retrospective are planned for **20:00 ICT** that day. Closeout issues `SCRUM-111`, `112`, `113`, `116`, and `117` retain their `12–13/12` target due dates pending official course dates.
@@ -158,6 +159,110 @@ Mai Văn Hiển also verifies the integrated `090` feature. Nguyễn Thành Dự
 **Evidence note** The Scrum Master's meeting notes are the source for the meeting time, attendance and team decisions. Jira is the source for the sprint activation and end times, backlog and work type configuration.
 
 **AI usage note** Codex assisted with drafting the initial `v0.1` planning baseline, comparing Jira fields with the assignment and cross-checking `v0.2` against Jira. Google Antigravity assisted with formatting the `v0.2` Meeting 1 minutes from the Scrum Master's meeting notes. For `v0.3` on 03/12/2026, Codex assisted with the source/PR audit in §3, the 040/050 Spec Kit and mirror reconciliation, the live Jira duplicate check and creation/read-back of six retrospective tasks plus five subtasks. That session and its verification boundaries are recorded in the **PA5 session — SCRUM-92 repository reconciliation (2026-12-03)** entry of [Hưng's AI log](../../../ai_log/ai_log_hung.md). Codex assisted with the `v0.4` review corrections on 04/12; its hashes, authorship and issue counts were checked against git, GitHub and Jira. These checks do not constitute peer approval or RC acceptance.
+
+### 2.2. Meeting 2 — Standup 01 (`SCRUM-114`) — DRAFT MINUTES
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
+
+**Record status:** Draft prepared on 04/12/2026. Hưng confirms the meeting took place on 03/12/2026, 19:30–21:00 ICT, on Google Meet, with all five members present throughout. Each member took notes for their own update; Hưng consolidates the minutes. Member progress and next steps, unchanged owners/deadlines, and the TA follow-up are confirmed by Hưng. Hưng reports work continuing according to plan; no specific blocker was identified in his confirmation. The 060/080/090 agreements below are confirmed by Hưng; the technical status `PENDING` was also agreed on 03/12, as Hưng subsequently confirmed on 04/12. Some detailed handoffs and agenda outcomes remain unconfirmed. `TBC` marks those remaining gaps.
+
+#### Meeting Logistics and Attendance
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
+
+| Field | Record |
+| --- | --- |
+| Planned slot | 03/12/2026, 22:00 ICT (from the PA5 assignment and Jira SCRUM-114). |
+| Meeting held / postponed | Held on 03/12/2026, earlier than the planned 22:00 slot. |
+| Actual date and start–end time | 03/12/2026, 19:30–21:00 ICT. |
+| Platform / location | Google Meet. |
+| Actual facilitator / minute taker | Shared discussion with no fixed facilitator. Each member noted their own update; Hưng consolidates the minutes. |
+| Notes source / confirmation | Hưng’s confirmation in this drafting session on 04/12/2026. Individual notes have not been supplied for verification. |
+
+Hưng confirms that all five members attended, with no late arrivals or early departures.
+
+| Participant | Attendance (present / absent / partial) | Late arrival / early departure, if relevant |
+| --- | --- | --- |
+| Lê Quốc Hưng (`LqHung06`) | Present | None |
+| Nguyễn Đức Duy (`DucDuyNguyen15-IT`) | Present | None |
+| Mai Văn Hiển (`MaiHien3507`) | Present | None |
+| Nguyễn Thành Dự (`ThanhDu14`) | Present | None |
+| Trần Nguyễn Công Chung (`itzchugnn`) | Present | None |
+
+#### Member Round-Robin — Completed / To-do / Blockers
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Hưng confirms that all five members gave updates. He identifies his topics as Planning/Jira, SCRUM-92 reconciliation and SCRUM-94 frontend, and Duy’s topics as backend 060 and Admin UI integration (SCRUM-93/96). Hưng subsequently confirmed the completed-work and next-step summaries for himself and Duy below; the team-level blocker update is recorded below. He also confirmed the in-progress work and next steps for Hiển, Dự and Chung below. Hưng’s team-level update is that work continued according to plan; this is not a separate no-blocker declaration from each member. Evidence notes distinguish repository reconstruction from confirmed meeting statements.
+
+| Member | Progress since Planning | To-do before the next checkpoint | Blockers / help needed |
+| --- | --- | --- | --- |
+| Hưng | Planning/Jira setup and SCRUM-91 minutes prepared (#124 awaiting review/merge); SCRUM-92 reconciliation underway; SCRUM-94 wizard and draft recovery implemented on mock. | Complete reconciliation, prepare the frontend PR and connect the real API when ready. | Work continuing according to plan per Hưng’s team-level update; no individual blocker detail provided. |
+| Duy | Working on backend 060 and preparing Admin UI integration (SCRUM-93/96); no claim of the final integrated build or completed acceptance at the meeting. | Complete the API, resolve outstanding contract details and verify submit → moderation. | Work continuing according to plan per Hưng’s team-level update; no individual blocker detail provided. |
+| Hiển | Contracts/C4, bookmarks 080 and 010/011 gap work underway (SCRUM-110/99/100). | Continue contract agreement, implement 080, close 010/011 gaps and update C4 against the code. | Work continuing according to plan per Hưng’s team-level update; no individual blocker detail provided. |
+| Dự | Nutrition 090, the recipe-detail/import split from #119 and Compose work underway (SCRUM-97/98/101). | Continue 090, split recipe detail/import from #119 and prepare Compose/data for integration. | Work continuing according to plan per Hưng’s team-level update; no individual blocker detail provided. |
+| Chung | PR #123 open for review; Test Plan and Cooking Mode cases in progress (SCRUM-95/102/106). | Address #123 review, complete the Test Plan and Cooking Mode cases, and submit them for review. | Work continuing according to plan per Hưng’s team-level update; no individual blocker detail provided. |
+
+#### Historical Evidence and Later Follow-ups
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
+
+The reconstruction cutoff is **03/12/2026, 21:00 ICT**. Git commit dates show recorded source history; they do not prove when a branch was pushed, demonstrated or discussed. Jira statuses below come from complete issue changelogs, not the current board.
+
+| Member / issue | Evidence available in the historical record | Interpretation / remaining limit |
+| --- | --- | --- |
+| Hưng — SCRUM-91 | Planning report commit `385e732` dated 01/12; [PR #124](https://github.com/ThanhDu14/WikiCook/pull/124) opened 01/12, 20:20 ICT. Jira was In Review by the meeting. | Planning/Jira setup and minutes prepared; report awaiting review/merge. |
+| Hưng — SCRUM-92 | Jira In Progress since 01/12. Five reconciliation children were created on 03/12 at 22:52 ICT, after the meeting. [PR #125](https://github.com/ThanhDu14/WikiCook/pull/125) opened at 22:56 ICT. | Reconciliation underway; exact audit progress and remaining issue creation at the meeting TBC. Do not report the five children as already created during the meeting. |
+| Hưng — SCRUM-94 | Wizard/mock source commit `432af50` dated 01/12, 21:33 ICT. Jira In Progress at the meeting. [PR #128](https://github.com/ThanhDu14/WikiCook/pull/128) opened 04/12, 00:19 ICT. | Wizard and draft recovery implemented on mock; preparing review and real-API integration. Exact test results reported at the meeting TBC. |
+| Duy — SCRUM-93 | [PR #129](https://github.com/ThanhDu14/WikiCook/pull/129) contains initial 060 commits dated 09/11 ICT, but opened only on 04/12, 08:46 ICT. Its main merge, JWT/security integration and resubmission updates are dated 04/12. Jira remained To Do through the meeting. | Work on backend 060 discussed; implementation extent as of the meeting TBC. Ongoing work and next steps confirmed by Hưng; exact implementation extent remains unspecified. Do not claim the final #129 build was integrated or verified at the meeting. |
+| Duy — SCRUM-96 | Jira remained To Do. [PR #132](https://github.com/ThanhDu14/WikiCook/pull/132), its integration report and 38/39 result are dated 04/12, after the meeting. | Admin UI/API integration discussed as ongoing/upcoming work, confirmed by Hưng; blockers TBC. The 38/39 result is a later follow-up, not meeting evidence. |
+
+The SCRUM-103 manual-case commit `32b7850` is dated 01/12, but Hưng has not confirmed discussing it at this meeting. PRs #126 (PDF) and #127 (test cases) opened at 23:14 and 23:21 ICT on 03/12, respectively. Neither is evidence of a PR already open during this Standup. Current In Review transitions for SCRUM-92/94/103 occurred on 04/12 and do not describe the meeting-time board.
+
+#### Planned Agenda and Actual Outcomes
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
+
+The first column comes from the plan. Outcomes below reflect Hưng’s confirmation; “TBC” does not mean the item was omitted from the meeting.
+
+| Planned topic | Actual discussion / outcome | Evidence as of the meeting / unresolved question |
+| --- | --- | --- |
+| Contract Freeze: 060 / 080 / 090 and publication; submission status naming (`PENDING` / `PENDING_REVIEW`) | Agreed the 060 eligibility rule, 080 scope/contract follow-up, non-blocking 090 processing and technical status `PENDING` (D03–D06 below). | `PENDING` means “Chờ kiểm duyệt”; `PENDING_REVIEW` was the earlier planning terminology and is superseded. These agreements do not establish that the whole Contract Freeze gate passed or that implementation/acceptance was complete. |
+| Moderation integration: PR #123 and the recipe-detail / shopping-import split from #119 | Chung and Dự reported ongoing work; see member updates. | Specific handoff decisions/blockers TBC. Whether the team discussed or reaffirmed the planned integration priority is unconfirmed. |
+| Implementation progress: 060, 080, 090 and 010/011 gaps | Member progress and next steps confirmed above; original owners/deadlines retained. | No additional completion or RC acceptance claim. |
+| Test Plan, five core use cases (at least 50 manual cases), and 090 verification | Chung’s Test Plan and Cooking Mode cases in progress. | Aggregate case counts, other case reviews and 090 verification results at the meeting TBC. |
+| Five-member AI log check and off-Jira / Spec Kit reconciliation | Hưng reported SCRUM-92 reconciliation underway. Members were reminded to update their AI logs; no full five-member log audit was completed in the meeting. | No log-completeness or individual deficiency findings asserted. |
+| TA clarification: scoring discrepancy, official deadline, demo schedule and scope questions | No TA answers yet on scoring, official submission deadline or demo schedule; Hưng and Duy continue to seek confirmation. | No official dates or scoring resolution asserted. Any additional scope discussion TBC. |
+
+#### Confirmed Decisions and Action Items
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Hưng confirms that existing task owners and Jira target dates were retained. He clarifies that Jira dates are estimates: members may finish later with the team’s agreement. This does not change the official course deadline. No specific replacement date or individual delay approval was supplied. Dates below are the existing PA5/Jira targets from §1.2, not new commitments inferred by the drafter. Work reported in progress against an earlier target remains in progress; retaining the target does not imply timely completion. The planned integration priority is not recorded as a new meeting decision because Hưng could not confirm that discussion.
+
+| Decision ID | Decision actually agreed | Reason / scope | Confirmed by / evidence |
+| --- | --- | --- | --- |
+| S5-SU1-D01 | Retain existing owners and Jira target dates; treat the dates as estimates, with later completion subject to team agreement. | No specific replacement dates or individual delay approvals confirmed. Official course dates remain separate. | Hưng’s confirmation on 04/12. |
+| S5-SU1-D02 | Hưng and Duy continue seeking TA answers on scoring, the official submission deadline and demo schedule. | Answers were still outstanding at the end of the meeting. | Hưng’s confirmation on 04/12. |
+| S5-SU1-D03 | 060: active signed-in accounts can create/save drafts; submitting for review requires verified email. | Use `PENDING` per D06; this decision does not certify real-API integration. | Hưng’s explicit confirmation on 04/12 of the 03/12 agreement. |
+| S5-SU1-D04 | 080: support save/unsave and management of private collections; Hiển continues completing the contract before connecting dependent parts. | Scope and next step agreed; no claim of a completed OpenAPI or implementation at the meeting. | Hưng’s explicit confirmation on 04/12 of the 03/12 agreement. |
+| S5-SU1-D05 | 090: process nutrition/AI after the publication transaction commits; AI failure or quota exhaustion must not fail recipe publication. | Agreed integration principle; no claim that listeners, processing or acceptance tests were complete. | Hưng’s explicit confirmation on 04/12 of the 03/12 agreement. |
+| S5-SU1-D06 | Use `PENDING` as the technical recipe status for “Chờ kiểm duyệt”, consistently across 060/100 and the plan/Jira descriptions. | Supersedes `PENDING_REVIEW` in earlier planning text; not a second review state. | Hưng explicitly recalled and confirmed on 04/12 that this was agreed at the 03/12 meeting. |
+
+| Action ID | Agreed action / blocker to resolve | Owner | Retained target / deadline (ICT) | Jira / PR / evidence | Status and follow-up date |
+| --- | --- | --- | --- | --- | --- |
+| S5-SU1-A01 | Complete reconciliation; prepare the frontend PR and real-API integration. | Hưng | SCRUM-92: 05/12; SCRUM-94: 08/12. | SCRUM-92/94; member update above. | In progress at meeting; confirmed on 04/12. |
+| S5-SU1-A02 | Complete backend 060, resolve contract details and verify submit → moderation. | Duy | SCRUM-93: 07/12 (planned submit milestone 04/12); SCRUM-96: 08/12. | SCRUM-93/96; member update above. | Work reported ongoing; Jira still To Do at meeting. |
+| S5-SU1-A03 | Complete the 080 contract before connecting dependent parts; continue outstanding contract agreement, 080 and 010/011 gaps; update C4. | Hiển | SCRUM-100: 06/12; SCRUM-99: 08/12; SCRUM-110: 11/12. | SCRUM-99/100/110; D04 confirms the 080 contract follow-up. Status `PENDING` agreed under D06; remaining handoff details TBC. | In progress per member update; confirmed on 04/12. |
+| S5-SU1-A04 | Continue 090, split recipe detail/import, prepare Compose/data. | Dự | SCRUM-97: 07/12; SCRUM-98: 08/12; SCRUM-101: 10/12 (earlier milestones retained). | SCRUM-97/98/101; §1.2 and PA5 plan. | In progress per member update; confirmed on 04/12. |
+| S5-SU1-A05 | Address #123 review; finish Test Plan and Cooking Mode cases for review. | Chung | SCRUM-95: 07/12; SCRUM-102: 02/12 (already past); SCRUM-106: cases 05/12, review 06/12, execution 11/12. | SCRUM-95/102/106; dates are estimates subject to team agreement, with no specific replacement date confirmed for SCRUM-102. | Test Plan/cases still in progress at meeting; no completion claimed. |
+| S5-SU1-A06 | Seek TA confirmation on scoring, official deadline and demo schedule. | Hưng and Duy | No separate follow-up deadline confirmed. | Planning follow-up in §2.1; reaffirmed by Hưng. | Awaiting answers as of the meeting. |
+
+#### Verification and Provenance
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
+
+- Meeting logistics, attendance, note-taking roles and partial Contract Freeze were confirmed by Hưng on 04/12. Existing owners/target dates, the estimate-and-team-agreement scheduling policy and TA follow-up were also confirmed. Hưng reports work continuing according to plan; no specific blocker was supplied. The AI-log item was a reminder, not a full audit. The 060/080/090 agreements and status `PENDING` in D03–D06 were subsequently confirmed by Hưng as 03/12 meeting decisions. Detailed handoffs remain pending confirmation; the full Contract Freeze gate is not recorded as passed.
+- Verify implementation claims against repository/Jira evidence available at the actual meeting time. Record later changes with their own dates; do not backfill them as meeting statements.
+- Codex drafted these English minutes from SCRUM-114 and the PA5 assignment on 04/12/2026. It did not observe the meeting. Logistics and attendance are attributed to Hưng’s confirmation; source reconstruction does not certify spoken statements, test results or reviewer approval. See [Hưng's AI log](../../../ai_log/ai_log_hung.md).
+
+### 2.3. Meeting 3 — Standup 02 (`SCRUM-114`) — PLANNED
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Planned for 08/12/2026 at 22:00 ICT. The planned agenda is the Docker Compose demo flows, bugs, progress of the 50 core manual cases plus 090 verification, and Code Freeze readiness. Actual logistics, attendance, the three-question member updates, decisions and assigned actions will be recorded after the meeting. Standup 01 is recorded in §2.2; SCRUM-114 still requires the actual Standup 02 record and Duy’s review before completion.
 
 ## 3. Work Done Outside Jira and Spec Kit Reconciliation (SCRUM-92)
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
