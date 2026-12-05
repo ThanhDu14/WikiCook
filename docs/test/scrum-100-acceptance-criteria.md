@@ -184,6 +184,23 @@ CSP đề xuất: `default-src 'self'; img-src 'self' https: data: blob:; style-
 | **E-12** (Compose, từ dữ liệu sạch, trình duyệt thật) | **Đạt** (05/12/2026) | `e2e-stack/stack-reauth-email.spec.ts` 3/3 trên stack dựng lại từ `docker compose down -v`: tài khoản đăng ký rồi chuyển thành chỉ Google trong DB; đặt mật khẩu bị từ chối trước khi mở link, link đọc từ Mailpit và mở ở context trình duyệt khác, sau đó đặt được mật khẩu và đăng nhập bằng mật khẩu mới; xóa tài khoản bị từ chối trước link, sau link về `/goodbye`; link dùng lần hai bị từ chối. Trước đó (03/12) đã kiểm bằng `curl`. Lần chạy đầu trong trình duyệt lộ một lỗi thật (client không gửi bearer, 401), sửa theo TDD (`client.auth.test.ts`, `417d9fa`) |
 | **Sửa `?reauth=done&reauth=cancelled`** | **Đạt** | Nhánh `feature/SCRUM-100-google-reauth`, `b7431ee`: `GoogleReauthIT` 17 test (test mới FAIL trước khi sửa); `mvn clean verify` 656 unit + 687 integration, JaCoCo đạt. Test frontend `?reauth=cancelled` nằm ở nhánh email-link, vì hai trang chỉ có ở đó |
 
+## 6e. Q22 đầy đủ trên Compose sau khi sửa T164 (05/12/2026)
+
+**Đạt, 25/25** (`docs/test/q22-compose.sh`, chạy hai lần liên tiếp từ `docker compose down -v`). Stack dựng từ nhánh tạm `tmp/scrum-100-q22` = nhánh email-link (US3/US4 và link email) + `feature/SCRUM-100-suspension-expiry` (T164) + `feature/SCRUM-100-nginx-csp`. Tài khoản đăng ký qua API, dữ liệu seed bằng SQL và file thật trong volume `media`:
+
+| Kiểm | Kết quả |
+|---|---|
+| Xóa: `POST /auth/reauthenticate` 204 rồi `POST /me/deletion` 204 | Đạt |
+| Tài khoản mất; phiên thứ hai 401; đăng nhập lại 401 | Đạt |
+| Công thức `PUBLISHED` và `ARCHIVED` còn, tác giả NULL | Đạt |
+| `DRAFT`, `PENDING` và revision mở của công thức được giữ: mất | Đạt |
+| Review còn ẩn danh (`user_id` NULL, 4 sao); `rating_avg`/`review_count` của công thức giữ 5.00 / 2 | Đạt |
+| Dòng và file cooksnap của người xóa mất; cooksnap của người khác còn và tải được (200) | Đạt |
+| File avatar mất; dị ứng, meal plan, shopping list mất | Đạt |
+| `audit_logs`: một dòng `ACCOUNT_DELETED`, không có email hay tên; không có hash trong `blocked_emails`; đăng ký lại cùng email 201 | Đạt |
+
+**Chưa kiểm:** bộ sưu tập (spec 080, `V502`) nên SC-006 và SC-008 của 011 vẫn chưa đóng; "Người dùng đã xóa" ở trang công thức thuộc spec 060. Bảng `cuisines`, `categories` trống trên stack sạch nên script tự thêm một dòng mỗi bảng. Dữ liệu tạo bằng SQL, không qua giao diện công thức, review hay cooksnap.
+
 ## 6d. Quyết định của Duy (05/12/2026)
 
 | Mục | Quyết định | Hệ quả |

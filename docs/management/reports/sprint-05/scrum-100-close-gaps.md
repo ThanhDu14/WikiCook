@@ -50,6 +50,8 @@ Run by Hiển by hand against the real Google (steps in `docs/test/google-real-c
 | `JdbcCooksnapCleanup` | **Accepted for now; Chung (owner of 070) must confirm** that deleting a user deletes the Cooksnaps, and fix edge case 5 of spec 070 (it says `SET NULL`) | **Open, waits for Chung.** Later: move the clean-up into the review module to drop the `profile` → `review.service.StorageService` dependency |
 | Line AF 3.6, 3.7 in the note to Duy was out of date | Fix it | Fixed in Section 2 |
 
+**Q22 in full, after the T164 fix (05/12/2026): passed, 25 of 25** (`docs/test/q22-compose.sh`, twice from `docker compose down -v`, on a throwaway merge of the e-mail link, suspension-expiry and nginx-csp branches). Published and archived recipes stay with no author; drafts, pending recipes and the open revision go; the review stays anonymous and the recipe's 5.00 / 2 does not move; the user's Cooksnap row and file and the avatar file go, another person's Cooksnap stays and loads; allergens, meal plan and shopping list go; one `ACCOUNT_DELETED` audit row with no e-mail or name; the same e-mail registers again. Data was seeded with SQL, not through the recipe, review and Cooksnap screens. `collections` (spec 080) are still missing, so SC-006 and SC-008 stay open.
+
 **Gap not in this issue.** Moderator hide/restore of reviews (spec 100), the post-cooking review prompt, and the meal planner expired-session handling (T026a, T054a) were not part of `SCRUM-100` and are unchanged.
 
 ## 2. Draft note for Duy (`SCRUM-109`) – to be sent by Hiển *(Vietnamese, for the team chat)*
