@@ -180,7 +180,7 @@ paths:
       summary: Xác thực lại bằng mật khẩu, hiệu lực 5 phút (FR-022a; 011 FR-031)
       description: |
         Tài khoản chỉ Google dùng link email: `POST /auth/reauth/email-link` rồi `POST /auth/reauth/email-link/confirm`
-        (SCRUM-100, 2026-12-03, chờ Duy duyệt). Mật khẩu sai dùng chung bộ đếm
+        (SCRUM-100, 2026-12-03, Duy đã duyệt 2026-12-05). Mật khẩu sai dùng chung bộ đếm
         với đổi mật khẩu của spec 011, tách khỏi đăng nhập (FR-022b).
       operationId: reauthenticate
       requestBody:
@@ -350,14 +350,13 @@ paths:
       description: |
         Chuyển tới màn đồng ý của Google. Không phải XHR. Khi chưa cấu hình Google hoặc Google lỗi,
         chuyển về `/login?error=google_unavailable`; email và mật khẩu không bị ảnh hưởng. Luôn dùng PKCE
-        (`code_challenge_method=S256`). Với `intent=reauth`: gửi `prompt=login` và tham số `claims` xin
-        `auth_time`; callback bắt buộc có `auth_time` mới hơn lúc bắt đầu (research R7, chưa kiểm chứng
-        với Google thật, mục 40).
+        (`code_challenge_method=S256`). Xác thực lại của tài khoản chỉ Google không đi qua Google:
+        `intent=reauth` đã gỡ ngày 2026-12-05 vì Google thật không trả `auth_time` (research R7, mục 40).
       operationId: startGoogleSignIn
       security: []
       parameters:
         - { name: redirect, in: query, required: false, schema: { type: string, maxLength: 2048 }, description: 'Đường dẫn nội bộ sau đăng nhập; ngoài WikiCook thì bỏ qua (FR-011)' }
-        - { name: intent, in: query, required: false, schema: { type: string, enum: [sign_in, reauth], default: sign_in } }
+        - { name: intent, in: query, required: false, schema: { type: string, enum: [sign_in], default: sign_in } }
       responses:
         '302': { description: 'Chuyển tới Google, hoặc về `/login?error=google_unavailable`' }
 
@@ -372,10 +371,6 @@ paths:
         cấm (bị cấm thì thêm `closureToken`); trang đọc fragment rồi xóa khỏi URL (FR-013, research R7, R16).
         Email khớp tài khoản chưa xác minh đang `ACTIVE`: tài khoản cũ bị xóa và tạo lại, được hoặc mất cả.
         Tài khoản đang đình chỉ, cấm, kể cả chưa xác minh: không tiếp quản, không đổi gì (FR-019).
-        Với `intent=reauth`: không tạo phiên; thành công chuyển về `redirect`; hủy, lỗi hoặc tài khoản Google
-        khác với phiên chuyển về `redirect` có thêm `?reauth=cancelled` (FR-022b, research R7). Khi `redirect` đã có
-        tham số `reauth`, tham số cũ bị bỏ để chỉ còn một `reauth=cancelled`. *Từ 2026-12-03 giao diện không còn dùng
-        `intent=reauth` (Google không trả `auth_time`); giữ hay gỡ: tasks T149a, T197.*
       operationId: googleCallback
       security: []
       parameters:

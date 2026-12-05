@@ -277,7 +277,7 @@ nào chưa vào spec thì ghi rõ ở bảng cuối.
     `/login?error=google_unavailable`, không có gì đổi.
   - Tên Google: trim, cắt 50 code point; rỗng thì dùng phần trước `@` (AF 4.8).
   - Phiên Google: `remember_me = false` (quyết định `OQ-010-08`).
-  - Xác thực lại (R10, 011 FR-029, FR-031): `GET /auth/oauth2/google?intent=reauth`.
+  - Xác thực lại (R10, 011 FR-029, FR-031): link email (`POST /auth/reauth/email-link`, bên dưới); `intent=reauth` với Google đã gỡ ngày 2026-12-05.
     **Đã kiểm chứng với Google thật ngày 2026-12-03: không đạt, xem bên dưới** (bảng cuối, mục 40). Tài liệu OpenID Connect của Google (đọc
     ngày 2026-11-07) không có `max_age` và không có giá trị `prompt=login`; `auth_time` chỉ có khi xin
     bằng tham số `claims={"id_token":{"auth_time":{"essential":true}}}` **và** bật trong cài đặt của
@@ -310,8 +310,11 @@ nào chưa vào spec thì ghi rõ ở bảng cuối.
     | Xác nhận | `POST /auth/reauth/email-link/confirm` (**công khai**, không bearer): tiêu thụ nguyên tử (`UPDATE … SET used_at … WHERE used_at IS NULL AND expires_at > now()`), kiểm tra phiên còn hiệu lực và tài khoản còn `ACTIVE`, đặt `reauthenticated_at` của **đúng `session_id` trong token**, chuyển `204` | Cùng trình duyệt hay trình duyệt khác (mở link trên điện thoại) đều đóng dấu đúng phiên đã xin; phiên khác của người dùng không được đóng dấu |
     | Thất bại | `410 TOKEN_INVALID` thông báo chung cho token sai, dùng rồi, hết hạn, phiên đã thu hồi, tài khoản đổi trạng thái | Không lộ lý do |
 
-    Không có audit `details` chứa token; audit `REAUTH_EMAIL_CONFIRMED` (không `details`). T149a (xử lý
-    `intent=reauth`) vẫn đúng nhưng **không còn được giao diện dùng**; đề xuất giữ hoặc gỡ ở tasks.md T149a.
+    Không có audit `details` chứa token; audit `REAUTH_EMAIL_CONFIRMED` (không `details`). **Duy duyệt cách A và
+    việc gỡ `intent=reauth` ngày 2026-12-05**, sau khi cách A chạy bằng trình duyệt trên Docker Compose từ dữ liệu sạch (3/3,
+    `e2e-stack/stack-reauth-email.spec.ts`). Mã `intent=reauth` (T149a) chưa từng vào `main`: nhánh
+    `feature/SCRUM-100-google-reauth` không được merge, giao diện đã gỡ (011 T148). Luồng cần vẽ trong C4: SPA →
+    `POST /auth/reauth/email-link` → email → `/reauth/confirm` → `POST /auth/reauth/email-link/confirm` → `reauthenticated_at`.
 
     | Bước | Việc | Lý do |
     |---|---|---|
@@ -821,7 +824,7 @@ Hiển chốt ngày 2026-11-06. Các dòng "đã vào spec" có hiệu lực khi
 | 37 | Hiển, Duy | **Giới hạn email khi đăng ký** (analyze U5): FR-017 tính lần gửi đầu nhưng FR-002 yêu cầu email tự do ngay | Vẫn tạo tài khoản, không gửi mail, `verificationEmailSent = false` (FR-017, R5) | Đã vào spec, chờ Duy duyệt PR |
 | 38 | Hiển, Dự | **Compose khi chưa có `.env`** (analyze U6): thêm secret bắt buộc thì mọi lệnh `docker compose` dừng nếu chưa copy `.env.example`, kể cả `up -d db` | Chấp nhận, vì không được commit secret (constitution IV); gate `v0.5` "clean clone" đã qua, cần ghi vào gate `v0.8` | Chờ Dự xác nhận |
 | 39 | D | **Cảnh báo trước đăng xuất** (analyze I7): research 040 cần modal khi còn mutation chưa đồng bộ | 010 cung cấp `addSignOutGuard`, 040 đăng ký (R12) | Chờ D |
-| 40 | Hiển, Dự, Duy | **Xác thực lại bằng Google** (analyze U11): tài liệu Google không có `max_age`, `prompt=login`; `auth_time` phải xin qua `claims` và bật trong cài đặt client | **Kết quả T149b (2026-12-03, Google thật): KHÔNG ĐẠT** – Google ép nhập lại mật khẩu nhưng ID token không có `auth_time`. **Quyết định (cách A):** tài khoản chỉ Google xác thực lại bằng link một lần gửi tới email của tài khoản (R7), sửa 010 FR-022b và 011 FR-029, FR-031, R10, R11, US3-6, US4-1. T149a (`intent=reauth`) vẫn đóng an toàn nhưng giao diện không còn dùng; giữ hay gỡ chờ quyết định | **Chờ Duy duyệt** thay đổi spec; việc làm tiếp không chờ. Không còn chặn bởi T178: bước Google thật của Q42 bỏ, Q42 viết lại cho link email |
+| 40 | Hiển, Dự, Duy | **Xác thực lại bằng Google** (analyze U11): tài liệu Google không có `max_age`, `prompt=login`; `auth_time` phải xin qua `claims` và bật trong cài đặt client | **Kết quả T149b (2026-12-03, Google thật): KHÔNG ĐẠT** – Google ép nhập lại mật khẩu nhưng ID token không có `auth_time`. **Quyết định (cách A):** tài khoản chỉ Google xác thực lại bằng link một lần gửi tới email của tài khoản (R7), sửa 010 FR-022b và 011 FR-029, FR-031, R10, R11, US3-6, US4-1. T149a (`intent=reauth`) vẫn đóng an toàn nhưng giao diện không còn dùng; giữ hay gỡ chờ quyết định | **Duy đã duyệt 2026-12-05**. Không còn chặn bởi T178: bước Google thật của Q42 bỏ, Q42 viết lại cho link email |
 | 41 | C, D, Chung | **App shell offline** (analyze U12): chưa có service worker, tải lại trang khi mất mạng ra trang lỗi của trình duyệt; 030 FR-028, 040 FR-019, 050 NFR-004 giả định app đã mở được | 010 chỉ xử lý phiên khi app đã tải (Edge Cases, Assumptions). Ai làm service worker, cache những gì thì 040, 050 quyết | **Mở**, không chặn 010 |
 | 42 | E | **Tên `action` của audit** (analyze I14): 100 lọc `USER_SUSPENDED`, 010 ghi `ACCOUNT_SUSPENDED`; 100 dòng 293 suy trạng thái từ `user_suspensions`, trái `users.status` (full-schema 4.10); `reports`, `moderation_actions` của 100 còn lệch full-schema | Dùng tên của 010 (data-model mục 1) cho thao tác tài khoản; trạng thái đọc từ `users.status` | Chờ E sửa spec 100 |
 | 43 | Hiển, Duy | **Use-case 010 chưa theo spec** (analyze I13): AF 1.7, 1.13, 2.2, 2.3, 2.5, 2.9, 2.14, 3.8, 4.2, 4.6, mục 9.3 `OQ-010-02`, `OQ-010-04`, `OQ-010-10` | Sửa `use-case-specification.md` mục 9 theo spec sau khi Duy duyệt PR (T189) | Chờ Duy duyệt PR |

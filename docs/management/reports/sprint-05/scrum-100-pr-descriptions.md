@@ -23,7 +23,9 @@
 
 ---
 
-## PR B – `feature/SCRUM-100-google-reauth`
+## PR B – `feature/SCRUM-100-google-reauth` — **NOT TO BE OPENED (05/12/2026)**
+
+> Duy decided on 05/12/2026 to remove `intent=reauth` (Google returns no `auth_time`; option A, the e-mail link, replaced it and ran in a browser on Compose). This branch never reached `main`; keep it as an archive or delete it, Hiển decides. The text below is history.
 
 **Title:** `feat(auth): re-authenticate a Google-only account with intent=reauth (SCRUM-100)`
 
@@ -49,13 +51,15 @@
 
 **What.** `POST /auth/reauth/email-link` (bearer; Google-only, `ACTIVE`; `202`; `409 REAUTH_PASSWORD_REQUIRED`; `429 EMAIL_RATE_LIMITED`) mails a 10 minute single-use link tied to the session that asked; `POST /auth/reauth/email-link/confirm` (public, so another browser works) stamps that session only; one generic `410 TOKEN_INVALID`. `V105`, `ReauthEmailLinkService`, `ReauthEmailLinkController`, mail template `reauth-email`, `PublicRoutes`. Front end: `EmailReauthStep` replaces `GoogleReauthStep` on `SecurityPage` and `DeleteAccountPage`; public page `/reauth/confirm`.
 
-**Commits.** `78e3f14` (the merge of the docs branch, `3e82c5b`, brings the spec).
+**Commits.** `78e3f14` (feature), `417d9fa` (the API client sends the bearer on the request; found by the browser run; `e2e-stack/stack-reauth-email.spec.ts` and `playwright.stack.config.ts`), `a33a229` (removes `GoogleReauthStep`, `googleReauth.ts` and the `?reauth=cancelled` handling, as Duy decided on 05/12/2026); the merges of the docs branch bring the spec.
 
 **Tests.** `ReauthEmailLinkIT` 14 (12 of 12 failed first), `ReauthEmailLinkServiceTest` 5; `mvn clean verify` 678 unit + 758 integration, JaCoCo met; Vitest 124 files / 963 tests, `eslint` 0 errors, `tsc -b` clean, Playwright 45 passed + 2 known failures of `meal-planner.spec.ts` on `main`; `e2e/reauth-email.spec.ts` 4/4. Docker Compose from clean data: checked with `curl` and Mailpit.
 
-**Needs a decision.** The spec changes wait for Duy's approval (PR A). Keep or remove `intent=reauth` (PR B).
+**Decision.** Duy approved option A and the removal of `intent=reauth` on 05/12/2026; PR B is dropped.
 
-**Not done.** The browser check on Compose (`stack-account.spec.ts` is on the nginx-csp branch). `NoSecretInLogsIT` (T176) does not exist.
+**Browser check on Compose (05/12/2026).** `e2e-stack/stack-reauth-email.spec.ts` 3/3 on a stack rebuilt from clean data: set the first password and delete the account with the link opened in another browser context, and a reused link refused. The run found one real bug (no bearer on the request, 401), fixed test first.
+
+**Not done.** `NoSecretInLogsIT` (T176) does not exist.
 
 ---
 

@@ -76,7 +76,7 @@ Thiếu các khai báo này thì ứng dụng không khởi động được.
 |---|---|---|---|---|
 | `id` | `BIGINT` identity | PK | `Long id` | |
 | `user_id` | `BIGINT` | NOT NULL, FK → `users` `CASCADE` | `Long userId` | |
-| `purpose` | `VARCHAR(20)` | NOT NULL, `CHECK IN ('EMAIL_VERIFICATION','PASSWORD_RESET','ACCOUNT_CLOSURE','REAUTH_EMAIL')` 🆕 (`REAUTH_EMAIL`: `V105`, SCRUM-100, chờ Duy duyệt) | `@Enumerated(STRING) TokenPurpose purpose` | FR-005, FR-015, R16, FR-022b |
+| `purpose` | `VARCHAR(20)` | NOT NULL, `CHECK IN ('EMAIL_VERIFICATION','PASSWORD_RESET','ACCOUNT_CLOSURE','REAUTH_EMAIL')` 🆕 (`REAUTH_EMAIL`: `V105`, SCRUM-100, Duy đã duyệt 2026-12-05) | `@Enumerated(STRING) TokenPurpose purpose` | FR-005, FR-015, R16, FR-022b |
 | `session_id` 🆕 | `BIGINT` | NULL, FK → `user_sessions` `CASCADE`; chỉ có với `REAUTH_EMAIL`: phiên đã xin link, và là phiên được đóng dấu `reauthenticated_at` khi xác nhận (`V105`) | `Long sessionId` | FR-022b |
 | `token_hash` | `CHAR(64)` | NOT NULL, UK; SHA-256 | `String tokenHash` | FR-005, FR-015 |
 | `expires_at` | `TIMESTAMPTZ` | NOT NULL; 24 giờ, 30 phút, 10 phút | `Instant expiresAt` | |
