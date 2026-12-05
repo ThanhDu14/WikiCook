@@ -97,7 +97,7 @@ on 2026-12-05. Anything that needs a ruling from the TA is collected in section 
   feature exports `RecipeSaveControl` (button + "Đã lưu · trong N bộ sưu tập" line + dialog) so the page owner mounts it in one line → TA-4.
 - **Guest**: button → `/login?redirect=<current path>?saveRecipe=<id>`; on return the control sees `saveRecipe` while signed in, saves once, and
   removes the parameter (FR-004 / US1-6). No change to 010.
-- **Offline**: `navigator.onLine === false` fails at once with the shared offline string (FR-024); list pages show it with "Thử lại".
+- **Offline**: `navigator.onLine === false` fails at once with the offline string kept in `strings.vi.ts` (FR-024; same wording as the meal planner, not a shared component); list pages show it with "Thử lại".
 - **Tests**: Vitest + Testing Library + MSW handlers in `src/mocks/handlers/collections.ts` (used by tests and by `npm run dev` when the API is absent).
 
 ### R14 — Migration number
