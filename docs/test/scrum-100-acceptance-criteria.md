@@ -34,7 +34,7 @@ Quickstart: Q42 đạt với `WM` ở T149a; **R-14 không đạt với Google t
 
 ## 1b. Xác thực lại bằng link email cho tài khoản chỉ Google (cách A) – spec 010 FR-022b, R7; spec 011 FR-029, FR-031, R10, R11
 
-*Thêm 03/12/2026 sau kết quả T149b. **Spec đổi này chờ Duy duyệt** (không chờ để làm tiếp). Cột "Kết quả" để trống tới khi chạy thật.*
+*Thêm 03/12/2026 sau kết quả T149b. **Spec đổi này đã được Duy duyệt (05/12/2026)**. Cột "Kết quả" để trống tới khi chạy thật.*
 
 | # | Tiêu chí | Cách kiểm | Loại | Kết quả |
 |---|---|---|---|---|
@@ -181,8 +181,18 @@ CSP đề xuất: `default-src 'self'; img-src 'self' https: data: blob:; style-
 | **E-1 … E-8** | **Đạt** | `ReauthEmailLinkIT` 14 test (Red trước: 12/12 FAIL khi chưa có code), `ReauthEmailLinkServiceTest` 5, `FlywayOutOfOrderIT` và `AuthExceptionHandlerTest` cập nhật cho `V105` và mã `REAUTH_PASSWORD_REQUIRED`; `mvn clean verify` **678 unit + 758 integration**, JaCoCo đạt |
 | **E-9** | Một phần | Link dùng fragment và trang xóa fragment: `ReauthConfirmPage.test.tsx` đạt; token không vào log: kiểm trong `ReauthEmailLinkIT` (một lần xin link); `NoSecretInLogsIT` (T176) chưa có |
 | **E-10, E-11** | **Đạt** | Vitest 124 file / 963 test; `SecurityPage`, `DeleteAccountPage`, `ReauthConfirmPage` (Red trước: 11 test FAIL cộng một suite không biên dịch); Playwright `reauth-email.spec.ts` 4/4 trên fake API; `eslint` 0 lỗi, `tsc -b` sạch. Playwright toàn bộ: 45 đạt, 2 lỗi `meal-planner` có sẵn từ `main` |
-| **E-12** (Compose, từ dữ liệu sạch) | **Một phần** | Bằng `curl` và Mailpit: xin link 202, mail tới đúng địa chỉ, xóa trước khi mở link 403, xác nhận không bearer 204 và đóng dấu, dùng lại 410 `TOKEN_INVALID`, token trong DB chỉ là hash 64 ký tự gắn `session_id`, đặt mật khẩu 204, xóa tài khoản 204, lần xin thứ 4 là 429, tài khoản có mật khẩu 409, `/reauth/confirm` do nginx trả 200. **Chưa chạy qua giao diện trình duyệt trên Compose** |
+| **E-12** (Compose, từ dữ liệu sạch, trình duyệt thật) | **Đạt** (05/12/2026) | `e2e-stack/stack-reauth-email.spec.ts` 3/3 trên stack dựng lại từ `docker compose down -v`: tài khoản đăng ký rồi chuyển thành chỉ Google trong DB; đặt mật khẩu bị từ chối trước khi mở link, link đọc từ Mailpit và mở ở context trình duyệt khác, sau đó đặt được mật khẩu và đăng nhập bằng mật khẩu mới; xóa tài khoản bị từ chối trước link, sau link về `/goodbye`; link dùng lần hai bị từ chối. Trước đó (03/12) đã kiểm bằng `curl`. Lần chạy đầu trong trình duyệt lộ một lỗi thật (client không gửi bearer, 401), sửa theo TDD (`client.auth.test.ts`, `417d9fa`) |
 | **Sửa `?reauth=done&reauth=cancelled`** | **Đạt** | Nhánh `feature/SCRUM-100-google-reauth`, `b7431ee`: `GoogleReauthIT` 17 test (test mới FAIL trước khi sửa); `mvn clean verify` 656 unit + 687 integration, JaCoCo đạt. Test frontend `?reauth=cancelled` nằm ở nhánh email-link, vì hai trang chỉ có ở đó |
+
+## 6d. Quyết định của Duy (05/12/2026)
+
+| Mục | Quyết định | Hệ quả |
+|---|---|---|
+| Cách A (link email) | **Duyệt** | Spec 010, 011 ghi "Duy đã duyệt 2026-12-05" |
+| `intent=reauth` | **Gỡ** (sau khi cách A chạy bằng trình duyệt trên Compose, đã đạt: E-12) | R-1 … R-14 chỉ còn là lịch sử của nhánh `feature/SCRUM-100-google-reauth`, không merge, không còn là tiêu chí của SCRUM-100. Giao diện đã gỡ (`a33a229`). Vẽ lại luồng C4 theo link email |
+| `NFR-010` (CSP) | **Duyệt** | C-1 … C-11 đạt, không đổi |
+| `JdbcCooksnapCleanup` | Tạm nhận; **Chung phải xác nhận** xóa cooksnap khi xóa tài khoản và sửa edge case 5 của spec 070 (đang `SET NULL`) | D-6 còn chờ Chung. Sau này chuyển phần dọn về module review |
+| Dòng `UC-011-03` AF 3.6, 3.7 "chưa kiểm Google thật" | Đã cũ | Đã sửa ở mục 4 và ở báo cáo sprint-05 |
 
 ## 6b. Google thật (03/12/2026)
 
@@ -194,5 +204,5 @@ CSP đề xuất: `default-src 'self'; img-src 'self' https: data: blob:; style-
 | **C-8** nút Google ở CSP | **Đạt với Google thật** (03/12/2026) | – |
 | **R-14, T149b** (`auth_time`) | **Không đạt** (03/12/2026) | Google **ép nhập lại mật khẩu** (`prompt=login` được tôn trọng) nhưng ID token **không có `auth_time`**; log: "Google re-authentication refused: the ID token has no auth_time" |
 | **Q42** (xác thực lại bằng Google) | **Không đạt theo thiết kế hiện tại** | Hệ quả của R-14: mọi lần xác thực lại Google bị từ chối (R-5). Đóng an toàn, không chấp nhận nhầm |
-| **Quyết định** | Cách A (research 010 R7, bảng mục 40) | Tài khoản chỉ Google xác thực lại bằng link một lần gửi tới email của tài khoản, thay cho xác thực lại với Google. Tiêu chí ở mục 1b. Thay đổi spec 010, 011 **chờ Duy duyệt**; việc làm tiếp không chờ |
+| **Quyết định** | Cách A (research 010 R7, bảng mục 40) | Tài khoản chỉ Google xác thực lại bằng link một lần gửi tới email của tài khoản, thay cho xác thực lại với Google. Tiêu chí ở mục 1b. Thay đổi spec 010, 011 **Duy đã duyệt 2026-12-05**; việc làm tiếp không chờ |
 | **R-1 … R-13** | Vẫn đạt với WireMock | Không đổi; chỉ chứng minh logic phía ta, không chứng minh Google thật. Phần `intent=reauth` không còn được giao diện dùng khi cách A xong; giữ hay gỡ là đề xuất ở 010 T149a |

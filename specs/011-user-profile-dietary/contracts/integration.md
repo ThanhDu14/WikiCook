@@ -198,7 +198,7 @@ public interface MediaStorage {
 | `useAuth()`, `RequireAuth` | 010 → 011 | Bọc `/profile*`; `account.role` để hiện `AdminAccountPanel`, server vẫn kiểm tra |
 | `PasswordField`, `TextField` | 010 → 011 | `shared/ui`, gồm checklist quy tắc FR-004 của 010 |
 | `SessionExpiredDialog`, `useUnsavedChangesBlocker()` | 010 → 011 | Dialog gắn sẵn ở `AppLayout` của 010, mở khi hết phiên, form giữ nguyên; 011 không gắn thêm, chỉ dùng hook để cảnh báo khi rời trang (Edge Cases) |
-| `/auth/reauthenticate`, `/auth/reauth/email-link` | 011 → 010 | `SecurityPage`, `DeleteAccountPage`: tài khoản có mật khẩu dùng `POST /auth/reauthenticate`; tài khoản chỉ Google dùng "Gửi link xác nhận" (`POST /auth/reauth/email-link`), link mở trang `/reauth/confirm` của 010. Thay `intent=reauth` sau T149b (2026-12-03, chờ Duy duyệt). `?reauth=cancelled` vẫn được hiểu nếu 010 còn `intent=reauth` |
+| `/auth/reauthenticate`, `/auth/reauth/email-link` | 011 → 010 | `SecurityPage`, `DeleteAccountPage`: tài khoản có mật khẩu dùng `POST /auth/reauthenticate`; tài khoản chỉ Google dùng "Gửi link xác nhận" (`POST /auth/reauth/email-link`), link mở trang `/reauth/confirm` của 010. Thay `intent=reauth` sau T149b (2026-12-03, Duy đã duyệt 2026-12-05). `intent=reauth` đã gỡ (Duy, 2026-12-05) nên không còn `?reauth=cancelled` |
 | `/account-closure#token=…` | 010 → 011 | Màn AU07 dẫn tới route này; trang đọc fragment rồi xóa khỏi URL |
 | `/profile/dietary` | 020, 030, 031 → 011 | Link "hoàn thiện hồ sơ" khi hồ sơ trống (FR-026) |
 | Avatar, tên tác giả | 011 → 020, 060, 070 | `/users/:id` là link hồ sơ công khai; tác giả đã xóa không có link |
