@@ -21,6 +21,8 @@ import com.wikicook.auth.domain.SanctionKind;
 import com.wikicook.auth.domain.UserAccount;
 import com.wikicook.auth.domain.UserSession;
 import com.wikicook.auth.domain.UserSuspension;
+import com.wikicook.auth.job.SuspensionExpiryJob;
+import com.wikicook.auth.repository.UserAccountRepository;
 import com.wikicook.auth.repository.UserSuspensionRepository;
 import com.wikicook.auth.security.BcryptBulkhead;
 import com.wikicook.auth.service.SessionService.NewSession;
@@ -51,6 +53,8 @@ class SignInServiceTest {
     private final AuditWriter audit = mock(AuditWriter.class);
     private final UserSuspensionRepository suspensions = mock(UserSuspensionRepository.class);
     private final ClosureTokenService closureTokens = mock(ClosureTokenService.class);
+    private final SuspensionExpiryJob expiry = mock(SuspensionExpiryJob.class);
+    private final UserAccountRepository users = mock(UserAccountRepository.class);
     private final EmailHasher hasher = new EmailHasher("unit-test-hash-key-0123456789");
     private SignInService service;
 
@@ -58,7 +62,7 @@ class SignInServiceTest {
     void setUp() {
         when(encoder.encode(anyString())).thenReturn(DUMMY);
         service = new SignInService(throttle, encoder, new BcryptBulkhead(2), sessions, tokens, audit, hasher,
-                suspensions, closureTokens);
+                suspensions, closureTokens, expiry, users);
     }
 
     private static SignInCommand command(String email, String password) {

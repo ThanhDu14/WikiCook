@@ -1,5 +1,6 @@
 package com.wikicook.auth.security;
 
+import com.wikicook.auth.job.SuspensionExpiryJob;
 import com.wikicook.auth.repository.UserSessionRepository;
 import com.wikicook.auth.service.AccessTokenService;
 import com.wikicook.auth.service.AuthException;
@@ -75,8 +76,9 @@ public class SecurityConfig {
     }
 
     @Bean
-    SessionJwtAuthenticationConverter sessionJwtAuthenticationConverter(UserSessionRepository sessions, Clock clock) {
-        return new SessionJwtAuthenticationConverter(sessions, clock);
+    SessionJwtAuthenticationConverter sessionJwtAuthenticationConverter(UserSessionRepository sessions, Clock clock,
+            SuspensionExpiryJob expiry) {
+        return new SessionJwtAuthenticationConverter(sessions, clock, expiry);
     }
 
     /** One decoder (signature, expiry, issuer) for the resource server and for {@link AccessTokenService}. */
