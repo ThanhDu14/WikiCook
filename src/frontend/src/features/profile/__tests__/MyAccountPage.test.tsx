@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { http } from 'msw';
 import { type RouteObject } from 'react-router-dom';
 import { problem, signedInHandler } from '@/features/auth/__tests__/handlers';
@@ -81,11 +81,21 @@ describe('MyAccountPage (spec 011 T062, FR-001)', () => {
     renderWithAuth(routes, '/profile');
 
     const menu = await screen.findByRole('navigation', { name: 'Tài khoản' });
-    for (const label of ['Công thức của tôi', 'Mật khẩu và bảo mật', 'Xóa tài khoản']) {
-      const item = screen.getAllByText(label).find((node) => menu.contains(node))!;
-      expect(item.closest('a')).toBeNull();
-      expect(item.closest('[aria-disabled="true"]')).not.toBeNull();
-    }
+    // "Công thức của tôi" belongs to spec 060; the account pages of spec 011 are real links now (US3, US4)
+    const item = screen.getAllByText('Công thức của tôi').find((node) => menu.contains(node))!;
+    expect(item.closest('a')).toBeNull();
+    expect(item.closest('[aria-disabled="true"]')).not.toBeNull();
+  });
+
+  it('US3, US4: "Mật khẩu và bảo mật" and "Xóa tài khoản" in the menu, and the security card, are links to the real pages', async () => {
+    server.use(signedInHandler(), myProfileHandler());
+    renderWithAuth(routes, '/profile');
+
+    const menu = await screen.findByRole('navigation', { name: 'Tài khoản' });
+    expect(within(menu).getByRole('link', { name: 'Mật khẩu và bảo mật' })).toHaveAttribute('href', '/profile/security');
+    expect(within(menu).getByRole('link', { name: 'Xóa tài khoản' })).toHaveAttribute('href', '/profile/delete');
+    const links = screen.getAllByRole('link', { name: /Mật khẩu và bảo mật/ });
+    expect(links.some((link) => link.getAttribute('href') === '/profile/security')).toBe(true);
   });
 });
 

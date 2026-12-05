@@ -86,6 +86,12 @@ export function AccountStatusPage() {
             {reason}
           </Banner>
           <p className="wk-small wk-muted">{strings.accountStatus.bannedNote}</p>
+          {state.closureToken ? (
+            // spec 011 FR-037b: the single-use token goes in the fragment, as in R6, so it reaches no log or Referer
+            <Link className="wk-btn wk-btn--secondary" to={`/account-closure#token=${encodeURIComponent(state.closureToken)}`}>
+              {strings.accountStatus.closeAccount}
+            </Link>
+          ) : null}
         </>
       ) : null}
 

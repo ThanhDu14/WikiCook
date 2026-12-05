@@ -1650,3 +1650,106 @@ Yêu cầu:
 - Đo trên app thật trước và sau khi sửa: ở 1366×768, ảnh dọc trước nằm ở 531–1171 (tràn khỏi màn cao 768), sau nằm ở 84–656, vừa giữa thanh trên và dải thumbnail; 1280×650 và 1920×1080 cũng hết lỗi; điện thoại 390×844 không đổi.
 - Xem ảnh chụp màn hình lightbox sau khi sửa.
 - `npx vitest run src/features/reviews`: 11 file, 85 test pass.
+
+## Mục 27: Gộp main vào backend 060 và tích hợp với bảo mật 010, review PR #124/#125/#128, viết test case UC-010-01 (SCRUM-93, SCRUM-104)
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-12-04, khoảng 07:00 – 08:50 (giờ Việt Nam, UTC+7) |
+| Người thực hiện | Nguyễn Đức Duy |
+| Tài liệu liên quan | `src/backend/docker-compose.yml`, `application.yml`, `auth/security/PublicRoutes.java`, `recipe/controller/RecipeDraftController.java`, `recipe/service/RecipeLifecycleService.java`, 6 integration test trong `recipe/controller/`, `support/AuthTestSupport.java`, `specs/060-recipe-editor/contracts/openapi.yaml`, `docs/test/test-cases.md` (Section 5) |
+| Công cụ AI, phiên bản, nền tảng | Claude Code (Claude Opus 5.5) trong VS Code; 3 subagent chạy song song (2 subagent soạn nháp review, 1 subagent viết test case) |
+| Mục đích | Xác định việc tuần này của Sprint 5; đưa backend 060 (SCRUM-93) lên main hiện tại và chạy được sau lớp đăng nhập thật; review các PR được giao; làm SCRUM-104 |
+| Nhánh Git | `feat/060-recipe-backend`: `c041b88` (merge), `ce45c40`, `50d82b0`, `c5b146d` → PR #129; `docs/SCRUM-104-register-verify-tests`: `7c91dac`, `e4e3de7` + 1 commit cập nhật → PR #130 |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `4b4424a9-7f6d-4b0e-a146-ca153623b996` |
+
+### Prompt đã dùng
+
+Prompt gửi Claude Code (viết lại cho đầy đủ ý):
+
+```text
+Bối cảnh: Sprint 5 (01/12 – 11/12/2026) của WikiCook, mình là PO, assignee của SCRUM-93 (backend 060),
+SCRUM-96, SCRUM-104, SCRUM-109, SCRUM-111, SCRUM-113 và reviewer của nhiều task khác.
+Yêu cầu:
+1. Kiểm tra Jira/GitHub/repo để liệt kê việc mình cần làm tuần này, theo hạn; xem lại kỹ trạng thái
+   thật của các nhánh và PR, không đoán.
+2. Gộp main vào nhánh feat/060-recipe-backend (chưa push, tách từ 09/11), gỡ xung đột, cho 060 chạy
+   với bảo mật 010 đã có trên main, chạy toàn bộ mvn verify cho tới khi xanh.
+3. Chia subagent làm song song những việc độc lập: soạn nháp review PR #124, #125 (Hưng, docs) và
+   #128 (Hưng, frontend 060 — đối chiếu từng chỗ với backend và contract), viết test case UC-010-01
+   cho SCRUM-104 theo đúng mẫu SCRUM-103. Subagent không được đăng gì lên GitHub.
+4. Sau khi mình đồng ý: push và mở PR backend 060 và PR SCRUM-104 (reviewer Hiển), đăng 3 review.
+Ràng buộc: commit nhỏ theo đơn vị logic, không ghi attribution AI trong commit/PR; review đăng dưới tên
+mình nên phải kiểm lại nội dung trước khi đăng.
+```
+
+### Nội dung do AI tạo
+
+- Claude Code: gỡ 4 file xung đột (compose, `application.yml`, `AbstractPostgresIT`, `Recipe.java`); phát hiện và sửa các lỗi chỉ lộ ra sau khi gộp: route công khai thiếu cho trang chi tiết/ảnh/danh sách tùy chọn, submit chưa yêu cầu email đã xác thực, `Dockerfile` còn thư mục cũ, 44 integration test còn dùng header dev-stub (chuyển sang JWT thật), test Flyway hỏng vì migration `R__` không có version.
+- Claude Code: cho phép gửi lại công thức `REVISION_REQUESTED` (FR-023), cập nhật contract (403 `EMAIL_NOT_VERIFIED`).
+- Subagent: nháp review #124 (approve), #125 (sai commit 030 ở §3.2), #128 (11 chỗ lệch contract, lỗi autosave lặp vô hạn, chưa dùng class `wk-`).
+- Subagent: 24 test case `TC-UC-010-01-01..24`, 9 gap spec/code (nặng nhất: API review/Cooksnap nhận tài khoản chưa xác thực), Spec Kit review, execution log để `Not Run`.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Trạng thái chờ duyệt | Giữ `PENDING`, không đổi thành `PENDING_REVIEW` như Jira | Ràng buộc CHECK trong DB (V202) và code kiểm duyệt #123 đều dùng `PENDING` |
+| Gửi lại sau yêu cầu sửa | Làm luôn trong PR #129 dù ngoài US1/US2 | Chỉ vài dòng, đúng FR-023, và luồng demo kiểm duyệt cần |
+| Mã lỗi email chưa xác thực | Dùng `EMAIL_NOT_VERIFIED` của 010, yêu cầu frontend đổi theo | Một mã chung cho mọi module |
+| Nội dung review | Bỏ câu xác nhận thay mình về cuộc họp và lời hứa thay mình; sửa phần "sẽ làm" thành "đã làm" kèm link #129 | Review đăng dưới tên mình |
+
+### Cách sinh viên kiểm chứng
+
+- `mvn -pl wikicook-app -am verify`: BUILD SUCCESS, unit 780/780, integration 727/727, JaCoCo đạt; chạy lại sau mỗi lần sửa cho tới khi xanh.
+- Đối chiếu trạng thái `PENDING` với `V202__recipes.sql` và code của PR #123; đối chiếu yêu cầu email đã xác thực với spec 060 dòng 284.
+- Đọc lại toàn bộ nháp review của subagent trước khi đăng; kiểm commit của SCRUM-104 không có attribution AI.
+- Chưa làm: chạy quickstart T042 trên DB sạch và thử frontend #128 với API thật.
+
+## Mục 28: Đối chiếu Spec Kit của 020 và frontend 040/070 với code đã merge (SCRUM-125, PR #131)
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-12-04, khoảng 08:50 – 09:10 (giờ Việt Nam, UTC+7) |
+| Người thực hiện | Nguyễn Đức Duy |
+| Tài liệu liên quan | `specs/020-recipe-search-filter/tasks.md`, `spec.md` và mirror `src/specs/020-recipe-search-filter/` (thêm 7 file); `specs/040-shopping-list/tasks.md`, `specs/070-review-cooksnap/tasks.md` và mirror |
+| Công cụ AI, phiên bản, nền tảng | Claude Code (Claude Opus 5.5) trong VS Code; 2 subagent (Claude Sonnet) chạy song song: một làm 020, một làm FE 040/070 |
+| Mục đích | Làm SCRUM-125 (subtask của SCRUM-92): tick task theo code thật trên `main @ da8ed04`, giữ mở việc chưa xong kèm lý do, đồng bộ mirror |
+| Nhánh Git | `docs/SCRUM-125-spec-kit-020-fe040-070` (chồng lên nhánh PR #125), 7 commit `002eac2` … `899c50b` → PR #131 |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `4b4424a9-7f6d-4b0e-a146-ca153623b996` |
+
+### Prompt đã dùng
+
+Prompt gửi Claude Code (viết lại cho đầy đủ ý):
+
+```text
+Bối cảnh: SCRUM-125 là subtask mình nhận trong đợt đối chiếu Spec Kit (SCRUM-92, báo cáo Sprint 05 §3.4):
+đối chiếu search 020 và phần frontend của 040, 070, ghi đúng tên file thực tế, giữ các task tích hợp
+chưa xong, đồng bộ mirror src/specs và AI log. Hạn 05/12.
+Yêu cầu:
+1. Làm theo mẫu snapshot của Hưng trong specs/040-shopping-list/tasks.md (SCRUM-92).
+2. Chỉ tick task khi file và test thật sự có trên main; tên file khác thì ghi "actual: ...";
+   không tick các task cần bản RC. Không sửa các tick backend của Hưng (040) và Chung (070).
+3. Chia subagent làm song song 020 và FE 040/070 trong cùng một worktree, mỗi bên chỉ commit file
+   của mình; Claude tự kiểm lại kết quả trước khi mở PR, reviewer là Hiển.
+```
+
+### Nội dung do AI tạo
+
+- Subagent 020: tick 39/44 task với bằng chứng PR #78/#81/#82/#102, thêm snapshot SCRUM-125, đổi trạng thái `spec.md`, chép 7 file mirror còn thiếu.
+- Subagent FE 040/070: 040 tick thêm T002/T003 (37/44), ghi lý do cho các task FE phụ thuộc backend chưa có; 070 giữ 74/6, ghi đường dẫn thực tế, ghi gap G-010-01 cho backend; mirror 070 cũ hơn nên chép bản canonical sang.
+- Claude Code: kiểm lại mọi đường dẫn trong task đã tick (đều có trên `da8ed04`), phát hiện 4 tên test trong T020/T035 không tồn tại và ghi tên test thật phủ cùng hành vi; mở PR #131.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| T002 của 020 (mock mode trình duyệt) | Ghi "dropped by decision", đề nghị đóng là won't-do thay vì "chưa làm" | Đã bỏ browser mock worker ở `904731f` (10/11) vì frontend chỉ gọi API thật |
+| Nhánh | Chồng lên PR #125 thay vì tách từ main | #125 đã sửa và chép mirror 040; tách từ main sẽ xung đột |
+| Reviewer | Hiển, theo đề xuất trong báo cáo Sprint 05 §3.4 | Subagent ghi nhầm Hưng trong dòng Reviewed by |
+
+### Cách sinh viên kiểm chứng
+
+- `diff -r` giữa `specs/` và `src/specs/` cho 020, 040, 070: không còn khác biệt.
+- So dấu tick trước và sau trên 040/070: chỉ T002/T003 của 040 đổi, tick backend giữ nguyên.
+- `npx vitest run src/features/search src/features/shopping-list src/features/reviews`: 32 file, 243 test pass (04/12/2026).

@@ -1,7 +1,9 @@
 package com.wikicook.auth.security;
 
 import com.wikicook.auth.dto.SessionSnapshot;
+import com.wikicook.auth.job.SuspensionExpiryJob;
 import com.wikicook.auth.repository.UserSessionRepository;
+import com.wikicook.auth.domain.SanctionKind;
 import com.wikicook.auth.service.AuthException;
 import com.wikicook.common.security.AccountStatus;
 import java.time.Clock;
@@ -22,7 +24,10 @@ import org.springframework.security.oauth2.jwt.Jwt;
  * <ol>
  * <li>no row, or the token's {@code sub} is not the session's owner: 401 {@code UNAUTHENTICATED};
  * <li>{@code users.status} is not ACTIVE: 403 {@code ACCOUNT_SUSPENDED} or {@code ACCOUNT_BANNED} with the reason,
- *     even if the session was revoked, because a suspension revokes sessions and the user must see the suspension;
+ *     even if the session was revoked, because a suspension revokes sessions and the user must see the suspension.
+ *     A suspension whose {@code ends_at} has passed is closed first ({@link SuspensionExpiryJob#finishExpired}, its
+ *     own transaction) and the row is read again, so the account is ACTIVE at once and the sweep is not awaited
+ *     (R9). A ban is never lifted here;
  * <li>revoked or expired session: 401 {@code UNAUTHENTICATED};
  * <li>otherwise the authorities come from the <em>current</em> {@code users.role}, plus {@code EMAIL_VERIFIED}.
  * </ol>
@@ -37,10 +42,12 @@ public class SessionJwtAuthenticationConverter implements Converter<Jwt, Abstrac
 
     private final UserSessionRepository sessions;
     private final Clock clock;
+    private final SuspensionExpiryJob expiry;
 
-    public SessionJwtAuthenticationConverter(UserSessionRepository sessions, Clock clock) {
+    public SessionJwtAuthenticationConverter(UserSessionRepository sessions, Clock clock, SuspensionExpiryJob expiry) {
         this.sessions = sessions;
         this.clock = clock;
+        this.expiry = expiry;
     }
 
     @Override
@@ -54,10 +61,16 @@ public class SessionJwtAuthenticationConverter implements Converter<Jwt, Abstrac
                 .filter(found -> found.userId() == userId)
                 .orElseThrow(() -> failure(AuthException.unauthenticated()));
 
+        Instant now = clock.instant();
+        if (suspensionEnded(snapshot, now)) {
+            expiry.finishExpired(userId);
+            snapshot = sessions.findSnapshot(sid.longValue())
+                    .filter(found -> found.userId() == userId)
+                    .orElseThrow(() -> failure(AuthException.unauthenticated()));
+        }
         if (snapshot.status() != AccountStatus.ACTIVE) {
             throw failure(AuthException.restricted(snapshot));
         }
-        Instant now = clock.instant();
         if (snapshot.revokedAt() != null || !snapshot.expiresAt().isAfter(now)) {
             throw failure(AuthException.unauthenticated());
         }
@@ -76,6 +89,11 @@ public class SessionJwtAuthenticationConverter implements Converter<Jwt, Abstrac
         AuthenticatedAccount account = new AuthenticatedAccount(snapshot.userId(), snapshot.role(),
                 snapshot.emailVerified(), snapshot.sessionId(), snapshot.pendingRoleNoticeFrom());
         return new AccountAuthentication(account, authorities, jwt);
+    }
+
+    private static boolean suspensionEnded(SessionSnapshot snapshot, Instant now) {
+        return snapshot.status() == AccountStatus.SUSPENDED && snapshot.sanctionKind() == SanctionKind.SUSPENSION
+                && snapshot.sanctionEndsAt() != null && !snapshot.sanctionEndsAt().isAfter(now);
     }
 
     private static Long parseLong(String value) {

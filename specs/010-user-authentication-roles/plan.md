@@ -162,8 +162,9 @@ src/backend/
                                   AuthTestSupport, RecordingMailSender, MatrixProbeController (ngoài gói auth)
 
 src/frontend/
-├── nginx.conf                         # CSP, Referrer-Policy
-├── e2e/auth.spec.ts, auth-reset.spec.ts, auth-responsive.spec.ts, auth-a11y.spec.ts
+├── nginx.conf                         # CSP, Referrer-Policy (lặp ở từng location hoặc include; NFR-010)
+├── Dockerfile                         # COPY thêm file include nếu dùng (T175)
+├── e2e/auth.spec.ts, auth-reset.spec.ts, auth-responsive.spec.ts, auth-a11y.spec.ts, csp.spec.ts (chạy trên Compose, T175a)
 ├── e2e/fakeApi.ts                     # thêm refresh, me
 └── src/
     ├── app/routes.tsx, AppLayout.tsx  # route auth, guard, banner, thông báo vai trò
@@ -203,6 +204,7 @@ không phụ thuộc `auth.service`. Không đụng `src/specs/`.
 | 7 | Google sign-in, tiếp quản, `AccountResetEvent`, WireMock IT; `GoogleButton`, `AuthCallbackPage` | US5 (P3) |
 | 8 | Outbox, email đình chỉ/cấm/khóa, 3 job, Blocked Email, `closureToken`, `auth.api` cho 011 và 100 | tích hợp |
 | 9 | Gỡ `StubCurrentUser` và biến môi trường, CSP, chuyển k6 030, `auth-sign-in.k6.js`, đo BCrypt | hoàn thiện |
+| 10 | *(Sprint 05, SCRUM-100)* Đóng gap: `intent=reauth` với WireMock (T144, T149a); `AccountGuard`, `SessionControl`, `PasswordService`, `PasswordCheckLimiter` (T158, T158a, T168, T168a) làm điều kiện cho 011 US3, US4; CSP ở nginx và kiểm trên Compose (T175, T175a). Google thật (T149b) vẫn chờ T178 | đóng gap Sprint 04 mục 4.5 |
 
 ## Complexity Tracking
 
