@@ -36,6 +36,25 @@ Source baseline is `main @ da8ed04`. T001 is checked from the parent/app POMs, w
 
 The detailed owner assignments and mirror inventory are in Sprint 05 report §3. Checked items retain their historical implementation meaning. RC acceptance and the remaining capabilities must be recorded separately.
 
+### Frontend reconciliation (SCRUM-125, 2026-12-04)
+
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
+Baseline is `main @ da8ed04`; only the frontend tasks (`src/frontend/src/features/shopping-list/`) were verified, and the backend rows above are unchanged. The US1/US2 frontend was delivered by SCRUM-56 (PRs #63, with the local toggle in #68). The shared UX pass is SCRUM-123 (PR #102, commit `13591d8`). SCRUM-101 covers the integration with the recipe/meal-plan modules, and SCRUM-107 is the RC test where UC-040 acceptance is recorded.
+
+| Tasks | Evidence and remaining work |
+| --- | --- |
+| T002, T003 | Newly checked. `package.json` on main lists React 18.3, TypeScript, Vite, Tailwind, `idb` ^8.0.4, Vitest, Testing Library and MSW; the `components/`, `hooks/`, `services/` folders and `src/frontend/src/styles/` exist. |
+| T023–T026, T030–T034, T039–T040, T046–T047, T049–T050 | Already checked, confirmed: every source file and its test exist on main (`shoppingListApi(.test).ts`, `useShoppingList(.test).ts`, `AddCustomItemDialog`, `ArchivedHistory`, `ChecklistScreen` (+ test), `PreImportBottomSheet`, `ItemProvenanceModal`, `useIngredientAggregation`). No change. |
+| T035, T051 | Stay open. The frontend part passes, but both checkpoints include backend/integration runs (T022 `ShoppingListControllerIT`, US2 Scenario 4 parent-row grouping) that are not complete. |
+| T048 | Stays open. `RecipeIngredientsPanel.tsx` (+ test) exists, but it is not mounted on the 020 recipe detail page; mounting depends on the 020 frontend (SCRUM-101). |
+| T020, T062, T066–T068 | Open. No `offlineShoppingDb.ts`, `useOfflineSync` or offline banner exists on main although `idb` is installed; US4 also needs the missing sync endpoint (T061–T065). |
+| T053, T057–T059, T060 | Open. `ChecklistScreen.tsx` has an inline optimistic checkbox, strikethrough and progress bar (`5f60047`, PR #68, local only), but `ShoppingItemRow.tsx`, `AisleSection.tsx`, the "Đã mua" subsection, soft-clear, undo snackbar and `includeCleared` toggle are absent, and `ChecklistScreen.test.tsx` has no toggle/progress test. Depends on the missing PATCH item, aisle, clear and undo endpoints. |
+| T070–T075 | Open. No `formatShoppingListText`, print stylesheet or copy/print actions; only a `print` icon exists. |
+| T077 | Open (not frontend). `TC-MAN-040-*` are not yet in `docs/test/`. |
+
+Counts after this pass: T002 and T003 checked, so 35 → 37 checked and 46 → 44 open (81 tasks). Remaining frontend work: US3 checklist components and tests (needs backend PATCH/aisle/clear/undo), US4 offline queue and sync UI (needs the sync endpoint), US5 copy/print, mounting `RecipeIngredientsPanel` on 020, and the meal-plan import entry (needs backend T041/T044/T045 and module 030).
+
 ## Path Conventions
 
 - **Backend Source**: `src/backend/wikicook-app/src/main/java/com/wikicook/shoppinglist/`
@@ -52,8 +71,8 @@ The detailed owner assignments and mirror inventory are in Sprint 05 report §3.
 **Purpose**: Initialize project build descriptors, database migrations, and shared feature folder scaffolding.
 
 - [x] T001 Verify and configure backend Maven dependencies (Java 21, Spring Boot 3.x, Spring Data JPA, Spring Web, Spring Security, Validation, Flyway, Testcontainers PostgreSQL, springdoc OpenAPI) in `src/backend/wikicook-app/pom.xml` (versions in parent `src/backend/pom.xml`)
-- [ ] T002 [P] Verify and configure frontend npm package dependencies (React 18, TypeScript, Vite, Tailwind CSS, `idb` v8.x, Vitest, Testing Library, MSW) in `src/frontend/package.json`
-- [ ] T003 [P] Create frontend directory structure for shopping list feature modules in `src/frontend/src/features/shopping-list/{components,hooks,services}` and `src/frontend/src/styles/`
+- [x] T002 [P] Verify and configure frontend npm package dependencies (React 18, TypeScript, Vite, Tailwind CSS, `idb` v8.x, Vitest, Testing Library, MSW) in `src/frontend/package.json`
+- [x] T003 [P] Create frontend directory structure for shopping list feature modules in `src/frontend/src/features/shopping-list/{components,hooks,services}` and `src/frontend/src/styles/`
 - [x] T004 Create Flyway database migration script defining 4 tables (`shopping_lists`, `shopping_list_items`, `shopping_list_item_sources`, `user_aisle_preferences`) and partial unique index `UNIQUE (user_id) WHERE status = 'ACTIVE'` in `src/backend/wikicook-db/src/main/resources/db/migration/V401__shopping_lists.sql`
 - [ ] T005 Verify Flyway migration execution and assert table and index creation against PostgreSQL 16 container (`Run: cd src/backend && docker compose up -d db && docker compose run --rm migrate`, then `mvn -pl wikicook-app -am verify` for the Testcontainers check)
 

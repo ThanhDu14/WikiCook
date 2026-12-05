@@ -33,6 +33,27 @@
 
 ---
 
+## PA5 reconciliation snapshot — frontend (SCRUM-125, 2026-12-04)
+
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
+Baseline is `main @ da8ed04`. Only the frontend tasks were verified against `src/frontend/src/features/reviews/`; backend check marks belong to Chung (SCRUM-128) and are unchanged. Delivery: SCRUM-78 (PR #98, reviews frontend), shared UX pass SCRUM-123 (PR #102, commit `30e2eb9`), SCRUM-101 (integration), SCRUM-107 (RC test of UC-070-01). PR #118 only moved Cooksnap storage to the media volume (`docker-compose.yml`, backend/infra, no frontend change).
+
+| Tasks | Evidence and remaining work |
+| --- | --- |
+| T003 | Checked. `components/`, `hooks/`, `services/` exist; the types are one file, `types.ts`, instead of a `types/` folder. |
+| T049–T059, T079 | Checked, confirmed. Every component/hook exists on main (`types.ts`, `reviewApi.ts`, `useReviews.ts`, `useReviewVote.ts`, `RatingBreakdown`, `HelpfulVoteButton`, `CooksnapUploader`, `ReviewCard`, `CooksnapLightbox`, `ReviewForm`, `ReviewList`, `ReportDialog`). `reviewApi.ts` uses the shared HTTP client, not Axios. |
+| T060–T062, T063 | Checked, confirmed. Tests are colocated (`ReviewList.test.tsx`, `ReviewForm.test.tsx`, `CooksnapLightbox.test.tsx`, also `ReviewCard`, `ReportDialog`, `DeleteConfirm`, `RatingBreakdown`, `useReviews`, `useReviewVote`, `reviewApi`), not under `src/test/features/reviews/`; paths annotated. |
+| T065 | Kept checked from canonical. This pass ran only the search, shopping-list and reviews suites (04/12/2026: 32 files, 243 tests passed), not the full `npm test -- --run`. |
+| T066–T069, T071 | Open. Benchmark, manual cases `TC-MAN-070-01..03` (not in `docs/test/` on main) and demo video belong to SCRUM-79 (Chung). T069 can be walked on the RC (SCRUM-107). The mounting of `ReviewSection` into the real recipe detail page is still SCRUM-101 (`RecipeReviewsPage` is a stand-in route `recipes/:id`). |
+| T070 | Open (owner Chung). After this pass `specs/070-review-cooksnap/` and `src/specs/070-review-cooksnap/` have zero differences. |
+
+Mirror decision: the mirror held an older state (the frontend tasks T003, T049–T063, T065 and T079 unchecked, 56 done / 24 open); canonical is newer, so it was kept and copied to the mirror. Counts: 74 checked / 6 open before and after (the frontend checks were already in canonical; no check mark changed, only path annotations).
+
+Open item (backend, owner Chung, not frontend): the review and Cooksnap endpoints accept unverified accounts, so FR-006 is not met (gap G-010-01 found in the fresh review of PR #130). Needs a verified-email guard on POST/PUT/DELETE review, Cooksnap, vote and report; the frontend only shows a sign-in prompt.
+
+---
+
 ## Path Conventions
 
 - **Backend Source**: `src/backend/wikicook-app/src/main/java/com/wikicook/review/`
@@ -205,8 +226,8 @@
 
 **Independent Test**: Run Vitest and preview in browser: Render recipe detail review section, open review form, select 5 stars, attach photo preview, submit review, verify review appears in list, click photo thumbnail to open full-screen Lightbox modal, and click "Hữu ích" to toggle vote.
 
-- [x] T049 [P] [UI] Define TypeScript interfaces and types (`Review`, `Cooksnap`, `ReviewAuthor`, `RatingSummary`, `ReviewListResponse`, `ReviewSortOption`, `CreateReviewPayload`, `UpdateReviewPayload`, `CreateReportPayload`) in `src/frontend/src/features/reviews/types/review.ts`
-- [x] T050 [P] [UI] Implement API client `reviewApi.ts` using Axios wrapping all 8 endpoints in `src/frontend/src/features/reviews/services/reviewApi.ts` (depends on T049)
+- [x] T049 [P] [UI] Define TypeScript interfaces and types (`Review`, `Cooksnap`, `ReviewAuthor`, `RatingSummary`, `ReviewListResponse`, `ReviewSortOption`, `CreateReviewPayload`, `UpdateReviewPayload`, `CreateReportPayload`) in `src/frontend/src/features/reviews/types/review.ts` — actual: `src/frontend/src/features/reviews/types.ts`
+- [x] T050 [P] [UI] Implement API client `reviewApi.ts` using Axios wrapping all 8 endpoints in `src/frontend/src/features/reviews/services/reviewApi.ts` (depends on T049) — actual: uses the shared `api`/`fetchJson` client from `@/shared/api/client`, not Axios
 - [x] T051 [P] [UI] Implement custom hook `useReviews.ts` managing fetch, pagination, sorting, and filter state in `src/frontend/src/features/reviews/hooks/useReviews.ts` (depends on T050)
 - [x] T052 [P] [UI] Implement custom hook `useReviewVote.ts` with optimistic UI update for helpful votes in `src/frontend/src/features/reviews/hooks/useReviewVote.ts` (depends on T050)
 - [x] T053 [P] [UI] Implement `RatingBreakdown.tsx` component displaying average score badge and 1-5 star distribution bars in `src/frontend/src/features/reviews/components/RatingBreakdown.tsx`
@@ -216,9 +237,9 @@
 - [x] T057 [P] [UI] Implement `CooksnapLightbox.tsx` accessible full-screen modal overlay supporting swipe gestures, thumbnail strip, and Esc key dismissal in `src/frontend/src/features/reviews/components/CooksnapLightbox.tsx`
 - [x] T058 [UI] Implement `ReviewForm.tsx` modal/drawer with interactive 5-star selector, character counter (10-2000), `substitution_tip` input, and `CooksnapUploader` in `src/frontend/src/features/reviews/components/ReviewForm.tsx` (depends on T055)
 - [x] T059 [UI] Implement `ReviewList.tsx` master component assembling `RatingBreakdown`, filter controls, sort dropdown, review cards, pagination, and `CooksnapLightbox` in `src/frontend/src/features/reviews/components/ReviewList.tsx` (depends on T051, T053, T056, T057, T058)
-- [x] T060 [P] [UI] Create Vitest component test `ReviewList.test.tsx` verifying review list rendering, sort selection change, and pagination triggers in `src/frontend/src/test/features/reviews/ReviewList.test.tsx`
-- [x] T061 [P] [UI] Create Vitest component test `ReviewForm.test.tsx` verifying validation errors (missing stars, comment $<10$ chars) and submission payload in `src/frontend/src/test/features/reviews/ReviewForm.test.tsx`
-- [x] T062 [P] [UI] Create Vitest component test `CooksnapLightbox.test.tsx` verifying modal open, next/prev image navigation, and Esc key dismissal in `src/frontend/src/test/features/reviews/CooksnapLightbox.test.tsx`
+- [x] T060 [P] [UI] Create Vitest component test `ReviewList.test.tsx` verifying review list rendering, sort selection change, and pagination triggers in `src/frontend/src/test/features/reviews/ReviewList.test.tsx` — actual: `src/frontend/src/features/reviews/components/ReviewList.test.tsx` (colocated)
+- [x] T061 [P] [UI] Create Vitest component test `ReviewForm.test.tsx` verifying validation errors (missing stars, comment $<10$ chars) and submission payload in `src/frontend/src/test/features/reviews/ReviewForm.test.tsx` — actual: `src/frontend/src/features/reviews/components/ReviewForm.test.tsx` (colocated)
+- [x] T062 [P] [UI] Create Vitest component test `CooksnapLightbox.test.tsx` verifying modal open, next/prev image navigation, and Esc key dismissal in `src/frontend/src/test/features/reviews/CooksnapLightbox.test.tsx` — actual: `src/frontend/src/features/reviews/components/CooksnapLightbox.test.tsx` (colocated)
 - [x] T063 [UI] Verify all frontend Vitest tests pass (`Run: npm test -- run reviews`)
 
 **Checkpoint**: Frontend UI integration is complete — All review components, form validations, optimistic voting, and full-screen Lightbox modal are verified.
