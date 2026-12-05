@@ -1,5 +1,7 @@
 # Kế hoạch tuần 6 – 10 (02/11 – 06/12/2026): hoàn thành Sprint 3, 4, 5
 
+> **PA5 update (05/12/2026, SCRUM-115):** This is a historical weekly estimate. The Sprint 5 dates and delivery targets below are superseded by [Project Plan Section 6](project-plan.md#6-pa5-operating-plan-and-closeout-draft-scrum-115) and the confirmed [Sprint 05 minutes](reports/sprint-05/sprint-05-report.md). Internal closeout targets run through 13/12; the official submission/demo dates remain awaiting TA confirmation. Historical dates are preserved.
+
 *Soạn bởi: Nguyễn Thành Dự (ThanhDu14) | Review: _(chờ PM Lê Quốc Hưng)_ | Chỉnh sửa: _(chờ)_*
 
 Môn học kết thúc ở **tuần 10** (tuần 1 bắt đầu 28/09). Sau [tuần 5](w5-sprint03-assignment.md) chỉ còn 5 tuần, nên lịch trong [project plan](project-plan.md) mục 4.1.2 (Sprint 4 đến 04/12, Sprint 5 đến 25/12) không còn đúng. Kế hoạch này theo nhịp **2 tuần một sprint, một PA**, giống PA1 (nộp tuần 2) và PA2 (nộp tuần 4):
