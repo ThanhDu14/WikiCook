@@ -19,7 +19,7 @@ Reviewer: @ThanhDu14 — draft, not yet opened as a PR.
 | What | Result |
 |---|---|
 | `CollectionsMigrationIT`, `SavedRecipeIT`, `CollectionApiIT`, `SavedRecipeServiceTest` | 3 + 16 + 4 + 6, all pass |
-| Full `mvn clean verify` | 692 integration tests, 1 failure (old V501 assertion in `WikiCookApplicationIT`), fixed; only that class re-run (4/4). **Full suite not re-run after the fix** |
+| Full `mvn clean verify` | 692 integration tests, 1 failure (old V501 assertion in `WikiCookApplicationIT`), fixed in `7936a72`; full rerun at `6f60ab3`: 692 tests, 0 failures |
 | Vitest, whole frontend | 123 files, 952 tests pass; `tsc` clean; ESLint 0 errors, 4 warnings (2 mine, in a test helper) |
 | Compose smoke (sign in → save → open Đã lưu → restart app → read again) | 8 rows Pass at `929d0c2` |
 

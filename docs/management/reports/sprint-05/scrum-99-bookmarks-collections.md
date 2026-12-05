@@ -37,7 +37,7 @@
 | E3 | `ReadQueryCountIT` (≤ 4 SQL per page) and any timing for NFR-001 | NFR-001 | Not written, no measurement |
 | E4 | Tests for suspended account, session expiry during a save, collection deleted on another device; the detail page shows "not found" and does not go back to the list by itself | FR-001, edge cases | Not written |
 | E5 | Tool-based accessibility check | NFR-006 | Not done; only roles, names, `aria-pressed`, Escape are asserted |
-| E6 | Full `mvn clean verify` re-run after the last test fix | — | Last full run had 1 failure (old assertion on V501), fixed; only that class was re-run (4/4) |
+| E6 | Full `mvn clean verify` after the last test fix | — | Done: first run had 1 failure (old assertion on V501), fixed in `7936a72`; rerun at `6f60ab3` 692 tests, 0 failures |
 | E7 | `tasks.md` tasks T020 and T037 are only partly done and stay unticked | — | See `tasks.md` |
 
 ## 4. Questions for the TA (research §3)

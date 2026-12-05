@@ -44,7 +44,7 @@ No `BUG-nnn` was opened. If the reviewer considers the encoding of a Vietnamese 
 | 080-A2 | `SavedRecipeIT` (save/undo, atomic set, limits, privacy, account deletion, port, random invariant) | 05/12/2026 | `929d0c2` | **Pass** | 16/16 |
 | 080-A3 | `CollectionApiIT` (HTTP, error codes, guest 401) | 05/12/2026 | `929d0c2` | **Pass** | 4/4 |
 | 080-A4 | `SavedRecipeServiceTest` (Mockito) | 05/12/2026 | `929d0c2` | **Pass** | 6/6 |
-| 080-A5 | Full backend `mvn clean verify` | 05/12/2026 | `929d0c2` | **Fail → fixed** | 692 integration tests, 1 failure: `WikiCookApplicationIT.appliesAllMigrations` expected last version `501`, found `502` (an old assertion that V502 correctly invalidates). Fixed in `7936a72`; rerun of that class 4/4 Pass. The full suite was **not** re-run after the fix |
+| 080-A5 | Full backend `mvn clean verify` | 05/12/2026 | `929d0c2`, then `6f60ab3` | **Fail → fixed → Pass** | 692 integration tests, 1 failure: `WikiCookApplicationIT.appliesAllMigrations` expected last version `501`, found `502` (an old assertion that V502 correctly invalidates). Fixed in `7936a72`. Full `mvn clean verify` re-run at `6f60ab3`: 692 integration tests, 0 failures, BUILD SUCCESS |
 | 080-A6 | Frontend Vitest, whole project | 05/12/2026 | `7936a72` | **Pass** | 123 files, 952 tests (includes `features/collections` and the updated `App.test`) |
 | 080-A7 | `tsc --noEmit` | 05/12/2026 | `7936a72` | **Pass** | no errors |
 | 080-A8 | ESLint `src` | 05/12/2026 | `7936a72` | **4 warnings, 0 errors** | 2 warnings are in `collections/__tests__/helpers.tsx` (react-refresh export rule, mine); 2 are in the existing `CookingRuntimeProvider` files |

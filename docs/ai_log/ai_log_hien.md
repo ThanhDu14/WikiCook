@@ -3049,9 +3049,9 @@ chỉ push/PR khi Hiển đồng ý, thiếu thông tin thì dừng và nêu gi�
 - **Spec Kit:** 6 tệp trong `specs/080-bookmark-collection/` và bản sao ở `src/specs/`; `research.md` có bảng đối chiếu với PR #123 và 7 câu hỏi cho TA (TA-1 … TA-7).
 - **Cơ sở dữ liệu và backend:** `V502__collections.sql`; module `com.wikicook.collection` dùng JDBC; `CollectionRecipePortAdapter` hiện thực port của 030 thay vì viết lại.
 - **Frontend:** nút lưu trên thẻ và trang công thức, hộp thoại bộ sưu tập, `/saved` và `/saved/:id`, MSW fake API.
-- **Kiểm chứng:** smoke trên Compose (đăng nhập, lưu, mở Đã lưu, restart app, đọc lại) 8 dòng Pass; `mvn clean verify` có 1 lỗi (assertion cũ chờ V501), đã sửa và chỉ chạy lại lớp đó; Vitest 952 test Pass.
+- **Kiểm chứng:** smoke trên Compose (đăng nhập, lưu, mở Đã lưu, restart app, đọc lại) 8 dòng Pass; `mvn clean verify` có 1 lỗi (assertion cũ chờ V501), đã sửa và chạy lại toàn bộ (692 test, 0 lỗi); Vitest 952 test Pass.
 - **Phân tích Spec Kit:** `speckit-analyze` tìm ra 2 điểm HIGH (E1, E2) và vài điểm MEDIUM; AI không tự sửa code cho E1/E2 mà ghi vào mục "chưa làm".
-- **Hạn chế:** chưa đo NFR-001, chưa kiểm a11y bằng công cụ, chưa chạy lại toàn bộ `mvn verify` sau lần sửa cuối; các câu TA-1 … TA-7 chưa có trả lời.
+- **Hạn chế:** chưa đo NFR-001, chưa kiểm a11y bằng công cụ, các câu TA-1 … TA-7 chưa có trả lời.
 
 ### Phần đã sử dụng / chỉnh sửa / bỏ
 
