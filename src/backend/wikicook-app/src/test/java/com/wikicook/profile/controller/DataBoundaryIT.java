@@ -253,7 +253,8 @@ class DataBoundaryIT extends AbstractPostgresIT {
             }
             boolean write = entry.getKey().getMethodsCondition().getMethods().stream().anyMatch(m -> !m.name().equals("GET"));
             for (String pattern : entry.getKey().getPathPatternsCondition().getPatternValues()) {
-                if (write && !pattern.startsWith("/api/v1/me/")) {
+                // except the closure of a banned account (011 FR-037b): the account is whoever the single-use token of 010 names
+                if (write && !pattern.startsWith("/api/v1/me/") && !pattern.equals("/api/v1/account-closure")) {
                     offenders.add(pattern);
                 }
             }

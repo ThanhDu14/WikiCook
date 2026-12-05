@@ -247,6 +247,25 @@
                                         </limit>
                                     </limits>
                                 </rule>
+                                <!-- 060 recipe editor: line and branch (constitution II, 060 T039) -->
+                                <rule>
+                                    <element>PACKAGE</element>
+                                    <includes>
+                                        <include>com.wikicook.recipe.service</include>
+                                    </includes>
+                                    <limits>
+                                        <limit>
+                                            <counter>LINE</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>0.70</minimum>
+                                        </limit>
+                                        <limit>
+                                            <counter>BRANCH</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>0.70</minimum>
+                                        </limit>
+                                    </limits>
+                                </rule>
                                 <!-- 020 search: line and branch, plan.md v0.8 gate -->
                                 <rule>
                                     <element>PACKAGE</element>

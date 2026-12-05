@@ -16,10 +16,17 @@ import { ShoppingHistoryPage } from '@/features/shopping-list/ShoppingHistoryPag
 import { ShoppingListPage } from '@/features/shopping-list/ShoppingListPage';
 import { CookingPage } from '@/features/cooking-mode/pages/CookingPage';
 import { DietaryProfilePage } from '@/features/profile/pages/DietaryProfilePage';
+import { AccountClosurePage } from '@/features/profile/pages/AccountClosurePage';
+import { DeleteAccountPage } from '@/features/profile/pages/DeleteAccountPage';
 import { EditProfilePage } from '@/features/profile/pages/EditProfilePage';
+import { GoodbyePage } from '@/features/profile/pages/GoodbyePage';
 import { MyAccountPage } from '@/features/profile/pages/MyAccountPage';
+<<<<<<< HEAD
 import { CollectionDetailPage } from '@/features/collections/pages/CollectionDetailPage';
 import { CollectionsPage } from '@/features/collections/pages/CollectionsPage';
+=======
+import { SecurityPage } from '@/features/profile/pages/SecurityPage';
+>>>>>>> origin/main
 import { RecipeReviewsPage } from '@/features/reviews/RecipeReviewsPage';
 import { PublicProfilePage } from '@/features/profile/pages/PublicProfilePage';
 import { AppLayout } from './AppLayout';
@@ -54,6 +61,9 @@ export const routes: RouteObject[] = [
   { path: 'check-email', element: <CheckEmailPage /> },
   { path: 'verify-email', element: <VerifyEmailPage /> },
   { path: 'account-status', element: <AccountStatusPage /> },
+  // 011 US4: a banned user closes the account with the closure token of the link (no session), and everyone lands on /goodbye.
+  { path: 'account-closure', element: <AccountClosurePage /> },
+  { path: 'goodbye', element: <GoodbyePage /> },
   {
     element: <AppLayout />,
     children: [
@@ -75,6 +85,8 @@ export const routes: RouteObject[] = [
           { path: 'profile', element: <MyAccountPage /> },
           { path: 'profile/edit', element: <EditProfilePage /> },
           { path: 'profile/dietary', element: <DietaryProfilePage /> },
+          { path: 'profile/security', element: <SecurityPage /> },
+          { path: 'profile/delete', element: <DeleteAccountPage /> },
         ],
       },
       // Offline-first pages (040): the list stays usable without a session, so no dialog covers it.
