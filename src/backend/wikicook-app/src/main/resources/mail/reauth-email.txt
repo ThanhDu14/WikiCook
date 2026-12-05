@@ -1,0 +1,11 @@
+Xin chào ${name},
+
+Ai đó đang yêu cầu xác nhận một thao tác nhạy cảm (đặt mật khẩu hoặc xóa tài khoản) trên tài khoản WikiCook của bạn. Nếu là bạn, hãy mở liên kết sau rồi bấm "Xác nhận":
+
+${link}
+
+Liên kết chỉ dùng được một lần và hết hạn sau ${minutes} phút. Sau khi xác nhận, hãy quay lại trang bạn đang dùng và làm tiếp trong 5 phút.
+
+Nếu bạn không yêu cầu, hãy bỏ qua email này; không có gì thay đổi trên tài khoản của bạn.
+
+WikiCook

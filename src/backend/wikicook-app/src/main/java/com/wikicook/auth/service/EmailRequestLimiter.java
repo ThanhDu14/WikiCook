@@ -26,7 +26,7 @@ public class EmailRequestLimiter {
     public static final Duration WINDOW = Duration.ofMinutes(15);
 
     private static final Set<TokenPurpose> COUNTED = Set.of(TokenPurpose.EMAIL_VERIFICATION,
-            TokenPurpose.PASSWORD_RESET);
+            TokenPurpose.PASSWORD_RESET, TokenPurpose.REAUTH_EMAIL);
 
     private final JdbcTemplate jdbc;
     private final Clock clock;
