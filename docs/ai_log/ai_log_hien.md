@@ -3016,3 +3016,55 @@ hãy viết những phần AI log chưa có và tự điền cho tôi
 ### Cách kiểm chứng
 
 - Đối chiếu từng mục với file transcript có ID nêu trong cột "Công cụ AI", `git log` và `gh pr view` (PR #94 – #97, #104 – #106).
+
+## Mục 51: Task SCRUM-99 – Spec Kit, backend, frontend và smoke Compose cho `080` Bookmarks & Custom Collections
+
+**Task: SCRUM-99 (`080` Bookmarks & Custom Collections, Sprint 5)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-05 |
+| Giờ truy cập | Hiển điền theo giờ mở phiên (transcript `dabffdcc-6bde-45b6-bfbb-c99be4c015e8`) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `specs/080-bookmark-collection/`, `src/specs/080-bookmark-collection/`, `docs/test/080-bookmark-smoke.md`, `docs/management/reports/sprint-05/scrum-99-bookmarks-collections.md`, `wikicook-pa5-team-assignment.md` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
+| Mục đích | Làm hết phần việc SCRUM-99: Spec Kit, migration V502, backend `com.wikicook.collection`, frontend `features/collections`, smoke Compose, bằng chứng kiểm thử và tài liệu |
+| Nhánh Git | `feature/SCRUM-99-bookmark-collection` (từ `main @ da8ed04`) |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code trong VS Code trên Windows 11*, ngày 05/12/2026, prompt: nhiệm vụ SCRUM-99 dán nguyên khối (mục 0–6 của bản giao việc), dùng để viết spec, mã, test và tài liệu cho `080`; kết quả được kiểm bằng `mvn`, Vitest, `tsc`, ESLint, Compose smoke và đối chiếu với PR #123.
+
+### Prompt đã dùng
+
+```text
+Nhiệm vụ: Hoàn thiện SCRUM-99 — `080` Bookmarks & Custom Collections (WikiCook PA5 / Sprint 5)
+(khối dài gồm: tài liệu cần đọc, mục tiêu và tiêu chí chấp nhận, các việc 2.1–2.5, bằng chứng kiểm thử,
+tài liệu và AI log, quy tắc làm việc: không Co-Authored-By, commit nhỏ, nhánh mới từ main, CRLF,
+chỉ push/PR khi Hiển đồng ý, thiếu thông tin thì dừng và nêu giả định)
+```
+
+### Tóm tắt phản hồi của AI
+
+- **Spec Kit:** 6 tệp trong `specs/080-bookmark-collection/` và bản sao ở `src/specs/`; `research.md` có bảng đối chiếu với PR #123 và 7 câu hỏi cho TA (TA-1 … TA-7).
+- **Cơ sở dữ liệu và backend:** `V502__collections.sql`; module `com.wikicook.collection` dùng JDBC; `CollectionRecipePortAdapter` hiện thực port của 030 thay vì viết lại.
+- **Frontend:** nút lưu trên thẻ và trang công thức, hộp thoại bộ sưu tập, `/saved` và `/saved/:id`, MSW fake API.
+- **Kiểm chứng:** smoke trên Compose (đăng nhập, lưu, mở Đã lưu, restart app, đọc lại) 8 dòng Pass; `mvn clean verify` có 1 lỗi (assertion cũ chờ V501), đã sửa và chạy lại toàn bộ (692 test, 0 lỗi); Vitest 952 test Pass.
+- **Phân tích Spec Kit:** `speckit-analyze` tìm ra 2 điểm HIGH (E1, E2) và vài điểm MEDIUM; AI không tự sửa code cho E1/E2 mà ghi vào mục "chưa làm".
+- **Hạn chế:** chưa đo NFR-001, chưa kiểm a11y bằng công cụ, các câu TA-1 … TA-7 chưa có trả lời.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Mã backend, frontend, migration và test | Dùng, Hiển cần đọc lại | Do AI viết; Hiển review trước khi mở PR |
+| Tên danh sách mặc định "Đã lưu" | Giữ, chờ TA | Spec dùng "Đã lưu", `full-schema.md` ghi "Yêu thích" (TA-1) |
+| E1 (số bộ sưu tập trong xác nhận), E2 (Undo đúng vị trí) | Chưa làm | Cần quyết định hoặc sửa API; ghi rõ là chưa đạt |
+| Cắt bớt tính năng khi thiếu thời gian | Không tự quyết | Đưa thành câu hỏi TA-5 |
+| Dòng ghi công của Claude trong commit và PR | Bỏ | Quy tắc của nhóm, đã nhắc trong prompt |
+
+### Cách kiểm chứng
+
+- Đọc `docs/test/080-bookmark-smoke.md` và chạy lại: `mvn clean verify` (PowerShell, qua `D:\wk`), `npx vitest run`, `docker compose up` rồi kịch bản smoke trong `quickstart.md`.
+- Đối chiếu số test với `git log` (`929d0c2`, `7936a72`) và thư mục ảnh `docs/assets/screenshots/080-compose-smoke/`.
+- Lưu ý đánh số: Mục 50 nằm trên các nhánh SCRUM-100, nên khi hợp nhất có thể phải đánh số lại mục này.

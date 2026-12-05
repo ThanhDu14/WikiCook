@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { RecipeSaveButton } from '@/features/collections/components/RecipeSaveButton';
 import { RecipeCard } from '@/shared/ui/RecipeCard';
 import { searchApi } from '../api/searchApi';
 import { QuickFilters } from '../components/QuickFilters';
@@ -107,6 +108,7 @@ export function HomePage() {
             recipe={featuredRecipe}
             featured
             badge={strings.home.featuredBadge}
+            actions={<RecipeSaveButton recipeId={featuredRecipe.id} />}
           />
         )}
       </section>
@@ -152,7 +154,7 @@ export function HomePage() {
           {!loadingNewest && !errorNewest && newest.length > 0 && (
             <div className="wx-cards wx-cards--4">
               {newest.slice(0, 4).map((recipe) => (
-                <RecipeCard key={recipe.id} recipe={recipe} />
+                <RecipeCard key={recipe.id} recipe={recipe} actions={<RecipeSaveButton recipeId={recipe.id} />} />
               ))}
             </div>
           )}

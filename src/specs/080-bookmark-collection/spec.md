@@ -1,6 +1,6 @@
 # Feature Specification: Recipe Bookmarks & Custom Collections
 
-**Feature Branch**: `feature/SCRUM-xx-bookmark-collection` *(Jira key pending)*
+**Feature Branch**: `feature/SCRUM-99-bookmark-collection` (Jira SCRUM-99)
 
 **Created**: 2026-10-18
 

@@ -21,6 +21,8 @@ import { DeleteAccountPage } from '@/features/profile/pages/DeleteAccountPage';
 import { EditProfilePage } from '@/features/profile/pages/EditProfilePage';
 import { GoodbyePage } from '@/features/profile/pages/GoodbyePage';
 import { MyAccountPage } from '@/features/profile/pages/MyAccountPage';
+import { CollectionDetailPage } from '@/features/collections/pages/CollectionDetailPage';
+import { CollectionsPage } from '@/features/collections/pages/CollectionsPage';
 import { SecurityPage } from '@/features/profile/pages/SecurityPage';
 import { RecipeReviewsPage } from '@/features/reviews/RecipeReviewsPage';
 import { PublicProfilePage } from '@/features/profile/pages/PublicProfilePage';
@@ -74,6 +76,9 @@ export const routes: RouteObject[] = [
         element: <RequireAuth />,
         children: [
           { path: 'meal-planner', element: <MealPlannerPage /> },
+          // Saved recipes and collections (080): "Đã lưu" is /saved/:id like any collection.
+          { path: 'saved', element: <CollectionsPage /> },
+          { path: 'saved/:id', element: <CollectionDetailPage /> },
           { path: 'profile', element: <MyAccountPage /> },
           { path: 'profile/edit', element: <EditProfilePage /> },
           { path: 'profile/dietary', element: <DietaryProfilePage /> },
