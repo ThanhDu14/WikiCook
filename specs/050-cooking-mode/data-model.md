@@ -1,6 +1,6 @@
 # Data Model — Cooking Mode 050
 
-**Date**: 2026-10-25 · **Status**: illustrative design, not implemented/approved.  
+**Date**: 2026-10-25 · **Status**: illustrative design, not implemented/approved.
 Links: [plan](plan.md) · [research](research.md) · [contract](contracts/integration.md).
 
 050 **owns no database tables, JPA entities, migrations, or session-storage APIs**. All types below are proposed TypeScript definitions in documentation, not application files. CamelCase names describe the local model; they do not assert that wire DTOs already exist.
