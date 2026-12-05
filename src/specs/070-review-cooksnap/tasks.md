@@ -44,7 +44,7 @@ Baseline is `main @ da8ed04`. Only the frontend tasks were verified against `src
 | T003 | Checked. `components/`, `hooks/`, `services/` exist; the types are one file, `types.ts`, instead of a `types/` folder. |
 | T049–T059, T079 | Checked, confirmed. Every component/hook exists on main (`types.ts`, `reviewApi.ts`, `useReviews.ts`, `useReviewVote.ts`, `RatingBreakdown`, `HelpfulVoteButton`, `CooksnapUploader`, `ReviewCard`, `CooksnapLightbox`, `ReviewForm`, `ReviewList`, `ReportDialog`). `reviewApi.ts` uses the shared HTTP client, not Axios. |
 | T060–T062, T063 | Checked, confirmed. Tests are colocated (`ReviewList.test.tsx`, `ReviewForm.test.tsx`, `CooksnapLightbox.test.tsx`, also `ReviewCard`, `ReportDialog`, `DeleteConfirm`, `RatingBreakdown`, `useReviews`, `useReviewVote`, `reviewApi`), not under `src/test/features/reviews/`; paths annotated. |
-| T065 | Kept checked from canonical; the full frontend run was not repeated in this pass. |
+| T065 | Kept checked from canonical. This pass ran only the search, shopping-list and reviews suites (04/12/2026: 32 files, 243 tests passed), not the full `npm test -- --run`. |
 | T066–T069, T071 | Open. Benchmark, manual cases `TC-MAN-070-01..03` (not in `docs/test/` on main) and demo video belong to SCRUM-79 (Chung). T069 can be walked on the RC (SCRUM-107). The mounting of `ReviewSection` into the real recipe detail page is still SCRUM-101 (`RecipeReviewsPage` is a stand-in route `recipes/:id`). |
 | T070 | Open (owner Chung). After this pass `specs/070-review-cooksnap/` and `src/specs/070-review-cooksnap/` have zero differences. |
 
