@@ -15,7 +15,7 @@ const ITEMS: ReadonlyArray<{ label: string; icon: IconName; to?: string; end?: b
   { label: strings.nav.dietary, icon: 'salad', to: '/profile/dietary' },
   { label: strings.nav.myRecipes, icon: 'chef', to: '/me/recipes' },
   { label: strings.nav.shoppingHistory, icon: 'history', to: '/shopping-list/history' },
-  { label: strings.nav.security, icon: 'lock' },
+  { label: strings.nav.security, icon: 'lock', to: '/profile/security' },
 ];
 
 /** The account pages of the screens (PF01, PF03, PF04): a side menu on the left, the page on the right. */
@@ -53,10 +53,10 @@ export function AccountLayout({ children }: { children: ReactNode }) {
             <Icon name="logout" />
             {strings.nav.signOut}
           </button>
-          <span className="wk-navlink cursor-default" aria-disabled="true" title={SOON} style={{ color: 'var(--color-danger)' }}>
+          <NavLink className="wk-navlink" to="/profile/delete" style={{ color: 'var(--color-danger)' }}>
             <Icon name="trash" />
             {strings.nav.deleteAccount}
-          </span>
+          </NavLink>
         </nav>
       </div>
       <div className="sx-stack" style={{ gap: 24, minWidth: 0 }}>

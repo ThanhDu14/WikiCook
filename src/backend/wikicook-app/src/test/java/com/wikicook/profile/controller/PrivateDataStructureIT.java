@@ -77,12 +77,12 @@ class PrivateDataStructureIT extends AbstractPostgresIT {
     }
 
     @Test
-    @DisplayName("US2-7: the module has routes, and every one of them is under /api/v1/me, /profiles, /media or /ingredients")
+    @DisplayName("US2-7: the module has routes, and every one of them is under /api/v1/me, /profiles, /media, /ingredients or is the closure of a banned account")
     void everyRouteIsKnown() {
         List<Route> routes = routesOfThisModule();
 
         assertThat(routes).isNotEmpty();
-        assertThat(routes).allSatisfy(route -> assertThat(route.path()).matches("/api/v1/(me|profiles|media|ingredients)(/.*)?"));
+        assertThat(routes).allSatisfy(route -> assertThat(route.path()).matches("/api/v1/(me|profiles|media|ingredients|account-closure)(/.*)?"));
     }
 
     @Test
@@ -133,7 +133,9 @@ class PrivateDataStructureIT extends AbstractPostgresIT {
     @DisplayName("FR-018: no write route of the module takes the target person from the request")
     void writeRoutesAreAllMe() {
         for (Route route : routesOfThisModule()) {
-            if (!route.method().equals("GET")) {
+            // the one exception (spec 011 FR-037b): a banned user has no session; the account is whoever the single-use closure token
+            // was issued to by spec 010, never a field of the request
+            if (!route.method().equals("GET") && !route.path().equals("/api/v1/account-closure")) {
                 assertThat(route.path()).as("%s %s", route.method(), route.path()).startsWith("/api/v1/me/");
             }
         }

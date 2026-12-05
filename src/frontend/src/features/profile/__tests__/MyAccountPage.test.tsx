@@ -22,9 +22,8 @@ describe('MyAccountPage (spec 011 T062, FR-001)', () => {
     expect(screen.getByText('thanhdu@gmail.com · Cộng tác viên')).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /Hồ sơ ăn uống/ })[0]).toHaveAttribute('href', '/profile/dietary');
     expect(screen.getAllByRole('link', { name: /Hồ sơ công khai/ })[0]).toHaveAttribute('href', '/profile/edit');
+    expect(screen.getAllByRole('link', { name: /Công thức của tôi/ })[0]).toHaveAttribute('href', '/me/recipes');
     expect(screen.getAllByRole('link', { name: /Lịch sử mua sắm/ })[0]).toHaveAttribute('href', '/shopping-list/history');
-    expect(within(screen.getByRole('navigation', { name: 'Tài khoản' })).getByRole('link', { name: 'Công thức của tôi' })).toHaveAttribute('href', '/me/recipes');
-    expect(screen.getByRole('link', { name: /Công thức của tôi Bản nháp/ })).toHaveAttribute('href', '/me/recipes');
   });
 
   it('"Xem hồ sơ công khai" is a link to the public page of the signed-in person', async () => {
@@ -78,16 +77,23 @@ describe('MyAccountPage (spec 011 T062, FR-001)', () => {
     expect(await screen.findByText('Dị ứng, nguyên liệu tránh, chế độ ăn')).toBeInTheDocument();
   });
 
-  it('shows the entries of pages that are not built yet as disabled, like the header does ("Sắp có")', async () => {
+  it('links the recipe menu to My Recipes alongside the account pages', async () => {
     server.use(signedInHandler(), myProfileHandler());
     renderWithAuth(routes, '/profile');
 
     const menu = await screen.findByRole('navigation', { name: 'Tài khoản' });
-    for (const label of ['Mật khẩu và bảo mật', 'Xóa tài khoản']) {
-      const item = screen.getAllByText(label).find((node) => menu.contains(node))!;
-      expect(item.closest('a')).toBeNull();
-      expect(item.closest('[aria-disabled="true"]')).not.toBeNull();
-    }
+    expect(within(menu).getByRole('link', { name: 'Công thức của tôi' })).toHaveAttribute('href', '/me/recipes');
+  });
+
+  it('US3, US4: "Mật khẩu và bảo mật" and "Xóa tài khoản" in the menu, and the security card, are links to the real pages', async () => {
+    server.use(signedInHandler(), myProfileHandler());
+    renderWithAuth(routes, '/profile');
+
+    const menu = await screen.findByRole('navigation', { name: 'Tài khoản' });
+    expect(within(menu).getByRole('link', { name: 'Mật khẩu và bảo mật' })).toHaveAttribute('href', '/profile/security');
+    expect(within(menu).getByRole('link', { name: 'Xóa tài khoản' })).toHaveAttribute('href', '/profile/delete');
+    const links = screen.getAllByRole('link', { name: /Mật khẩu và bảo mật/ });
+    expect(links.some((link) => link.getAttribute('href') === '/profile/security')).toBe(true);
   });
 });
 

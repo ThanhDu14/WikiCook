@@ -101,7 +101,7 @@ export function MyAccountPage() {
             <Card icon="chef" title={strings.me.myRecipesCard} hint={strings.me.myRecipesHint} to="/me/recipes" />
             <Card icon="history" title={strings.me.historyCard} hint={strings.me.historyCardHint} to="/shopping-list/history" />
             <Card icon="eye" title={strings.me.publicCard} hint={strings.me.publicCardHint} to="/profile/edit" />
-            <Card icon="lock" title={strings.me.securityCard} hint={strings.me.securityHint} />
+            <Card icon="lock" title={strings.me.securityCard} hint={strings.me.securityHint} to="/profile/security" />
           </div>
         </>
       ) : null}
