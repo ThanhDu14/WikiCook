@@ -80,6 +80,15 @@ wikicook:
   # Uploaded recipe images (060 research R7); docker-compose mounts the "media" volume here.
   media:
     dir: ${WIKICOOK_MEDIA_DIR:${java.io.tmpdir}/wikicook-media}
+    # Avatars and Cooksnaps (011, 070): local disk under profile.media-dir, or a private S3 bucket.
+    storage: ${WIKICOOK_MEDIA_STORAGE:local}
+    # CloudFront in front of the bucket, e.g. https://dxxxx.cloudfront.net; blank = serve through /api/v1/media/**
+    public-base-url: ${WIKICOOK_MEDIA_PUBLIC_BASE_URL:}
+    s3:
+      bucket: ${WIKICOOK_MEDIA_S3_BUCKET:}
+      region: ${WIKICOOK_MEDIA_S3_REGION:${AWS_REGION:}}
+      # Only for LocalStack/MinIO in development
+      endpoint: ${WIKICOOK_MEDIA_S3_ENDPOINT:}
   # Spec 010 (com.wikicook.auth). Secrets come only from the environment.
   # No spring.security.oauth2.client.registration here: Spring Boot rejects an empty client-id at startup,
   # so the Google registration is built in code when the id is set. No issuer-uri either (research R7, NFR-005).
