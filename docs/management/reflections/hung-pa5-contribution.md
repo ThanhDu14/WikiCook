@@ -1,0 +1,21 @@
+# PA5 Individual Contribution Draft — Lê Quốc Hưng
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Prepared on 05/12/2026 for SCRUM-112. Compiler/recipient: Mai Văn Hiển (MaiHien3507). Planned handoff: before 10/12. This is proposed first-person wording for Hưng to confirm, not a completed team reflection or a message already sent to Hiển. Baseline: main bfd930f; open work is labeled below.
+
+## Proposed Five-Sentence Contribution
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+I coordinated Sprint 5 planning, the Jira backlog and the reconciliation of work completed outside Jira, and consolidated the team's confirmed Standup 01 updates into the sprint report. I implemented the recipe wizard, draft recovery and My Recipes frontend in PR #128, and prepared fourteen manual acceptance cases for AI weekly planning in PR #127; these changes remain separate from final RC acceptance. I also prepared the PDF export pipeline and dry-run findings in PR #126 and reviewed integration and account-security changes, reporting reproducible verification gaps rather than treating green CI as complete acceptance. My evidence records distinguish merged code, mock checks, real-API checks and pending owner/reviewer decisions, which helps expose mismatches between the repository, Spec Kit artifacts and Jira. Before final submission, my remaining work includes RC test execution after builder review, Standup 02, management-document closeout and checking the final evidence with the team.
+
+## Evidence and Handoff Limits
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+| Claim | Evidence at preparation | Limit |
+| --- | --- | --- |
+| Planning/reconciliation/Standup 01 | [#124](https://github.com/ThanhDu14/WikiCook/pull/124), [#125](https://github.com/ThanhDu14/WikiCook/pull/125), [#133](https://github.com/ThanhDu14/WikiCook/pull/133) merged | SCRUM-92 still depends on all owners’ reconciliation; Standup 02 has not been recorded. |
+| Recipe editor and manual cases | [#128](https://github.com/ThanhDu14/WikiCook/pull/128) approved/open; [#127](https://github.com/ThanhDu14/WikiCook/pull/127) awaiting Dự | No merge or completed manual/RC execution claimed. |
+| PDF preparation | [#126](https://github.com/ThanhDu14/WikiCook/pull/126) approved/open | Dự owns final export/packaging; mixed page sizes/C4 labels still need release review. |
+| Peer reviews | [#132 review](https://github.com/ThanhDu14/WikiCook/pull/132#pullrequestreview-6192319696), [#135 review](https://github.com/ThanhDu14/WikiCook/pull/135#pullrequestreview-6204416425), [#136 review](https://github.com/ThanhDu14/WikiCook/pull/136#pullrequestreview-6204422140) | Findings sent as Request changes; no claim that authors have fixed them. |
+
+Hưng should confirm that the wording represents his contribution and update the remaining-work sentence after RC/closeout. Hiển can incorporate the confirmed paragraph into the team reflective report, preserving the actual handoff date and reviewers. No other member's reflection or retrospective outcome is authored here.
