@@ -22,7 +22,7 @@ the code task after it is started.
 
 ## PA5 reconciliation snapshot (SCRUM-125, 2026-12-04)
 
-*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 Source baseline is `main @ da8ed04`. Spec 020 was delivered but this list was never ticked (0/44). Delivery evidence: backend and API client headers in PR #78 (merged 09/11, `7b11043`) and PR #81 (merged 10/11, `544bb37`), commits `a254c24`–`ba8c03c`; home page, quick filters and the real-API switch in PR #82 (merged 12/11, `85c24ed`); shared UX increment in PR #102 (18/11). Jira: SCRUM-118 is the delivery record, SCRUM-123 the shared UX, SCRUM-105 the RC testing of UC-020-01, and SCRUM-125 this reconciliation. Each box was checked only where the file (and its test, when the task asks for one) exists on `main @ da8ed04`.
 
