@@ -1804,3 +1804,13 @@ Status naming resolved: Hưng explicitly selected PENDING and recalled that the 
 - Request: resolve PR #127 conflicts with current main and push the existing branch.
 - Codex merged main at bfd930f, preserved both sides of the personal AI log, and combined the responsibility rows and complete UC-031-01 (§4) / UC-010-01 (§5) suites. The latter includes the reviewed SCRUM-104 refinements merged through PR #130.
 - Verification: both complete suite sections remain verbatim relative to their original branch/main sources; Markdown table columns, relative links and whitespace checks pass. This document merge does not execute manual cases or change their Not Run status. Peer review remains required.
+
+
+## PA5 session — SCRUM-103 fixture and execution preparation (2026-12-05 to 2026-12-06)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending review of this session | Edited by: Lê Quốc Hưng (LqHung06)*
+
+User request: proceed in the proposed order with management preparation, real-main recipe checks, Standup 02 preparation, 031 fixture/environment preparation and the personal reflection contribution. Tools: OpenAI Codex desktop, git/GitHub CLI and connector, Atlassian MCP, Python; Docker/PostgreSQL/Playwright/ESLint/TypeScript where relevant. The session began on 05/12 and continued into 06/12 ICT. Source snapshots, meeting dates and test evidence retain their actual dates.
+
+Added the synthetic catalogue fixture SQL and execution-preparation guide on the existing test-case branch. The fixture requires an isolated-catalogue acknowledgement and active verified synthetic Member, defaults to ROLLBACK, seeds 13 recipes/profile/one manual slot and supports base (3 safe breakfasts) / small (2) variants. It does not insert fake live embeddings or call the generation endpoint. PostgreSQL preparation checks on main bfd930f passed both variants, and no fixture recipes remained after rollback. Negative prerequisites fail with psql exit 3. An initial quit guard returned success on this psql client; replaced it with an explicit exception under ON_ERROR_STOP, then reran the checks. Dự's case/fixture review, deliberate fault controls, live provider/embedding/privacy setup and integrated publication prerequisites remain required. All 14 manual case rows remain Not Run; no provider key, real PII or actual manual-case result was added.
+
+Verification: document table structure, relative links and diff whitespace checked; task-specific execution is stated above. Commit/push/PR publication and peer approval are not claimed for these working changes.
