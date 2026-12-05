@@ -21,7 +21,7 @@ The **040-shopping-list** module provides WikiCook users with a seamless transit
 
 **Language/Version**: Java 21 (LTS) for the backend; TypeScript 5.x + React 18 for the frontend.
 
-**Primary Dependencies**: 
+**Primary Dependencies**:
 - *Backend*: Spring Boot 3.x (`spring-boot-starter-web`, `spring-boot-starter-data-jpa`, `spring-boot-starter-security`, `spring-boot-starter-validation`), Flyway Migration, `springdoc-openapi-starter-webmvc-ui` (v2.x).
 - *Frontend*: Vite, Tailwind CSS 3.4, `idb` (v8.x, a lightweight Promise wrapper for IndexedDB; see Complexity Tracking).
 
@@ -31,7 +31,7 @@ The **040-shopping-list** module provides WikiCook users with a seamless transit
 - `shopping_list_item_sources`: `id`, `item_id`, `recipe_id`, `meal_plan_item_id`, `recipe_title_snapshot`, `contributed_quantity`, `unit_id`.
 - `user_aisle_preferences`: Composite primary key `(user_id, ingredient_id)`, `aisle_category_id`.
 
-**Testing**: 
+**Testing**:
 - *Backend*: JUnit 5, Mockito, Testcontainers with real PostgreSQL (`postgres:16`, not the `pgvector` image because 040 does not use vector embeddings; never H2 In-Memory DB), JaCoCo coverage $\ge 70\%$ for the `service` package.
 - *Frontend*: Vitest, React Testing Library, Mock Service Worker (`msw`) to simulate an offline network interceptor.
 
@@ -39,13 +39,13 @@ The **040-shopping-list** module provides WikiCook users with a seamless transit
 
 **Project Type**: Layered web application (RESTful API backend + Single Page Application frontend).
 
-**Performance Goals**: 
+**Performance Goals**:
 - On-screen checkbox/strikethrough response latency: $< 50\text{ms}$ (Optimistic UI, SC-002).
 - Offline synchronization time after connectivity returns: $< 3.0\text{s}$ (SC-003).
 - Aggregation time for all ingredients in a 21-meal week ($80 - 120$ raw ingredients): $< 1.0\text{s}$ (SC-004).
 - Backend read/write API response time P95: $< 500\text{ms}$.
 
-**Constraints**: 
+**Constraints**:
 - Exactly one active list per user (FR-001).
 - Maximum 200 items/list (enforced in the backend Service and pre-checked on the client).
 - No mutation data loss while offline, even if Access/Refresh Tokens expire.
@@ -68,7 +68,7 @@ The **040-shopping-list** module provides WikiCook users with a seamless transit
 | **V. Consistent User Experience** | ✅ PASS | Responsive UI from 360 px, centralized Vietnamese strings. Reuses system Button, Toast, and Modal components. **Pagination decision**: The active list has at most 200 items and is not paginated to support a smooth, uninterrupted shopping checklist (consistent with the personal-list purpose of Constitution V); `ARCHIVED` history lists use standard pagination (`page`, `size`). |
 | **Technical Constraints** | ✅ PASS | Java 21, Spring Boot 3, Flyway migration (`V401__shopping_lists.sql`), React 18 Vite, RESTful JSON `/api/v1`. |
 
-**Phase 0 Gate Result**: **PASS (Eligible for Research & Design)**.  
+**Phase 0 Gate Result**: **PASS (Eligible for Research & Design)**.
 **Re-check After Phase 1**: **PASS** – The relational schema fully matches full-schema 4.8; API contracts cover all 14 endpoints; module boundaries are respected.
 
 ---

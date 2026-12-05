@@ -46,7 +46,8 @@ class FlywayOutOfOrderIT extends AbstractPostgresIT {
                 .migrate();
 
         Flyway strict = flyway(url, false);
-        assertThat(java.util.Arrays.stream(strict.info().all()).filter(m -> m.getState() == MigrationState.IGNORED))
+        assertThat(java.util.Arrays.stream(strict.info().all()).filter(m -> m.getState() == MigrationState.IGNORED)
+                        .filter(m -> m.getVersion() != null)) // repeatable seeds (R__, 060) have no version
                 .extracting(m -> m.getVersion().toString())
                 .containsExactly("102", "103", "104", "105");
         assertThatThrownBy(strict::validate).isInstanceOf(FlywayException.class);
@@ -57,7 +58,8 @@ class FlywayOutOfOrderIT extends AbstractPostgresIT {
         assertThat(result.success).isTrue();
         assertThat(result.migrationsExecuted).isEqualTo(4);
         assertThat(outOfOrder.info().pending()).isEmpty();
-        assertThat(outOfOrder.info().applied()).extracting(MigrationInfo::getVersion)
+        assertThat(outOfOrder.info().applied()).filteredOn(m -> m.getVersion() != null)
+                .extracting(MigrationInfo::getVersion)
                 .extracting(Object::toString).contains("102", "103", "104", "105", "403");
         outOfOrder.validate();
     }

@@ -4,7 +4,7 @@
 
 **Created**: 2026-10-08
 
-**Status**: Draft
+**Status**: Implemented on main; RC acceptance pending
 
 **Input**: User description: "Guests and signed-in users search PUBLISHED recipes on WikiCook: a prominent
 search box with one-tap quick filters on the home page; full-text keyword search over recipe name,
