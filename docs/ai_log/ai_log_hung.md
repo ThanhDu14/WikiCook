@@ -1731,3 +1731,83 @@ Tiến hành triển khai SCRUM 87 giúp tôi, đồng thời gợi ý lệnh co
 - Hưng đọc lại hai PDF và báo cáo trước khi bàn giao; chưa ghi nhận người dùng đã duyệt trong phiên này.
 - Hiển review bố cục, nhãn đường nối và việc dùng khổ A4/A3/A2; chưa có review độc lập.
 - Dự chạy lại trên máy khác và RC đã chốt, xuất toàn bộ tài liệu, Git log và gói ZIP theo SCRUM-117. Chưa đánh dấu hoàn tất tác vụ phát hành hoặc QA gói cuối.
+
+## PA5 session — SCRUM-92 repository reconciliation (2026-12-03)
+
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+| Field | Record |
+| --- | --- |
+| Tool and platform | OpenAI Codex desktop on Linux, git, GitHub CLI, Python source/document checks and Vitest. |
+| Access time | 03/12/2026, from approximately 22:20 ICT; verification completed at 22:25 ICT. |
+| User request | Begin SCRUM-92, reconciling work outside Jira and Spec Kit with the repository. |
+| Branch | `docs/SCRUM-92-spec-kit-reconciliation`, based on the planning report branch awaiting PR #124. |
+| Sources | `main @ da8ed04`, PR metadata and git history, Spec Kit trees, shopping-list code/tests and cooking-mode implementation/verification notes. |
+
+### AI assistance and corrections
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Codex prepared Sprint 05 report §3, corrected stale BE 040 status notes, checked the Maven setup task, documented 050's merged independent implementation and remaining live/device gates, and copied the reviewed feature artifacts to the submission mirror. The source audit found existing SCRUM-55/56 references and avoided treating their full original scope as untracked. Task counting accepts uppercase `[X]`, which is used by 050 and parts of 070.
+
+### Verification and human review
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Codex checked GitHub merge/review metadata, source assertions, mirror equality and document structure. The cooking-mode feature tree in the SCRUM-94 worktree matches main. Running its existing Vitest suite there passed 23 files / 230 tests. Backend findings are based on source review and historical PR evidence. Duy's review, the other owners' reconciliation and RC acceptance remain pending.
+
+Jira access was initially unavailable, then restored in the follow-up on 03/12/2026. Codex read all 115 existing issues, retained SCRUM-55/56 for original Shopping List delivery, and created six retrospective tasks (SCRUM-118–123) plus five assigned subtasks (SCRUM-124–128) under SCRUM-92. Read-back verified all assignees, parent links, Sprint 38, deadlines and empty start dates. Historical tasks are Done with actual recording dates and source implementation dates in their descriptions. Hưng’s subtask SCRUM-127 is In Progress. The Jira create metadata omitted subtask due dates; creating first and editing the due-date field afterward succeeded and was verified. Duy is the parent reviewer, with Hiển proposed for Duy’s own subtask. The [SCRUM-92 audit comment](https://wikicook.atlassian.net/browse/SCRUM-92?focusedCommentId=10043) records the completed operations. Peer approval and remaining owners’ reconciliation are pending.
+
+
+## PA5 session — SCRUM-92 review corrections (2026-12-04)
+
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending re-review | Edited by: Lê Quốc Hưng (LqHung06)*
+
+| Field | Record |
+|---|---|
+| Tool and platform | OpenAI Codex desktop on Linux, git, GitHub CLI and Atlassian MCP. |
+| Date | 04/12/2026 (ICT). |
+| User request | Address Duy's comments on PR #125, commit/push on the existing branch and request re-review. |
+| Branch | `docs/SCRUM-92-spec-kit-reconciliation`; stacked on open PR #124. |
+| Sources | Duy's review of `5f27e7b`, commit history/file changes, PR #64/#118/#120 merge metadata, live Jira sprint and parent queries, and SCRUM-125 description. |
+
+Codex corrected the Sprint 05 report to v0.4. The 030 row now cites the 030 calendar/date, entity and endpoint commits by Dự; `d8dfb5e` is attributed to 031 and `25b7985` to Hiển's 011/SCRUM-75 integration dependency. The report discloses the v0.3 Codex session, marks issue creation completed on 03/12 and retains reconciliation/approval as open work. It distinguishes the 01/12 snapshot of 27 planned issues from 38 tracked work items: the current sprint query returns 33 parent-level issues and the parent query returns five children. Jira confirms Hiển reviews SCRUM-125. The BE 070 row distinguishes #118 (fix) from #120 (docs).
+
+Verification covers source hashes/authors/dates, Jira count arithmetic/reviewer, Markdown structure, links and existing 040/050 mirror equality. No application code or feature acceptance status is changed. PR #124 is still open, so PR #125 retains its current base until #124 merges; retargeting to main is still required then. Human re-review/approval is not claimed.
+
+
+## PA5 session — SCRUM-114 Standup 01 template (2026-12-04)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+| Field | Record |
+| --- | --- |
+| Tool and platform | OpenAI Codex desktop on Linux, git, Python and Atlassian MCP. |
+| Date | 04/12/2026 (ICT). |
+| User request | Start SCRUM-114, prepare a Standup 01 minutes template and identify the actual meeting information needed. |
+| Sources | Live SCRUM-114 description, tasks/PA5/wikicook-pa5-team-assignment.md and Sprint 05 report v0.4 from PR #125. |
+| Branch | docs/SCRUM-114-standup-minutes, based on ae79683 of the pending SCRUM-92 branch to retain the latest report. |
+| AI assistance | Drafted English sections 2.2 and 2.3, logistics, attendance, three-question member updates, agenda outcomes, decisions, assigned actions and provenance. |
+| Verification and limits | Checked Markdown table widths, attribution, relative links and diff whitespace. Actual meeting occurrence, time, attendance, decisions and outcomes are unconfirmed. No runtime tests or meeting completion are claimed. |
+
+The planned 03/12 22:00 slot is labeled as planned. Meeting fields remain TBC until Hưng provides actual notes; later repository evidence must be dated separately. Standup 02 remains planned for 08/12 and SCRUM-114 requires both actual records and peer review before closure.
+
+Follow-up on 04/12: Hưng confirmed the actual 03/12 meeting (19:30–21:00 ICT, Google Meet, all five present throughout), no fixed facilitator, individual note-taking and Hưng as consolidator. All five gave updates; Hưng discussed Planning/Jira, reconciliation and the frontend, and Duy discussed backend 060/Admin UI integration. Contract Freeze remained partial with details unconfirmed. Codex reconstructed the 21:00 cutoff from git dates, GitHub PR creation metadata and all changelog pages for SCRUM-91/92/94/103/93/96 (each single page, isLast=true). The report separates confirmation suggestions from actual member statements and excludes later PR openings, subtask creation and 04/12 integration/security/test results from meeting-time claims. Old commit dates alone do not prove branch availability or completion at the meeting.
+
+Further participant confirmation: Hưng accepted the proposed progress and next-step summaries for himself and Duy, while leaving their blockers unconfirmed. He confirmed Hiển’s reported topics (contracts/C4, 080, 010/011 gaps), Dự’s topics (090, #119 split and Compose), and Chung’s topics (#123, Test Plan and Cooking Mode testing). These topic selections do not certify completion, test results or agreed deadlines; detailed follow-up questions remain necessary.
+
+Hưng then confirmed Hiển’s and Dự’s work as ongoing with the proposed next steps, and Chung’s Test Plan/Cooking Mode cases as in progress with review-response/completion next steps. The member table was updated from that confirmation. Blockers, action deadlines, common decisions and exact contract details remain unconfirmed.
+
+Hưng confirmed that the team retained all existing PA5/Jira owners and deadlines, did not provide confirmation of discussion about the planned integration priority, and had no TA answers yet on scoring/deadline/demo; Hưng and Duy continue that follow-up. Codex recorded these confirmations and derived the action-table dates from the existing assignment/backlog, explicitly retaining SCRUM-102’s already-past 02/12 target rather than inventing a revised deadline. Unremembered blockers, contract details and audit outcomes remain open. No commit, push, PR publication or reviewer approval is claimed for this draft.
+
+Additional confirmation: Hưng reports that work was continuing according to plan, without supplying individual blocker details. The meeting only reminded members to update AI logs; it did not complete a full five-member audit. Jira dates were estimates and later completion was allowed with team agreement; no specific replacement date or individual delay approval was supplied. Codex recorded this scheduling policy without changing Jira dates or the official course deadline. Hưng indicated he remembers an agreed contract point but has not yet provided its content; that detail remains pending.
+
+Final contract clarification in this session: Hưng explicitly confirmed that the 03/12 meeting agreed all three proposed principles: active signed-in users may create/save 060 drafts while submission requires verified email; 080 covers save/unsave and private collection management, with Hiển completing the contract before dependent integrations; 090 processing runs after publication commits and AI failure/quota exhaustion must not fail publication. Codex added decisions S5-SU1-D03–D05 and aligned the agenda outcome, action and provenance text. PENDING/PENDING_REVIEW naming remains awaiting confirmation. Agreement is not presented as completed implementation, tests or a passed full Contract Freeze gate.
+
+Status naming resolved: Hưng explicitly selected PENDING and recalled that the 03/12 meeting had already agreed on it. On 04/12 Codex recorded that participant confirmation as decision S5-SU1-D06, retained the original Planning wording with a superseding note, and aligned the external PA5 assignment and SCRUM-93 Jira description. PENDING_REVIEW is superseded planning terminology, not a second technical state. This does not claim completion of the whole Contract Freeze gate or integration acceptance.
+
+
+## PA5 session — SCRUM-117 merge conflict resolution (2026-12-05)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Mai Văn Hiển (MaiHien3507), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+- Request: resolve PR #126 conflicts with current main and push the existing branch.
+- Codex merged main at bfd930f, preserving both AI-log histories and both ignore-rule sets: generated PDF/inspection output and integration-test Cooksnap uploads.
+- Verification: re-exported both default documents using installed Chromium via CHROMIUM_EXECUTABLE_PATH. Architecture rendered all 5 Mermaid blocks and 22 tables; Use-Case Specification loaded all 181 image references and 24 tables. Browser overflow findings are empty. Re-ran check_layout.py across 48 + 397 pages: no near-empty candidates or extracted text outside page bounds. Spot-inspected refreshed contact sheets for diagrams/tables/page boundaries; no new layout change observed. Source fingerprints match the original dry run. Existing C4 label-crowding observations and final RC/reviewer gates remain open.
+- Initial launch without an executable override failed because the pinned Playwright browser was unavailable. Reusing installed Chromium succeeded; no dependency or exporter change was needed. Generated outputs and temporary inspection files remain ignored.

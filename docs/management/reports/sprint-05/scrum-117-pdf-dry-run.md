@@ -58,3 +58,9 @@ architecture.md
 use-case-specification.md
   fe4a25442a51a98e98afde514e6ebb89b00614a8e33aeafc33bf928b28e80b34
 ```
+
+
+## Main integration recheck — 05/12/2026
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Mai Văn Hiển (MaiHien3507), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Merged `main @ bfd930f` into this PR branch and retained both the PDF-output ignores and main’s integration-test upload ignore. Re-exported both documents with `CHROMIUM_EXECUTABLE_PATH=/snap/bin/chromium`; the source fingerprints above are unchanged. Architecture remains 48 pages (5 Mermaid, 22 tables), and Use-Case Specification remains 397 pages (181 images, 24 tables). Both exports report no horizontal overflow. The layout checker re-rasterized all 445 pages and reports no near-empty candidates or extracted text outside page bounds. Spot-inspected refreshed Architecture pages 1–30 and Use-Case pages 61–90 on contact sheets; the earlier C4 crowding observation remains, and this recheck is not final RC visual sign-off. The original 03/12 results above remain historical.
