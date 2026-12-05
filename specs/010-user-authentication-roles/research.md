@@ -67,12 +67,27 @@ nào chưa vào spec thì ghi rõ ở bảng cuối.
     + không bật CORS (frontend cùng origin qua nginx/Vite proxy) là đủ; tắt CSRF filter của Spring
     Security cho `/api/**`.
   - **XSS**: không lưu token trong `localStorage`; không `dangerouslySetInnerHTML` (constitution
-    IV); nginx thêm CSP `default-src 'self'; img-src 'self' https: data:; style-src 'self'
-    'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'` và `Referrer-Policy: no-referrer`.
+    IV); nginx thêm CSP `default-src 'self'; img-src 'self' https: data: blob:; style-src 'self'
+    'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'` và `Referrer-Policy: no-referrer`
+    (`blob:` và `object-src` thêm 2026-12-02, xem "Đối chiếu với code" dưới đây).
     Lộ XSS vẫn dùng được token trong phiên đang mở, nhưng không lấy được refresh token mang đi.
     nginx không kế thừa `add_header` từ cấp `server` vào `location` đã có `add_header` riêng (`/` và
     `/assets/` trong `src/frontend/nginx.conf` đều có), nên hai header này phải lặp ở từng `location`
     (hoặc qua một file `include`), và được kiểm bằng `curl -I`.
+  - **Đối chiếu với code (2026-12-02, SCRUM-100)**: (1) `CooksnapUploader.tsx` xem trước ảnh bằng
+    `URL.createObjectURL`, nên `img-src` cần `blob:`; thiếu thì ảnh xem trước bị chặn. (2) Ảnh avatar
+    và Cooksnap do backend phục vụ ở `/api/v1/media/avatars/…`, `/api/v1/media/cooksnaps/…` cùng origin
+    (`'self'`); ảnh công thức ở `https://cdn.angingon.com/…` được `https:` phủ. (3) Font Be Vietnam Pro
+    nằm ở `/assets/*.woff2` (`'self'`), không có font hay script của bên thứ ba, nên `font-src`,
+    `script-src` rơi về `default-src 'self'`. (4) Đăng nhập Google theo R7 là điều hướng cấp cao nhất qua
+    máy chủ (không dùng script Google Identity Services, bị loại ở R7), nên CSP **không** cần
+    `accounts.google.com` ở `script-src`, `frame-src` hay `style-src`; nếu sau này đổi sang GIS thì sửa
+    CSP cùng lúc. (5) `Referrer-Policy: no-referrer` làm trình duyệt không gửi `Referer` tới
+    `cdn.angingon.com`; kiểm ảnh vẫn tải được (T175a). (6) `location /api/` và `/actuator/` không có
+    `add_header` riêng, nên một `add_header` ở cấp `server` phủ chúng, còn `/` và `/assets/` phải lặp;
+    dùng `always` để trang 404 cũng có header. (7) `npm run e2e` chạy Vite chứ không qua nginx, nên CSP
+    chỉ kiểm được trên stack Compose (T175a). (8) `Dockerfile` chỉ `COPY nginx.conf`; dùng `include` thì
+    phải `COPY` thêm file.
   - **Xoay vòng**: mỗi lần refresh sinh token mới, đưa hash cũ vào `previous_token_hash` +
     `rotated_at` trong transaction có `SELECT … FOR UPDATE` trên dòng phiên. Gửi lại hash cũ trong
     **10 giây** (hai tab, mạng chậm) → cấp access token mới, không đổi cookie. Sau 10 giây → coi là
@@ -270,7 +285,9 @@ nào chưa vào spec thì ghi rõ ở bảng cuối.
     xuất: gửi `prompt=login` cùng tham số `claims` đó; ghi thời điểm bắt đầu vào `wc_oauth`; callback
     **bắt buộc** có `auth_time` không sớm hơn thời điểm đó. Thiếu `auth_time` thì xử lý như hủy
     (`?reauth=cancelled`), không bao giờ chấp nhận khi không chứng minh được người dùng vừa đăng nhập
-    lại. WireMock không chứng minh được điểm này, nên phải thử với client thật (T149b) trước T149a.
+    lại. WireMock không chứng minh được điểm này, nên phải thử với client thật (T149b). *Cập nhật
+    2026-12-02 (SCRUM-100):* T149a được làm trước với WireMock, không chờ T149b, vì thiết kế đóng khi
+    thiếu bằng chứng (thiếu `auth_time` thì từ chối); T149b vẫn là điều kiện để nói Google thật chạy được.
 
     | Bước | Việc | Lý do |
     |---|---|---|
@@ -730,6 +747,7 @@ nào chưa vào spec thì ghi rõ ở bảng cuối.
 | NFR-007 | R12 | `TextField`, `aria-describedby`, `role="alert"` |
 | NFR-008 | R9, R11 | `audit_logs`, `GET /admin/audit-logs` |
 | NFR-009 | R10, R11 | Email chỉ ở `/auth/me` và API admin; `details` không có email |
+| NFR-010 | R2 | `Content-Security-Policy`, `Referrer-Policy` ở `nginx.conf`; T175, T175a |
 
 ---
 
@@ -779,7 +797,7 @@ Hiển chốt ngày 2026-11-06. Các dòng "đã vào spec" có hiệu lực khi
 | 37 | Hiển, Duy | **Giới hạn email khi đăng ký** (analyze U5): FR-017 tính lần gửi đầu nhưng FR-002 yêu cầu email tự do ngay | Vẫn tạo tài khoản, không gửi mail, `verificationEmailSent = false` (FR-017, R5) | Đã vào spec, chờ Duy duyệt PR |
 | 38 | Hiển, Dự | **Compose khi chưa có `.env`** (analyze U6): thêm secret bắt buộc thì mọi lệnh `docker compose` dừng nếu chưa copy `.env.example`, kể cả `up -d db` | Chấp nhận, vì không được commit secret (constitution IV); gate `v0.5` "clean clone" đã qua, cần ghi vào gate `v0.8` | Chờ Dự xác nhận |
 | 39 | D | **Cảnh báo trước đăng xuất** (analyze I7): research 040 cần modal khi còn mutation chưa đồng bộ | 010 cung cấp `addSignOutGuard`, 040 đăng ký (R12) | Chờ D |
-| 40 | Hiển, Dự | **Xác thực lại bằng Google** (analyze U11): tài liệu Google không có `max_age`, `prompt=login`; `auth_time` phải xin qua `claims` và bật trong cài đặt client | Đề xuất ở R7: `prompt=login` + `claims` xin `auth_time`, thiếu `auth_time` thì từ chối. Thử với client thật (T149b); nếu Google không trả `auth_time`, nhóm chọn cách khác cho tài khoản chỉ Google (ví dụ xác nhận qua link email) và sửa 011 FR-029, FR-031 | **Mở**, chặn T149a và bước Google thật của Q42; cần client của T178 |
+| 40 | Hiển, Dự | **Xác thực lại bằng Google** (analyze U11): tài liệu Google không có `max_age`, `prompt=login`; `auth_time` phải xin qua `claims` và bật trong cài đặt client | Đề xuất ở R7: `prompt=login` + `claims` xin `auth_time`, thiếu `auth_time` thì từ chối. Thử với client thật (T149b); nếu Google không trả `auth_time`, nhóm chọn cách khác cho tài khoản chỉ Google (ví dụ xác nhận qua link email) và sửa 011 FR-029, FR-031 | **Mở**, chặn bước Google thật của Q42; cần client của T178. Từ 2026-12-02 không chặn code T149a (làm với WireMock, thiếu `auth_time` thì từ chối) |
 | 41 | C, D, Chung | **App shell offline** (analyze U12): chưa có service worker, tải lại trang khi mất mạng ra trang lỗi của trình duyệt; 030 FR-028, 040 FR-019, 050 NFR-004 giả định app đã mở được | 010 chỉ xử lý phiên khi app đã tải (Edge Cases, Assumptions). Ai làm service worker, cache những gì thì 040, 050 quyết | **Mở**, không chặn 010 |
 | 42 | E | **Tên `action` của audit** (analyze I14): 100 lọc `USER_SUSPENDED`, 010 ghi `ACCOUNT_SUSPENDED`; 100 dòng 293 suy trạng thái từ `user_suspensions`, trái `users.status` (full-schema 4.10); `reports`, `moderation_actions` của 100 còn lệch full-schema | Dùng tên của 010 (data-model mục 1) cho thao tác tài khoản; trạng thái đọc từ `users.status` | Chờ E sửa spec 100 |
 | 43 | Hiển, Duy | **Use-case 010 chưa theo spec** (analyze I13): AF 1.7, 1.13, 2.2, 2.3, 2.5, 2.9, 2.14, 3.8, 4.2, 4.6, mục 9.3 `OQ-010-02`, `OQ-010-04`, `OQ-010-10` | Sửa `use-case-specification.md` mục 9 theo spec sau khi Duy duyệt PR (T189) | Chờ Duy duyệt PR |
