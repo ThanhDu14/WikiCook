@@ -21,12 +21,9 @@ import { DeleteAccountPage } from '@/features/profile/pages/DeleteAccountPage';
 import { EditProfilePage } from '@/features/profile/pages/EditProfilePage';
 import { GoodbyePage } from '@/features/profile/pages/GoodbyePage';
 import { MyAccountPage } from '@/features/profile/pages/MyAccountPage';
-<<<<<<< HEAD
 import { CollectionDetailPage } from '@/features/collections/pages/CollectionDetailPage';
 import { CollectionsPage } from '@/features/collections/pages/CollectionsPage';
-=======
 import { SecurityPage } from '@/features/profile/pages/SecurityPage';
->>>>>>> origin/main
 import { RecipeReviewsPage } from '@/features/reviews/RecipeReviewsPage';
 import { PublicProfilePage } from '@/features/profile/pages/PublicProfilePage';
 import { AppLayout } from './AppLayout';
