@@ -34,7 +34,9 @@ public final class PublicRoutes {
                     new NegatedRequestMatcher(new OrRequestMatcher(
                             PATHS.matcher("/api/v1/auth/me"),
                             PATHS.matcher("/api/v1/auth/role-notice/**"),
-                            PATHS.matcher("/api/v1/auth/reauthenticate")))),
+                            PATHS.matcher("/api/v1/auth/reauthenticate"),
+                            // asking for the e-mail link needs the session; confirming it does not (another browser)
+                            PATHS.matcher("/api/v1/auth/reauth/email-link")))),
             PATHS.matcher("/actuator/health"),
             PATHS.matcher("/actuator/health/**"),
             PATHS.matcher("/v3/api-docs"),

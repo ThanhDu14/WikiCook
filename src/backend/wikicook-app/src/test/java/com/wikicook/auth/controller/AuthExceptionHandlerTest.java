@@ -121,7 +121,8 @@ class AuthExceptionHandlerTest {
                 Arguments.of(AuthErrorCode.ACCOUNT_NOT_SANCTIONED, HttpStatus.CONFLICT),
                 Arguments.of(AuthErrorCode.SUSPENSION_LIMIT_EXCEEDED, HttpStatus.FORBIDDEN),
                 Arguments.of(AuthErrorCode.USER_NOT_FOUND, HttpStatus.NOT_FOUND),
-                Arguments.of(AuthErrorCode.PASSWORD_CHECK_LIMITED, HttpStatus.TOO_MANY_REQUESTS));
+                Arguments.of(AuthErrorCode.PASSWORD_CHECK_LIMITED, HttpStatus.TOO_MANY_REQUESTS),
+                Arguments.of(AuthErrorCode.REAUTH_PASSWORD_REQUIRED, HttpStatus.CONFLICT));
     }
 
     @ParameterizedTest(name = "{0} is {1}")
@@ -137,7 +138,7 @@ class AuthExceptionHandlerTest {
 
     @Test
     void theEnumHasExactlyTheCodesOfTheContract() {
-        assertThat(AuthErrorCode.values()).hasSize(23);
+        assertThat(AuthErrorCode.values()).hasSize(24);
     }
 
     @Test

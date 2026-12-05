@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import type { RouteObject } from 'react-router-dom';
@@ -171,28 +171,47 @@ describe('SecurityPage (spec 011 T078): change password and set the first one', 
     expect(screen.queryByRole('heading', { name: 'Đổi mật khẩu' })).not.toBeInTheDocument();
   });
 
-  it('US3-6: before the form, the user must re-authenticate with Google: a link that comes back to this page', async () => {
+  it('US3-6: before the form, the user can ask for a confirmation link; there is no Google button any more (E-10)', async () => {
     open('/profile/security', googleOnly);
 
-    const link = await screen.findByRole('link', { name: 'Xác thực lại với Google' });
-
-    const href = link.getAttribute('href') ?? '';
-    expect(href).toContain('/api/v1/auth/oauth2/google?intent=reauth');
-    expect(decodeURIComponent(href)).toContain('redirect=/profile/security?reauth=done');
-    expect(screen.queryByLabelText('Mật khẩu mới')).not.toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Gửi link xác nhận' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Xác thực lại với Google' })).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Mật khẩu mới')).toBeInTheDocument();
   });
 
-  it('US3-6: ?reauth=cancelled says why nothing happened, and the user is still signed in with the link to try again', async () => {
-    open('/profile/security?reauth=cancelled', googleOnly);
+  it('US3-6: sending the link asks the server once, answers with a neutral message and waits before a second send', async () => {
+    const user = userEvent.setup();
+    let calls = 0;
+    open('/profile/security', googleOnly);
+    server.use(
+      http.post('/api/v1/auth/reauth/email-link', () => {
+        calls += 1;
+        return new HttpResponse(null, { status: 202 });
+      }),
+    );
 
-    expect(await screen.findByText(/Chưa xác thực lại được với Google/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Xác thực lại với Google' })).toBeInTheDocument();
+    await user.click(await screen.findByRole('button', { name: 'Gửi link xác nhận' }));
+
+    expect(await screen.findByText(/link xác nhận đang trên đường tới/)).toBeInTheDocument();
+    expect(calls).toBe(1);
+    expect(screen.getByRole('button', { name: /Gửi lại sau \d+ giây/ })).toBeDisabled();
   });
 
-  it('US3-5, US3-6: after the Google re-authentication the form opens; the first password is set, then the page shows "Đổi mật khẩu"', async () => {
+  it('US3-6: too many links: 429 EMAIL_RATE_LIMITED says when to try again', async () => {
+    const user = userEvent.setup();
+    open('/profile/security', googleOnly);
+    server.use(http.post('/api/v1/auth/reauth/email-link', () => problem(429, 'EMAIL_RATE_LIMITED', { retryAfterSeconds: 600 })));
+
+    await user.click(await screen.findByRole('button', { name: 'Gửi link xác nhận' }));
+
+    expect(await screen.findByText(/thử lại sau 10 phút/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Gửi link xác nhận' })).toBeEnabled();
+  });
+
+  it('US3-5, US3-6: after the link was opened the first password is set, then the page shows "Đổi mật khẩu"', async () => {
     const user = userEvent.setup();
     let sent: unknown;
-    open('/profile/security?reauth=done', googleOnly);
+    open('/profile/security', googleOnly);
     server.use(
       http.post('/api/v1/me/password/initial', async ({ request }) => {
         sent = await request.json();
@@ -210,18 +229,17 @@ describe('SecurityPage (spec 011 T078): change password and set the first one', 
     expect(await screen.findByRole('heading', { name: 'Đổi mật khẩu' })).toBeInTheDocument();
   });
 
-  it('US3-6: if the re-authentication has run out (403 REAUTH_REQUIRED) the page asks for Google again', async () => {
+  it('US3-6: a link not opened yet, or older than 5 minutes (403 REAUTH_REQUIRED), says so and keeps the link button', async () => {
     const user = userEvent.setup();
-    open('/profile/security?reauth=done', googleOnly);
+    open('/profile/security', googleOnly);
     server.use(http.post('/api/v1/me/password/initial', () => problem(403, 'REAUTH_REQUIRED')));
     await fill(user, 'Mật khẩu mới', 'Banhmi2026new');
     await fill(user, 'Nhập lại mật khẩu mới', 'Banhmi2026new');
 
     await user.click(screen.getByRole('button', { name: 'Đặt mật khẩu' }));
 
-    expect(await screen.findByText(/Phiên xác thực đã hết hạn/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Xác thực lại với Google' })).toBeInTheDocument();
-    await waitFor(() => expect(screen.queryByLabelText('Mật khẩu mới')).not.toBeInTheDocument());
+    expect(await screen.findByText(/Chưa xác nhận hoặc đã quá 5 phút/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Gửi link xác nhận' })).toBeInTheDocument();
   });
 
   it('Gap 011-G, H, I: the confirmation, the failed rule and the throttled state are text on the page, not only colours', async () => {

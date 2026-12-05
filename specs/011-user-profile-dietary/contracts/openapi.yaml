@@ -274,8 +274,9 @@ paths:
       tags: [password]
       summary: Đặt mật khẩu cho tài khoản chỉ Google (FR-029)
       description: |
-        Cần xác thực lại với Google trong 5 phút; thiếu thì 403 `REAUTH_REQUIRED` và client chuyển tới `GET
-        /auth/oauth2/google?intent=reauth`. Cũng đăng xuất phiên khác (`OQ-011-04`).
+        Cần xác thực lại trong 5 phút bằng link email của 010 (`POST /auth/reauth/email-link`); thiếu thì 403
+        `REAUTH_REQUIRED` và client cho "Gửi link xác nhận" (đổi 2026-12-03 sau T149b, chờ Duy duyệt). Cũng đăng xuất
+        phiên khác (`OQ-011-04`).
       operationId: setInitialPassword
       requestBody:
         required: true
@@ -302,7 +303,7 @@ paths:
       tags: [account-deletion]
       summary: Xóa tài khoản của chính mình, ngay lập tức, được hoặc mất cả (FR-031 – FR-038)
       description: |
-        Cần xác thực lại trong 5 phút: `POST /auth/reauthenticate`, hoặc Google với tài khoản chỉ Google.
+        Cần xác thực lại trong 5 phút: `POST /auth/reauthenticate`, hoặc link email của 010 (`POST /auth/reauth/email-link`) với tài khoản chỉ Google.
         Công thức đã xuất bản, đã lưu trữ và đánh giá được giữ ẩn danh; dữ liệu còn lại bị xóa. Tài khoản bị đình chỉ
         bị từ chối kèm `endsAt` (FR-037a). Administrator đang hoạt động cuối cùng bị từ chối (FR-037).
       operationId: deleteMyAccount

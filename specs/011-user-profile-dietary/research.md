@@ -301,7 +301,7 @@ thì ghi ở bảng cuối.
   | Bước | `POST /me/password` | `POST /me/password/initial` |
   |---|---|---|
   | 1 | Đọc `password_hash`; `NULL` → 409 `PASSWORD_NOT_SET`, trang chuyển sang "Đặt mật khẩu" | Có hash → 409 `PASSWORD_ALREADY_SET` |
-  | 2 | `checkCurrent(userId, currentPassword)`; sai → 422 `INVALID_CURRENT_PASSWORD` | `requireRecent(sessionId, 5 phút)`; thiếu → 403 `REAUTH_REQUIRED`, chuyển tới `GET /auth/oauth2/google?intent=reauth` |
+  | 2 | `checkCurrent(userId, currentPassword)`; sai → 422 `INVALID_CURRENT_PASSWORD` | `requireRecent(sessionId, 5 phút)`; thiếu → 403 `REAUTH_REQUIRED`; giao diện cho "Gửi link xác nhận" (`POST /auth/reauth/email-link` của 010, xem bullet cập nhật 2026-12-03 bên dưới) |
   | 3 | `newPassword` khác `currentPassword` sau NFC, nếu không 422 `PASSWORD_SAME_AS_CURRENT` | |
   | 4 | `validate(newPassword, email)`, khớp `confirmPassword`; lỗi → 400 `VALIDATION_ERROR` trên trường | Như cột trái |
   | 5 | `hash(newPassword)` | Như cột trái |
@@ -318,6 +318,12 @@ thì ghi ở bảng cuối.
     `PASSWORD_CHECK_LIMITED` + `retryAfterSeconds`. 010 bổ sung phần này (bảng cuối, mục 12).
   - **Đặt mật khẩu cũng đăng xuất phiên khác** và **xóa ô mật khẩu khi lỗi**: theo `OQ-011-04` (bảng
     cuối, mục 12).
+  - **Tài khoản chỉ Google xác thực lại bằng link email (cập nhật 2026-12-03, SCRUM-100; chờ Duy duyệt)**:
+    Google thật không trả `auth_time` (010 R7, mục 40), nên `intent=reauth` không dùng được. 011 không đổi bảng
+    trên ở phía server (vẫn `requireRecent`); chỉ đổi giao diện. `SecurityPage` (tài khoản `hasPassword = false`):
+    bấm "Gửi link xác nhận" → `POST /auth/reauth/email-link` (010; 202 thông báo trung tính, 429 có
+    `retryAfterSeconds`); người dùng mở link trong email (cùng trình duyệt hay khác trình duyệt đều đóng dấu đúng
+    phiên đã xin), quay lại trang, gửi `POST /me/password/initial` trong 5 phút. Form vẫn hiện (ô mật khẩu bị xóa khi lỗi, như `OQ-011-04`); nếu chưa mở link hoặc đã quá 5 phút thì 403 `REAUTH_REQUIRED`, trang hiện lý do cùng nút gửi link. Component `EmailReauthStep` thay `GoogleReauthStep`.
 - **Rationale**: FR-027–FR-030, US3. So khớp hash cũ ở bước 6 làm cho hai lần gửi đồng thời không
   cùng thành công, mà không phải giữ khóa trong lúc chạy BCrypt.
 - **Alternatives considered**: Thêm `PasswordService.matches` không tính lỗi – đổi interface 010 khi
@@ -333,9 +339,11 @@ thì ghi ở bảng cuối.
   | `POST /me/deletion` | Tài khoản `ACTIVE` | Bearer + `ReauthService.requireRecent(sessionId, 5 phút)` | `ACTIVE` |
   | `POST /account-closure` | Tài khoản `BANNED` | `closureToken` thay bearer, 010 R16; route công khai | `BANNED` |
 
-  **Xác thực lại**: có mật khẩu → `POST /auth/reauthenticate`; chỉ Google → `GET
-  /auth/oauth2/google?intent=reauth` rồi quay lại `/profile/delete`. Cả hai đặt
-  `user_sessions.reauthenticated_at`.
+  **Xác thực lại**: có mật khẩu → `POST /auth/reauthenticate`; chỉ Google → "Gửi link xác nhận" (`POST
+  /auth/reauth/email-link` của 010), mở link trong email, rồi quay lại `/profile/delete` (cập nhật 2026-12-03: thay
+  `GET /auth/oauth2/google?intent=reauth` vì Google không trả `auth_time`; chờ Duy duyệt). Cả hai đặt
+  `user_sessions.reauthenticated_at` của phiên đang xin xóa; xóa tài khoản vẫn chỉ gọi `requireRecent` nên service
+  không đổi.
 
   **Một `@Transactional`**, thứ tự cố định:
 
@@ -686,6 +694,6 @@ bảng.
 | 16 | Hiển, Duy | **010 NFR-009, đường vào của người bị cấm**: nằm trong bản spec 010 chưa commit, chờ Duy duyệt PR. Assumptions của 011 còn để ngỏ | **Theo 010 R16**: `closureToken`, không tạo phiên | 011 đã sửa, chờ PR 010 và Duy duyệt |
 | 17 | Dự | **`full-schema.md` cần cập nhật**: `users.bio`, hai cột version, `CHECK` 10–240, `dietary_notices`, `profile_write_requests`, `V211` ở mục 7, `household_size` ở 4.1, mục 6 theo dòng 4, 6 | **Cập nhật một lượt** cùng 010 bảng cuối, mục 20. Bỏ `R__seed_*` khỏi mục 7, vì seed nằm trong migration | Chờ Dự, sau khi spec được duyệt |
 | 18 | Duy, Dự, Hiển | **Chưa có dữ liệu dị ứng, vấn đề an toàn**: `R__seed_*.sql` không tồn tại, `allergens`, `ingredient_allergens` rỗng; `import.sql` ghi `kind` là `OTHER` tới khi có `mappings/ingredients.csv`. Thiếu link thì hồ sơ dị ứng không chặn được món nào | `V211` seed 10 nhóm dị ứng. Theo full-schema câu 6, **B và C điền mapping, moderator duyệt**. Trước khi xong, **chỉ demo lọc dị ứng trên bộ seed có link**, không tuyên bố an toàn trên dữ liệu cào. SC-002 chỉ tính trên bộ seed | **Mở**: mapping là khối việc lớn (khoảng 2.900 tên), T130b chưa có người nhận và hạn. Spec đã thêm FR-010a, giới hạn SC-002, chờ Duy duyệt PR |
-| 20 | Hiển, Dự | **Xác thực lại bằng Google** cho tài khoản chỉ Google (US3 AS6, FR-029, FR-031): 010 chưa kiểm chứng `prompt=login`, `auth_time` với Google thật (010 research, bảng cuối, mục 40; 010 T149b) | Theo kết quả 010 T149b; nếu Google không làm được, 010 và 011 cùng chọn cách khác, ví dụ xác nhận qua link email | **Mở**, chặn phần Google của T074, T084, T089, T094, T102; không chặn tài khoản có mật khẩu |
+| 20 | Hiển, Dự, Duy | **Xác thực lại bằng Google** cho tài khoản chỉ Google (US3 AS6, FR-029, FR-031): 010 chưa kiểm chứng `prompt=login`, `auth_time` với Google thật (010 research, bảng cuối, mục 40; 010 T149b) | **Kết quả T149b (2026-12-03): Google thật không trả `auth_time`.** Chọn cách A: link một lần gửi tới email của tài khoản (010 R7, FR-022b); sửa 011 FR-029, FR-031, US3-6, US4-1, Assumptions, R10, R11, integration, openapi, quickstart Q20, Q21 | **Duy đã duyệt 2026-12-05** (010 T190–T197, 011 T141–T148). Không chặn tài khoản có mật khẩu |
 | 21 | Hiển | **Hộp thoại hết phiên** (010 analyze I11, 2026-11-09): 010 gắn `SessionExpiredDialog` một lần ở `AppLayout`, mở khi `expired`, không chuyển trang; form dài dùng `useUnsavedChangesBlocker()` của 010 | 011 không tự gắn dialog; `DietaryProfilePage`, `EditProfilePage` dùng `useUnsavedChangesBlocker()` thay `useBlocker` tự viết, giữ `beforeunload` | Đã sửa R18, T036, T051, T119 |
 | 19 | Chung | **Ẩm thực ưa thích** khi ẩm thực bị tắt hoặc xóa | **Dòng đã lưu giữ nguyên, không hiện trên form, tự rơi ở lần lưu sau**. Vô hại vì sở thích chỉ để xếp hạng. **Ẩm thực đang có trong hồ sơ không xóa hẳn được** vì FK `RESTRICT`: 100 tắt thay vì xóa, `DietaryCatalogChanges` không thêm hàm | Phần tắt đã chốt. Phần xóa chờ Chung ghi vào 100 |
