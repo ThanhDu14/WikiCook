@@ -2931,3 +2931,56 @@ cập nhật ai log nữa nha. rồi push lên lại
 - `mvn verify` toàn bộ backend qua, đạt ngưỡng JaCoCo. Frontend 941/941 test, eslint 0 lỗi.
 - Test trên Chrome: `/recipes/224` hiện đủ ảnh bìa, 10 nguyên liệu, 5 bước có ảnh, phần đánh giá; `/recipes/999999999` báo "Công thức này không còn tồn tại". Phát hiện bảng "Thêm vào danh sách đi chợ" bị kẹt trong cột nguyên liệu và bị header che, đã sửa CSS rồi kiểm tra lại.
 - Sinh viên cần làm: review PR #119; lỗi lọc "Món chay" (`diet=VEGETARIAN` trả về mọi món) chưa sửa.
+
+---
+
+## Mục 34: Implement 090 Nutrition & Allergen phần P1 (US1–US4) và mở PR (`SCRUM-97`, `SCRUM-98`)
+
+| Mục | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-11-25, 16:03 – 17:21 (code); 2026-12-06 (merge `main`, mở PR) – giờ Việt Nam, UTC+7 |
+| Người thực hiện | Nguyễn Thành Dự |
+| Spec liên quan | 090 – Nutrition & Allergen Analysis: Phase 1–6 (T001–T049), convergence T083, T084, T086; T087 phần route công khai |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.332 (Anthropic), model Claude Opus 5.5 (`claude-opus-5-5`), skill Spec Kit `/speckit-implement`, terminal Ubuntu Linux |
+| Mục đích | Làm phần ưu tiên US1–US4 của SCRUM-97 theo bản phân công Sprint 5; giữ publish không bị chặn khi AI lỗi, tách cảnh báo dị ứng (từ danh mục) khỏi nhãn AI |
+| Nhánh Git | `feature/SCRUM-97-nutrition-analysis` (trước là `feat/090-nutrition-foundation`), commit `ed36d6e` … `74ea7d2` |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `ec9f9f1d-352f-4fb2-9b0c-f68a458d3234` (code), `dec79425-4328-4ebe-a903-3fb618289124` (merge và PR) |
+
+### Prompt đã dùng
+
+```
+gợi ý prompt cho mình làm tiếp 090 nha
+/speckit-implement specs/090-nutrition-analysis
+Phạm vi lượt này: Phase 1 (T001–T004), Phase 2 (T006–T022) và hai task convergence T084, T086. ...
+/speckit-implement specs/090-nutrition-analysis
+Phạm vi lượt này: T083 trước, rồi Phase 3 (US3: T023–T027) và Phase 4 (US2: T028–T036). ...
+/speckit-implement specs/090-nutrition-analysis
+Phạm vi lượt này: Phase 5 (US1: T037–T043), Phase 6 (US4: T044–T049), cùng T087 và T088. ...
+Phần 090 tôi xong chưa
+Có, làm theo scrum áá
+```
+
+### Nội dung do AI tạo
+
+- Backend `com.wikicook.nutrition`: repository `recipe_nutrition`, fingerprint nguyên liệu/khẩu phần, `NutritionValidator` (kiểm tra hợp lý theo R8), `NutritionPromptBuilder` + `prompts/nutrition.v1.txt` (không gửi email, tên tác giả, tiêu đề).
+- Chạy nền sau publish: event `RecipePublishedEvent`/`RecipeRevisionApprovedEvent`/`RecipesImportedEvent`, `NutritionTriggerListener` (AFTER_COMMIT), `NutritionQueue`, `NutritionWorker`, `EstimationService`, `LlmPacer`; timeout/quota chỉ làm dòng `FAILED`, không chặn publish.
+- API công khai `GET /api/v1/recipes/{id}/nutrition` và `/allergens` (cảnh báo dị ứng lấy từ `ingredient_allergens`, `inMyProfile` theo hồ sơ 011).
+- Frontend `features/nutrition`: `NutritionBlock`, `AllergenArea`, `AiDietLabels`, `CalorieValue`, chuỗi tiếng Việt, route dev `/dev/nutrition/:recipeId`.
+- Ngày 2026-12-06: merge `main` mới nhất (conflict `application.yml`: giữ cả `ai.nutrition` và `media`), gắn mã Jira vào spec/plan, mở PR.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Chia phạm vi từng lượt `/speckit-implement` (Phase 1–2, 3–4, 5–6) | Mình viết prompt, AI gợi ý khung | Mỗi lượt dừng lại kiểm tra test rồi mới làm tiếp |
+| Mở PR cho P1 trước, US5–US7 làm sau | Mình quyết | SCRUM-97 ưu tiên US1–US4; giao từng phần theo sprint |
+| T088 (gắn khối vào trang chi tiết) chờ PR #119 | AI đề xuất, mình đồng ý | Trang chi tiết nằm ở PR #119 (SCRUM-101), không gộp hai nhánh |
+| T087 để `[ ]` | AI đề xuất | Route admin `/api/v1/admin/nutrition/**` làm cùng US7 |
+| spec.md giữ **Draft** | Mình quyết | Reviewer duyệt spec, không tự chuyển Approved |
+
+### Cách sinh viên kiểm chứng
+
+- TDD: test viết trước, chạy RED (lỗi biên dịch hoặc 401/404) rồi mới code.
+- 2026-11-25: `mvn -o -pl wikicook-ai,wikicook-app -am verify` BUILD SUCCESS, JaCoCo `nutrition.service` 95% dòng (ngưỡng 70%); frontend 954 test pass, eslint 0 lỗi.
+- 2026-12-06 sau khi merge `main`: frontend 1007/1007 test, lint 0 lỗi, build OK; backend `mvn verify` 911 IT, chỉ `ForgotPasswordTimingIT` (test đo thời gian, ngoài 090) fail một lần, chạy lại riêng 2 lần đều qua.
+- Sinh viên cần làm: Lê Quốc Hưng review PR (SCRUM-97), Công Chung review phần frontend (SCRUM-98); báo Hiển các component mới cho C4.
