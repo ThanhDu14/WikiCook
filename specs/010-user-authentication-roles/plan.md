@@ -189,7 +189,7 @@ src/frontend/
 **Structure Decision**: Web application theo bố cục thật của repo: backend Maven multi-module ở
 `src/backend` (code trong `wikicook-app`, migration trong `wikicook-db`), frontend ở `src/frontend`. Module
 `auth` tự chứa đủ lớp; điểm nối với module khác nằm ở `auth/api` và `common/security`, để các feature
-không phụ thuộc `auth.service`. Không đụng `src/specs/`.
+không phụ thuộc `auth.service`. Khi đổi spec, plan, tasks, research, data-model, quickstart hoặc contracts thì chép lại sang `src/specs/010-user-authentication-roles/` (quy tắc đồng bộ PA5, xem `src/README.md`).
 
 ## Phases (tóm tắt để /speckit-tasks chia việc)
 
