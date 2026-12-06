@@ -8,6 +8,7 @@ import com.wikicook.ai.llm.LlmClient;
 import com.wikicook.ai.quota.AiFeature;
 import com.wikicook.ai.quota.AiOutcome;
 import com.wikicook.ai.quota.AiQuotaService;
+import com.wikicook.ai.quota.AiTrigger;
 import com.wikicook.ai.quota.Reservation;
 import com.wikicook.nutrition.domain.EstimateValues;
 import com.wikicook.nutrition.domain.FailureReason;
@@ -122,6 +123,12 @@ public class EstimationService {
 
     private void fail(NutritionTask task, Reservation reservation, AiOutcome outcome, boolean calledLlm,
                       FailureReason reason) {
+        if (task.trigger() == AiTrigger.ADMIN_RECALC) {
+            // research R10: a failed recalculation keeps the figures on show; the attempt still says why
+            rows.markFailedUnlessAvailable(task.recipeId(), task.fingerprint(), reason);
+            quota.finish(reservation.requestRowId(), outcome, calledLlm, null, reason.name());
+            return;
+        }
         int stored = rows.markFailedIfFingerprint(task.recipeId(), task.fingerprint(), reason);
         quota.finish(reservation.requestRowId(), outcome, calledLlm, null,
                 stored == 0 ? FailureReason.STALE.name() : reason.name());

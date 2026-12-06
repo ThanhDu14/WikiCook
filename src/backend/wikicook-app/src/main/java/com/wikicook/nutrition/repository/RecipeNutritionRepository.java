@@ -87,6 +87,38 @@ public class RecipeNutritionRepository {
                 .addValue("reason", reason.name()));
     }
 
+    /**
+     * A failed recalculation of an administrator keeps figures already on show (research R10): only a row without
+     * them becomes {@code FAILED}.
+     *
+     * @return 1 when the row was marked failed, 0 when it kept its figures or changed meanwhile
+     */
+    public int markFailedUnlessAvailable(long recipeId, String fingerprint, FailureReason reason) {
+        return jdbc.update("""
+                UPDATE recipe_nutrition SET status = 'FAILED', last_error = :reason, updated_at = now()
+                 WHERE recipe_id = :id AND input_fingerprint = :fp AND status <> 'AVAILABLE'
+                """, new MapSqlParameterSource("id", recipeId).addValue("fp", fingerprint)
+                .addValue("reason", reason.name()));
+    }
+
+    /** Hides an estimate everywhere (FR-025); calling it again only updates the reason. @return 0 without a row */
+    public int hide(long recipeId, String reason, long actorId) {
+        return jdbc.update("""
+                UPDATE recipe_nutrition SET is_hidden = true, hidden_reason = :reason, hidden_by = :actor,
+                       updated_at = now()
+                 WHERE recipe_id = :id
+                """, new MapSqlParameterSource("id", recipeId).addValue("reason", reason).addValue("actor", actorId));
+    }
+
+    /** @return 0 without a row */
+    public int unhide(long recipeId) {
+        return jdbc.update("""
+                UPDATE recipe_nutrition SET is_hidden = false, hidden_reason = NULL, hidden_by = NULL,
+                       updated_at = now()
+                 WHERE recipe_id = :id
+                """, new MapSqlParameterSource("id", recipeId));
+    }
+
     /** On start-up: work lost with the previous process is failed, never retried (research R4, FR-006). */
     public int markAllCalculatingInterrupted() {
         return jdbc.update("""

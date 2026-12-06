@@ -83,6 +83,11 @@ public class NutritionQueue {
         active.computeIfPresent(task.recipeId(), (id, count) -> count > 1 ? count - 1 : null);
     }
 
+    /** Whether a task for this exact input is waiting or running (409 {@code ALREADY_QUEUED}). */
+    public boolean contains(long recipeId, String fingerprint) {
+        return inputs.contains(new Key(recipeId, fingerprint));
+    }
+
     /** Waiting or running (FR-023 column "queued"). */
     public boolean isQueued(long recipeId) {
         return active.containsKey(recipeId);
