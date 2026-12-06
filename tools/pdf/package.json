@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "markdown-it": "14.1.0",
+    "mermaid": "11.12.2",
+    "playwright": "1.61.0"
+  },
+  "name": "wikicook-pdf-export",
+  "private": true,
+  "scripts": {
+    "export": "node export.cjs"
+  }
+}

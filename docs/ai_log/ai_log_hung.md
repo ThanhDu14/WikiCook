@@ -1703,6 +1703,35 @@ Tiến hành triển khai SCRUM 87 giúp tôi, đồng thời gợi ý lệnh co
 - Script Python kiểm tra toàn bộ link tương đối (0 link hỏng) và số cột của mọi bảng Markdown (0 bảng lệch cột) trên 7 tài liệu PA4.
 - Đối chiếu phiên bản thư viện trong `src/backend/pom.xml` / `wikicook-app/pom.xml` (`imageio-webp` `3.15.3`, `org.sejda.imageio:webp-imageio`, `caffeine`) và số lượng file Flyway trong `wikicook-db/src/main/resources/db/migration/` (20 files `V001`–`V501`).
 
+
+## Mục 39: Dry run xuất PDF và kiểm tra bố cục (`SCRUM-117`)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ & nền tảng** | OpenAI Codex desktop (Linux), Node.js 22, Markdown-it 14.1.0, Mermaid 11.12.2, Playwright 1.61.0 / Chromium 156; PyMuPDF 1.26.6, Pillow 13.0.0 |
+| **Ngày thực hiện** | 03/12/2026 (UTC+7) |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ liên quan** | `SCRUM-117`: phần dry run trước 05/12; Nguyễn Thành Dự phụ trách xuất/đóng gói cuối, Mai Văn Hiển review |
+| **Nhánh Git** | `docs/SCRUM-117-pdf-dry-run` |
+| **Minh chứng** | `tools/pdf/`, `docs/management/reports/sprint-05/scrum-117-pdf-dry-run.md`; PDF, manifest và inspection JSON cục bộ trong `output/pdf/` |
+
+### Prompt đã sử dụng
+
+“Tiến hành dry run xuất PDF cho architecture.md và use-case-specification.md theo SCRUM-117, kiểm tra Mermaid, bảng rộng và ngắt trang.”
+
+### Nội dung do AI sinh và kiểm chứng bằng công cụ
+
+- Đọc phạm vi SCRUM-117 trên Jira; tạo công cụ xuất PDF bằng thư viện cục bộ, khóa phiên bản phụ thuộc và hướng dẫn chạy lại. Giữ nguyên nội dung hai Markdown nguồn trên baseline `da8ed04`.
+- Chuyển bảng từ sáu cột sang A4 ngang; lặp header, giữ tiêu đề với bảng; dành trang A3/A2 ngang cho Mermaid. Sửa lỗi phân mảnh hai sơ đồ lớn và trang chỉ có đường phân cách quan sát ở các bản thử.
+- Xuất Architecture 48 trang và Use-Case Specification 397 trang; render thành công 5/5 Mermaid và tải đủ 181/181 lượt ảnh. Kiểm tự động không có tràn ngang hoặc chữ ra ngoài trang, không có ứng viên trang trắng theo tiêu chí đã ghi trong báo cáo.
+- Dựng ảnh toàn bộ 445 trang, xem 16 contact sheets và phóng to sơ đồ/bảng mẫu. Ghi nhận nhãn đường nối C4 còn chật tại một số giao điểm, cần Hiển review; không coi kết quả tự động là xác nhận chất lượng tuyệt đối.
+
+### Phần sinh viên cần tự kiểm tra / nghiệm thu tiếp
+
+- Hưng đọc lại hai PDF và báo cáo trước khi bàn giao; chưa ghi nhận người dùng đã duyệt trong phiên này.
+- Hiển review bố cục, nhãn đường nối và việc dùng khổ A4/A3/A2; chưa có review độc lập.
+- Dự chạy lại trên máy khác và RC đã chốt, xuất toàn bộ tài liệu, Git log và gói ZIP theo SCRUM-117. Chưa đánh dấu hoàn tất tác vụ phát hành hoặc QA gói cuối.
+
 ## PA5 session — SCRUM-92 repository reconciliation (2026-12-03)
 
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -1773,3 +1802,12 @@ Additional confirmation: Hưng reports that work was continuing according to pla
 Final contract clarification in this session: Hưng explicitly confirmed that the 03/12 meeting agreed all three proposed principles: active signed-in users may create/save 060 drafts while submission requires verified email; 080 covers save/unsave and private collection management, with Hiển completing the contract before dependent integrations; 090 processing runs after publication commits and AI failure/quota exhaustion must not fail publication. Codex added decisions S5-SU1-D03–D05 and aligned the agenda outcome, action and provenance text. PENDING/PENDING_REVIEW naming remains awaiting confirmation. Agreement is not presented as completed implementation, tests or a passed full Contract Freeze gate.
 
 Status naming resolved: Hưng explicitly selected PENDING and recalled that the 03/12 meeting had already agreed on it. On 04/12 Codex recorded that participant confirmation as decision S5-SU1-D06, retained the original Planning wording with a superseding note, and aligned the external PA5 assignment and SCRUM-93 Jira description. PENDING_REVIEW is superseded planning terminology, not a second technical state. This does not claim completion of the whole Contract Freeze gate or integration acceptance.
+
+
+## PA5 session — SCRUM-117 merge conflict resolution (2026-12-05)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Mai Văn Hiển (MaiHien3507), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+- Request: resolve PR #126 conflicts with current main and push the existing branch.
+- Codex merged main at bfd930f, preserving both AI-log histories and both ignore-rule sets: generated PDF/inspection output and integration-test Cooksnap uploads.
+- Verification: re-exported both default documents using installed Chromium via CHROMIUM_EXECUTABLE_PATH. Architecture rendered all 5 Mermaid blocks and 22 tables; Use-Case Specification loaded all 181 image references and 24 tables. Browser overflow findings are empty. Re-ran check_layout.py across 48 + 397 pages: no near-empty candidates or extracted text outside page bounds. Spot-inspected refreshed contact sheets for diagrams/tables/page boundaries; no new layout change observed. Source fingerprints match the original dry run. Existing C4 label-crowding observations and final RC/reviewer gates remain open.
+- Initial launch without an executable override failed because the pinned Playwright browser was unavailable. Reusing installed Chromium succeeded; no dependency or exporter change was needed. Generated outputs and temporary inspection files remain ignored.
