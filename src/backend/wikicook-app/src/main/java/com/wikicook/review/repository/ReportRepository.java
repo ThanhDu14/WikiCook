@@ -14,5 +14,8 @@ public interface ReportRepository extends JpaRepository<Report, Long> {
     boolean existsByReviewIdAndReporterId(Long reviewId, Long reporterId);
 
     boolean existsByCooksnapIdAndReporterId(Long cooksnapId, Long reporterId);
-}
 
+    boolean existsByRecipeIdAndReporterId(Long recipeId, Long reporterId);
+
+    boolean existsByReportedUserIdAndReporterId(Long reportedUserId, Long reporterId);
+}

@@ -8,7 +8,19 @@ import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { RegisterPage } from '@/features/auth/pages/RegisterPage';
 import { ResetPasswordPage } from '@/features/auth/pages/ResetPasswordPage';
 import { VerifyEmailPage } from '@/features/auth/pages/VerifyEmailPage';
-import { RedirectIfAuthenticated, RequireAuth } from '@/features/auth/guards';
+import { RedirectIfAuthenticated, RequireAuth, RequireRole } from '@/features/auth/guards';
+import { AdminLayout } from '@/features/admin/components/AdminLayout';
+import { AdminAuditLogsPage } from '@/features/admin/pages/AdminAuditLogsPage';
+import { AdminDashboardPage } from '@/features/admin/pages/AdminDashboardPage';
+import { AdminFeaturedPage } from '@/features/admin/pages/AdminFeaturedPage';
+import { AdminNutritionSlotPage } from '@/features/admin/pages/AdminNutritionSlotPage';
+import { AdminTaxonomyPage } from '@/features/admin/pages/AdminTaxonomyPage';
+import { AdminUsersPage } from '@/features/admin/pages/AdminUsersPage';
+import { IngredientProposalsPage } from '@/features/admin/pages/IngredientProposalsPage';
+import { ModerationDetailPage } from '@/features/admin/pages/ModerationDetailPage';
+import { ModerationQueuePage } from '@/features/admin/pages/ModerationQueuePage';
+import { ReportDetailPage } from '@/features/admin/pages/ReportDetailPage';
+import { ReportsQueuePage } from '@/features/admin/pages/ReportsQueuePage';
 import { MealPlannerPage } from '@/features/meal-planner/pages/MealPlannerPage';
 import { HomePage } from '@/features/search/pages/HomePage';
 import { SearchResultsPage } from '@/features/search/pages/SearchResultsPage';
@@ -43,6 +55,35 @@ export const routes: RouteObject[] = [
   {
     path: 'cooking/:recipeId',
     element: <CookingPage />,
+  },
+  // Admin Dashboard & Content Moderation (spec 100): RequireRole defense-in-depth at both /admin and Admin-only sections.
+  {
+    path: 'admin',
+    element: <RequireRole minRole="MODERATOR" />,
+    children: [
+      {
+        element: <AdminLayout />,
+        children: [
+          { index: true, element: <AdminDashboardPage /> },
+          { path: 'moderation', element: <ModerationQueuePage /> },
+          { path: 'moderation/:id', element: <ModerationDetailPage /> },
+          { path: 'reports', element: <ReportsQueuePage /> },
+          { path: 'reports/:id', element: <ReportDetailPage /> },
+          { path: 'ingredient-proposals', element: <IngredientProposalsPage /> },
+          { path: 'users', element: <AdminUsersPage /> },
+          {
+            element: <RequireRole minRole="ADMINISTRATOR" />,
+            children: [
+              { path: 'taxonomy', element: <AdminTaxonomyPage /> },
+              { path: 'featured', element: <AdminFeaturedPage /> },
+              { path: 'nutrition', element: <AdminNutritionSlotPage /> },
+              { path: 'audit-logs', element: <AdminAuditLogsPage /> },
+              { path: 'audit', element: <Navigate to="/admin/audit-logs" replace /> },
+            ],
+          },
+        ],
+      },
+    ],
   },
   // Sign-in screens (spec 010): outside the app shell, with their own two-column layout. A signed-in user is sent on.
   {

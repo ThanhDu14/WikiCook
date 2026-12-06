@@ -1,11 +1,14 @@
 import { useDraftPrivacy } from '@/features/recipe-editor/useDraftPrivacy';
 import type { ReactNode } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
+import { strings as adminStrings } from '@/features/admin/strings.vi';
 import { AccountMenu } from '@/features/auth/components/AccountMenu';
 import { EmailVerificationBanner } from '@/features/auth/components/EmailVerificationBanner';
 import { SessionExpiredDialog } from '@/features/auth/components/SessionExpiredDialog';
+import { hasRole } from '@/features/auth/lib/roles';
 import { strings as authStrings } from '@/features/auth/strings.vi';
 import { useAuth } from '@/features/auth/useAuth';
+import { Icon as UiIcon } from '@/shared/ui/Icon';
 import { HealthBadge } from './HealthBadge';
 import { BagIcon, BellIcon, BookmarkIcon, CalendarIcon, CompassIcon, PenIcon, SearchIcon, UserIcon } from './navIcons';
 
@@ -43,6 +46,8 @@ function Logo({ small }: { small?: boolean }) {
 
 /** Desktop header of W-MP01: logo, main links, search, "Viết công thức", notifications and account. */
 function Header() {
+  const { account } = useAuth();
+  const canAccessAdmin = hasRole(account, 'MODERATOR');
   return (
     <header className="wx-nav">
       <div className="wx-wrap wx-nav__in">
@@ -61,6 +66,12 @@ function Header() {
               </span>
             ),
           )}
+          {canAccessAdmin ? (
+            <NavLink to="/admin" className="wk-navlink">
+              <UiIcon name="shield" />
+              {adminStrings.navEntry}
+            </NavLink>
+          ) : null}
         </nav>
         <div className="wk-search wx-nav__search max-[900px]:!hidden">
           <SearchIcon />

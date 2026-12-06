@@ -225,4 +225,29 @@ class AuditLogIT extends AbstractPostgresIT {
                 .doesNotContain("householdSize").doesNotContain("Test MEMBER");
         assertThat(all).contains("emailHash");
     }
+
+    @Test
+    @DisplayName("T074: filters by actorId and targetType while keeping AuditLogDto 100% free of displayName")
+    void filtersByActorIdAndTargetTypeWithoutExposingPii() throws Exception {
+        long recipeTarget = newTargetId();
+        long otherActor = support.createUser(Role.MODERATOR, AccountStatus.ACTIVE, true);
+        Instant now = Instant.now().truncatedTo(ChronoUnit.SECONDS);
+
+        jdbc.update("""
+                INSERT INTO audit_logs (actor_id, action, target_type, target_id, details, created_at)
+                VALUES (?, 'RECIPE_APPROVED', 'RECIPE', ?, '{"beforeStatus":"PENDING","afterStatus":"PUBLISHED"}'::jsonb, ?)
+                """, otherActor, recipeTarget, Timestamp.from(now));
+        insert("ROLE_CHANGED", admin.userId(), recipeTarget, "{\"from\":\"MEMBER\",\"to\":\"CONTRIBUTOR\"}", now);
+
+        JsonNode byActorAndType = page("actorId=" + otherActor + "&targetType=RECIPE&targetId=" + recipeTarget);
+        assertThat(byActorAndType.get("content")).hasSize(1);
+        JsonNode row = byActorAndType.get("content").get(0);
+        assertThat(row.get("actorId").asLong()).isEqualTo(otherActor);
+        assertThat(row.get("action").asText()).isEqualTo("RECIPE_APPROVED");
+        assertThat(row.get("targetType").asText()).isEqualTo("RECIPE");
+        assertThat(row.has("actorDisplayName")).isFalse();
+        assertThat(byActorAndType.toString()).doesNotContain("displayName").doesNotContain("Test MODERATOR");
+
+        assertThat(list(admin, "targetType=" + "X".repeat(31)).getStatus()).isEqualTo(400);
+    }
 }
