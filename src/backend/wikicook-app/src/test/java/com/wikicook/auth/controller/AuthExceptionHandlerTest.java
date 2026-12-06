@@ -235,4 +235,19 @@ class AuthExceptionHandlerTest {
                 .andExpect(jsonPath("$.detail").value("The request is not valid"))
                 .andExpect(jsonPath("$.errors").doesNotExist());
     }
+
+    @Test
+    @DisplayName("T012: AuthException thrown from a non-auth controller is rendered as RFC 7807 ProblemDetail by SecurityExceptionAdvice")
+    void authExceptionFromAForeignModuleRendersProblemDetailAndRetryAfter() throws Exception {
+        mvc.perform(get("/api/v1/foreign/auth-error"))
+                .andExpect(status().isForbidden())
+                .andExpect(content().contentTypeCompatibleWith("application/problem+json"))
+                .andExpect(jsonPath("$.code").value("SUSPENSION_LIMIT_EXCEEDED"));
+
+        mvc.perform(get("/api/v1/foreign/auth-rate-limited"))
+                .andExpect(status().isTooManyRequests())
+                .andExpect(header().string("Retry-After", "120"))
+                .andExpect(jsonPath("$.code").value("EMAIL_RATE_LIMITED"))
+                .andExpect(jsonPath("$.retryAfterSeconds").value(120));
+    }
 }
