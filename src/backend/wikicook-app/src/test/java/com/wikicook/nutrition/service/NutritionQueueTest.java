@@ -34,6 +34,22 @@ class NutritionQueueTest {
     class Queue {
 
         @Test
+        void aSecondTaskForTheSameInputIsDroppedUntilTheFirstIsDone() throws InterruptedException { // T054
+            NutritionQueue queue = new NutritionQueue(10);
+            assertThat(queue.offer(task(1, AiTrigger.APPROVAL))).isTrue();
+            assertThat(queue.offer(task(1, AiTrigger.ADMIN_RECALC))).isTrue();
+            assertThat(queue.size()).isEqualTo(1);
+
+            NutritionTask running = queue.take();
+            assertThat(queue.offer(task(1, AiTrigger.REVISION))).isTrue();
+            assertThat(queue.size()).isZero();
+
+            queue.done(running);
+            assertThat(queue.offer(task(1, AiTrigger.REVISION))).isTrue();
+            assertThat(queue.size()).isEqualTo(1);
+        }
+
+        @Test
         void publishedRecipesGoBeforeImportsAndEqualOnesStayInOrder() throws InterruptedException {
             NutritionQueue queue = new NutritionQueue(10);
             queue.offer(task(1, AiTrigger.IMPORT));
