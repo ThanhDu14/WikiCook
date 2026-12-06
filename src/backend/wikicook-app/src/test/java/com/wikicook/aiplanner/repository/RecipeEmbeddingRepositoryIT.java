@@ -113,4 +113,18 @@ class RecipeEmbeddingRepositoryIT extends AbstractPostgresIT {
 
         assertThat(repository.findPublishedWithoutEmbedding(10)).containsExactly(missing);
     }
+
+    @Test
+    void findsSinglePublishedRecipeByIdAndIgnoresNonPublished() {
+        long pho = recipes.publishedRecipe("Phở bò tái", "Bánh phở", "Thịt bò");
+        long draft = recipes.recipe("Bản nháp", "DRAFT");
+
+        var found = repository.findPublishedById(pho);
+        assertThat(found).isPresent();
+        assertThat(found.get().source().title()).isEqualTo("Phở bò tái");
+        assertThat(found.get().source().ingredients()).containsExactly("Bánh phở", "Thịt bò");
+
+        assertThat(repository.findPublishedById(draft)).isEmpty();
+        assertThat(repository.findPublishedById(999_999_999L)).isEmpty();
+    }
 }

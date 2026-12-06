@@ -31,12 +31,14 @@ public class AuditLogController {
     @GetMapping
     @AdministratorOnly
     public AuditLogDto.Page list(
+            @RequestParam(required = false) Long actorId,
             @RequestParam(required = false) @Size(max = 50) String action,
+            @RequestParam(required = false) @Size(max = 30) String targetType,
             @RequestParam(required = false) Long targetId,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant from,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant to,
             @RequestParam(defaultValue = "0") @Min(0) int page,
             @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
-        return audit.search(new Filter(action, targetId, from, to), page, size);
+        return audit.search(new Filter(actorId, action, targetType, targetId, from, to), page, size);
     }
 }

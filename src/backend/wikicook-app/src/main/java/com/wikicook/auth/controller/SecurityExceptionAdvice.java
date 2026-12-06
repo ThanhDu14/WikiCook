@@ -45,6 +45,15 @@ public class SecurityExceptionAdvice {
         return ResponseEntity.status(problem.code().status()).body(problem.problem());
     }
 
+    @ExceptionHandler(AuthException.class)
+    ResponseEntity<ProblemDetail> handleAuth(AuthException exception) {
+        ResponseEntity.BodyBuilder response = ResponseEntity.status(exception.code().status());
+        if (exception.retryAfterSeconds() != null) {
+            response.header("Retry-After", exception.retryAfterSeconds().toString());
+        }
+        return response.body(exception.problem());
+    }
+
     private static boolean requiresVerifiedEmail(HandlerMethod handler) {
         return handler != null
                 && (AnnotatedElementUtils.hasAnnotation(handler.getMethod(), VerifiedEmailRequired.class)

@@ -57,7 +57,11 @@ public class AuditService implements AuditWriter {
     }
 
     /** Filter of {@link #search}; every field is optional. */
-    public record Filter(String action, Long targetId, Instant from, Instant to) {
+    public record Filter(Long actorId, String action, String targetType, Long targetId, Instant from, Instant to) {
+
+        public Filter(String action, Long targetId, Instant from, Instant to) {
+            this(null, action, null, targetId, from, to);
+        }
     }
 
     /** One page of entries, newest first; reads one row more than asked to know whether another page follows. */
@@ -66,9 +70,17 @@ public class AuditService implements AuditWriter {
         StringBuilder sql = new StringBuilder("SELECT id, actor_id, action, target_type, target_id, "
                 + "details::text AS details, host(ip_address) AS ip, created_at FROM audit_logs WHERE true");
         List<Object> args = new ArrayList<>();
+        if (filter.actorId() != null) {
+            sql.append(" AND actor_id = ?");
+            args.add(filter.actorId());
+        }
         if (filter.action() != null && !filter.action().isBlank()) {
             sql.append(" AND action = ?");
             args.add(filter.action());
+        }
+        if (filter.targetType() != null && !filter.targetType().isBlank()) {
+            sql.append(" AND target_type = ?");
+            args.add(filter.targetType());
         }
         if (filter.targetId() != null) {
             sql.append(" AND target_id = ?");
