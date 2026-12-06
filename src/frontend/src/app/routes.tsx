@@ -33,6 +33,8 @@ import { DeleteAccountPage } from '@/features/profile/pages/DeleteAccountPage';
 import { EditProfilePage } from '@/features/profile/pages/EditProfilePage';
 import { GoodbyePage } from '@/features/profile/pages/GoodbyePage';
 import { MyAccountPage } from '@/features/profile/pages/MyAccountPage';
+import { RecipeWizardPage } from '@/features/recipe-editor/RecipeWizardPage';
+import { MyRecipesPage } from '@/features/recipe-editor/MyRecipesPage';
 import { SecurityPage } from '@/features/profile/pages/SecurityPage';
 import { RecipeReviewsPage } from '@/features/reviews/RecipeReviewsPage';
 import { PublicProfilePage } from '@/features/profile/pages/PublicProfilePage';
@@ -118,6 +120,9 @@ export const routes: RouteObject[] = [
           { path: 'profile', element: <MyAccountPage /> },
           { path: 'profile/edit', element: <EditProfilePage /> },
           { path: 'profile/dietary', element: <DietaryProfilePage /> },
+          { path: 'me/recipes', element: <MyRecipesPage /> },
+          { path: 'recipes/new', element: <RecipeWizardPage /> },
+          { path: 'recipes/:id/edit', element: <RecipeWizardPage /> },
           { path: 'profile/security', element: <SecurityPage /> },
           { path: 'profile/delete', element: <DeleteAccountPage /> },
         ],
