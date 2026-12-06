@@ -4,7 +4,7 @@
 
 **Created**: 2026-10-16
 
-**Status**: Draft (Ready for Review)
+**Status**: Partially implemented on main (US1/US2 baseline in PRs #52/#59/#63; remaining capabilities and PA5 integration tracked in tasks.md, reconciled 2026-12-03 under SCRUM-92)
 
 **Input**: User description: "040-shopping-list: Automated Smart Shopping List & Ingredient Aggregation (Danh sách mua sắm thông minh và Gộp nguyên liệu tự động) của dự án WikiCook theo đúng spec-template.md. Yêu cầu tiếng Anh học thuật, giữ nguyên cấu trúc template, đưa clarifications Q1-Q8 vào spec, hỗ trợ nguồn công thức lẻ và meal plan tuần, phân nhóm quầy siêu thị, checklist tương tác, offline sync trong siêu thị, và xuất bản chia sẻ."
 

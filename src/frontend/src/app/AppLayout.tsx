@@ -1,10 +1,14 @@
+import { useDraftPrivacy } from '@/features/recipe-editor/useDraftPrivacy';
 import type { ReactNode } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
+import { strings as adminStrings } from '@/features/admin/strings.vi';
 import { AccountMenu } from '@/features/auth/components/AccountMenu';
 import { EmailVerificationBanner } from '@/features/auth/components/EmailVerificationBanner';
 import { SessionExpiredDialog } from '@/features/auth/components/SessionExpiredDialog';
+import { hasRole } from '@/features/auth/lib/roles';
 import { strings as authStrings } from '@/features/auth/strings.vi';
 import { useAuth } from '@/features/auth/useAuth';
+import { Icon as UiIcon } from '@/shared/ui/Icon';
 import { HealthBadge } from './HealthBadge';
 import { BagIcon, BellIcon, BookmarkIcon, CalendarIcon, CompassIcon, PenIcon, SearchIcon, UserIcon } from './navIcons';
 
@@ -42,6 +46,8 @@ function Logo({ small }: { small?: boolean }) {
 
 /** Desktop header of W-MP01: logo, main links, search, "Viết công thức", notifications and account. */
 function Header() {
+  const { account } = useAuth();
+  const canAccessAdmin = hasRole(account, 'MODERATOR');
   return (
     <header className="wx-nav">
       <div className="wx-wrap wx-nav__in">
@@ -60,16 +66,22 @@ function Header() {
               </span>
             ),
           )}
+          {canAccessAdmin ? (
+            <NavLink to="/admin" className="wk-navlink">
+              <UiIcon name="shield" />
+              {adminStrings.navEntry}
+            </NavLink>
+          ) : null}
         </nav>
         <div className="wk-search wx-nav__search max-[900px]:!hidden">
           <SearchIcon />
           <input className="wk-input" placeholder="Tìm món, nguyên liệu…" aria-label="Tìm kiếm" title={SOON} disabled />
         </div>
         <div className="wx-nav__end ml-auto min-[901px]:ml-0">
-          <span className="wk-btn wk-btn--secondary wk-btn--sm cursor-default max-[900px]:!hidden" aria-disabled="true" title={SOON}>
+          <NavLink to="/recipes/new" className="wk-btn wk-btn--secondary wk-btn--sm max-[900px]:!hidden">
             <PenIcon />
             Viết công thức
-          </span>
+          </NavLink>
           <button className="wk-icon-btn wk-icon-btn--plain" type="button" aria-label="Thông báo" title={SOON} disabled>
             <BellIcon />
           </button>
@@ -130,6 +142,7 @@ function BottomNav() {
 }
 
 export function AppLayout() {
+  useDraftPrivacy();
   return (
     <div className="wx-page min-h-screen">
       <a href="#main-content" className="wk-skip-link">

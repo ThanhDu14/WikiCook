@@ -28,8 +28,9 @@ spring:
   mvc:
     problemdetails:
       enabled: true
-  # Avatar upload (spec 011 R7): 5 MB file, 6 MB request; resolve-lazily so the size error is raised after the handler
-  # is chosen and the advice of com.wikicook.profile can answer it with AVATAR_TOO_LARGE.
+  # Uploads: avatars (spec 011 R7) and recipe covers (060 FR-014) are at most 5 MB; the request may carry a little more.
+  # resolve-lazily: the size error is raised inside the handler, so each module's advice answers it
+  # (AVATAR_TOO_LARGE, FILE_TOO_LARGE).
   servlet:
     multipart:
       max-file-size: 5MB
@@ -40,11 +41,12 @@ spring:
     deserialization:
       accept-float-as-int: false
 
-# Correct client IP behind nginx (sign-in throttle, audit ip_address)
+# Correct client IP behind nginx (sign-in throttle, audit ip_address).
+# Read the rest of a refused upload (up to 10 MB) so the client gets the 413 instead of a reset connection.
 server:
   forward-headers-strategy: native
   tomcat:
-    max-swallow-size: 6MB
+    max-swallow-size: 10MB
 
 management:
   endpoints:
@@ -75,6 +77,9 @@ wikicook:
       total: ${WIKICOOK_AI_DAILY_CAP_TOTAL:100}
       meal-planner-share: 0.7
       nutrition-share: 0.3
+  # Uploaded recipe images (060 research R7); docker-compose mounts the "media" volume here.
+  media:
+    dir: ${WIKICOOK_MEDIA_DIR:${java.io.tmpdir}/wikicook-media}
   # Spec 010 (com.wikicook.auth). Secrets come only from the environment.
   # No spring.security.oauth2.client.registration here: Spring Boot rejects an empty client-id at startup,
   # so the Google registration is built in code when the id is set. No issuer-uri either (research R7, NFR-005).

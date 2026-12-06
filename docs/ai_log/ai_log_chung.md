@@ -18,6 +18,10 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 12 | 2026-11-05 – 2026-11-06 | Thanh tra 5 file nhật ký AI toàn nhóm và chốt Báo cáo Tuân thủ Section 4 (`SCRUM-63`) | `docs/ai_log/`, `sprint-03-report.md` Section 4 |
 | 13 | 2026-11-16 | Thiết lập rào chắn kiến trúc, chỉ đạo TDD và hiện thực mã nguồn Backend Feature 070 (`SCRUM-77`) | `src/backend/`, `specs/070-review-cooksnap/` |
 | 14 | 2026-11-16 – 2026-11-18 | Chỉ huy gỡ lỗi CI Integration Test, xử lý xung đột Spring Security filter chain và thẩm định conflict PR #98 (`SCRUM-77`, `SCRUM-78`) | `src/backend/`, `src/frontend/`, PR #93, PR #98 |
+| 15 | 2026-11-20 – 2026-11-21 | Thẩm định kiểm thử toàn hệ thống (mvn verify), chuẩn hóa JaCoCo, hoàn tất báo cáo và sản xuất video demo YouTube (`SCRUM-79`) | `docs/test/scrum-79-spec-kit-test-report.md`, `README.md`, PR #108 |
+| 16 | 2026-11-20 – 2026-11-25 | Kiểm toán đối chiếu Use-Case Spec v2.1/v2.1.1 (`SCRUM-71`), chuẩn hóa quan hệ UC-100-02, thanh tra AI Log toàn đội (`SCRUM-85`) và kiểm toán chất lượng bàn giao PA4 (`SCRUM-86`) | `docs/requirements/use-case-specification.md`, `docs/ai_log/`, `sprint-04-report.md` (PR #109, PR #116, PR #117) |
+| 17 | 2026-11-28 – 2026-11-29 | Thiết lập hồ sơ Spec Kit hoàn chỉnh cho Feature `100-admin-moderation`, đối soát hợp đồng liên module và bảo toàn bất biến `010 NFR-009` (`AuditLogIT`) | `specs/100-admin-moderation/`, `src/specs/100-admin-moderation/` |
+| 18 | 2026-11-29 | Hiện thực TDD Full-stack Feature `100-admin-moderation` (`V503`, Backend `US1`–`US6` + `AD11`, Frontend `AD01`–`AD11`), gỡ lỗi CI/Vitest/ESLint React Compiler và cập nhật kiến trúc C4 | `src/backend/`, `src/frontend/src/features/admin/`, `docs/analysis-and-design/architecture.md` |
 
 ---
 
@@ -774,3 +778,266 @@ Quá trình đưa mã nguồn lên nhánh `main` gặp phải các bài toán h�
   - PR #93 (Backend SCRUM-77) và PR #98 (Frontend SCRUM-78) đã merge an toàn vào nhánh `main`.
 - **Vai trò con người (Human-in-the-Loop):** Khẳng định sinh viên nắm quyền chủ động 100%, trực tiếp đưa ra các quyết định kiến trúc cốt lõi, bắt lỗi công cụ AI, bảo vệ nghiêm ngặt tính toàn vẹn của mã nguồn và hoàn thành đúng hạn các cam kết của Sprint 04.
 
+---
+
+## Mục 15: Thẩm định kiểm thử toàn hệ thống (mvn verify), chuẩn hóa JaCoCo, hoàn tất báo cáo và sản xuất video demo YouTube (`SCRUM-79`)
+
+### 15.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 15** \| **Ngày thực hiện:** 2026-11-20 – 2026-11-21 (14:00 ngày 20/11 – 22:30 ngày 21/11) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead, Compliance Auditor & Member E |
+| **Nhiệm vụ / Task Jira** | `SCRUM-79` — Verify Spec Kit Tests & Record YouTube Video Demo |
+| **Tài liệu liên quan** | `docs/test/scrum-79-spec-kit-test-report.md`, `README.md`, `src/backend/wikicook-app/pom.xml`, `jacoco.csv`, storyboard 7 phân cảnh, YouTube video: `https://www.youtube.com/watch?v=PS3sbgVm_jI` |
+| **Công cụ AI & Model** | Google Antigravity (Gemini 2.5 Pro / Flash), Windows Shell / Git CLI |
+| **Mục đích làm việc** | Chỉ đạo công cụ AI cấu trúc và hoàn thiện báo cáo kiểm thử hệ thống Part E (`scrum-79-spec-kit-test-report.md`), tổng hợp dữ liệu JaCoCo và kết quả đo kiểm `mvn verify` thực tế từ PM Hưng (ngày 21/11), chỉnh sửa các sai lệch trong kịch bản storyboard, đồng bộ tài liệu `README.md` và sản xuất video minh chứng End-to-End đăng tải lên YouTube. |
+| **Nhánh Git** | `docs/SCRUM-79-verification-demo` (PR #108) |
+| **Minh chứng (Evidence)** | Commits `e7fd8ae`, `2fc6943`, `49915b6`, `2325bbc`, `21a4000`; PR #108 được Mai Văn Hiển (`@MaiHien3507`) duyệt (Approve) và merge (`64b23bf`); video YouTube 1080p có thuyết minh tại `https://www.youtube.com/watch?v=PS3sbgVm_jI`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity.** *Gemini 2.5 Pro / Flash, Google DeepMind*, truy cập các ngày 20/11 đến 21/11/2026; prompt: yêu cầu cấu trúc báo cáo kiểm thử 5 phần theo chuẩn RUP, trích xuất dữ liệu độ phủ JaCoCo theo số dòng thực tế, phát hiện và sửa các điểm sai lệch trong storyboard API (endpoint xác thực email, trường `household_size` trong DB), đối soát kết quả `mvn verify` (1.410 tests tổng gồm unit + integration, trong đó `mvn test` tại `wikicook-app` đạt 654 unit tests) đo kiểm ngày 21/11, và tích hợp link video demo YouTube vào `README.md`; AI tổng hợp số liệu và sinh nội dung báo cáo; sinh viên trực tiếp phát hiện và loại bỏ số liệu ước lượng mơ hồ ("about 97%"), sửa lại đường dẫn endpoint, kiểm chứng 7 phân cảnh demo, biên tập lồng tiếng video thực tế và ký duyệt biên bản kiểm thử.
+
+---
+
+### 15.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (Thiết lập cấu trúc báo cáo kiểm thử Part E & Kịch bản Storyboard 7 phân cảnh):
+"Tôi là Chung (@itzchugnn), QA Lead của WikiCook. Để phục vụ đánh giá nghiệm thu Part E (30 điểm) cho hai nhóm tính năng F-01 (010+011) và F-07 (070), hãy khởi tạo cấu trúc báo cáo docs/test/scrum-79-spec-kit-test-report.md. Báo cáo phải bao gồm:
+1. Tổng quan phạm vi nghiệm thu đối chiếu với Spec Kit và OpenAPI contracts.
+2. Ma trận kết quả kiểm thử tự động (Unit Test, Integration Test, Testcontainers, Vitest, MSW).
+3. Phân tích độ phủ mã nguồn JaCoCo chi tiết cho 3 service cốt lõi: auth.service, profile.service, và review.service.
+4. Kịch bản Storyboard chi tiết từng bước cho video demo (7 phân cảnh, 4 phút 30 giây) từ Đăng ký, Xác thực email, Đăng nhập, Hồ sơ ăn uống & Dị ứng đến Viết review, Upload Cooksnap bóc tách EXIF/GPS, Lightbox, Sửa và Xóa đánh giá.
+5. Biên bản ký duyệt nghiệm thu chất lượng (Quality Gate Sign-off).
+Yêu cầu: Không dùng số liệu giả lập vô căn cứ; mọi API endpoint và thuộc tính DB phải đối chiếu chính xác với mã nguồn trên nhánh main."
+
+Prompt 2 (Phản hồi review của PM: Hiệu chỉnh số liệu JaCoCo thực tế, chuẩn hóa endpoint xác thực và thuộc tính DB):
+"PM Lê Quốc Hưng vừa hoàn thành review PR #108 và yêu cầu hiệu chỉnh 5 điểm kỹ thuật sau:
+1. Số liệu kiểm thử: Ghi nhận rõ số liệu mvn verify chạy ngày 21/11 đạt tổng 1.410 tests (BUILD SUCCESS, 2 skipped: wikicook-app gồm 654 unit + 669 integration; wikicook-ai gồm 60 unit + 27 integration) trên main và 654 unit tests khi chạy mvn test trực tiếp, cùng 918 component tests Frontend (120 files).
+2. Độ phủ JaCoCo: Tuyệt đối không dùng ước lượng 'about 97%' hay 'about 93%'. Bắt buộc đưa ra số dòng chính xác (covered/total lines) đo kiểm trên main: auth.service đạt 852/871 dòng (97.82%), profile.service đạt 353/379 dòng (93.14%), review.service đạt 358/464 dòng (77.16%).
+3. Sửa Storyboard: Endpoint xác thực email phải là 'POST /api/v1/auth/verification/confirm' (không dùng confirm-email); trường quy mô hộ gia đình trong bảng users là 'household_size' dạng INTEGER (không phải servings).
+4. Đồng bộ README.md: Bổ sung liên kết video YouTube demo 'https://www.youtube.com/watch?v=PS3sbgVm_jI' và tiêu đề chuẩn 'WikiCook - Part E System Verification & End-to-End Demo - Group 05' vào Section 4 của README.md.
+5. Cập nhật dòng ký duyệt của PM: 'watched the demo video and approved on 21/11/2026'.
+Hãy áp dụng toàn bộ các chỉnh sửa trên vào scrum-79-spec-kit-test-report.md và README.md."
+```
+
+---
+
+### 15.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- Bộ khung tài liệu `docs/test/scrum-79-spec-kit-test-report.md` gồm 5 phần chi tiết, bảng ma trận ánh xạ 7 phân cảnh storyboard với mã nguồn API và giao diện React.
+- Bảng thống kê độ phủ kiểm thử JaCoCo và bảng tổng hợp kết quả chạy test multi-module Maven.
+- Đoạn Markdown nhúng liên kết và metadata của video demo YouTube trong `README.md`.
+
+---
+
+### 15.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+
+#### Bảng quyết định kỹ thuật của sinh viên (Sử dụng / Hiệu chỉnh / Bác bỏ)
+
+| Thành phần tài liệu & Dữ liệu | Quyết định của sinh viên | Phân tích lý do kỹ thuật & Can thiệp chuyên môn |
+|---|---|---|
+| **Dữ liệu độ phủ mã nguồn JaCoCo** | **Bác bỏ** việc dùng ước lượng phần trăm xấp xỉ; **Bắt buộc** lấy số dòng thực tế | AI ban đầu đưa ra nhận xét chung chung như "khoảng 97%" hay "khoảng 93%". Trong thẩm định QA, việc ước lượng làm mất đi tính tin cậy học thuật. Sinh viên đối chiếu kết quả đo kiểm JaCoCo trên `main`, đưa vào tỷ lệ chính xác từng dòng: `auth.service` (852/871 dòng = 97.82%), `profile.service` (353/379 dòng = 93.14%), và `review.service` (358/464 dòng = 77.16%; unit test độc lập đạt 353/464 dòng = 76.08%), khẳng định cả 3 module đều vượt xa rào chắn $\ge 70\%$. |
+| **Endpoint xác thực Email trong Storyboard** | **Hiệu chỉnh bắt buộc** sang URI chuẩn | Bản thảo storyboard của AI ghi nhầm URI thành `/api/v1/auth/confirm-email`. Sinh viên soi vào controller `AuthVerificationController.java` và OpenAPI spec, phát hiện endpoint thật sự là `POST /api/v1/auth/verification/confirm`. Sinh viên chỉ đạo sửa lại ngay để kịch bản demo khớp 100% với backend. |
+| **Thuộc tính quy mô hộ gia đình** | **Sửa lỗi sai lệch Schema CSDL** | AI mô tả trong phân cảnh hồ sơ người dùng là cập nhật "servings". Sinh viên đối chiếu với schema bảng `users` tại migration Flyway `V201`, phát hiện tên cột chính xác là `household_size` kiểu `INTEGER`. Sinh viên yêu cầu chuẩn hóa đúng danh pháp kỹ thuật. |
+| **Phân định kết quả `mvn test` và `mvn verify`** | **Phân tách rạch ròi** ngữ cảnh đo kiểm | Nhận diện môi trường terminal cục bộ không đủ tài nguyên chạy toàn bộ Testcontainers nặng của cả dự án cùng lúc, sinh viên ghi rõ: bài kiểm tra cục bộ chạy `mvn test` đạt 654 unit tests, trong khi kết quả toàn diện `mvn verify` đạt tổng 1.410 tests (`wikicook-app`: 654 unit + 669 integration; `wikicook-ai`: 60 unit + 27 integration; 2 skipped) được đo kiểm độc lập bởi PM Hưng trên môi trường chuẩn Docker ngày 21/11/2026. |
+| **Sản xuất video demo thực tế** | **Tự thực hiện 100% bằng video người thật** | Sinh viên tự dàn dựng môi trường, nạp dữ liệu hạt giống (seed data), thực hiện ghi hình 1080p toàn bộ 7 phân cảnh trong 4 phút 30 giây (từ đăng ký tài khoản, nhận mail kích hoạt, cập nhật hồ sơ dị ứng, viết review, bóc tách EXIF ảnh Cooksnap đến mở Lightbox, sửa và xóa đánh giá), lồng tiếng giải thích chuyên sâu và tải lên YouTube dưới chế độ Unlisted. |
+
+---
+
+## Mục 16: Kiểm toán đối chiếu Use-Case Spec v2.1/v2.1.1 (`SCRUM-71`), chuẩn hóa quan hệ UC-100-02 và thanh tra AI Log toàn đội (`SCRUM-85`)
+
+### 16.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 16** \| **Ngày thực hiện:** 2026-11-20 – 2026-11-25 (09:00 ngày 20/11 – 20:30 ngày 25/11) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead, Compliance Auditor & Member E |
+| **Nhiệm vụ / Task Jira** | `SCRUM-71` (Use-Case Spec v2.0 Review & Realignment), `SCRUM-85` (Five-Member AI Usage Report) & `SCRUM-86` (Full QA Deliverables Cross-Audit) |
+| **Tài liệu liên quan** | `docs/requirements/use-case-specification.md`, `docs/requirements/use-case-model.md`, `docs/analysis-and-design/architecture.md`, `docs/ai_log/` (5 tệp log thành viên), `docs/management/reports/sprint-04/sprint-04-report.md` (Section 6 & 7) |
+| **Công cụ AI & Model** | Google Antigravity (Gemini 2.5 Pro / Flash), Git CLI |
+| **Mục đích làm việc** | Thực hiện kiểm toán toàn diện Use-Case Specification v2.0 cho các phần 9, 10, 12 đối chiếu với OpenAPI và mã nguồn trên `main`; giải quyết dứt điểm mâu thuẫn kiến trúc tại `UC-100-02` bằng quan hệ «include» `UC-070-08`; nâng tài liệu lên `v2.1` (PR #109); thẩm định bản ghi kiểm toán của PM Hưng tại `v2.1.1` (PR #116); đồng thời thanh tra toàn bộ nhật ký sử dụng AI của 5 thành viên (`SCRUM-85`) và kiểm toán chéo chất lượng bàn giao PA4 (`SCRUM-86`, PR #117). |
+| **Nhánh Git** | `docs/SCRUM-71-uc-spec-review-confirmation` (PR #109), `docs/SCRUM-71-uc-spec-review-record` (PR #116), `docs/SCRUM-85-86-ai-and-qa-audit` (PR #117) |
+| **Minh chứng (Evidence)** | PR #109 merged (commit `8b2008b`), PR #116 merged (commit `47aca2b`), PR #117 cập nhật Section 6 & Section 7 của `sprint-04-report.md` đồng bộ với `main` (`00539b4`). |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity.** *Gemini 2.5 Pro / Flash, Google DeepMind*, truy cập các ngày 20/11 đến 22/11/2026; prompt: đối chiếu toàn bộ các luồng của Mục 9, 10, 12 với OpenAPI và Spring Boot controller trên main, tái cấu trúc use case UC-100-02 để delegate việc tính toán rating sang use case UC-070-08 phù hợp với Use-Case Model v2.0, bóc tách 4 điểm kỹ thuật cốt lõi cho bản ghi review (sliding window 15m email rate limit, multipart profile update, không tăng recipe version khi aggregate rating), và quét toàn bộ 5 file `ai_log_<member>.md` để tổng hợp ma trận tuân thủ AI 5 thành viên; AI phân tích diff và đề xuất nội dung chỉnh sửa; sinh viên trực tiếp kiểm chứng mã nguồn thực tế, bắt lỗi bộ đếm 60s sai lệch, xác nhận UC-100-02 tuân thủ kiến trúc phân rã, phê duyệt PR #109 và #116, và thiết lập bảng kiểm toán AI 5 thành viên.
+
+---
+
+### 16.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (Đối soát Use-Case Spec v2.0 & Tái cấu trúc quan hệ UC-100-02 delegate sang UC-070-08):
+"Tôi là Chung (@itzchugnn), QA Lead thực hiện nhiệm vụ SCRUM-71: Rà soát và đóng dấu thẩm định Use-Case Specification v2.0.
+Hãy đối chiếu chi tiết 3 phần trong docs/requirements/use-case-specification.md:
+- Mục 9 (Spec 010 Auth): UC-010-01 đến UC-010-05 so với contracts/openapi.yaml và package com.wikicook.auth.
+- Mục 10 (Spec 011 Profile): UC-011-01 đến UC-011-06 so với contracts/openapi.yaml và package com.wikicook.profile.
+- Mục 12 (Spec 070 Review): UC-070-01 đến UC-070-08 so với contracts/openapi.yaml, Flyway V501 và package com.wikicook.review.
+Đặc biệt tại Mục 13 (UC-100-02 Process Content Reports): Bản v2.0 đang để Admin Service tự gọi recalculate trực tiếp. Điều này phá vỡ tính bao đóng của module Review. Hãy sửa đổi UC-100-02 để include 'UC-070-08 Update Recipe Rating Summary' đúng như thiết kế trong Use-Case Model v2.0 (§4.7 & §4.10). Sau đó xóa toàn bộ nhãn 'v2.0 review pending' tại các mục 9, 10, 12, nâng version header lên 2.1 và cập nhật Revision History."
+
+Prompt 2 (Thẩm định bản ghi review của PM trong PR #116 & Kiểm chứng 4 điểm kỹ thuật cốt lõi):
+"PM Hưng đã mở PR #116 trên nhánh docs/SCRUM-71-uc-spec-review-record để ghi nhận chi tiết biên bản rà soát của tôi dưới dạng khối ghi chú [!NOTE] Review record (v2.1.1).
+Hãy chạy git diff đối chiếu nhánh của PR #116 với main tại 84844a6 và kiểm chứng 4 điểm hiệu chỉnh kỹ thuật:
+1. Giới hạn gửi email: Kiểm tra EmailRequestLimiter trong com.wikicook.auth, xác nhận cơ chế 3 email / 15 phút (FR-017) và xác nhận không có bộ đếm cứng 60s.
+2. Endpoint hồ sơ: Xác nhận MyProfileController dùng POST /api/v1/me/profile (multipart/form-data) và bảng user_allergens (V210). Xác nhận luồng reauth chưa cài đặt (OQ-011-09).
+3. Thẩm định Review: Xác nhận rating 1-5, comment 10-2000 ký tự, max 3 ảnh Cooksnap và kiểm tra ReviewRepositoryIT (T015) xác nhận việc aggregate rating không làm tăng recipes.version.
+4. Mô phỏng 3-way merge (git merge-tree): Xác nhận PR #116 không gây xung đột với main và không ảnh hưởng đến bất kỳ file nào khác."
+
+Prompt 3 (Thanh tra nhật ký AI toàn nhóm & Thiết lập ma trận tuân thủ 5 thành viên - SCRUM-85):
+"Thực hiện kiểm toán tuân thủ liêm chính học thuật cho nhiệm vụ SCRUM-85 (Compile Five-Member AI Usage Report):
+Hãy quét toàn bộ thư mục docs/ai_log/ gồm 5 tệp: ai_log_hung.md, ai_log_duy.md, ai_log_hien.md, ai_log_chung.md, ai_log_thanhdu.md.
+1. Kiểm tra 7 tiêu chí bắt buộc theo Mục 5 AI Usage Guidelines.pdf đối với các mục ghi nhận trong Sprint 04.
+2. Tổng hợp ma trận số lượng mục đúng phạm vi Sprint 04 / PA4: Hưng (Mục 25–37), Duy (Mục 22–26), Hiển (Mục 26–27, 31–49), Chung (Mục 13–16), Dự (Mục 27–30 sau khi merge PR #121).
+3. Trích xuất 10 phiên tương tác tiêu biểu đại diện cho 100% các phần A, B, C, D, E, F của đồ án PA4 và lập báo cáo QA Cross-Audit 9 chiều (SCRUM-86) với trạng thái Conditional Sign-Off chờ hoàn tất SCRUM-88 và SCRUM-90."
+```
+
+---
+
+### 16.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- Bản cập nhật sửa đổi `UC-100-02` trong `use-case-specification.md` liên kết sang `UC-070-08`.
+- Báo cáo phân tích tĩnh đối chiếu Use Case với mã nguồn Spring Boot thực tế trên `main`.
+- Bảng tổng hợp đối soát 4 điểm kỹ thuật và kết quả mô phỏng 3-way merge cho PR #116.
+- Bảng ma trận thống kê trạng thái AI Log của 5 thành viên phục vụ task `SCRUM-85`.
+
+---
+
+### 16.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+
+#### Bảng quyết định kỹ thuật của sinh viên (Sử dụng / Hiệu chỉnh / Bác bỏ)
+
+| Vấn đề kiến trúc & Kiểm toán | Quyết định của sinh viên | Phân tích lý do kỹ thuật & Can thiệp chuyên môn |
+|---|---|---|
+| **Ranh giới tính toán Rating trong `UC-100-02`** | **Bác bỏ** việc gọi trực tiếp `recalculate()`; **Bắt buộc** áp dụng quan hệ «include» `UC-070-08` | Trong bản thảo v2.0, use case xử lý vi phạm của Admin tự ý can thiệp vào nghiệp vụ đánh giá. Sinh viên chỉ ra điều này vi phạm nguyên tắc Đóng gói (Encapsulation) và lệch với mô hình Use-Case Model v2.0 (§4.7, §4.10). Sinh viên yêu cầu sửa đổi luồng để `UC-100-02` include use case `UC-070-08 Update Recipe Rating Summary`. |
+| **Xác thực cơ chế Rate Limit gửi email** | **Bác bỏ** giả định cooldown 60 giây; **Chuẩn hóa** theo cửa sổ trượt 15 phút | Khi xem xét bản nháp có đề cập đến "cooldown 60 giây", sinh viên trực tiếp soi mã nguồn lớp `EmailRequestLimiter.java` trong `com.wikicook.auth`. Backend chỉ cài đặt `MAX_REQUESTS = 3` trong khoảng thời gian trượt `WINDOW = 15 phút` (FR-017). Sinh viên chỉnh lý thông tin chính xác vào biên bản review. |
+| **Bảo toàn Optimistic Locking của công thức món ăn** | **Xác nhận & Bảo vệ** quy tắc kiến trúc lõi | Sinh viên kiểm chứng lại bài test `ReviewRepositoryIT` (T015), khẳng định rằng `UC-070-08` khi đồng bộ `rating_avg` và `review_count` bắt buộc dùng Native Query cập nhật thẳng vào CSDL mà không tăng trường `recipes.version`, bảo vệ tác giả món ăn không bị văng lỗi 409 sai khi đang sửa công thức. |
+| **Phương thức tải hồ sơ người dùng** | **Xác định chính xác** multipart vs JSON | Đối chiếu với `MyProfileController`, sinh viên xác nhận endpoint cập nhật hồ sơ cá nhân là `POST /api/v1/me/profile` nhận `multipart/form-data` (để hỗ trợ upload avatar), trong khi cập nhật chế độ ăn kiêng mới là `PUT /api/v1/me/dietary-profile` dạng JSON. |
+
+#### Đánh giá kết quả & Tuân thủ Liêm chính học thuật
+- **Kết quả nghiệm thu:** 
+  - `use-case-specification.md` đạt chuẩn phiên bản `v2.1.1`, đồng bộ 100% với Use-Case Model v2.0 và mã nguồn trên `main`.
+  - Hai PR `#109` và `#116` đã merge an toàn, đầy đủ bằng chứng kiểm toán được lưu vết công khai trên Git.
+  - Bảng kiểm toán AI Log 5 thành viên được thiết lập sẵn sàng cho Báo cáo Sprint 04 (`SCRUM-85`).
+- **Vai trò con người (Human-in-the-Loop):** Khẳng định sinh viên nắm vững toàn bộ kiến trúc hệ thống, trực tiếp đối chiếu mã nguồn, phát hiện và sửa chữa các sai sót kỹ thuật tinh vi của AI, không ỷ lại và luôn tuân thủ nghiêm ngặt quy chế học thuật của môn học.
+
+---
+
+## Mục 17: Thiết lập hồ sơ Spec Kit cho Feature `100-admin-moderation` và bảo toàn bất biến `010 NFR-009` (`AuditLogIT`)
+
+### 17.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 17** \| **Ngày thực hiện:** 2026-11-28 – 2026-11-29 (23:50 ngày 28/11 – 00:40 ngày 29/11) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead, Compliance Auditor & Member E |
+| **Nhiệm vụ / Scope** | Giai đoạn 0 & Giai đoạn 1 — Spec Kit Planning, Relational Schema & Cross-Module Contract Design cho `100-admin-moderation` |
+| **Tài liệu liên quan** | `specs/100-admin-moderation/` (`research.md`, `data-model.md`, `contracts/integration.md`, `contracts/openapi.yaml`, `plan.md`, `quickstart.md`, `tasks.md`), `src/specs/100-admin-moderation/`, `AuditLogIT.java` |
+| **Công cụ AI & Model** | Google Antigravity, Git CLI |
+| **Mục đích làm việc** | Thiết kế trọn bộ hồ sơ kỹ thuật (Spec Kit) cho Dashboard Quản trị & Kiểm duyệt nội dung (`100-admin-moderation`), đối chiếu hợp đồng tích hợp thực tế với các module đã merge (`010` Auth, `020` Search, `031` AI Planner, `070` Review) và khắc phục sớm xung đột hồi quy trên `AuditLogIT` trước khi lập trình. |
+| **Nhánh Git** | `feature/100-admin-moderation` |
+| **Minh chứng (Evidence)** | Các commit `dcf50ad`, `171a14c`, `93f802b`, `d462ae1`, `455ae85`, `305ab4e`, `cf75ee1`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity**, truy cập các ngày 28/11 đến 29/11/2026; prompt: rà soát trạng thái nhánh sạch và đối chiếu mã nguồn đã merge (`010`, `020`, `031`, `070`) để sinh `research.md`, thiết kế `data-model.md` (`V503__admin.sql`), `contracts/integration.md`, `contracts/openapi.yaml`, `plan.md`, `quickstart.md` và `tasks.md` (`T001`–`T084`), đồng bộ sang `src/specs/100-admin-moderation/`; AI sinh hồ sơ Spec Kit và danh sách tác vụ TDD; sinh viên (với vai trò QA Lead) kiểm tra chéo với `AuditLogIT.java` (dòng 208 & 225), phát hiện thiết kế `T073`–`T074` làm rò rỉ tên hiển thị vào `AuditLogDto` (phá vỡ `010 NFR-009`), buộc AI tách thành endpoint `GET /api/v1/admin/users/actors?ids=...` và giữ nguyên `AuditLogDto` 0% PII (`cf75ee1`).
+
+---
+
+### 17.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (Giai đoạn 0–1 — Khởi tạo & Hoàn thiện bộ Spec Kit cho 100-admin-moderation):
+"Kiểm tra trạng thái repository và các contract đã merge từ 010, 020, 031, 070. Đối chiếu schema DB thực tế (V001..V501), SecurityConfig, AuditWriter, AccountAdminFacade, RecipeSearchIndexFacade và sinh đầy đủ hồ sơ Spec Kit cho Feature 100-admin-moderation (research.md, data-model.md, contracts/integration.md, contracts/openapi.yaml, plan.md, quickstart.md, tasks.md) cùng bản sao đồng bộ trong src/specs/100-admin-moderation/ theo Conventional Commits thuần (không gắn mã Jira)."
+
+Prompt 2 (QA Override — Bảo toàn bất biến 010 NFR-009 trong AuditLogIT.java):
+"Tôi đã thẩm định 6 commits (dcf50ad -> 305ab4e) và bộ Spec Kit vừa tạo. Với vai trò QA Lead, khi đối chiếu chéo thiết kế T073–T074 với AuditLogIT.java (dòng 208 & 225 — AuditLogIT#signInEntriesHoldNoPersonalData khẳng định GET /api/v1/admin/audit-logs tuyệt đối không chứa 'Test MEMBER' hay dữ liệu cá nhân), tôi phát hiện xung đột hồi quy nghiêm trọng:
+1. Hủy việc bổ sung actorDisplayName vào AuditLogDto; giữ nguyên 100% lớp AuditLogDto của Module 010 (0% PII).
+2. Tách nhu cầu hiển thị tên người thực hiện trên màn hình AD10 thành endpoint riêng GET /api/v1/admin/users/actors?ids=... (chỉ cho @AdministratorOnly, do com.wikicook.admin phục vụ).
+3. Cập nhật đồng bộ data-model.md, contracts/integration.md, openapi.yaml, plan.md, quickstart.md, tasks.md và src/specs/100-admin-moderation/, đồng thời dọn sạch working tree trước khi viết code."
+```
+
+---
+
+### 17.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- Hệ thống tài liệu Spec Kit cho `100-admin-moderation`: `research.md`, `data-model.md` (đặc tả `V503__admin.sql`), `contracts/integration.md`, `contracts/openapi.yaml` (OpenAPI 3.0.3 cho toàn bộ nhóm endpoint `/api/v1/admin/*`), `plan.md`, `quickstart.md` và `tasks.md` (`T001`–`T084`).
+- Bản cập nhật kiến trúc sau thẩm định QA Lead (`cf75ee1`): giữ nguyên `AuditLogDto` sạch PII và bổ sung đặc tả endpoint `GET /api/v1/admin/users/actors?ids=...`.
+
+---
+
+### 17.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+
+| Vấn đề thiết kế & Kiến trúc | Quyết định của sinh viên | Phân tích lý do kỹ thuật & Can thiệp chuyên môn |
+|---|---|---|
+| **Bất biến không chứa PII trên `AuditLogDto` (`010 NFR-009`)** | **Bác bỏ** việc nhúng `actorDisplayName` vào `AuditLogDto`; **Bắt buộc** tách endpoint tra cứu riêng | Sinh viên phát hiện bài test bảo mật hiện hữu `AuditLogIT.java` (dòng 208 & 225) khẳng định cứng phản hồi JSON từ `/api/v1/admin/audit-logs` không được chứa `"Test MEMBER"`. Nếu giữ thiết kế `T073`–`T074` ban đầu sẽ làm gãy hồi quy Module `010`. Sinh viên yêu cầu giữ nguyên `AuditLogDto` của `auth` và bổ sung `GET /api/v1/admin/users/actors?ids=...` trên module `admin` (`cf75ee1`). |
+| **Áp đặt chuẩn Commit & Vệ sinh Working Tree** | **Kiểm soát chặt** quy tắc Conventional Commits & đồng bộ Spec Kit | Yêu cầu AI chia tách 6 commit hồ sơ rành mạch, sử dụng Conventional Commits thuần (không gán nhãn Jira không thuộc scope nhánh) và luôn bảo đảm `zero-diff` giữa `specs/100-admin-moderation/` và `src/specs/100-admin-moderation/`. |
+
+---
+
+## Mục 18: Hiện thực TDD Full-stack Feature `100-admin-moderation`, gỡ lỗi Docker/CI/ESLint React Compiler và kiểm toán DoD
+
+### 18.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 18** \| **Ngày thực hiện:** 2026-11-29 (13:50 – 18:15 ngày 29/11) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead, Compliance Auditor & Member E |
+| **Nhiệm vụ / Scope** | Giai đoạn 2, 3, 3.5, 4, 4.5, 5, 5.5 và 6 — Full-stack Implementation, Cross-Module Stabilization, Quality Gate Audit & Documentation |
+| **Tài liệu & Mã nguồn liên quan** | `V503__admin.sql`, `com.wikicook.admin` (69 file Java), `com.wikicook.{auth,review,aiplanner}`, `src/frontend/src/features/admin/` (18 file nguồn + 6 Vitest suites), `app/{AppLayout.tsx,routes.tsx}`, `docs/analysis-and-design/architecture.md`, `specs/100-admin-moderation/tasks.md` |
+| **Công cụ AI & Model** | Google Antigravity, Docker Engine (`maven:3.9-eclipse-temurin-21`), GitHub Actions CI (`ubuntu-latest`), Vitest, ESLint, Vite |
+| **Mục đích làm việc** | Triển khai TDD trọn vẹn Backend (`US1`–`US6` + `AD11`) và Frontend Admin UI (`AD01`–`AD11`), tự vận hành kiểm chứng ngoài sandbox trên Docker/CI/Node, bắt và sửa triệt để lỗi unit test, lỗi tích hợp liên module (`FlywayOutOfOrderIT`, `WikiCookApplicationIT`, `DataBoundaryIT`), lỗi Vitest async timing và 12 lỗi ESLint React Hooks (`v7.1.1`), sau đó cập nhật tài liệu kiến trúc C4 và đối soát Definition of Done. |
+| **Nhánh Git** | `feature/100-admin-moderation` |
+| **Minh chứng (Evidence)** | Chuỗi commit từ `4ac8069` đến commit `8a6746d` và các commit DoD cuối nhánh (tổng hợp tại `git log origin/main..HEAD`); kết quả CI Backend `mvn -B verify` (`1,435/1,435` tests PASS, JaCoCo `All coverage checks have been met.`) và Frontend (`126/126` test files, `934/934` Vitest tests PASS, `0` ESLint errors, `tsc -b && vite build` `247` modules). |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity**, truy cập ngày 29/11/2026; prompt: chỉ đạo hiện thực từng chặng theo `tasks.md` (`V503`, `com.wikicook.admin`, cầu nối `auth`/`review`/`aiplanner`, giao diện React `features/admin/`), áp đặt quy tắc đối chiếu tĩnh (không cho phép AI tự chạy `mvn`/`java`/`docker` gây nghẽn sandbox), chuyển log lỗi thực tế từ Docker Maven / GitHub Actions CI / Vitest / ESLint về để sửa đúng nguyên nhân gốc, cập nhật sơ đồ C4 Level 3 trong `architecture.md` và đồng bộ `tasks.md`; AI sinh mã nguồn, kiểm thử tự động và cập nhật tài liệu; sinh viên trực tiếp vận hành biên dịch Docker `maven:3.9-eclipse-temurin-21`, chạy trọn bộ CI `mvn -B verify` (`1,435` tests) và Frontend (`lint`, `test`, `build`), bắt đúng 1 lỗi `IngredientProposalService`, 3 lỗi integration cross-module, 3 lỗi async Vitest và 12 lỗi ESLint React Compiler (`react-hooks/set-state-in-effect`, `react-hooks/static-components`), cấm dùng `eslint-disable` và nghiệm thu sạch toàn bộ cổng chất lượng.
+
+---
+
+### 18.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (Giai đoạn 2–4 — Thiết lập kỷ luật đối chiếu tĩnh & Chỉ đạo Backend TDD từng chặng):
+"Tôi đã trực tiếp kiểm chứng bằng container maven:3.9-eclipse-temurin-21 ngoài terminal (654/654 tests PASS). Từ bây giờ TUYỆT ĐỐI KHÔNG tự chạy java/mvn/mvnw/docker trong sandbox; hãy đối chiếu tĩnh chặt chẽ import, chữ ký phương thức, kiểu dữ liệu và SQL từ V010–V503 để hoàn tất tuần tự nền tảng V503 & domain/events (4ac8069..d821564), cụm P1 MVP US1+AD11+US2 (b3b83a7..f6d1bb2) và phần Backend còn lại US3–US6 (f9e5287..6c49a7d) theo đúng OpenAPI contract."
+
+Prompt 2 (Giai đoạn 3.5 — Khắc phục lỗi IngredientProposalServiceTest từ Docker Maven ngoài sandbox):
+"Kết quả Docker Maven đạt 37/38 unit tests PASS và bắt được 1 lỗi: IngredientProposalServiceTest.coversValidationBranchesAndCanonicalNameFallback:241 ném AdminDomainException tại IngredientProposalService.java:84 vì khi request.allergenIds() null/rỗng vẫn gọi repository.allAllergensExist(allergenIds). Hãy thêm guard kiểm tra chỉ gọi khi danh sách khác rỗng và xác minh lại nhánh rỗng/null."
+
+Prompt 3 (Giai đoạn 4.5 — Gỡ 3 lỗi tích hợp Cross-Module trên GitHub Actions CI mvn verify):
+"Tôi đã chạy trọn bộ mvn -B verify trên CI (705 tests) và bắt được 3 lỗi cross-module:
+1. FlywayOutOfOrderIT.v102ToV104ApplyOutOfOrderAfterV403: V503__admin.sql tạo index trên audit_logs & user_suspensions khi V102 chưa chạy lượt đầu -> bọc bằng kiểm tra to_regclass(...) có điều kiện.
+2. WikiCookApplicationIT.appliesAllMigrations: expected '501' but was '503' -> cập nhật lên '503'.
+3. DataBoundaryIT.memberEndpointsRejectAdminSecretIngredient -> cho phép /api/v1/admin/ingredient-proposals chỉ khi adminViewAllowed == true."
+
+Prompt 4 (Giai đoạn 5 & 5.5 — Hiện thực Frontend Admin UI & Khắc phục 3 lỗi Vitest + 12 lỗi ESLint React Hooks):
+"Triển khai TDD giao diện features/admin/ (AD01–AD11, strings.vi.ts, adminSlotRegistry.ts) bám sát plan.md §4 (Commit 28 -> 36). Sau khi tôi chạy npm run lint, npm test (931/934 PASS) và npm run build (247 modules), hãy sửa triệt để thành 2 commit (KHÔNG dùng eslint-disable):
+1. Commit 37: Fix 3 lỗi async timing trong AdminDashboardAndAudit.test.tsx, AdminLayoutAndGuards.test.tsx và AdminUsersPage.test.tsx.
+2. Commit 38: Refactor useEffect trên 10 trang admin khỏi react-hooks/set-state-in-effect (bất đồng bộ Promise.resolve().then(...) + chuyển reset về event handler) và thay JSX render động trong AdminNutritionSlotPage.tsx bằng helper createElement trong adminSlotRegistry.ts để thỏa react-hooks/static-components."
+
+Prompt 5 (Giai đoạn 6 — Cổng kiểm toán DoD cuối cùng, đồng bộ Spec Kit, Architecture & AI Log):
+"Sau khi CI Backend (730 unit + 705 IT = 1,435 PASS, JaCoCo >= 70% đạt chuẩn) và Frontend (126/126 files = 934/934 tests PASS, 0 ESLint errors, build sạch) đều XANH 100%, hãy kiểm toán ranh giới import C4 L3 & chuỗi tiếng Việt tập trung, đánh dấu hoàn thành tasks.md + đồng bộ zero-diff sang src/specs/100-admin-moderation/, cập nhật docs/analysis-and-design/architecture.md (C4 L3 Backend/Frontend & Bảng Parity) và hoàn thiện nhật ký AI tại docs/ai_log/ai_log_chung.md."
+```
+
+---
+
+### 18.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- Migration Flyway `V503__admin.sql` (bảng `moderation_actions`, các cột mở rộng `ingredients.is_active`, `recipes.view_count`, ràng buộc `chk_recipes_featured_position`, unique partial indexes `reports` và index tìm kiếm).
+- Toàn bộ 69 tệp mã nguồn Java thuộc `com.wikicook.admin` (`controller`, `service`, `repository`, `domain`, `dto`, `exception`, `listener`) và các phần mở rộng tối giản trên `auth` (`AccountBannedEvent`, filter `actorId`/`targetType` trên `AuditService`), `review` (`CommunityModerationFacade`, auto-quarantine audit trail, báo cáo 4 đối tượng) và `aiplanner` (`RecipeEmbeddingEventListener`).
+- 18 bộ kiểm thử tự động Backend (`*Test` + `*IT` Testcontainers PostgreSQL 16) cùng bản vá `IngredientProposalService`, `V503__admin.sql`, `WikiCookApplicationIT` và `DataBoundaryIT`.
+- Toàn bộ 18 tệp nguồn React/TypeScript thuộc `src/frontend/src/features/admin/` (trọn vẹn `AD01`–`AD11`, từ điển tập trung `strings.vi.ts`, điểm mở rộng `adminSlotRegistry.ts` cho Spec `090`), điều hướng & guard trên `AppLayout.tsx`/`routes.tsx`, cùng 6 bộ Vitest + React Testing Library.
+- Bản cập nhật C4 Level 3 & Bảng Parity tại `docs/analysis-and-design/architecture.md` và trạng thái nghiệm thu trên `specs/100-admin-moderation/tasks.md` (`src/specs/100-admin-moderation/tasks.md`).
+
+---
+
+### 18.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+
+| Hạng mục kiểm soát & Gỡ lỗi | Quyết định của sinh viên | Phân tích lý do kỹ thuật & Can thiệp chuyên môn |
+|---|---|---|
+| **Kiểm soát môi trường kiểm thử ngoài sandbox** | **Cấm** AI tự chạy `mvn`/`java`/`docker`; **Chủ động vận hành** Docker Maven & GitHub Actions CI | Ngắt tình trạng treo tiến trình dò tìm JDK trên sandbox Windows; sinh viên trực tiếp chạy `maven:3.9-eclipse-temurin-21` và GitHub Actions CI (`ubuntu-latest`) qua từng chặng (`654` -> `80/80` -> `38/38` -> `1,435/1,435` tests), đảm bảo mọi kết luận PASS/FAIL đều dựa trên log thực tế. |
+| **Guard danh sách rỗng trong `IngredientProposalService`** | **Bắt lỗi** từ log Docker Maven; **Chỉ đạo** bỏ qua kiểm tra repository khi `allergenIds` null/rỗng | Khi `allergenIds` rỗng, gọi `allAllergensExist` vừa dư thừa vừa gây lỗi trên mock repository (`5f65524`), đồng thời giữ nhất quán với nhánh `aisleCategoryId != null`. |
+| **Tương thích `V503__admin.sql` với `FlywayOutOfOrderIT` & `DataBoundaryIT`** | **Khoanh vùng** 3 lỗi CI toàn hệ thống; **Áp đặt** kiểm tra `to_regclass(...)` và ràng buộc Admin view | `V503` không được làm vỡ kịch bản giả lập nâng cấp out-of-order khi `V102` chưa chạy; `DataBoundaryIT` chỉ cho phép trường `secretIngredient` xuất hiện trên queue duyệt của Admin khi `adminViewAllowed == true` (`8f173e8`, `4d3eb17`). |
+| **Chuẩn hóa 12 lỗi ESLint React Hooks v7.1.1 & 3 lỗi Vitest async** | **Cấm** dùng `eslint-disable`; **Chỉ đạo** refactor bất đồng bộ và tách `createElement` helper | Giải quyết triệt để rule React Compiler (`set-state-in-effect` và `static-components`) mà không hạ chuẩn lint (`7915001`, `5a520ea`). |
+| **Kiểm toán kiến trúc & Parity C4 Level 3** | **Đối chiếu tĩnh** toàn bộ import & đường dẫn thực tế | Xác nhận 0 vi phạm ranh giới package C4 L3, 0 dependency bên thứ ba mới, 100% văn bản tiếng Việt nằm trong `strings.vi.ts`, và `zero-diff` giữa `specs/` và `src/specs/`. |
+
+#### Kết quả nghiệm thu cuối nhánh (Final Verified Outcomes)
+- **Backend (`mvn -B verify` — GitHub Actions CI `ubuntu-latest`):** `730` Unit tests (Surefire) + `705` Testcontainers Integration tests (Failsafe) = **`1,435` tests PASS** (`Failures: 0, Errors: 0, Skipped: 0`); **`jacoco:check`** (`517` classes, bao gồm `com.wikicook.admin.service` LINE & BRANCH $\ge 70\%$) đạt `All coverage checks have been met.` → **`BUILD SUCCESS`** (`03:40 min`).
+- **Frontend (`npm run lint`, `npm test`, `npm run build`):** **`126/126`** test files, **`934/934`** Vitest tests PASS; **`0`** lỗi ESLint trong `features/admin` & `app/`; **`tsc -b && vite build`** (`247` modules) biên dịch thành công.
+- **Tài liệu & Kho đặc tả:** Hoàn tất đánh dấu `T001`–`T084` trong `specs/100-admin-moderation/tasks.md` với **`0` sai lệch (`zero-diff`)** so với `src/specs/100-admin-moderation/`; cập nhật đồng bộ `docs/analysis-and-design/architecture.md` (§5 & §6) và `docs/ai_log/ai_log_chung.md`.

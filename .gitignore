@@ -27,3 +27,10 @@ playwright-report/
 
 # Avatars written by a locally run backend (spec 011, WIKICOOK_MEDIA_DIR default)
 .media/
+
+# Generated PDF exports and dry-run inspection artifacts
+/output/pdf/
+/tmp/pdfs/
+
+# Cooksnap files written by integration tests run from src/backend/wikicook-app (spec 070)
+src/backend/wikicook-app/uploads/

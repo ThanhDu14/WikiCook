@@ -1,5 +1,6 @@
 package com.wikicook.review.service;
 
+import com.wikicook.auth.api.AuditWriter;
 import com.wikicook.review.domain.Cooksnap;
 import com.wikicook.review.domain.Report;
 import com.wikicook.review.domain.Review;
@@ -46,6 +47,9 @@ class ReviewReportServiceTest {
     @Mock
     private JdbcTemplate jdbcTemplate;
 
+    @Mock
+    private AuditWriter auditWriter;
+
     private ReviewReportService reportService;
 
     @BeforeEach
@@ -54,7 +58,8 @@ class ReviewReportServiceTest {
                 reportRepository,
                 reviewRepository,
                 cooksnapRepository,
-                jdbcTemplate
+                jdbcTemplate,
+                auditWriter
         );
     }
 
@@ -143,8 +148,10 @@ class ReviewReportServiceTest {
 
         assertThat(response).isNotNull();
         assertThat(review.getStatus()).isEqualTo(ReviewStatus.HIDDEN);
-        verify(reviewRepository).save(review);
+        verify(reviewRepository).saveAndFlush(review);
         verify(reviewRepository).updateRecipeRatingStats(recipeId);
+        verify(auditWriter).write(
+                eq("CONTENT_AUTO_QUARANTINED"), isNull(), eq("REVIEW"), eq(reviewId), eq(Map.of("reportCount", 10L)));
     }
 
     @Test
@@ -210,7 +217,76 @@ class ReviewReportServiceTest {
 
         assertThat(response).isNotNull();
         assertThat(cooksnap.getStatus()).isEqualTo(ReviewStatus.HIDDEN);
-        verify(cooksnapRepository).save(cooksnap);
+        verify(cooksnapRepository).saveAndFlush(cooksnap);
+        verify(auditWriter).write(
+                eq("CONTENT_AUTO_QUARANTINED"), isNull(), eq("COOKSNAP"), eq(cooksnapId), eq(Map.of("reportCount", 10L)));
+    }
+
+    @Test
+    @DisplayName("reportRecipe creates OPEN report and blocks self-report, duplicate and non-published recipe")
+    void testReportRecipeValidationAndSuccess() {
+        Long recipeId = 105L;
+        Long authorId = 200L;
+        Long reporterId = 300L;
+        CreateReportRequest request = new CreateReportRequest(ReportReason.COPYRIGHT, "Sao chép nguyên văn");
+
+        when(jdbcTemplate.queryForList(anyString(), eq(recipeId)))
+                .thenReturn(List.of(Map.of("id", recipeId, "author_id", authorId, "status", "PUBLISHED")));
+        when(reportRepository.existsByRecipeIdAndReporterId(recipeId, reporterId)).thenReturn(false);
+        when(reportRepository.save(any(Report.class))).thenAnswer(inv -> {
+            Report r = inv.getArgument(0);
+            r.setId(3001L);
+            return r;
+        });
+
+        ReportResponse ok = reportService.reportRecipe(recipeId, reporterId, request);
+        assertThat(ok.targetType()).isEqualTo("RECIPE");
+        assertThat(ok.targetId()).isEqualTo(recipeId);
+        assertThat(ok.status()).isEqualTo("OPEN");
+
+        assertThatThrownBy(() -> reportService.reportRecipe(recipeId, authorId, request))
+                .isInstanceOf(SelfReportForbiddenException.class);
+
+        when(reportRepository.existsByRecipeIdAndReporterId(recipeId, reporterId)).thenReturn(true);
+        assertThatThrownBy(() -> reportService.reportRecipe(recipeId, reporterId, request))
+                .isInstanceOf(ReportAlreadyExistsException.class);
+
+        when(jdbcTemplate.queryForList(anyString(), eq(999L)))
+                .thenReturn(List.of(Map.of("id", 999L, "author_id", authorId, "status", "PENDING")));
+        assertThatThrownBy(() -> reportService.reportRecipe(999L, reporterId, request))
+                .isInstanceOf(ReviewNotFoundException.class);
+    }
+
+    @Test
+    @DisplayName("reportUser creates OPEN report and blocks self-report, system account and duplicate")
+    void testReportUserValidationAndSuccess() {
+        Long targetUserId = 200L;
+        Long reporterId = 300L;
+        CreateReportRequest request = new CreateReportRequest(ReportReason.SPAM, "Tài khoản spam quảng cáo");
+
+        when(jdbcTemplate.queryForList(anyString(), eq(targetUserId)))
+                .thenReturn(List.of(Map.of("id", targetUserId, "is_system", false)));
+        when(reportRepository.existsByReportedUserIdAndReporterId(targetUserId, reporterId)).thenReturn(false);
+        when(reportRepository.save(any(Report.class))).thenAnswer(inv -> {
+            Report r = inv.getArgument(0);
+            r.setId(4001L);
+            return r;
+        });
+
+        ReportResponse ok = reportService.reportUser(targetUserId, reporterId, request);
+        assertThat(ok.targetType()).isEqualTo("USER");
+        assertThat(ok.targetId()).isEqualTo(targetUserId);
+
+        assertThatThrownBy(() -> reportService.reportUser(targetUserId, targetUserId, request))
+                .isInstanceOf(SelfReportForbiddenException.class);
+
+        when(reportRepository.existsByReportedUserIdAndReporterId(targetUserId, reporterId)).thenReturn(true);
+        assertThatThrownBy(() -> reportService.reportUser(targetUserId, reporterId, request))
+                .isInstanceOf(ReportAlreadyExistsException.class);
+
+        when(jdbcTemplate.queryForList(anyString(), eq(1L)))
+                .thenReturn(List.of(Map.of("id", 1L, "is_system", true)));
+        assertThatThrownBy(() -> reportService.reportUser(1L, reporterId, request))
+                .isInstanceOf(ReviewNotFoundException.class);
     }
 }
-
