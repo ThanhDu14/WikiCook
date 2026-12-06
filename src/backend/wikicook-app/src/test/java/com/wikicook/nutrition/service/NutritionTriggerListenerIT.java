@@ -7,14 +7,16 @@ import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.reset;
 
+import com.wikicook.admin.dto.ApproveRecipeRequest;
+import com.wikicook.admin.service.RecipeModerationService;
 import com.wikicook.ai.quota.AiTrigger;
 import com.wikicook.nutrition.NutritionSeed;
 import com.wikicook.nutrition.domain.FailureReason;
 import com.wikicook.nutrition.domain.NutritionStatus;
 import com.wikicook.nutrition.domain.RecipeNutrition;
 import com.wikicook.nutrition.repository.RecipeNutritionRepository;
-import com.wikicook.recipe.api.RecipePublishedEvent;
-import com.wikicook.recipe.api.RecipesImportedEvent;
+import com.wikicook.common.event.RecipePublishedEvent;
+import com.wikicook.common.event.RecipesImportedEvent;
 import com.wikicook.support.AbstractPostgresIT;
 import java.util.List;
 import org.junit.jupiter.api.AfterEach;
@@ -46,6 +48,9 @@ class NutritionTriggerListenerIT extends AbstractPostgresIT {
     @Autowired
     RecipeNutritionRepository rows;
 
+    @Autowired
+    RecipeModerationService moderation;
+
     @MockitoSpyBean
     NutritionQueue queue;
 
@@ -65,6 +70,21 @@ class NutritionTriggerListenerIT extends AbstractPostgresIT {
 
     private void publishInTransaction(Object event) {
         transaction.executeWithoutResult(status -> events.publishEvent(event));
+    }
+
+    @Test
+    void approvingAPendingRecipeThroughModerationStartsAnEstimate() { // US2-1, FR-001: the real 100 approval path
+        long a = seed.recipeA();
+        jdbc.update("UPDATE recipes SET status = 'PENDING', submitted_at = now() WHERE id = ?", a);
+        int version = jdbc.queryForObject("SELECT version FROM recipes WHERE id = ?", Integer.class, a);
+
+        moderation.approveRecipe(a, seed.admin(), new ApproveRecipeRequest(version, null, null));
+
+        assertThat(rows.findById(a)).get().extracting(RecipeNutrition::status).isEqualTo(NutritionStatus.CALCULATING);
+        assertThat(queue.pending()).singleElement().satisfies(task -> {
+            assertThat(task.recipeId()).isEqualTo(a);
+            assertThat(task.trigger()).isEqualTo(AiTrigger.APPROVAL);
+        });
     }
 
     @Test

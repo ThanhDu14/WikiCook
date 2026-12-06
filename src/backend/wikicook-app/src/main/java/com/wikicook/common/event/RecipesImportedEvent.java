@@ -1,4 +1,4 @@
-package com.wikicook.recipe.api;
+package com.wikicook.common.event;
 
 import java.util.List;
 
