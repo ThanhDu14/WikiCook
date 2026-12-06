@@ -20,13 +20,13 @@ import com.wikicook.aiplanner.service.CandidateService;
 import com.wikicook.aiplanner.support.AiPlannerItBeans;
 import com.wikicook.aiplanner.support.RecipeFixtures;
 import com.wikicook.aiplanner.support.RecipeSeed;
-import com.wikicook.devstub.DevUserProvisioner;
-import com.wikicook.devstub.StubCurrentUser;
 import com.wikicook.mealplan.domain.DietType;
 import com.wikicook.mealplan.domain.ItemSource;
 import com.wikicook.mealplan.domain.Meal;
 import com.wikicook.mealplan.service.WeekCalendar;
 import com.wikicook.support.AbstractPostgresIT;
+import com.wikicook.support.AuthTestSupport;
+import com.wikicook.support.HeaderCurrentUser;
 import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.Duration;
@@ -61,15 +61,18 @@ import org.springframework.test.web.servlet.ResultActions;
  * not counted (US1-4, US5-4); an AI draft the client never saw is given back within ten minutes (edge case "mất
  * mạng"); anything else is a 204 that changes nothing.
  */
-@SpringBootTest(properties = {"wikicook.dev-stubs.enabled=true", "wikicook.ai.mode=mock"})
+@SpringBootTest(properties = "wikicook.ai.mode=mock")
 @AutoConfigureMockMvc
-@Import(AiPlannerItBeans.class)
+@Import({AiPlannerItBeans.class, HeaderCurrentUser.class, AuthTestSupport.class})
 class CancelGenerationIT extends AbstractPostgresIT {
 
     private static final AtomicLong NEXT_USER = new AtomicLong(4200);
 
     @Autowired
     MockMvc mvc;
+
+    @Autowired
+    AuthTestSupport authSupport;
 
     @Autowired
     ObjectMapper json;
@@ -89,8 +92,6 @@ class CancelGenerationIT extends AbstractPostgresIT {
     @Autowired
     CandidateService candidateService;
 
-    @Autowired
-    DevUserProvisioner provisioner;
 
     private long user;
     private Instant start;
@@ -101,6 +102,7 @@ class CancelGenerationIT extends AbstractPostgresIT {
         RecipeFixtures.clear(jdbc);
         RecipeSeed.seed(new RecipeFixtures(jdbc));
         user = NEXT_USER.incrementAndGet();
+        authSupport.createUserWithId(user); // StubCurrentUser used to create the row on every request
         start = Instant.now().truncatedTo(ChronoUnit.SECONDS);
         clock.set(start);
         nextWeek = WeekCalendar.currentWeekStart(Clock.fixed(start, ZoneOffset.UTC)).plusWeeks(1);
@@ -129,19 +131,19 @@ class CancelGenerationIT extends AbstractPostgresIT {
 
     private ResultActions generate(GenerateRequest request) throws Exception {
         return mvc.perform(post("/api/v1/ai-planner/weeks/{weekStart}/generations", nextWeek)
-                .header(StubCurrentUser.HEADER, user)
+                .header(HeaderCurrentUser.HEADER, user)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json.writeValueAsString(request)));
     }
 
     private ResultActions cancel(UUID requestId, long caller) throws Exception {
         return mvc.perform(delete("/api/v1/ai-planner/generations/{requestId}", requestId)
-                .header(StubCurrentUser.HEADER, caller));
+                .header(HeaderCurrentUser.HEADER, caller));
     }
 
     private int remaining() throws Exception {
         MvcResult result = mvc.perform(get("/api/v1/ai-planner/weeks/{weekStart}/options", nextWeek)
-                        .header(StubCurrentUser.HEADER, user))
+                        .header(HeaderCurrentUser.HEADER, user))
                 .andExpect(status().isOk())
                 .andReturn();
         return json.readTree(result.getResponse().getContentAsString()).path("remaining").asInt();
@@ -216,7 +218,7 @@ class CancelGenerationIT extends AbstractPostgresIT {
 
     @Test
     void aConfirmedDraftStaysCounted() throws Exception {
-        provisioner.ensure(user);
+        authSupport.createUserWithId(user);
         GenerateRequest request = monday();
         JsonNode draft = aiDraft(request);
         List<ConfirmRequest.Item> items = new ArrayList<>();
@@ -225,7 +227,7 @@ class CancelGenerationIT extends AbstractPostgresIT {
                     Meal.valueOf(item.path("meal").asText()), item.path("recipeId").asLong(), 2, ItemSource.AI));
         }
         mvc.perform(post("/api/v1/ai-planner/weeks/{weekStart}/confirm", nextWeek)
-                        .header(StubCurrentUser.HEADER, user)
+                        .header(HeaderCurrentUser.HEADER, user)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(new ConfirmRequest(request.requestId(), items))))
                 .andExpect(status().isOk());

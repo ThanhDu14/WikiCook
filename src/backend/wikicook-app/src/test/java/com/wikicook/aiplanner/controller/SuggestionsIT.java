@@ -17,8 +17,6 @@ import com.wikicook.aiplanner.dto.GenerationConstraints;
 import com.wikicook.aiplanner.repository.TasteProfileQuery;
 import com.wikicook.aiplanner.support.RecipeEmbeddingFixtures;
 import com.wikicook.aiplanner.support.RecipeFixtures;
-import com.wikicook.devstub.DevUserProvisioner;
-import com.wikicook.devstub.StubCurrentUser;
 import com.wikicook.mealplan.api.DraftItem;
 import com.wikicook.mealplan.api.MealPlanWriteFacade;
 import com.wikicook.mealplan.domain.DietType;
@@ -28,6 +26,8 @@ import com.wikicook.mealplan.port.DietaryProfilePort;
 import com.wikicook.mealplan.port.PlannerProfile;
 import com.wikicook.mealplan.service.WeekCalendar;
 import com.wikicook.support.AbstractPostgresIT;
+import com.wikicook.support.AuthTestSupport;
+import com.wikicook.support.HeaderCurrentUser;
 import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -43,6 +43,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -55,8 +56,9 @@ import org.springframework.test.web.servlet.ResultActions;
  * ({@link RecipeEmbeddingFixtures}) and the taste vector comes from a test {@link TasteProfileQuery} (research R17),
  * so nothing here calls a provider.
  */
-@SpringBootTest(properties = {"wikicook.dev-stubs.enabled=true", "wikicook.ai.mode=mock"})
+@SpringBootTest(properties = "wikicook.ai.mode=mock")
 @AutoConfigureMockMvc
+@Import({HeaderCurrentUser.class, AuthTestSupport.class})
 class SuggestionsIT extends AbstractPostgresIT {
 
     private static final AtomicLong NEXT_USER = new AtomicLong(4300);
@@ -116,6 +118,9 @@ class SuggestionsIT extends AbstractPostgresIT {
     MockMvc mvc;
 
     @Autowired
+    AuthTestSupport authSupport;
+
+    @Autowired
     ObjectMapper json;
 
     @Autowired
@@ -136,8 +141,6 @@ class SuggestionsIT extends AbstractPostgresIT {
     @Autowired
     MealPlanWriteFacade mealPlans;
 
-    @Autowired
-    DevUserProvisioner provisioner;
 
     @Autowired
     AiQuotaService quota;
@@ -160,7 +163,7 @@ class SuggestionsIT extends AbstractPostgresIT {
         settings.taste = null;
         settings.tasteDelayMillis = 0;
         user = NEXT_USER.incrementAndGet();
-        provisioner.ensure(user);
+        authSupport.createUserWithId(user); // StubCurrentUser used to create the row on every request
 
         RecipeFixtures.clear(jdbc);
         RecipeFixtures f = new RecipeFixtures(jdbc);
@@ -200,7 +203,7 @@ class SuggestionsIT extends AbstractPostgresIT {
 
     private ResultActions suggestions(DayOfWeek day, String... params) throws Exception {
         var request = get("/api/v1/ai-planner/weeks/{weekStart}/suggestions", nextWeek)
-                .header(StubCurrentUser.HEADER, user)
+                .header(HeaderCurrentUser.HEADER, user)
                 .param("day", day.name())
                 .param("meal", "BREAKFAST");
         for (int i = 0; i < params.length; i += 2) {
@@ -272,9 +275,9 @@ class SuggestionsIT extends AbstractPostgresIT {
         mine.forEach(item -> assertThat(item.path("totalTimeMinutes").asInt()).isLessThanOrEqualTo(20));
 
         long other = NEXT_USER.incrementAndGet();
-        provisioner.ensure(other);
+        authSupport.createUserWithId(other);
         JsonNode theirs = items(mvc.perform(get("/api/v1/ai-planner/weeks/{weekStart}/suggestions", nextWeek)
-                .header(StubCurrentUser.HEADER, other)
+                .header(HeaderCurrentUser.HEADER, other)
                 .param("day", "TUESDAY").param("meal", "BREAKFAST").param("requestId", requestId.toString())));
         assertThat(theirs.size()).as("someone else's requestId gives their own profile").isGreaterThan(1);
     }

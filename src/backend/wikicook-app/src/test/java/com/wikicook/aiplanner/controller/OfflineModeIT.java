@@ -15,11 +15,12 @@ import com.wikicook.aiplanner.dto.GenerationConstraints;
 import com.wikicook.aiplanner.repository.EligibleRecipeQuery;
 import com.wikicook.aiplanner.support.RecipeFixtures;
 import com.wikicook.aiplanner.support.RecipeSeed;
-import com.wikicook.devstub.StubCurrentUser;
 import com.wikicook.mealplan.domain.DietType;
 import com.wikicook.mealplan.domain.Meal;
 import com.wikicook.mealplan.service.WeekCalendar;
 import com.wikicook.support.AbstractPostgresIT;
+import com.wikicook.support.AuthTestSupport;
+import com.wikicook.support.HeaderCurrentUser;
 import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.Duration;
@@ -37,6 +38,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
@@ -45,14 +47,18 @@ import org.springframework.test.web.servlet.MvcResult;
  * dish allowed by the hard rules, no recipe twice, and the hourly allowance untouched (US6-1, US6-4, SC-002a);
  * "Gợi ý cho bạn" still works because it calls no provider (FR-033, FR-037).
  */
-@SpringBootTest(properties = {"wikicook.dev-stubs.enabled=true", "wikicook.ai.mode=offline"})
+@SpringBootTest(properties = "wikicook.ai.mode=offline")
 @AutoConfigureMockMvc
+@Import({HeaderCurrentUser.class, AuthTestSupport.class})
 class OfflineModeIT extends AbstractPostgresIT {
 
     private static final Duration SC_002A = Duration.ofSeconds(2);
 
     @Autowired
     MockMvc mvc;
+
+    @Autowired
+    AuthTestSupport authSupport;
 
     @Autowired
     ObjectMapper json;
@@ -72,13 +78,14 @@ class OfflineModeIT extends AbstractPostgresIT {
 
     @BeforeEach
     void seed() {
+        authSupport.createUserWithId(user);
         RecipeFixtures.clear(jdbc);
         seed = RecipeSeed.seed(new RecipeFixtures(jdbc));
     }
 
     private int remaining() throws Exception {
         MvcResult result = mvc.perform(get("/api/v1/ai-planner/weeks/{weekStart}/options", nextWeek)
-                        .header(StubCurrentUser.HEADER, user))
+                        .header(HeaderCurrentUser.HEADER, user))
                 .andExpect(status().isOk())
                 .andReturn();
         return json.readTree(result.getResponse().getContentAsString()).path("remaining").asInt();
@@ -95,7 +102,7 @@ class OfflineModeIT extends AbstractPostgresIT {
 
         long start = System.nanoTime();
         MvcResult result = mvc.perform(post("/api/v1/ai-planner/weeks/{weekStart}/generations", nextWeek)
-                        .header(StubCurrentUser.HEADER, user)
+                        .header(HeaderCurrentUser.HEADER, user)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(request)))
                 .andExpect(status().isOk())
@@ -145,7 +152,7 @@ class OfflineModeIT extends AbstractPostgresIT {
     @Test
     void suggestionsNeedNoProviderSoTheyWorkOffline_FR_033_FR_037() throws Exception {
         MvcResult result = mvc.perform(get("/api/v1/ai-planner/weeks/{weekStart}/suggestions", nextWeek)
-                        .header(StubCurrentUser.HEADER, user)
+                        .header(HeaderCurrentUser.HEADER, user)
                         .param("day", "TUESDAY")
                         .param("meal", "LUNCH"))
                 .andExpect(status().isOk())
