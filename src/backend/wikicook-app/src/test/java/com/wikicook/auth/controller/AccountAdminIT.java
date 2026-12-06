@@ -8,6 +8,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wikicook.auth.api.AccountAdminFacade;
+import com.wikicook.auth.api.AccountBannedEvent;
 import com.wikicook.common.security.AccountStatus;
 import com.wikicook.common.security.Role;
 import com.wikicook.support.AbstractPostgresIT;
@@ -31,7 +32,9 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Import;
+import org.springframework.context.event.EventListener;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.security.core.authority.AuthorityUtils;
@@ -46,8 +49,26 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
  */
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import(AuthTestSupport.class)
+@Import({AuthTestSupport.class, AccountAdminIT.BanEventRecorder.class})
 class AccountAdminIT extends AbstractPostgresIT {
+
+    @TestConfiguration(proxyBeanMethods = false)
+    static class BanEventRecorder {
+        private final List<AccountBannedEvent> events = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+        @EventListener
+        void onBanned(AccountBannedEvent event) {
+            events.add(event);
+        }
+
+        void clear() {
+            events.clear();
+        }
+
+        List<AccountBannedEvent> events() {
+            return List.copyOf(events);
+        }
+    }
 
     @Autowired
     MockMvc mvc;
@@ -64,9 +85,13 @@ class AccountAdminIT extends AbstractPostgresIT {
     @Autowired
     AccountAdminFacade facade;
 
+    @Autowired
+    BanEventRecorder banEvents;
+
     @BeforeEach
     void setUp() {
         support.resetThrottle();
+        banEvents.clear();
     }
 
     private SignedIn admin() {
@@ -604,5 +629,18 @@ class AccountAdminIT extends AbstractPostgresIT {
         assertThat(call(get("/api/v1/admin/users/" + banned), moderator(), null).getStatus()).isEqualTo(403);
         assertThat(call(get("/api/v1/admin/users/" + banned), null, null).getStatus()).isEqualTo(401);
         assertThat(call(get("/api/v1/admin/users/987654321"), admin, null).getStatus()).isEqualTo(404);
+    }
+
+    @Test
+    @DisplayName("T047a: permanent ban publishes AccountBannedEvent synchronously with userId, actorId and reason")
+    void banPublishesAccountBannedEventSynchronously() throws Exception {
+        SignedIn admin = admin();
+        long target = member();
+
+        MockHttpServletResponse response = ban(admin, target, "Serious spam offense");
+
+        assertThat(response.getStatus()).isEqualTo(200);
+        assertThat(banEvents.events())
+                .containsExactly(new AccountBannedEvent(target, admin.userId(), "Serious spam offense"));
     }
 }
