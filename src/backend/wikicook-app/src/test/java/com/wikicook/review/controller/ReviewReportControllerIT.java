@@ -57,6 +57,7 @@ class ReviewReportControllerIT extends AbstractPostgresIT {
 
         RecipeFixtures rf = new RecipeFixtures(jdbc);
         recipeId = rf.publishedRecipe("Cơm tấm sườn bì chả", "Gạo tấm");
+        jdbc.update("UPDATE recipes SET author_id = ? WHERE id = ?", authorId, recipeId);
 
         Review review = Review.builder()
                 .recipeId(recipeId)
@@ -130,9 +131,88 @@ class ReviewReportControllerIT extends AbstractPostgresIT {
                     .andExpect(status().isCreated());
         }
 
-        // Verify review is now HIDDEN
+        // Verify review is now HIDDEN and CONTENT_AUTO_QUARANTINED audit entry was written with null actor_id
         Review updated = reviewRepository.findById(reviewId).orElseThrow();
         assertThat(updated.getStatus()).isEqualTo(ReviewStatus.HIDDEN);
+
+        Long auditCount = jdbc.queryForObject("""
+                SELECT count(*) FROM audit_logs
+                 WHERE action = 'CONTENT_AUTO_QUARANTINED'
+                   AND actor_id IS NULL
+                   AND target_type = 'REVIEW'
+                   AND target_id = ?
+                   AND (details->>'reportCount')::int = 10
+                """, Long.class, reviewId);
+        assertThat(auditCount).isEqualTo(1L);
+    }
+
+    @Test
+    @DisplayName("T036: Member reports published recipe (201), duplicate returns 409, self-report returns 403")
+    void testReportRecipeEndpoints() throws Exception {
+        CreateReportRequest req = new CreateReportRequest(ReportReason.COPYRIGHT, "Sao chép từ sách nấu ăn");
+
+        mvc.perform(post("/api/v1/recipes/{recipeId}/reports", recipeId)
+                        .header(HeaderCurrentUser.HEADER, reporterId1)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(req)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.targetType").value("RECIPE"))
+                .andExpect(jsonPath("$.targetId").value(recipeId))
+                .andExpect(jsonPath("$.status").value("OPEN"));
+
+        // Duplicate report by same reporter -> 409
+        mvc.perform(post("/api/v1/recipes/{recipeId}/reports", recipeId)
+                        .header(HeaderCurrentUser.HEADER, reporterId1)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(req)))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.type").value("https://wikicook.com/errors/report-already-exists"));
+
+        // Self-report by recipe author -> 403
+        mvc.perform(post("/api/v1/recipes/{recipeId}/reports", recipeId)
+                        .header(HeaderCurrentUser.HEADER, authorId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(req)))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.type").value("https://wikicook.com/errors/self-report-forbidden"));
+    }
+
+    @Test
+    @DisplayName("T036: Member reports another user (201), duplicate returns 409, self-report returns 403, system returns 404")
+    void testReportUserEndpoints() throws Exception {
+        CreateReportRequest req = new CreateReportRequest(ReportReason.SPAM, "Tài khoản rải link quảng cáo");
+
+        mvc.perform(post("/api/v1/users/{userId}/reports", reviewerId)
+                        .header(HeaderCurrentUser.HEADER, reporterId1)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(req)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.targetType").value("USER"))
+                .andExpect(jsonPath("$.targetId").value(reviewerId))
+                .andExpect(jsonPath("$.status").value("OPEN"));
+
+        // Duplicate report -> 409
+        mvc.perform(post("/api/v1/users/{userId}/reports", reviewerId)
+                        .header(HeaderCurrentUser.HEADER, reporterId1)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(req)))
+                .andExpect(status().isConflict());
+
+        // Self-report -> 403
+        mvc.perform(post("/api/v1/users/{userId}/reports", reporterId1)
+                        .header(HeaderCurrentUser.HEADER, reporterId1)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(req)))
+                .andExpect(status().isForbidden());
+
+        // System account -> 404
+        Long systemId = jdbc.queryForObject(
+                "INSERT INTO users (email, display_name, is_system) VALUES (?, 'System Bot', true) RETURNING id",
+                Long.class, "sys-" + java.util.UUID.randomUUID() + "@wikicook.test");
+        mvc.perform(post("/api/v1/users/{userId}/reports", systemId)
+                        .header(HeaderCurrentUser.HEADER, reporterId1)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(req)))
+                .andExpect(status().isNotFound());
     }
 }
-

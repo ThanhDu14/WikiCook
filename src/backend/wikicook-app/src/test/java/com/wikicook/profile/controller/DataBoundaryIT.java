@@ -38,9 +38,10 @@ import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandl
  * T112, SC-004, US2-7, US2-8: a person's email and dietary data reach nobody else. With the real security (JWT, not the
  * test header) it walks every GET route of the application as a guest, as a second Member and as an Administrator, and
  * scans every body for what was seeded for the victim: the email, a private ingredient name, a private cuisine name,
- * and the household size and time limit. The private names belong to rows that no catalogue lists (a proposed
- * ingredient, an inactive cuisine), so only a leak of the profile itself can show them. The Administrator may read the
- * email on {@code GET /admin/users/{id}} and nowhere else; nobody but the victim reads any dietary value.
+ * and the household size and time limit. The private cuisine belongs to an inactive row that no catalogue lists, so
+ * only a leak of the profile itself can show it. The Administrator may read the email on {@code GET /admin/users/{id}}
+ * and triage system-wide {@code PROPOSED} ingredients on {@code GET /admin/ingredient-proposals} (Spec 100 AD11, with
+ * no link to the victim's dietary profile or email); nobody but the victim reads any dietary value.
  */
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -48,6 +49,7 @@ import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandl
 class DataBoundaryIT extends AbstractPostgresIT {
 
     private static final String ADMIN_ACCOUNT = "/api/v1/admin/users/";
+    private static final String ADMIN_INGREDIENT_PROPOSALS = "/api/v1/admin/ingredient-proposals";
 
     @Autowired
     MockMvc mvc;
@@ -151,14 +153,18 @@ class DataBoundaryIT extends AbstractPostgresIT {
         return answers;
     }
 
-    private List<String> leaks(List<Answer> answers, boolean emailAllowedOnAdminAccount) {
+    private List<String> leaks(List<Answer> answers, boolean adminViewAllowed) {
         List<String> leaks = new ArrayList<>();
         for (Answer answer : answers) {
-            boolean adminAccount = emailAllowedOnAdminAccount && answer.url().equals(ADMIN_ACCOUNT + victim.userId());
+            boolean adminAccount = adminViewAllowed && answer.url().equals(ADMIN_ACCOUNT + victim.userId());
             if (!adminAccount && answer.body().contains(email)) {
                 leaks.add("email in " + answer.url());
             }
+            boolean adminProposalQueue = adminViewAllowed && answer.url().equals(ADMIN_INGREDIENT_PROPOSALS);
             for (String secret : List.of(secretIngredient, secretCuisine, "\"householdSize\":17", "\"maxCookTimeMinutes\":137")) {
+                if (adminProposalQueue && secret.equals(secretIngredient)) {
+                    continue;
+                }
                 if (answer.body().contains(secret)) {
                     leaks.add(secret + " in " + answer.url());
                 }
@@ -253,7 +259,8 @@ class DataBoundaryIT extends AbstractPostgresIT {
             }
             boolean write = entry.getKey().getMethodsCondition().getMethods().stream().anyMatch(m -> !m.name().equals("GET"));
             for (String pattern : entry.getKey().getPathPatternsCondition().getPatternValues()) {
-                if (write && !pattern.startsWith("/api/v1/me/")) {
+                // except the closure of a banned account (011 FR-037b): the account is whoever the single-use token of 010 names
+                if (write && !pattern.startsWith("/api/v1/me/") && !pattern.equals("/api/v1/account-closure")) {
                     offenders.add(pattern);
                 }
             }

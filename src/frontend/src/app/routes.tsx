@@ -8,7 +8,19 @@ import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { RegisterPage } from '@/features/auth/pages/RegisterPage';
 import { ResetPasswordPage } from '@/features/auth/pages/ResetPasswordPage';
 import { VerifyEmailPage } from '@/features/auth/pages/VerifyEmailPage';
-import { RedirectIfAuthenticated, RequireAuth } from '@/features/auth/guards';
+import { RedirectIfAuthenticated, RequireAuth, RequireRole } from '@/features/auth/guards';
+import { AdminLayout } from '@/features/admin/components/AdminLayout';
+import { AdminAuditLogsPage } from '@/features/admin/pages/AdminAuditLogsPage';
+import { AdminDashboardPage } from '@/features/admin/pages/AdminDashboardPage';
+import { AdminFeaturedPage } from '@/features/admin/pages/AdminFeaturedPage';
+import { AdminNutritionSlotPage } from '@/features/admin/pages/AdminNutritionSlotPage';
+import { AdminTaxonomyPage } from '@/features/admin/pages/AdminTaxonomyPage';
+import { AdminUsersPage } from '@/features/admin/pages/AdminUsersPage';
+import { IngredientProposalsPage } from '@/features/admin/pages/IngredientProposalsPage';
+import { ModerationDetailPage } from '@/features/admin/pages/ModerationDetailPage';
+import { ModerationQueuePage } from '@/features/admin/pages/ModerationQueuePage';
+import { ReportDetailPage } from '@/features/admin/pages/ReportDetailPage';
+import { ReportsQueuePage } from '@/features/admin/pages/ReportsQueuePage';
 import { MealPlannerPage } from '@/features/meal-planner/pages/MealPlannerPage';
 import { NutritionPreviewPage } from '@/features/nutrition/pages/NutritionPreviewPage';
 import { HomePage } from '@/features/search/pages/HomePage';
@@ -17,8 +29,12 @@ import { ShoppingHistoryPage } from '@/features/shopping-list/ShoppingHistoryPag
 import { ShoppingListPage } from '@/features/shopping-list/ShoppingListPage';
 import { CookingPage } from '@/features/cooking-mode/pages/CookingPage';
 import { DietaryProfilePage } from '@/features/profile/pages/DietaryProfilePage';
+import { AccountClosurePage } from '@/features/profile/pages/AccountClosurePage';
+import { DeleteAccountPage } from '@/features/profile/pages/DeleteAccountPage';
 import { EditProfilePage } from '@/features/profile/pages/EditProfilePage';
+import { GoodbyePage } from '@/features/profile/pages/GoodbyePage';
 import { MyAccountPage } from '@/features/profile/pages/MyAccountPage';
+import { SecurityPage } from '@/features/profile/pages/SecurityPage';
 import { RecipeReviewsPage } from '@/features/reviews/RecipeReviewsPage';
 import { PublicProfilePage } from '@/features/profile/pages/PublicProfilePage';
 import { AppLayout } from './AppLayout';
@@ -39,6 +55,35 @@ export const routes: RouteObject[] = [
     path: 'cooking/:recipeId',
     element: <CookingPage />,
   },
+  // Admin Dashboard & Content Moderation (spec 100): RequireRole defense-in-depth at both /admin and Admin-only sections.
+  {
+    path: 'admin',
+    element: <RequireRole minRole="MODERATOR" />,
+    children: [
+      {
+        element: <AdminLayout />,
+        children: [
+          { index: true, element: <AdminDashboardPage /> },
+          { path: 'moderation', element: <ModerationQueuePage /> },
+          { path: 'moderation/:id', element: <ModerationDetailPage /> },
+          { path: 'reports', element: <ReportsQueuePage /> },
+          { path: 'reports/:id', element: <ReportDetailPage /> },
+          { path: 'ingredient-proposals', element: <IngredientProposalsPage /> },
+          { path: 'users', element: <AdminUsersPage /> },
+          {
+            element: <RequireRole minRole="ADMINISTRATOR" />,
+            children: [
+              { path: 'taxonomy', element: <AdminTaxonomyPage /> },
+              { path: 'featured', element: <AdminFeaturedPage /> },
+              { path: 'nutrition', element: <AdminNutritionSlotPage /> },
+              { path: 'audit-logs', element: <AdminAuditLogsPage /> },
+              { path: 'audit', element: <Navigate to="/admin/audit-logs" replace /> },
+            ],
+          },
+        ],
+      },
+    ],
+  },
   // Sign-in screens (spec 010): outside the app shell, with their own two-column layout. A signed-in user is sent on.
   {
     element: <RedirectIfAuthenticated />,
@@ -53,6 +98,9 @@ export const routes: RouteObject[] = [
   { path: 'check-email', element: <CheckEmailPage /> },
   { path: 'verify-email', element: <VerifyEmailPage /> },
   { path: 'account-status', element: <AccountStatusPage /> },
+  // 011 US4: a banned user closes the account with the closure token of the link (no session), and everyone lands on /goodbye.
+  { path: 'account-closure', element: <AccountClosurePage /> },
+  { path: 'goodbye', element: <GoodbyePage /> },
   {
     element: <AppLayout />,
     children: [
@@ -71,6 +119,8 @@ export const routes: RouteObject[] = [
           { path: 'profile', element: <MyAccountPage /> },
           { path: 'profile/edit', element: <EditProfilePage /> },
           { path: 'profile/dietary', element: <DietaryProfilePage /> },
+          { path: 'profile/security', element: <SecurityPage /> },
+          { path: 'profile/delete', element: <DeleteAccountPage /> },
         ],
       },
       // Offline-first pages (040): the list stays usable without a session, so no dialog covers it.

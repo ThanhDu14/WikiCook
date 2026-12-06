@@ -48,5 +48,26 @@ public class ReviewReportController {
         long userId = currentUserId.requireId();
         return reportService.reportCooksnap(cooksnapId, userId, request);
     }
-}
 
+    @Operation(summary = "Báo cáo vi phạm một công thức đã xuất bản")
+    @PostMapping("/recipes/{recipeId}/reports")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ReportResponse reportRecipe(
+            @PathVariable Long recipeId,
+            @Valid @RequestBody CreateReportRequest request
+    ) {
+        long userId = currentUserId.requireId();
+        return reportService.reportRecipe(recipeId, userId, request);
+    }
+
+    @Operation(summary = "Báo cáo vi phạm một tài khoản người dùng")
+    @PostMapping("/users/{userId}/reports")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ReportResponse reportUser(
+            @PathVariable Long userId,
+            @Valid @RequestBody CreateReportRequest request
+    ) {
+        long reporterId = currentUserId.requireId();
+        return reportService.reportUser(userId, reporterId, request);
+    }
+}

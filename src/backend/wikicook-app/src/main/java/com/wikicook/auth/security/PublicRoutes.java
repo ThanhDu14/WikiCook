@@ -41,7 +41,9 @@ public final class PublicRoutes {
             PATHS.matcher("/v3/api-docs/**"),
             PATHS.matcher("/swagger-ui.html"),
             PATHS.matcher("/swagger-ui/**"),
-            PATHS.matcher(HttpMethod.GET, "/api/v1/media/cooksnaps/**"));
+            PATHS.matcher(HttpMethod.GET, "/api/v1/media/cooksnaps/**"),
+            // 011 FR-037b: a banned user has no session; the single-use closureToken in the body is the only key (010 R16)
+            PATHS.matcher(HttpMethod.POST, "/api/v1/account-closure"));
 
     private static final RequestMatcher OPTIONALLY_SIGNED_IN = new OrRequestMatcher(
             // 020: a guest searches recipes (020 acceptance 3.4); a signed-in user gets their dietary profile applied
@@ -52,6 +54,12 @@ public final class PublicRoutes {
             PATHS.matcher(HttpMethod.GET, "/api/v1/profiles/*"),
             PATHS.matcher(HttpMethod.GET, "/api/v1/profiles/*/recipes"),
             PATHS.matcher(HttpMethod.GET, "/api/v1/media/avatars/*"),
+            // 060: recipe detail (a guest reads a published recipe, the author also a draft) and its uploaded
+            // images GET /api/v1/media/{storageKey}: one segment, so avatars and cooksnaps are not matched here
+            PATHS.matcher(HttpMethod.GET, "/api/v1/recipes/{id:\\d+}"),
+            PATHS.matcher(HttpMethod.GET, "/api/v1/media/*"),
+            // 060: the wizard's lookup lists (cuisines, units, tags, ...), catalogue data only
+            PATHS.matcher(HttpMethod.GET, "/api/v1/recipes/editor/options"),
             // 070: public recipe reviews
             PATHS.matcher(HttpMethod.GET, "/api/v1/recipes/*/reviews"),
             // 090: the estimate and the allergen warnings of a recipe page; a signed-in reader gets their own

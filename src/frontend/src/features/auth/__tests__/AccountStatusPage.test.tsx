@@ -61,6 +61,20 @@ describe('AccountStatusPage (spec 010 T063, W-AU07)', () => {
     expect(window.location.hash).toBe('');
   });
 
+  it('FR-037b, 010 R16: a banned account that gave the right password gets a link to close it, the single-use token in the fragment', () => {
+    window.history.replaceState(null, '', '/account-status#code=ACCOUNT_BANNED&reason=Spam&closureToken=ab%2Bc');
+    renderPage(null);
+
+    expect(screen.getByRole('link', { name: 'Đóng tài khoản' })).toHaveAttribute('href', '/account-closure#token=ab%2Bc');
+  });
+
+  it('a ban without a closure token (the password was not given) has no link to close the account', () => {
+    window.history.replaceState(null, '', '/account-status#code=ACCOUNT_BANNED&reason=Spam');
+    renderPage(null);
+
+    expect(screen.queryByRole('link', { name: 'Đóng tài khoản' })).not.toBeInTheDocument();
+  });
+
   it('goes to /login when there is nothing to explain', () => {
     renderPage(null);
 
