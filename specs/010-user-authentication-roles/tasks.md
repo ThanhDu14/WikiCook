@@ -516,4 +516,4 @@ Task: "T075 AccountStatusPage in src/frontend/src/features/auth/pages/AccountSta
 - Mã scenario (US1-3…) và edge case trong mô tả test dùng cho ma trận truy vết T188.
 - Commit theo Conventional Commits kèm mã Jira của phần đang làm (mục "Mã Jira"), ví dụ `feat(auth): add sign-in API (SCRUM-74)`.
 - Dừng ở mỗi Checkpoint để kiểm chứng story độc lập.
-- Không sửa `src/specs/` (bản sao cũ).
+- Mỗi khi đổi artifact của 010, đồng bộ `src/specs/010-user-authentication-roles/` (PA5, `src/README.md`).

@@ -3,7 +3,7 @@
 *Người làm: Mai Văn Hiển (`@MaiHien3507`) | Người duyệt: Lê Quốc Hưng (`@LqHung06`) | Hạn: 06/12/2026*
 *Trạng thái tài liệu: **bản nháp của giai đoạn A (Spec Kit), 02/12/2026, chờ duyệt**. Cột "Kết quả" để trống tới khi chạy thật ở giai đoạn B; không tick khi chưa chạy.*
 
-Nguồn: `docs/management/reports/sprint-04/sprint-04-report.md` mục 4.5; `specs/010-user-authentication-roles/` (R2, R7, R17, T144, T149a, T149b, T175, T175a); `specs/011-user-profile-dietary/` (US3, US4, FR-027–FR-038, SC-005, SC-006, R10, R11, T072a–T102, T130a). Thư mục `specs/` là bản chính; `src/specs/` là bản chép cũ từ PA2 (chỉ `spec.md` và `checklists`, cũ hơn từ 24/10/2026) nên không sửa.
+Nguồn: `docs/management/reports/sprint-04/sprint-04-report.md` mục 4.5; `specs/010-user-authentication-roles/` (R2, R7, R17, T144, T149a, T149b, T175, T175a); `specs/011-user-profile-dietary/` (US3, US4, FR-027–FR-038, SC-005, SC-006, R10, R11, T072a–T102, T130a). Thư mục `specs/` là bản chính; `src/specs/` là bản nộp, được đồng bộ từ `specs/` theo quy tắc PA5 (`src/README.md`); 010 và 011 đã được đồng bộ trong PR này.
 
 Quy ước cột **Loại**: `WM` = chạy với WireMock (không chứng minh Google thật); `IT` = integration test Testcontainers; `UT` = unit test; `FE` = Vitest trên `msw`; `E2E` = Playwright; `MAN` = kiểm tay trên Docker Compose; `GOOGLE` = cần Google client thật (T178), đang 🚧 CHẶN.
 

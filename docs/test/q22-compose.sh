@@ -1,20 +1,29 @@
 #!/usr/bin/env bash
 # Quickstart 011 Q22 on the Docker Compose stack (run from the repo root; stack up from clean data).
+# Exit code: 0 only when every assertion passed; 1 when any assertion failed; 2 when a prerequisite or a
+# setup step failed (the run is then not a valid result). Self-test: docs/test/q22-compose-selftest.sh.
+set -euo pipefail
+die() { echo "SETUP ERROR: $*" >&2; exit 2; }
+for c in docker curl python; do command -v "$c" >/dev/null 2>&1 || die "missing prerequisite: $c"; done
+docker compose exec -T db true >/dev/null 2>&1 || die "Docker Compose stack is not up (db service unreachable)"
 B=http://localhost:3000/api/v1
 PASS=0; FAIL=0
 Q() { docker compose exec -T db psql -U wikicook -d wikicook -At -c "$1"; }
 ok() { if [ "$2" = "$3" ]; then echo "PASS $1"; PASS=$((PASS+1)); else echo "FAIL $1 (got '$2', want '$3')"; FAIL=$((FAIL+1)); fi; }
-code() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
+code() { curl -s -o /dev/null -w '%{http_code}' "$@" || echo 000; }
 J='Content-Type: application/json'; C='X-WikiCook-Client: web'
 PW='Current-pass-1'
 reg() { curl -s -o /dev/null -w '%{http_code}' -X POST $B/auth/register -H "$J" -H "$C" -d "{\"displayName\":\"$2\",\"email\":\"$1\",\"password\":\"$PW\",\"confirmPassword\":\"$PW\"}"; }
 login() { curl -s -X POST $B/auth/login -H "$J" -H "$C" -d "{\"email\":\"$1\",\"password\":\"$PW\",\"rememberMe\":false}" | python -c "import sys,json;print(json.load(sys.stdin)['accessToken'])"; }
 
 U=q22-target@test.wikicook.local; V=q22-other@test.wikicook.local
-reg $U "Nguoi Xoa" >/dev/null; reg $V "Nguoi Khac" >/dev/null
+[ "$(reg $U "Nguoi Xoa")" = 201 ] || die "cannot register $U"
+[ "$(reg $V "Nguoi Khac")" = 201 ] || die "cannot register $V"
 Q "UPDATE users SET email_verified_at = now() WHERE email IN ('$U','$V')" >/dev/null
 UID_=$(Q "SELECT id FROM users WHERE email='$U'"); VID=$(Q "SELECT id FROM users WHERE email='$V'")
+[ -n "$UID_" ] && [ -n "$VID" ] || die "users were not created"
 TA=$(login $U); TB=$(login $U); TV=$(login $V)
+[ -n "$TA" ] && [ -n "$TB" ] && [ -n "$TV" ] || die "sign in failed"
 
 Q "INSERT INTO cuisines (id,name,slug) OVERRIDING SYSTEM VALUE SELECT 9001,'Q22 cuisine','q22-cuisine' WHERE NOT EXISTS (SELECT 1 FROM cuisines)" >/dev/null
 Q "INSERT INTO categories (id,name,slug) OVERRIDING SYSTEM VALUE SELECT 9001,'Q22 category','q22-category' WHERE NOT EXISTS (SELECT 1 FROM categories)" >/dev/null
@@ -24,6 +33,7 @@ rec() { # status author title
 }
 R_PUB=$(rec PUBLISHED $UID_ 'Q22 published'); R_ARC=$(rec ARCHIVED $UID_ 'Q22 archived'); R_DRAFT=$(rec DRAFT $UID_ 'Q22 draft'); R_PEND=$(rec PENDING $UID_ 'Q22 pending')
 R_V=$(rec PUBLISHED $VID 'Q22 recipe of other')
+[ -n "$R_PUB" ] && [ -n "$R_ARC" ] && [ -n "$R_DRAFT" ] && [ -n "$R_PEND" ] && [ -n "$R_V" ] || die "recipes were not seeded"
 Q "INSERT INTO recipe_revisions (recipe_id,status,content) VALUES ($R_PUB,'DRAFT','{}'::jsonb)" >/dev/null
 
 # reviews on the other person's recipe: one by U (4 stars) with a cooksnap, one by V; the average is fixed at 5.00 / 2 and must not move
@@ -69,3 +79,4 @@ ok "audit ACCOUNT_DELETED once, no email or name in details" "$(Q "SELECT count(
 ok "no email hash kept (not banned)" "$(Q "SELECT count(*) FROM blocked_emails")" 0
 ok "same email registers again" "$(reg $U "Nguoi Moi")" 201
 echo "PASS=$PASS FAIL=$FAIL"
+[ "$FAIL" -eq 0 ] || exit 1
