@@ -3,7 +3,7 @@
 
 - **Course** CS300 / CSC13002 — Introduction to Software Engineering
 - **Assignment** PA5-2026, Group 05
-- **Version** 0.6-draft — Standup 02 preparation; actual meeting and final closeout pending
+- **Version** 0.7-draft — Standup 02 preparation; actual meeting and final closeout pending
 - **Snapshot** Repository reconciliation on 03/12/2026 (ICT), with review corrections and Jira read-back on 04/12/2026; the planning snapshot in §1.2 remains dated 01/12/2026. Standup 01 minutes were drafted on 04/12/2026 from Hưng’s confirmation of the 03/12 meeting; later source evidence is dated separately. Standup 02 preparation was added on 05/12/2026 and does not assert future meeting results
 
 ## Document Responsibility and Revision History
@@ -17,6 +17,7 @@
 | 04/12/2026 | 0.4 | Corrected 030/031 commit attribution after PR #125 review, completed the reconciliation-creation follow-up, distinguished the 27-item planning snapshot from 38 tracked items including subtasks, expanded AI usage disclosure and confirmed the subtask reviewer. | [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92), [PR #125](https://github.com/ThanhDu14/WikiCook/pull/125) |
 | 04/12/2026 | 0.5-draft | Drafted Standup 01 minutes from Hưng’s confirmation: 03/12, 19:30–21:00 ICT, Google Meet, five members present; member updates/next steps, unchanged owners/deadlines and outstanding TA questions recorded. Confirmed 060 draft/submission eligibility, 080 scope/contract follow-up and non-blocking 090 processing. Recorded the 03/12 agreement to use PENDING, confirmed by Hưng on 04/12; peer review remains pending and Standup 02 stays planned. | [SCRUM-114](https://wikicook.atlassian.net/browse/SCRUM-114) |
 | 05/12/2026 | 0.6-draft | Prepared the Standup 02 logistics, member-update, readiness, decision and action templates using the current main/PR/Jira evidence; no future attendance, decisions or Code Freeze result asserted. | [SCRUM-114](https://wikicook.atlassian.net/browse/SCRUM-114) |
+| 07/12/2026 | 0.7-draft | Refreshed the Standup 02 preparation snapshot after #123/#126/#128/#127/#145 merges; retained actual-meeting blanks and listed open integration/review gates. | [SCRUM-114](https://wikicook.atlassian.net/browse/SCRUM-114), PR #141 |
 
 ## 1. Sprint 05 Overview and Jira Backlog
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -263,7 +264,7 @@ Hưng confirms that existing task owners and Jira target dates were retained. He
 ### 2.3. Meeting 3 — Standup 02 (`SCRUM-114`) — PLANNED
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
 
-Planned for **08/12/2026, 22:00 ICT**. Prepared on 05/12 using `main @ bfd930f` and current GitHub/Jira evidence. **The meeting has not been recorded as held.** Everything below is an agenda, checklist or blank record. Recheck live sources at the meeting; the preparation snapshot is not its outcome. Standup 01 remains in §2.2; SCRUM-114 requires this actual record and Duy’s review before completion.
+Planned for **08/12/2026, 22:00 ICT**. Prepared on 05/12 and refreshed on 07/12 against `main @ 209e376` and current GitHub/Jira evidence. **The meeting has not been recorded as held.** Everything below is an agenda, checklist or blank record. Recheck live sources at the meeting; the preparation snapshot is not its outcome. Standup 01 remains in §2.2; SCRUM-114 requires this actual record and Duy’s review before completion.
 
 #### Standup 02 Logistics and Member Updates — To Fill After the Meeting
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -285,20 +286,20 @@ Planned for **08/12/2026, 22:00 ICT**. Prepared on 05/12 using `main @ bfd930f` 
 | Dự | TBC | TBC | TBC |
 | Chung | TBC | TBC | TBC |
 
-#### Proposed Readiness Agenda — Preparation Snapshot 05/12
+#### Proposed Readiness Agenda — Preparation Snapshot 07/12
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
 
 | Topic / question to ask | Owner to report | Evidence to bring / current preparation context |
 | --- | --- | --- |
 | Are contribution → moderation → search/detail flows working on one clean Compose SHA? | Duy, Chung, Dự, Hưng | Backend #129 merged; frontend #128 approved/open; #123/#132 need changes. Record current results, not earlier local-merge results. |
-| Are bookmarks 080 and nutrition/allergen 090 connected to the real detail page? | Hiển, Dự | #134 open; 090 implementation not present on checked main. Bring PR/contract and positive/invalid/timeout evidence. |
+| Are bookmarks 080 and nutrition/allergen 090 connected to the real detail page? | Hiển, Dự | #134 remains open; #143 has revised US5–US7 code but still needs changes (recalculation before commit and an asynchronous allergen test). Neither 080 nor 090 is on main. Detail/import remains #119. Bring reviewed contracts and measured results. |
 | Does import 040 work with planner data, and does Cooksnap survive app restart? | Dự, Chung | #119 remains open; real import and media persistence need integrated evidence. |
-| Are ≥50 core manual cases reviewed and ready/executed, with 090 verification? | Chung and all testers | #130 cases merged but Not Run; #127 awaits Dự; collect each suite’s reviewed/Not Run/Pass/Fail/Blocked counts. Do not count specification rows as runs. |
+| Are ≥50 core manual cases reviewed and ready/executed, with 090 verification? | Chung and all testers | #127 cases approved by Dự and merged 07/12; #145 (031 offline/cancel/suggestions) also merged. SCRUM-103 execution is underway separately; Hưng will supply the dated run ledger. #130 cases are on main. Collect reviewed/Not Run/Pass/Fail/Blocked counts per suite; a document merge is not execution. |
 | Are every failed case and retest linked to a real Jira Bug? | Chung, feature owners | Bring Bug keys, severity, reproduction, fix PR and affected regression cases. Review script false-green fixes in #132/#135. |
-| What remains for 010/011 and Spec Kit mirrors? | Hiển and all reconciliation owners | #135/#136 need changes; 010/011 mirrors and generated uploads must be addressed. #131 merged; reconcile its child’s Jira state. |
+| What remains for 010/011 and Spec Kit mirrors? | Hiển and all reconciliation owners | #135/#136 still need the Q22 self-test stub fix; prior mirror and generated-upload findings are resolved on those branches, but not merged. #131 merged; reconcile its child’s Jira state against DoD. |
 | Are five AI logs current? | Duy and all five | Standup 01 only reminded members; actually inspect logs this time and record specific missing sessions/owners. |
 | Can the team declare Code Freeze at 23:59 on 08/12? | Hưng, Duy, Hiển, Chung | Name remaining scope/bugs, proposed exceptions, owners and dates; no automatic freeze declaration. |
-| Are rc.1, Bug Bash, rehearsal, PDF/ZIP and TA dates ready? | Dự, Chung, Duy, Hưng | Plan rc.1/Bug Bash 09/12 and rehearsals 10/12, 12/12; #126 approved/open. Confirm official course dates and sprint closeout/extension. |
+| Are rc.1, Bug Bash, rehearsal, PDF/ZIP and TA dates ready? | Dự, Chung, Duy, Hưng | Plan rc.1/Bug Bash 09/12 and rehearsals 10/12, 12/12; #126 merged 06/12. Final exports/ZIP still belong to SCRUM-117. Confirm official course dates and sprint closeout/extension. |
 
 #### Demo and Test Evidence Checklist — Meeting-Time Results Pending
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
