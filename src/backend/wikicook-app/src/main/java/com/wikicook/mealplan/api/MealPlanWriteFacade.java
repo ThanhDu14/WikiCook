@@ -19,6 +19,12 @@ public interface MealPlanWriteFacade {
     Set<Long> plannedRecipeIds(long userId, LocalDate weekStart);
 
     /**
+     * Every dish of the week with a recipe, by day, meal and position in the meal; a recipe planned twice appears
+     * twice (031 FR-034, FR-035: which dish is on the same or the next day).
+     */
+    List<PlannedItem> plannedItems(long userId, LocalDate weekStart);
+
+    /**
      * Saves many dishes in one transaction (031 FR-018, FR-019). Dishes of the same {@code (day, meal)} keep their
      * list order inside the meal, at most 4 per meal (later ones are dropped). Skips the whole group of a meal that
      * already has a dish ({@code skippedOccupied}) and recipes no longer PUBLISHED ({@code skippedUnavailable}).

@@ -38,6 +38,19 @@ class InFlightGenerationsTest {
     }
 
     @Test
+    void cancelRunningCancelsOnlyTheCallersGenerationOfThatRequest_T082() {
+        UUID id = UUID.randomUUID();
+        try (InFlightGenerations.Running running = inFlight.begin(1, id)) {
+            assertThat(inFlight.cancelRunning(2, id)).isFalse();
+            assertThat(inFlight.cancelRunning(1, UUID.randomUUID())).isFalse();
+            assertThat(running.token().isCancelled()).isFalse();
+            assertThat(inFlight.cancelRunning(1, id)).isTrue();
+            assertThat(running.token().isCancelled()).isTrue();
+        }
+        assertThat(inFlight.cancelRunning(1, id)).as("no longer running").isFalse();
+    }
+
+    @Test
     void otherUsersAreNotBlocked() {
         try (InFlightGenerations.Running first = inFlight.begin(1, UUID.randomUUID());
              InFlightGenerations.Running second = inFlight.begin(2, UUID.randomUUID())) {

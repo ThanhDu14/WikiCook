@@ -5,6 +5,7 @@ import { Overlay } from '@/features/meal-planner/components/Overlay';
 import { vi as mp } from '@/features/meal-planner/strings.vi';
 import { DAYS, MEALS } from '@/features/meal-planner/types';
 import { aiPlannerApi, AiPlannerApiError, newRequestId } from '../api/aiPlannerApi';
+import { cancelGeneration, cancelWhenOnline } from '../lib/lostGenerations';
 import { nextAvailableAtOf, notEnoughOf } from '../lib/problem';
 import { strings } from '../strings.vi';
 import type { Day, DietType, DraftResponse, GenerateRequest, GenerationOptions, Meal, NotEnoughRecipes } from '../types';
@@ -65,9 +66,32 @@ export function AiGenerateDialog({ weekStart, options, initial = null, avoidReci
     options.remaining === 0 ? { kind: 'limit', nextAvailableAt: options.nextAvailableAt ?? null } : null,
   );
   const controller = useRef<AbortController | null>(null);
+  /** the generation being waited for: told to the server when its answer will not be used (research R9) */
+  const pending = useRef<string | null>(null);
 
-  // closing the dialog while waiting stops the wait
-  useEffect(() => () => controller.current?.abort(), []);
+  // the dialog going away while waiting (closed, or 030 hiding its actions) cancels the generation
+  useEffect(
+    () => () => {
+      controller.current?.abort();
+      if (pending.current) cancelGeneration(pending.current);
+      pending.current = null;
+    },
+    [],
+  );
+
+  // offline while waiting: the answer cannot arrive; cancel the generation once the network is back (edge case)
+  useEffect(() => {
+    if (!generating) return;
+    const lost = () => {
+      controller.current?.abort();
+      if (pending.current) cancelWhenOnline(pending.current);
+      pending.current = null;
+      setGenerating(false);
+      setError(strings.errors.NETWORK);
+    };
+    window.addEventListener('offline', lost);
+    return () => window.removeEventListener('offline', lost);
+  }, [generating]);
 
   const selectableDays = DAYS.filter((d) => options.selectableDays.includes(d));
   const canCreate = days.length > 0 && meals.length > 0 && (!limitTime || maxCookTime >= MIN_COOK_TIME);
@@ -92,12 +116,17 @@ export function AiGenerateDialog({ weekStart, options, initial = null, avoidReci
         },
         ...(avoidRecipeIds.length > 0 && { avoidRecipeIds: [...new Set(avoidRecipeIds)].slice(0, MAX_AVOID) }),
       };
+      pending.current = request.requestId;
       const draft = await aiPlannerApi.generate(weekStart, request, abort.signal);
       if (abort.signal.aborted) return;
+      pending.current = null;
       onDraft(draft, request);
     } catch (e) {
       if (abort.signal.aborted) return;
       const code = e instanceof AiPlannerApiError ? e.code : 'UNKNOWN';
+      // no answer came back: the server may still have made (and counted) a draft
+      if (code === 'NETWORK' && pending.current) cancelGeneration(pending.current);
+      pending.current = null;
       const problem = e instanceof AiPlannerApiError ? e.problem : {};
       if (code === 'NOT_ENOUGH_RECIPES') setStop({ kind: 'notEnough', ...notEnoughOf(problem) });
       else if (code === 'RATE_LIMITED') setStop({ kind: 'limit', nextAvailableAt: nextAvailableAtOf(problem) });
@@ -109,6 +138,8 @@ export function AiGenerateDialog({ weekStart, options, initial = null, avoidReci
   const cancel = () => {
     controller.current?.abort();
     controller.current = null;
+    if (pending.current) cancelGeneration(pending.current);
+    pending.current = null;
     setGenerating(false);
   };
 

@@ -56,7 +56,9 @@ paths:
         '400': { $ref: '#/components/responses/Problem' }
         '401': { $ref: '#/components/responses/Problem' }
         '409':
-          description: GENERATION_IN_PROGRESS – người dùng đã có một lượt đang chạy
+          description: |
+            GENERATION_IN_PROGRESS – người dùng đã có một lượt đang chạy; GENERATION_CANCELLED – lượt này
+            bị hủy bằng DELETE /ai-planner/generations/{requestId} trong lúc chạy (client thường đã abort)
           content:
             application/problem+json:
               schema: { $ref: '#/components/schemas/Problem' }
@@ -436,6 +438,7 @@ components:
             - NOT_ENOUGH_RECIPES
             - RATE_LIMITED
             - GENERATION_IN_PROGRESS
+            - GENERATION_CANCELLED
             - BACKUP_UNAVAILABLE
             - SUGGESTIONS_UNAVAILABLE
 

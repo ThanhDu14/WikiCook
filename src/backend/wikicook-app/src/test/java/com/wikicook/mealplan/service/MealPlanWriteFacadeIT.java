@@ -3,6 +3,7 @@ package com.wikicook.mealplan.service;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.wikicook.aiplanner.support.RecipeFixtures;
+import com.wikicook.mealplan.api.PlannedItem;
 import com.wikicook.mealplan.api.BatchSaveResult;
 import com.wikicook.mealplan.api.DraftItem;
 import com.wikicook.mealplan.api.MealPlanWriteFacade;
@@ -118,6 +119,23 @@ class MealPlanWriteFacadeIT extends AbstractPostgresIT {
         plans.item(plans.plan(user, WEEK.plusWeeks(1)), DayOfWeek.MONDAY, "LUNCH", ca, "Cá kho tộ", 2);
 
         assertThat(facade.plannedRecipeIds(user, WEEK)).containsExactlyInAnyOrder(canh, pho);
+    }
+
+    @Test
+    void plannedItemsKeepDayAndMealOfEachDishInOrder() { // 031 FR-034, FR-035: ranking needs the day of each dish
+        assertThat(facade.plannedItems(user, WEEK)).isEmpty();
+
+        long plan = plans.plan(user, WEEK);
+        plans.item(plan, DayOfWeek.TUESDAY, "DINNER", canh, "Canh chua cá lóc", 2);
+        plans.item(plan, DayOfWeek.MONDAY, "LUNCH", canh, "Canh chua cá lóc", 2);
+        plans.item(plan, DayOfWeek.FRIDAY, "BREAKFAST", pho, "Phở bò Hà Nội", 2);
+        plans.item(plan, DayOfWeek.FRIDAY, "LUNCH", null, "Món đã bị xóa", 2);
+        plans.item(plans.plan(plans.user(), WEEK), DayOfWeek.MONDAY, "LUNCH", rau, "Rau muống xào tỏi", 2);
+
+        assertThat(facade.plannedItems(user, WEEK)).containsExactly(
+                new PlannedItem(DayOfWeek.MONDAY, Meal.LUNCH, canh),
+                new PlannedItem(DayOfWeek.TUESDAY, Meal.DINNER, canh),
+                new PlannedItem(DayOfWeek.FRIDAY, Meal.BREAKFAST, pho));
     }
 
     @Test
