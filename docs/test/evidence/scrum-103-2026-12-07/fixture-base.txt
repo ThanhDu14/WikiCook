@@ -2,12 +2,12 @@ BEGIN
 SELECT 1
 CREATE TABLE
 DO
- user_id | variant | week_start 
+ user_id | variant | week_start
 ---------+---------+------------
        1 | base    | 2026-12-14
 (1 row)
 
-        alias         | recipe_id |                  expected_role                  
+        alias         | recipe_id |                  expected_role
 ----------------------+-----------+-------------------------------------------------
  negative-archived    |        12 | must be excluded
  negative-excluded    |         8 | must be excluded
@@ -24,7 +24,7 @@ DO
  safe-lunch-3         |         6 | eligible subject to selected meal/small variant
 (13 rows)
 
- safe_breakfast_count 
+ safe_breakfast_count
 ----------------------
                     3
 (1 row)
