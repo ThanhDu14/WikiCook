@@ -11,7 +11,7 @@ import { DayView } from '../components/DayView';
 import { EmptyWeekState } from '../components/EmptyWeekState';
 import { Icon } from '../components/Icon';
 import { WeekHeader } from '../components/WeekHeader';
-import { AiPlannerAction, hasAiPlannerEntry, useAiPlannerDraft } from '../lib/aiPlannerEntry';
+import { AiPlannerAction, aiPlannerSuggestionsSlot, hasAiPlannerEntry, useAiPlannerDraft } from '../lib/aiPlannerEntry';
 import { useIsDesktop } from '../hooks/useIsDesktop';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
 import { findItem, mealAt, useWeekPlan } from '../hooks/useWeekPlan';
@@ -159,15 +159,22 @@ export function MealPlannerPage() {
           day={picking.day}
           meal={picking.meal}
           onClose={() => setPicking(null)}
-          onPick={async (recipe) => {
-            // replacing keeps the servings and the place of the dish that was there (US3-5)
+          onPick={async (recipe, source) => {
+            // replacing keeps the servings and the place of the dish that was there (US3-5); a suggestion of 031 is AI
+            const opts = source ? { source } : {};
             const code =
               picking.replaceItemId !== undefined
-                ? await plan.replaceDish(picking.replaceItemId, recipe)
-                : await plan.addDish(picking.day, picking.meal, recipe);
+                ? await plan.replaceDish(picking.replaceItemId, recipe, opts)
+                : await plan.addDish(picking.day, picking.meal, recipe, opts);
             if (code !== 'RECIPE_NOT_AVAILABLE') setPicking(null);
             return code;
           }}
+          suggestionsSlot={aiPlannerSuggestionsSlot({
+            weekStart,
+            day: picking.day,
+            meal: picking.meal,
+            replacing: picking.replaceItemId !== undefined && plan.week ? (findItem(plan.week, picking.replaceItemId)?.item.recipeId ?? null) : null,
+          })}
         />
       )}
       {online && menuDish && (

@@ -110,6 +110,11 @@ export interface Suggestion {
   sharedWithDay?: Day | null;
 }
 
+/** At most five, ranked (openapi `SuggestionList`). */
+export interface SuggestionList {
+  items: Suggestion[];
+}
+
 /** `code` of the backend ProblemDetail, plus NETWORK (no response), ABORTED (cancelled) and UNKNOWN (no code). */
 export type AiErrorCode =
   | 'VALIDATION_ERROR'
@@ -120,6 +125,7 @@ export type AiErrorCode =
   | 'NOT_ENOUGH_RECIPES'
   | 'RATE_LIMITED'
   | 'GENERATION_IN_PROGRESS'
+  | 'GENERATION_CANCELLED'
   | 'BACKUP_UNAVAILABLE'
   | 'SUGGESTIONS_UNAVAILABLE'
   | 'NETWORK'

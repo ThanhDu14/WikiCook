@@ -1,5 +1,6 @@
 package com.wikicook.support;
 
+import com.wikicook.auth.service.AuthException;
 import com.wikicook.common.security.VerifiedEmailRequired;
 import java.util.Map;
 import org.springframework.security.access.AccessDeniedException;
@@ -29,5 +30,15 @@ public class ForeignModuleProbe {
     @VerifiedEmailRequired
     public Map<String, Object> verifiedOnly() {
         throw new AccessDeniedException("method security said no");
+    }
+
+    @GetMapping("/auth-error")
+    public Map<String, Object> authError() {
+        throw AuthException.suspensionLimitExceeded();
+    }
+
+    @GetMapping("/auth-rate-limited")
+    public Map<String, Object> authRateLimited() {
+        throw AuthException.emailRateLimited(120);
     }
 }
