@@ -81,4 +81,17 @@ class AuditServiceTest {
 
         verify(repository).save(org.mockito.ArgumentMatchers.any(AuditLog.class));
     }
+
+    @Test
+    void searchFilterSupportsLegacyFourArgAndExtendedActorAndTargetType() {
+        AuditService.Filter legacy = new AuditService.Filter("ROLE_CHANGED", 9L, null, null);
+        assertThat(legacy.actorId()).isNull();
+        assertThat(legacy.targetType()).isNull();
+        assertThat(legacy.action()).isEqualTo("ROLE_CHANGED");
+        assertThat(legacy.targetId()).isEqualTo(9L);
+
+        AuditService.Filter extended = new AuditService.Filter(7L, "RECIPE_APPROVED", "RECIPE", 105L, NOW, NOW);
+        assertThat(extended.actorId()).isEqualTo(7L);
+        assertThat(extended.targetType()).isEqualTo("RECIPE");
+    }
 }

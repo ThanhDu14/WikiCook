@@ -1,20 +1,30 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { mealPlanApi } from '../api/mealPlanApi';
 import { vi } from '../strings.vi';
-import type { Day, ErrorCode, Meal, PickerResult, PickerScope } from '../types';
+import type { Day, ErrorCode, ItemSource, Meal, PickerResult, PickerScope } from '../types';
 import { DishPhoto } from './DishPhoto';
 import { Icon } from './Icon';
 import { Overlay } from './Overlay';
 import { dishName } from '../lib/dishName';
 
+/** What the picker lends "Gợi ý cho bạn" of spec 031: add a dish through the same path as its own results. */
+export interface PickerSuggestionsContext {
+  /** adds `recipe` like a result of the picker, with `source` (031 FR-038: `AI`) */
+  pick: (recipe: PickerResult, source: ItemSource) => void;
+  busy: boolean;
+}
+
 interface Props {
   day: Day;
   meal: Meal;
-  /** Resolves with null when added, or the error code (422 → the list reloads). */
-  onPick: (recipe: PickerResult) => Promise<ErrorCode | null>;
+  /** Resolves with null when added, or the error code (422 → the list reloads). `source` is `MANUAL` unless 031 says so. */
+  onPick: (recipe: PickerResult, source?: ItemSource) => Promise<ErrorCode | null>;
   onClose: () => void;
-  /** "Gợi ý cho bạn" of spec 031 (FR-007c), shown above the results. */
-  suggestionsSlot?: ReactNode;
+  /**
+   * "Gợi ý cho bạn" of spec 031 (FR-007c), shown above the results while the search box is empty: typing a keyword
+   * unmounts it, so it does not even ask the server (031 FR-037).
+   */
+  suggestionsSlot?: ReactNode | ((context: PickerSuggestionsContext) => ReactNode);
 }
 
 const DEBOUNCE_MS = 300;
@@ -65,10 +75,10 @@ export function RecipePicker({ day, meal, onPick, onClose, suggestionsSlot }: Pr
     };
   }, [meal, q, scope, page, requestKey]);
 
-  const pick = async (result: PickerResult) => {
+  const pick = async (result: PickerResult, source?: ItemSource) => {
     setConfirming(null);
     setBusy(true);
-    const code = await onPick(result);
+    const code = await (source ? onPick(result, source) : onPick(result));
     setBusy(false);
     if (code === 'RECIPE_NOT_AVAILABLE') {
       setMessage(vi.errors.RECIPE_NOT_AVAILABLE);
@@ -132,7 +142,11 @@ export function RecipePicker({ day, meal, onPick, onClose, suggestionsSlot }: Pr
                 <div>{message}</div>
               </div>
             )}
-            {suggestionsSlot && <div data-testid="picker-suggestions">{suggestionsSlot}</div>}
+            {suggestionsSlot && typed.trim() === '' && (
+              <div data-testid="picker-suggestions">
+                {typeof suggestionsSlot === 'function' ? suggestionsSlot({ pick: (recipe, source) => void pick(recipe, source), busy }) : suggestionsSlot}
+              </div>
+            )}
             {loading && results.length === 0 ? (
               <div className="grid gap-ds-2" aria-busy="true">
                 {[0, 1, 2].map((i) => (
