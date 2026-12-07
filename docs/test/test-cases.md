@@ -64,10 +64,10 @@ All test cases are written following a strict Given-When-Then behavioral contrac
 ---
 
 ## 4. PA5 Manual Cases: UC-031-01 — Generate AI Weekly Meal Plan (SCRUM-103)
-*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), cases approved 06/12; execution evidence pending | Edited by: Lê Quốc Hưng (LqHung06)*
 
 ### 4.1. Build and test data
-*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), cases approved 06/12; execution evidence pending | Edited by: Lê Quốc Hưng (LqHung06)*
 
 Use a disposable local test database and a verified Member account. Record the commit SHA, AI mode and selected ISO week for each run. Run the core cases on a suitable build and repeat on the release candidate. Prefer the next future Monday in `Asia/Ho_Chi_Minh` for full-week tests. Freeze the clock only in a controlled test environment when testing the current-week or rolling-window boundary.
 
@@ -79,7 +79,7 @@ Use a disposable local test database and a verified Member account. Record the c
 Read [UC-031-01 and related flows](../requirements/use-case-specification.md#uc-031-01-generate-ai-weekly-meal-plan) alongside the [031 API contract](../../specs/031-ai-weekly-meal-planner/contracts/openapi.yaml). A timeout, provider error or exhausted platform daily budget should trigger the backup path. The five-count rolling-hour limit is a distinct per-user restriction.
 
 ### 4.2. Manual functional cases
-*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), cases approved 06/12; execution evidence pending | Edited by: Lê Quốc Hưng (LqHung06)*
 
 | Test ID | Preconditions and inputs | Steps | Expected result | Traceability |
 | --- | --- | --- | --- | --- |
@@ -99,9 +99,9 @@ Read [UC-031-01 and related flows](../requirements/use-case-specification.md#uc-
 | TC-UC-031-01-14 | Live RC or approved equivalent, production frontend assets, available provider quota and a synthetic Member. Prepare authorized, redacted server-side observation of generation and query-embedding requests. | Generate a draft. In DevTools, inspect planner request destinations and browser-visible request and response data. Scan the served frontend build for provider credential indicators. Have the maintainer check for exact key matches in the frontend assets and browser traffic locally, recording only the match count. Verify the redacted provider request fields and backend logs. Check the generated `ai_requests.constraints` record against the synthetic display name, email and account identifiers. Record only counts, field names and boolean findings. | The browser calls only WikiCook for AI generation and receives no provider key in assets, traffic or errors. Only the server calls the provider and its credential stays in server-to-provider authentication. Generation and query-embedding bodies contain only the planning constraints and recipe data each operation needs. Account details are absent from provider bodies, persisted constraints and AI request payload logs. The dedicated internal quota owner field is assessed separately. Record a sub-check as `Blocked` if it cannot be observed with redacted evidence or if no live request occurred. | NFR-002/003, quickstart §5, T098 |
 
 ### 4.3. Existing Spec Kit test review and expected checks
-*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), cases approved 06/12; execution evidence pending | Edited by: Lê Quốc Hưng (LqHung06)*
 
-Source baseline is `origin/main` at `da8ed04`. The [031 spec](../../specs/031-ai-weekly-meal-planner/spec.md), [Spec Kit tasks](../../specs/031-ai-weekly-meal-planner/tasks.md), and [quickstart](../../specs/031-ai-weekly-meal-planner/quickstart.md) are the references for this source review. **Reviewed** retains an existing expectation. **Refined** sharpens a PA5 expected result or setup. **Added** covers a gap with a PA5 case. Dự's review and manual execution remain pending.
+Source baseline is `origin/main` at `da8ed04`. The [031 spec](../../specs/031-ai-weekly-meal-planner/spec.md), [Spec Kit tasks](../../specs/031-ai-weekly-meal-planner/tasks.md), and [quickstart](../../specs/031-ai-weekly-meal-planner/quickstart.md) are the references for this source review. **Reviewed** retains an existing expectation. **Refined** sharpens a PA5 expected result or setup. **Added** covers a gap with a PA5 case. This paragraph records the original source review; Dự approved the case suite in PR #127 on 06/12. The dated execution follow-up is in §4.4.
 
 | Suite and source | What the existing tests check | PA5 disposition | Expected check and remaining evidence |
 | --- | --- | --- | --- |
@@ -123,26 +123,28 @@ Source baseline is `origin/main` at `da8ed04`. The [031 spec](../../specs/031-ai
 Supporting data reviewed includes FE `fixtures.ts`, BE `GenerationFixture`, `RecipeFixtures`, `RecipeSeed` and the fake clients and clock in `wikicook-ai`. These establish deterministic inputs for source assertions. The PA5 live cases use synthetic data and observe the real generation flow.
 
 ### 4.4. Execution Log
-*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), cases approved 06/12; execution evidence pending | Edited by: Lê Quốc Hưng (LqHung06)*
 
 Fill one row per execution per build. Record the local date, build tag/SHA, browser or API environment, AI mode, fixture alias, actual result and redacted evidence. Match each result to its expected result in §4.2. Use `Pass` or `Fail` for completed runs and `Blocked` or `Not Run` while prerequisites are unavailable. Link every `Fail` to a Jira issue of type `Bug`. Add a fresh row for each retest, reference the original failed run and retain both rows for [SCRUM-108](https://wikicook.atlassian.net/browse/SCRUM-108).
 
+Follow-up on **07/12/2026**: the approved case suite was exercised with Codex-assisted Chromium/API on main `209e376`. **11 Pass / 3 Blocked**; real provider configuration will be supplied later by Hưng. The [detailed ledger](scrum-103-execution-2026-12-07.md) preserves invalid harness attempts and all retests. These are early suitable-build results, not final RC or live AI acceptance. `local stub` below means the real HTTP adapter pointed exclusively to a deterministic local Gemini-shaped server with dummy credentials. Application source is unchanged.
+
 | Test case ID | Execution date | Build tag / SHA | Test environment / fixture | AI mode | Status | Actual result | Redacted evidence | Jira Bug key | Retest of |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| TC-UC-031-01-01 | | | | | Not Run | | | | |
-| TC-UC-031-01-02 | | | | | Not Run | | | | |
-| TC-UC-031-01-03 | | | | | Not Run | | | | |
-| TC-UC-031-01-04 | | | | | Not Run | | | | |
-| TC-UC-031-01-05 | | | | | Not Run | | | | |
-| TC-UC-031-01-06 | | | | | Not Run | | | | |
-| TC-UC-031-01-07 | | | | | Not Run | | | | |
-| TC-UC-031-01-08 | | | | | Not Run | | | | |
-| TC-UC-031-01-09 | | | | | Not Run | | | | |
-| TC-UC-031-01-10 | | | | | Not Run | | | | |
-| TC-UC-031-01-11 | | | | | Not Run | | | | |
-| TC-UC-031-01-12 | | | | | Not Run | | | | |
-| TC-UC-031-01-13 | | | | | Not Run | | | | |
-| TC-UC-031-01-14 | | | | | Not Run | | | | |
+| TC-UC-031-01-01 | 07/12/2026 ICT | 209e376 | Chromium/API, isolated base | local stub | Pass | Profile defaults; 20 empty slots; existing lunch excluded. | [attempt 01](evidence/scrum-103-2026-12-07/attempt-01.json) | — | — |
+| TC-UC-031-01-02 | 07/12/2026 ICT | 209e376 | Chromium/API, isolated base; provider unavailable | live required | Blocked | Hưng will supply approved provider configuration/quota later. | [gate](scrum-103-execution-2026-12-07.md#remaining-work-and-cleanup) | — | — |
+| TC-UC-031-01-03 | 07/12/2026 ICT | 209e376 | Chromium/API, isolated base | local stub | Pass | Zero generation requests for invalid selections/bounds; 0/21 prevented, 9 minutes rejected. | [attempt 01](evidence/scrum-103-2026-12-07/attempt-01.json) | — | — |
+| TC-UC-031-01-04 | 07/12/2026 ICT | 209e376 | Chromium/API, isolated date precondition unavailable | controlled clock required | Blocked | 07/12 is Monday; after-Monday elapsed/future meal cutoff setup unavailable. | [gate](scrum-103-execution-2026-12-07.md#remaining-work-and-cleanup) | — | — |
+| TC-UC-031-01-05 | 07/12/2026 ICT | 209e376 | Chromium/API, isolated fresh small | local stub | Pass | 422/no LLM/no charge for 3 slots; restored selections; 2-slot retry succeeds. | [attempt 07](evidence/scrum-103-2026-12-07/attempt-07.json) | — | — |
+| TC-UC-031-01-06 | 07/12/2026 ICT | 209e376 | Chromium/API, isolated base; HTTP 503 | local error stub | Pass | AUTO/AUTO_NO_AI; safe backup; allowance unchanged. | [attempt 01](evidence/scrum-103-2026-12-07/attempt-01.json) | — | — |
+| TC-UC-031-01-07 | 07/12/2026 ICT | 209e376 | Chromium/API, isolated base; delayed response | local timeout stub | Pass | AUTO at 60.236 s; no charge; late reply does not replace draft. | [attempt 01](evidence/scrum-103-2026-12-07/attempt-01.json) | — | — |
+| TC-UC-031-01-08 | 07/12/2026 ICT | 209e376 | Chromium/API, isolated base; malformed replies | local invalid stub | Pass | Two attempts then AUTO; no invalid picks or hourly charge. | [attempt 01](evidence/scrum-103-2026-12-07/attempt-01.json) | — | — |
+| TC-UC-031-01-09 | 07/12/2026 ICT | 209e376 | Chromium/API, isolated fresh base; mixed picks | local mixed stub | Pass | One valid pick; unknown and peanut-ineligible IDs rejected; two Chọn món slots. | [attempt 08](evidence/scrum-103-2026-12-07/attempt-08.json) | — | Invalid attempts 01; partial 02 |
+| TC-UC-031-01-10 | 07/12/2026 ICT | 209e376 | Chromium/API, isolated fresh small; 70 marked quota rows | local stub / daily cap | Pass | AUTO/AI_DAILY_CAP; 0 LLM; allowance 5 unchanged; quota fixtures removed. | [attempt 07](evidence/scrum-103-2026-12-07/attempt-07.json) | — | Invalid attempt 03 |
+| TC-UC-031-01-11 | 07/12/2026 ICT | 209e376 | Chromium/API, isolated base; 5 real stub generations | local stub / user limit | Pass | AI limit/reset displayed; manual lunch POST 201 persists after reload; capacity stays 0. | [attempt 06](evidence/scrum-103-2026-12-07/attempt-06.json) | — | Invalid attempts 03–05 |
+| TC-UC-031-01-12 | 07/12/2026 ICT | 209e376 | Chromium/API, isolated base | local success stub | Pass | Unconfirmed draft lost; confirmed 3 AI dishes persist; manual lunch/servings unchanged. | [attempt 02](evidence/scrum-103-2026-12-07/attempt-02.json) | — | Invalid attempt 01 |
+| TC-UC-031-01-13 | 07/12/2026 ICT | 209e376 | Chromium/API, isolated fresh base; Member + separate Admin | local success/embedding stub | Pass | Real submit PENDING → approve PUBLISHED; embedding ready; only new eligible ID supplied/selected; unpublished excluded. | [attempt 09](evidence/scrum-103-2026-12-07/attempt-09.json) | — | Strengthens attempt 03 |
+| TC-UC-031-01-14 | 07/12/2026 ICT | 209e376 | Chromium/API, isolated live + production frontend/RC unavailable | live required | Blocked | Provider/authorized redacted observation and production assets pending; NFR-002/003 not signed off. | [gate](scrum-103-execution-2026-12-07.md#remaining-work-and-cleanup) | — | — |
 
 ## 5. PA5 Manual Cases: UC-010-01 — Register Account & Verify Email (SCRUM-104)
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*

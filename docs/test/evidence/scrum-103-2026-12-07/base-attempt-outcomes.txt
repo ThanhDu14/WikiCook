@@ -1,0 +1,13 @@
+Synthetic account only; rows include deliberate local-stub probes. Not live AI.
+AUTO_DRAFT|t|f|LLM_UNAVAILABLE|3
+AUTO_DRAFT|t|f|LLM_UNAVAILABLE|3
+AUTO_DRAFT|t|f|LLM_UNAVAILABLE|3
+TIMEOUT|t|f|TIMEOUT|3
+AUTO_DRAFT|t|f|RETRY_FAILED|3
+AUTO_DRAFT|t|f|LLM_UNAVAILABLE|3
+AUTO_DRAFT|t|f|RETRY_FAILED|3
+AI_DRAFT|t|t||3
+AI_DRAFT|t|t||3
+AI_DRAFT|t|t||3
+AI_DRAFT|t|t||1
+AI_DRAFT|t|t||1

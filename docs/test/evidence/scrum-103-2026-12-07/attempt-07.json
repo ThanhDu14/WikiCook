@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-07",
+  "source": "209e376",
+  "week": "2026-12-14",
+  "execution": "Chromium browser-assisted; real frontend/API/database; local deterministic provider stub; not live AI or final RC",
+  "results": [
+    {
+      "id": "TC-UC-031-01-10",
+      "status": "Pass",
+      "actual": {
+        "mode": "AUTO",
+        "notice": "AI_DAILY_CAP",
+        "allowanceBefore": 5,
+        "allowanceAfter": 5,
+        "stubGenerateCalls": 0,
+        "conditioning": "70 explicitly marked S103_QUOTA_FIXTURE DB rows simulate platform quota; removed afterward"
+      }
+    },
+    {
+      "id": "TC-UC-031-01-05",
+      "status": "Pass",
+      "actual": {
+        "http": 422,
+        "code": "NOT_ENOUGH_RECIPES",
+        "calledLlm": false,
+        "allowanceUnchanged": true,
+        "selectionsRestored": true,
+        "retryItems": [
+          1,
+          2
+        ],
+        "fixture": "Fresh isolated small catalogue: exactly two eligible breakfasts"
+      }
+    }
+  ]
+}
