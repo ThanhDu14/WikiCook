@@ -1,7 +1,7 @@
 # SCRUM-115 Management Document Audit — Draft
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
 
-Date: 05/12/2026 (ICT). Baseline: main bfd930f. This is a source review and closeout checklist; it does not certify final-product consistency or a meeting that has not happened. Reviewer: Chung.
+Initial audit: 05/12/2026 (ICT), main bfd930f. Rechecked: 07/12/2026, main 209e376. This is a source review and closeout checklist; it does not certify final-product consistency or a meeting that has not happened. Reviewer: Chung.
 
 ## Findings and Changes
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -33,8 +33,16 @@ The marker count is a navigation aid, not a count of defects. Historical pending
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
 
 - [ ] Recheck requirements/architecture/management consistency on the final tag with each document owner.
-- [ ] Resolve 010/011 mirror drift and runtime-upload cleanup with Hiển (#135/#136 reviews); preserve source dates.
+- [ ] Merge the reviewed 010/011 mirror/upload corrections after Hiển fixes the remaining Q22 stub race in #135/#136; earlier findings are resolved on their branches, not yet on main.
 - [ ] Collect final test execution, Bug/retest evidence and measured NFRs; keep missing measurements explicit.
 - [ ] Record actual 11/12 Review/Retrospective and real Jira screenshots; do not backdate decisions or attendance.
 - [ ] Confirm official dates and any team-approved target/sprint changes; update the plan using their actual confirmation dates.
 - [ ] Obtain Chung’s review before finalizing SCRUM-115.
+
+## Source Follow-up — 07/12/2026
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+- #123, #126, #128, #127 and #145 are now merged. Updated the operative matrix and risk register without rewriting dated PA1–PA4 records. #134 and #143 remain unmerged; #143 still requires an after-commit queue handoff and the allergen-test correction. #119 remains Draft.
+- #140/#141/#142 conflicts were resolved and pushed on 07/12; Chung reviews #140, Duy reviews #141/#142. No approval, future attendance, Code Freeze or Sprint Review outcome is inferred.
+- Jira read-back before any follow-up edits: SCRUM-91/92/94/103/127 In Review; SCRUM-114/115 In Progress; other reconciliation children To Do despite merged slices. Verify each DoD before changing status. The absence of a live AI configuration was confirmed by Hưng, who will provide it later.
+- Next deadlines remain Standup 02 on 08/12 (planned), personal contribution before 10/12 and Review/Retro on 11/12 (planned). No replacement deadline or TA answer has been supplied.

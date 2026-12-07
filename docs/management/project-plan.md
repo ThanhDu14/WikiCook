@@ -739,7 +739,7 @@ No Jira task in Sprint 2 or subsequent sprints may be transitioned to the **DONE
 ## 6. PA5 Operating Plan and Closeout Draft (SCRUM-115)
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
 
-Snapshot: 05/12/2026 (ICT), `main @ bfd930f`. Sources: GitHub merge ancestry and open PRs, live Jira Sprint 38 plus SCRUM-92 children, and the confirmed [Sprint 05 minutes](reports/sprint-05/sprint-05-report.md). Jira statuses and merged code are separate evidence: SCRUM-91 remains In Review and SCRUM-93 remains To Do despite their merged PRs. Owners must reconcile board status with full acceptance criteria. No final RC tag was found in the fetched tag inventory.
+Snapshot refreshed: 07/12/2026 (ICT), `main @ 209e376`; initial draft was prepared on 05/12. Sources: GitHub merge ancestry and open PRs, live Jira Sprint 38 plus SCRUM-92 children, and the confirmed [Sprint 05 minutes](reports/sprint-05/sprint-05-report.md). Jira statuses and merged code are separate evidence: SCRUM-91 remains In Review and SCRUM-93 remains To Do despite their merged PRs. Owners must reconcile board status with full acceptance criteria. No final RC tag was found in the fetched tag inventory.
 
 ### 6.1. Current Schedule and Release Controls
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -766,16 +766,16 @@ This is an evidence matrix, not a percentage of completed features. A merged sli
 
 | Group | On main at snapshot | Remaining delivery / acceptance | Responsible issues |
 | --- | --- | --- | --- |
-| 010/011 | PA4 auth/profile; CSP #137 and suspension expiry #138; password/deletion pieces also present via the branch history | Email-link delta/spec updates #135/#136 need changes; Cooksnap cleanup owner handoff; collection-dependent deletion acceptance | SCRUM-100; Hiển, review Hưng |
+| 010/011 | PA4 auth/profile; CSP #137 and suspension expiry #138; password/deletion pieces also present via the branch history | Email-link delta/spec updates #135/#136 still need Q22 stub correction and review; Cooksnap cleanup owner handoff; collection-dependent deletion acceptance | SCRUM-100; Hiển, review Hưng |
 | 020 | Search/home from PA4 | Search → real recipe detail and post-publication reindex smoke; no final RC result | SCRUM-101/105; Dự/Hiển |
-| 030/031 | Manual/AI planning baseline | Reviewed fixtures/manual cases and live-provider constraints; #127 pending Dự; final RC execution | SCRUM-103/108; Hưng/Chung |
+| 030/031 | Manual/AI planning baseline plus #145 offline/cancel/suggestions; #127 reviewed cases/fixtures merged | Execute reviewed 14-case suite on suitable builds; live provider configuration pending Hưng; repeat on accepted RC | SCRUM-103/108; Hưng/Chung |
 | 040 | Shopping-list US1/US2 plus local checklist baseline | Real meal-plan import and remaining backend criteria; split #119 | SCRUM-101/108; Dự/Chung |
 | 050 | Independent Cooking Mode implementation | Device/Wake Lock/timer/voice fallbacks and reviewed manual execution on RC | SCRUM-106; Chung, review Hưng |
-| 060 | Backend #129 merged | Frontend #128 approved/CI green but open; final combined Compose smoke; published-reader/revision/step-photo gaps tracked separately | SCRUM-93/94; Duy/Hưng |
+| 060 | Backend #129 and frontend #128 merged | Fresh combined Compose smoke; published-reader/revision/step-photo gaps tracked separately | SCRUM-93/94; Duy/Hưng |
 | 070 | PA4 review/Cooksnap baseline and media fix | Cross-module moderation, account-deletion semantics confirmation, image persistence regression | SCRUM-95/100/107; Chung/Hiển/Dự |
 | 080 | No collection implementation on main | #134 open, review Dự; integrate save/reopen/private collections and verify deletion cascade | SCRUM-99; Hiển |
-| 090 | V303/spec baseline; no nutrition feature package on main | BE/FE implementation, invalid output/quota/timeout checks, per-serving values and allergen verification | SCRUM-97/98/105; Dự/Hiển |
-| 100 | No admin module on main | #123 needs changes; #132 smoke script needs changes; final clean/upgrade/RBAC and publish/search tests | SCRUM-95/96; Chung/Duy |
+| 090 | V303/spec baseline; no nutrition feature package on main | PR #143 revised US1–US7 needs changes: enqueue after commit and await allergen data in test; final integration/accuracy checks remain | SCRUM-97/98/105; Dự/Hiển |
+| 100 | Admin moderation #123 merged 06/12 | #132 smoke script still needs changes; final clean/upgrade/RBAC and publish/search tests | SCRUM-95/96; Chung/Duy |
 
 ### 6.3. RC Build, Test and Packaging Plan
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -786,17 +786,17 @@ This is an evidence matrix, not a percentage of completed features. A merged sli
 - Part A: builder review before manual execution; at least five core use cases with ten cases each, plus AI correctness and 090 verification. Record date, SHA/tag, fixture, mode, actual result and Bug key for every failure. A test-case document merge alone is not execution evidence.
 - The clean-data stack currently consists of backend app, PostgreSQL/pgvector and Mailpit with frontend nginx; there is no Redis service in the checked Compose files. Java 21 and Node 22+ follow current build configuration. Choose mock/live/offline AI explicitly; mark prepared fallback data as such during demos.
 - Readiness requires the full ten-group acceptance scope, not only the old Must subset. Keep performance/accessibility/device requirements marked unmeasured until their tests run. Do not infer coverage or latency from selected tests.
-- Dự packages code without node_modules/target/dist/venv or runtime uploads, canonical specs plus matching src/specs, Markdown and rendered PDFs, git log, test plan/cases/execution/bugs/summary, AI report/logs and reflection. Chung audits the exact ZIP and SHA. Review mixed PDF paper sizes/crowded C4 labels; #126 is approved but still unmerged at this snapshot.
+- Dự packages code without node_modules/target/dist/venv or runtime uploads, canonical specs plus matching src/specs, Markdown and rendered PDFs, git log, test plan/cases/execution/bugs/summary, AI report/logs and reflection. Chung audits the exact ZIP and SHA. Review mixed PDF paper sizes/crowded C4 labels; #126 merged on 06/12; final exports and ZIP audit remain pending.
 
 ### 6.4. Current Risk Register and Ownership
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
 
 | Risk | Evidence / impact | Owner and next mitigation | Closure evidence |
 | --- | --- | --- | --- |
-| R5-01 Integration incomplete | 080/090/100 not integrated; detail/import still #119 | Hiển/Dự/Chung/Duy: deliver reviewed slices, then verify complete handoffs | Main SHA + clean Compose results |
+| R5-01 Integration incomplete | 080/090 not merged; 100 merged but final cross-module acceptance absent; detail/import still #119 | Hiển/Dự/Chung/Duy: deliver reviewed slices, then verify complete handoffs | Main SHA + clean Compose results |
 | R5-02 Board does not reflect merges | SCRUM-93/104 still To Do, reconciliation children partly To Do | Hưng coordinates owners; reconcile statuses without closing incomplete acceptance | Jira read-back + PR/test evidence |
-| R5-03 Manual testing evidence incomplete | #127 pending; 010 cases on main still Not Run; Test Plan still being revised | Chung/Hưng/Dự: review cases, prepare controlled fixtures, run suitable builds and repeat on RC | Execution log, Bug/retest links |
-| R5-04 False-green verification / stale submission artifacts | Reviews #135/#132 identify script exits; 010/011 mirrors stale; #136 includes test uploads | Hiển/Duy: fix exit behavior and mirror/clean-source issues; assigned reviewers recheck | Negative-run proof, mirror equality, clean tree |
+| R5-03 Manual testing evidence incomplete | #127 approved/merged, execution underway on an isolated stack; live-provider cases await configuration; no final RC result | Chung/Hưng/Dự: review cases, prepare controlled fixtures, run suitable builds and repeat on RC | Execution log, Bug/retest links |
+| R5-04 False-green verification / stale submission artifacts | Q22 Python stub still flaky in #135/#136; #132 script finding pending. Prior mirror/upload issues are resolved on branches, not yet on main | Hiển/Duy: fix exit behavior and mirror/clean-source issues; assigned reviewers recheck | Negative-run proof, mirror equality, clean tree |
 | R5-05 AI/provider availability and correctness | Live quota/provider and nutrition outcomes not accepted on RC | Dự/Hiển: synthetic data, quota check, constrained outputs and disclosed fallback | Redacted live evidence + timeout/quota tests |
 | R5-06 Schedule/official dates unresolved | Sprint ends before planned closeout; TA answers outstanding | Hưng/Duy: confirm official dates; record team-approved delays and sprint extension if needed | Actual TA answer and dated team decision |
 | R5-07 Final reports/PDF/ZIP not accepted | Reflection, test report, AI summary and final package not yet on main | All owners: staged evidence collection, rehearsal and package audit | Chung QA of exact ZIP/tag |
