@@ -739,7 +739,7 @@ No Jira task in Sprint 2 or subsequent sprints may be transitioned to the **DONE
 ## 6. PA5 Operating Plan and Closeout Draft (SCRUM-115)
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
 
-Snapshot refreshed: 07/12/2026 (ICT), `main @ 209e376`; initial draft was prepared on 05/12. Sources: GitHub merge ancestry and open PRs, live Jira Sprint 38 plus SCRUM-92 children, and the confirmed [Sprint 05 minutes](reports/sprint-05/sprint-05-report.md). Jira statuses and merged code are separate evidence: SCRUM-91 remains In Review and SCRUM-93 remains To Do despite their merged PRs. Owners must reconcile board status with full acceptance criteria. No final RC tag was found in the fetched tag inventory.
+Snapshot refreshed: 07/12/2026 (ICT), `main @ 209e376`; initial draft was prepared on 05/12. Sources: GitHub merge ancestry and open PRs, live Jira Sprint 38 plus SCRUM-92 children, and the confirmed [Sprint 05 minutes](reports/sprint-05/sprint-05-report.md). Jira statuses and merged code are separate evidence: SCRUM-91 and Hưng’s reconciliation child SCRUM-127 were closed after scoped DoD checks on 07/12; parent SCRUM-92 remains In Progress. SCRUM-93 remains To Do despite its merged PR. Owners must reconcile board status with full acceptance criteria. No final RC tag was found in the fetched tag inventory.
 
 ### 6.1. Current Schedule and Release Controls
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -768,10 +768,10 @@ This is an evidence matrix, not a percentage of completed features. A merged sli
 | --- | --- | --- | --- |
 | 010/011 | PA4 auth/profile; CSP #137 and suspension expiry #138; password/deletion pieces also present via the branch history | Email-link delta/spec updates #135/#136 still need Q22 stub correction and review; Cooksnap cleanup owner handoff; collection-dependent deletion acceptance | SCRUM-100; Hiển, review Hưng |
 | 020 | Search/home from PA4 | Search → real recipe detail and post-publication reindex smoke; no final RC result | SCRUM-101/105; Dự/Hiển |
-| 030/031 | Manual/AI planning baseline plus #145 offline/cancel/suggestions; #127 reviewed cases/fixtures merged | Execute reviewed 14-case suite on suitable builds; live provider configuration pending Hưng; repeat on accepted RC | SCRUM-103/108; Hưng/Chung |
+| 030/031 | Manual/AI planning baseline plus #145 offline/cancel/suggestions; #127 reviewed cases/fixtures merged | Early execution: 11 Pass / 3 Blocked, evidence [#146](https://github.com/ThanhDu14/WikiCook/pull/146), review Dự; live configuration pending Hưng, date case and RC replay still required | SCRUM-103/108; Hưng/Chung |
 | 040 | Shopping-list US1/US2 plus local checklist baseline | Real meal-plan import and remaining backend criteria; split #119 | SCRUM-101/108; Dự/Chung |
 | 050 | Independent Cooking Mode implementation | Device/Wake Lock/timer/voice fallbacks and reviewed manual execution on RC | SCRUM-106; Chung, review Hưng |
-| 060 | Backend #129 and frontend #128 merged | Fresh combined Compose smoke; published-reader/revision/step-photo gaps tracked separately | SCRUM-93/94; Duy/Hưng |
+| 060 | Backend #129 and frontend #128 merged | Main 209e376 real-API Chromium editor journey passed 1/1; evidence [#147](https://github.com/ThanhDu14/WikiCook/pull/147), review Duy; final RC, published-reader/revision/step-photo checks remain | SCRUM-93/94; Duy/Hưng |
 | 070 | PA4 review/Cooksnap baseline and media fix | Cross-module moderation, account-deletion semantics confirmation, image persistence regression | SCRUM-95/100/107; Chung/Hiển/Dự |
 | 080 | No collection implementation on main | #134 open, review Dự; integrate save/reopen/private collections and verify deletion cascade | SCRUM-99; Hiển |
 | 090 | V303/spec baseline; no nutrition feature package on main | PR #143 revised US1–US7 needs changes: enqueue after commit and await allergen data in test; final integration/accuracy checks remain | SCRUM-97/98/105; Dự/Hiển |
@@ -795,7 +795,7 @@ This is an evidence matrix, not a percentage of completed features. A merged sli
 | --- | --- | --- | --- |
 | R5-01 Integration incomplete | 080/090 not merged; 100 merged but final cross-module acceptance absent; detail/import still #119 | Hiển/Dự/Chung/Duy: deliver reviewed slices, then verify complete handoffs | Main SHA + clean Compose results |
 | R5-02 Board does not reflect merges | SCRUM-93/104 still To Do, reconciliation children partly To Do | Hưng coordinates owners; reconcile statuses without closing incomplete acceptance | Jira read-back + PR/test evidence |
-| R5-03 Manual testing evidence incomplete | #127 approved/merged, execution underway on an isolated stack; live-provider cases await configuration; no final RC result | Chung/Hưng/Dự: review cases, prepare controlled fixtures, run suitable builds and repeat on RC | Execution log, Bug/retest links |
+| R5-03 Manual testing evidence incomplete | #127 approved/merged; early main execution 11 Pass / 3 Blocked in #146, pending review; live/date gates and final RC remain | Chung/Hưng/Dự: review cases, prepare controlled fixtures, run suitable builds and repeat on RC | Execution log, Bug/retest links |
 | R5-04 False-green verification / stale submission artifacts | Q22 Python stub still flaky in #135/#136; #132 script finding pending. Prior mirror/upload issues are resolved on branches, not yet on main | Hiển/Duy: fix exit behavior and mirror/clean-source issues; assigned reviewers recheck | Negative-run proof, mirror equality, clean tree |
 | R5-05 AI/provider availability and correctness | Live quota/provider and nutrition outcomes not accepted on RC | Dự/Hiển: synthetic data, quota check, constrained outputs and disclosed fallback | Redacted live evidence + timeout/quota tests |
 | R5-06 Schedule/official dates unresolved | Sprint ends before planned closeout; TA answers outstanding | Hưng/Duy: confirm official dates; record team-approved delays and sprint extension if needed | Actual TA answer and dated team decision |

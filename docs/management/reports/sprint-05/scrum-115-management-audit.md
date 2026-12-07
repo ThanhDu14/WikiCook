@@ -46,3 +46,9 @@ The marker count is a navigation aid, not a count of defects. Historical pending
 - #140/#141/#142 conflicts were resolved and pushed on 07/12; Chung reviews #140, Duy reviews #141/#142. No approval, future attendance, Code Freeze or Sprint Review outcome is inferred.
 - Jira read-back before any follow-up edits: SCRUM-91/92/94/103/127 In Review; SCRUM-114/115 In Progress; other reconciliation children To Do despite merged slices. Verify each DoD before changing status. The absence of a live AI configuration was confirmed by Hưng, who will provide it later.
 - Next deadlines remain Standup 02 on 08/12 (planned), personal contribution before 10/12 and Review/Retro on 11/12 (planned). No replacement deadline or TA answer has been supplied.
+
+
+### Same-day execution and Jira follow-up — 07/12/2026
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+After the read-back above, closed SCRUM-91 and Hưng’s child SCRUM-127 using assigned approval/merged evidence and scoped DoD checks; parent SCRUM-92 remains In Progress. Other owners’ children were left unchanged. SCRUM-94/103 remain In Review: new [#147](https://github.com/ThanhDu14/WikiCook/pull/147) records the 1/1 current-main editor journey for Duy; [#146](https://github.com/ThanhDu14/WikiCook/pull/146) records 11 Pass / 3 Blocked early 031 cases for Dự. Main remains 209e376; these evidence PRs are not merged or accepted RC results. Hưng will supply live configuration later. The separate temporary stack, volumes and private run files were removed; shared data unchanged. No due/start dates or other assignees changed. The operative plan matrix/risk register now reflects these results; older snapshot statements above retain their time context.
