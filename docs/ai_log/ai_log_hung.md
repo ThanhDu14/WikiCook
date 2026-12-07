@@ -2012,3 +2012,9 @@ Verification: document table structure, relative links and diff whitespace check
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: assigned reviewer, pending | Edited by: Lê Quốc Hưng (LqHung06)*
 
 Codex refreshed this task's current-state draft after #127/#145 merged, using GitHub, the PA5 assignment and live Jira read-back. Preserved historical meeting records and left future meeting attendance, decisions, official dates and final RC results unconfirmed. Hưng will supply live AI configuration later. Checked Markdown table shape, relative links and whitespace before handoff. No separate message was sent to team members.
+
+
+## PA5 same-session handoff — scrum-114 (2026-12-07)
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Updated only current preparation/draft evidence after publishing #146 (031: 11 Pass / 3 Blocked; Dự) and #147 (editor: 1/1 real-API journey; Duy), and Jira scoped DoD follow-up (91/127 Done, parent 92 In Progress). Preserved historical meeting/PA1–PA4 records and future-meeting blanks. Real provider configuration, case 04 date/clock, RC acceptance and reflection confirmation remain open. No meeting outcome, peer approval or message to another member is inferred. Verified whitespace/table structure and protected historical content.

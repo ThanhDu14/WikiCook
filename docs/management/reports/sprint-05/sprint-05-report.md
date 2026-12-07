@@ -291,10 +291,10 @@ Planned for **08/12/2026, 22:00 ICT**. Prepared on 05/12 and refreshed on 07/12 
 
 | Topic / question to ask | Owner to report | Evidence to bring / current preparation context |
 | --- | --- | --- |
-| Are contribution → moderation → search/detail flows working on one clean Compose SHA? | Duy, Chung, Dự, Hưng | Backend #129 merged; frontend #128 approved/open; #123/#132 need changes. Record current results, not earlier local-merge results. |
+| Are contribution → moderation → search/detail flows working on one clean Compose SHA? | Duy, Chung, Dự, Hưng | Backend #129, frontend #128 and Admin #123 are merged. Main 209e376 passed the existing 060 real-API Chromium journey (1/1; evidence [#147](https://github.com/ThanhDu14/WikiCook/pull/147), review Duy). SCRUM-103 also exercised real publication APIs with a local stub; visual detail/import and #132 findings remain open. No full clean/upgrade RC sign-off. |
 | Are bookmarks 080 and nutrition/allergen 090 connected to the real detail page? | Hiển, Dự | #134 remains open; #143 has revised US5–US7 code but still needs changes (recalculation before commit and an asynchronous allergen test). Neither 080 nor 090 is on main. Detail/import remains #119. Bring reviewed contracts and measured results. |
 | Does import 040 work with planner data, and does Cooksnap survive app restart? | Dự, Chung | #119 remains open; real import and media persistence need integrated evidence. |
-| Are ≥50 core manual cases reviewed and ready/executed, with 090 verification? | Chung and all testers | #127 cases approved by Dự and merged 07/12; #145 (031 offline/cancel/suggestions) also merged. SCRUM-103 execution is underway separately; Hưng will supply the dated run ledger. #130 cases are on main. Collect reviewed/Not Run/Pass/Fail/Blocked counts per suite; a document merge is not execution. |
+| Are ≥50 core manual cases reviewed and ready/executed, with 090 verification? | Chung and all testers | #127 cases approved by Dự and merged 07/12; #145 (031 offline/cancel/suggestions) also merged. SCRUM-103 early execution has 11 Pass / 3 Blocked on main 209e376; ledger [#146](https://github.com/ThanhDu14/WikiCook/pull/146), review Dự. Cases 02/14 await real provider configuration Hưng will supply; 04 lacks its date/clock precondition. No live/RC acceptance. #130 cases are on main. Collect reviewed/Not Run/Pass/Fail/Blocked counts per suite; a document merge is not execution. |
 | Are every failed case and retest linked to a real Jira Bug? | Chung, feature owners | Bring Bug keys, severity, reproduction, fix PR and affected regression cases. Review script false-green fixes in #132/#135. |
 | What remains for 010/011 and Spec Kit mirrors? | Hiển and all reconciliation owners | #135/#136 still need the Q22 self-test stub fix; prior mirror and generated-upload findings are resolved on those branches, but not merged. #131 merged; reconcile its child’s Jira state against DoD. |
 | Are five AI logs current? | Duy and all five | Standup 01 only reminded members; actually inspect logs this time and record specific missing sessions/owners. |
@@ -311,6 +311,8 @@ Planned for **08/12/2026, 22:00 ICT**. Prepared on 05/12 and refreshed on 07/12 
 - [ ] Inspect five AI logs and canonical/src/specs parity, with owner-specific follow-ups.
 - [ ] Record Code Freeze decision/exceptions and rc.1/Bug Bash readiness from the discussion.
 - [ ] Confirm the real next actions, deadlines, TA answers and whether the Jira sprint needs extension.
+
+Preparation-only Jira follow-up on 07/12: SCRUM-91 and Hưng’s reconciliation child SCRUM-127 are now Done after assigned approval/merge and scoped DoD checks. Parent SCRUM-92 is In Progress until other owners complete their children. SCRUM-94/103 remain In Review for the new evidence PRs, with remaining execution/RC gates explicit. No other owner’s task, deadline or start date was changed. This is not an 08/12 meeting decision.
 
 #### Standup 02 Decisions and Actions — Blank Record
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
