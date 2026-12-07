@@ -2,18 +2,27 @@ import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { RecipePicker } from '@/features/meal-planner/components/RecipePicker';
 import { aiPlannerApi, AiPlannerApiError } from '../api/aiPlannerApi';
-import { clearAiDraft, toConfirmRequest, useAiDraft } from '../hooks/useAiDraft';
+import { vi as mealPlannerStrings } from '@/features/meal-planner/strings.vi';
+import { alternativesFor, clearAiDraft, toConfirmRequest, useAiDraft } from '../hooks/useAiDraft';
+import { toPickerResult } from '../lib/suggestions';
 import { shoppingImportPath } from '../lib/paths';
 import { strings } from '../strings.vi';
 import type { ConfirmResult, GenerationOptions, SlotKey } from '../types';
 import { AiGenerateDialog } from './AiGenerateDialog';
 import { DraftBar } from './DraftBar';
+import { SlotSuggestions } from './SlotSuggestions';
+import { SwapPopover } from './SwapPopover';
 
 interface Props {
   weekStart: string;
   /** the meal of the draft whose dish the picker replaces or fills, or null */
   picking: SlotKey & { key: string } | null;
   onPickingDone: () => void;
+  /** the meal whose "Đổi" is open (FR-039), or null */
+  swapping?: SlotKey & { key: string } | null;
+  onSwappingDone?: () => void;
+  /** "Tìm món khác…" of the swap: the picker for that meal */
+  onFindMore?: (slot: SlotKey & { key: string }) => void;
   /** 030 reads the week again after saving */
   reload?: () => void;
   /** 030 shows its offline notice */
@@ -24,10 +33,21 @@ interface Props {
 
 /**
  * Everything over the calendar while a draft is open (T053, T055): `DraftBar` with "Bỏ nháp" / "Tạo lại" /
- * "Lưu thực đơn", the picker of 030 for replacing a dish or filling "Chọn món" (FR-040), and the dialog of "Tạo lại".
+ * "Lưu thực đơn", the swap of a meal from the draft's alternatives (FR-039), the picker of 030 with "Gợi ý cho bạn"
+ * for replacing a dish or filling "Chọn món" (FR-040), and the dialog of "Tạo lại".
  */
-export function DraftLayer({ weekStart, picking, onPickingDone, reload, reportNetworkError, onSkipped }: Props) {
-  const { draft, request, setDraft, clear, place } = useAiDraft(weekStart);
+export function DraftLayer({
+  weekStart,
+  picking,
+  onPickingDone,
+  swapping = null,
+  onSwappingDone,
+  onFindMore,
+  reload,
+  reportNetworkError,
+  onSkipped,
+}: Props) {
+  const { draft, request, setDraft, clear, place, swap } = useAiDraft(weekStart);
   const navigate = useNavigate();
   const location = useLocation();
   const [saving, setSaving] = useState(false);
@@ -75,16 +95,40 @@ export function DraftLayer({ weekStart, picking, onPickingDone, reload, reportNe
   return (
     <>
       <DraftBar draft={draft} saving={saving} error={error} onDiscard={clear} onRegenerate={() => void openRegenerate()} onSave={() => void save()} />
+      {swapping && (
+        <SwapPopover
+          title={strings.swapTitle(mealPlannerStrings.meal[swapping.meal], mealPlannerStrings.dayShort[swapping.day])}
+          options={alternativesFor(draft, swapping)}
+          taken={draft.items.map((item) => item.recipeId)}
+          onClose={() => onSwappingDone?.()}
+          onSwap={(option) => {
+            swap(swapping.key, option);
+            onSwappingDone?.();
+          }}
+          onFindMore={() => onFindMore?.(swapping)}
+        />
+      )}
       {picking && (
         <RecipePicker
           day={picking.day}
           meal={picking.meal}
           onClose={onPickingDone}
-          onPick={async (recipe) => {
-            place(picking.key, recipe);
+          onPick={async (recipe, source) => {
+            place(picking.key, recipe, source ?? 'MANUAL');
             onPickingDone();
             return null;
           }}
+          suggestionsSlot={({ pick }) => (
+            <SlotSuggestions
+              weekStart={weekStart}
+              day={picking.day}
+              meal={picking.meal}
+              exclude={draft.items.map((item) => item.recipeId)}
+              requestId={draft.requestId}
+              replacing={draft.items.find((item) => item.day === picking.day && item.meal === picking.meal)?.recipeId ?? null}
+              onPick={(suggestion) => pick(toPickerResult(suggestion), 'AI')}
+            />
+          )}
         />
       )}
       {regenerate && (

@@ -46,6 +46,13 @@ export const strings = {
   chooseSlots: (n: number) => `${n} ô cần bạn chọn`,
   chooseDish: 'Chọn món',
 
+  suggestionsTitle: 'Gợi ý cho bạn',
+  noSuggestions: 'Chưa có gợi ý phù hợp',
+  pick: 'Chọn',
+  swapTitle: (meal: string, day: string) => `Đổi món · ${meal} ${day}`,
+  moreAlternatives: 'Gợi ý khác',
+  findMore: 'Tìm món khác…',
+
   discard: 'Bỏ nháp',
   regenerate: 'Tạo lại',
   save: 'Lưu thực đơn',
@@ -84,6 +91,7 @@ export const strings = {
     NOT_ENOUGH_RECIPES: 'Không đủ món phù hợp với các điều kiện này. Hãy nới bớt điều kiện hoặc chọn ít ô hơn.',
     RATE_LIMITED: 'Bạn đã dùng hết 5 lượt tạo trong 60 phút. Hãy thử lại sau.',
     GENERATION_IN_PROGRESS: 'Bạn đang có một lượt tạo khác chưa xong. Hãy chờ một chút rồi thử lại.',
+    GENERATION_CANCELLED: 'Đã hủy lượt tạo.',
     BACKUP_UNAVAILABLE: 'Hiện chưa tạo được thực đơn. Bạn có thể tự chọn món hoặc thử lại sau.',
     SUGGESTIONS_UNAVAILABLE: 'Chưa có gợi ý lúc này.',
     NETWORK: 'Mất kết nối mạng. Hãy kiểm tra mạng rồi thử lại.',

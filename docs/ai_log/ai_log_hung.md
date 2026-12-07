@@ -1703,6 +1703,170 @@ Tiến hành triển khai SCRUM 87 giúp tôi, đồng thời gợi ý lệnh co
 - Script Python kiểm tra toàn bộ link tương đối (0 link hỏng) và số cột của mọi bảng Markdown (0 bảng lệch cột) trên 7 tài liệu PA4.
 - Đối chiếu phiên bản thư viện trong `src/backend/pom.xml` / `wikicook-app/pom.xml` (`imageio-webp` `3.15.3`, `org.sejda.imageio:webp-imageio`, `caffeine`) và số lượng file Flyway trong `wikicook-db/src/main/resources/db/migration/` (20 files `V001`–`V501`).
 
+## Mục 39: Soạn thảo & rà soát bộ test case thủ công UC-031-01 và đối chiếu test Spec Kit (SCRUM-103)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ & nền tảng** | OpenAI Codex desktop trên Linux và Google Antigravity (rà soát chéo) |
+| **Thời gian truy cập** | 2026-12-01, khoảng 20:30 – 21:25 (UTC+7) |
+| **Người phụ trách** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ Jira liên quan** | SCRUM-103 (Test Cases & Execution: `UC-031-01`), SCRUM-108 (Execution Log & Retest) |
+| **Nhánh Git** | `docs/SCRUM-103-ai-meal-plan-tests` |
+| **Minh chứng** | `docs/test/test-cases.md` (Section 4.1–4.4, `TC-UC-031-01-01` – `TC-UC-031-01-14`) |
+
+### Yêu cầu và nội dung được AI hỗ trợ
+
+- Soạn thảo bộ 14 ca kiểm thử thủ công bằng tiếng Anh cho `UC-031-01` dựa trên `docs/requirements/use-case-specification.md`, `specs/031-ai-weekly-meal-planner/spec.md`, `contracts/openapi.yaml` và `quickstart.md`, bao phủ đủ ràng buộc dị ứng, không đủ công thức (`422 NOT_ENOUGH_RECIPES`), LLM lỗi/timeout/JSON hỏng → bản nháp dự phòng `AUTO`, hết daily quota hệ thống vs giới hạn 5 lượt/giờ, lưu xác nhận vs bỏ nháp, công thức mới publish vào tập ứng viên, và kiểm tra không lộ khóa/PII (`TC-UC-031-01-14`, NFR-002/003).
+- Rà soát toàn bộ 51 file test Spec Kit hiện có của `031` (13 file ở `wikicook-ai`, 25 file ở `aiplanner`, 13 file ở `ai-planner`) cùng các file fixture/fake hỗ trợ để lập bảng phân loại `Reviewed / Refined / Added` ở mục 4.3.
+- Bổ sung khung bảng `4.4. Execution Log` với đủ các cột bắt buộc của PA5 ở trạng thái `Not Run` để sẵn sàng ghi nhận kết quả chạy trên release candidate.
+
+### Kiểm chứng và phần sinh viên xác nhận
+
+- Rà soát chéo chuẩn hóa dòng `Performed by / Reviewed by / Edited by` về đúng tên thành viên kèm GitHub handle (`Lê Quốc Hưng (LqHung06)`, `Nguyễn Thành Dự (ThanhDu14), pending`), tách phần AI hỗ trợ sang mục AI log này.
+- Kiểm tra toàn bộ 21/21 liên kết tương đối trong `docs/test/test-cases.md` bằng script Python (0 link hỏng) và đối chiếu nhãn giao diện (`Tạo bằng AI`, `Nới điều kiện`, `Chọn món`, `Lưu thực đơn`) khớp trực tiếp với mã nguồn frontend `ai-planner`.
+- Chờ Nguyễn Thành Dự (`@ThanhDu14`) review bộ test case và cập nhật kết quả thực thi thực tế khi chạy trên release candidate.
+
+## Mục 40: Rà soát wizard công thức và bộ test mock PA5 (SCRUM-94)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ & nền tảng** | OpenAI Codex desktop trên Linux, Vitest/React Testing Library, Playwright Chromium, Docker và Atlassian MCP |
+| **Thời gian truy cập** | 2026-12-01, từ khoảng 20:57 (UTC+7) |
+| **Người phụ trách** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ Jira liên quan** | SCRUM-94 (frontend 060), SCRUM-93 (backend 060), SCRUM-110 (C4 và contract freeze) |
+| **Nhánh Git** | `feature/SCRUM-94-recipe-editor-wizard` |
+| **Minh chứng** | `specs/060-recipe-editor/tasks.md`, `RecipeWizardPage.test.tsx`, `model.test.ts`, và [danh sách route/component gửi Hiển](https://wikicook.atlassian.net/browse/SCRUM-110?focusedCommentId=10042) |
+
+### Yêu cầu và nội dung được AI hỗ trợ
+
+- Hưng đưa danh sách rà soát về điều hướng production, nội dung bước Xem lại, cảnh báo nguyên liệu trùng, khóa React của các dòng động, xung đột bản nháp, video, thay đổi chưa đồng bộ, test và checklist.
+- Codex đối chiếu với spec, OpenAPI và Jira, cập nhật điều hướng và wizard, triển khai xác nhận gửi duyệt, hộp thoại so sánh hai bản khi gặp 409, nhãn bản nháp chưa đồng bộ và kiểm thử hồi quy. Kiểm tra trình duyệt phát hiện focus về `body` sau khi đóng xác nhận bằng Escape. Codex sửa focus quay về nút Gửi duyệt và chạy lại bài kiểm tra.
+- Các mục trong Spec Kit được đối chiếu với phần đã chạy trên mock. Tích hợp thật, chia sẻ component với trang chi tiết công khai và ảnh từng bước vẫn được theo dõi trong checklist.
+
+### Kiểm chứng và phần sinh viên xác nhận
+
+- Codex chạy Vitest trên frontend (122 tệp, 956 ca đạt), build TypeScript/Vite thành công và ESLint không báo lỗi. Hai cảnh báo Fast Refresh hiện có thuộc cooking mode.
+- Chromium chạy luồng mock từ đăng nhập, nhập sáu bước và tải ảnh bìa đến xác nhận và công thức chỉ đọc trong tab Chờ duyệt. Có kiểm tra Escape, trả focus về nút gửi, chiều rộng 360 px và mục Công thức của tôi từ hồ sơ.
+- Ảnh Docker frontend build thành công. Nginx trả SPA khi mở trực tiếp cả ba route 060. Chromium chạy lại luồng trên build production với API mock, gồm bàn phím và viewport 360 px.
+- Góp ý đầu vào do Hưng cung cấp. Nghiệm thu của Hưng, review của Duy và chạy với API thật của SCRUM-93 sẽ được ghi bổ sung khi có kết quả.
+
+
+## Mục 41: Hoàn thiện phần wizard độc lập và mở PR test 031 (`SCRUM-94`, `SCRUM-103`)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ & nền tảng** | OpenAI Codex desktop (Linux), GitHub CLI, Vitest / React Testing Library, Playwright / Chromium 156 |
+| **Ngày thực hiện** | 03/12/2026 (UTC+7) |
+| **Người phụ trách** | Lê Quốc Hưng (`@LqHung06`) |
+| **Nhánh Git** | `feature/SCRUM-94-recipe-editor-wizard`; PR test trên `docs/SCRUM-103-ai-meal-plan-tests` |
+| **Tác vụ liên quan** | SCRUM-94; SCRUM-103; tích hợp thật vẫn thuộc phối hợp với SCRUM-93 |
+| **Minh chứng** | PR #127; `WizardFields.test.tsx`, `useRecipeDraft.test.ts`, `RecipeWizardPage.test.tsx`, `e2e/recipe-editor.spec.ts`; checklist `specs/060-recipe-editor/tasks.md` và bản mirror |
+
+### Prompt đã sử dụng
+
+“Tạo PR cho SCRUM-103 vào main và gán Dự làm reviewer, rồi tiếp tục hoàn thiện các phần SCRUM-94 có thể làm độc lập.”
+
+### Nội dung AI sinh và hiệu chỉnh
+
+- Mở [PR #127](https://github.com/ThanhDu14/WikiCook/pull/127) vào `main`, yêu cầu `ThanhDu14` review bộ 14 ca kiểm thử. Không ghi kết quả chạy tay khi chưa chạy.
+- Thêm bộ đếm ký tự có mô tả truy cập được cho tên/mô tả/nội dung bước/ghi chú; giữ giới hạn nhập. Đổi nhập hẹn giờ sang phút/giây, lưu đúng `timerSeconds`, có nút bỏ hẹn giờ.
+- Khi tải ảnh bìa thất bại, giữ tệp trong kho cục bộ, báo lỗi cụ thể và cung cấp nút tải lại không cần chọn ảnh lần nữa. Bài test kiểm tra hai lần upload dùng cùng tên/loại/kích thước và giữ tên bản nháp.
+- Bổ sung kiểm thử mốc 29/30 giây, lưu nội dung mới nhất, ngừng timer khi sạch/unmount, giữ dữ liệu khi chưa xác thực và đồng bộ khi xác thực trở lại. Đây là bằng chứng hook/mocks, không phải kiểm chứng phiên hết hạn trên backend thật.
+- Thêm bài kiểm tra Chromium cho sáu bước bằng bàn phím và màn hình 360 px. Lượt đầu phát hiện Tab đưa focus về body ở vòng lặp của hộp xác nhận; sửa vòng Tab/Shift+Tab trong `WizardDialog`, giữ Escape và trả focus về nút gửi.
+- Cập nhật checklist và mirror, giữ mở các tiêu chí còn thiếu; chưa xác nhận đồng bộ API SCRUM-93 hoặc chuyển trạng thái PENDING/PENDING_REVIEW.
+
+### Phần sinh viên cần xác nhận
+
+- Hưng kiểm tra giao diện và nội dung thay đổi; Duy review frontend, Dự review PR #127. Chưa ghi nhận approval của các thành viên trong phiên này.
+- Chạy nghiệm thu với API thật và tài khoản thật sau khi contract 060 được chốt; kiểm tra responsive/keyboard của trang Recipe Detail khi phần đó sẵn sàng.
+
+
+### Kiểm chứng bổ sung trong phiên 03/12
+
+- Vitest riêng recipe-editor: 4 tệp / 46 ca đạt; các ca mới kiểm chứng timer, reauthentication, retry ảnh và counters. Kiểm chứng expired-session ở đây dùng mock của hook, chưa gọi backend thật.
+- Playwright `e2e/recipe-editor.spec.ts`: 2/2 ca đạt trên Chromium 156, gồm Tab/Shift+Tab, Escape và trả focus, gửi PENDING, sáu màn wizard và My Recipes ở 360 px. Có xem ảnh chụp General, Steps, Review và My Recipes. Lượt chạy cuối dùng giới hạn 60 giây cho hành trình nhiều bước để phù hợp máy/CI chậm; một lượt trước bị timeout tổng 30 giây trong lúc chạy song song toàn bộ Vitest.
+- `npm run build`: TypeScript + Vite thành công; Vite còn cảnh báo kích thước bundle >500 kB. `npm run lint`: 0 lỗi, 2 cảnh báo Fast Refresh có sẵn ở cooking mode; ESLint riêng toàn bộ file frontend thay đổi cũng đạt.
+- Lượt `npm test` toàn frontend: 123/124 tệp và 963/964 ca đạt. Ca `AuthProvider > asks again when the browser comes back online and then is authenticated` không đổi từ offline sang authenticated trong thời gian chờ. Chạy lại nguyên suite AuthProvider cùng toàn bộ recipe-editor: 5/5 tệp, 58/58 ca đạt. Không sửa mã auth/shared API; chưa kết luận chắc chắn nguyên nhân và chưa coi lượt full ban đầu là xanh.
+- Kết quả trên mock không thay cho CI, reviewer approval, API tích hợp và nghiệm thu Docker trên RC.
+
+## Mục 42: Review SCRUM-96 / PR #132 và sửa requested changes của PR #128
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ & nền tảng** | OpenAI Codex desktop (Linux), GitHub CLI, Python, Docker Compose, Vitest/RTL, Playwright Chromium 156 |
+| **Ngày thực hiện** | 04/12/2026 (UTC+7) |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ / nhánh** | Review SCRUM-96 / PR #132; sửa SCRUM-94 trên `feature/SCRUM-94-recipe-editor-wizard` |
+| **Nguồn đối chiếu** | #132 `33cefcb`; #128 `c92f028`; backend #129 `e8058d8` và moderation #123 `07b10d9`; prototype RE/W-RE01–09 và CSS dùng chung |
+| **Minh chứng** | `docs/test/scrum-94-review-response.md`, các test recipe-editor và `e2e/recipe-editor-live.spec.ts`; bản review #132 nằm ở worktree riêng `review-132/docs/test/scrum-96-review-notes.md` cùng JSON kết quả |
+
+### Prompt đã sử dụng
+
+“Review kỹ PR #132 theo SCRUM-96, đối chiếu code và kết quả kiểm thử, chỉ ra điểm cần sửa trước khi approve; sau đó sửa requested changes PR #128 của Duy.”
+
+### Nội dung AI phân tích, sinh và hiệu chỉnh
+
+- Đọc báo cáo/script #132 và code #123/#129. Tái hiện helper đọc PNG 200 bị UnicodeDecodeError; xác nhận hàm check chỉ ghi FAIL mà không làm chương trình trả mã lỗi; chỉ ra các ca chỉ kiểm HTTP hoặc dùng literal True thay vì kiểm dữ liệu được nêu trong checklist.
+- Dựng stack **riêng** `wikicook-s94-review` trên API 18080/Mailpit 18025/DB 15432; merge nguồn backend #129 + #123 trong worktree tạm, không đưa backend vào nhánh frontend. Không thay đổi stack WikiCook dùng cổng 8080 của người dùng.
+- Chạy script gốc #132 trên stack riêng (chỉ đổi địa chỉ BASE/MAIL qua namespace Python): **38/39 PASS**, F04=401, main vẫn trả bình thường. Lưu JSON và khuyến nghị request changes; chưa đăng review/approve lên GitHub.
+- Sửa mã lỗi/path theo contract; tách validate save/submit; bổ sung message theo field, dừng autosave sau lỗi 4xx, hiển thị issues từ server; sửa timer tổng tối đa 86400 giây và parser video/quantity theo nguồn backend.
+- Thêm withdraw trên editor/card, đủ sáu tab có thao tác phím mũi tên/Home/End, nhãn chưa đồng bộ cho bản sửa cần chỉnh sửa; refetch/read-only khi NOT_EDITABLE; từ chối UUID sai trước khi gọi create.
+- Bỏ ảnh pending trên 413/415; giữ retry khi lỗi mạng/5xx; xóa checkpoint/blob khi submit/withdraw/404 và logout/chuyển tài khoản. Chặn phản hồi trễ ghi lại storage sau unmount. Tách labels khỏi lỗi để tên truy cập không đổi khi có thông báo.
+- Dùng wk-/wx- cho primitives và bố cục theo prototype; RE08 lấy ghi chú kiểm duyệt từ My Recipes, RE09 chỉ đọc và sao chép nội dung sang nháp mới (ảnh bìa phải tải lại vì API không hỗ trợ clone ảnh). Cập nhật checklist và mirror, không tích các tiêu chí còn thiếu.
+
+### Kiểm chứng bằng công cụ
+
+- `npm test -- --maxWorkers=2`: **126 tệp / 999 ca đạt**, có AuthProvider. Sau các tinh chỉnh cuối và thêm ca nháp REVISION_REQUESTED chưa đồng bộ, chạy lại toàn bộ recipe-editor: **6 tệp / 82 ca đạt**.
+- Chromium mock: luồng sáu bước bằng bàn phím/Tab/Shift+Tab/Escape và màn hình 360 px; có ảnh chụp để xem lại. Live Chromium: lưu 400 và sửa lại, gửi ở thiết bị khác trước lần lưu cục bộ → readonly, withdraw, submit, revision/resubmit, reject và copy thành recipe ID mới ở DRAFT, không tự clone cover. Luồng API thật dùng DB/PostgreSQL và Mailpit thật, AI mode mock.
+- TypeScript/Vite build đạt; ESLint sửa sạch lỗi mới, hai cảnh báo Fast Refresh cũ ở Cooking Mode vẫn còn. Các lần thử sai/timeout trong quá trình sửa không được tính là lần nghiệm thu đạt.
+
+### Phần sinh viên cần xác nhận
+
+- Hưng đọc các findings #132 và quyết định đăng review; các findings chưa phải review đã gửi. Duy cần re-review #128; chưa có approval mới của người thật.
+- CI, thứ tự merge backend/frontend và RC/device acceptance vẫn là cổng kiểm soát. Lỗi URL ảnh admin thuộc #123 chưa sửa trong nhánh này. Public Recipe Detail, authoring revision của món đã xuất bản và step-photo contract chưa được tuyên bố hoàn tất.
+
+
+## Mục 43: Đăng review PR #132 và bàn giao bản sửa PR #128
+
+| Trường | Nội dung |
+|---|---|
+| **Ngày / công cụ** | 04/12/2026 (UTC+7), OpenAI Codex desktop và GitHub CLI |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Yêu cầu** | Đăng Request changes cho #132, commit/push SCRUM-94 và yêu cầu Duy review lại #128. |
+| **Minh chứng** | [Review #132](https://github.com/ThanhDu14/WikiCook/pull/132#pullrequestreview-6192319696), commit chứa mục này trên `feature/SCRUM-94-recipe-editor-wizard`, `docs/test/scrum-94-review-response.md` |
+
+- Đã đăng review `CHANGES_REQUESTED` trên #132 tại head `33cefcb`, gồm ba inline comments về binary response, mã thoát/ca bị bỏ qua và assertion dữ liệu. Nội dung dựa trên các kiểm chứng ở Mục 42; không approve PR.
+- Chuẩn bị commit toàn bộ bản sửa SCRUM-94 đã kiểm chứng ở Mục 42, cập nhật mô tả PR #128 theo bản sửa và gửi lại yêu cầu review tới `DucDuyNguyen15-IT`. Việc người review duyệt và merge vẫn chờ kết quả thực tế, không tự ghi nhận hoàn tất.
+
+
+## Mục 39: Dry run xuất PDF và kiểm tra bố cục (`SCRUM-117`)
+
+| Trường | Nội dung |
+|---|---|
+| **Công cụ & nền tảng** | OpenAI Codex desktop (Linux), Node.js 22, Markdown-it 14.1.0, Mermaid 11.12.2, Playwright 1.61.0 / Chromium 156; PyMuPDF 1.26.6, Pillow 13.0.0 |
+| **Ngày thực hiện** | 03/12/2026 (UTC+7) |
+| **Người thực hiện** | Lê Quốc Hưng (`@LqHung06`) |
+| **Tác vụ liên quan** | `SCRUM-117`: phần dry run trước 05/12; Nguyễn Thành Dự phụ trách xuất/đóng gói cuối, Mai Văn Hiển review |
+| **Nhánh Git** | `docs/SCRUM-117-pdf-dry-run` |
+| **Minh chứng** | `tools/pdf/`, `docs/management/reports/sprint-05/scrum-117-pdf-dry-run.md`; PDF, manifest và inspection JSON cục bộ trong `output/pdf/` |
+
+### Prompt đã sử dụng
+
+“Tiến hành dry run xuất PDF cho architecture.md và use-case-specification.md theo SCRUM-117, kiểm tra Mermaid, bảng rộng và ngắt trang.”
+
+### Nội dung do AI sinh và kiểm chứng bằng công cụ
+
+- Đọc phạm vi SCRUM-117 trên Jira; tạo công cụ xuất PDF bằng thư viện cục bộ, khóa phiên bản phụ thuộc và hướng dẫn chạy lại. Giữ nguyên nội dung hai Markdown nguồn trên baseline `da8ed04`.
+- Chuyển bảng từ sáu cột sang A4 ngang; lặp header, giữ tiêu đề với bảng; dành trang A3/A2 ngang cho Mermaid. Sửa lỗi phân mảnh hai sơ đồ lớn và trang chỉ có đường phân cách quan sát ở các bản thử.
+- Xuất Architecture 48 trang và Use-Case Specification 397 trang; render thành công 5/5 Mermaid và tải đủ 181/181 lượt ảnh. Kiểm tự động không có tràn ngang hoặc chữ ra ngoài trang, không có ứng viên trang trắng theo tiêu chí đã ghi trong báo cáo.
+- Dựng ảnh toàn bộ 445 trang, xem 16 contact sheets và phóng to sơ đồ/bảng mẫu. Ghi nhận nhãn đường nối C4 còn chật tại một số giao điểm, cần Hiển review; không coi kết quả tự động là xác nhận chất lượng tuyệt đối.
+
+### Phần sinh viên cần tự kiểm tra / nghiệm thu tiếp
+
+- Hưng đọc lại hai PDF và báo cáo trước khi bàn giao; chưa ghi nhận người dùng đã duyệt trong phiên này.
+- Hiển review bố cục, nhãn đường nối và việc dùng khổ A4/A3/A2; chưa có review độc lập.
+- Dự chạy lại trên máy khác và RC đã chốt, xuất toàn bộ tài liệu, Git log và gói ZIP theo SCRUM-117. Chưa đánh dấu hoàn tất tác vụ phát hành hoặc QA gói cuối.
+
 ## PA5 session — SCRUM-92 repository reconciliation (2026-12-03)
 
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -1776,6 +1940,34 @@ Status naming resolved: Hưng explicitly selected PENDING and recalled that the 
 
 
 ## PA5 session — SCRUM-112 individual contribution draft (2026-12-05 to 2026-12-06)
+
+## PA5 session — SCRUM-103 merge conflict resolution (2026-12-05)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+- Request: resolve PR #127 conflicts with current main and push the existing branch.
+- Codex merged main at bfd930f, preserved both sides of the personal AI log, and combined the responsibility rows and complete UC-031-01 (§4) / UC-010-01 (§5) suites. The latter includes the reviewed SCRUM-104 refinements merged through PR #130.
+- Verification: both complete suite sections remain verbatim relative to their original branch/main sources; Markdown table columns, relative links and whitespace checks pass. This document merge does not execute manual cases or change their Not Run status. Peer review remains required.
+
+
+## PA5 session — SCRUM-103 fixture and execution preparation (2026-12-05 to 2026-12-06)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending review of this session | Edited by: Lê Quốc Hưng (LqHung06)*
+
+User request: proceed in the proposed order with management preparation, real-main recipe checks, Standup 02 preparation, 031 fixture/environment preparation and the personal reflection contribution. Tools: OpenAI Codex desktop, git/GitHub CLI and connector, Atlassian MCP, Python; Docker/PostgreSQL/Playwright/ESLint/TypeScript where relevant. The session began on 05/12 and continued into 06/12 ICT. Source snapshots, meeting dates and test evidence retain their actual dates.
+
+Added the synthetic catalogue fixture SQL and execution-preparation guide on the existing test-case branch. The fixture requires an isolated-catalogue acknowledgement and active verified synthetic Member, defaults to ROLLBACK, seeds 13 recipes/profile/one manual slot and supports base (3 safe breakfasts) / small (2) variants. It does not insert fake live embeddings or call the generation endpoint. PostgreSQL preparation checks on main bfd930f passed both variants, and no fixture recipes remained after rollback. Negative prerequisites fail with psql exit 3. An initial quit guard returned success on this psql client; replaced it with an explicit exception under ON_ERROR_STOP, then reran the checks. Dự's case/fixture review, deliberate fault controls, live provider/embedding/privacy setup and integrated publication prerequisites remain required. All 14 manual case rows remain Not Run; no provider key, real PII or actual manual-case result was added.
+
+Verification: document table structure, relative links and diff whitespace checked; task-specific execution is stated above. Commit/push/PR publication and peer approval are not claimed for these working changes.
+
+## PA5 session — SCRUM-94 merge conflict resolution (2026-12-05)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+- Request: resolve PR #128 conflicts after the latest main merges and push the existing branch.
+- Codex merged main at bfd930f, retained both personal AI-log histories, and combined recipe editor/My Recipes routes with main’s account security/deletion routes. Automatic account-menu/card merges preserve both sets of enabled links. The profile tests now assert My Recipes links while retaining the security/deletion link assertions from main.
+- Verification: recipe editor + profile + app suites passed 17 files / 209 tests; the final profile/app rerun passed 2 files / 25 tests. TypeScript/Vite production build passes; ESLint has 0 errors and 2 existing Fast Refresh warnings in CookingRuntimeProvider files. Vite reports the large-bundle advisory. Source-preservation and whitespace checks pass.
+- PR #129’s backend is now on main. This merge verification covers frontend tests/build, not a new Docker/live-API acceptance run. Reviewer approval and acceptance on the final integrated RC remain separate.
+
+
+## PA5 session — SCRUM-94 main-only API smoke (2026-12-05 to 2026-12-06)
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending review of this session | Edited by: Lê Quốc Hưng (LqHung06)*
 
 User request: proceed in the proposed order with management preparation, real-main recipe checks, Standup 02 preparation, 031 fixture/environment preparation and the personal reflection contribution. Tools: OpenAI Codex desktop, git/GitHub CLI and connector, Atlassian MCP, Python; Docker/PostgreSQL/Playwright/ESLint/TypeScript where relevant. The session began on 05/12 and continued into 06/12 ICT. Source snapshots, meeting dates and test evidence retain their actual dates.
@@ -1783,3 +1975,35 @@ User request: proceed in the proposed order with management preparation, real-ma
 Created docs/SCRUM-112-hung-contribution from main bfd930f and a separate five-sentence English contribution proposal for Hưng, with PR/review evidence and pending-work limits. The paragraph is proposed wording for Hưng to confirm and Hiển to incorporate, not a completed shared reflective report. The planned handoff remains before 10/12; no message was sent to Hiển and no retrospective outcomes or other members' reflections were authored. The task owned by Hiển was not transitioned.
 
 Verification: document table structure, relative links and diff whitespace checked; task-specific execution is stated above. Commit/push/PR publication and peer approval are not claimed for these working changes.
+
+Added opt-in e2e/recipe-editor-main.spec.ts and recorded its independent verification in docs/test/scrum-94-review-response.md. Built backend source identical to main bfd930f as wikicook-s94-main-smoke:20261205, started the isolated wikicook-s94-main05 Compose project (app/PostgreSQL/Mailpit, API 18080, Mailpit 18025, Vite 15175), and inserted a synthetic category because clean migrations do not seed one. No #123/admin code or live provider credentials were used. Chromium passed 1/1 journey (16.7s, 30.3s total): unverified draft save/submission denial, verification, PNG upload/read, invalid-save correction, offline/reload/reconnect recovery, My Recipes, PENDING submission and withdraw to DRAFT. New test passes ESLint and the e2e TypeScript check. Not a moderation/publication/revision/090/final-RC result. After fixture-schema preparation used the same isolated DB, all project containers/network/volumes were removed; the private Compose secret file and temporary Playwright config were removed. Existing shared WikiCook containers were not modified.
+
+Verification: document table structure, relative links and diff whitespace checked; task-specific execution is stated above. Commit/push/PR publication and peer approval are not claimed for these working changes.
+
+## PA5 session — SCRUM-117 merge conflict resolution (2026-12-05)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Mai Văn Hiển (MaiHien3507), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+- Request: resolve PR #126 conflicts with current main and push the existing branch.
+- Codex merged main at bfd930f, preserving both AI-log histories and both ignore-rule sets: generated PDF/inspection output and integration-test Cooksnap uploads.
+- Verification: re-exported both default documents using installed Chromium via CHROMIUM_EXECUTABLE_PATH. Architecture rendered all 5 Mermaid blocks and 22 tables; Use-Case Specification loaded all 181 image references and 24 tables. Browser overflow findings are empty. Re-ran check_layout.py across 48 + 397 pages: no near-empty candidates or extracted text outside page bounds. Spot-inspected refreshed contact sheets for diagrams/tables/page boundaries; no new layout change observed. Source fingerprints match the original dry run. Existing C4 label-crowding observations and final RC/reviewer gates remain open.
+- Initial launch without an executable override failed because the pinned Playwright browser was unavailable. Reusing installed Chromium succeeded; no dependency or exporter change was needed. Generated outputs and temporary inspection files remain ignored.
+
+## PA5 session — SCRUM-94 integrate current main (2026-12-06)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), existing PR approval | Edited by: Lê Quốc Hưng (LqHung06)*
+
+- User authorized resolving PR #128 conflicts and merging if checks pass. Codex merged main cb7a041, including #123 Admin moderation and #126 PDF tooling. The only textual conflict was this AI log; both complete source histories were preserved in order. Auto-merged routes/header retain Admin access controls, profile/security routes and all three recipe-editor routes. Backend #129 is already an ancestor, satisfying the reviewer’s merge-order condition.
+- Verification: production build passed; lint passed with 0 errors and 2 existing Fast Refresh warnings. Initial parallel targeted run passed 224/225 tests, with an Admin redirect wait failure. Its isolated rerun passed 4/4; a complete rerun with one worker passed 23 files / 225 tests (recipe editor, profile, Admin and app). No application/test change was needed. Whitespace and source-preservation checks passed.
+- This verifies frontend integration; no new live-API/moderation/publication/final-RC execution is claimed. Push, CI and merge outcomes must be checked separately.
+
+## PA5 session — SCRUM-103 merge conflict resolution (2026-12-07)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), PR #127 approval on 2026-12-06 | Edited by: Lê Quốc Hưng (LqHung06)*
+
+- User authorized resolving PR #127 conflicts and merging after verification. Codex merged main 7e6e8b0 into the existing docs/SCRUM-103-ai-meal-plan-tests branch. Both complete AI-log histories were retained in order; the only conflicted file was this log.
+- Checked the 14 UC-031-01 manual cases and their execution-log rows, Markdown table structure, local links, whitespace and preservation of main’s other test sections. The reviewed test-case document and fixture/preparation files were not changed by this merge resolution. No new manual case or live AI execution is claimed: the 14 cases remain Not Run for the integrated RC.
+- The reviewer approved 7089a9c; push, retained approval and GitHub merge conditions must be checked on the new merge commit.
+
+## PA5 session — SCRUM-112 synchronize with main (2026-12-07)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: assigned PR reviewer, pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+- User authorized resolving the three open documentation PR conflicts before continuing PA5 work. Codex merged main 209e376 into this existing branch and preserved both complete AI-log histories in order. Only the AI log conflicted; the task-specific documentation was retained.
+- Verification: whitespace and conflict-marker checks, source-preservation checks and comparison of the task-specific documents with the pre-merge head. No runtime behavior changes or new meeting outcomes are claimed. Assigned peer approval remains required.

@@ -22,6 +22,7 @@ describe('MyAccountPage (spec 011 T062, FR-001)', () => {
     expect(screen.getByText('thanhdu@gmail.com · Cộng tác viên')).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /Hồ sơ ăn uống/ })[0]).toHaveAttribute('href', '/profile/dietary');
     expect(screen.getAllByRole('link', { name: /Hồ sơ công khai/ })[0]).toHaveAttribute('href', '/profile/edit');
+    expect(screen.getAllByRole('link', { name: /Công thức của tôi/ })[0]).toHaveAttribute('href', '/me/recipes');
     expect(screen.getAllByRole('link', { name: /Lịch sử mua sắm/ })[0]).toHaveAttribute('href', '/shopping-list/history');
   });
 
@@ -76,15 +77,12 @@ describe('MyAccountPage (spec 011 T062, FR-001)', () => {
     expect(await screen.findByText('Dị ứng, nguyên liệu tránh, chế độ ăn')).toBeInTheDocument();
   });
 
-  it('shows the entries of pages that are not built yet as disabled, like the header does ("Sắp có")', async () => {
+  it('links the recipe menu to My Recipes alongside the account pages', async () => {
     server.use(signedInHandler(), myProfileHandler());
     renderWithAuth(routes, '/profile');
 
     const menu = await screen.findByRole('navigation', { name: 'Tài khoản' });
-    // "Công thức của tôi" belongs to spec 060; the account pages of spec 011 are real links now (US3, US4)
-    const item = screen.getAllByText('Công thức của tôi').find((node) => menu.contains(node))!;
-    expect(item.closest('a')).toBeNull();
-    expect(item.closest('[aria-disabled="true"]')).not.toBeNull();
+    expect(within(menu).getByRole('link', { name: 'Công thức của tôi' })).toHaveAttribute('href', '/me/recipes');
   });
 
   it('US3, US4: "Mật khẩu và bảo mật" and "Xóa tài khoản" in the menu, and the security card, are links to the real pages', async () => {

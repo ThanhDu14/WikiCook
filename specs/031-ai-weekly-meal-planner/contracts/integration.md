@@ -68,12 +68,14 @@ public record RecipesImportedEvent(List<Long> recipeIds) {}   // seed import d�
 |---|---|
 | `MealPlanWriteFacade.emptySlots(userId, weekStart)` | Ô trống cho dialog và generate (FR-007) |
 | `MealPlanWriteFacade.plannedRecipeIds(userId, weekStart)` | Gợi ý một ô loại món đã có trong tuần (FR-034) |
+| `MealPlanWriteFacade.plannedItems(userId, weekStart)` | Ngày và bữa của từng món đã có, cho `nearDup` theo danh mục ở cùng ngày / ngày liền kề và `sharedWithDay` (FR-034, FR-035; thêm 2026-11-10) |
 | `MealPlanWriteFacade.saveDraft(userId, weekStart, items)` | Confirm (FR-018, FR-019) |
 | `DietaryProfilePort.findByUserId` | Giá trị mặc định của dialog (FR-002) |
 | `ServingsPolicy` | Servings `null` khi lưu (qua `saveDraft`) |
 | `@MondayDate`, `WeekCalendar`, ProblemDetail handler | Kiểm tra tuần, giờ VN, kiểu lỗi chung |
 | `WeekGrid` / `DayView` props `draftItems`, `onDraftChange` | Hiển thị và sửa draft (FR-016, FR-017) |
-| `RecipePicker` prop `suggestionsSlot` | Chèn `<SlotSuggestions>` (FR-033) |
+| `RecipePicker` prop `suggestionsSlot` (render prop `({ pick, busy })`, chỉ render khi ô tìm kiếm trống) | Chèn `<SlotSuggestions>` (FR-033, FR-037); `pick(recipe, 'AI')` thêm món qua đường của picker |
+| `aiPlannerEntry.registerAiPlannerSuggestions` | Gợi ý trong picker của ô đã lưu trên trang 030 (thêm 2026-11-10) |
 | `aiPlannerEntry` registry | 031 đăng ký `AiGenerateButton({ weekStart })`. 030 đặt nút ở `EmptyWeekState` (tuần rỗng) hoặc `WeekHeader` (tuần đã có món), theo 030 FR-022 và 031 FR-001 |
 
 ## 4. Lớp dùng chung `com.wikicook.common.diet.DietRuleSql`
@@ -91,5 +93,5 @@ trừ, kiểu ăn theo `ingredients.kind`) – research R4. 031 dùng để **lo
 | `<AiGenerateDialog weekStart onDraft>` | Dialog ràng buộc + trạng thái đang tạo + nút hủy |
 | `useAiDraft` | Giữ draft (kèm `constraints`, `alternatives`), đổi chỗ/thay/xóa/`swap` trong draft, chặn rời trang |
 | `<DraftBar>` | Disclaimer, notice AUTO / hết lượt ngày, số ô "Chọn món", nút Xác nhận / Tạo lại / Bỏ |
-| `<SwapPopover slot alternatives onSwap onFindMore>` | Nút ↻ "Đổi" trên món và ô "Chọn món" của draft; 3 món từ `DraftResponse.alternatives`, không gọi API (FR-039) |
+| `<SwapPopover slot alternatives onSwap onFindMore>` | "Đổi" của món `AI`/`AUTO` (mục "Đổi món" trong menu món nháp của 030) và của ô "Chọn món"; 3 món từ `DraftResponse.alternatives`, không gọi API (FR-039). Món người dùng tự chọn hoặc bữa không có `alternatives` thì mở picker |
 | `<SlotSuggestions weekStart day meal exclude requestId? replacing?>` | Danh sách "Gợi ý cho bạn", ẩn khi lỗi, quá 3 s hoặc ô tìm kiếm của picker có từ khóa (FR-037); mở từ draft thì gửi `requestId`, `replacing` |
