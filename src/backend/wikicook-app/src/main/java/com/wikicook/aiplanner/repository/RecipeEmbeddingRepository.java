@@ -53,6 +53,27 @@ public class RecipeEmbeddingRepository {
                 rs.getString("model")));
     }
 
+    /** Single published recipe lookup used by post-commit moderation listeners (spec 100 T014). */
+    public Optional<PublishedRecipe> findPublishedById(long recipeId) {
+        MapSqlParameterSource params = new MapSqlParameterSource("recipeId", recipeId);
+        return jdbc.query("""
+                SELECT r.id, r.title, c.name AS category, cu.name AS cuisine,
+                       r.for_breakfast, r.for_lunch, r.for_dinner, r.total_time_minutes,
+                       ARRAY(SELECT i.name
+                               FROM recipe_ingredients ri
+                               JOIN ingredients i ON i.id = ri.ingredient_id
+                              WHERE ri.recipe_id = r.id
+                              ORDER BY ri.position) AS ingredients,
+                       e.content_hash, e.model
+                  FROM recipes r
+                  LEFT JOIN categories c ON c.id = r.category_id
+                  LEFT JOIN cuisines cu ON cu.id = r.cuisine_id
+                  LEFT JOIN recipe_embeddings e ON e.recipe_id = r.id
+                 WHERE r.status = 'PUBLISHED' AND r.id = :recipeId
+                """, params, (rs, rowNum) -> new PublishedRecipe(source(rs), rs.getString("content_hash"),
+                rs.getString("model"))).stream().findFirst();
+    }
+
     public void upsert(long recipeId, float[] embedding, String model, String contentHash) {
         MapSqlParameterSource params = new MapSqlParameterSource()
                 .addValue("recipeId", recipeId)

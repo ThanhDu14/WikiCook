@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
+import { createRecipeMock, handlesRecipeMock } from './src/mocks/handlers/recipe-fixtures';
 
 /**
  * Fake backend for looking at the sign-in and profile screens without the Spring app: `npm run dev:mock`.
@@ -42,10 +43,10 @@ export function mockApi(): Plugin {
   const strip = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase();
 
   const read = (req: IncomingMessage) =>
-    new Promise<string>((resolve) => {
+    new Promise<Buffer>((resolve) => {
       const chunks: Buffer[] = [];
       req.on('data', (chunk: Buffer) => chunks.push(chunk));
-      req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+      req.on('end', () => resolve(Buffer.concat(chunks)));
     });
   const send = (res: ServerResponse, status: number, body?: unknown) => {
     res.statusCode = status;
@@ -55,6 +56,7 @@ export function mockApi(): Plugin {
     } else res.end();
   };
   const problem = (res: ServerResponse, status: number, code: string, extra: object = {}) => send(res, status, { status, title: code, code, ...extra });
+  const recipeMock = createRecipeMock();
   const session = () => ({ accessToken: 'mock-token', expiresIn: 900, account });
 
   return {
@@ -65,7 +67,21 @@ export function mockApi(): Plugin {
         const url = new URL(req.url ?? '/', 'http://mock');
         const path = url.pathname;
         const method = req.method ?? 'GET';
-        const raw = method === 'GET' ? '' : await read(req);
+        if (handlesRecipeMock(method, path)) {
+          try {
+            const body = method === 'GET' || method === 'HEAD' ? undefined : new Uint8Array(await read(req));
+            const headers = new Headers();
+            if (req.headers['content-type']) headers.set('Content-Type', req.headers['content-type']);
+            const request = new Request('http://mock/api/v1' + path + url.search, { method, body, headers });
+            const result = await recipeMock(request, account ? { owner: account.email, emailVerified: account.emailVerified } : null);
+            res.statusCode = result.status;
+            result.headers.forEach((value, name) => res.setHeader(name, value));
+            return res.end(Buffer.from(await result.arrayBuffer()));
+          } catch {
+            return problem(res, 400, 'INVALID_RECIPE_REQUEST');
+          }
+        }
+        const raw = method === 'GET' ? '' : (await read(req)).toString('utf8');
         const json = (): Record<string, unknown> => {
           try {
             return JSON.parse(raw || '{}') as Record<string, unknown>;
@@ -82,7 +98,7 @@ export function mockApi(): Plugin {
         if (path === '/auth/login' && method === 'POST') {
           const { email, password } = json() as { email?: string; password?: string };
           if (!email || password === 'sai') return problem(res, 401, 'INVALID_CREDENTIALS');
-          account = { id: 1, displayName: profile.displayName, email, role: 'MEMBER', emailVerified: true };
+          account = { id: 1, displayName: profile.displayName, email, role: 'MEMBER', emailVerified: !email.toLowerCase().startsWith('unverified@') };
           return send(res, 200, session());
         }
         if (path === '/auth/logout' && method === 'POST') {

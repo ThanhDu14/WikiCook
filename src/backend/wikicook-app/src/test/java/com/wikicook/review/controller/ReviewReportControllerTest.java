@@ -143,5 +143,30 @@ class ReviewReportControllerTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.type").value("https://wikicook.com/errors/review-not-found"));
     }
-}
 
+    @Test
+    @DisplayName("POST /api/v1/recipes/{recipeId}/reports and /users/{userId}/reports return 201")
+    void testReportRecipeAndUserSuccess() throws Exception {
+        when(currentUserId.requireId()).thenReturn(300L);
+        CreateReportRequest request = new CreateReportRequest(ReportReason.SPAM, "Nội dung quảng cáo");
+
+        when(reportService.reportRecipe(eq(105L), eq(300L), any(CreateReportRequest.class)))
+                .thenReturn(new ReportResponse(10L, "RECIPE", 105L, "OPEN", Instant.now()));
+        when(reportService.reportUser(eq(88L), eq(300L), any(CreateReportRequest.class)))
+                .thenReturn(new ReportResponse(11L, "USER", 88L, "OPEN", Instant.now()));
+
+        mockMvc.perform(post("/api/v1/recipes/{recipeId}/reports", 105L)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.targetType").value("RECIPE"))
+                .andExpect(jsonPath("$.targetId").value(105));
+
+        mockMvc.perform(post("/api/v1/users/{userId}/reports", 88L)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.targetType").value("USER"))
+                .andExpect(jsonPath("$.targetId").value(88));
+    }
+}
