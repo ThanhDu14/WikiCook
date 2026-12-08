@@ -4,7 +4,7 @@
 
 **Created**: 2026-10-08
 
-**Status**: Draft
+**Status**: Partially implemented (reconciled with `main @ 1608215` on 08/12/2026). The week-7 scope is on main: backend PR #129, wizard/autosave/My Recipes PR #128 and acceptance PR #147. Of the 42 tasks in [tasks.md](tasks.md), 31 are done and 11 are open. Still open: the public Recipe Detail page (open PR #119), editing a published recipe, archive/restore/delete, step photos, JaCoCo for `recipe.service` and the RC quickstart run.
 
 **Input**: User description: "Signed-in users with a verified email (Member and above, spec 010 FR-006)
 create recipes through a 6-step wizard that validates each step: (1) general information, (2)
