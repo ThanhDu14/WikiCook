@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
 import { Banner } from '@/shared/ui/Banner';
 import { ApiError } from '@/shared/api/client';
 import { isNetworkError, problemCode, retryMinutes } from '@/features/auth/lib/problem';
@@ -7,15 +6,13 @@ import { deleteMyAccount, reauthenticate } from '../api/accountApi';
 import { AccountLayout } from '../components/AccountLayout';
 import { ConfirmDeletionForm, CONFIRMATION_WORD } from '../components/ConfirmDeletionForm';
 import { DeletionSummary } from '../components/DeletionSummary';
-import { GoogleReauthStep } from '../components/GoogleReauthStep';
+import { EmailReauthStep } from '../components/EmailReauthStep';
 import { ProfileSkeleton } from '../components/ProfileSkeleton';
 import { useMyProfile } from '../hooks/useMyProfile';
-import { reauthOutcome } from '../lib/googleReauth';
 import { leaveTo } from '../lib/leave';
 import { announceAccountGone } from '../lib/signedOut';
 import { strings } from '../strings.vi';
 
-const PAGE = '/profile/delete';
 const t = strings.deleteAccount;
 
 const formatDate = (iso: unknown) => {
@@ -28,13 +25,12 @@ const formatDate = (iso: unknown) => {
 /**
  * W-PF07 Xóa tài khoản (spec 011 US4-1 – US4-3, US4-8, US4-10, US4-13, FR-031). The two lists, then the proof: the password
  * (proved with {@code POST /auth/reauthenticate} right before the deletion) or, for an account that signs in only with Google,
- * a Google re-authentication ({@code ?reauth=done}). Nothing is deleted until the word {@code DELETE} is typed; every refusal says
+ * a confirmation link sent to the e-mail of the account (spec 010 FR-022b; the server checks it, 403 {@code REAUTH_REQUIRED} brings the step
+ * back). Nothing is deleted until the word {@code DELETE} is typed; every refusal says
  * that nothing was deleted. After the deletion the token is dropped, the other tabs are told, and the user lands on /goodbye.
  */
 export function DeleteAccountPage() {
   const { state, reload } = useMyProfile();
-  const [search] = useSearchParams();
-  const outcome = reauthOutcome(search);
   const [password, setPassword] = useState('');
   const [passwordError, setPasswordError] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
@@ -87,7 +83,7 @@ export function DeleteAccountPage() {
     }
   }
 
-  const needsGoogle = state.status === 'ready' && !hasPassword && (outcome !== 'done' || expired);
+  const needsLink = state.status === 'ready' && !hasPassword;
 
   return (
     <AccountLayout>
@@ -109,29 +105,27 @@ export function DeleteAccountPage() {
       {state.status === 'ready' ? (
         <>
           <DeletionSummary />
-          {needsGoogle ? (
+          {needsLink ? (
             <section className="wx-panel">
-              <GoogleReauthStep
-                page={PAGE}
+              <EmailReauthStep
                 note={t.googleNote}
                 label={t.reauth}
-                problem={expired ? t.reauthExpired : outcome === 'cancelled' ? t.reauthCancelled : null}
+                problem={expired ? t.reauthExpired : null}
               />
             </section>
-          ) : (
-            <ConfirmDeletionForm
-              withPassword={hasPassword}
-              password={password}
-              onPasswordChange={setPassword}
-              passwordError={passwordError}
-              submitLabel={t.submit}
-              submittingLabel={t.submitting}
-              busy={busy}
-              onSubmit={submit}
-            >
-              {problem ? <Banner tone="danger" alert title={problem} /> : null}
-            </ConfirmDeletionForm>
-          )}
+          ) : null}
+          <ConfirmDeletionForm
+            withPassword={hasPassword}
+            password={password}
+            onPasswordChange={setPassword}
+            passwordError={passwordError}
+            submitLabel={t.submit}
+            submittingLabel={t.submitting}
+            busy={busy}
+            onSubmit={submit}
+          >
+            {problem ? <Banner tone="danger" alert title={problem} /> : null}
+          </ConfirmDeletionForm>
         </>
       ) : null}
     </AccountLayout>
