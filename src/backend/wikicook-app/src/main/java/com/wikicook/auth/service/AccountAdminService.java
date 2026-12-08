@@ -3,6 +3,7 @@ package com.wikicook.auth.service;
 import com.wikicook.auth.api.AccountAdminFacade;
 import com.wikicook.auth.api.AccountAdminView;
 import com.wikicook.auth.api.AccountAdminView.ActiveSanction;
+import com.wikicook.auth.api.AccountBannedEvent;
 import com.wikicook.auth.api.AuditWriter;
 import com.wikicook.auth.api.ReauthService;
 import com.wikicook.auth.domain.EmailOutboxMessage;
@@ -29,6 +30,8 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -67,11 +70,21 @@ public class AccountAdminService implements AccountAdminFacade {
     private final SuspensionExpiryJob expiry;
     private final JdbcTemplate jdbc;
     private final Clock clock;
+    private final ApplicationEventPublisher events;
 
     public AccountAdminService(UserAccountRepository users, UserSuspensionRepository suspensions,
             UserSessionRepository sessions, EmailOutboxRepository outbox, AuditWriter audit, ReauthService reauth,
             CurrentAccount current, AccountActionPolicy policy, SuspensionExpiryJob expiry, JdbcTemplate jdbc,
             Clock clock) {
+        this(users, suspensions, sessions, outbox, audit, reauth, current, policy, expiry, jdbc, clock, event -> {
+        });
+    }
+
+    @Autowired
+    public AccountAdminService(UserAccountRepository users, UserSuspensionRepository suspensions,
+            UserSessionRepository sessions, EmailOutboxRepository outbox, AuditWriter audit, ReauthService reauth,
+            CurrentAccount current, AccountActionPolicy policy, SuspensionExpiryJob expiry, JdbcTemplate jdbc,
+            Clock clock, ApplicationEventPublisher events) {
         this.users = users;
         this.suspensions = suspensions;
         this.sessions = sessions;
@@ -83,6 +96,7 @@ public class AccountAdminService implements AccountAdminFacade {
         this.expiry = expiry;
         this.jdbc = jdbc;
         this.clock = clock;
+        this.events = events;
     }
 
     @Override
@@ -158,6 +172,7 @@ public class AccountAdminService implements AccountAdminFacade {
         sessions.revokeAllOf(targetId, now);
         outbox.save(new EmailOutboxMessage(targetId, MailTemplate.ACCOUNT_BANNED, Map.of("reason", reason), now, now));
         audit.write("ACCOUNT_BANNED", actorId, TARGET_TYPE, targetId, Map.of("reason", reason));
+        events.publishEvent(new AccountBannedEvent(targetId, actorId, reason));
         return viewOf(target, context.actor(), ban);
     }
 

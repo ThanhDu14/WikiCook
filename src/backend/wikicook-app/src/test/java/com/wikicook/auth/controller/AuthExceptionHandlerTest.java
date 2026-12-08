@@ -121,7 +121,8 @@ class AuthExceptionHandlerTest {
                 Arguments.of(AuthErrorCode.ACCOUNT_NOT_SANCTIONED, HttpStatus.CONFLICT),
                 Arguments.of(AuthErrorCode.SUSPENSION_LIMIT_EXCEEDED, HttpStatus.FORBIDDEN),
                 Arguments.of(AuthErrorCode.USER_NOT_FOUND, HttpStatus.NOT_FOUND),
-                Arguments.of(AuthErrorCode.PASSWORD_CHECK_LIMITED, HttpStatus.TOO_MANY_REQUESTS));
+                Arguments.of(AuthErrorCode.PASSWORD_CHECK_LIMITED, HttpStatus.TOO_MANY_REQUESTS),
+                Arguments.of(AuthErrorCode.REAUTH_PASSWORD_REQUIRED, HttpStatus.CONFLICT));
     }
 
     @ParameterizedTest(name = "{0} is {1}")
@@ -137,7 +138,7 @@ class AuthExceptionHandlerTest {
 
     @Test
     void theEnumHasExactlyTheCodesOfTheContract() {
-        assertThat(AuthErrorCode.values()).hasSize(23);
+        assertThat(AuthErrorCode.values()).hasSize(24);
     }
 
     @Test
@@ -234,5 +235,20 @@ class AuthExceptionHandlerTest {
                 .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"))
                 .andExpect(jsonPath("$.detail").value("The request is not valid"))
                 .andExpect(jsonPath("$.errors").doesNotExist());
+    }
+
+    @Test
+    @DisplayName("T012: AuthException thrown from a non-auth controller is rendered as RFC 7807 ProblemDetail by SecurityExceptionAdvice")
+    void authExceptionFromAForeignModuleRendersProblemDetailAndRetryAfter() throws Exception {
+        mvc.perform(get("/api/v1/foreign/auth-error"))
+                .andExpect(status().isForbidden())
+                .andExpect(content().contentTypeCompatibleWith("application/problem+json"))
+                .andExpect(jsonPath("$.code").value("SUSPENSION_LIMIT_EXCEEDED"));
+
+        mvc.perform(get("/api/v1/foreign/auth-rate-limited"))
+                .andExpect(status().isTooManyRequests())
+                .andExpect(header().string("Retry-After", "120"))
+                .andExpect(jsonPath("$.code").value("EMAIL_RATE_LIMITED"))
+                .andExpect(jsonPath("$.retryAfterSeconds").value(120));
     }
 }

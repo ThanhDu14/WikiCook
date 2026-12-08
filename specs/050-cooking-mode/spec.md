@@ -4,7 +4,7 @@
 
 **Created**: 2026-10-16
 
-**Status**: Approved for independent implementation (approval confirmed by feature owner, 2026-11-11; per-story Jira keys still pending)
+**Status**: Independent frontend implementation merged in PR #86 (2026-11-12); live 060/070 integration and physical-device acceptance remain open (reconciled 2026-12-03 under SCRUM-92)
 
 **Implementation approval**: The feature owner reports that the team authorized independent implementation of Feature 050. This authorizes work within the stated frontend-only scope; it does not assert that Jira issues have been created or that the 060/070 integration contracts are complete. Until those contracts are verified, implementation must use isolated ports and fixtures and must not invent upstream APIs.
 

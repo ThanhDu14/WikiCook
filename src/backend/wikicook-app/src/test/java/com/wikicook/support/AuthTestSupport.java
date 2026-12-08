@@ -122,6 +122,11 @@ public class AuthTestSupport {
                 Long.class, uniqueEmail());
     }
 
+    /** An {@code Authorization} header value for a new session of this existing user. */
+    public String bearer(long userId) {
+        return "Bearer " + jwt(userId, session(userId));
+    }
+
     /** A real access token for this session, signed like production (research R1). */
     public String jwt(long userId, long sessionId) {
         return tokens.issue(userId, sessionId).value();

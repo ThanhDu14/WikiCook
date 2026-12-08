@@ -160,7 +160,7 @@ paths:
       - $ref: '#/components/parameters/RecipeId'
     post:
       operationId: submitRecipe
-      summary: DRAFT → PENDING (idempotent when already PENDING)
+      summary: DRAFT or REVISION_REQUESTED → PENDING (idempotent when already PENDING; FR-023 resubmit)
       requestBody:
         required: true
         content:
@@ -172,6 +172,7 @@ paths:
                 version: { type: integer }
       responses:
         '200': { description: Now PENDING, content: { application/json: { schema: { $ref: '#/components/schemas/RecipeDraft' } } } }
+        '403': { description: '`EMAIL_NOT_VERIFIED` — drafts are open to every member, submitting needs a verified email (FR-006 of 010)', content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { description: '`VERSION_CONFLICT` or `INVALID_TRANSITION`', content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
         '422':

@@ -41,6 +41,12 @@ export const confirmVerification = (token: string) => api.post<VerificationResul
 /** `POST /auth/verification/resend`: always 202, even for an unknown address; 429 after 3 sends in 15 minutes (FR-017). */
 export const resendVerification = (body: ResendVerificationRequest) => api.post<void>('/auth/verification/resend', body);
 
+/** `POST /auth/reauth/email-link`: mails a one-time link to the account's own address; 202, 409 for an account with a password, 429 after 3 in 15 minutes (spec 010 FR-022b). */
+export const requestReauthEmailLink = () => api.post<void>('/auth/reauth/email-link', {});
+
+/** `POST /auth/reauth/email-link/confirm`: public (the link may be opened in another browser); stamps the session that asked for the link. */
+export const confirmReauthEmailLink = (token: string) => api.post<void>('/auth/reauth/email-link/confirm', { token });
+
 /** `POST /auth/password/forgot`: 202 with the same answer and timing for any address; 429 after too many requests (FR-014, FR-017). */
 export const forgotPassword = (email: string) => api.post<void>('/auth/password/forgot', { email });
 

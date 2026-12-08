@@ -21,14 +21,14 @@ import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 
 /**
- * Research R11: dev databases are already at V403 when V102-V104 arrive. A database built without those three files,
+ * Research R11: dev databases are already at V403 when V102-V105 arrive. A database built without those four files,
  * then migrated with {@code outOfOrder = true}, applies them and validates cleanly; without the flag Flyway refuses.
  * Runs on its own database inside the shared container, so the schema other ITs use is untouched.
  */
 class FlywayOutOfOrderIT extends AbstractPostgresIT {
 
     private static final String DATABASE = "flyway_out_of_order";
-    private static final Set<String> SPEC_010 = Set.of("V102", "V103", "V104");
+    private static final Set<String> SPEC_010 = Set.of("V102", "V103", "V104", "V105");
 
     @TempDir
     Path preAuthMigrations;
@@ -46,19 +46,21 @@ class FlywayOutOfOrderIT extends AbstractPostgresIT {
                 .migrate();
 
         Flyway strict = flyway(url, false);
-        assertThat(java.util.Arrays.stream(strict.info().all()).filter(m -> m.getState() == MigrationState.IGNORED))
+        assertThat(java.util.Arrays.stream(strict.info().all()).filter(m -> m.getState() == MigrationState.IGNORED)
+                        .filter(m -> m.getVersion() != null)) // repeatable seeds (R__, 060) have no version
                 .extracting(m -> m.getVersion().toString())
-                .containsExactly("102", "103", "104");
+                .containsExactly("102", "103", "104", "105");
         assertThatThrownBy(strict::validate).isInstanceOf(FlywayException.class);
 
         Flyway outOfOrder = flyway(url, true);
         var result = outOfOrder.migrate();
 
         assertThat(result.success).isTrue();
-        assertThat(result.migrationsExecuted).isEqualTo(3);
+        assertThat(result.migrationsExecuted).isEqualTo(4);
         assertThat(outOfOrder.info().pending()).isEmpty();
-        assertThat(outOfOrder.info().applied()).extracting(MigrationInfo::getVersion)
-                .extracting(Object::toString).contains("102", "103", "104", "403");
+        assertThat(outOfOrder.info().applied()).filteredOn(m -> m.getVersion() != null)
+                .extracting(MigrationInfo::getVersion)
+                .extracting(Object::toString).contains("102", "103", "104", "105", "403");
         outOfOrder.validate();
     }
 

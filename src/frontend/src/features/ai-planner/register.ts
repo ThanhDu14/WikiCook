@@ -2,15 +2,19 @@ import { createElement, useCallback, useState } from 'react';
 import {
   registerAiPlannerDraft,
   registerAiPlannerEntry,
+  registerAiPlannerSuggestions,
   type AiPlannerDraft,
   type AiPlannerPageContext,
+  type AiPlannerSuggestions,
 } from '@/features/meal-planner/lib/aiPlannerEntry';
 import type { DraftChange } from '@/features/meal-planner/types';
 import { AiGenerateButton } from './components/AiGenerateButton';
 import { DraftLayer } from './components/DraftLayer';
 import { LeaveDraftDialog } from './components/LeaveDraftDialog';
 import { SavedNotice } from './components/SavedNotice';
-import { draftSlot, useAiDraft } from './hooks/useAiDraft';
+import { SlotSuggestions } from './components/SlotSuggestions';
+import { toPickerResult } from './lib/suggestions';
+import { alternativesFor, draftSlot, useAiDraft } from './hooks/useAiDraft';
 import { useLeaveGuard } from './hooks/useLeaveGuard';
 import type { ConfirmResult, SlotKey } from './types';
 
@@ -22,14 +26,24 @@ function usePlannerDraft(weekStart: string, page: AiPlannerPageContext = {}): Ai
   const { draft, draftItems, change } = useAiDraft(weekStart);
   const guard = useLeaveGuard(weekStart);
   const [picking, setPicking] = useState<(SlotKey & { key: string }) | null>(null);
+  const [swapping, setSwapping] = useState<(SlotKey & { key: string }) | null>(null);
   const [skipped, setSkipped] = useState<(ConfirmResult & { weekStart: string }) | null>(null);
 
   const onDraftChange = useCallback(
     (c: DraftChange) => {
-      if (c.type === 'replace' || c.type === 'choose') setPicking({ key: c.key, ...draftSlot(c.key) });
-      else change(c);
+      if (c.type !== 'replace' && c.type !== 'choose') {
+        change(c);
+        return;
+      }
+      const slot = { key: c.key, ...draftSlot(c.key) };
+      // "Đổi" offers the draft's alternatives for dishes AI or Auto chose and for "Chọn món" meals (FR-039); a dish
+      // the user picked, or a meal without alternatives, goes straight to the picker
+      const dish = draft?.items.find((item) => item.day === slot.day && item.meal === slot.meal);
+      const swappable = draft && (c.type === 'choose' || (dish && dish.source !== 'MANUAL')) && alternativesFor(draft, slot).length > 0;
+      if (swappable) setSwapping(slot);
+      else setPicking(slot);
     },
-    [change],
+    [change, draft],
   );
 
   const dismissSaved = useCallback(() => setSkipped(null), []);
@@ -47,6 +61,12 @@ function usePlannerDraft(weekStart: string, page: AiPlannerPageContext = {}): Ai
       weekStart,
       picking: picking && draftItems.some((i) => i.key === picking.key) ? picking : null,
       onPickingDone: () => setPicking(null),
+      swapping: swapping && draftItems.some((i) => i.key === swapping.key) ? swapping : null,
+      onSwappingDone: () => setSwapping(null),
+      onFindMore: (slot: SlotKey & { key: string }) => {
+        setSwapping(null);
+        setPicking(slot);
+      },
       reload: page.reload,
       reportNetworkError: page.reportNetworkError,
       onSkipped: (result: ConfirmResult) => setSkipped({ ...result, weekStart }),
@@ -55,10 +75,29 @@ function usePlannerDraft(weekStart: string, page: AiPlannerPageContext = {}): Ai
 }
 
 /**
+ * "Gợi ý cho bạn" in the picker of a saved meal (T089, FR-033): with a draft open on the week its dishes are left out
+ * and its constraints apply (FR-040), otherwise the saved profile does.
+ */
+const PlannerSuggestions: AiPlannerSuggestions = ({ weekStart, day, meal, replacing, onPick }) => {
+  const { draft } = useAiDraft(weekStart);
+  return createElement(SlotSuggestions, {
+    weekStart,
+    day,
+    meal,
+    replacing,
+    exclude: draft?.items.map((item) => item.recipeId),
+    requestId: draft?.requestId ?? null,
+    onPick: (suggestion) => onPick(toPickerResult(suggestion)),
+  });
+};
+
+/**
  * Plugs spec 031 into the meal planner of 030 (T046, contracts/integration.md section 3): the "Tạo bằng AI" button
- * and the draft shown on `WeekGrid`/`DayView`. Called once at start-up, before the first render.
+ * the draft shown on `WeekGrid`/`DayView` and "Gợi ý cho bạn" in its picker. Called once at start-up, before the
+ * first render.
  */
 export function registerAiPlanner(): void {
   registerAiPlannerEntry(AiGenerateButton);
   registerAiPlannerDraft(usePlannerDraft);
+  registerAiPlannerSuggestions(PlannerSuggestions);
 }

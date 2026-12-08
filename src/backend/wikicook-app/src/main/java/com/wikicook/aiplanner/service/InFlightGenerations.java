@@ -99,6 +99,20 @@ public class InFlightGenerations {
         return generation;
     }
 
+    /**
+     * Cancels the user's running generation of {@code requestId}: its token stops the LLM call.
+     *
+     * @return whether such a generation was running
+     */
+    public boolean cancelRunning(long userId, UUID requestId) {
+        Running generation = running.get(userId);
+        if (generation == null || !generation.requestId.equals(requestId)) {
+            return false;
+        }
+        generation.token.cancel();
+        return true;
+    }
+
     public boolean isRunning(long userId) {
         return running.containsKey(userId);
     }

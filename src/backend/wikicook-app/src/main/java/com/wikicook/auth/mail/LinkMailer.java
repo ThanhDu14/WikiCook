@@ -30,6 +30,8 @@ public class LinkMailer {
     private static final int VERIFICATION_HOURS = 24;
     /** Matches {@code PasswordResetService.RESET_TTL} (FR-015); the IT checks the mail against the real expiry. */
     private static final int RESET_MINUTES = 30;
+    /** Matches {@code ReauthEmailLinkService.LINK_TTL} (FR-022b). */
+    private static final int REAUTH_MINUTES = 10;
 
     private final JavaMailSender sender;
     private final MailRenderer renderer;
@@ -66,10 +68,21 @@ public class LinkMailer {
         afterCommit(() -> executor.execute(() -> deliver("password reset", toEmail, mail)));
     }
 
+    /** Mails the re-authentication link of a Google-only account (FR-022b); {@code token} is the raw one-time token. */
+    public void sendReauth(String toEmail, String displayName, String token) {
+        Rendered mail = renderer.render("reauth-email", Map.of("name", displayName,
+                "link", reauthLink(properties.publicBaseUrl(), token), "minutes", Integer.toString(REAUTH_MINUTES)));
+        afterCommit(() -> executor.execute(() -> deliver("re-authentication", toEmail, mail)));
+    }
+
     /** The token goes in the fragment: it never reaches a proxy log or a Referer header, and a link scanner that only
      * GETs the page does not use it (research R6). */
     static String verificationLink(String publicBaseUrl, String token) {
         return link(publicBaseUrl, "/verify-email", token);
+    }
+
+    static String reauthLink(String publicBaseUrl, String token) {
+        return link(publicBaseUrl, "/reauth/confirm", token);
     }
 
     static String resetLink(String publicBaseUrl, String token) {

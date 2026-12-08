@@ -1,5 +1,13 @@
 package com.wikicook.aiplanner.service;
 
+import static org.mockito.ArgumentMatchers.anyList;
+
+import com.wikicook.mealplan.api.PlannedItem;
+
+import com.wikicook.aiplanner.dto.SlotAlternatives;
+
+import com.wikicook.aiplanner.dto.AlternativeOption;
+
 import static com.wikicook.aiplanner.service.GenerationFixture.MON_BREAKFAST;
 import static com.wikicook.aiplanner.service.GenerationFixture.MON_LUNCH;
 import static com.wikicook.aiplanner.service.GenerationFixture.REQUESTED;
@@ -69,7 +77,7 @@ class GenerationServiceTest {
 
         InOrder order = inOrder(f.quota, f.eligible, f.candidateService);
         order.verify(f.quota).reserve(eq(AiFeature.MEAL_PLANNER), eq(AiTrigger.USER), eq(USER), eq(null), eq(WEEK),
-                eq(5), any(GenerationConstraints.class));
+                eq(5), any(GenerationConstraints.class), any(java.util.UUID.class));
         order.verify(f.eligible).eligibleByMeal(eq(EnumSet.allOf(Meal.class)), eq(constraints(4).restrictions()),
                 eq(null));
         order.verify(f.candidateService).candidates(anyMap(), eq(Map.of(Meal.BREAKFAST, 2, Meal.LUNCH, 1,
@@ -187,7 +195,7 @@ class GenerationServiceTest {
                 Set.of(Meal.LUNCH), constraints(2));
 
         assertThatThrownBy(() -> service.generate(USER, WEEK, mondayLunch)).isInstanceOf(NoEmptySlotException.class);
-        verify(f.quota, never()).reserve(any(), any(), any(), any(), any(), any(), any());
+        verify(f.quota, never()).reserve(any(), any(), any(), any(), any(), any(), any(), any());
     }
 
     @Test
@@ -198,7 +206,7 @@ class GenerationServiceTest {
         assertThatThrownBy(() -> service.generate(USER, WEEK, request()))
                 .isInstanceOfSatisfying(RateLimitedException.class,
                         e -> assertThat(e.nextAvailableAt()).isEqualTo(next));
-        verify(f.quota, never()).reserve(any(), any(), any(), any(), any(), any(), any());
+        verify(f.quota, never()).reserve(any(), any(), any(), any(), any(), any(), any(), any());
     }
 
     @Test
@@ -298,5 +306,35 @@ class GenerationServiceTest {
 
         assertThat(service.generate(USER, WEEK, request()).mode()).isEqualTo(DraftMode.AI);
         assertThat(eligiblePassedToRetrieval().get(Meal.BREAKFAST)).containsExactly(1L, 2L);
+    }
+
+    @Test
+    void anAiDraftCarriesTheRankedAlternativesOfItsMeals_FR_039() {
+        List<SlotAlternatives> alternatives = List.of(new SlotAlternatives(DayOfWeek.MONDAY, Meal.BREAKFAST,
+                List.of(new AlternativeOption(3, "Món 3", null, 20, "Việt Nam", DietType.NONE))));
+        List<PlannedItem> planned = List.of(new PlannedItem(DayOfWeek.MONDAY, Meal.LUNCH, 99));
+        when(f.facade.plannedItems(USER, WEEK)).thenReturn(planned);
+        when(f.alternatives.build(eq(USER), anyMap(), anyList(), anyMap(), anyList(), anySet()))
+                .thenReturn(alternatives);
+        llm.thenReply(validReply());
+
+        DraftResponse draft = service.generate(USER, WEEK, request());
+
+        assertThat(draft.alternatives()).isEqualTo(alternatives);
+        verify(f.alternatives).build(eq(USER),
+                org.mockito.ArgumentMatchers.argThat(picks -> picks.keySet().equals(Set.copyOf(REQUESTED))),
+                eq(List.of()), anyMap(), eq(planned), eq(Set.of()));
+    }
+
+    @Test
+    void theDraftStillComesWhenAlternativesCannotBeBuilt() {
+        when(f.alternatives.build(eq(USER), anyMap(), anyList(), anyMap(), anyList(), anySet()))
+                .thenThrow(new IllegalStateException("database down"));
+        llm.thenReply(validReply());
+
+        DraftResponse draft = service.generate(USER, WEEK, request());
+
+        assertThat(draft.items()).hasSize(REQUESTED.size());
+        assertThat(draft.alternatives()).isEmpty();
     }
 }

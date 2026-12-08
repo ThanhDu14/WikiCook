@@ -38,6 +38,12 @@ public class OneTimeTokenService {
     /** A new token; earlier unused tokens of this user and purpose stop working. */
     @Transactional
     public Issued issue(long userId, TokenPurpose purpose, Duration ttl) {
+        return issue(userId, purpose, ttl, null);
+    }
+
+    /** As above, tied to the session that asked (re-authentication by e-mail, FR-022b). */
+    @Transactional
+    public Issued issue(long userId, TokenPurpose purpose, Duration ttl, Long sessionId) {
         Instant now = clock.instant();
         jdbc.update("UPDATE one_time_tokens SET used_at = ? WHERE user_id = ? AND purpose = ? AND used_at IS NULL",
                 Timestamp.from(now), userId, purpose.name());
@@ -46,10 +52,10 @@ public class OneTimeTokenService {
         String token = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
         Instant expiresAt = now.plus(ttl);
         jdbc.update("""
-                INSERT INTO one_time_tokens (user_id, purpose, token_hash, expires_at, created_at)
-                VALUES (?, ?, ?, ?, ?)
+                INSERT INTO one_time_tokens (user_id, purpose, token_hash, expires_at, created_at, session_id)
+                VALUES (?, ?, ?, ?, ?, ?)
                 """, userId, purpose.name(), SessionService.hash(token), Timestamp.from(expiresAt),
-                Timestamp.from(now));
+                Timestamp.from(now), sessionId);
         return new Issued(token, expiresAt);
     }
 
@@ -77,6 +83,18 @@ public class OneTimeTokenService {
         }
         Long userId = ((Number) rows.get(0).get("user_id")).longValue();
         return new Consumption(rows.get(0).get("used_at") != null ? Status.USED : Status.EXPIRED, userId);
+    }
+
+    /** Uses a token and returns who it was issued to and the session it is tied to; empty when it cannot be used. */
+    @Transactional
+    public Optional<Bound> consumeBound(String token, TokenPurpose purpose) {
+        Timestamp now = Timestamp.from(clock.instant());
+        return jdbc.query("""
+                UPDATE one_time_tokens SET used_at = ?
+                WHERE token_hash = ? AND purpose = ? AND used_at IS NULL AND expires_at > ?
+                RETURNING user_id, session_id
+                """, (rs, row) -> new Bound(rs.getLong("user_id"), (Long) rs.getObject("session_id")), now,
+                SessionService.hash(token), purpose.name(), now).stream().findFirst();
     }
 
     /**
@@ -116,6 +134,10 @@ public class OneTimeTokenService {
     }
 
     public record Consumption(Status status, Long userId) {
+    }
+
+    /** {@code sessionId} is null for a token that is not tied to a session. */
+    public record Bound(long userId, Long sessionId) {
     }
 
     /** {@code userId} and {@code expiresAt} are null for {@link Status#UNKNOWN}. */

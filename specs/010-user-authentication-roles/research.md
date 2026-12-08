@@ -67,12 +67,27 @@ nào chưa vào spec thì ghi rõ ở bảng cuối.
     + không bật CORS (frontend cùng origin qua nginx/Vite proxy) là đủ; tắt CSRF filter của Spring
     Security cho `/api/**`.
   - **XSS**: không lưu token trong `localStorage`; không `dangerouslySetInnerHTML` (constitution
-    IV); nginx thêm CSP `default-src 'self'; img-src 'self' https: data:; style-src 'self'
-    'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'` và `Referrer-Policy: no-referrer`.
+    IV); nginx thêm CSP `default-src 'self'; img-src 'self' https: data: blob:; style-src 'self'
+    'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'` và `Referrer-Policy: no-referrer`
+    (`blob:` và `object-src` thêm 2026-12-02, xem "Đối chiếu với code" dưới đây).
     Lộ XSS vẫn dùng được token trong phiên đang mở, nhưng không lấy được refresh token mang đi.
     nginx không kế thừa `add_header` từ cấp `server` vào `location` đã có `add_header` riêng (`/` và
     `/assets/` trong `src/frontend/nginx.conf` đều có), nên hai header này phải lặp ở từng `location`
     (hoặc qua một file `include`), và được kiểm bằng `curl -I`.
+  - **Đối chiếu với code (2026-12-02, SCRUM-100)**: (1) `CooksnapUploader.tsx` xem trước ảnh bằng
+    `URL.createObjectURL`, nên `img-src` cần `blob:`; thiếu thì ảnh xem trước bị chặn. (2) Ảnh avatar
+    và Cooksnap do backend phục vụ ở `/api/v1/media/avatars/…`, `/api/v1/media/cooksnaps/…` cùng origin
+    (`'self'`); ảnh công thức ở `https://cdn.angingon.com/…` được `https:` phủ. (3) Font Be Vietnam Pro
+    nằm ở `/assets/*.woff2` (`'self'`), không có font hay script của bên thứ ba, nên `font-src`,
+    `script-src` rơi về `default-src 'self'`. (4) Đăng nhập Google theo R7 là điều hướng cấp cao nhất qua
+    máy chủ (không dùng script Google Identity Services, bị loại ở R7), nên CSP **không** cần
+    `accounts.google.com` ở `script-src`, `frame-src` hay `style-src`; nếu sau này đổi sang GIS thì sửa
+    CSP cùng lúc. (5) `Referrer-Policy: no-referrer` làm trình duyệt không gửi `Referer` tới
+    `cdn.angingon.com`; kiểm ảnh vẫn tải được (T175a). (6) `location /api/` và `/actuator/` không có
+    `add_header` riêng, nên một `add_header` ở cấp `server` phủ chúng, còn `/` và `/assets/` phải lặp;
+    dùng `always` để trang 404 cũng có header. (7) `npm run e2e` chạy Vite chứ không qua nginx, nên CSP
+    chỉ kiểm được trên stack Compose (T175a). (8) `Dockerfile` chỉ `COPY nginx.conf`; dùng `include` thì
+    phải `COPY` thêm file.
   - **Xoay vòng**: mỗi lần refresh sinh token mới, đưa hash cũ vào `previous_token_hash` +
     `rotated_at` trong transaction có `SELECT … FOR UPDATE` trên dòng phiên. Gửi lại hash cũ trong
     **10 giây** (hai tab, mạng chậm) → cấp access token mới, không đổi cookie. Sau 10 giây → coi là
@@ -262,15 +277,44 @@ nào chưa vào spec thì ghi rõ ở bảng cuối.
     `/login?error=google_unavailable`, không có gì đổi.
   - Tên Google: trim, cắt 50 code point; rỗng thì dùng phần trước `@` (AF 4.8).
   - Phiên Google: `remember_me = false` (quyết định `OQ-010-08`).
-  - Xác thực lại (R10, 011 FR-029, FR-031): `GET /auth/oauth2/google?intent=reauth`.
-    **Chưa kiểm chứng với Google thật** (bảng cuối, mục 40). Tài liệu OpenID Connect của Google (đọc
+  - Xác thực lại (R10, 011 FR-029, FR-031): link email (`POST /auth/reauth/email-link`, bên dưới); `intent=reauth` với Google đã gỡ ngày 2026-12-05.
+    **Đã kiểm chứng với Google thật ngày 2026-12-03: không đạt, xem bên dưới** (bảng cuối, mục 40). Tài liệu OpenID Connect của Google (đọc
     ngày 2026-11-07) không có `max_age` và không có giá trị `prompt=login`; `auth_time` chỉ có khi xin
     bằng tham số `claims={"id_token":{"auth_time":{"essential":true}}}` **và** bật trong cài đặt của
     client; discovery document cũng không liệt kê `auth_time` trong `claims_supported`. Thiết kế đề
     xuất: gửi `prompt=login` cùng tham số `claims` đó; ghi thời điểm bắt đầu vào `wc_oauth`; callback
     **bắt buộc** có `auth_time` không sớm hơn thời điểm đó. Thiếu `auth_time` thì xử lý như hủy
     (`?reauth=cancelled`), không bao giờ chấp nhận khi không chứng minh được người dùng vừa đăng nhập
-    lại. WireMock không chứng minh được điểm này, nên phải thử với client thật (T149b) trước T149a.
+    lại. WireMock không chứng minh được điểm này, nên phải thử với client thật (T149b). *Cập nhật
+    2026-12-02 (SCRUM-100):* T149a được làm trước với WireMock, không chờ T149b, vì thiết kế đóng khi
+    thiếu bằng chứng (thiếu `auth_time` thì từ chối); T149b vẫn là điều kiện để nói Google thật chạy được.
+
+    **Kết quả T149b (2026-12-03, Google thật, do Hiển chạy tay): KHÔNG ĐẠT.** Google đã ép nhập lại mật
+    khẩu (`prompt=login` được tôn trọng) nhưng ID token **không có `auth_time`**; log backend:
+    "Google re-authentication refused: the ID token has no auth_time". Cùng lượt chạy, Q30, Q31, Q32, Q33,
+    Q34, Q43 và nút Google ở CSP (C-8) đều đạt với Google thật; Q42 không đạt theo thiết kế ở trên.
+    Việc từ chối đã đóng an toàn đúng như thiết kế (không có đường chấp nhận nhầm).
+
+    **Quyết định thay thế (2026-12-03, cách A; spec đổi này chờ Duy duyệt, việc làm tiếp không chờ):**
+    tài khoản chỉ Google **không** xác thực lại với Google nữa mà xác thực lại bằng **link một lần gửi tới
+    email của chính tài khoản** (FR-022b, 011 FR-029, FR-031). Lý do chọn A: Google không cung cấp được
+    bằng chứng "vừa đăng nhập" trong ID token, còn email của tài khoản đã được Google xác minh khi tạo
+    tài khoản và là kênh khôi phục sẵn có của hệ thống (đặt lại mật khẩu, xác minh email dùng cùng
+    `one_time_tokens`, `EmailRequestLimiter`, hàng đợi email). Luồng:
+
+    | Bước | Việc | Lý do |
+    |---|---|---|
+    | Xin link | `POST /auth/reauth/email-link` (bearer); chỉ tài khoản `ACTIVE` không có mật khẩu; tạo token 32 byte ngẫu nhiên, **chỉ lưu hash**, `purpose = REAUTH_EMAIL`, hiệu lực **10 phút**, gắn `session_id` của phiên đã xin; token cũ chưa dùng của cùng người dùng bị vô hiệu | Token chỉ chứng minh quyền đọc email, nên phải buộc vào đúng phiên đã xin |
+    | Gửi | Qua `EmailRequestLimiter` (3 / 15 phút / địa chỉ, tách theo `purpose`) và hàng đợi email như R8; thành công trả `202` không kèm nội dung, giao diện hiện **một thông báo trung tính** ("Nếu hộp thư nhận được, link đang trên đường tới"), không nêu địa chỉ; vượt giới hạn trả `429 EMAIL_RATE_LIMITED` kèm `retryAfterSeconds` như các email khác của 010 (không gửi, không tạo token) | Chống lạm dụng gửi email tới hộp thư của chủ tài khoản; người dùng đã đăng nhập nên nói được khi nào thử lại |
+    | Link | `{public-base-url}/reauth/confirm#token=…` (fragment, như `ACCOUNT_CLOSURE`); trang công khai, cần bấm "Xác nhận" mới gọi API | Fragment không vào log proxy hay `Referer`; bấm tay để trình quét link không tiêu thụ token |
+    | Xác nhận | `POST /auth/reauth/email-link/confirm` (**công khai**, không bearer): tiêu thụ nguyên tử (`UPDATE … SET used_at … WHERE used_at IS NULL AND expires_at > now()`), kiểm tra phiên còn hiệu lực và tài khoản còn `ACTIVE`, đặt `reauthenticated_at` của **đúng `session_id` trong token**, chuyển `204` | Cùng trình duyệt hay trình duyệt khác (mở link trên điện thoại) đều đóng dấu đúng phiên đã xin; phiên khác của người dùng không được đóng dấu |
+    | Thất bại | `410 TOKEN_INVALID` thông báo chung cho token sai, dùng rồi, hết hạn, phiên đã thu hồi, tài khoản đổi trạng thái | Không lộ lý do |
+
+    Không có audit `details` chứa token; audit `REAUTH_EMAIL_CONFIRMED` (không `details`). **Duy duyệt cách A và
+    việc gỡ `intent=reauth` ngày 2026-12-05**, sau khi cách A chạy bằng trình duyệt trên Docker Compose từ dữ liệu sạch (3/3,
+    `e2e-stack/stack-reauth-email.spec.ts`). Mã `intent=reauth` (T149a) chưa từng vào `main`: nhánh
+    `feature/SCRUM-100-google-reauth` không được merge, giao diện đã gỡ (011 T148). Luồng cần vẽ trong C4: SPA →
+    `POST /auth/reauth/email-link` → email → `/reauth/confirm` → `POST /auth/reauth/email-link/confirm` → `reauthenticated_at`.
 
     | Bước | Việc | Lý do |
     |---|---|---|
@@ -415,7 +459,7 @@ nào chưa vào spec thì ghi rõ ở bảng cuối.
   - **Đình chỉ, cấm** (`AccountAdminService`): trong một transaction đổi `users.status`, chèn
     `user_suspensions`, thu hồi mọi phiên, thêm outbox, audit.
   - **Đổi vai trò**: đổi `users.role`, audit; đặt `pending_role_notice_from` (R11). Không gửi email.
-  - **Xác thực lại**: `POST /auth/reauthenticate` (hoặc `intent=reauth` với Google) đặt
+  - **Xác thực lại**: `POST /auth/reauthenticate` (tài khoản chỉ Google: link email, `POST /auth/reauth/email-link/confirm`, R7) đặt
     `user_sessions.reauthenticated_at`; `ReauthService.requireRecent(sessionId, 5 phút)`. Mật khẩu sai đi qua bộ đếm của R17.
   - **Ranh giới REST với 100**: 010 cung cấp `/api/v1/admin/users/{id}/…` và `GET
     /api/v1/admin/audit-logs` không có UI, để US3 AS4, NFR-008 có bằng chứng trước khi 100 làm. Màn
@@ -730,6 +774,7 @@ nào chưa vào spec thì ghi rõ ở bảng cuối.
 | NFR-007 | R12 | `TextField`, `aria-describedby`, `role="alert"` |
 | NFR-008 | R9, R11 | `audit_logs`, `GET /admin/audit-logs` |
 | NFR-009 | R10, R11 | Email chỉ ở `/auth/me` và API admin; `details` không có email |
+| NFR-010 | R2 | `Content-Security-Policy`, `Referrer-Policy` ở `nginx.conf`; T175, T175a |
 
 ---
 
@@ -779,7 +824,7 @@ Hiển chốt ngày 2026-11-06. Các dòng "đã vào spec" có hiệu lực khi
 | 37 | Hiển, Duy | **Giới hạn email khi đăng ký** (analyze U5): FR-017 tính lần gửi đầu nhưng FR-002 yêu cầu email tự do ngay | Vẫn tạo tài khoản, không gửi mail, `verificationEmailSent = false` (FR-017, R5) | Đã vào spec, chờ Duy duyệt PR |
 | 38 | Hiển, Dự | **Compose khi chưa có `.env`** (analyze U6): thêm secret bắt buộc thì mọi lệnh `docker compose` dừng nếu chưa copy `.env.example`, kể cả `up -d db` | Chấp nhận, vì không được commit secret (constitution IV); gate `v0.5` "clean clone" đã qua, cần ghi vào gate `v0.8` | Chờ Dự xác nhận |
 | 39 | D | **Cảnh báo trước đăng xuất** (analyze I7): research 040 cần modal khi còn mutation chưa đồng bộ | 010 cung cấp `addSignOutGuard`, 040 đăng ký (R12) | Chờ D |
-| 40 | Hiển, Dự | **Xác thực lại bằng Google** (analyze U11): tài liệu Google không có `max_age`, `prompt=login`; `auth_time` phải xin qua `claims` và bật trong cài đặt client | Đề xuất ở R7: `prompt=login` + `claims` xin `auth_time`, thiếu `auth_time` thì từ chối. Thử với client thật (T149b); nếu Google không trả `auth_time`, nhóm chọn cách khác cho tài khoản chỉ Google (ví dụ xác nhận qua link email) và sửa 011 FR-029, FR-031 | **Mở**, chặn T149a và bước Google thật của Q42; cần client của T178 |
+| 40 | Hiển, Dự, Duy | **Xác thực lại bằng Google** (analyze U11): tài liệu Google không có `max_age`, `prompt=login`; `auth_time` phải xin qua `claims` và bật trong cài đặt client | **Kết quả T149b (2026-12-03, Google thật): KHÔNG ĐẠT** – Google ép nhập lại mật khẩu nhưng ID token không có `auth_time`. **Quyết định (cách A):** tài khoản chỉ Google xác thực lại bằng link một lần gửi tới email của tài khoản (R7), sửa 010 FR-022b và 011 FR-029, FR-031, R10, R11, US3-6, US4-1. T149a (`intent=reauth`) vẫn đóng an toàn nhưng giao diện không còn dùng; giữ hay gỡ chờ quyết định | **Duy đã duyệt 2026-12-05**. Không còn chặn bởi T178: bước Google thật của Q42 bỏ, Q42 viết lại cho link email |
 | 41 | C, D, Chung | **App shell offline** (analyze U12): chưa có service worker, tải lại trang khi mất mạng ra trang lỗi của trình duyệt; 030 FR-028, 040 FR-019, 050 NFR-004 giả định app đã mở được | 010 chỉ xử lý phiên khi app đã tải (Edge Cases, Assumptions). Ai làm service worker, cache những gì thì 040, 050 quyết | **Mở**, không chặn 010 |
 | 42 | E | **Tên `action` của audit** (analyze I14): 100 lọc `USER_SUSPENDED`, 010 ghi `ACCOUNT_SUSPENDED`; 100 dòng 293 suy trạng thái từ `user_suspensions`, trái `users.status` (full-schema 4.10); `reports`, `moderation_actions` của 100 còn lệch full-schema | Dùng tên của 010 (data-model mục 1) cho thao tác tài khoản; trạng thái đọc từ `users.status` | Chờ E sửa spec 100 |
 | 43 | Hiển, Duy | **Use-case 010 chưa theo spec** (analyze I13): AF 1.7, 1.13, 2.2, 2.3, 2.5, 2.9, 2.14, 3.8, 4.2, 4.6, mục 9.3 `OQ-010-02`, `OQ-010-04`, `OQ-010-10` | Sửa `use-case-specification.md` mục 9 theo spec sau khi Duy duyệt PR (T189) | Chờ Duy duyệt PR |
