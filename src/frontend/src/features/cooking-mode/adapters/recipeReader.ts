@@ -32,13 +32,23 @@ export interface RecipeDetailWire {
   steps: { position: number; content: string; timerSeconds: number | null; imageUrls: string[] }[];
 }
 
+/**
+ * 060 stores the typed amount ("500", "1/2") apart from the unit, while scraped rows keep it in the text ("100 gr").
+ * The drawer shows amountText as is, so add the unit only to a bare number, never to text that already has words.
+ */
+function amountLabel(text: string | null, quantity: number | null, unit: string | undefined): string | null {
+  const amount = text?.trim() || (quantity != null ? String(quantity) : '');
+  if (amount && !/^[\d\s.,/]+$/.test(amount)) return amount;
+  return [amount, unit].filter(Boolean).join(' ') || null;
+}
+
 export function detailToSnapshot(d: RecipeDetailWire): RecipeSnapshot {
   const ingredients: RawIngredientInput[] = d.ingredientGroups.flatMap((g) =>
     g.items.map((it) => ({
       id: String(it.ingredientId),
       name: it.name,
       quantity: it.quantity,
-      amountText: it.amountText,
+      amountText: amountLabel(it.amountText, it.quantity, it.unit?.name),
       unitName: it.unit?.name ?? '',
       note: it.note,
       groupName: g.name,
@@ -72,7 +82,7 @@ export class ApiRecipeReader implements CookingRecipeReader {
       return { kind: 'NETWORK_ERROR', retryable: true };
     }
     // The owner can read their own draft through the same endpoint; Cooking Mode only opens published recipes.
-    if (detail.status !== 'PUBLISHED') return { kind: 'UNAVAILABLE' };
+    if (detail && detail.status !== 'PUBLISHED') return { kind: 'UNAVAILABLE' };
     try {
       return { kind: 'READY', snapshot: detailToSnapshot(detail) };
     } catch {

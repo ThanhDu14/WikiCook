@@ -38,6 +38,26 @@ describe('ApiRecipeReader', () => {
     expect(s.ingredients[1]).toMatchObject({ amountText: 'ít', groupName: 'Gia vị', isOptional: true });
   });
 
+  it('shows the unit next to an author-typed amount without repeating it in scraped text', async () => {
+    const item = (amountText: string | null, quantity: number | null, unit: string | null) => ({
+      ingredientId: 1, name: 'x', quantity, amountText, note: null, optional: false,
+      unit: unit ? { code: unit, name: unit } : null,
+    });
+    vi.spyOn(api, 'get').mockResolvedValue({
+      ...detail,
+      ingredientGroups: [{ name: null, items: [
+        item('500', 500, 'gam'),      // real 060 author data (RecipeDetailControllerIT)
+        item('1/2', 0.5, 'thìa'),
+        item(null, null, 'nhúm'),     // unit without a quantity
+        item('100 gr', 100, 'g'),     // scraped text already carries the unit
+        item(null, null, null),
+      ] }],
+    });
+    const res = await reader.loadPublished('42');
+    if (res.kind !== 'READY') throw new Error(res.kind);
+    expect(res.snapshot.ingredients.map((i) => i.amountText)).toEqual(['500 gam', '1/2 thìa', 'nhúm', '100 gr', null]);
+  });
+
   it('treats 404, a draft and a non-numeric id as unavailable', async () => {
     vi.spyOn(api, 'get').mockRejectedValueOnce(new ApiError({ status: 404, title: 'Not Found' }));
     expect((await reader.loadPublished('1')).kind).toBe('UNAVAILABLE');
@@ -53,6 +73,9 @@ describe('ApiRecipeReader', () => {
     expect(await reader.loadPublished('1')).toEqual({ kind: 'NETWORK_ERROR', retryable: true });
 
     vi.spyOn(api, 'get').mockResolvedValueOnce({ ...detail, steps: [] });
+    expect(await reader.loadPublished('1')).toEqual({ kind: 'INVALID_DATA', retryable: false });
+
+    vi.spyOn(api, 'get').mockResolvedValueOnce(null);
     expect(await reader.loadPublished('1')).toEqual({ kind: 'INVALID_DATA', retryable: false });
   });
 });
