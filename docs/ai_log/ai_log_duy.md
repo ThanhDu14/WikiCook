@@ -50,6 +50,7 @@ Mỗi thành viên ghi log vào một file riêng; file này là của **Nguyễ
 | 32 | 2026-12-08, 17:45 – 18:10 | Kịch bản demo cuối và kế hoạch 3 buổi tập, sửa theo review (`SCRUM-111`, PR #148) | Demo |
 | 33 | 2026-12-08, 17:45 – 18:00 | Báo cáo sử dụng AI cuối kỳ và kiểm AI log 5 thành viên (`SCRUM-113`, PR #149) | Báo cáo AI |
 | 34 | 2026-12-08, 17:55 – 18:05 | Cooking Mode lấy công thức từ API 060 thay cho dữ liệu viết cứng (PR #150) | 050 frontend |
+| 35 | 2026-12-08, 18:20 – 18:30 | Đồng bộ Spec Kit 060 với code trên main (PR #154) và sửa đơn vị nguyên liệu trong Cooking Mode theo review PR #150 | 060 Spec Kit, 050 frontend |
 
 ---
 
@@ -2048,3 +2049,52 @@ Yêu cầu:
 
 - `npx vitest run`: 142 file, 1086 test pass; `tsc --noEmit` sạch; eslint 0 lỗi; `npm run build` thành công; CI của PR #150 xanh.
 - Chưa chạy thử trên stack thật.
+
+---
+
+## Mục 35: Đồng bộ Spec Kit 060 với code trên main (PR #154) và sửa đơn vị nguyên liệu trong Cooking Mode theo review PR #150
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-12-08, khoảng 18:20 – 18:30 (giờ Việt Nam, UTC+7) |
+| Người thực hiện | Nguyễn Đức Duy |
+| Tài liệu liên quan | `specs/060-recipe-editor/tasks.md`, `spec.md` và mirror `src/specs/060-recipe-editor/`; `src/frontend/src/features/cooking-mode/adapters/recipeReader.ts`, `__tests__/recipeReader.test.ts` |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.337 (Claude Opus 5.5) trong VS Code trên Windows 11; 1 subagent general-purpose làm phần Spec Kit, Claude Code tự sửa phần Cooking Mode |
+| Mục đích | Làm câu 6 của PR #151 (tasks.md và trạng thái spec 060 lệch code); sửa lỗi P2 Hưng tìm ra ở PR #150 |
+| Nhánh Git | `docs/060-spec-kit-reconcile`: `d0e7dda`, `a2a07ec`, `9602a16`, `a89be23` → PR #154 (reviewer Hiển); `feat/070-cooking-mode-api`: `807b08a` → PR #150 |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `2985743b-dcfe-4b04-97b6-4a8bdab7e43b` |
+
+### Prompt đã dùng
+
+```text
+Bối cảnh: tasks.md và dòng trạng thái của spec 060 đã lệch so với code trên main (câu 6 của PR #151, Duy là
+chủ spec 060). Song song, Hưng review PR #150 và phát hiện ngăn kéo nguyên liệu của Cooking Mode mất đơn vị
+với dữ liệu thật của 060 (quantity=500, amountText="500", unit tách riêng → chỉ hiện "500").
+Yêu cầu:
+1. Spec Kit 060: chỉ đánh dấu task khi file và test thật sự có trên main (PR #129, #128, #147), tên khác thì ghi
+   "actual: ...", task chưa làm hoặc cần bản RC thì để mở kèm một dòng lý do, không bỏ dấu của người khác khi
+   không có bằng chứng. Thêm snapshot ngày 08/12 theo mẫu SCRUM-125, sửa trạng thái spec.md, đồng bộ mirror
+   src/specs. Worktree riêng, commit không attribution, PR reviewer Hiển, không sửa docs/ai_log.
+2. Cooking Mode: ghép số lượng và đơn vị sao cho không mất đơn vị và không lặp đơn vị với dữ liệu cào sẵn có
+   chữ ("100 gr"); thêm test dùng đúng dạng dữ liệu 060 (theo RecipeDetailControllerIT), phân số, đơn vị không
+   kèm số; xử lý body null thành INVALID_DATA. Chạy test, tsc, lint, push và trả lời review.
+```
+
+### Nội dung do AI tạo
+
+- Subagent: 42 task, số đã làm từ 10 lên 31, còn 11 mở có lý do (T003–T005 mock/type trang chi tiết, T021 test round-trip bản nháp, T027, T030, T037/T038/T041 trang chi tiết ở PR #119, T039 JaCoCo, T042 quickstart trên DB sạch); T002 ghi "actual" đường dẫn volume media; spec.md đổi sang "Partially implemented"; mirror chép thêm 5 file, `diff -r` sạch.
+- Claude Code: hàm `amountLabel` (thêm đơn vị vào số hoặc phân số trần, đơn vị đứng một mình khi không có số, giữ nguyên chuỗi đã có chữ), body null → INVALID_DATA, 2 test mới, trả lời review trên PR #150.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Cách sửa lỗi đơn vị | Sửa ở reader của Cooking Mode, không đổi mapper hay ngăn kéo dùng chung | Thay đổi nhỏ nhất, không ảnh hưởng dữ liệu từ nguồn khác |
+| Chuỗi đã có chữ ("100 gr") | Giữ nguyên, không ghép thêm đơn vị | Hưng yêu cầu không lặp nhãn đơn vị |
+| `AbortSignal` (góp ý không chặn) | Để lại, ghi lý do trên PR | `api.get` dùng chung chưa nhận signal; `CookingPage` đã bỏ kết quả cũ bằng cờ huỷ |
+| Reviewer PR #154 | Hiển | Hiển đã review SCRUM-93 (backend 060) |
+
+### Cách sinh viên kiểm chứng
+
+- Cooking-mode và reviews: 35 file, 319 test pass; `tsc --noEmit` sạch; eslint sạch (08/12/2026). Chưa chạy lại toàn bộ test frontend sau lần sửa này.
+- PR #154 chỉ dựa trên việc file và test tồn tại trên main, không chạy test; Hiển sẽ đối chiếu khi review.
