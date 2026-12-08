@@ -1893,13 +1893,18 @@ Yêu cầu:
 
 - 68 use case: 45 đã làm, 8 một phần, 8 ở PR mở, 7 chưa làm; bảng trạng thái ở Mục 0 UC Spec và §5.12 Vision.
 - UC-060-01/03/04 khớp code (403, PENDING, 409/422/429, 10 lần gửi / 24 giờ); UC-011-03/04 xác nhận bằng link email (PR #139); bỏ Redis khỏi Vision vì sản phẩm không dùng; thêm lịch sử phiên bản cho Proposal.
-- 6 câu hỏi mở cho Duy.
+- 6 câu hỏi mở cho Duy; Duy trả lời trên PR #151 (comment ngày 08/12).
 
 ### Phần sinh viên tự quyết định và chỉnh sửa
 
 | Phần | Quyết định | Lý do |
 |---|---|---|
-| 6 câu hỏi mở của subagent | Để lại trên PR #151 cho reviewer và người phụ trách trả lời, chưa chốt | Gồm: có chờ #119/#134/#143 không, UC-050-01 đổi sang implemented sau khi #150 merge, NFR-COM-06 thuộc mục của Hiển, lịch sử phiên bản Proposal chỉ có v3.0, open issue 8 (Hiển và Chung), tasks.md của 060 |
+| Câu 1: chờ #119/#134/#143? | Không chờ; merge #151 trước, PR nào merge sau thì sửa thêm dòng trạng thái | Không để tài liệu cuối phụ thuộc PR của người khác |
+| Câu 2: UC-050-01 | Giữ "Partial" tới khi PR #150 merge, sau đó đổi "Implemented" | #150 sửa đúng lý do bị xếp Partial (dữ liệu viết cứng, không có nút vào) |
+| Câu 3: NFR-COM-06 (mục 7 của Hiển) | Giữ việc bỏ Redis, nhờ Hiển xác nhận trên PR | Sản phẩm không dùng Redis; mục đó là của Hiển nên cần chủ mục đồng ý |
+| Câu 4: lịch sử phiên bản Proposal | Chấp nhận chỉ có dòng v3.0 | Không dựng lại các bản cũ không có bằng chứng |
+| Câu 5: open issue 8 (011 xoá, 070 giữ Cooksnap) | Để Hiển (011) và Chung (070) chốt; PO gợi ý giữ Cooksnap nhưng ẩn danh tác giả | Hai spec mâu thuẫn, mỗi bên có chủ riêng |
+| Câu 6: tasks.md / trạng thái spec lệch code | Tách task riêng; Duy làm phần 060 ở PR riêng | Ngoài phạm vi 4 tài liệu của SCRUM-109 |
 | Trạng thái từng use case | Giữ cách phân loại của subagent làm bản để review | Mỗi trạng thái có bằng chứng route/controller trên `d580fbb` |
 
 ### Cách sinh viên kiểm chứng
