@@ -36,7 +36,7 @@ Baseline is `main @ 1608215`. A task is checked only when its source file and it
 | T037, T038, T041 | Open. There is no public Recipe Detail page on main. It is in open PR #119, and `/recipes/:id` currently shows 070 reviews. |
 | T039, T042 | Open. No JaCoCo rule covers `com.wikicook.recipe.service`. The clean-database quickstart run is still owed for the RC. |
 
-Not in this week-7 task list and not built on main: editing a published recipe (revision), archive/restore/delete, step photos (`StepInput` has no image field, and the detail DTO only reads step images), rejection/revision UI beyond what RE08/RE09 show, and the full detail page with its blocks from other features. These need week-9 tasks.
+Not in this week-7 task list and not built on main: editing a published recipe (revision), archive/restore/delete, step photos (`StepInput` has no image field, and the detail DTO only reads step images), and the full detail page with its blocks from other features. These need week-9 tasks.
 
 Counts after this pass: 10 → 31 checked and 32 → 11 open (42 tasks).
 
