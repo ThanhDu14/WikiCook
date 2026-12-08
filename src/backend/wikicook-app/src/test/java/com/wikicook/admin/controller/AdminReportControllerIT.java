@@ -517,4 +517,45 @@ class AdminReportControllerIT extends AbstractPostgresIT {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.targetContext.mediaUrl").value("/api/v1/media/cooksnaps/" + cooksnapKey));
     }
+
+    @Test
+    @DisplayName("Administrator resolving report targeting own recipe or own account returns 403 SELF_MODERATION_FORBIDDEN")
+    void administratorCannotSelfResolveReportTargetingOwnRecipeOrAccount() throws Exception {
+        long ownRecipeId = seedPublishedRecipe(admin.userId(), "Món của Quản trị viên", 0, null);
+
+        long recipeReportId = json.readTree(mvc.perform(post("/api/v1/recipes/{id}/reports", ownRecipeId)
+                        .header("Authorization", reporter1.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(new CreateReportRequest(ReportReason.SPAM, "Báo cáo bài của Admin"))))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString()).get("reportId").asLong();
+
+        long userReportId = json.readTree(mvc.perform(post("/api/v1/users/{id}/reports", admin.userId())
+                        .header("Authorization", reporter1.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(new CreateReportRequest(ReportReason.OTHER, "Báo cáo tài khoản Admin"))))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString()).get("reportId").asLong();
+
+        mvc.perform(post(BASE_URL + "/" + recipeReportId + "/resolve")
+                        .header("Authorization", admin.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(
+                                new ResolveReportRequest(ReportResolutionType.DISMISS, "Tự bỏ qua bài của mình", null))))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("SELF_MODERATION_FORBIDDEN"));
+
+        mvc.perform(post(BASE_URL + "/" + userReportId + "/resolve")
+                        .header("Authorization", admin.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(
+                                new ResolveReportRequest(ReportResolutionType.DISMISS, "Tự bỏ qua báo cáo về mình", null))))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("SELF_MODERATION_FORBIDDEN"));
+
+        assertThat(jdbc.queryForObject("SELECT status FROM reports WHERE id = ?", String.class, recipeReportId))
+                .isEqualTo("OPEN");
+        assertThat(jdbc.queryForObject("SELECT status FROM reports WHERE id = ?", String.class, userReportId))
+                .isEqualTo("OPEN");
+    }
 }
