@@ -1940,6 +1940,11 @@ Status naming resolved: Hưng explicitly selected PENDING and recalled that the 
 
 
 ## PA5 session — SCRUM-112 individual contribution draft (2026-12-05 to 2026-12-06)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending review of this session | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Created docs/SCRUM-112-hung-contribution from main bfd930f and a separate five-sentence English contribution proposal for Hưng, with PR/review evidence and pending-work limits. The paragraph is proposed wording for Hưng to confirm and Hiển to incorporate, not a completed shared reflective report. The planned handoff remains before 10/12; no message was sent to Hiển and no retrospective outcomes or other members' reflections were authored. The task owned by Hiển was not transitioned.
+
+Verification: document table structure, relative links and diff whitespace checked; task-specific execution is stated above. Commit/push/PR publication and peer approval are not claimed for these working changes.
 
 ## PA5 session — SCRUM-103 merge conflict resolution (2026-12-05)
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -1972,9 +1977,7 @@ Verification: document table structure, relative links and diff whitespace check
 
 User request: proceed in the proposed order with management preparation, real-main recipe checks, Standup 02 preparation, 031 fixture/environment preparation and the personal reflection contribution. Tools: OpenAI Codex desktop, git/GitHub CLI and connector, Atlassian MCP, Python; Docker/PostgreSQL/Playwright/ESLint/TypeScript where relevant. The session began on 05/12 and continued into 06/12 ICT. Source snapshots, meeting dates and test evidence retain their actual dates.
 
-Created docs/SCRUM-112-hung-contribution from main bfd930f and a separate five-sentence English contribution proposal for Hưng, with PR/review evidence and pending-work limits. The paragraph is proposed wording for Hưng to confirm and Hiển to incorporate, not a completed shared reflective report. The planned handoff remains before 10/12; no message was sent to Hiển and no retrospective outcomes or other members' reflections were authored. The task owned by Hiển was not transitioned.
 
-Verification: document table structure, relative links and diff whitespace checked; task-specific execution is stated above. Commit/push/PR publication and peer approval are not claimed for these working changes.
 
 Added opt-in e2e/recipe-editor-main.spec.ts and recorded its independent verification in docs/test/scrum-94-review-response.md. Built backend source identical to main bfd930f as wikicook-s94-main-smoke:20261205, started the isolated wikicook-s94-main05 Compose project (app/PostgreSQL/Mailpit, API 18080, Mailpit 18025, Vite 15175), and inserted a synthetic category because clean migrations do not seed one. No #123/admin code or live provider credentials were used. Chromium passed 1/1 journey (16.7s, 30.3s total): unverified draft save/submission denial, verification, PNG upload/read, invalid-save correction, offline/reload/reconnect recovery, My Recipes, PENDING submission and withdraw to DRAFT. New test passes ESLint and the e2e TypeScript check. Not a moderation/publication/revision/090/final-RC result. After fixture-schema preparation used the same isolated DB, all project containers/network/volumes were removed; the private Compose secret file and temporary Playwright config were removed. Existing shared WikiCook containers were not modified.
 
@@ -2018,3 +2021,9 @@ Codex refreshed this task's current-state draft after #127/#145 merged, using Gi
 *Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
 
 Updated only current preparation/draft evidence after publishing #146 (031: 11 Pass / 3 Blocked; Dự) and #147 (editor: 1/1 real-API journey; Duy), and Jira scoped DoD follow-up (91/127 Done, parent 92 In Progress). Preserved historical meeting/PA1–PA4 records and future-meeting blanks. Real provider configuration, case 04 date/clock, RC acceptance and reflection confirmation remain open. No meeting outcome, peer approval or message to another member is inferred. Verified whitespace/table structure and protected historical content.
+
+
+## PA5 session — SCRUM-112 PR review corrections (2026-12-08)
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), re-review requested after push | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Corrected the misplaced SCRUM-112 session body and Verification paragraph after Duy's review: moved them out of the SCRUM-94 main-only API smoke entry into their original dated heading and added attribution. Preserved all original nonempty log lines; no historical execution result changed. Checked section ownership, Markdown structure and whitespace. No new application or RC test claimed.
