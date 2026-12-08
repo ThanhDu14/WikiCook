@@ -22,6 +22,7 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 16 | 2026-11-20 – 2026-11-25 | Kiểm toán đối chiếu Use-Case Spec v2.1/v2.1.1 (`SCRUM-71`), chuẩn hóa quan hệ UC-100-02, thanh tra AI Log toàn đội (`SCRUM-85`) và kiểm toán chất lượng bàn giao PA4 (`SCRUM-86`) | `docs/requirements/use-case-specification.md`, `docs/ai_log/`, `sprint-04-report.md` (PR #109, PR #116, PR #117) |
 | 17 | 2026-11-28 – 2026-11-29 | Thiết lập hồ sơ Spec Kit hoàn chỉnh cho Feature `100-admin-moderation`, đối soát hợp đồng liên module và bảo toàn bất biến `010 NFR-009` (`AuditLogIT`) | `specs/100-admin-moderation/`, `src/specs/100-admin-moderation/` |
 | 18 | 2026-11-29 | Hiện thực TDD Full-stack Feature `100-admin-moderation` (`V503`, Backend `US1`–`US6` + `AD11`, Frontend `AD01`–`AD11`), gỡ lỗi CI/Vitest/ESLint React Compiler và cập nhật kiến trúc C4 | `src/backend/`, `src/frontend/src/features/admin/`, `docs/analysis-and-design/architecture.md` |
+| 19 | 2026-12-08 | Đối soát Spec Kit Backend Feature `070-review-cooksnap` (`SCRUM-128` thuộc `SCRUM-92`), đồng bộ zero-diff sang `src/specs/070-review-cooksnap/` và kiểm tra tính đầy đủ nhật ký AI các phiên `070` | `specs/070-review-cooksnap/`, `src/specs/070-review-cooksnap/`, `docs/ai_log/ai_log_chung.md` |
 
 ---
 
@@ -1041,3 +1042,53 @@ Prompt 5 (Giai đoạn 6 — Cổng kiểm toán DoD cuối cùng, đồng bộ 
 - **Backend (`mvn -B verify` — GitHub Actions CI `ubuntu-latest`):** `730` Unit tests (Surefire) + `705` Testcontainers Integration tests (Failsafe) = **`1,435` tests PASS** (`Failures: 0, Errors: 0, Skipped: 0`); **`jacoco:check`** (`517` classes, bao gồm `com.wikicook.admin.service` LINE & BRANCH $\ge 70\%$) đạt `All coverage checks have been met.` → **`BUILD SUCCESS`** (`03:40 min`).
 - **Frontend (`npm run lint`, `npm test`, `npm run build`):** **`126/126`** test files, **`934/934`** Vitest tests PASS; **`0`** lỗi ESLint trong `features/admin` & `app/`; **`tsc -b && vite build`** (`247` modules) biên dịch thành công.
 - **Tài liệu & Kho đặc tả:** Hoàn tất đánh dấu `T001`–`T084` trong `specs/100-admin-moderation/tasks.md` với **`0` sai lệch (`zero-diff`)** so với `src/specs/100-admin-moderation/`; cập nhật đồng bộ `docs/analysis-and-design/architecture.md` (§5 & §6) và `docs/ai_log/ai_log_chung.md`.
+
+---
+
+## Mục 19: Đối soát Spec Kit Backend `070-review-cooksnap` và đồng bộ mirror `src/specs/` (`SCRUM-128` / `SCRUM-92`)
+
+### 19.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 19** \| **Ngày thực hiện:** 2026-12-08 (19:50 – 20:08 ngày 08/12) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead, Compliance Auditor & Member E |
+| **Nhiệm vụ / Scope** | [SCRUM-128](https://wikicook.atlassian.net/browse/SCRUM-128) (Subtask dưới `SCRUM-92`) — Reconcile Spec Kit for Backend `070-review-cooksnap`, synchronize `src/specs/070-review-cooksnap/` mirror, and audit prior `070` AI log coverage |
+| **Tài liệu & Mã nguồn liên quan** | `specs/070-review-cooksnap/{spec.md,tasks.md}`, `src/specs/070-review-cooksnap/`, `src/backend/wikicook-app/src/main/java/com/wikicook/review/` (`45` tệp), `src/backend/wikicook-app/src/test/java/com/wikicook/review/` (`15` tệp), `src/backend/docker-compose.yml`, `docs/test/scrum-79-spec-kit-test-report.md`, `docs/management/reports/sprint-05/sprint-05-report.md` (§3.3–§3.4) |
+| **Công cụ AI & Model** | Google Antigravity, Git CLI (`git ls-files`, `git log`, `git diff --no-index`) |
+| **Mục đích làm việc** | Đối chiếu toàn bộ trạng thái Backend trong `specs/070-review-cooksnap/spec.md` và `tasks.md` với mã nguồn thực tế trên `main @ 1608215` cùng các PR đã merge (`#93`, `#108`, `#118`, `#120`, `#123`); bảo toàn nguyên vẹn phần đối soát FE của Duy (`SCRUM-125`, PR `#131`); đánh dấu trung thực `T070` và `T071` kèm dẫn chứng, giữ mở `T066`–`T069` chờ RC; đồng bộ `zero-diff` sang `src/specs/070-review-cooksnap/` và rà soát lịch sử AI log cho toàn bộ các phiên BE `070`. |
+| **Nhánh Git** | `docs/SCRUM-128-reconcile-070-be` |
+| **Minh chứng (Evidence)** | Commit đối soát `797cfd1`, `e910777` và commit đồng bộ gương `src/specs/070-review-cooksnap/`; kết quả `git diff --no-index specs/070-review-cooksnap src/specs/070-review-cooksnap` = `0` khác biệt; tổng số task kiểm đếm tự động `76 checked / 4 open` (`80` tổng); rà soát `docs/ai_log/ai_log_chung.md` xác nhận mọi phiên BE `070` do Chung thực hiện (`Mục 3, 4, 9, 13, 14, 15, 18`) đều đã được ghi nhận đúng ngày (PR `#118`/`#120` do thành viên khác thực hiện nên không phát sinh mục bổ sung muộn). |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity**, truy cập ngày 08/12/2026; prompt: đối chiếu trực tiếp mã nguồn `com.wikicook.review` (`45` tệp chính, `15` tệp test), các PR đã merge (`#93`, `#108`, `#118`, `#120`, `#123`) và `docs/test/scrum-79-spec-kit-test-report.md` để cập nhật trạng thái `spec.md`, bổ sung ghi chú đối soát PA5 Backend (`SCRUM-128`) trong `tasks.md` mà không ghi đè phần FE (`SCRUM-125` / PR `#131`), đánh dấu trung thực `T070` và `T071` (`76/80` hoàn thành, giữ mở `T066`–`T069`), đồng bộ `zero-diff` sang `src/specs/070-review-cooksnap/` và kiểm tra tính đầy đủ nhật ký AI; AI hỗ trợ đối chiếu, biên soạn và chạy kiểm tra `zero-diff`; sinh viên kiểm duyệt tên annotation `@VerifiedEmailRequired`, xác minh từng commit SHA, đếm lại số task và kiểm tra các phiên `070` cũ trong `ai_log_chung.md` trước khi gửi PR cho `@DucDuyNguyen15-IT`.
+
+---
+
+### 19.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (Chặng 4A — Đối soát specs/070-review-cooksnap/ theo mã nguồn BE thực tế):
+"Đọc sprint-05-report.md (§3.3–§3.4), specs/070-review-cooksnap/{spec.md,tasks.md}, danh sách tệp thật trong com.wikicook.review (main + test), lịch sử git PR #118, #120, #123 và docs/test/scrum-79-spec-kit-test-report.md. Chỉ đánh dấu [x] các task có bằng chứng xác thực trong repo, giữ [ ] với lý do rõ ràng cho các task chờ RC (T066–T069), cập nhật Status và mục PA5 Backend Reconciliation Note (SCRUM-128) mà không ghi đè phần FE của Duy (SCRUM-125)."
+
+Prompt 2 (Chặng 4B — Đồng bộ mirror src/specs/070-review-cooksnap/, kiểm tra AI log & xuất mô tả PR):
+"Đứng trên nhánh docs/SCRUM-128-reconcile-070-be: đánh dấu [x] cho T070 sau khi đồng bộ 100% specs/070-review-cooksnap/ sang src/specs/070-review-cooksnap/, chạy git diff --no-index xác nhận 0 khác biệt, kiểm tra các phiên BE 070 cũ trong docs/ai_log/ai_log_chung.md (bổ sung phiên SCRUM-128 ngày 2026-12-08 đủ 7 mục), và xuất tiêu đề cùng mô tả PR cho @DucDuyNguyen15-IT kèm đủ 4 trường bắt buộc của §3.4."
+```
+
+---
+
+### 19.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- Bản cập nhật dòng `Status` và mục `PA5 Backend Reconciliation Note (SCRUM-128)` trong `specs/070-review-cooksnap/spec.md`.
+- Bảng đối chiếu `PA5 reconciliation snapshot — backend (SCRUM-128, 2026-12-08)` cùng chú thích xác minh cho `T066`–`T071` trong `specs/070-review-cooksnap/tasks.md`.
+- Bản đồng bộ `src/specs/070-review-cooksnap/{spec.md,tasks.md}` và mục nhật ký AI `Mục 19` này.
+
+---
+
+### 19.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+
+| Hạng mục kiểm soát | Quyết định của sinh viên | Phân tích lý do kỹ thuật & Đối chiếu nguồn SSoT |
+|---|---|---|
+| **Hiệu chỉnh tên annotation bảo mật (`G-010-01`)** | **Sửa** `@RequireVerifiedEmail` → `@VerifiedEmailRequired` | Kiểm chứng trực tiếp trong `src/backend/wikicook-app/src/main/java/com/wikicook/common/security/VerifiedEmailRequired.java` và ghi chú `G-010-01` của Duy (`PR #130`), sửa ngay ở commit `e910777` trước khi đồng bộ mirror. |
+| **Trung thực trạng thái task QA (`T066`–`T071`)** | **Chỉ tick `[x]`** cho `T070` & `T071`; **Giữ mở `[ ]`** `T066`–`T069` | `T071` có bằng chứng báo cáo & video YouTube được `@LqHung06` ký duyệt `21/11/2026` (`PR #108`), `T070` đạt `zero-diff` qua `git diff --no-index`; còn benchmark 50 VU (`T066`), kiểm tra `exiftool` thủ công (`T067`), kiểm tra mobile `375×667px` (`T068`) và walkthrough UI tự đánh giá trên trang chi tiết thật (`T069`) chưa có log chạy trên RC nên giữ mở trung thực (`76 checked / 4 open`). |
+| **Kiểm toán các phiên BE `070` trong AI log** | **Xác nhận đủ**, không tạo mục bổ sung muộn giả | Kiểm tra mục lục `docs/ai_log/ai_log_chung.md`: các phiên Spec Kit & hiện thực/kiểm thử BE `070` của Chung đã ghi đủ tại `Mục 3, 4, 9, 13, 14, 15, 18`; các PR `#118`/`#120` thuộc hạ tầng Compose/Docs do thành viên khác (`DucDuyNguyen15-IT`, `LqHung06`) thực hiện. |
+| **Kiểm chứng đồng bộ mirror `src/specs/`** | **Xác minh 0 khác biệt** giữa `specs/` và `src/specs/` | Chạy `git diff --no-index specs/070-review-cooksnap src/specs/070-review-cooksnap` trả về exit code `0` (không có sai lệch nội dung nào). |
