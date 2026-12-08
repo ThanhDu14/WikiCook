@@ -22,7 +22,7 @@ description: "Task list for 060 Recipe Editor, F-06 basic (Sprint 4 week 7)"
 
 ## Reconciliation snapshot (08/12/2026)
 
-*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507), PR #154 review 08/12/2026 | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 Baseline is `main @ 1608215`. A task is checked only when its source file and its test exist on main. Backend 060 came with PR #129 (drafts, submit that needs a verified email and returns 403 `EMAIL_NOT_VERIFIED`, `PENDING` status, resubmit from `REVISION_REQUESTED`, withdraw, cover upload, `GET /api/v1/recipes/{id}`). PR #128 added the wizard, draft autosave/recovery and My Recipes. PR #147 recorded the acceptance run on merged main (`docs/test/scrum-94-review-response.md`). Earlier ticks (T020, T022–T026, T028, T031, T032, T034) were checked again and kept.
 
@@ -34,11 +34,12 @@ Baseline is `main @ 1608215`. A task is checked only when its source file and it
 | T040 | Newly checked. There is no `CoverUpload.tsx` (actual: `recipe-editor/api.ts` uses `api.upload()`). Real-API e2e passed on main-only backends on 05/12 and 07/12. |
 | T003–T005, T021, T027, T030 | Open. These are partial: the MSW surface has no detail mock, there are no `recipe-detail` types and no `strings.vi.ts`, there is no `draftDocument.ts` round-trip test, `RecipeReview.tsx` does not reuse reader components yet, and the local-newer/server recovery comparison is not yet accepted. |
 | T037, T038, T041 | Open. There is no public Recipe Detail page on main. It is in open PR #119, and `/recipes/:id` currently shows 070 reviews. |
-| T039, T042 | Open. No JaCoCo rule covers `com.wikicook.recipe.service`. The clean-database quickstart run is still owed for the RC. |
+| T039 | Checked after review of #154. `wikicook-app/pom.xml` has a PACKAGE rule for `com.wikicook.recipe.service` with LINE and BRANCH ≥ 0.70 (`1df1cd2`, 09/11/2026). |
+| T042 | Open. The clean-database quickstart run is still owed for the RC. |
 
 Not in this week-7 task list and not built on main: editing a published recipe (revision), archive/restore/delete, step photos (`StepInput` has no image field, and the detail DTO only reads step images), and the full detail page with its blocks from other features. These need week-9 tasks.
 
-Counts after this pass: 10 → 31 checked and 32 → 11 open (42 tasks).
+Counts after this pass: 10 → 32 checked and 32 → 10 open (42 tasks).
 
 ## Format: `[ID] [P?] [Story] [Owner] Description`
 
@@ -122,7 +123,7 @@ Counts after this pass: 10 → 31 checked and 32 → 11 open (42 tasks).
 
 ## Phase 7: Polish & Integration
 
-- [ ] T039 [P] [BE] Add JaCoCo ≥ 70 % line and branch for `com.wikicook.recipe.service` in `src/backend/wikicook-app/pom.xml` *(Open: `wikicook-app/pom.xml` has JaCoCo rules for `aiplanner`/`mealplan` services only, none for `com.wikicook.recipe.service`.)*
+- [x] T039 [P] [BE] Add JaCoCo ≥ 70 % line and branch for `com.wikicook.recipe.service` in `src/backend/wikicook-app/pom.xml` *(Done in `1df1cd2`, 09/11/2026: PACKAGE rule with LINE and BRANCH minimum 0.70, comment "060 T039".)*
 - [x] T040 [FE] After `[BE]` is merged: replace the direct `fetch` with hard-coded `X-User-Id: 1` in `components/CoverUpload.tsx` by `api.upload()` from `shared/api/client.ts` (added with 020 T015 / ACT-01, sends `X-Dev-User-Id` and `Authorization`); then run quickstart §4 with `VITE_API_MOCK` unset; report contract mismatches instead of changing the contract *(actual: there is no `CoverUpload.tsx`; `recipe-editor/api.ts` uploads through `api.upload()` from `shared/api/client.ts`. Real-API runs `e2e/recipe-editor-main.spec.ts` and `e2e/recipe-editor-live.spec.ts` are recorded in `docs/test/scrum-94-review-response.md` (05/12 and 07/12).)*
 - [ ] T041 [P] [FE] Responsive (360 px) and keyboard pass over the wizard and the detail page; `npm run lint` clean *(Open: 360 px/keyboard e2e covers the wizard and My Recipes only; the detail page is not built.)*
 - [ ] T042 [BE] Run quickstart §1–§3 on a clean database and record results in the PR description *(Open: needs a clean-database quickstart run on the release candidate.)*
