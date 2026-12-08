@@ -78,7 +78,7 @@ Verified merged backend & delivery PRs:
 
 Counts: **75 checked / 5 open** (`80` tasks total; changed from `74/6` by checking `T071` with PR `#108` evidence).
 
-Open backend follow-up (`G-010-01`): Confirmed directly in `ReviewController.java` and `ReviewReportController.java` on `main @ 1608215` that `@RequireVerifiedEmail` is not yet enforced on mutating review/vote/report endpoints (tracked alongside `010`/`SCRUM-107` RC verification).
+Open backend follow-up (`G-010-01`): Confirmed directly in `ReviewController.java` and `ReviewReportController.java` on `main @ 1608215` that `@VerifiedEmailRequired` is not yet enforced on mutating review/vote/report endpoints (tracked alongside `010`/`SCRUM-107` RC verification).
 
 ---
 

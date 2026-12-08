@@ -319,5 +319,5 @@ As a **cook who just finished a recipe in Cooking Mode**, I want to be prompted 
 - **Criteria pending RC confirmation / follow-up**:
   1. **Performance benchmark (`T066`)**: Execute 50-VU load run verifying `GET /recipes/{recipeId}/reviews` p95 `< 100ms` and `POST /reviews/{reviewId}/helpful` `< 300ms`.
   2. **Manual QA & UI integration (`T067`, `T068`, `T069`)**: Manual `exiftool` verification on smartphone uploads (`TC-MAN-070-01`), mobile `375×667px` touch-target and Lightbox swipe check (`TC-MAN-070-02`), and author self-review UI walkthrough (`TC-MAN-070-03`) once `ReviewSection` is mounted into the real `060` recipe detail page (`SCRUM-101` / `PR #150`) and `050` post-cooking handoff (`US6` / `FR-018`) is wired (`SCRUM-107`).
-  3. **Verified-email guard (`G-010-01`)**: `ReviewController.java` and `ReviewReportController.java` on `main @ 1608215` do not yet enforce `@RequireVerifiedEmail` on mutating endpoints.
+  3. **Verified-email guard (`G-010-01`)**: `ReviewController.java` and `ReviewReportController.java` on `main @ 1608215` do not yet enforce `@VerifiedEmailRequired` on mutating endpoints.
   4. **Mirror sync (`T070`)**: Synchronize updated `specs/070-review-cooksnap/{spec.md,tasks.md}` to `src/specs/070-review-cooksnap/` and confirm zero-diff (`Compare-Object`) before closing `SCRUM-128`.
