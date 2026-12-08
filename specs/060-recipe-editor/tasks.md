@@ -20,6 +20,26 @@ description: "Task list for 060 Recipe Editor, F-06 basic (Sprint 4 week 7)"
   `src/frontend/src/mocks/handlers/recipe.ts`. Branch `feat/060-recipe-frontend`. Works on MSW mocks from the
   contract `examples`; uses the browser mock mode created by 020 T002.
 
+## Reconciliation snapshot (08/12/2026)
+
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
+Baseline is `main @ 1608215`. A task is checked only when its source file and its test exist on main. Backend 060 came with PR #129 (drafts, submit that needs a verified email and returns 403 `EMAIL_NOT_VERIFIED`, `PENDING` status, resubmit from `REVISION_REQUESTED`, withdraw, cover upload, `GET /api/v1/recipes/{id}`). PR #128 added the wizard, draft autosave/recovery and My Recipes. PR #147 recorded the acceptance run on merged main (`docs/test/scrum-94-review-response.md`). Earlier ticks (T020, T022–T026, T028, T031, T032, T034) were checked again and kept.
+
+| Tasks | Evidence and remaining work |
+| --- | --- |
+| T001, T002, T006–T014 | Newly checked. `com.wikicook.recipe` has `controller/domain/dto/repository/service/storage`. `V205__recipe_client_draft_id.sql` and `R__seed_recipe_taxonomy.sql` are tested by `RecipeSchemaMigrationIT`. Entities and repositories are tested by `RecipeRepositoryIT`, plus `RecipeFixtures`. These classes have their own tests: `QuantityParser`, `VideoLinkParser`, `RecipeValidator`, `RecipeExceptionHandler` and `EditorOptionsController` (`EditorOptionsControllerIT`). T002 differs from the plan: the media volume is mounted at `/var/lib/wikicook/media`. |
+| T015–T019 | Newly checked. Each task's classes and tests exist: `IngredientSuggestIT`, `ProposedIngredientServiceTest`, `RecipeDraftControllerIT`, `ImageTypeSnifferTest` + `CoverUploadIT` (413/415/replace/cache) and `RecipeLifecycleServiceTest` (submit, 422, idempotent, transitions, draft/submit limits, resubmit from `REVISION_REQUESTED`). `unverifiedAuthorSavesButCannotSubmit` covers the email gate. |
+| T029, T033, T035, T036 | Newly checked. `RecipeDraftControllerIT` has `staleVersionConflict`, `sameContentStaleVersionIsOk`, `lastWizardStepRestored` and `cannotEditPending`. `RecipeLifecycleServiceTest` covers withdraw. `RecipeDetailControllerIT` and `MyRecipesControllerIT` cover the detail and My Recipes endpoints. |
+| T040 | Newly checked. There is no `CoverUpload.tsx` (actual: `recipe-editor/api.ts` uses `api.upload()`). Real-API e2e passed on main-only backends on 05/12 and 07/12. |
+| T003–T005, T021, T027, T030 | Open. These are partial: the MSW surface has no detail mock, there are no `recipe-detail` types and no `strings.vi.ts`, there is no `draftDocument.ts` round-trip test, `RecipeReview.tsx` does not reuse reader components yet, and the local-newer/server recovery comparison is not yet accepted. |
+| T037, T038, T041 | Open. There is no public Recipe Detail page on main. It is in open PR #119, and `/recipes/:id` currently shows 070 reviews. |
+| T039, T042 | Open. No JaCoCo rule covers `com.wikicook.recipe.service`. The clean-database quickstart run is still owed for the RC. |
+
+Not in this week-7 task list and not built on main: editing a published recipe (revision), archive/restore/delete, step photos (`StepInput` has no image field, and the detail DTO only reads step images), rejection/revision UI beyond what RE08/RE09 show, and the full detail page with its blocks from other features. These need week-9 tasks.
+
+Counts after this pass: 10 → 31 checked and 32 → 11 open (42 tasks).
+
 ## Format: `[ID] [P?] [Story] [Owner] Description`
 
 ---
