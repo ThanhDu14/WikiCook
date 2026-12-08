@@ -1939,6 +1939,13 @@ Final contract clarification in this session: Hưng explicitly confirmed that th
 Status naming resolved: Hưng explicitly selected PENDING and recalled that the 03/12 meeting had already agreed on it. On 04/12 Codex recorded that participant confirmation as decision S5-SU1-D06, retained the original Planning wording with a superseding note, and aligned the external PA5 assignment and SCRUM-93 Jira description. PENDING_REVIEW is superseded planning terminology, not a second technical state. This does not claim completion of the whole Contract Freeze gate or integration acceptance.
 
 
+## PA5 session — SCRUM-114 Standup 02 preparation (2026-12-05 to 2026-12-06)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending review of this session | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Fast-forwarded the clean docs/SCRUM-114-standup-minutes worktree to current main bfd930f after its Standup 01 PR #133 merged. Prepared report v0.6-draft section 2.3 for planned 08/12 22:00: blank actual logistics/member updates/decisions/actions plus evidence questions for each owner, demo/test/AI-log readiness and Code Freeze. Preparation references current PR/Jira facts as a dated snapshot, not future meeting statements. Standup 01 remains unchanged. No future attendance, Code Freeze declaration, AI-log audit or meeting outcome was invented; task remains In Progress.
+
+Verification: document table structure, relative links and diff whitespace checked; task-specific execution is stated above. Commit/push/PR publication and peer approval are not claimed for these working changes.
+
 ## PA5 session — SCRUM-103 merge conflict resolution (2026-12-05)
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Lê Quốc Hưng (LqHung06)*
 
@@ -1970,6 +1977,8 @@ Verification: document table structure, relative links and diff whitespace check
 
 User request: proceed in the proposed order with management preparation, real-main recipe checks, Standup 02 preparation, 031 fixture/environment preparation and the personal reflection contribution. Tools: OpenAI Codex desktop, git/GitHub CLI and connector, Atlassian MCP, Python; Docker/PostgreSQL/Playwright/ESLint/TypeScript where relevant. The session began on 05/12 and continued into 06/12 ICT. Source snapshots, meeting dates and test evidence retain their actual dates.
 
+
+
 Added opt-in e2e/recipe-editor-main.spec.ts and recorded its independent verification in docs/test/scrum-94-review-response.md. Built backend source identical to main bfd930f as wikicook-s94-main-smoke:20261205, started the isolated wikicook-s94-main05 Compose project (app/PostgreSQL/Mailpit, API 18080, Mailpit 18025, Vite 15175), and inserted a synthetic category because clean migrations do not seed one. No #123/admin code or live provider credentials were used. Chromium passed 1/1 journey (16.7s, 30.3s total): unverified draft save/submission denial, verification, PNG upload/read, invalid-save correction, offline/reload/reconnect recovery, My Recipes, PENDING submission and withdraw to DRAFT. New test passes ESLint and the e2e TypeScript check. Not a moderation/publication/revision/090/final-RC result. After fixture-schema preparation used the same isolated DB, all project containers/network/volumes were removed; the private Compose secret file and temporary Playwright config were removed. Existing shared WikiCook containers were not modified.
 
 Verification: document table structure, relative links and diff whitespace checked; task-specific execution is stated above. Commit/push/PR publication and peer approval are not claimed for these working changes.
@@ -1996,7 +2005,35 @@ Verification: document table structure, relative links and diff whitespace check
 - Checked the 14 UC-031-01 manual cases and their execution-log rows, Markdown table structure, local links, whitespace and preservation of main’s other test sections. The reviewed test-case document and fixture/preparation files were not changed by this merge resolution. No new manual case or live AI execution is claimed: the 14 cases remain Not Run for the integrated RC.
 - The reviewer approved 7089a9c; push, retained approval and GitHub merge conditions must be checked on the new merge commit.
 
+## PA5 session — SCRUM-114 synchronize with main (2026-12-07)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: assigned PR reviewer, pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+- User authorized resolving the three open documentation PR conflicts before continuing PA5 work. Codex merged main 209e376 into this existing branch and preserved both complete AI-log histories in order. Only the AI log conflicted; the task-specific documentation was retained.
+- Verification: whitespace and conflict-marker checks, source-preservation checks and comparison of the task-specific documents with the pre-merge head. No runtime behavior changes or new meeting outcomes are claimed. Assigned peer approval remains required.
+
+## PA5 session — SCRUM-114 current evidence refresh (2026-12-07)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: assigned reviewer, pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Codex refreshed this task's current-state draft after #127/#145 merged, using GitHub, the PA5 assignment and live Jira read-back. Preserved historical meeting records and left future meeting attendance, decisions, official dates and final RC results unconfirmed. Hưng will supply live AI configuration later. Checked Markdown table shape, relative links and whitespace before handoff. No separate message was sent to team members.
+
+
+## PA5 same-session handoff — scrum-114 (2026-12-07)
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Updated only current preparation/draft evidence after publishing #146 (031: 11 Pass / 3 Blocked; Dự) and #147 (editor: 1/1 real-API journey; Duy), and Jira scoped DoD follow-up (91/127 Done, parent 92 In Progress). Preserved historical meeting/PA1–PA4 records and future-meeting blanks. Real provider configuration, case 04 date/clock, RC acceptance and reflection confirmation remain open. No meeting outcome, peer approval or message to another member is inferred. Verified whitespace/table structure and protected historical content.
+
+
+## PA5 session — SCRUM-114 PR review corrections (2026-12-08)
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), re-review requested after push | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Corrected the misplaced SCRUM-114 session body and Verification paragraph after Duy's review: moved them out of the SCRUM-94 main-only API smoke entry into their original dated heading and added attribution. Preserved all original nonempty log lines; no historical execution result changed. Checked section ownership, Markdown structure and whitespace. No new application or RC test claimed.
+
 ## PA5 session — SCRUM-94 acceptance on merged main (2026-12-07)
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
 
 Codex reran the existing opt-in real-API Playwright editor journey against unmodified main 209e376 in the disposable SCRUM-103 stack. Passed 1/1 desktop Chromium test (10.3 s, 13.4 s total). Added dated evidence and explicit remaining acceptance gates to scrum-94-review-response.md. No application code, live AI evaluation or final RC result changed. Temporary config removed; no credentials/traces are committed.
+
+## PA5 session — SCRUM-114 sync after PR #147 (2026-12-08)
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), re-review pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Same-day follow-up: synchronized main d580fbb after #147 merged. Preserved the repaired session ownership and the full main recipe-editor acceptance entry; no additional runtime test claimed.
