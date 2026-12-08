@@ -54,6 +54,34 @@ Open item (backend, owner Chung, not frontend): the review and Cooksnap endpoint
 
 ---
 
+## PA5 reconciliation snapshot — backend (SCRUM-128, 2026-12-08)
+
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
+
+Baseline is `main @ 1608215`. Audited directly against `src/backend/wikicook-app/src/main/java/com/wikicook/review/` (45 Java files across 8 packages: `api`, `config`, `controller`, `domain`, `dto`, `exception`, `repository`, `service`), `src/backend/wikicook-app/src/test/java/com/wikicook/review/` (15 test files: 10 `*Test` + 5 `*IT`), `src/backend/wikicook-db/src/main/resources/db/migration/V501__community.sql`, `src/backend/wikicook-app/pom.xml`, `src/backend/docker-compose.yml`, `docs/analysis-and-design/architecture.md`, `docs/test/scrum-79-spec-kit-test-report.md`, and `README.md`.
+
+Verified merged backend & delivery PRs:
+- **PR `#93`** (`355bfcb`, `SCRUM-77`): Core `070` backend implementation and Testcontainers integration suites.
+- **PR `#108`** (`64b23bf`, `SCRUM-79`): Verification report (`docs/test/scrum-79-spec-kit-test-report.md`) and E2E YouTube demo (`https://www.youtube.com/watch?v=PS3sbgVm_jI`, approved by `@LqHung06` on 2026-11-21).
+- **PR `#118`** (`3e99613`, `fix/070-cooksnap-media-volume`): Added `WIKICOOK_REVIEW_STORAGE_ROOTPATH=/var/lib/wikicook/media/cooksnaps` in `src/backend/docker-compose.yml` (lines 63–64) so Cooksnap uploads persist on the shared `media` Docker volume.
+- **PR `#120`** (`f1e881e`, `chore/SCRUM-89-compose-seed`): Updated `docs/analysis-and-design/architecture.md` (§4.3–4.4, §7.5) documenting Cooksnap persistence on the `media` volume while deferring the compose env var to PR `#118`.
+- **PR `#123`** (`5af78f0`, `feature/100-admin-moderation`): Delivered `070`↔`100` moderation integration inside `com.wikicook.review` (`api/CommunityModerationFacade.java`, `service/CommunityModerationService.java`, `CommunityModerationServiceTest.java`, plus extended `ReviewReportController`/`ReviewReportService` with recipe/user reporting and `CONTENT_AUTO_QUARANTINED` audit logging via `AuditWriter`).
+
+| Tasks / Scope | Evidence and remaining work |
+| --- | --- |
+| `T001`–`T002`, `T004`–`T048`, `T072`–`T078`, `T080` (55 core BE tasks) | Confirmed checked. All entities, repositories, DTOs (including `ReportReason`), exceptions (including `SelfHelpfulVoteForbiddenException`), controllers (including `ReviewCurrentUserId`), services, `V501__community.sql`, `Recipe.java` read-only `rating_avg`/`review_count`, and 15 test suites (10 unit + 5 IT) exist on `main @ 1608215`. Note for `T004`/`T020`: `ReviewStorageProperties.java` keeps local default `uploads/cooksnaps/`, overridden in Docker Compose (`src/backend/docker-compose.yml:64`) to `/var/lib/wikicook/media/cooksnaps` by PR `#118` and documented in `docs/analysis-and-design/architecture.md` by PR `#120`. |
+| PR `#123` (`100` moderation integration) | Confirmed merged (`5af78f0`). `CommunityModerationFacade` + `CommunityModerationService` implement `hideReview`/`restoreReview`/`deleteReviewByModeration` and `hideCooksnap`/`restoreCooksnap`/`deleteCooksnapByModeration` with `FOR UPDATE` locking, stats recalculation without bumping `recipes.version`, and post-commit file cleanup; `ReviewReportService` emits `CONTENT_AUTO_QUARANTINED` via `AuditWriter` and supports recipe/user reports. |
+| `T064` | Confirmed checked. Verified in `docs/test/scrum-79-spec-kit-test-report.md` (PR `#108`): `654/654` BE unit tests (`mvn test`), `1,410` tests (`mvn verify`), JaCoCo `com.wikicook.review.service` line coverage `76.08%` unit / `77.16%` IT ($\ge 70\%$). |
+| `T071` | **Checked (`[x]`)** in this reconciliation pass. Terminal execution logs and QA sign-off are archived in `docs/test/scrum-79-spec-kit-test-report.md` (PR `#108`, commit `64b23bf`, approved by `@LqHung06` on 2026-11-21) and the 1080p YouTube demo is published and linked in `README.md` (`https://www.youtube.com/watch?v=PS3sbgVm_jI`). |
+| `T066`–`T069` | **Kept open (`[ ]`)** pending RC verification (`SCRUM-107` / `SCRUM-101`). No 50-VU p95 benchmark artifact (`T066`), no manual `exiftool` terminal capture (`T067`, though automated TwelveMonkeys stripping passes in `ImageProcessorServiceTest.java`), no manual `375×667px` mobile viewport log (`T068`), and no manual author self-review UI walkthrough on the integrated `060` recipe detail page (`T069`, though backend `403 SELF_REVIEW_FORBIDDEN` passes in `ReviewControllerIT.java`). |
+| `T070` | **Kept open (`[ ]`)** in this canonical-only update. Mirror parity was 0-diff at `main @ 1608215` after PR `#131`; `src/specs/070-review-cooksnap/` must be re-synchronized and confirmed zero-diff (`Compare-Object`) before closing `SCRUM-128`. |
+
+Counts: **75 checked / 5 open** (`80` tasks total; changed from `74/6` by checking `T071` with PR `#108` evidence).
+
+Open backend follow-up (`G-010-01`): Confirmed directly in `ReviewController.java` and `ReviewReportController.java` on `main @ 1608215` that `@RequireVerifiedEmail` is not yet enforced on mutating review/vote/report endpoints (tracked alongside `010`/`SCRUM-107` RC verification).
+
+---
+
 ## Path Conventions
 
 - **Backend Source**: `src/backend/wikicook-app/src/main/java/com/wikicook/review/`
@@ -252,12 +280,12 @@ Open item (backend, owner Chung, not frontend): the review and Cooksnap endpoint
 
 - [X] T064 [QA] Execute full backend test suite (`mvn clean verify`) and confirm JaCoCo test coverage for `com.wikicook.review.service` achieves $\ge 70\%$
 - [x] T065 [QA] Execute full frontend test suite (`npm test -- --run`) and assert 100% test pass rate
-- [ ] T066 [QA] Execute Performance Benchmark: Verify GET `/recipes/{recipeId}/reviews` p95 response time is $< 100\text{ms}$ and POST Helpful Vote is $< 300\text{ms}$ under 50 concurrent virtual users
-- [ ] T067 [QA] Execute Manual Test `TC-MAN-070-01`: Verify 100% of EXIF, GPS coordinates, and camera metadata are stripped from uploaded smartphone photos using `exiftool`
-- [ ] T068 [QA] Execute Manual Test `TC-MAN-070-02`: Verify mobile touch targets ($\ge 44\times 44\text{px}$) and smooth Lightbox swipe gestures on mobile viewport ($375\times 667\text{px}$)
-- [ ] T069 [QA] Execute Manual Test `TC-MAN-070-03`: Verify that recipe authors see "Bạn là tác giả..." notice and cannot submit reviews on their own recipes
-- [ ] T070 [QA] Verify 100% bidirectional synchronization between canonical `specs/070-review-cooksnap/` and mirror `src/specs/070-review-cooksnap/` (`Compare-Object` reports zero differences)
-- [ ] T071 [QA] Record terminal test execution logs and capture video demo walk-through for YouTube submission (`SCRUM-79`)
+- [ ] T066 [QA] Execute Performance Benchmark: Verify GET `/recipes/{recipeId}/reviews` p95 response time is $< 100\text{ms}$ and POST Helpful Vote is $< 300\text{ms}$ under 50 concurrent virtual users — *Open (pending RC): no 50-VU p95 load benchmark report in repo; execute against PA5 RC stack.*
+- [ ] T067 [QA] Execute Manual Test `TC-MAN-070-01`: Verify 100% of EXIF, GPS coordinates, and camera metadata are stripped from uploaded smartphone photos using `exiftool` — *Open (pending RC / SCRUM-107): automated EXIF/GPS stripping verified in ImageProcessorServiceTest.java, but manual exiftool check on a real smartphone upload has no recorded log in docs/test/.*
+- [ ] T068 [QA] Execute Manual Test `TC-MAN-070-02`: Verify mobile touch targets ($\ge 44\times 44\text{px}$) and smooth Lightbox swipe gestures on mobile viewport ($375\times 667\text{px}$) — *Open (pending RC / SCRUM-107): Vitest component tests pass in jsdom, but manual 375×667px mobile viewport touch-target and Lightbox swipe verification remains pending.*
+- [ ] T069 [QA] Execute Manual Test `TC-MAN-070-03`: Verify that recipe authors see "Bạn là tác giả..." notice and cannot submit reviews on their own recipes — *Open (pending RC / SCRUM-101 & SCRUM-107): backend 403 SELF_REVIEW_FORBIDDEN verified in ReviewControllerIT.java, but manual UI walkthrough on the integrated 060 recipe detail page remains pending.*
+- [ ] T070 [QA] Verify 100% bidirectional synchronization between canonical `specs/070-review-cooksnap/` and mirror `src/specs/070-review-cooksnap/` (`Compare-Object` reports zero differences) — *Open (pending mirror sync commit): zero-diff at main @ 1608215 after PR #131; re-sync src/specs/070-review-cooksnap/ and verify Compare-Object reports zero differences before closing SCRUM-128.*
+- [x] T071 [QA] Record terminal test execution logs and capture video demo walk-through for YouTube submission (`SCRUM-79`) — *Verified (PR #108, 64b23bf): terminal test logs & JaCoCo audit recorded in docs/test/scrum-79-spec-kit-test-report.md (approved by @LqHung06 on 2026-11-21); YouTube demo published at https://www.youtube.com/watch?v=PS3sbgVm_jI and linked in README.md.*
 
 ---
 
