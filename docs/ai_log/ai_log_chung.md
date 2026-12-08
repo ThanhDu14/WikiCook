@@ -22,6 +22,7 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 16 | 2026-11-20 – 2026-11-25 | Kiểm toán đối chiếu Use-Case Spec v2.1/v2.1.1 (`SCRUM-71`), chuẩn hóa quan hệ UC-100-02, thanh tra AI Log toàn đội (`SCRUM-85`) và kiểm toán chất lượng bàn giao PA4 (`SCRUM-86`) | `docs/requirements/use-case-specification.md`, `docs/ai_log/`, `sprint-04-report.md` (PR #109, PR #116, PR #117) |
 | 17 | 2026-11-28 – 2026-11-29 | Thiết lập hồ sơ Spec Kit hoàn chỉnh cho Feature `100-admin-moderation`, đối soát hợp đồng liên module và bảo toàn bất biến `010 NFR-009` (`AuditLogIT`) | `specs/100-admin-moderation/`, `src/specs/100-admin-moderation/` |
 | 18 | 2026-11-29 | Hiện thực TDD Full-stack Feature `100-admin-moderation` (`V503`, Backend `US1`–`US6` + `AD11`, Frontend `AD01`–`AD11`), gỡ lỗi CI/Vitest/ESLint React Compiler và cập nhật kiến trúc C4 | `src/backend/`, `src/frontend/src/features/admin/`, `docs/analysis-and-design/architecture.md` |
+| 19 | 2026-12-08 | Nâng cấp Test Plan bản PA5 (`SCRUM-102`): 5 mục bắt buộc PA5, mẫu `TC-<UC>-<NN>`/`BUG-<NNN>`, bảng tái sử dụng PA2 Auth (`TC-001`–`TC-011`) và Cross-Feature Smoke Checklist cho Bug Bash (`09/12`) | `docs/test/test-plan.md` |
 
 ---
 
@@ -1041,3 +1042,55 @@ Prompt 5 (Giai đoạn 6 — Cổng kiểm toán DoD cuối cùng, đồng bộ 
 - **Backend (`mvn -B verify` — GitHub Actions CI `ubuntu-latest`):** `730` Unit tests (Surefire) + `705` Testcontainers Integration tests (Failsafe) = **`1,435` tests PASS** (`Failures: 0, Errors: 0, Skipped: 0`); **`jacoco:check`** (`517` classes, bao gồm `com.wikicook.admin.service` LINE & BRANCH $\ge 70\%$) đạt `All coverage checks have been met.` → **`BUILD SUCCESS`** (`03:40 min`).
 - **Frontend (`npm run lint`, `npm test`, `npm run build`):** **`126/126`** test files, **`934/934`** Vitest tests PASS; **`0`** lỗi ESLint trong `features/admin` & `app/`; **`tsc -b && vite build`** (`247` modules) biên dịch thành công.
 - **Tài liệu & Kho đặc tả:** Hoàn tất đánh dấu `T001`–`T084` trong `specs/100-admin-moderation/tasks.md` với **`0` sai lệch (`zero-diff`)** so với `src/specs/100-admin-moderation/`; cập nhật đồng bộ `docs/analysis-and-design/architecture.md` (§5 & §6) và `docs/ai_log/ai_log_chung.md`.
+
+---
+
+## Mục 19: Nâng cấp PA5 Master Test Plan, chuẩn hóa mẫu Test Case/Bug và xây dựng Cross-Feature Smoke Checklist (`SCRUM-102`)
+
+### 19.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 19** \| **Ngày thực hiện:** 2026-12-08 (19:15 – 19:35 ngày 08/12) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead, Compliance Auditor & Member E |
+| **Nhiệm vụ / Scope** | [SCRUM-102](https://wikicook.atlassian.net/browse/SCRUM-102) — `[Testing]` Author PA5 Test Plan & Smoke Checklist (Objectives, Scope, Environment, Schedule, Entry/Exit) |
+| **Tài liệu & Mã nguồn liên quan** | `docs/test/test-plan.md`, `docs/test/test-cases.md`, `docs/management/reports/sprint-05/sprint-05-report.md`, `docker-compose.yml`, `src/backend/docker-compose.yml`, `src/backend/.env.example`, `src/frontend/playwright.config.ts`, `src/frontend/src/app/routes.tsx`, `specs/{011,030,040,060,080,090,100}-*/spec.md` |
+| **Công cụ AI & Model** | Google Antigravity, PowerShell verification script |
+| **Mục đích làm việc** | Nâng cấp `docs/test/test-plan.md` từ bản PA2 (`08/10/2026`) lên bản PA5 (`v2.0`, 100% tiếng Anh) đáp ứng đủ 5 mục bắt buộc của đề bài PA5-2026 (Phần A), bổ sung mẫu chuẩn `TC-<UC>-<NN>`/`BUG-<NNN>`, bảng đối chiếu tái sử dụng `TC-001`–`TC-011` (PA2 Auth) với Section 5 (`UC-010-01`) và bộ Cross-Feature Smoke Checklist cho `011`, `030`, `040`, `060`, `080`, `090`, `100` cùng 3 luồng liên module phục vụ Bug Bash (`09/12/2026`). |
+| **Nhánh Git** | `docs/SCRUM-102-pa5-test-plan` |
+| **Minh chứng (Evidence)** | Tệp `docs/test/test-plan.md` (`v2.0`), kiểm toán tự động 100% heading có dòng 3-tier attribution (`0` thiếu sót) và 0 ký tự tiếng Việt ngoài tên riêng thành viên; chờ review bởi `@ThanhDu14`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity**, truy cập ngày 08/12/2026; prompt: đối chiếu 100% các nguồn SSoT (`sprint-05-report.md`, `test-cases.md`, `docker-compose.yml`, `src/backend/docker-compose.yml`, `.env.example`, `playwright.config.ts`, `routes.tsx` và các `specs/*/spec.md`) để viết bản PA5 cho `docs/test/test-plan.md` bằng 100% tiếng Anh với đầy đủ Metadata/Revision History, dòng 3-tier attribution dưới mọi heading, 5 mục bắt buộc PA5, Section 6 (mẫu `TC-<UC>-<NN>`/`BUG-<NNN>` + đối chiếu tái sử dụng PA2 `TC-001`–`TC-011`) và Section 7 (32 ca Cross-Feature Smoke Checklist cho Bug Bash); AI biên soạn nội dung và bảng đối chiếu; sinh viên kiểm chứng độc lập từng tên service, port Docker Compose, biến môi trường `WIKICOOK_AI_MODE`, route frontend thực tế, lịch trình Sprint 5 và chạy kiểm toán tự động 3-tier attribution cùng chuẩn tiếng Anh trước khi mở PR cho `@ThanhDu14`.
+
+---
+
+### 19.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (Phần 2A — Nâng cấp 5 mục bắt buộc PA5 trên docs/test/test-plan.md):
+"100% bằng tiếng Anh, 100% căn cứ tài liệu SSoT, tuyệt đối không bịa số liệu/port/tài khoản không có trong repo. Đọc .local/wikicook-pa5-team-assignment.md, .local/pa5-guide.md, docs/management/reports/sprint-05/sprint-05-report.md, docs/test/test-plan.md, docker-compose.yml và src/backend/docker-compose.yml. Cập nhật docs/test/test-plan.md với bảng DOCUMENT METADATA & RESPONSIBILITY MATRIX, Revision History (giữ dòng PA2 08/10/2026 + thêm dòng PA5 08/12/2026), đặt dòng 3-tier attribution (Performed by Chung | Reviewed by Dự, pending | Edited by Chung) dưới mọi heading (##, ###), và viết đủ 5 mục bắt buộc PA5: Objectives & Scope, Features to be Tested, Environment & Tools, Schedule & Responsibilities, Entry & Exit Criteria."
+
+Prompt 2 (Phần 2B — Bổ sung Section 6 Templates/PA2 Reuse, Section 7 Smoke Checklist & AI Log):
+"Đọc test-plan.md, test-cases.md (Section 2 TC-001..TC-011 và Section 4–5), routes.tsx và tiêu đề/User Stories trong specs/{011,030,040,060,080,090,100}-*. Nối thêm vào docs/test/test-plan.md:
+- Section 6 — Standard Templates & PA2 Reuse: mẫu TC-<UC>-<NN> khớp 100% docs/test/test-cases.md, mẫu BUG-<NNN> gắn key Jira thực, và bảng đối chiếu tái sử dụng TC-001..TC-011 với Section 5 (UC-010-01).
+- Section 7 — Cross-Feature Smoke Checklist: 3–5 ca smoke cụ thể, chạy ngay trên Bug Bash (09/12) cho từng phần bổ sung 011, 030, 040, 060, 080, 090, 100 và các kết nối liên module chính (060 -> 100 -> 020 -> detail; 011 -> 090 -> 080 -> 031 -> 040; 050 -> 070 -> 100).
+Bổ sung phiên SCRUM-102 (2026-12-08) vào docs/ai_log/ai_log_chung.md."
+```
+
+---
+
+### 19.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- Toàn bộ bản nâng cấp `v2.0` của `docs/test/test-plan.md` gồm Metadata & Revision History, 5 mục bắt buộc PA5 (Sections 1–5), Section 6 (mẫu `TC-<UC>-<NN>`, Execution Log, `BUG-<NNN>` và bảng đối chiếu tái sử dụng `TC-001`–`TC-011`), và Section 7 (32 ca Cross-Feature Smoke Checklist cho 7 nhóm bổ sung và 3 luồng liên module).
+- Mục nhật ký AI này (`Mục 19`) ghi nhận phiên `SCRUM-102`.
+
+---
+
+### 19.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+
+| Hạng mục kiểm soát | Quyết định của sinh viên | Phân tích lý do kỹ thuật & Đối chiếu nguồn SSoT |
+|---|---|---|
+| **Chính xác hóa cấu hình môi trường & cổng Docker** | **Đối chiếu trực tiếp** `docker-compose.yml`, `src/backend/docker-compose.yml`, `.env.example`, `playwright.config.ts` | Bảo đảm ghi đúng tên service/port thật (`web` `3000:80`, `app` `8080:8080`, `db` `5432:5432`, `mailpit` `1025`/`8025`, `migrate` profile `tools`, Playwright `5175` & `1440×1000`/`360×800`), không bịa tài khoản cứng (dùng `WIKICOOK_BOOTSTRAP_ADMIN_*` + tài khoản tổng hợp qua Mailpit) và ghi rõ 3 chế độ `WIKICOOK_AI_MODE` (`mock`/`offline`/`live`). |
+| **Đối chiếu PA2 `TC-001`–`TC-011` với mã nguồn thực tế** | **Hiệu chỉnh** sai lệch từ bản thảo PA2 sang mã nguồn hiện hành | Chỉ rõ `TC-011` (3 email / 15 phút) hiện được cài đặt bằng `EmailRequestLimiter` lưu trong PostgreSQL thay vì Redis như giả định PA2; tách rõ phạm vi `UC-010-01` vs. các ca `UC-010-02`/`03`/`04`/`05` đã phủ bởi CI tự động và smoke `100`. |
+| **Căn cứ route & trạng thái thực cho 32 ca Smoke** | **Kiểm tra chéo** `routes.tsx`, `specs/*/spec.md` và quyết định Standup 01 | Dùng đúng trạng thái kỹ thuật `PENDING` (`S5-SU1-D06`), đúng đường dẫn thực (`/profile/dietary`, `/recipes/new`, `/me/recipes`, `/admin/moderation/:id`, `/cooking/:recipeId`) và ghi nhận đúng phạm vi kiểm thử Bug Bash (`09/12/2026`). |
+| **Kiểm toán hình thức tài liệu PA5** | **Chạy kiểm tra tự động** toàn bộ heading và bộ ký tự | Xác nhận 100% heading (`##`, `###`) có dòng 3-tier attribution ngay bên dưới (`0` thiếu sót) và 100% nội dung tiếng Anh (chỉ giữ dấu tiếng Việt cho tên riêng 5 thành viên). |

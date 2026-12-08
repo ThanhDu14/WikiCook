@@ -17,6 +17,8 @@
 | **Section 3** | Environment & Tools | **Trần Nguyễn Công Chung (itzchugnn)** | **Nguyễn Thành Dự (ThanhDu14), pending** | **Trần Nguyễn Công Chung (itzchugnn)** |
 | **Section 4** | Schedule & Responsibilities | **Trần Nguyễn Công Chung (itzchugnn)** | **Nguyễn Thành Dự (ThanhDu14), pending** | **Trần Nguyễn Công Chung (itzchugnn)** |
 | **Section 5** | Entry & Exit Criteria | **Trần Nguyễn Công Chung (itzchugnn)** | **Nguyễn Thành Dự (ThanhDu14), pending** | **Trần Nguyễn Công Chung (itzchugnn)** |
+| **Section 6** | Standard Templates & PA2 Reuse | **Trần Nguyễn Công Chung (itzchugnn)** | **Nguyễn Thành Dự (ThanhDu14), pending** | **Trần Nguyễn Công Chung (itzchugnn)** |
+| **Section 7** | Cross-Feature Smoke Checklist | **Trần Nguyễn Công Chung (itzchugnn)** | **Nguyễn Thành Dự (ThanhDu14), pending** | **Trần Nguyễn Công Chung (itzchugnn)** |
 
 ## Revision History
 *Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
@@ -24,7 +26,7 @@
 | Date | Version | Summary of Changes | Author / Issue |
 | :---: | :---: | :--- | :--- |
 | 08/10/2026 | 1.0 | Initial PA2 Test Plan defining Test-First strategy, scope, test environments, and Unit/Integration/Component/E2E testing pyramid. | Trần Nguyễn Công Chung (`itzchugnn`), Reviewed by Mai Văn Hiển (`MaiHien3507`), Edited by Lê Quốc Hưng (`LqHung06`) |
-| 08/12/2026 | 2.0 | Upgraded to the PA5 Master Test Plan covering all five required sections: 10 functional groups (`010`–`100`), 5 cross-tested core use cases (`>= 50` manual cases) plus `090` AI verification and cross-feature smoke checklist, Docker Compose RC environment & `WIKICOOK_AI_MODE` policy, Sprint 5 schedule and team responsibilities, and two-stage Entry/Exit criteria with Jira `Bug` traceability. | Trần Nguyễn Công Chung (`itzchugnn`) — [SCRUM-102](https://wikicook.atlassian.net/browse/SCRUM-102) |
+| 08/12/2026 | 2.0 | Upgraded to the PA5 Master Test Plan covering all five required sections plus Section 6 (standard `TC-<UC>-<NN>` and `BUG-<NNN>` templates and PA2 Auth `TC-001`–`TC-011` reuse mapping) and Section 7 (executable Bug Bash cross-feature smoke checklist for `011`, `030`, `040`, `060`, `080`, `090`, `100` and cross-module handoffs). | Trần Nguyễn Công Chung (`itzchugnn`) — [SCRUM-102](https://wikicook.atlassian.net/browse/SCRUM-102) |
 
 ---
 
@@ -125,15 +127,10 @@ In addition to individual feature checks, the smoke checklist explicitly validat
 | **WF-02 (Meal Preparation & AI)** | Member reviews dietary profile → opens recipe detail with nutrition/allergen panel → saves to custom collection → generates & saves AI weekly meal plan → imports meal plan into shopping list | `011` → `090` → `080` → `031` → `040` | Allergens match `011` profile separately from AI diet labels; saved collection persists; AI draft respects profile constraints (or degrades to `AUTO` backup); imported ingredients aggregate in `040`. |
 | **WF-03 (Cooking, Review & Moderation)** | Member launches Cooking Mode with timer → submits star rating + Cooksnap photo → restart `app` container & confirm Cooksnap survives → separate user reports review → Moderator hides/restores review → recipe `rating_avg`/`review_count` recomputes without bumping `recipes.version` | `050` → `070` → `100` | Timer & step controls operate cleanly; Cooksnap persists on `media` volume across restart; report resolution updates visible rating summary atomically (`UC-070-08`). |
 
-### 2.3. Standard Test Case & Bug Report Templates
+### 2.3. Standard Test Case & Bug Report Conventions
 *Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
 
-To keep `docs/test/test-cases.md` and `docs/test/test-report.md` uniform across all five testers, every manual test case and defect report must follow these conventions:
-
-- **Manual Test Case ID Convention:** `TC-<UC>-<NN>` (e.g., `TC-UC-031-01-01`, `TC-UC-050-01-01`). Existing PA2 Auth cases (`TC-001`–`TC-011`) in `docs/test/test-cases.md` are retained as historical baseline references and superseded/extended by PA5 `TC-UC-010-01-*` cases where applicable.
-- **Required Manual Test Case Fields:** `Test ID`, `Preconditions & Test Data`, `Step-by-Step Procedure`, `Expected Result`, `Traceability (UC/FR/NFR)`.
-- **Required Execution Log Fields:** `Test ID`, `Execution Date`, `Build Tag / Commit SHA`, `Environment & AI Mode`, `Status (Pass / Fail / Blocked)`, `Actual Result`, `Linked Jira Bug Key (if Fail)`, `Retest Result & Date (if re-run)`.
-- **Bug Report Convention:** Internal report ID `BUG-<NNN>` paired with the live Jira `Bug` issue key (`SCRUM-…`), capturing: `Bug ID & Jira Key`, `Linked Test Case ID(s)`, `Feature`, `Severity (Critical / High / Medium / Low)`, `Summary & Reproduction Steps`, `Expected vs. Actual Result`, `Build Tag / SHA`, `Status (Open / Fixed / Verified / Deferred)`, and `Fix PR`.
+All five testers use the unified manual test case (`TC-<UC>-<NN>`), execution log, and defect (`BUG-<NNN>` linked to live Jira `Bug` key `SCRUM-…`) templates defined in **Section 6**, ensuring consistent structure across `docs/test/test-cases.md` and `docs/test/test-report.md`. See **Section 6.3** for the exact reuse mapping of PA2 Auth cases (`TC-001`–`TC-011`) into PA5 Section 5 (`UC-010-01`), and **Section 7** for the runnable Bug Bash smoke checklist.
 
 ---
 
@@ -282,3 +279,143 @@ Testing for PA5 (`SCRUM-102`–`SCRUM-108`) is complete and ready for Final QA A
 4. **Spec Kit Generated Tests Audited:** The per-feature **"reviewed / refined / added"** audit matrix for PA3/PA4 generated tests is complete in `docs/test/test-report.md`.
 5. **Automated CI Quality Gates Green:** On the final RC commit, backend `mvn -B -f src/backend/pom.xml verify` passes with **0 failures/errors** and JaCoCo coverage checks (`>= 70%` line & branch) satisfied; frontend `npm run lint` (`0` errors), `npm test` (Vitest), `npm run build` (`tsc -b && vite build`), and applicable Playwright suites pass.
 6. **Demo & Package Readiness Verified:** All three independent PA5 demo workflows pass end-to-end from clean seed data on the RC Compose stack, and the Final QA Audit (`SCRUM-116`) verifies English consistency, 3-tier attribution headers, Mermaid rendering, and clean `PA5-Group05.zip` contents.
+
+---
+
+## 6. Standard Templates & PA2 Reuse
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
+
+### 6.1. Standard Manual Test Case & Execution Log Templates (`TC-<UC>-<NN>`)
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
+
+Every PA5 core manual suite in `docs/test/test-cases.md` (matching the live structure of Sections 4 and 5) follows the exact two-table layout below.
+
+**Manual Test Case Design Table (`TC-<UC>-<NN>`):**
+
+| Test ID | Preconditions and inputs | Steps | Expected result | Traceability |
+| --- | --- | --- | --- | --- |
+| `TC-<UC>-<NN>` | Signed-in role/account fixture, seed state, viewport/client, AI mode (if applicable), and exact input payload | Numbered or sequential observable actions performed in the browser or API client | Concrete HTTP status/error code, visible UI text/state, persisted DB/volume outcome, and negative side-effect checks | UC Basic/Alternative Flow, US/FR/NFR IDs |
+
+**Execution Log Table (one row per run per build; append a new row on retest without deleting the original Fail row):**
+
+| Test case ID | Execution date | Build tag / SHA | Test environment / fixture | Tester / AI mode | Status | Actual result | Redacted evidence | Jira Bug key | Retest of |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `TC-<UC>-<NN>` | `DD/MM/YYYY` | `v1.0.0-rc.N` or `<short-sha>` | Browser + viewport (or API client) and fixture alias | Tester name; `mock` / `offline` / `live` (or `N/A`) | `Pass` / `Fail` / `Blocked` / `Not Run` | Observed status code, UI message, and state | Redacted Mailpit ID, response code, or screenshot ref (never raw tokens, passwords, or API keys) | `SCRUM-…` (mandatory if `Fail`) | Original failed run date/SHA (if retest) |
+
+### 6.2. Standard Bug Report Template (`BUG-<NNN>`)
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
+
+Every failed manual test case, `090` verification failure, or Bug Bash smoke failure is recorded in `docs/test/test-report.md` using the schema below and linked to a live Jira **`Bug`** issue (`SCRUM-…`):
+
+| Bug ID | Jira Key | Linked Test Case(s) | Feature / Group | Severity | Summary | Reproduction Steps | Expected vs. Actual Result | Build Tag / SHA | Status | Fix PR |
+| :---: | :---: | :--- | :---: | :---: | :--- | :--- | :--- | :---: | :---: | :---: |
+| `BUG-001` | `SCRUM-…` | `TC-…` or `SMK-…` | `010`–`100` | `Critical` / `High` / `Medium` / `Low` | Short defect summary | 1. Setup/account<br>2. Action<br>3. Trigger | **Expected:** …<br>**Actual:** … | `v1.0.0-rc.1` / `<sha>` | `Open` / `Fixed` / `Verified` / `Deferred` | `#PR` (or `—`) |
+
+*Recording rule:* Fixed bugs remain in the Bug Report with status updated to `Fixed` or `Verified` after retest on the updated RC tag; never delete resolved defects from the historical record.
+
+### 6.3. PA2 Auth Test Cases (`TC-001`–`TC-011`) Reuse Mapping to PA5 Section 5 (`UC-010-01`)
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
+
+Section 2 of `docs/test/test-cases.md` contains the original 11 PA2 authentication and RBAC baseline cases (`TC-001`–`TC-011`). The table below traces how each PA2 case is reused, expanded, or delegated in PA5 without duplicating effort or losing coverage.
+
+| PA2 ID | PA2 Title | PA5 Disposition | Mapped PA5 Case(s) / Coverage | Technical Alignment Notes |
+| :---: | :--- | :---: | :--- | :--- |
+| **`TC-001`** | Valid Email/Password Registration | **Reused & Expanded** | `TC-UC-010-01-01`, `05`–`10`, `23`, `24` | Expanded to verify `201` response (`verificationEmailSent=true`), 24h expiry, Mailpit `/verify-email#token=` link, no session cookie before verification, BCrypt/SHA-256 storage, and `360px` keyboard accessibility. |
+| **`TC-002`** | Duplicate Email Registration Prevention | **Reused & Expanded** | `TC-UC-010-01-03`, `04`, `12` | Retains `409 EMAIL_TAKEN` on trimmed/lowercased email and adds parallel double-submit and UI sign-in/reset link verification (`G-010-03`). |
+| **`TC-003`** | Account Activation Flow (Email Verification) | **Reused & Expanded** | `TC-UC-010-01-02`, `13`, `17`, `18`, `19` | Covers `POST /api/v1/auth/verification/confirm`, fragment cleanup, resend replacement, expired (`410 TOKEN_EXPIRED`) and tampered (`410 TOKEN_INVALID`) links, and `403 EMAIL_NOT_VERIFIED` posting guard (`G-010-01`, `G-010-04`, `G-010-06`). |
+| **`TC-004`** | Standard Authentication (Sign-In) | **Post-Step & Automated CI** | `TC-UC-010-01-02`, `06`; `SignInIT`, `auth-profile.spec.ts` | Sign-in belongs to `UC-010-02`; exercised as the post-verification login check in `UC-010-01` and automated CI suites. |
+| **`TC-005`** | Invalid Credentials & Privacy | **Post-Step & Automated CI** | `TC-UC-010-01-06`; `SignInIT` | Generic credential-error check without account enumeration is retained in automated CI (`UC-010-02`) and password-space check (`TC-UC-010-01-06`). |
+| **`TC-006`** | "Remember Me" Lifespan Validation | **Automated CI (`UC-010-02`)** | `SessionIT`, `RefreshTokenIT` | Outside `UC-010-01` registration scope; retained under automated backend session integration tests. |
+| **`TC-007`** | Brute-Force Account Lockout | **Automated CI (`UC-010-02`)** | `SignInLockoutIT` | Outside `UC-010-01` registration scope; retained under automated lockout integration tests. |
+| **`TC-008`** | Password Reset via Single-Use Token | **Automated CI (`UC-010-03`)** | `PasswordResetIT`; cross-checked in `TC-UC-010-01-04` | Full reset flow is verified by automated CI; duplicate-email reset link is checked in `TC-UC-010-01-04`. |
+| **`TC-009`** | Google OAuth Sign-In & Linking | **Partially Reused** | `TC-UC-010-01-21` (`UC-010-04`); `reauth-email.spec.ts` | Google registration entry point and graceful unavailable fallback tested in `TC-UC-010-01-21`; live OAuth/re-auth covered under `SCRUM-100` (`google-real-client-guide.md`). |
+| **`TC-010`** | Role-Based Privilege Enforcement (RBAC) | **Smoke & Automated CI** | `SMK-100-01`; `PermissionMatrixIT`, `Admin*IT` | Role matrix across Guest/Member/Contributor/Moderator/Administrator and last-admin protection verified in automated CI and Admin smoke `SMK-100-01`. |
+| **`TC-011`** | Outbound Email Rate Limiting (3 / 15 min) | **Reused & Expanded** | `TC-UC-010-01-14`, `15`, `16`; `EmailRequestLimiterIT` | Covers `429 EMAIL_RATE_LIMITED` + `Retry-After` on 4th request in 15 min, registration-when-exhausted (`201` with `verificationEmailSent=false`), and neutral `202` for unknown emails. *(Note: implemented via database-backed `EmailRequestLimiter`, superseding the PA2 draft note mentioning Redis.)* |
+
+---
+
+## 7. Cross-Feature Smoke Checklist (Bug Bash — 09/12/2026)
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
+
+This smoke checklist complements the 50+ core manual test cases (`UC-031-01`, `UC-010-01`, `UC-020-01`, `UC-050-01`, `UC-070-01`) and `090` verification (`SCRUM-105`). During the **09/12/2026 Bug Bash (20:00–22:00 ICT)** on **`v1.0.0-rc.1`** (and subsequent RC retests), testers run checks on features they did **not** build, recording Pass/Fail and opening a Jira `Bug` (`SCRUM-…`) for every failure.
+
+### 7.1. Feature `011` — User Profile & Dietary Preferences
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
+
+| Smoke ID | Spec / US | Route / Endpoint | Steps to Execute | Expected Pass Criteria |
+| :---: | :---: | :--- | :--- | :--- |
+| **`SMK-011-01`** | `011` US1, US5 | `/profile/dietary` | Sign in as a verified Member; select an allergen, add an excluded ingredient from catalogue suggestions, set diet type, default servings, and max time; save and reload. | Changes persist after reload; non-catalogue free text cannot be added as an excluded ingredient; saved defaults appear when opening AI planner options. |
+| **`SMK-011-02`** | `011` US2 | `/profile/edit`, `/profiles/:id` | Update display name and bio, upload a valid avatar image (`POST /api/v1/me/profile`), then open `/profiles/:id` in a guest (signed-out) window. | Updated profile fields and avatar (`/api/v1/media/avatars/*`) render with HTTP `200` for guests without leaking email or private dietary rules. |
+| **`SMK-011-03`** | `011` US3 (`SCRUM-100`) | `/profile/security` | Complete re-authentication and change password for an email-password account (or set first password on a Google-only account); sign out and sign in with the new password. | Old password is rejected (`401`), new password succeeds (`200`), and re-auth gate blocks unverified changes. |
+| **`SMK-011-04`** | `011` US4 (`SCRUM-100`) | `/profile/delete`, `/goodbye` | Using a disposable synthetic Member account, complete account deletion with re-authentication confirmation. | User lands on `/goodbye`, previous session receives `401` on protected endpoints, and deleted account cannot sign in again. |
+
+### 7.2. Feature `030` — Weekly Meal Planner (Manual)
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
+
+| Smoke ID | Spec / US | Route / Endpoint | Steps to Execute | Expected Pass Criteria |
+| :---: | :---: | :--- | :--- | :--- |
+| **`SMK-030-01`** | `030` US1 | `/meal-planner` | Open `/meal-planner` as a Member, add a published recipe to an empty weekday meal slot, change servings, and reload the page. | Dish remains assigned to the chosen date/meal with the saved servings after full page reload. |
+| **`SMK-030-02`** | `030` US2 | `/recipes/:id` → `/meal-planner` | Open a published recipe detail page, trigger "Add to meal plan", choose a target day and meal, then open `/meal-planner`. | Recipe appears in the selected slot without overwriting other existing meals in the week. |
+| **`SMK-030-03`** | `030` US3, US4 | `/meal-planner` | Move or replace an existing planned dish, delete another dish, and switch to the following empty week. | Slot mutations persist cleanly and week navigation updates dates without losing prior week data. |
+| **`SMK-030-04`** | `030` US7 | `/meal-planner` (`360×800`) | Inspect `/meal-planner` at `360×800` phone viewport; add and remove a dish. | All controls are reachable, no horizontal overflow occurs, and calendar navigation remains usable on narrow screens. |
+
+### 7.3. Feature `040` — Smart Shopping List
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
+
+| Smoke ID | Spec / US | Route / Endpoint | Steps to Execute | Expected Pass Criteria |
+| :---: | :---: | :--- | :--- | :--- |
+| **`SMK-040-01`** | `040` US1, US3 | `/shopping-list` | Add a custom shopping item, toggle purchased checkboxes across aisle groups, and reload `/shopping-list`. | Custom item and checked states persist cleanly across reloads under appropriate aisle groupings. |
+| **`SMK-040-02`** | `040` US2 (`SCRUM-101`) | `/meal-planner` → `/shopping-list` | From a populated weekly meal plan containing two recipes sharing an ingredient, import the week into Shopping List. | Shared ingredients deduplicate and aggregate quantities accurately instead of duplicating raw lines. |
+| **`SMK-040-03`** | `040` US2 (`SCRUM-101`) | `/recipes/:id` → `/shopping-list` | Open a newly published recipe on `/recipes/:id` and add its ingredients to Shopping List. | Real catalogue ingredients from the `060` recipe appear in `/shopping-list` (confirming real recipe import adapter, not mock seed data). |
+| **`SMK-040-04`** | `040` US4 | `/shopping-list`, `/shopping-list/history` | Switch browser DevTools to Offline, toggle two checklist items, restore Online, and navigate to `/shopping-list/history` and back. | Offline toggles work immediately without crashing or showing a session-expired blocking modal; state remains intact after reconnect. |
+
+### 7.4. Feature `060` — Recipe Contribution & Editor
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
+
+| Smoke ID | Spec / US | Route / Endpoint | Steps to Execute | Expected Pass Criteria |
+| :---: | :---: | :--- | :--- | :--- |
+| **`SMK-060-01`** | `060` US1, US2 | `/recipes/new`, `/recipes/:id/edit` | As an active signed-in user, fill general info, pick ingredients (testing Vietnamese unaccented suggestion), add steps, upload a valid PNG/JPEG cover (`POST /api/v1/recipes/{id}/cover`), then reload the browser. | Draft autosaves and restores all fields and cover preview (`/api/v1/media/{storageKey}`) after reload without creating duplicate drafts. |
+| **`SMK-060-02`** | `060` US1 (`S5-SU1-D03`) | `/recipes/new` | As an active **unverified** Member, save a complete draft and attempt to click Submit for Review. | Draft save succeeds (`200`/`201`), while submission is rejected by the server with `403 EMAIL_NOT_VERIFIED` and recipe stays `DRAFT`. |
+| **`SMK-060-03`** | `060` US1, US4 (`S5-SU1-D06`) | `/recipes/new`, `/me/recipes`, `/recipes/:id` | As a verified author, submit a complete recipe; check `/me/recipes`, then request `GET /api/v1/recipes/{id}` as a guest. | Recipe transitions to `PENDING`, appears in `/me/recipes` under Pending, and returns `404` to unauthenticated guests while still `PENDING`. |
+| **`SMK-060-04`** | `060` US3 | `/me/recipes`, `/recipes/:id/edit` | After a Moderator requests revision (`REVISION_REQUESTED`) or rejects (`REJECTED`) a submission with a note, open `/me/recipes`, edit the recipe, and resubmit. | Moderator feedback message is visible on `/me/recipes`; edited recipe resubmits cleanly to `PENDING` and reappears in the moderation queue (`resubmitted = true`). |
+
+### 7.5. Feature `080` — Bookmarks & Custom Collections
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
+
+| Smoke ID | Spec / US | Route / Endpoint | Steps to Execute | Expected Pass Criteria |
+| :---: | :---: | :--- | :--- | :--- |
+| **`SMK-080-01`** | `080` US1 | `/search`, `/recipes/:id` | As a signed-in Member, tap the Save/Bookmark button on a recipe card or `/recipes/:id`, reload, then unsave. | Saved state persists in the default Favorites collection across reloads and toggles off cleanly on unsave. |
+| **`SMK-080-02`** | `080` US2, US3 | `/recipes/:id` (collection dialog) | Create a new private collection (e.g., `Weekend Meals`) and assign one published recipe to both Favorites and the new collection. | Recipe appears in both collections with accurate item counts; duplicate collection names are validated cleanly. |
+| **`SMK-080-03`** | `080` US3, US4 | Saved / Collections view | Rename the custom collection, verify the updated title, then delete the custom collection. | Renaming persists; deleting removes only the custom collection without deleting the underlying recipes or breaking Favorites. |
+| **`SMK-080-04`** | `080` US5 | Saved / Collections view | After an Administrator/Moderator archives a saved recipe (`ARCHIVED`), open the collection containing it. | Collection renders cleanly with an unavailable indicator/handling rather than throwing a `404`/`500` page crash. |
+
+### 7.6. Feature `090` — AI Nutrition & Allergen Analysis
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
+
+| Smoke ID | Spec / US | Route / Endpoint | Steps to Execute | Expected Pass Criteria |
+| :---: | :---: | :--- | :--- | :--- |
+| **`SMK-090-01`** | `090` US1 | `/recipes/:id` | Open a published recipe with completed nutrition estimation on `/recipes/:id`. | Per-serving kcal, protein, carbohydrate, and fat render along with the AI badge and explicit reference-only disclaimer. |
+| **`SMK-090-02`** | `090` US2 (`S5-SU1-D05`) | `/admin/moderation/:id` → `/recipes/:id` | With `WIKICOOK_AI_MODE=offline` (or exhausted nutrition quota), approve a pending recipe and open its detail page. | Recipe still publishes (`PUBLISHED`, HTTP `200`); nutrition panel displays a clean unavailable/pending state without breaking the detail page. |
+| **`SMK-090-03`** | `090` US4 | `/profile/dietary` → `/recipes/:id` | Sign in as a Member whose `011` profile declares an allergen present in a published recipe, then open `/recipes/:id`. | Catalogue-based allergen warning highlights the matched allergen **separately** from AI-estimated dietary labels. |
+| **`SMK-090-04`** | `090` US3, US7 | `/admin/nutrition` | Inspect `/admin/nutrition` as an Administrator vs. a Moderator; verify implausible AI payload handling via automated/stubbed check. | Administrator accesses `/admin/nutrition` (recalculate/hide controls if mounted); Moderator receives `/access-denied`; implausible values are never displayed to members. |
+
+### 7.7. Feature `100` — Admin Dashboard & Content Moderation
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
+
+| Smoke ID | Spec / US | Route / Endpoint | Steps to Execute | Expected Pass Criteria |
+| :---: | :---: | :--- | :--- | :--- |
+| **`SMK-100-01`** | `100` US1–US6 | `/admin/*` | Attempt `/admin` as Member/Contributor; attempt `/admin/moderation` and `/admin/taxonomy` as Moderator; open all 9 sidebar items as Administrator. | Member/Contributor redirected to `/access-denied` (`403`); Moderator sees moderation/reports/proposals/users only (`403` on Admin-only routes); Administrator accesses all routes. |
+| **`SMK-100-02`** | `100` US1 (`SCRUM-129`) | `/admin/moderation`, `/admin/moderation/:id` | Inspect a `060`-submitted recipe with uploaded cover on `AD02` and `AD03`; check own-submission lock and stale-version conflict (`expectedVersion`). | Cover image URL uses `/api/v1/media/{storageKey}` and loads with HTTP `200` (`image/png`/`image/jpeg`); own recipe checkbox/actions are blocked (`403 SELF_MODERATION_FORBIDDEN`); stale approve returns `409 MODERATION_CONFLICT`. |
+| **`SMK-100-03`** | `100` US2 (`SCRUM-95`) | `/admin/reports`, `/admin/reports/:id` | Check a recipe report and a Staff-targeted report as Moderator and as Administrator, plus Administrator resolving a report on own content. | Recipe cover loads (`200`); Cooksnap loads via `/api/v1/media/cooksnaps/*`; Moderator is blocked from Staff reports (`403 STAFF_REPORT_RESTRICTED`); Administrator self-resolution returns `403 SELF_MODERATION_FORBIDDEN`. |
+| **`SMK-100-04`** | `100` US4, US5 | `/admin/ingredient-proposals`, `/admin/taxonomy`, `/admin/featured` | Resolve a proposed ingredient (`AD11`), try deleting a referenced taxonomy item (`AD08`), and pin/reorder featured recipes (`AD09`). | Approved/merged proposal updates catalogue; deleting referenced taxonomy returns `422 TAXONOMY_IN_USE`; pinned recipes appear in order on `GET /api/v1/recipes/featured`. |
+| **`SMK-100-05`** | `100` US6 (`010 NFR-009`) | `/admin`, `/admin/audit-logs` | Open `AD01` dashboard KPIs and `AD10` audit logs after moderation/featured actions; inspect `GET /api/v1/admin/audit-logs` JSON payload. | KPI counts and audit entries reflect recent actions; `audit-logs` payload contains zero PII (emails/display names) and exposes no edit/delete controls. |
+
+### 7.8. End-to-End Cross-Module Handoff Smoke
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
+
+| Smoke ID | Cross-Module Chain | Steps to Execute | Expected Pass Criteria |
+| :---: | :---: | :--- | :--- |
+| **`SMK-INT-01`** | `060` → `100` → `020` → detail | Verified author creates draft with cover on `/recipes/new` and submits (`PENDING`) → Moderator inspects cover and approves on `/admin/moderation/:id` → Guest searches recipe title on `/search` and opens `/recipes/:id`. | Submission appears in `AD02`/`AD03` with valid cover (`200`); approval updates `search_vector` (`f_recipe_search_vector`) and publishes; guest finds recipe via keyword search and opens complete detail page. |
+| **`SMK-INT-02`** | `011` → `090` → `080` → `031` → `040` | Member configures allergy/diet on `/profile/dietary` → checks allergen warning & nutrition on `/recipes/:id` → saves recipe to a collection → generates & saves AI weekly plan on `/meal-planner` → imports week to `/shopping-list`. | Allergens match `011` profile; collection saves cleanly; AI plan enforces dietary/allergy constraints (or `AUTO` backup when offline); imported ingredients aggregate in `/shopping-list`. |
+| **`SMK-INT-03`** | `050` → `070` → `100` | Member launches `/cooking/:recipeId` and runs a step timer → submits rating + Cooksnap on `/recipes/:id` → run `docker compose restart app` and reload `/recipes/:id` → second member reports the review → Moderator resolves with `HIDE_CONTENT` on `/admin/reports/:id` (and optionally verifies `DISMISS` restores an auto-quarantined review reported by ≥ 3 distinct members). | Timer works cleanly; Cooksnap photo persists on `media` volume after `app` restart (`200`); `HIDE_CONTENT` excludes the review from `rating_avg`/`review_count` (and `DISMISS` on an auto-quarantined review restores it to `VISIBLE`) without incrementing `recipes.version` (`UC-070-08`). |
+
