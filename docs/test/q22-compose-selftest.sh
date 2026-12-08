@@ -6,7 +6,8 @@ set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 mkdir "$T/bin"
-for c in python; do printf '#!/bin/sh\necho 1\n' > "$T/bin/$c"; done
+# python consumes the login pipeline (curl | python): drain stdin first, or pipefail + SIGPIPE makes the run flaky (exit 141)
+for c in python; do printf '#!/bin/sh\ncat >/dev/null\necho 1\n' > "$T/bin/$c"; done
 printf '#!/bin/sh\nprintf 000\n' > "$T/bin/curl"
 chmod +x "$T/bin/"*
 fail=0
