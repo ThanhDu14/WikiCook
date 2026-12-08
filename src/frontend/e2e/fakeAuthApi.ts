@@ -38,6 +38,8 @@ export const COOK = { id: 2, displayName: 'Minh Anh', avatarUrl: null, bio: 'Th√
 interface Options {
   /** Signed in at start-up (the refresh cookie is valid). Default: a guest. */
   signedIn?: boolean;
+  /** `false`: an account that signs in only with Google (no password), for the e-mail re-authentication. */
+  hasPassword?: boolean;
   login?: LoginOutcome;
 }
 
@@ -65,8 +67,11 @@ export class FakeAuthApi {
     notices: [] as unknown[],
   };
 
+  private readonly hasPassword: boolean;
+
   constructor(options: Options = {}) {
     this.account = options.signedIn ? { ...MEMBER } : null;
+    this.hasPassword = options.hasPassword ?? true;
     this.login = options.login ?? 'ok';
   }
 
@@ -121,7 +126,7 @@ export class FakeAuthApi {
         json: {
           id: 1,
           ...this.profile,
-          account: { email: MEMBER.email, role: 'MEMBER', status: 'ACTIVE', emailVerified: true, hasPassword: true, googleLinked: false, createdAt: '2026-10-01T00:00:00Z' },
+          account: { email: MEMBER.email, role: 'MEMBER', status: 'ACTIVE', emailVerified: true, hasPassword: this.hasPassword, googleLinked: !this.hasPassword, createdAt: '2026-10-01T00:00:00Z' },
         },
       });
     }

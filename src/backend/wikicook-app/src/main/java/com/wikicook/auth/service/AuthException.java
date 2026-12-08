@@ -105,6 +105,11 @@ public class AuthException extends RuntimeException {
         return new AuthException(AuthErrorCode.REAUTH_REQUIRED, "Confirm your password again to continue");
     }
 
+    /** An account with a password re-authenticates with it; the e-mail link is only for Google-only accounts. */
+    public static AuthException reauthPasswordRequired() {
+        return new AuthException(AuthErrorCode.REAUTH_PASSWORD_REQUIRED, "This account re-authenticates with its password");
+    }
+
     public static AuthException suspensionLimitExceeded() {
         return new AuthException(AuthErrorCode.SUSPENSION_LIMIT_EXCEEDED, "A suspension lasts at most 30 days");
     }

@@ -2027,3 +2027,13 @@ Updated only current preparation/draft evidence after publishing #146 (031: 11 P
 *Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), re-review requested after push | Edited by: Lê Quốc Hưng (LqHung06)*
 
 Corrected the misplaced SCRUM-112 session body and Verification paragraph after Duy's review: moved them out of the SCRUM-94 main-only API smoke entry into their original dated heading and added attribution. Preserved all original nonempty log lines; no historical execution result changed. Checked section ownership, Markdown structure and whitespace. No new application or RC test claimed.
+
+## PA5 session — SCRUM-94 acceptance on merged main (2026-12-07)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Codex reran the existing opt-in real-API Playwright editor journey against unmodified main 209e376 in the disposable SCRUM-103 stack. Passed 1/1 desktop Chromium test (10.3 s, 13.4 s total). Added dated evidence and explicit remaining acceptance gates to scrum-94-review-response.md. No application code, live AI evaluation or final RC result changed. Temporary config removed; no credentials/traces are committed.
+
+## PA5 session — SCRUM-112 sync after PR #147 (2026-12-08)
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), re-review pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Same-day follow-up: synchronized main d580fbb after #147 merged. Preserved the repaired session ownership and the full main recipe-editor acceptance entry; no additional runtime test claimed.
