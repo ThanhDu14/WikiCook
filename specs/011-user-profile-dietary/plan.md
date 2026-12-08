@@ -192,6 +192,7 @@ cần lưu ảnh.
 | 7 | Đổi, đặt mật khẩu; `PF06` | US3 (P2) | **Có** (Phase 8 của 010) |
 | 8 | Xóa tài khoản, `closureToken`, hai port cleanup; `PF07`, `PF08`, `AccountClosurePage` | US4 (P2) | **Có** (Phase 8 của 010) |
 | 9 | `profile.k6.js`, gap UI `011-A`…`M`, cập nhật `full-schema.md` | hoàn thiện | Có |
+| 10 | *(Sprint 05, SCRUM-100, sau T149b; spec chờ Duy duyệt)* Tài khoản chỉ Google xác thực lại bằng link email: `EmailReauthStep` thay `GoogleReauthStep`; sửa test US3-6, US4-1, US4-2; test `?reauth=cancelled` ở hai trang (T141–T148) | US3, US4 | **Có** (T190–T196 của 010) |
 
 ## Complexity Tracking
 

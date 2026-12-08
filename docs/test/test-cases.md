@@ -227,7 +227,7 @@ Source baseline is `origin/main` at `da8ed04`. The [010 spec](../../specs/010-us
 
 Spec Kit artifact notes for this UC:
 
-- `specs/010-user-authentication-roles/` is the maintained set. `src/specs/010-user-authentication-roles/` holds an older copy of `spec.md` and `checklists/requirements.md` only (no plan, tasks or contract) and differs from it. Test links in this section use `specs/`.
+- `specs/010-user-authentication-roles/` is the maintained set. `src/specs/010-user-authentication-roles/` is the submission mirror, synchronized from it under the PA5 rule (`src/README.md`). Test links in this section use `specs/`.
 - The `spec.md` header still reads "Status: In Review (revised 2026-11-09; needs Duy's approval by PR before implementation)" although the backend and frontend of US2 are merged.
 - `tasks.md` marks T086 done although the reset-password link it names is missing (G-010-03).
 
