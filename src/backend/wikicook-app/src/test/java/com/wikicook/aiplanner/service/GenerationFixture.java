@@ -75,6 +75,7 @@ class GenerationFixture {
     final EligibleRecipeQuery eligible = mock(EligibleRecipeQuery.class);
     final CandidateService candidateService = mock(CandidateService.class);
     final RecipeCardQuery cards = mock(RecipeCardQuery.class);
+    final DraftAlternativesBuilder alternatives = mock(DraftAlternativesBuilder.class);
     final InFlightGenerations inFlight = new InFlightGenerations(clock);
     final Map<Meal, List<Candidate>> candidates = new EnumMap<>(Meal.class);
 
@@ -92,7 +93,7 @@ class GenerationFixture {
         empty.remove(MON_LUNCH);
         when(facade.emptySlots(USER, WEEK)).thenReturn(empty);
         when(quota.userAllowance(anyLong())).thenReturn(new UserAllowance(5, null));
-        when(quota.reserve(any(), any(), any(), any(), any(), any(), any())).thenReturn(new Reservation(ROW, true));
+        when(quota.reserve(any(), any(), any(), any(), any(), any(), any(), any())).thenReturn(new Reservation(ROW, true));
         when(eligible.eligibleByMeal(anySet(), any(), any())).thenAnswer(call -> {
             Map<Meal, List<Long>> result = new EnumMap<>(Meal.class);
             for (Meal meal : call.<Set<Meal>>getArgument(0)) {
@@ -133,7 +134,7 @@ class GenerationFixture {
                         Duration.ZERO, 0),
                 new AiProperties.DailyCap(100, 0.7, 0.3));
         return new GenerationService(options, eligible, candidateService, new PromptBuilder(), llm,
-                new DraftValidator(eligible), new BackupPlanner(), cards, quota, inFlight, aiProperties, clock);
+                new DraftValidator(eligible), new BackupPlanner(), cards, alternatives, quota, inFlight, aiProperties, clock);
     }
 
     static GenerationConstraints constraints(Integer servings) {

@@ -7,6 +7,7 @@ import com.wikicook.aiplanner.config.AiPlannerProperties;
 import com.wikicook.aiplanner.dto.GenerationConstraints;
 import com.wikicook.aiplanner.dto.GenerationOptionsResponse;
 import com.wikicook.mealplan.api.MealPlanWriteFacade;
+import com.wikicook.mealplan.api.PlannedItem;
 import com.wikicook.mealplan.domain.DietType;
 import com.wikicook.mealplan.domain.SlotKey;
 import com.wikicook.mealplan.port.DietaryProfilePort;
@@ -81,6 +82,11 @@ public class GenerationOptionsService {
     /** Recipes already planned in the user's week (030), to avoid offering them again. */
     public Set<Long> plannedRecipeIds(long userId, LocalDate weekStart) {
         return mealPlans.plannedRecipeIds(userId, weekStart);
+    }
+
+    /** Dishes already in the user's week with their day and meal (030), for ranking alternatives (FR-034). */
+    public List<PlannedItem> plannedItems(long userId, LocalDate weekStart) {
+        return mealPlans.plannedItems(userId, weekStart);
     }
 
     /** Empty slots of selectable days, without the meals of today already past their cutoff; day → meal order. */

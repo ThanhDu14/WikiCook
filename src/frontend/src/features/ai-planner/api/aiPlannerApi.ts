@@ -1,5 +1,5 @@
 import { API_BASE, ApiError, api, fetchJson } from '@/shared/api/client';
-import type { AiErrorCode, ConfirmRequest, ConfirmResult, DraftResponse, GenerateRequest, GenerationOptions } from '../types';
+import type { AiErrorCode, ConfirmRequest, ConfirmResult, Day, DraftResponse, GenerateRequest, GenerationOptions, Meal, SuggestionList } from '../types';
 
 /** A failed AI planner call: HTTP status (0 = no response) and the ProblemDetail `code`; `problem` keeps the rest. */
 export class AiPlannerApiError extends Error {
@@ -40,7 +40,7 @@ async function call<T>(request: () => Promise<T>, signal?: AbortSignal): Promise
 
 const week = (weekStart: string) => `/ai-planner/weeks/${encodeURIComponent(weekStart)}`;
 
-/** Calls of specs/031 contracts/openapi.yaml (T026); confirm and suggestions are used by later stories. */
+/** Calls of specs/031 contracts/openapi.yaml (T026). */
 export const aiPlannerApi = {
   getOptions: (weekStart: string) => call(() => api.get<GenerationOptions>(`${week(weekStart)}/options`)),
 
@@ -54,7 +54,27 @@ export const aiPlannerApi = {
   cancel: (requestId: string) => call(() => api.delete(`/ai-planner/generations/${encodeURIComponent(requestId)}`)),
 
   confirm: (weekStart: string, body: ConfirmRequest) => call(() => api.post<ConfirmResult>(`${week(weekStart)}/confirm`, body)),
+
+  /** "Gợi ý cho bạn" of one meal (FR-033 – FR-041); `signal` ends the wait (the caller gives up after 3 s). */
+  getSuggestions: (weekStart: string, query: SuggestionQuery, signal?: AbortSignal) => {
+    const params = new URLSearchParams({ day: query.day, meal: query.meal });
+    if (query.exclude && query.exclude.length > 0) params.set('exclude', query.exclude.join(','));
+    if (query.requestId) params.set('requestId', query.requestId);
+    if (query.replacing != null) params.set('replacing', String(query.replacing));
+    return call(() => fetchJson<SuggestionList>(`${API_BASE}${week(weekStart)}/suggestions?${params}`, { signal }), signal);
+  },
 };
+
+export interface SuggestionQuery {
+  day: Day;
+  meal: Meal;
+  /** recipes of the open draft, at most 21 */
+  exclude?: number[];
+  /** the open draft's generation: its constraints apply (FR-040) */
+  requestId?: string | null;
+  /** the dish being replaced (FR-041) */
+  replacing?: number | null;
+}
 
 /** A random v4 UUID for `GenerateRequest.requestId`. */
 export function newRequestId(): string {

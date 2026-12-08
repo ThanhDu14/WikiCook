@@ -111,6 +111,7 @@ public final class RecipeFixtures {
         private long cuisine = cuisineId;
         private long category = categoryId;
         private double rating;
+        private int reviews;
         private final List<Long> ingredientIds = new ArrayList<>();
 
         private Builder(String title) {
@@ -156,6 +157,11 @@ public final class RecipeFixtures {
             return this;
         }
 
+        public Builder reviews(int count) {
+            reviews = count;
+            return this;
+        }
+
         public Builder ingredients(long... ids) {
             for (long id : ids) {
                 ingredientIds.add(id);
@@ -167,12 +173,12 @@ public final class RecipeFixtures {
             long id = jdbc.queryForObject("""
                     INSERT INTO recipes (title, cuisine_id, category_id, difficulty, servings, prep_time_minutes,
                                          cook_time_minutes, status, published_at, for_breakfast, for_lunch, for_dinner,
-                                         is_snack, rating_avg)
+                                         is_snack, rating_avg, review_count)
                     VALUES (?, ?, ?, 'EASY', 2, ?, ?, ?, CASE WHEN ? IN ('PUBLISHED', 'ARCHIVED') THEN now() END,
-                            ?, ?, ?, ?, ?)
+                            ?, ?, ?, ?, ?, ?)
                     RETURNING id
                     """, Long.class, title, cuisine, category, prepMinutes, cookMinutes, status, status, breakfast,
-                    lunch, dinner, snack, rating);
+                    lunch, dinner, snack, rating, reviews);
             for (int i = 0; i < ingredientIds.size(); i++) {
                 jdbc.update("""
                         INSERT INTO recipe_ingredients (recipe_id, ingredient_id, unit_id, quantity, position)

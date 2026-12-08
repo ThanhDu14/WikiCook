@@ -60,7 +60,7 @@ async function toProblem(response: Response): Promise<ProblemDetail> {
 
 const AUTH_PREFIX = `${API_BASE}/auth/`;
 /** The only `/auth/*` routes that need the bearer: every other one is public and ignores or rejects it (R10, R12). */
-const BEARER_AUTH_ROUTES = new Set([`${API_BASE}/auth/me`, `${API_BASE}/auth/role-notice/ack`, `${API_BASE}/auth/reauthenticate`]);
+const BEARER_AUTH_ROUTES = new Set([`${API_BASE}/auth/me`, `${API_BASE}/auth/role-notice/ack`, `${API_BASE}/auth/reauthenticate`, `${API_BASE}/auth/reauth/email-link`]);
 const REFRESH_URL = `${API_BASE}/auth/refresh`;
 const LOGIN_URL = `${API_BASE}/auth/login`;
 const RESTRICTED_CODES = new Set(['ACCOUNT_SUSPENDED', 'ACCOUNT_BANNED']);

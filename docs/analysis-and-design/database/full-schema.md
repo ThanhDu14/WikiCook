@@ -723,6 +723,7 @@ Index HNSW `(embedding vector_cosine_ops)`. Truy vấn luôn `JOIN recipes ... W
 | `week_start` | `DATE` | NULL | | 031 |
 | `requested_slots`, `removed_picks` | `SMALLINT` | NULL | | 031 FR-032 |
 | `constraints` | `JSONB` | NULL | | Ràng buộc đã dùng (031) |
+| `request_id` | `UUID` | NULL | | `requestId` client gửi khi tạo thực đơn (031, `V305`); "Gợi ý cho bạn" tìm lại ràng buộc của bản nháp đang mở theo nó (031 FR-040) |
 | `reason` | `VARCHAR(100)` | NULL | | Nhóm lý do lỗi |
 
 Ràng buộc: `CHECK (feature <> 'MEAL_PLANNER' OR (user_id IS NOT NULL AND week_start IS NOT NULL))`, `CHECK (feature <> 'NUTRITION' OR recipe_id IS NOT NULL)`.
@@ -731,6 +732,7 @@ Index và cách dùng:
 - `(user_id, created_at DESC) WHERE counted` – đếm 5 lượt trong 60 phút.
 - `(feature, created_at) WHERE called_llm` – hạn mức theo ngày: `COUNT(*) WHERE feature = ? AND called_llm AND created_at >= đầu ngày (giờ Việt Nam)`. Kiểm tra và ghi trong cùng transaction có `pg_advisory_xact_lock` theo `feature` để hai request đồng thời không vượt trần.
 - `(recipe_id, created_at DESC)` – lịch sử ước tính cho admin (090 FR-023).
+- `(user_id, request_id) WHERE request_id IS NOT NULL` – tìm ràng buộc của lượt tạo theo `requestId` (031 FR-040).
 - Xóa dòng `NUTRITION` cũ hơn 30 ngày (090 NFR-009), dòng `MEAL_PLANNER` cũ hơn 90 ngày.
 
 ### 4.8. Shopping list (040 – D)

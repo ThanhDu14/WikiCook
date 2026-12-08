@@ -3,6 +3,7 @@ package com.wikicook.mealplan.service;
 import com.wikicook.mealplan.api.BatchSaveResult;
 import com.wikicook.mealplan.api.DraftItem;
 import com.wikicook.mealplan.api.MealPlanWriteFacade;
+import com.wikicook.mealplan.api.PlannedItem;
 import com.wikicook.mealplan.domain.Meal;
 import com.wikicook.mealplan.domain.MealPlan;
 import com.wikicook.mealplan.domain.MealPlanItem;
@@ -18,6 +19,7 @@ import java.time.DayOfWeek;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -71,6 +73,17 @@ public class MealPlanWriteService implements MealPlanWriteFacade {
     public Set<Long> plannedRecipeIds(long userId, LocalDate weekStart) {
         return weekItems(userId, weekStart).stream().map(MealPlanItem::getRecipeId).filter(Objects::nonNull)
                 .collect(Collectors.toCollection(TreeSet::new));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<PlannedItem> plannedItems(long userId, LocalDate weekStart) {
+        return weekItems(userId, weekStart).stream()
+                .filter(item -> item.getRecipeId() != null)
+                .sorted(Comparator.comparing(MealPlanItem::getDay).thenComparing(MealPlanItem::getMeal)
+                        .thenComparingInt(MealPlanItem::getPosition))
+                .map(item -> new PlannedItem(item.getDay(), item.getMeal(), item.getRecipeId()))
+                .toList();
     }
 
     /**

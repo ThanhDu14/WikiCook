@@ -7,6 +7,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
+import java.util.UUID;
 import java.util.Optional;
 import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -23,7 +24,13 @@ public class AiRequestRepository {
 
     /** @return the new row's id */
     public long insert(AiRequest request) {
+        return insert(request, null);
+    }
+
+    /** @param requestId the client's id of the generation (031), or {@code null} */
+    public long insert(AiRequest request, UUID requestId) {
         MapSqlParameterSource params = new MapSqlParameterSource()
+                .addValue("requestId", requestId)
                 .addValue("feature", request.feature().name())
                 .addValue("userId", request.userId(), Types.BIGINT)
                 .addValue("recipeId", request.recipeId(), Types.BIGINT)
@@ -40,11 +47,24 @@ public class AiRequestRepository {
                 .addValue("createdAt", request.createdAt().atOffset(ZoneOffset.UTC), Types.TIMESTAMP_WITH_TIMEZONE);
         return jdbc.queryForObject("""
                 INSERT INTO ai_requests (feature, user_id, recipe_id, actor_id, trigger, outcome, called_llm, counted,
-                                         week_start, requested_slots, removed_picks, constraints, reason, created_at)
+                                         week_start, requested_slots, removed_picks, constraints, reason, created_at,
+                                         request_id)
                 VALUES (:feature, :userId, :recipeId, :actorId, :trigger, :outcome, :calledLlm, :counted,
-                        :weekStart, :requestedSlots, :removedPicks, CAST(:constraints AS jsonb), :reason, :createdAt)
+                        :weekStart, :requestedSlots, :removedPicks, CAST(:constraints AS jsonb), :reason, :createdAt,
+                        :requestId)
                 RETURNING id
                 """, params, Long.class);
+    }
+
+    /** JSON constraints of the user's latest meal planner row with {@code requestId}, if any. */
+    public Optional<String> mealPlannerConstraints(long userId, UUID requestId) {
+        return jdbc.queryForList("""
+                SELECT constraints::text FROM ai_requests
+                 WHERE feature = 'MEAL_PLANNER' AND user_id = :userId AND request_id = :requestId
+                   AND constraints IS NOT NULL
+                 ORDER BY id DESC LIMIT 1
+                """, new MapSqlParameterSource("userId", userId).addValue("requestId", requestId), String.class)
+                .stream().findFirst();
     }
 
     /** Sets the final outcome; {@code counted} follows from feature and outcome, as the schema CHECK demands. */

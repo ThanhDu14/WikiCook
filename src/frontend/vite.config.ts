@@ -28,7 +28,7 @@ export default defineConfig(({ mode }) => {
       setupFiles: ['./src/test/setup.ts'],
       css: false,
       // Playwright specs run with `npm run e2e`
-      exclude: ['e2e/**', 'node_modules/**'],
+      exclude: ['e2e/**', 'e2e-stack/**', 'node_modules/**'],
     },
   };
 });

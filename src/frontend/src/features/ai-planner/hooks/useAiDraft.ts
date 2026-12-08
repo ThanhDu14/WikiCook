@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import type { Day, DraftChange, DraftItem, Meal, PickerResult } from '@/features/meal-planner/types';
-import type { ConfirmRequest, DraftResponse, DraftResponseItem, GenerateRequest, SlotKey } from '../types';
+import type { AlternativeOption, ConfirmRequest, DraftResponse, DraftResponseItem, GenerateRequest, ItemSource, SlotKey } from '../types';
 
 /** A draft as edited so far, and the request it came from ("Tạo lại", servings of a picked dish). */
 interface StoredDraft {
@@ -105,33 +105,62 @@ function remove(draft: DraftResponse, at: SlotKey): DraftResponse {
   };
 }
 
-/** Puts a dish of the picker at `at` (replacing its dish or filling its "Chọn món"), with the draft's servings (FR-040). */
-function place(stored: StoredDraft, at: SlotKey, recipe: PickerResult): DraftResponse {
-  const { draft } = stored;
-  const dish: DraftResponseItem = {
+/** The swaps sent with the draft for `slot` (FR-039); as sent, not ranked again after a change. */
+export function alternativesFor(draft: DraftResponse, slot: SlotKey): AlternativeOption[] {
+  return draft.alternatives?.find((a) => sameMeal(a, slot))?.options ?? [];
+}
+
+/** The draft's servings for `at`: those of the generation, else those of the dish there (FR-040). */
+function servingsAt(stored: StoredDraft, at: SlotKey): number | null {
+  if (stored.request) return stored.request.constraints.servings;
+  return stored.draft.items.find((i) => sameMeal(i, at))?.servings ?? null;
+}
+
+/** Puts `dish` at its meal, replacing the dish there or filling its "Chọn món". */
+function put(draft: DraftResponse, dish: DraftResponseItem): DraftResponse {
+  const index = draft.items.findIndex((item) => sameMeal(item, dish));
+  return {
+    ...draft,
+    items: index >= 0 ? draft.items.map((item, i) => (i === index ? dish : item)) : [...draft.items, dish],
+    chooseSlots: draft.chooseSlots.filter((slot) => !sameMeal(slot, dish)),
+  };
+}
+
+/** A dish of the picker at `at`: `MANUAL`, or `AI` when it came from "Gợi ý cho bạn" (FR-038). */
+function place(stored: StoredDraft, at: SlotKey, recipe: PickerResult, source: ItemSource): DraftResponse {
+  return put(stored.draft, {
     day: at.day,
     meal: at.meal,
     recipeId: recipe.recipeId,
     recipeName: recipe.title,
     coverImageUrl: recipe.coverImageUrl ?? null,
     totalTimeMinutes: recipe.totalTimeMinutes ?? null,
-    servings: stored.request ? stored.request.constraints.servings : (draft.items.find((i) => sameMeal(i, at))?.servings ?? null),
-    source: 'MANUAL',
-  };
-  const index = draft.items.findIndex((item) => sameMeal(item, at));
-  return {
-    ...draft,
-    items: index >= 0 ? draft.items.map((item, i) => (i === index ? dish : item)) : [...draft.items, dish],
-    chooseSlots: draft.chooseSlots.filter((slot) => !sameMeal(slot, at)),
-  };
+    servings: servingsAt(stored, at),
+    source,
+  });
+}
+
+/** One of the draft's alternatives at `at`, labelled like the draft: AI, or Auto for a backup draft (FR-039). */
+function swap(stored: StoredDraft, at: SlotKey, option: AlternativeOption): DraftResponse {
+  return put(stored.draft, {
+    day: at.day,
+    meal: at.meal,
+    recipeId: option.recipeId,
+    recipeName: option.recipeName,
+    coverImageUrl: option.coverImageUrl ?? null,
+    totalTimeMinutes: option.totalTimeMinutes ?? null,
+    servings: servingsAt(stored, at),
+    source: stored.draft.mode,
+    dietType: option.dietType,
+  });
 }
 
 const NONE: DraftItem[] = [];
 
 /**
  * The draft of `weekStart` (T044, T053): `setDraft` after a generation (a new one replaces the old, US2-5), `change`
- * for a move or removal from the calendar, `place` for a dish chosen in the picker, `clear` for "Bỏ nháp". Nothing
- * here calls the server (FR-017).
+ * for a move or removal from the calendar, `place` for a dish chosen in the picker, `swap` for one of the draft's
+ * alternatives, `clear` for "Bỏ nháp". Nothing here calls the server (FR-017, SC-010).
  */
 export function useAiDraft(weekStart: string) {
   const stored = useSyncExternalStore(subscribeAiDrafts, () => drafts.get(weekStart) ?? null);
@@ -165,7 +194,11 @@ export function useAiDraft(weekStart: string) {
     },
     [update],
   );
-  const placeDish = useCallback((key: string, recipe: PickerResult) => update((s) => place(s, draftSlot(key), recipe)), [update]);
+  const placeDish = useCallback(
+    (key: string, recipe: PickerResult, source: ItemSource = 'MANUAL') => update((s) => place(s, draftSlot(key), recipe, source)),
+    [update],
+  );
+  const swapDish = useCallback((key: string, option: AlternativeOption) => update((s) => swap(s, draftSlot(key), option)), [update]);
 
-  return { draft, request: stored?.request ?? null, draftItems, setDraft, clear, change, place: placeDish };
+  return { draft, request: stored?.request ?? null, draftItems, setDraft, clear, change, place: placeDish, swap: swapDish };
 }

@@ -101,6 +101,7 @@ describe('AiGenerateDialog (T033)', () => {
         await new Promise((resolve) => setTimeout(resolve, 5_000));
         return HttpResponse.json(draftResponse());
       }),
+      http.delete('/api/v1/ai-planner/generations/:requestId', () => new HttpResponse(null, { status: 204 })),
     );
     const { onDraft } = renderDialog();
     await userEvent.click(createButton());
