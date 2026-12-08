@@ -17,7 +17,18 @@ Jira: [SCRUM-96](https://wikicook.atlassian.net/browse/SCRUM-96). It covers the 
 ## 1. Build under test and environment
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Lê Quốc Hưng (LqHung06, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
-The build is a local merge that was not pushed. Both merges applied cleanly, with no conflicts.
+**Re-run on main (08/12/2026, this revision).** #123 and #129 are both merged, so the strengthened smoke ran against `origin/main` directly.
+
+| Part | Ref | SHA |
+| --- | --- | --- |
+| **Build under test** | `origin/main` (contains #123 admin moderation and #129 backend 060) | **`d580fbb`** |
+| Smoke script | `tools/smoke/admin_moderation_smoke.py` on this branch | `3f53ee9` |
+
+- **Backend:** `src/backend/docker-compose.yml` from a clean worktree of `d580fbb`, own project name and free ports (`docker compose -p wikicook-main1208 -f docker-compose.yml -f ports.yml up -d --build db mailpit app`; `ports.yml` maps app `18080`, Mailpit `18025`/`11025`, db `15432`). Flyway applied 25 migrations up to `V503` on the empty database. `WIKICOOK_AI_MODE=mock`.
+- **Command:** `SMOKE_BASE=http://localhost:18080 SMOKE_MAIL=http://localhost:18025 SMOKE_ADMIN_EMAIL=… SMOKE_ADMIN_PASSWORD=… python -X utf8 tools/smoke/admin_moderation_smoke.py out.json`. Offline regression checks: `python tools/smoke/admin_moderation_smoke.py --self-test` prints `self-test OK`.
+- The Admin UI (Section 3) was not re-run on main; its results are from the first run below.
+
+**First run (04/12/2026).** The build was a local merge that was not pushed. Both merges applied cleanly, with no conflicts.
 
 | Part | Ref | SHA |
 | --- | --- | --- |
@@ -31,14 +42,14 @@ The build is a local merge that was not pushed. Both merges applied cleanly, wit
 - **Backend:** `src/backend/docker-compose.yml` with its own project name (`docker compose -p wikicook-s96 up -d --build db mailpit app`), so the database and media volume start empty. Flyway applied 23 migrations up to `V503 - admin` on the empty database without errors. `WIKICOOK_AI_MODE=mock`.
 - **Accounts:** the bootstrap Administrator from `WIKICOOK_BOOTSTRAP_ADMIN_*`. Each run registers three new users (`mod`, `author`, `reporter`) and verifies them through Mailpit. The Administrator then promotes `mod` to MODERATOR with `PATCH /api/v1/admin/users/{id}/role`.
 - **Frontend:** `vite` dev server on port 5196 with the default proxy to `localhost:8080`. The admin UI ran in Microsoft Edge (Playwright, channel `msedge`) at 1366×900.
-- **Re-run:** [`tools/smoke/admin_moderation_smoke.py`](../../tools/smoke/admin_moderation_smoke.py) runs every API check in Section 2 against a running stack. It uses the Python standard library only and writes a JSON result file.
+- **Re-run:** [`tools/smoke/admin_moderation_smoke.py`](../../tools/smoke/admin_moderation_smoke.py) runs every API check in Section 2 against a running stack. It uses the Python standard library only and writes a JSON result file. Since `3f53ee9` it checks a required set of 39 case IDs, records any case that did not run as `BLOCKED`, keeps partial JSON when setup or a request raises, and exits with code 1 when any case is not `PASS`.
 
 ---
 
 ## 2. API and RBAC checklist
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Lê Quốc Hưng (LqHung06, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
-Result: **38 / 39 PASS** on run `a4c3ce` (build `bd85201`). The only failure is F04, issue I-01 in Section 4. T01, T02 and R16 run only on an empty database (first run, `7395ad`) and all three passed.
+Result: **41 / 42 PASS, exit code 1** on run `72a9ec` (build `d580fbb`, script `3f53ee9`, empty database, so T01, T02 and R16 ran too). The 39 required cases are 38 PASS and 1 FAIL; no case was `BLOCKED`. The only failure is F04, issue I-01 in Section 4, which still reproduces on main. The first run on `bd85201` gave 38 / 39 with the same F04 failure (run `a4c3ce`; T01, T02 and R16 on run `7395ad`).
 
 ### 2.1. RBAC
 
@@ -54,25 +65,25 @@ Result: **38 / 39 PASS** on run `a4c3ce` (build `bd85201`). The only failure is 
 | R13 | Moderator opens featured recipes (Administrator only) | 403 | PASS |
 | R14 | Moderator opens audit logs | 403 | PASS |
 | R15 | Administrator opens audit logs | 200 | PASS |
-| R16 | Moderator creates a category | 403 | PASS (run `7395ad`) |
+| R16 | Moderator creates a category | 403 | PASS |
 
 ### 2.2. Recipe flow 060 → 100
 
 | ID | Check | Expected | Result |
 | --- | --- | --- | --- |
-| T01 | Administrator creates a category with the AD08 API on the empty database | 201 | PASS (run `7395ad`) |
-| T02 | The 060 editor options list the new category | category present | PASS (run `7395ad`) |
-| F01 | Author creates three drafts, uploads covers, saves and submits them with 060 | each `PENDING` | PASS |
+| T01 | Administrator creates a category with the AD08 API on the empty database | 201 | PASS |
+| T02 | The 060 editor options list the new category | category present | PASS |
+| F01 | Author creates three drafts, uploads covers, saves and submits them with 060 | My Recipes shows each of the three IDs as `PENDING` | PASS |
 | F02 | The moderation queue (AD02) lists the three submissions | all three present | PASS |
-| F03 | Moderator opens a submission (AD03) | 200 with steps, ingredients and cover | PASS |
-| F04 | The cover URL returned by AD03 loads | 200 | **FAIL: 401** (I-01) |
+| F03 | Moderator opens a submission (AD03) | 200, same recipe ID, 2 steps, 1 ingredient, `coverImageUrl` present | PASS |
+| F04 | The cover URL returned by AD03 loads | 200 with an image body (PNG/JPEG/WebP/GIF signature); FAIL if AD03 has no cover | **FAIL: 401** (I-01) |
 | F05 | Public `GET /recipes/{id}` while `PENDING` | 404 | PASS |
 | F06 | Moderator approves | 200, `PUBLISHED` | PASS |
 | F07 | Second approve with the old `expectedVersion` | 409 `concurrent-moderation-conflict` | PASS |
 | F08 | Public `GET /recipes/{id}` after approval | 200 | PASS |
 | F09 | Search (020) finds the approved recipe by title | recipe in results | PASS |
 | F10 | Author's My Recipes (060) shows `PUBLISHED` | `PUBLISHED` | PASS |
-| F11–F12 | Moderator rejects with `LOW_QUALITY`; My Recipes shows `REJECTED` | 200, `REJECTED` | PASS |
+| F11–F12 | Moderator rejects with `LOW_QUALITY`; My Recipes shows `REJECTED` and the reason | 200; `REJECTED` and `lastMessage` contains the note (`[Chất lượng thấp] Ảnh chưa rõ món`) | PASS |
 | F13–F14 | Moderator requests revision; the author's draft is `REVISION_REQUESTED` | 200, `REVISION_REQUESTED` | PASS |
 | F15–F16 | Author resubmits (060 FR-023); the recipe is back in the queue | 200, in queue | PASS |
 | F17 | Administrator pins the approved recipe on the homepage (AD09) | 200 | PASS |
@@ -85,16 +96,36 @@ Result: **38 / 39 PASS** on run `a4c3ce` (build `bd85201`). The only failure is 
 | P01 | Member reports a published recipe (070 endpoint) | 201 | PASS |
 | P02 | The report queue (AD05) shows it | present | PASS |
 | P03 | Moderator opens the report (AD06) | 200 | PASS |
-| P04 | Moderator dismisses it | 200, `DISMISSED` | PASS |
+| P04 | Moderator dismisses it, then re-reads the report (AD06) | 200, status `DISMISSED` | PASS |
 | I01 | An ingredient typed in the 060 wizard as a proposed name appears in AD11 | present | PASS |
 | I02 | Moderator approves it as `PLANT` | 200 | PASS |
+
+### 2.4. Evidence (run `72a9ec`, redacted)
+
+Excerpt of the JSON written by the script for the strengthened checks. The full file holds the other 36 rows in the same shape. It contains no tokens, passwords or real email addresses; the users are the per-run `@smoke.local` fixtures.
+
+```json
+{
+ "run": "72a9ec",
+ "results": [
+  ["F01", "PASS", "['PENDING', 'PENDING', 'PENDING'] | ids 1,2,3"],
+  ["F03", "PASS", "(200, 1, 2, 1, True)"],
+  ["F04", "FAIL", "(401, False) | /api/v1/media/recipes/1bb2acf8-5db7-4f57-bceb-2ea74b2da6e7.png {'type': 'about:blank', 'title': 'Unauthorized', 'status': 401, ...}"],
+  ["F12", "PASS", "('REJECTED', True) | \"[Chất lượng thấp] Ảnh chưa rõ món\""],
+  ["P04", "PASS", "(200, 'DISMISSED') | {'reportId': 1, 'targetType': 'RECIPE', 'targetId': 1, 'reportStatus': 'DISMISSED', ...}"],
+  ["I02", "PASS", "200 | {'id': 1, 'taxonomyKind': 'INGREDIENT', 'name': 'rau smoke 72a9ec', 'subKind': 'PLANT', ...}"]
+ ]
+}
+```
+
+Console summary: `41 / 42 PASS`, process exit code `1`. For the same storage key, `GET /api/v1/media/1bb2acf8-….png` returned 200 with a 176-byte PNG, and `GET /api/v1/media/recipes/1bb2acf8-….png` returned 401.
 
 ---
 
 ## 3. Admin UI checklist
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Lê Quốc Hưng (LqHung06, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
-Each role signed in through `/login` and opened each page. For every page the run recorded the final URL, API responses with status 400 or higher, and images that failed to load.
+This section is from the first run (04/12/2026, build `bd85201`); it was not repeated on `d580fbb`. Each role signed in through `/login` and opened each page. For every page the run recorded the final URL, API responses with status 400 or higher, and images that failed to load.
 
 | Role | Page | Final URL | API ≥ 400 | Broken images | Result |
 | --- | --- | --- | --- | --- | --- |
@@ -124,7 +155,7 @@ UI actions on AD03, checked afterwards in the database and the public API:
 
 | ID | Severity | Issue | Evidence | Owner and fix |
 | --- | --- | --- | --- | --- |
-| I-01 | High (seen in every demo) | AD02, AD03 and AD06 show every uploaded recipe cover and step photo as broken. 100 builds `'/api/v1/media/recipes/' + storage_key`, but 060 serves uploads at `/api/v1/media/{storageKey}`. The unknown path falls through to the security filter, which returns 401. | `AdminRecipeModerationRepository.java` lines 55, 125 and 199; `AdminReportQueryRepository.java` line 176. `GET /api/v1/media/<key>` returns 200 and `GET /api/v1/media/recipes/<key>` returns 401 for the same key. `AdminFeaturedRecipeRepository.java` line 40 already uses the right prefix. | Chung, PR #123: change the four prefixes to `/api/v1/media/`, and add an IT that loads the returned `coverImageUrl`. |
+| I-01 | High (seen in every demo) | AD02, AD03 and AD06 show every uploaded recipe cover and step photo as broken. 100 builds `'/api/v1/media/recipes/' + storage_key`, but 060 serves uploads at `/api/v1/media/{storageKey}`. The unknown path falls through to the security filter, which returns 401. | `AdminRecipeModerationRepository.java` lines 55, 125 and 199; `AdminReportQueryRepository.java` line 176. `GET /api/v1/media/<key>` returns 200 and `GET /api/v1/media/recipes/<key>` returns 401 for the same key. `AdminFeaturedRecipeRepository.java` line 40 already uses the right prefix. | Chung, PR #123: change the four prefixes to `/api/v1/media/`, and add an IT that loads the returned `coverImageUrl`. **Open:** still reproduces on main `d580fbb` (08/12, F04 of run `72a9ec`; the four prefixes are unchanged). Jira Bug: TBD (to be filed by Duy). |
 | I-02 | Medium (demo setup) | On an empty Compose database, `categories` and `ingredients` are empty. The 060 wizard requires a category, so no member can submit a recipe until the scraped catalogue is imported or an Administrator creates a category in AD08. | Counts after `V503`: cuisines 6, categories 0, units 7, ingredients 0, tags 20. | Demo script (SCRUM-111): run `tools/angingon-scraper/import.sh` or create the categories in AD08 before the demo. |
 | I-03 | Medium | 040 still uses `SeedRecipeDetailAdapter` on main, so "Thêm vào danh sách đi chợ" serves mock data for recipes created in 060. | Startup log: `SeedRecipeDetailAdapter is active: serving mock recipe data`. | Dự: `JdbcRecipeImportAdapter` from #119, with the `status = 'PUBLISHED'` filter that Chung and Hiển asked for. |
 | I-04 | Medium (merge conflict) | #129 and #119 both add `RecipeDetailController`, `RecipeDetailDto` and `RecipeDetailService` for `GET /api/v1/recipes/{id}`. | The response of #129 on this build has the same keys and nested shapes as `features/recipe-detail/types.ts` in #119 (`id/slug/name` lookups, `ingredientGroups[].items[]`, `steps[].imageUrls`, `isOwner`). | Dự: keep #129's backend and only the frontend page from #119. In `types.ts`, change `PENDING_REVIEW` to `PENDING` (the 060 contract and `V202` use `PENDING`). |
