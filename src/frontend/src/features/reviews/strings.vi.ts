@@ -11,6 +11,7 @@ export const strings = {
     fallbackTitle: 'Công thức',
     crumbsLabel: 'Vị trí',
     explore: 'Khám phá',
+    startCooking: 'Bắt đầu nấu',
   },
 
   section: {

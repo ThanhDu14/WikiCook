@@ -24,6 +24,9 @@ export function RecipeReviewsPage() {
       <div>
         <p className="wk-eyebrow">{strings.page.eyebrow}</p>
         <h1 className="wk-h1">{title ?? strings.page.fallbackTitle}</h1>
+        <Link to={`/cooking/${recipeId}`} className="wk-btn wk-btn--primary" style={{ marginTop: 12 }}>
+          {strings.page.startCooking}
+        </Link>
       </div>
       <ReviewSection key={recipeId} recipeId={recipeId} recipeTitle={title} />
     </div>

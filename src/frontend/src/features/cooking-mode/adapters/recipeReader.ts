@@ -1,6 +1,6 @@
 import type { RecipeSnapshot } from '../domain/sessionModel';
-import { realPostgresRecipes } from './realRecipesSeed';
-import { mockPhoBoSnapshot } from '../__tests__/fixtures/recipeFixtures';
+import { api, ApiError } from '@/shared/api/client';
+import { mapToRecipeSnapshot, type RawIngredientInput } from './recipeSnapshotMapper';
 
 export type RecipeReadResult =
   | { kind: 'READY'; snapshot: RecipeSnapshot }
@@ -11,56 +11,74 @@ export interface CookingRecipeReader {
   loadPublished(recipeId: string, signal?: AbortSignal): Promise<RecipeReadResult>;
 }
 
-/**
- * In-memory Mock Recipe Reader for isolated frontend development and unit testing.
- */
-export class MockRecipeReader implements CookingRecipeReader {
-  private recipes: Map<string, RecipeSnapshot> = new Map();
-  private simulatedErrors: Map<string, 'UNAVAILABLE' | 'NETWORK_ERROR' | 'INVALID_DATA'> = new Map();
+/** The fields of 060's RecipeDetailDto (GET /api/v1/recipes/{id}) that Cooking Mode needs. */
+export interface RecipeDetailWire {
+  id: number;
+  status: string;
+  title: string;
+  servings: number | null;
+  ingredientGroups: {
+    name: string | null;
+    items: {
+      ingredientId: number;
+      name: string;
+      quantity: number | null;
+      unit: { code: string; name: string } | null;
+      amountText: string | null;
+      note: string | null;
+      optional: boolean;
+    }[];
+  }[];
+  steps: { position: number; content: string; timerSeconds: number | null; imageUrls: string[] }[];
+}
 
-  registerRecipe(snapshot: RecipeSnapshot): void {
-    this.recipes.set(snapshot.recipeId, snapshot);
-    this.simulatedErrors.delete(snapshot.recipeId);
-  }
+export function detailToSnapshot(d: RecipeDetailWire): RecipeSnapshot {
+  const ingredients: RawIngredientInput[] = d.ingredientGroups.flatMap((g) =>
+    g.items.map((it) => ({
+      id: String(it.ingredientId),
+      name: it.name,
+      quantity: it.quantity,
+      amountText: it.amountText,
+      unitName: it.unit?.name ?? '',
+      note: it.note,
+      groupName: g.name,
+      isOptional: it.optional,
+    })),
+  );
+  // The same ingredient can sit in two groups, so row ids come from the flat position, not the ingredient id.
+  return mapToRecipeSnapshot({
+    id: String(d.id),
+    status: d.status,
+    title: d.title,
+    servings: d.servings,
+    ingredients: ingredients.map((ing, i) => ({ ...ing, rowId: `ing-${i + 1}` })),
+    steps: d.steps.map((s) => ({
+      position: s.position,
+      content: s.content,
+      timerSeconds: s.timerSeconds,
+      images: s.imageUrls.map((url, i) => ({ url, position: i + 1 })),
+    })),
+  });
+}
 
-  simulateError(recipeId: string, error: 'UNAVAILABLE' | 'NETWORK_ERROR' | 'INVALID_DATA'): void {
-    this.simulatedErrors.set(recipeId, error);
-  }
-
-  async loadPublished(recipeId: string, signal?: AbortSignal): Promise<RecipeReadResult> {
-    if (signal?.aborted) {
+export class ApiRecipeReader implements CookingRecipeReader {
+  async loadPublished(recipeId: string): Promise<RecipeReadResult> {
+    if (!/^\d+$/.test(recipeId)) return { kind: 'UNAVAILABLE' };
+    let detail: RecipeDetailWire;
+    try {
+      detail = await api.get<RecipeDetailWire>(`/recipes/${recipeId}`);
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 404) return { kind: 'UNAVAILABLE' };
       return { kind: 'NETWORK_ERROR', retryable: true };
     }
-
-    const err = this.simulatedErrors.get(recipeId);
-    if (err === 'UNAVAILABLE') {
-      return { kind: 'UNAVAILABLE' };
-    }
-    if (err === 'NETWORK_ERROR') {
-      return { kind: 'NETWORK_ERROR', retryable: true };
-    }
-    if (err === 'INVALID_DATA') {
+    // The owner can read their own draft through the same endpoint; Cooking Mode only opens published recipes.
+    if (detail.status !== 'PUBLISHED') return { kind: 'UNAVAILABLE' };
+    try {
+      return { kind: 'READY', snapshot: detailToSnapshot(detail) };
+    } catch {
       return { kind: 'INVALID_DATA', retryable: false };
     }
-
-    const snapshot = this.recipes.get(recipeId);
-    if (!snapshot || snapshot.statusAtLoad !== 'PUBLISHED') {
-      return { kind: 'UNAVAILABLE' };
-    }
-
-    return { kind: 'READY', snapshot };
   }
 }
 
-export const defaultRecipeReader = new MockRecipeReader();
-// Register real recipes from Docker PostgreSQL
-realPostgresRecipes.forEach((recipe) => {
-  defaultRecipeReader.registerRecipe(recipe);
-});
-defaultRecipeReader.registerRecipe(mockPhoBoSnapshot);
-// Register alias '101' as well for convenience
-defaultRecipeReader.registerRecipe({
-  ...mockPhoBoSnapshot,
-  recipeId: '101',
-});
-
+export const defaultRecipeReader: CookingRecipeReader = new ApiRecipeReader();
