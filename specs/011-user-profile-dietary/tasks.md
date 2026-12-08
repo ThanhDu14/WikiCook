@@ -190,7 +190,7 @@ ghi mã acceptance scenario (`US1-3`…) hoặc edge case (`Edge: …`) mà nó 
 
 **Independent Test**: Đăng nhập hai trình duyệt, đổi mật khẩu ở một bên, bên kia bị đăng xuất; tài khoản chỉ Google thấy "Đặt mật khẩu". Quickstart Q18–Q20.
 
-**Cần 010**: 010 đã vào `main` nhưng còn thiếu `AccountGuard`, `SessionControl`, `PasswordService`, `PasswordCheckLimiter` (010 T158, T158a, T168, T168a); làm chúng trước trong cùng nhánh (T072a). Frontend làm trước trên `msw`. Phần Google của US3-6 làm với WireMock qua 010 T144, T149a; chỉ tính là chạy được với Google thật sau 010 T149b (🕓 #20).
+**Cần 010**: 010 đã vào `main` nhưng còn thiếu `AccountGuard`, `SessionControl`, `PasswordService`, `PasswordCheckLimiter` (010 T158, T158a, T168, T168a); làm chúng trước trong cùng nhánh (T072a). Frontend làm trước trên `msw`. Phần xác thực lại của tài khoản chỉ Google (US3-6, US4-1) **đổi ngày 2026-12-03** sang link email (010 T190–T196; 011 T141–T148) vì Google thật không trả `auth_time` (010 T149b); bản WireMock (010 T144, T149a) được giữ nhưng giao diện không còn dùng (🕓 #20, chờ Duy duyệt).
 
 - [x] T072a [US3] ⛓ A (Sprint 05, SCRUM-100; làm đầu tiên, commit riêng) Điều kiện của US3, US4 còn thiếu ở 010, theo đúng task của 010: T158 và T158a (test), T168 (`AccountGuard`, `SessionControl`, `PasswordService`, `PasswordServiceImpl`), T168a (`PasswordCheckLimiter`, `POST /auth/reauthenticate` đếm sai và trả 429). Kèm hai điểm nối của 011: T116 (adapter `ProfileAuditPort` → `AuditWriter`, hiện `noAudit()` không ghi gì nên `PASSWORD_CHANGED`, `PASSWORD_SET`, `ACCOUNT_DELETED` sẽ mất) và phần `POST /api/v1/account-closure` của T118 (đưa vào `BEARER_IGNORED` ở src/backend/wikicook-app/src/main/java/com/wikicook/auth/security/PublicRoutes.java vì dùng `closureToken`, không dùng bearer; `RouteProtectionIT` xanh). Tick các task này ở tasks.md của 010 và 011 chỉ khi test của chúng chạy xanh
 
@@ -314,6 +314,19 @@ ghi mã acceptance scenario (`US1-3`…) hoặc edge case (`Edge: …`) mà nó 
 - [ ] T130a ⛓ B, E Bàn giao US4-4, US4-6, FR-033, FR-035, FR-036: 060 và trang công thức hiện "Người dùng đã xóa", không tên, ảnh, link, kèm test; 070: `V501` đã có nên T088 chạy với bảng thật ngay trong SCRUM-100 (stand-in T098 hoặc bean của 070); 080 (SCRUM-99, cũng do Hiển làm trong Sprint 05) khai báo `CASCADE` ở `V502`, rồi mới thêm `collections` vào T086, T091. Khi xong chạy lại T091, Q22 đủ mọi mục. SC-006, SC-008 chỉ đóng ở bước này
 - [ ] T130b ⛓ B, C 🕓 #18 Điền `kind` và `ingredient_allergens` cho khoảng 2.900 nguyên liệu qua tools/angingon-scraper/mappings/ingredients.csv, moderator duyệt; chạy lại T103 trên dữ liệu đã duyệt. Trước đó không tuyên bố lọc dị ứng an toàn trên dữ liệu cào (FR-010a, SC-002)
 
+### 8e. Sprint 05 (SCRUM-100, sau 010 T149b): tài khoản chỉ Google xác thực lại bằng link email
+
+*Spec 011 FR-029, FR-031, US3-6, US4-1 đổi ngày 2026-12-03, **Duy đã duyệt 2026-12-05**. Test viết trước, phải FAIL trước code. Server của 011 không đổi (vẫn `ReauthService.requireRecent`); chỉ đổi test và giao diện. Cần 010 T190–T196.*
+
+- [x] T141 [P] [US3] ⛓ A (làm ở `ReauthEmailLinkIT.linkOpensTheFirstPassword`, vì cần `RecordingMailSender` và không thêm Spring context; `PasswordChangeIT` không đổi) Mở rộng `PasswordChangeIT` – US3-6 mới: tài khoản chỉ Google chưa xác thực lại → 403 `REAUTH_REQUIRED`; sau khi xác nhận link email (`ReauthEmailLinkService` thật, link lấy từ `LinkMailer` giả) `POST /me/password/initial` → 204 trong 5 phút, quá 5 phút lại 403; link của phiên khác không mở được phiên này trong src/backend/wikicook-app/src/test/java/com/wikicook/profile/controller/PasswordChangeIT.java
+- [x] T142 [P] [US4] ⛓ A (làm ở `ReauthEmailLinkIT.linkOpensTheDeletion`, cùng lý do; `AccountDeletionIT` không đổi) Mở rộng `AccountDeletionIT` – US4-1, US4-2 cho tài khoản chỉ Google: chưa mở link → 403 `REAUTH_REQUIRED`, không xóa gì; sau khi xác nhận link `POST /me/deletion` → 204 trong src/backend/wikicook-app/src/test/java/com/wikicook/profile/controller/AccountDeletionIT.java
+- [x] T143 [P] [US3] [US4] Test `SecurityPage.test.tsx` và `DeleteAccountPage.test.tsx` trên `msw` (E-10): tài khoản chỉ Google thấy "Gửi link xác nhận" và không còn nút Google; sau khi gửi hiện thông báo trung tính và đếm lùi gửi lại; 429 hiện thời gian thử lại; 403 `REAUTH_REQUIRED` hiện lại nút gửi; form vẫn hiện (ô mật khẩu bị xóa khi lỗi, như `OQ-011-04`) trong src/frontend/src/features/profile/__tests__/SecurityPage.test.tsx, src/frontend/src/features/profile/__tests__/DeleteAccountPage.test.tsx
+- [x] T144 [US3] [US4] Thay `GoogleReauthStep` bằng `EmailReauthStep` trong src/frontend/src/features/profile/components/EmailReauthStep.tsx, sửa `SecurityPage`, `DeleteAccountPage`, `strings.vi.ts` (làm T143 xanh; cần 010 T195)
+- [x] T145 [P] [US3] [US4] (một phần, 2026-12-03: phần fake API xong ở `e2e/reauth-email.spec.ts` và tùy chọn `hasPassword` của `fakeAuthApi`; phần Compose/Mailpit trong trình duyệt chưa làm vì `stack-account.spec.ts` nằm ở nhánh nginx-csp; 2026-12-05: phần Compose đã làm ở `e2e-stack/stack-reauth-email.spec.ts` 3/3) Sửa E2E `account-security.spec.ts` (fake API) cho luồng link email, và `stack-account.spec.ts` lấy link từ Mailpit trong src/frontend/e2e/account-security.spec.ts, src/frontend/e2e/stack-account.spec.ts
+- [x] T146 [US3] [US4] (một phần, 2026-12-03: trên Compose từ dữ liệu sạch đã chạy bằng `curl` và Mailpit: xin link 202, xóa trước link 403, xác nhận không bearer 204, dùng lại 410, đặt mật khẩu 204, xóa 204, lần xin thứ 4 là 429; đến 2026-12-05 chưa qua trình duyệt; từ 2026-12-05 đã chạy bằng trình duyệt thật trên Compose từ dữ liệu sạch, `e2e-stack/stack-reauth-email.spec.ts` 3/3: US3-6 đặt mật khẩu và US4-1, US4-2 xóa tài khoản, link mở ở context trình duyệt khác) Chạy Q20, Q21 (bản mới) trên Docker Compose từ dữ liệu sạch, link lấy từ Mailpit; ghi kết quả vào docs/test/scrum-100-acceptance-criteria.md (E-12)
+- [x] T147 [P] (hai test này bị xóa cùng T148, 2026-12-05) [US3] [US4] Test `?reauth=cancelled` trên `SecurityPage` và `DeleteAccountPage` (URL `/profile/security?reauth=cancelled`, `/profile/delete?reauth=cancelled`): hiện lý do, không mở khóa thao tác, không còn tham số trùng; phải FAIL nếu chưa xử lý trong src/frontend/src/features/profile/__tests__/SecurityPage.test.tsx, src/frontend/src/features/profile/__tests__/DeleteAccountPage.test.tsx
+- [x] T148 🕓 #20 (Duy duyệt gỡ 2026-12-05; làm ở nhánh `feature/SCRUM-100-reauth-email-link`, `a33a229`: đã xóa `GoogleReauthStep`, `googleReauth.ts`, chuỗi `reauthCancelled` và hai test `?reauth=cancelled`) Đã đề xuất cùng 010 T197: gỡ `GoogleReauthStep` và nhánh `?reauth=cancelled` nếu 010 gỡ `intent=reauth`; chưa làm gì, không xóa code cho tới khi có quyết định
+
 ---
 
 ## Phase 9: Polish & Cross-Cutting Concerns
@@ -323,10 +336,10 @@ ghi mã acceptance scenario (`US1-3`…) hoặc edge case (`Edge: …`) mà nó 
 - [ ] T133 [P] NFR-003: rà chuỗi hiển thị chỉ nằm ở src/frontend/src/features/profile/strings.vi.ts, mọi `code` và `errors[].code` ở research R17 có chuỗi tiếng Việt
 - [ ] T134 [P] Viết src/backend/perf/profile.k6.js theo research R20 với catalogue 10.000 nguyên liệu; đo `GET /me/profile`, `GET`, `PUT /me/dietary-profile` p95 < 1 s, `GET /ingredients/suggestions` p95 < 150 ms với `q` dài 2 và 3 ký tự (NFR-001); ghi số đo vào mục R20 của specs/011-user-profile-dietary/research.md
 - [ ] T135 [P] SC-001: thử với người dùng, 90% hoàn thành hồ sơ trong 2 phút; ghi kết quả vào docs/test/011-usability.md
-- [ ] T136 [P] Đối chiếu `/v3/api-docs` với specs/011-user-profile-dietary/contracts/openapi.yaml, sửa chỗ lệch
+- [x] T136 [P] Đối chiếu `/v3/api-docs` với specs/011-user-profile-dietary/contracts/openapi.yaml, sửa chỗ lệch
 - [ ] T137 ⛓ C 🕓 #17 Yêu cầu Dự cập nhật docs/analysis-and-design/database/full-schema.md theo bảng cuối research, mục 17
 - [ ] T138 🕓 #12 Sau khi spec được duyệt, thêm `AF 4.12` và cập nhật các flow "Proposed" trong docs/requirements/use-case-specification.md
-- [ ] T139 Viết ma trận truy vết FR, NFR, SC, scenario → test ở docs/test/011-traceability.md từ bảng phủ cuối file này
+- [x] T139 Viết ma trận truy vết FR, NFR, SC, scenario → test ở docs/test/011-traceability.md từ bảng phủ cuối file này
 - [ ] T140 Chạy toàn bộ specs/011-user-profile-dietary/quickstart.md, `cd src/backend && mvn verify`, `npm run lint && npm test && npm run build`; JaCoCo `profile.service` ≥ 70%
 
 ---
@@ -392,7 +405,7 @@ Thứ tự chạy: Phase 1 → 2 → 3, 4 → 7, 8b, 8c → (010 merge) → 8a �
 | #12 | T075, T093, T138 | Duy duyệt; T168a của 010 | Không đếm mật khẩu sai ở 011 |
 | #17 | T137 | Spec được duyệt, Dự cập nhật một lượt cùng 010 | Không coi `full-schema.md` đã phản ánh `V211` trước khi cập nhật |
 | #18 | T103, T130b | B, C điền mapping, chưa có người nhận và hạn | Không coi SC-002 đạt trên dữ liệu cào |
-| #20 | Phần Google của T074 (US3-6), T084, T089, T094, T102 | 010 T149b thử xác thực lại với Google thật | Không coi xác thực lại bằng Google đã chạy được chỉ vì WireMock xanh; tài khoản có mật khẩu không bị chặn. Từ 2026-12-02 code làm với WireMock (010 T144, T149a); T149b chỉ còn chặn kết luận "Google thật chạy được" |
+| #20 | Phần Google của T074 (US3-6), T084, T089, T094, T102 | 010 T149b thử xác thực lại với Google thật | **Kết thúc 2026-12-03**: Google thật không trả `auth_time`; chọn link email (010 T190–T196; 011 T141–T148), spec 011 FR-029, FR-031, US3-6, US4-1 đã sửa, **Duy đã duyệt 2026-12-05**. Tài khoản có mật khẩu không bị chặn. Bản WireMock (010 T144, T149a) giữ, giao diện không còn dùng |
 
 ### Parallel Opportunities
 

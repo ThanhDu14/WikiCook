@@ -179,7 +179,8 @@ paths:
       tags: [auth]
       summary: Xác thực lại bằng mật khẩu, hiệu lực 5 phút (FR-022a; 011 FR-031)
       description: |
-        Tài khoản chỉ Google dùng `GET /auth/oauth2/google?intent=reauth`. Mật khẩu sai dùng chung bộ đếm
+        Tài khoản chỉ Google dùng link email: `POST /auth/reauth/email-link` rồi `POST /auth/reauth/email-link/confirm`
+        (SCRUM-100, 2026-12-03, Duy đã duyệt 2026-12-05). Mật khẩu sai dùng chung bộ đếm
         với đổi mật khẩu của spec 011, tách khỏi đăng nhập (FR-022b).
       operationId: reauthenticate
       requestBody:
@@ -201,6 +202,48 @@ paths:
           content:
             application/problem+json:
               schema: { $ref: '#/components/schemas/RateLimitedProblem' }
+
+  /auth/reauth/email-link:
+    post:
+      tags: [auth]
+      summary: Xin link xác thực lại gửi tới email của tài khoản chỉ Google (FR-022b, research R7; chờ Duy duyệt)
+      description: |
+        Chỉ tài khoản `ACTIVE` không có mật khẩu. Tạo token một lần (32 byte, chỉ lưu hash, hiệu lực 10 phút), gắn với
+        phiên của bearer đang gọi, và gửi link `{public-base-url}/reauth/confirm#token=…` tới email của tài khoản. Token cũ
+        chưa dùng của người dùng bị vô hiệu. Tối đa 3 lần trong 15 phút mỗi địa chỉ (`EmailRequestLimiter`, riêng
+        `REAUTH_EMAIL`). `202` không kèm nội dung; giao diện hiện thông báo trung tính, không nêu địa chỉ.
+      operationId: requestReauthEmailLink
+      responses:
+        '202': { description: Đã nhận yêu cầu }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountRestricted' }
+        '409':
+          description: REAUTH_PASSWORD_REQUIRED – tài khoản có mật khẩu, dùng `POST /auth/reauthenticate`; không gửi email
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '429': { $ref: '#/components/responses/EmailRateLimited' }
+
+  /auth/reauth/email-link/confirm:
+    post:
+      tags: [auth]
+      summary: Xác nhận link xác thực lại, đóng dấu phiên đã xin link (FR-022b; chờ Duy duyệt)
+      description: |
+        **Công khai, không bearer**, vì link có thể mở ở trình duyệt khác. Tiêu thụ token nguyên tử rồi đặt
+        `user_sessions.reauthenticated_at` của đúng phiên ghi trong token, không phải phiên của người gọi. Không tạo
+        phiên, không đổi `wc_rt`. Token sai, đã dùng, hết hạn, của phiên đã thu hồi hoặc của tài khoản không còn
+        `ACTIVE` đều trả cùng một lỗi `TOKEN_INVALID`.
+      operationId: confirmReauthEmailLink
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ConfirmTokenRequest' }
+      responses:
+        '204': { description: Đã đóng dấu xác thực lại cho phiên đã xin link }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '410': { $ref: '#/components/responses/TokenGone' }
 
   /auth/verification/confirm:
     post:
@@ -307,14 +350,13 @@ paths:
       description: |
         Chuyển tới màn đồng ý của Google. Không phải XHR. Khi chưa cấu hình Google hoặc Google lỗi,
         chuyển về `/login?error=google_unavailable`; email và mật khẩu không bị ảnh hưởng. Luôn dùng PKCE
-        (`code_challenge_method=S256`). Với `intent=reauth`: gửi `prompt=login` và tham số `claims` xin
-        `auth_time`; callback bắt buộc có `auth_time` mới hơn lúc bắt đầu (research R7, chưa kiểm chứng
-        với Google thật, mục 40).
+        (`code_challenge_method=S256`). Xác thực lại của tài khoản chỉ Google không đi qua Google:
+        `intent=reauth` đã gỡ ngày 2026-12-05 vì Google thật không trả `auth_time` (research R7, mục 40).
       operationId: startGoogleSignIn
       security: []
       parameters:
         - { name: redirect, in: query, required: false, schema: { type: string, maxLength: 2048 }, description: 'Đường dẫn nội bộ sau đăng nhập; ngoài WikiCook thì bỏ qua (FR-011)' }
-        - { name: intent, in: query, required: false, schema: { type: string, enum: [sign_in, reauth], default: sign_in } }
+        - { name: intent, in: query, required: false, schema: { type: string, enum: [sign_in], default: sign_in } }
       responses:
         '302': { description: 'Chuyển tới Google, hoặc về `/login?error=google_unavailable`' }
 
@@ -329,8 +371,6 @@ paths:
         cấm (bị cấm thì thêm `closureToken`); trang đọc fragment rồi xóa khỏi URL (FR-013, research R7, R16).
         Email khớp tài khoản chưa xác minh đang `ACTIVE`: tài khoản cũ bị xóa và tạo lại, được hoặc mất cả.
         Tài khoản đang đình chỉ, cấm, kể cả chưa xác minh: không tiếp quản, không đổi gì (FR-019).
-        Với `intent=reauth`: không tạo phiên; thành công chuyển về `redirect`; hủy, lỗi hoặc tài khoản Google
-        khác với phiên chuyển về `redirect` có thêm `?reauth=cancelled` (FR-022b, research R7).
       operationId: googleCallback
       security: []
       parameters:
@@ -700,6 +740,7 @@ components:
             - EMAIL_NOT_VERIFIED
             - ACCESS_DENIED
             - REAUTH_REQUIRED
+            - REAUTH_PASSWORD_REQUIRED
             - SELF_ACTION_FORBIDDEN
             - LAST_ADMINISTRATOR
             - ACCOUNT_NOT_ACTIVE
