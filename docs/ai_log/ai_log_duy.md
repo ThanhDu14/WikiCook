@@ -42,6 +42,14 @@ Mỗi thành viên ghi log vào một file riêng; file này là của **Nguyễ
 | 24 | 2026-11-18, 15:50 – 16:10 | Hoàn tất Use-Case Model / Specification v2.0, ghi trạng thái feedback PA3 và self-audit, mở PR #99 – #101 (`SCRUM-69`, `SCRUM-70`, `SCRUM-71`) | Use-Case Model, UC Specification, Sprint 04 Report |
 | 25 | 2026-11-18, 16:00 – 17:10 | Gemini 4 Hydrogen cải thiện UX toàn bộ frontend theo 20 nguyên tắc, Claude Code kiểm chứng và quay video so sánh trước/sau (PR #102) | Frontend (tất cả feature) |
 | 26 | 2026-11-20 | Sửa lỗi ảnh Cooksnap bị lệch xuống dưới trong lightbox (070) | 070 frontend |
+| 27 | 2026-12-04 | Gộp main vào backend 060, tích hợp bảo mật 010, review PR #124/#125/#128, viết test case UC-010-01 (`SCRUM-93`, `SCRUM-104`) | 060 backend, test UC-010-01 |
+| 28 | 2026-12-04, 08:50 – 09:10 | Đối chiếu Spec Kit 020 và frontend 040/070 với code đã merge (`SCRUM-125`, PR #131) | 020, 040, 070 Spec Kit |
+| 29 | 2026-12-08, 17:40 – 18:15 | Sửa script smoke theo review PR #132, chạy lại trên main, tạo Jira Bug SCRUM-129 cho I-01 (`SCRUM-96`) | Admin 100 / 060 tích hợp |
+| 30 | 2026-12-08, 17:50 – 18:15 | Chạy 24 test case UC-010-01, tạo Jira Bug SCRUM-130 … 134 (`SCRUM-104`, PR #152) | Test UC-010-01 |
+| 31 | 2026-12-08, 17:45 – 18:05 | Chốt Vision, Proposal, Use-Case Model / Specification v3.0 theo sản phẩm cuối (`SCRUM-109`, PR #151) | Tài liệu yêu cầu |
+| 32 | 2026-12-08, 17:45 – 18:10 | Kịch bản demo cuối và kế hoạch 3 buổi tập, sửa theo review (`SCRUM-111`, PR #148) | Demo |
+| 33 | 2026-12-08, 17:45 – 18:00 | Báo cáo sử dụng AI cuối kỳ và kiểm AI log 5 thành viên (`SCRUM-113`, PR #149) | Báo cáo AI |
+| 34 | 2026-12-08, 17:55 – 18:05 | Cooking Mode lấy công thức từ API 060 thay cho dữ liệu viết cứng (PR #150) | 050 frontend |
 
 ---
 
@@ -1753,3 +1761,285 @@ Yêu cầu:
 - `diff -r` giữa `specs/` và `src/specs/` cho 020, 040, 070: không còn khác biệt.
 - So dấu tick trước và sau trên 040/070: chỉ T002/T003 của 040 đổi, tick backend giữ nguyên.
 - `npx vitest run src/features/search src/features/shopping-list src/features/reviews`: 32 file, 243 test pass (04/12/2026).
+
+---
+
+## Mục 29: Sửa script smoke theo review PR #132, chạy lại trên main và tạo Jira Bug cho I-01 (SCRUM-96)
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-12-08, khoảng 17:40 – 18:15 (giờ Việt Nam, UTC+7) |
+| Người thực hiện | Nguyễn Đức Duy |
+| Tài liệu liên quan | `tools/smoke/admin_moderation_smoke.py`, `docs/test/scrum-96-admin-integration.md`; Jira [SCRUM-129](https://wikicook.atlassian.net/browse/SCRUM-129) |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.337 (Claude Opus 5.5) trong VS Code trên Windows 11; 1 subagent general-purpose chạy nền; Atlassian MCP để tạo Jira Bug |
+| Mục đích | Xử lý 3 điểm Hưng yêu cầu sửa (P1 ảnh nhị phân ở F04, P1 exit code và danh sách ca bắt buộc, P2 assert giá trị), chạy lại smoke trên Compose từ `main`, gắn lỗi I-01 với Jira Bug thật |
+| Nhánh Git | `docs/SCRUM-96-admin-integration`: `92b9ac4` (merge main `d580fbb`), `3f53ee9`, `5ea883b`, `365150f` → PR #132 |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `2985743b-dcfe-4b04-97b6-4a8bdab7e43b` |
+
+### Prompt đã dùng
+
+```text
+Bối cảnh: PR #132 (SCRUM-96, hạn 08/12) bị Hưng yêu cầu sửa script tools/smoke/admin_moderation_smoke.py.
+main đã có #123 (admin 100) và #129 (backend 060) nên chạy lại trên main thay cho nhánh tích hợp cũ.
+Yêu cầu:
+1. Merge main vào nhánh PR. Sửa đúng 3 điểm review: (P1) response ảnh trả bytes, chỉ decode JSON/text,
+   F04 kiểm chữ ký PNG; (P1) kiểm danh sách ID ca bắt buộc, ca thiếu điều kiện ghi BLOCKED, ghi JSON
+   từng phần khi lỗi giữa chừng, có ca không PASS thì exit khác 0; (P2) F01/F03/F12/P04 assert giá trị
+   (PENDING, có bước/nguyên liệu/ảnh bìa, lý do từ chối, DISMISSED). Có self-test hồi quy, chỉ dùng stdlib.
+2. Dựng Compose riêng (project và port khác), chạy lại smoke, cập nhật báo cáo với SHA nguồn và JSON đã
+   che thông tin nhạy cảm. Kiểm lại I-01 còn trên main không.
+3. Commit nhỏ, không ghi attribution Claude, push, trả lời từng điểm trên PR. Không merge, không tạo Jira
+   (để Duy quyết), không sửa docs/ai_log.
+Sau đó (prompt thứ hai): tạo Jira Bug cho I-01 trong project SCRUM, giao người phụ trách 100, gắn mã vào
+báo cáo thay cho "TBD".
+```
+
+### Nội dung do AI tạo
+
+- Subagent: sửa script (bytes cho ảnh, 39 ID bắt buộc, BLOCKED, exit 1, JSON từng phần, assert giá trị, cờ `--self-test`, biến `SMOKE_BASE`/`SMOKE_MAIL`), chạy lại trên stack sạch từ `d580fbb`: 41/42 PASS, 38/39 ca bắt buộc PASS, F04 FAIL (I-01 vẫn còn: 4 tiền tố `/api/v1/media/recipes/` trong repository admin), exit 1. Cập nhật báo cáo, comment trả lời trên PR.
+- Claude Code: tạo Jira Bug SCRUM-129 (bước tái hiện, expected/actual, nguyên nhân, severity High, giao Chung), thay "TBD" trong báo cáo, comment lên PR.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Nền chạy smoke | `main @ d580fbb` thay cho nhánh tích hợp `int/SCRUM-96-smoke` | #123 và #129 đã merge; chạy trên main là bằng chứng đúng cho PA5 |
+| Sửa lỗi I-01 | Không sửa trong PR này, chỉ tạo Bug giao Chung | Lỗi thuộc 100 (PR #123); Hưng cũng nói PR bằng chứng không cần sửa code production |
+| Tạo Jira | Chỉ tạo sau khi Duy đồng ý | Tạo issue là thao tác ra ngoài repo |
+
+### Cách sinh viên kiểm chứng
+
+- Hưng review lại `5ea883b`: chạy self-test và thử cổng không có server, xác nhận cả 3 điểm script đã đạt; chỉ còn thiếu mã Bug (đã gắn ở `365150f`).
+- `GET /api/v1/media/<key>` trả 200, `GET /api/v1/media/recipes/<key>` trả 401 với cùng key (ghi trong báo cáo).
+
+---
+
+## Mục 30: Chạy 24 test case UC-010-01 trên main và tạo 5 Jira Bug (SCRUM-104, PR #152)
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-12-08, khoảng 17:50 – 18:15 (giờ Việt Nam, UTC+7) |
+| Người thực hiện | Nguyễn Đức Duy |
+| Tài liệu liên quan | `docs/test/test-cases.md` §5.5; Jira SCRUM-130 … SCRUM-134 |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.337 (Claude Opus 5.5); cùng subagent của Mục 29; Playwright (có sẵn trong `node_modules`) điều khiển Microsoft Edge headless; Atlassian MCP |
+| Mục đích | Thực thi 24 test case đã viết ở Mục 27 trên bản `main`, ghi kết quả từng ca, gắn mỗi ca Fail với Jira Bug |
+| Nhánh Git | `test/SCRUM-104-execution`: `35b8cc0`, `a8c583c` → PR #152 (reviewer Hiển) |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `2985743b-dcfe-4b04-97b6-4a8bdab7e43b` |
+
+### Prompt đã dùng
+
+```text
+Bối cảnh: SCRUM-104 (hạn 11/12) đã có 24 test case UC-010-01 (Đăng ký và xác minh email) từ PR #130,
+tất cả đang Not Run. Dùng lại stack Compose vừa dựng cho SCRUM-96.
+Yêu cầu:
+1. Chạy từng ca: bước API bằng client + Mailpit; bước giao diện bằng trình duyệt nếu có công cụ, không có thì
+   ghi Blocked kèm lý do.
+2. Ghi cho mỗi ca: ngày 2026-12-08, người chạy Nguyễn Đức Duy, build SHA, môi trường, Pass/Fail/Blocked,
+   actual result, bằng chứng đã che dữ liệu nhạy cảm, đúng định dạng bảng sẵn có.
+3. Ghi lỗi tìm được, không tự tạo Jira. Worktree mới từ origin/main, commit không attribution, mở PR
+   reviewer Hiển, tắt stack khi xong.
+Sau đó (prompt thứ hai): tạo Jira Bug cho 5 ca Fail, giao đúng người phụ trách (070 cho G-010-01, 010 cho
+các lỗi còn lại), gắn mã vào cột Bug thay cho "TBD".
+```
+
+### Nội dung do AI tạo
+
+- Subagent: chạy 24 ca (API bằng Python + Mailpit; UI bằng Playwright trên Edge 1366×900 và 360×800): 18 Pass, 5 Fail, 1 Blocked. Cả 5 ca Fail trùng các gap đã ghi trước (G-010-01/03/04/06/07); ca 22 Blocked vì chưa có job xoá tài khoản chưa xác minh (G-010-02).
+- Claude Code: tạo SCRUM-130 (070, High), SCRUM-131 … 134 (010, giao Hiển), thay "TBD" trong bảng.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Ca 15 (giới hạn 15 phút) | Lùi mốc đếm 16 phút bằng SQL thay vì chờ thật, có ghi rõ trong doc | Tiết kiệm thời gian, vẫn kiểm đúng logic giới hạn |
+| Ca 21 (Google) | Chỉ ghi Pass cho nhánh không có Google | Chưa có tài khoản Google thử nghiệm |
+| Ca 22 | Ghi Blocked, không tạo Bug mới | Test case ghi sẵn: chờ task T146/T154/T163 |
+| Người nhận Bug | G-010-01 → Chung (070), còn lại → Hiển (010) | Theo người phụ trách code bị lỗi |
+
+### Cách sinh viên kiểm chứng
+
+- Đối chiếu mỗi ca Fail với dòng gap tương ứng trong §5.3 và với code (`ReviewController` không dùng `@VerifiedEmailRequired`; `@Size(max = 50)` đếm UTF-16).
+- Giao diện được kiểm bằng script Playwright, không phải người bấm tay; doc ghi rõ điều này.
+
+---
+
+## Mục 31: Chốt Vision, Proposal, Use-Case Model và Specification theo sản phẩm cuối (SCRUM-109, PR #151)
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-12-08, khoảng 17:45 – 18:05 (giờ Việt Nam, UTC+7) |
+| Người thực hiện | Nguyễn Đức Duy |
+| Tài liệu liên quan | `docs/requirements/vision-document.md`, `project-proposal.md`, `use-case-model.md`, `use-case-specification.md` |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.337 (Claude Opus 5.5); 1 subagent general-purpose chạy nền |
+| Mục đích | Đưa 4 tài liệu yêu cầu lên v3.0, khớp với code thật trên `main`, không nhận là đã làm những gì chưa merge |
+| Nhánh Git | `docs/SCRUM-109-final-requirements`: `0c7f0a3`, `fde33ae`, `4c3a6f4`, `56f3834` → PR #151 (reviewer Chung) |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `2985743b-dcfe-4b04-97b6-4a8bdab7e43b` |
+
+### Prompt đã dùng
+
+```text
+Bối cảnh: SCRUM-109 (hạn 11/12) yêu cầu chốt Vision, Proposal, Use-Case Model và UC Specification theo sản
+phẩm cuối. Các PR #119, #134 (080), #143 (090) chưa merge.
+Yêu cầu:
+1. Kiểm kê tính năng đã có trên main (specs/, controller backend, routes frontend). Đánh dấu đúng trạng thái
+   từng use case: đã làm / một phần / đang ở PR mở / chưa làm. Không bịa tính năng hay feedback.
+2. Sửa UC Spec theo luồng và mã lỗi thật (gửi duyệt cần email đã xác minh → 403 EMAIL_NOT_VERIFIED, trạng
+   thái giữ PENDING, gửi lại từ REVISION_REQUESTED). Sửa sơ đồ Mermaid cho đủ tính năng cuối.
+3. Giữ định dạng 8 mục của UC và dòng Performed by / Reviewed by / Edited by; thêm dòng lịch sử phiên bản.
+4. Commit nhỏ, không attribution, mở PR reviewer Chung, không sửa docs/ai_log; báo lại các câu hỏi mở.
+```
+
+### Nội dung do AI tạo
+
+- 68 use case: 45 đã làm, 8 một phần, 8 ở PR mở, 7 chưa làm; bảng trạng thái ở Mục 0 UC Spec và §5.12 Vision.
+- UC-060-01/03/04 khớp code (403, PENDING, 409/422/429, 10 lần gửi / 24 giờ); UC-011-03/04 xác nhận bằng link email (PR #139); bỏ Redis khỏi Vision vì sản phẩm không dùng; thêm lịch sử phiên bản cho Proposal.
+- 6 câu hỏi mở cho Duy.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| 6 câu hỏi mở của subagent | Để lại trên PR #151 cho reviewer và người phụ trách trả lời, chưa chốt | Gồm: có chờ #119/#134/#143 không, UC-050-01 đổi sang implemented sau khi #150 merge, NFR-COM-06 thuộc mục của Hiển, lịch sử phiên bản Proposal chỉ có v3.0, open issue 8 (Hiển và Chung), tasks.md của 060 |
+| Trạng thái từng use case | Giữ cách phân loại của subagent làm bản để review | Mỗi trạng thái có bằng chứng route/controller trên `d580fbb` |
+
+### Cách sinh viên kiểm chứng
+
+- Subagent đối chiếu từng trạng thái với route `src/frontend/src/app/routes.tsx` và controller backend trên `d580fbb`.
+- Sơ đồ Mermaid chưa render bằng công cụ; cần xem preview trên GitHub trước khi merge.
+
+---
+
+## Mục 32: Viết kịch bản demo cuối, chia người trình bày và kế hoạch 3 buổi tập (SCRUM-111, PR #148)
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-12-08, khoảng 17:45 – 18:10 (giờ Việt Nam, UTC+7) |
+| Người thực hiện | Nguyễn Đức Duy |
+| Tài liệu liên quan | `docs/management/reports/sprint-05/scrum-111-demo-script.md` |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.337 (Claude Opus 5.5); 1 subagent general-purpose viết bản đầu, Claude Code sửa theo review |
+| Mục đích | Kịch bản 15 phút theo cách chia đã thống nhất ở Planning, kiểm từng route trên main, có phương án dự phòng; sau đó sửa theo review của Hưng |
+| Nhánh Git | `docs/SCRUM-111-demo-script`: `24a8e37`, `05025f5` → PR #148 (reviewer Hưng) |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `2985743b-dcfe-4b04-97b6-4a8bdab7e43b` |
+
+### Prompt đã dùng
+
+```text
+Bối cảnh: SCRUM-111 (hạn 12/12): viết kịch bản demo cuối, chia người trình bày, 3 buổi tập. Cách chia 15 phút
+đã chốt ở Planning (Sprint 05 report §2.1).
+Yêu cầu:
+1. Mỗi đoạn: người trình bày, thời lượng, đường click/màn hình (kiểm route có trên main), tài khoản/dữ liệu
+   cần, ý chính, phương án dự phòng khi AI/email/mạng lỗi. Tính năng của PR chưa merge ghi "chỉ khi đã merge".
+2. Checklist trước demo; bảng ghi 3 buổi tập để trống, không bịa kết quả.
+3. Commit không attribution, PR reviewer Hưng, không sửa docs/ai_log.
+Sau đó (prompt thứ hai, sau review của Hưng): trả lịch tập về đúng kế hoạch SCRUM-111 (10/12, 12/12, tối
+trước ngày demo) và thêm bảng ánh xạ từng bước demo sang use case / basic flow, ghi rõ bước chạy trên bản
+hiện tại, bước phụ thuộc PR, bước chỉ dùng dự phòng.
+```
+
+### Nội dung do AI tạo
+
+- Subagent: kịch bản 5 đoạn, tài khoản và fixture, checklist, bảng tập; phát hiện 4 chỗ hổng trên main (trang `/recipes/:id` chỉ có review; nút "Đi chợ" chỉ chuyển trang; Cooking Mode đọc dữ liệu viết cứng và không có nút vào; "Đã lưu" chưa có route).
+- Claude Code: sửa lịch tập, thêm 3 bảng ánh xạ UC/basic flow cho đoạn 3.2–3.4 (lấy số bước từ UC Spec), comment trả lời trên PR.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Lịch tập | Theo kế hoạch SCRUM-111, không theo các mốc RC mà subagent tự chọn | Hưng chỉ ra lịch 09/10/11 không phải kế hoạch đã chốt |
+| Cooking Mode | Sửa luôn ở PR riêng (Mục 34) thay vì để kịch bản phải gõ URL | Đây là lỗ hổng sản phẩm, không chỉ là vấn đề demo |
+| 2 góp ý không chặn của Hưng | Để lại, làm cùng mục lục đóng gói | Ngoài phạm vi 2 điểm bắt buộc |
+
+### Cách sinh viên kiểm chứng
+
+- Mọi route trong kịch bản đối chiếu với `routes.tsx` trên `d580fbb`; Hưng xác nhận cách chia thời gian khớp Planning, tổng 15:00.
+- Chưa chạy thử kịch bản trên stack thật; buổi tập 1 (10/12) sẽ kiểm.
+
+---
+
+## Mục 33: Báo cáo sử dụng AI cuối kỳ và kiểm AI log của 5 thành viên (SCRUM-113, PR #149)
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-12-08, khoảng 17:45 – 18:00 (giờ Việt Nam, UTC+7) |
+| Người thực hiện | Nguyễn Đức Duy |
+| Tài liệu liên quan | `docs/management/reports/sprint-05/ai-usage-report.md`, `ai-log-check.md` |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.337 (Claude Opus 5.5); 1 subagent general-purpose chạy nền |
+| Mục đích | Tổng hợp việc dùng AI của cả nhóm từ 5 file AI log và kiểm từng log theo các trường guideline 5.B |
+| Nhánh Git | `docs/SCRUM-113-ai-usage-report`: `bfde215` → PR #149 (reviewer Chung) |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `2985743b-dcfe-4b04-97b6-4a8bdab7e43b` |
+
+### Prompt đã dùng
+
+```text
+Bối cảnh: SCRUM-113 (hạn 12/12): báo cáo sử dụng AI cuối kỳ và kiểm AI log của 5 thành viên.
+Yêu cầu:
+1. CHỈ ĐỌC 5 file docs/ai_log/ (và nhánh PR mở để ghi nhận mục đang chờ); tuyệt đối không sửa file nào trong đó.
+2. Kiểm từng log theo các trường guideline yêu cầu (thời gian, công cụ/model, prompt, nội dung AI tạo, cách
+   kiểm chứng, task/commit), số thứ tự liền mạch, SHA có tồn tại, đủ mục cho các task PA5. Ra bảng theo
+   từng người với lỗi cụ thể (số mục + vấn đề) và cách sửa đề xuất, không tự sửa.
+3. Báo cáo: công cụ/model theo người, mục đích theo pha SDLC, số mục theo người/pha (ghi cách đếm), cách kiểm
+   chứng, rủi ro và bài học, tuyên bố tuân thủ. Chỉ dùng số liệu lấy từ log.
+4. Commit không attribution, PR reviewer Chung.
+```
+
+### Nội dung do AI tạo
+
+- 184 mục trên main (Hưng 55, Hiển 50, Dự 33, Duy 28, Chung 18) và 25 mục chỉ có trên PR mở; phân pha bằng luật từ khoá trên tiêu đề, sửa tay 10 tiêu đề.
+- Bảng kiểm 11 tiêu chí: Duy 5 lỗi, Hưng 8, Hiển 6, Dự 5, Chung 7; kết luận "tuân thủ một phần".
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Không sửa log của người khác | Chỉ liệt kê lỗi và cách sửa | Mỗi người tự chịu trách nhiệm log của mình |
+| Mục 29 – 34 của Duy | Ghi sau khi Duy duyệt bản nháp | Quy tắc hỏi trước khi ghi AI log |
+
+### Cách sinh viên kiểm chứng
+
+- Subagent kiểm mọi link tương đối trong 2 file và đối chiếu tổng số với phụ lục liệt kê từng mục.
+- Số mục chính xác; số theo pha là gần đúng (ghi rõ trong báo cáo).
+
+---
+
+## Mục 34: Cooking Mode lấy công thức từ API 060 thay cho dữ liệu viết cứng (PR #150)
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-12-08, khoảng 17:55 – 18:05 (giờ Việt Nam, UTC+7) |
+| Người thực hiện | Nguyễn Đức Duy |
+| Tài liệu liên quan | `src/frontend/src/features/cooking-mode/adapters/recipeReader.ts`, `__tests__/recipeReader.test.ts`, `features/reviews/RecipeReviewsPage.tsx`, `strings.vi.ts`; xoá `adapters/realRecipesSeed.ts` |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.337 (Claude Opus 5.5) trong VS Code, làm trực tiếp (không subagent) |
+| Mục đích | Công thức vừa được duyệt phải nấu được trong Cooking Mode và mở được từ trang công thức |
+| Nhánh Git | `feat/070-cooking-mode-api`: `67386b3` → PR #150 (reviewer Hưng) |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `2985743b-dcfe-4b04-97b6-4a8bdab7e43b` |
+
+### Prompt đã dùng
+
+```text
+Bối cảnh: khi viết kịch bản demo (SCRUM-111) phát hiện Cooking Mode (050) đọc 4 công thức viết cứng trong
+frontend (ID 6, 7, 9, 101) và import fixture test vào code chạy thật; không có nút vào Cooking Mode từ trang
+công thức, nên công thức vừa duyệt trong demo không nấu được.
+Yêu cầu:
+1. Cho Cooking Mode đọc công thức qua API đã có (GET /api/v1/recipes/{id} của 060), dùng lại mapper
+   mapToRecipeSnapshot và shared API client, giữ kiểu kết quả READY / UNAVAILABLE / NETWORK_ERROR /
+   INVALID_DATA theo hợp đồng tích hợp 050.
+2. Xoá dữ liệu viết cứng; thêm nút "Bắt đầu nấu" trên /recipes/:id.
+3. Có test cho reader mới; chạy toàn bộ vitest, tsc, lint, build; commit không attribution, mở PR.
+```
+
+### Nội dung do AI tạo
+
+- `ApiRecipeReader`: gọi `/recipes/{id}`, gộp nhóm nguyên liệu, map bước/ảnh/timer; 404, công thức chưa xuất bản (chủ công thức đọc bản nháp) hoặc ID không phải số → UNAVAILABLE; lỗi request → NETWORK_ERROR; dữ liệu mapper từ chối → INVALID_DATA.
+- Xoá `realRecipesSeed.ts` và `MockRecipeReader` (không còn nơi dùng); nút "Bắt đầu nấu"; 3 test mới.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Mã dòng nguyên liệu | Lấy theo vị trí sau khi gộp nhóm, không theo `ingredientId` | Một nguyên liệu có thể nằm ở hai nhóm, trùng ID sẽ hỏng checklist |
+| Reviewer | Hưng thay vì Chung | Cooking Mode là 050 do Hưng phụ trách |
+
+### Cách sinh viên kiểm chứng
+
+- `npx vitest run`: 142 file, 1086 test pass; `tsc --noEmit` sạch; eslint 0 lỗi; `npm run build` thành công; CI của PR #150 xanh.
+- Chưa chạy thử trên stack thật.
