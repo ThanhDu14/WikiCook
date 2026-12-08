@@ -581,7 +581,7 @@ Bạn hãy fix 4 vấn đề Low/Medium giúp tôi
 - Trực tiếp rà soát báo cáo phân tích, xác nhận 0 lỗi Critical/High và kiểm chứng mức độ bao phủ 100% của 80 tasks đối với toàn bộ các acceptance scenarios trong spec.
 - Phê duyệt phương án xử lý 4 điểm Low/Medium, đối chiếu với `data-model.md` và `plan.md` để đảm bảo không làm thay đổi ranh giới hay phá vỡ hợp đồng API đã thống nhất.
 - Kiểm tra diff trên Git (`git diff specs/040-shopping-list/spec.md`), xác nhận các thay đổi chỉ tập trung chuẩn hóa câu chữ, thuật ngữ và phương thức nghiệm thu mà không làm phát sinh mâu thuẫn mới.
- 
+
 ## Mục 14 — Nghiên cứu và lập thiết kế đề xuất feature 050 Cooking Mode
 
 | Thông tin | Nội dung |
@@ -1750,7 +1750,6 @@ Tiến hành triển khai SCRUM 87 giúp tôi, đồng thời gợi ý lệnh co
 - Ảnh Docker frontend build thành công. Nginx trả SPA khi mở trực tiếp cả ba route 060. Chromium chạy lại luồng trên build production với API mock, gồm bàn phím và viewport 360 px.
 - Góp ý đầu vào do Hưng cung cấp. Nghiệm thu của Hưng, review của Duy và chạy với API thật của SCRUM-93 sẽ được ghi bổ sung khi có kết quả.
 
-
 ## Mục 41: Hoàn thiện phần wizard độc lập và mở PR test 031 (`SCRUM-94`, `SCRUM-103`)
 
 | Trường | Nội dung |
@@ -1825,7 +1824,6 @@ Tiến hành triển khai SCRUM 87 giúp tôi, đồng thời gợi ý lệnh co
 - Hưng đọc các findings #132 và quyết định đăng review; các findings chưa phải review đã gửi. Duy cần re-review #128; chưa có approval mới của người thật.
 - CI, thứ tự merge backend/frontend và RC/device acceptance vẫn là cổng kiểm soát. Lỗi URL ảnh admin thuộc #123 chưa sửa trong nhánh này. Public Recipe Detail, authoring revision của món đã xuất bản và step-photo contract chưa được tuyên bố hoàn tất.
 
-
 ## Mục 43: Đăng review PR #132 và bàn giao bản sửa PR #128
 
 | Trường | Nội dung |
@@ -1837,7 +1835,6 @@ Tiến hành triển khai SCRUM 87 giúp tôi, đồng thời gợi ý lệnh co
 
 - Đã đăng review `CHANGES_REQUESTED` trên #132 tại head `33cefcb`, gồm ba inline comments về binary response, mã thoát/ca bị bỏ qua và assertion dữ liệu. Nội dung dựa trên các kiểm chứng ở Mục 42; không approve PR.
 - Chuẩn bị commit toàn bộ bản sửa SCRUM-94 đã kiểm chứng ở Mục 42, cập nhật mô tả PR #128 theo bản sửa và gửi lại yêu cầu review tới `DucDuyNguyen15-IT`. Việc người review duyệt và merge vẫn chờ kết quả thực tế, không tự ghi nhận hoàn tất.
-
 
 ## Mục 39: Dry run xuất PDF và kiểm tra bố cục (`SCRUM-117`)
 
@@ -1891,7 +1888,6 @@ Codex checked GitHub merge/review metadata, source assertions, mirror equality a
 
 Jira access was initially unavailable, then restored in the follow-up on 03/12/2026. Codex read all 115 existing issues, retained SCRUM-55/56 for original Shopping List delivery, and created six retrospective tasks (SCRUM-118–123) plus five assigned subtasks (SCRUM-124–128) under SCRUM-92. Read-back verified all assignees, parent links, Sprint 38, deadlines and empty start dates. Historical tasks are Done with actual recording dates and source implementation dates in their descriptions. Hưng’s subtask SCRUM-127 is In Progress. The Jira create metadata omitted subtask due dates; creating first and editing the due-date field afterward succeeded and was verified. Duy is the parent reviewer, with Hiển proposed for Duy’s own subtask. The [SCRUM-92 audit comment](https://wikicook.atlassian.net/browse/SCRUM-92?focusedCommentId=10043) records the completed operations. Peer approval and remaining owners’ reconciliation are pending.
 
-
 ## PA5 session — SCRUM-92 review corrections (2026-12-04)
 
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending re-review | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -1907,7 +1903,6 @@ Jira access was initially unavailable, then restored in the follow-up on 03/12/2
 Codex corrected the Sprint 05 report to v0.4. The 030 row now cites the 030 calendar/date, entity and endpoint commits by Dự; `d8dfb5e` is attributed to 031 and `25b7985` to Hiển's 011/SCRUM-75 integration dependency. The report discloses the v0.3 Codex session, marks issue creation completed on 03/12 and retains reconciliation/approval as open work. It distinguishes the 01/12 snapshot of 27 planned issues from 38 tracked work items: the current sprint query returns 33 parent-level issues and the parent query returns five children. Jira confirms Hiển reviews SCRUM-125. The BE 070 row distinguishes #118 (fix) from #120 (docs).
 
 Verification covers source hashes/authors/dates, Jira count arithmetic/reviewer, Markdown structure, links and existing 040/050 mirror equality. No application code or feature acceptance status is changed. PR #124 is still open, so PR #125 retains its current base until #124 merges; retargeting to main is still required then. Human re-review/approval is not claimed.
-
 
 ## PA5 session — SCRUM-114 Standup 01 template (2026-12-04)
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -1938,11 +1933,17 @@ Final contract clarification in this session: Hưng explicitly confirmed that th
 
 Status naming resolved: Hưng explicitly selected PENDING and recalled that the 03/12 meeting had already agreed on it. On 04/12 Codex recorded that participant confirmation as decision S5-SU1-D06, retained the original Planning wording with a superseding note, and aligned the external PA5 assignment and SCRUM-93 Jira description. PENDING_REVIEW is superseded planning terminology, not a second technical state. This does not claim completion of the whole Contract Freeze gate or integration acceptance.
 
-
 ## PA5 session — SCRUM-112 individual contribution draft (2026-12-05 to 2026-12-06)
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending review of this session | Edited by: Lê Quốc Hưng (LqHung06)*
 
 Created docs/SCRUM-112-hung-contribution from main bfd930f and a separate five-sentence English contribution proposal for Hưng, with PR/review evidence and pending-work limits. The paragraph is proposed wording for Hưng to confirm and Hiển to incorporate, not a completed shared reflective report. The planned handoff remains before 10/12; no message was sent to Hiển and no retrospective outcomes or other members' reflections were authored. The task owned by Hiển was not transitioned.
+
+Verification: document table structure, relative links and diff whitespace checked; task-specific execution is stated above. Commit/push/PR publication and peer approval are not claimed for these working changes.
+
+## PA5 session — SCRUM-114 Standup 02 preparation (2026-12-05 to 2026-12-06)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending review of this session | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Fast-forwarded the clean docs/SCRUM-114-standup-minutes worktree to current main bfd930f after its Standup 01 PR #133 merged. Prepared report v0.6-draft section 2.3 for planned 08/12 22:00: blank actual logistics/member updates/decisions/actions plus evidence questions for each owner, demo/test/AI-log readiness and Code Freeze. Preparation references current PR/Jira facts as a dated snapshot, not future meeting statements. Standup 01 remains unchanged. No future attendance, Code Freeze declaration, AI-log audit or meeting outcome was invented; task remains In Progress.
 
 Verification: document table structure, relative links and diff whitespace checked; task-specific execution is stated above. Commit/push/PR publication and peer approval are not claimed for these working changes.
 
@@ -1952,7 +1953,6 @@ Verification: document table structure, relative links and diff whitespace check
 - Request: resolve PR #127 conflicts with current main and push the existing branch.
 - Codex merged main at bfd930f, preserved both sides of the personal AI log, and combined the responsibility rows and complete UC-031-01 (§4) / UC-010-01 (§5) suites. The latter includes the reviewed SCRUM-104 refinements merged through PR #130.
 - Verification: both complete suite sections remain verbatim relative to their original branch/main sources; Markdown table columns, relative links and whitespace checks pass. This document merge does not execute manual cases or change their Not Run status. Peer review remains required.
-
 
 ## PA5 session — SCRUM-103 fixture and execution preparation (2026-12-05 to 2026-12-06)
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending review of this session | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -1970,7 +1970,6 @@ Verification: document table structure, relative links and diff whitespace check
 - Codex merged main at bfd930f, retained both personal AI-log histories, and combined recipe editor/My Recipes routes with main’s account security/deletion routes. Automatic account-menu/card merges preserve both sets of enabled links. The profile tests now assert My Recipes links while retaining the security/deletion link assertions from main.
 - Verification: recipe editor + profile + app suites passed 17 files / 209 tests; the final profile/app rerun passed 2 files / 25 tests. TypeScript/Vite production build passes; ESLint has 0 errors and 2 existing Fast Refresh warnings in CookingRuntimeProvider files. Vite reports the large-bundle advisory. Source-preservation and whitespace checks pass.
 - PR #129’s backend is now on main. This merge verification covers frontend tests/build, not a new Docker/live-API acceptance run. Reviewer approval and acceptance on the final integrated RC remain separate.
-
 
 ## PA5 session — SCRUM-94 main-only API smoke (2026-12-05 to 2026-12-06)
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending review of this session | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -2016,17 +2015,36 @@ Verification: document table structure, relative links and diff whitespace check
 
 Codex refreshed this task's current-state draft after #127/#145 merged, using GitHub, the PA5 assignment and live Jira read-back. Preserved historical meeting records and left future meeting attendance, decisions, official dates and final RC results unconfirmed. Hưng will supply live AI configuration later. Checked Markdown table shape, relative links and whitespace before handoff. No separate message was sent to team members.
 
-
 ## PA5 same-session handoff — scrum-112-hung (2026-12-07)
 *Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
 
 Updated only current preparation/draft evidence after publishing #146 (031: 11 Pass / 3 Blocked; Dự) and #147 (editor: 1/1 real-API journey; Duy), and Jira scoped DoD follow-up (91/127 Done, parent 92 In Progress). Preserved historical meeting/PA1–PA4 records and future-meeting blanks. Real provider configuration, case 04 date/clock, RC acceptance and reflection confirmation remain open. No meeting outcome, peer approval or message to another member is inferred. Verified whitespace/table structure and protected historical content.
 
-
 ## PA5 session — SCRUM-112 PR review corrections (2026-12-08)
 *Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), re-review requested after push | Edited by: Lê Quốc Hưng (LqHung06)*
 
 Corrected the misplaced SCRUM-112 session body and Verification paragraph after Duy's review: moved them out of the SCRUM-94 main-only API smoke entry into their original dated heading and added attribution. Preserved all original nonempty log lines; no historical execution result changed. Checked section ownership, Markdown structure and whitespace. No new application or RC test claimed.
+
+## PA5 session — SCRUM-114 synchronize with main (2026-12-07)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: assigned PR reviewer, pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+- User authorized resolving the three open documentation PR conflicts before continuing PA5 work. Codex merged main 209e376 into this existing branch and preserved both complete AI-log histories in order. Only the AI log conflicted; the task-specific documentation was retained.
+- Verification: whitespace and conflict-marker checks, source-preservation checks and comparison of the task-specific documents with the pre-merge head. No runtime behavior changes or new meeting outcomes are claimed. Assigned peer approval remains required.
+
+## PA5 session — SCRUM-114 current evidence refresh (2026-12-07)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: assigned reviewer, pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Codex refreshed this task's current-state draft after #127/#145 merged, using GitHub, the PA5 assignment and live Jira read-back. Preserved historical meeting records and left future meeting attendance, decisions, official dates and final RC results unconfirmed. Hưng will supply live AI configuration later. Checked Markdown table shape, relative links and whitespace before handoff. No separate message was sent to team members.
+
+## PA5 same-session handoff — scrum-114 (2026-12-07)
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Updated only current preparation/draft evidence after publishing #146 (031: 11 Pass / 3 Blocked; Dự) and #147 (editor: 1/1 real-API journey; Duy), and Jira scoped DoD follow-up (91/127 Done, parent 92 In Progress). Preserved historical meeting/PA1–PA4 records and future-meeting blanks. Real provider configuration, case 04 date/clock, RC acceptance and reflection confirmation remain open. No meeting outcome, peer approval or message to another member is inferred. Verified whitespace/table structure and protected historical content.
+
+## PA5 session — SCRUM-114 PR review corrections (2026-12-08)
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), re-review requested after push | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Corrected the misplaced SCRUM-114 session body and Verification paragraph after Duy's review: moved them out of the SCRUM-94 main-only API smoke entry into their original dated heading and added attribution. Preserved all original nonempty log lines; no historical execution result changed. Checked section ownership, Markdown structure and whitespace. No new application or RC test claimed.
 
 ## PA5 session — SCRUM-94 acceptance on merged main (2026-12-07)
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -2037,3 +2055,13 @@ Codex reran the existing opt-in real-API Playwright editor journey against unmod
 *Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), re-review pending | Edited by: Lê Quốc Hưng (LqHung06)*
 
 Same-day follow-up: synchronized main d580fbb after #147 merged. Preserved the repaired session ownership and the full main recipe-editor acceptance entry; no additional runtime test claimed.
+
+## PA5 session — SCRUM-114 sync after PR #147 (2026-12-08)
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), re-review pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Same-day follow-up: synchronized main d580fbb after #147 merged. Preserved the repaired session ownership and the full main recipe-editor acceptance entry; no additional runtime test claimed.
+
+## PA5 session — SCRUM-112 sync after PR #141 (2026-12-08)
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), approval to be checked after push | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Merged main fe3af93 after #141. Resolved only the shared AI log by keeping every complete SCRUM-112 and SCRUM-114 session under its own attributed heading, preserving their corrected bodies and verification paragraphs. Shared sessions remain identical; both source histories retain all nonempty lines. The contribution draft is unchanged and Sprint 05 report matches main. Checked section ownership, log preservation, whitespace and clean application-source diff; no new runtime or meeting evidence claimed.
