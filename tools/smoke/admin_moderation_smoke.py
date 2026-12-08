@@ -2,15 +2,21 @@
 
 Run from any folder after `docker compose up -d db mailpit app` in src/backend with the bootstrap Administrator set:
     SMOKE_ADMIN_EMAIL=... SMOKE_ADMIN_PASSWORD=... python -X utf8 tools/smoke/admin_moderation_smoke.py [out.json]
+SMOKE_BASE / SMOKE_MAIL override the app and Mailpit origins. Exit code is 1 when any required case is not PASS.
+`python tools/smoke/admin_moderation_smoke.py --self-test` runs the offline regression checks of this script.
 It registers three fresh users per run (verified through Mailpit) and leaves its recipes in the database.
 """
-import json, os, re, struct, sys, time, uuid, zlib, urllib.parse, urllib.request, urllib.error
+import json, os, re, struct, sys, threading, time, traceback, uuid, zlib, urllib.parse, urllib.request, urllib.error
 
-BASE = "http://localhost:8080/api/v1"
-MAIL = "http://localhost:8025/api/v1"
+ORIGIN = os.environ.get("SMOKE_BASE", "http://localhost:8080")
+BASE = ORIGIN + "/api/v1"
+MAIL = os.environ.get("SMOKE_MAIL", "http://localhost:8025") + "/api/v1"
 PW = "Smoke@123456"
 RUN = uuid.uuid4().hex[:6]
 results = []
+# T01, T02 and R16 run only on an empty database, so they are not required.
+EXPECTED = (["R01", "R02"] + [f"R{i:02d}" for i in range(3, 16)] + [f"F{i:02d}" for i in range(1, 19)]
+            + ["P01", "P02", "P03", "P04", "I01", "I02"])
 
 
 def req(method, path, token=None, body=None, raw=None, ctype=None):
@@ -25,10 +31,16 @@ def req(method, path, token=None, body=None, raw=None, ctype=None):
     r = urllib.request.Request(url, data=data, method=method, headers=headers)
     try:
         with urllib.request.urlopen(r) as resp:
-            txt = resp.read().decode() or "null"
-            return resp.status, json.loads(txt) if txt[:1] in "[{n" else txt
+            data = resp.read()
+            ct = resp.headers.get_content_type()
+            if not data:
+                return resp.status, None
+            if "json" in ct:
+                return resp.status, json.loads(data.decode())
+            # media (cover URLs) stays bytes; only text is decoded
+            return resp.status, data.decode() if ct.startswith("text/") else data
     except urllib.error.HTTPError as e:
-        txt = e.read().decode()
+        txt = e.read().decode(errors="replace")
         try:
             return e.code, json.loads(txt)
         except ValueError:
@@ -40,6 +52,11 @@ def check(cid, name, got, want, note=""):
     results.append((cid, name, "PASS" if ok else "FAIL", f"{got}" + (f" | {note}" if note else "")))
     print(("PASS" if ok else "FAIL"), cid, name, got, note)
     return ok
+
+
+def is_image(body):
+    sigs = (b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff", b"GIF8")
+    return isinstance(body, bytes) and (body.startswith(sigs) or (body[:4] == b"RIFF" and body[8:12] == b"WEBP"))
 
 
 def png():
@@ -134,20 +151,25 @@ def main():
     r1 = new_recipe(author, f"Canh smoke duyệt {RUN}", opts)
     r2 = new_recipe(author, f"Canh smoke từ chối {RUN}", opts)
     r3 = new_recipe(author, f"Canh smoke yêu cầu sửa {RUN}", opts)
-    check("F01", "060 submit x3 -> PENDING", True, True, f"ids {r1},{r2},{r3}")
+    s, mine = req("GET", "/me/recipes", author)
+    st = {i["id"]: i["status"] for i in (mine.get("items") or [])} if s == 200 else {}
+    check("F01", "060 submit x3 -> PENDING", [st.get(r) for r in (r1, r2, r3)], ["PENDING"] * 3, f"ids {r1},{r2},{r3}")
 
     s, q = req("GET", "/admin/moderation/recipes?page=0&size=50", mod)
     ids = [i.get("id") or i.get("recipeId") for i in (q.get("items") or q.get("content") or [])] if s == 200 else []
     check("F02", "Moderator queue lists 060 submissions", all(r in ids for r in (r1, r2, r3)), True, f"status {s}")
 
     s, det = req("GET", f"/admin/moderation/recipes/{r1}", mod)
-    check("F03", "Moderator opens 060 submission detail", s, 200,
-          f"steps={len(det.get('steps', []))} ingredients={len(det.get('ingredients', []))} cover={bool(det.get('coverImageUrl'))}" if s == 200 else str(det)[:150])
-    ver = det.get("version", 0) if s == 200 else 0
-    if s == 200 and det.get("coverImageUrl"):
-        cu = det["coverImageUrl"]
-        cs, _ = req("GET", cu if cu.startswith("http") else "http://localhost:8080" + cu)
-        check("F04", "Cover URL from detail loads", cs, 200, cu)
+    det = det if s == 200 else {}
+    got = (s, det.get("id"), len(det.get("steps") or []), len(det.get("ingredients") or []), bool(det.get("coverImageUrl")))
+    check("F03", "Moderator opens 060 submission detail (status, id, steps, ingredients, cover)", got, (200, r1, 2, 1, True))
+    ver = det.get("version", 0)
+    cu = det.get("coverImageUrl")
+    if cu:
+        cs, cb = req("GET", cu if cu.startswith("http") else ORIGIN + cu)
+        check("F04", "Cover URL from detail loads an image", (cs, is_image(cb)), (200, True), f"{cu} {len(cb) if isinstance(cb, bytes) else str(cb)[:80]}")
+    else:
+        check("F04", "Cover URL from detail loads an image", "no coverImageUrl in AD03 detail", "image")
 
     s, d = req("GET", f"/recipes/{r1}")
     check("F05", "Public detail of PENDING recipe hidden", s, 404)
@@ -171,8 +193,9 @@ def main():
     check("F11", "Moderator rejects -> 200", s, 200, str(b)[:150])
     s, mine = req("GET", "/me/recipes", author)
     items = {i["id"]: i for i in (mine.get("items") or mine.get("content") or [])}
-    check("F12", "My Recipes shows REJECTED + reason", (items.get(r2) or {}).get("status"), "REJECTED",
-          json.dumps(items.get(r2), ensure_ascii=False)[:200])
+    card = items.get(r2) or {}
+    check("F12", "My Recipes shows REJECTED + reason", (card.get("status"), "Ảnh chưa rõ món" in (card.get("lastMessage") or "")),
+          ("REJECTED", True), json.dumps(card.get("lastMessage"), ensure_ascii=False))
 
     s, det3 = req("GET", f"/admin/moderation/recipes/{r3}", mod)
     s, b = req("POST", f"/admin/moderation/recipes/{r3}/request-revision", mod,
@@ -204,7 +227,9 @@ def main():
         s, rd = req("GET", f"/admin/reports/{rid}", mod)
         check("P03", "Moderator opens report dossier", s, 200)
         s, b = req("POST", f"/admin/reports/{rid}/resolve", mod, {"action": "DISMISS", "reason": "Không vi phạm"})
-        check("P04", "Moderator dismisses report -> 200", s, 200, str(b)[:120])
+        s2, rd = req("GET", f"/admin/reports/{rid}", mod)
+        check("P04", "Moderator dismisses report -> 200, re-read DISMISSED", (s, rd.get("status") if s2 == 200 else s2),
+              (200, "DISMISSED"), str(b)[:120])
 
     # proposed ingredient from the 060 wizard -> AD11 queue
     s, pq = req("GET", "/admin/ingredient-proposals?page=0&size=50", mod)
@@ -234,9 +259,74 @@ def main():
     s, fe = req("GET", "/recipes/featured")
     check("F18", "Homepage featured shows pinned recipe (020)", r1 in [i.get("id") for i in (fe if isinstance(fe, list) else fe.get("items", []))], True, str(fe)[:150])
 
-    with open(sys.argv[1] if len(sys.argv) > 1 else "smoke96.json", "w", encoding="utf-8") as f:
+
+
+def finish(out):
+    """Record every required case that never ran as BLOCKED, write the JSON, return the exit code."""
+    seen = {r[0] for r in results}
+    for cid in EXPECTED:
+        if cid not in seen:
+            results.append((cid, "", "BLOCKED", "not run: prerequisite missing or earlier error"))
+    with open(out, "w", encoding="utf-8") as f:
         json.dump({"run": RUN, "results": results}, f, ensure_ascii=False, indent=1)
-    print(sum(r[2] == "PASS" for r in results), "/", len(results), "PASS")
+    passed = sum(r[2] == "PASS" for r in results)
+    print(passed, "/", len(results), "PASS")
+    return 0 if passed == len(results) else 1
 
 
-main()
+def run(out, body=main):
+    try:
+        body()
+    except Exception as e:  # keep the partial results
+        traceback.print_exc()
+        results.append(("ERROR", type(e).__name__, "FAIL", str(e)[:200]))
+    return finish(out)
+
+
+def self_test():
+    import http.server, tempfile
+    global results
+    img = png()
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            body, ct = (img, "image/png") if self.path == "/c.png" else (b'{"a":1}', "application/json")
+            self.send_response(200)
+            self.send_header("Content-Type", ct)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *a):
+            pass
+
+    srv = http.server.HTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    host = f"http://127.0.0.1:{srv.server_port}"
+    s, b = req("GET", host + "/c.png")
+    assert (s, b, is_image(b)) == (200, img, True), "a 200 PNG must come back as bytes"
+    assert req("GET", host + "/j") == (200, {"a": 1})
+    assert not is_image("text") and not is_image(b"")
+    srv.shutdown()
+
+    tmp = os.path.join(tempfile.mkdtemp(), "r.json")
+    results = []
+    assert run(tmp, lambda: [check(c, c, 1, 1) for c in EXPECTED]) == 0
+    results = []
+    assert run(tmp, lambda: [check(c, c, 1, 2 if c == "F07" else 1) for c in EXPECTED]) == 1, "one FAIL must exit 1"
+    results = []
+    gone = {"F04", "P03", "P04", "I02"}  # no cover, no report row, no proposal
+    assert run(tmp, lambda: [check(c, c, 1, 1) for c in EXPECTED if c not in gone]) == 1
+    assert {r[0] for r in results if r[2] == "BLOCKED"} == gone
+    results = []
+    assert run(tmp, lambda: (check("R01", "x", 1, 1), 1 / 0)) == 1
+    saved = json.load(open(tmp, encoding="utf-8"))["results"]
+    assert saved[0][:3] == ["R01", "x", "PASS"] and any(r[0] == "ERROR" for r in saved), "partial JSON must be kept"
+    print("self-test OK")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--self-test"]:
+        self_test()
+    else:
+        sys.exit(run(sys.argv[1] if len(sys.argv) > 1 else "smoke96.json"))
