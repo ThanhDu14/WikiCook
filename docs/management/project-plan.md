@@ -4,10 +4,12 @@
 **Project Name:** WikiCook — Intelligent Culinary & Meal Planning Ecosystem
 **Team:** Group 05
 **Process Model:** Agile Scrum (5 Sprints, replacing the classic RUP lifecycle phases of the `rup_sdpln_sp.dot` template)
-**Document Version:** 2.1-draft (SCRUM-115 PA5 update; v2.0 retained as the historical PA3 baseline)
-**Date:** December 05, 2026 (PA5 draft update; final Review/Retrospective pending)
+**Document Version:** 2.2-draft (09/12 SCRUM-115 status update; earlier baselines retained)
+**Date:** December 09, 2026 (current-state update; actual 11/12 Review/Retrospective pending)
 
 > **PA5 control note (05/12/2026, SCRUM-115):** Section 6 supersedes the old Sprint 4/5 estimates, release dates, role names and demo assumptions elsewhere in this historical plan. Sections 1–5 retain the decisions and estimates recorded for PA2/PA3. Section 6 is a progress draft, not a final release sign-off.
+
+> **Current reference (09/12/2026):** [Section 7](#7-pa5-current-status-and-outstanding-acceptance--09122026-scrum-115) updates the 05–07/12 progress snapshot in Section 6. Earlier sections and the dated control note above remain historical; their approvals do not approve this v2.2-draft. Review by Chung is pending.
 
 ---
 
@@ -26,6 +28,7 @@
 | **Section 4.4** | Software Build & Release Plan (v0.1 → v1.0 RC) | **Mai Văn Hiển (MaiHien3507)** | **Lê Quốc Hưng (LqHung06)** | **Lê Quốc Hưng (LqHung06)** | `SCRUM-45` |
 | **Section 5** | Project Monitoring, Control & Definition of Done | **Lê Quốc Hưng (LqHung06)** | **Nguyễn Thành Dự (ThanhDu14)** | **Lê Quốc Hưng (LqHung06)** | `SCRUM-28` |
 | **Appendices** | Jira Board Verification & Revision History | **Mai Văn Hiển & Trần Nguyễn Công Chung** | **Lê Quốc Hưng (LqHung06)** | **Lê Quốc Hưng (LqHung06)** | `SCRUM-29`, `SCRUM-42` |
+| **Section 7** | PA5 current status and outstanding acceptance — 09/12/2026 | **Lê Quốc Hưng (LqHung06), with Codex assistance** | **Trần Nguyễn Công Chung (itzchugnn), pending** | **Lê Quốc Hưng (LqHung06)** | `SCRUM-115` |
 
 ### Revision History
 *Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed & Approved by: Lê Quốc Hưng (LqHung06) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -43,6 +46,7 @@
 | **04/11/2026** | `v2.0-draft` | PA3 draft revision (`SCRUM-59`): Sprint 3 schedule moved to the real milestones (all work done by 05/11/2026, Moodle deadline 00:00 on 08/11/2026, buffer 06–07/11) replacing the old 13/11 estimate; `Build v0.5` scope, date and gate aligned with the repository; new Sprint 03 risks `RSK-S3-01` to `RSK-S3-03`; per-subsection attribution lines. No TA feedback was available, so changes follow a consistency audit (see `Changes.md`, section A). | Mai Văn Hiển (`MaiHien3507`) — review by Lê Quốc Hưng pending |
 | **06/11/2026** | `v2.0` | PA3 final revision (`SCRUM-67`): cross-checked with Vision `v2.0` (`SCRUM-60`), the Use-Case Model (`SCRUM-49`: 10 features, 64 use cases) and the Sprint 03 Report; `Build v0.5` statements re-checked against `main` (Flyway `V001`–`V303` and `V401`–`V403`, in-process Mock LLM, CI steps, JaCoCo rule, health endpoint); Sprint 3 timeline task IDs aligned with the Jira due dates; TA feedback status recorded (none received, `SCRUM-47`). Finalised on 06/11, one day after the `SCRUM-67` due date of 05/11, inside the buffer (see `Changes.md`, section A). | Mai Văn Hiển (`MaiHien3507`); editor Nguyễn Đức Duy; reviewer Lê Quốc Hưng — approved 06/11/2026 |
 | **05/12/2026** | `v2.1-draft` | Added the operative PA5 schedule, ten-group evidence matrix, RC plan and current risks in Section 6; retained prior history and marked final retrospective/acceptance pending. | Lê Quốc Hưng (`LqHung06`); reviewer Trần Nguyễn Công Chung pending |
+| **09/12/2026** | `v2.2-draft` | Added Section 7 with main 4fc9622, live Jira/PR read-back, merged fixes, separate pending-review retests and current risks. Preserved Sections 1–6 and meeting history; no 11/12 Review/Retrospective outcome or final RC/ZIP approval. | Lê Quốc Hưng (`LqHung06`), with Codex assistance; reviewer Trần Nguyễn Công Chung pending |
 
 ---
 
@@ -810,3 +814,69 @@ This is an evidence matrix, not a percentage of completed features. A merged sli
 - [ ] Capture actual Jira evidence and reconcile status with owner/acceptance, rather than treating every merged PR as a Done task.
 - [ ] Confirm official course dates, final execution/bug results, remaining NFR measurements and RC/package identity.
 - [ ] Obtain Chung’s review before labeling this plan final.
+
+## 7. PA5 Current Status and Outstanding Acceptance — 09/12/2026 (SCRUM-115)
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending this update | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+This **v2.2-draft** is the current progress reference and supersedes Section 6 only for current-state statements. Sections 1–6, the 05–07/12 snapshots, earlier approvals and planned dates remain historical records. This update is not a Sprint Review/Retrospective, a Code Freeze declaration or a final release approval. No meeting outcome for **11/12/2026** is recorded.
+
+### 7.1. Snapshot, Sources and Evidence Boundaries
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+- Application baseline: [main `4fc9622464831208b423b7f9aecd594978723aa3`](https://github.com/ThanhDu14/WikiCook/commit/4fc9622464831208b423b7f9aecd594978723aa3), including [#157](https://github.com/ThanhDu14/WikiCook/pull/157). GitHub merges/open PRs, remote tags and Jira were read on 09/12; no new runtime test was run while editing these management documents.
+- Jira read-back: `project = SCRUM AND key >= SCRUM-91 ORDER BY key ASC`, all **44** returned issues through SCRUM-134, no next page. The **27 original planned issues** SCRUM-91–117 are **2 Done / 8 In Progress / 7 In Review / 10 To Do**. Six retrospective issues, five reconciliation children and six Bugs are separate populations; these counts are not a feature-completion percentage.
+- [#146](https://github.com/ThanhDu14/WikiCook/pull/146), head `7316a97`, and [#164](https://github.com/ThanhDu14/WikiCook/pull/164), head `d41b589`, are open with successful frontend CI, awaiting Dự and Duy respectively. Their evidence is reviewable off-main, not merged acceptance. Other current gaps are detailed in the [09/12 management audit](reports/sprint-05/scrum-115-management-audit.md#current-state-follow-up--09122026).
+- Existing runtime evidence was produced in the cited runs by its recorded testers/Codex automation. This source review does not convert those results into Hưng's independent manual testing or a fresh execution on this branch.
+
+### 7.2. Ten-Group Delivery and Acceptance Matrix
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+| Group | Verified delivery / evidence at this snapshot | Remaining work and owner |
+| --- | --- | --- |
+| 010/011 | [#135](https://github.com/ThanhDu14/WikiCook/pull/135) and [#136](https://github.com/ThanhDu14/WikiCook/pull/136) merged 08/12; Jira SCRUM-100 is Done. The old Q22/review/mirror merge blockers in Section 6 are historical. | SCRUM-130–134 remain To Do on Jira, with no new retest claimed here. [#163](https://github.com/ThanhDu14/WikiCook/pull/163) changes Cooksnap retention in spec 011 but is still Request changes; main still deletes those photos during account deletion. Hiển/Chung address the policy/code/test handoff, reviewed by Hưng. Collection-dependent/final RC checks remain separate. |
+| 020 | Existing search/home plus the published recipe read API used by merged 060/050 integration. | Full public Recipe Detail and search → detail handoff are not established by an API read alone. [#119](https://github.com/ThanhDu14/WikiCook/pull/119) remains Draft/conflicting; [#161](https://github.com/ThanhDu14/WikiCook/pull/161) search/090 test evidence is open. Dự/Hiển, with assigned reviewers Duy/Dự. |
+| 030/031 | Existing planners, merged #145 and reviewed cases #127. Historical 07/12 execution on `209e376` remains 11 Pass / 3 Blocked in #146. | Separate 09/12 case 04 on `4fc9622` + controlled clock passes with built-in mock/AUTO fallback; #146 awaits Dự. Cases 02/14 still need Hưng's authorized live configuration/quota; accepted-RC replay remains. Do not combine runs into a single-build total. |
+| 040 | Existing backend shopping-list slice and frontend/manual/local checklist delivery. | Meal-plan import/detail work in #119 is not merged. Dự/Duy/Hưng/Chung verify their owned remaining criteria and integrated import on an accepted RC; documentary reconciliation does not close the entire feature. |
+| 050 | [#150](https://github.com/ThanhDu14/WikiCook/pull/150) merged 08/12: Cooking Mode reads the 060 recipe API. The independent/static-reader-only statement in Section 6 is superseded for this delivery. | [#159](https://github.com/ThanhDu14/WikiCook/pull/159) test design remains Request changes/conflicting. Chung fixes reproducible setup/expected results/incomplete-recipe coverage; Hưng reviews. Physical-device, Wake Lock, speech/noise and reference-clock timer acceptance remain unmeasured here. |
+| 060 | Backend #129, wizard #128 and acceptance #147 merged. [#154](https://github.com/ThanhDu14/WikiCook/pull/154) / [#156](https://github.com/ThanhDu14/WikiCook/pull/156) reconcile Spec Kit/coverage-rule evidence. #164 retests main `4fc9622`. | Duy reviews #164. Shared 060 tasks, additional recovery/auth branches, full public detail/reader reuse, published-recipe revision/step-photo criteria and final RC/upgrade acceptance remain open; six browser checks are not whole-feature sign-off. |
+| 070 | Existing reviews/Cooksnap delivery and moderation integration; V501 has nullable authors with SET NULL. | [#144](https://github.com/ThanhDu14/WikiCook/pull/144) test evidence and [#160](https://github.com/ThanhDu14/WikiCook/pull/160) backend reconciliation are conflicting. SCRUM-130 concerns an unverified user posting a review with photos. Chung/Dự/Hiển settle account-deletion retention and verify actual photos/anonymous rendering without treating unmerged #163 as code. |
+| 080 | [#134](https://github.com/ThanhDu14/WikiCook/pull/134) has successful CI and no merge conflict; SCRUM-99 is In Review. | Still unmerged, awaiting Dự. Hiển owns collections implementation/acceptance, real detail integration and deletion cascade; no 080 runtime delivery on main is claimed. |
+| 090 | [#143](https://github.com/ThanhDu14/WikiCook/pull/143) remains unmerged, Request changes and conflicting. | Dự fixes the before-commit recalculation handoff and asynchronous allergen test, then requests re-review by Hưng/Chung as appropriate. Hiển's verification in #161 remains reviewable work; no live accuracy or nutrition delivery on main is claimed. |
+| 100 | [#132](https://github.com/ThanhDu14/WikiCook/pull/132) merged 08/12; #157 merged 09/12 fixes the recipe-media prefix. #164 reports 39/39 smoke checks, including F04 HTTP 200. | Duy reviews new evidence; Chung owns SCRUM-129 disposition (still To Do). Earlier F04=401 evidence stays historical; final clean/upgrade/RBAC, remaining visual screens and complete search/detail handoffs are not certified by this scoped retest. |
+
+### 7.3. Test Evidence, Jira and Release Gates
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+| Item | Current evidence | Required next acceptance |
+| --- | --- | --- |
+| SCRUM-94 retest | [#164 report at `d41b589`](https://github.com/ThanhDu14/WikiCook/blob/d41b5896f896187defc2a2ce1917a2f90a591ae1/docs/test/scrum-94-retest-2026-12-09.md): 6/6 browser journeys (four real API, two fake HTTP), 39/39 supporting Admin smoke checks, cover persistence across app restart. | Duy's review and remaining applicable DoD/RC criteria. Phone result is a 360 px Chromium viewport, not a physical-device test. SCRUM-94 stays In Review. |
+| SCRUM-103 retest | [#146 case 04 at `7316a97`](https://github.com/ThanhDu14/WikiCook/blob/7316a97318084cc3797dd2f2fd322ccec36f5a77/docs/test/scrum-103-case04-2026-12-09.md): 11:00 ICT Wednesday fixed backend/browser clock; 14 eligible slots; two Wednesday lunch/dinner items; previous-week entry absent. | Dự's review. Actual output AUTO/AUTO_NO_AI from built-in mock is not live AI success. Preserve all 24 old artifacts and the old case 04 Blocked row; cases 02/14 and accepted RC remain pending. SCRUM-103 stays In Review. |
+| Registration execution | [#152](https://github.com/ThanhDu14/WikiCook/pull/152) merged: dated run `d580fbb`, 18 Pass / 5 Fail / 1 Blocked in [test-cases.md §5](../test/test-cases.md). | Owners address SCRUM-130–134 and real prerequisites/retests. The ledger's label RC-1208 is not proof of an annotated remote RC tag or final package. This update reruns none of these cases. |
+| Reconciliation | Parent SCRUM-92 In Progress; child SCRUM-127 Done; SCRUM-124/125/126/128 To Do despite merged slices and branch work. | Owner/reviewer checks of source/tasks/mirrors/AI logs before closure; no child is auto-closed from a PR merge. |
+| Board/merge differences | SCRUM-93/96/104/111/113/117 remain To Do; related delivery/evidence exists in merged #129/#132/#152/#148/#155/#126, with broader DoD still separate. | Hưng coordinates an owner read-back; owners verify the complete task before transitions. SCRUM-129 remains To Do despite #157 and F04 retest; do not call the Jira Bug closed. No Jira field was edited in this document update. |
+| Reports and package | Demo script [#148](https://github.com/ThanhDu14/WikiCook/pull/148) and Hưng's contribution draft [#142](https://github.com/ThanhDu14/WikiCook/pull/142) are merged. AI log normalization #155 is merged; final AI report #149, requirements #151 and architecture #162 are open. | Duy/Hiển/Chung finish their respective reports and reviewer checks. A merged draft is not a rehearsal, confirmed first-person handoff or final reflective report. |
+| RC identity | Remote tag read-back found only `v0.8.0-beta.1`; no `v1.0.0-rc.*` tag was listed. PDF preparation #126 is merged. | Dự records the accepted main SHA, images, migrations, seed, AI mode and exact intended ZIP; Chung audits that ZIP. Final exports, clean/upgrade acceptance and measured NFRs remain pending. |
+
+The [merged demo script](reports/sprint-05/scrum-111-demo-script.md) is at its actual path, not `docs/management/demo-script.md`. `docs/test/test-report.md`, `docs/ai_log/ai-usage-report.md` and `docs/management/reflective-report.md` were absent from this main tree. Open PRs/off-main work are not described as nonexistent.
+
+### 7.4. Current Risks and Near-Term Actions
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+| Risk | 09/12 disposition and next action | Owner / closure evidence |
+| --- | --- | --- |
+| R5-01 Integration incomplete | 080/090 and full detail/import are still unmerged; API readers and core editor/Admin checks do not establish all ten groups. | Hiển/Dự/Duy/Chung: reviewed integration plus exact-RC execution. |
+| R5-02 Board and source differ | SCRUM-100 is now Done; several task/Bug/child rows still lag merged slices or need wider acceptance. Preserve actual Jira states. | Hưng coordinates owner verification; assigned reviewer and full DoD before closure. |
+| R5-03 Test evidence incomplete | Case 04 date setup is now exercised in open #146; live cases 02/14, final RC and #159/#144 case reviews remain. | Hưng/Chung/Dự: reviewed per-build results, real Bug/retest links and honest pending measurements. |
+| R5-04 Verification/behavior gaps | Old Q22 merge blockers and old F04 failure are superseded by merged corrections and new scoped evidence, not erased. SCRUM-130–134 and #163's new policy/implementation split are current risks. | Hiển/Chung/Duy: fixes, owner retests and coordinated policy/tasks/UI coverage; no false closure from green CI. |
+| R5-05 AI availability/correctness | Hưng has not yet supplied the authorized live provider/quota configuration; 090 remains unmerged. | Hưng/Dự/Hiển: authorized configuration and redacted live correctness/privacy evidence; mock and fallback explicitly identified. |
+| R5-06 Dates and meeting evidence | Standup 02 and Code Freeze were planned for 08/12, but actual meeting/decision fields remain unconfirmed; no new official deadline/demo/TA answer was supplied. | Hưng/Duy obtain real records/answers and record their actual confirmation dates; no backdated decision or invented deadline. |
+| R5-07 Final release not accepted | Reflection, final AI/test summaries, accepted RC and intended ZIP are not complete on main. | All owners; Chung reviews this update and final exact-package QA. |
+
+Keep the existing internal targets: rc.1/Bug Bash **09/12** (Bug Bash planned 20:00–22:00), rehearsal 1 **10/12**, Review/Retrospective and package dry run **11/12** (meeting planned 20:00), QA/rehearsal 2 **12/12**, internal packaging **12–13/12**, rehearsal 3 before the official demo once announced. These are plans, not recorded events or newly agreed dates. Jira's older scheduled sprint end needs live confirmation before extension/closeout; no sprint date was changed here.
+
+- [ ] Record the actual Standup 02 logistics, member updates and Code Freeze decision if confirmed; retain blank fields until supplied.
+- [ ] Refresh Hưng's 3–5-sentence contribution with dated evidence, then obtain his confirmation for handoff before 10/12; do not invent a completed handoff.
+- [ ] Coordinate the outstanding owner/reviewer task, Bug and reconciliation checks without changing others' acceptance claims.
+- [ ] Obtain reviews for #146/#164 and the remaining delivery PRs; recheck conditions after any merge.
+- [ ] Record the real **11/12 Review/Retrospective only after it happens**, including attendance, Glad/Sad/Mad, decisions and actions from actual records. No such results are added here.
+- [ ] Recheck final RC/ZIP identity, test results, NFR measurements, official dates and Chung's review before finalizing SCRUM-115.
