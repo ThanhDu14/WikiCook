@@ -1,969 +1,1496 @@
-# Thiết kế CSDL toàn dự án WikiCook (PostgreSQL 16)
+# WikiCook Database Schema (PostgreSQL 16)
 
-*Soạn bởi: Nguyễn Thành Dự (ThanhDu14) | Review: _(chờ A – quy ước chung, B – nhóm công thức)_ | Trạng thái: **bản nháp tổng hợp 18/10/2026, đã rút gọn***
+*Performed by: Mai Văn Hiển (MaiHien3507) (final update, `SCRUM-110`) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Thành Dự (ThanhDu14) (original draft of 2026-10-18) | Status: **final reference, baseline `origin/main` `4fc9622` (2026-12-09)***
 
-File này gom toàn bộ CSDL của 12 spec vào một chỗ: sơ đồ quan hệ, khóa chính, khóa ngoại, hành vi khi xóa và cách nạp dữ liệu cào từ angingon.com. Phần công thức/nguyên liệu dựa trên [bản nháp của B](draft-recipes-ingredients.md), bổ sung những gì dữ liệu cào và AI planner cần (🆕) và rút gọn các bảng nhỏ thành cột (✂️). Khi nhóm duyệt, nội dung chuyển vào `README.md` (đặc tả CSDL chung theo [file phân công](../../management/w1-spec-design-assignment.md#2-phần-csdl-của-từng-người)).
+This file describes the database exactly as the Flyway migrations of `src/backend/wikicook-db/src/main/resources/db/migration/` create it (24 versioned files `V001` to `V503` and one repeatable file). It replaces the abbreviated design draft of 2026-10-18, which described the planned schema of all twelve specs. **The SQL is the source of truth:** the column, constraint, index, foreign-key and enumeration tables below were produced by a script that parses the migration files, so they follow the SQL and not an earlier plan. Tables that a spec plans but no migration creates are kept apart in Section 9 and are never drawn as existing.
 
-> **Ký hiệu:** 🆕 *bổ sung so với bản nháp của B* · ✂️ *rút gọn (gộp bảng thành cột hoặc gộp bảng)* · ❓ *cần chốt (mục 8)* · **PK** khóa chính · **FK** khóa ngoại · **UK** unique
-
----
-
-## 1. Quy ước chung
-
-| Vấn đề | Quy ước |
-|---|---|
-| Khóa chính | `BIGINT GENERATED ALWAYS AS IDENTITY`; bảng nối dùng PK kép; bảng 1–1 dùng FK làm PK |
-| Enum | `VARCHAR` + `CHECK (... IN (...))`, map `@Enumerated(EnumType.STRING)` |
-| Thời gian | `created_at`, `updated_at` kiểu `TIMESTAMPTZ NOT NULL DEFAULT now()` (không ghi lại trong từng bảng bên dưới) |
-| Tên | `snake_case`, tên bảng số nhiều |
-| Xóa | Công thức không xóa cứng khi đã xuất bản (`status = 'ARCHIVED'`); danh mục dùng `is_active`; dữ liệu cá nhân xóa theo tài khoản |
-| Đa hình | **Không** dùng cặp `target_type + target_id` khi cần toàn vẹn: dùng nhiều cột FK có thể NULL + `CHECK (num_nonnulls(...) = 1)`. Ngoại lệ duy nhất: `audit_logs` (nhật ký phải sống sót khi đối tượng bị xóa) |
-| Bảng nhỏ | Thông tin 1–1 hoặc danh sách cố định vài giá trị lưu thành cột (boolean, mảng) thay vì bảng riêng |
-| Extension | `unaccent`, `pg_trgm`, `vector` (pgvector) – có sẵn trong Docker Compose của C |
-| Migration | Flyway `V{n}__{mo_ta}.sql`, mỗi người một dải số (mục 7) |
+> **Legend:** **PK** primary key · **FK** foreign key · **UK** unique · "(added V211)" marks a column or index that a later migration added to the table of an earlier one. The older design note for the recipe tables, [draft-recipes-ingredients.md](draft-recipes-ingredients.md), is a superseded draft; where it differs from this file, this file is right.
 
 ---
 
-## 2. Bản đồ module → bảng
+## 1. Conventions
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Thành Dự (ThanhDu14), original draft of 2026-10-18*
 
-| Nhóm | Spec | Bảng | Phụ trách |
-|---|---|---|---|
-| Tài khoản & bảo mật | 010 | `users`, `user_sessions`, `one_time_tokens`, `login_attempts` | A |
-| Hồ sơ ăn uống | 011 | `allergens`, `user_allergens`, `user_excluded_ingredients`, `user_preferred_cuisines` (phần còn lại là cột của `users`) | A |
-| Danh mục dùng chung | 020, 060, 040 | `cuisines`, `categories`, `tags`, `units`, `aisle_categories` | B, D |
-| Nguyên liệu | 060, 011, 040 | `ingredients`, `ingredient_allergens` | B |
-| Công thức | 060, 020 | `recipes`, `recipe_ingredients`, `recipe_steps`, `recipe_media`, `recipe_tags`, `recipe_revisions`, `recipe_status_history` | B |
-| Meal planner | 030 | `meal_plans`, `meal_plan_items` | C |
-| AI planner & dinh dưỡng | 031, 090 | `recipe_embeddings`, `recipe_nutrition`, `ai_requests` | C |
-| Shopping list | 040 | `shopping_lists`, `shopping_list_items`, `shopping_list_item_sources`, `user_aisle_preferences` | D |
-| Chế độ nấu | 050 | *(không có bảng – lưu ở Local Storage, spec 050 FR-017)* | D |
-| Đánh giá & Cooksnap | 070 | `reviews`, `cooksnaps` | E |
-| Bộ sưu tập | 080 | `collections`, `collection_recipes` | A |
-| Quản trị | 100, 010 | `reports`, `moderation_actions`, `user_suspensions`, `audit_logs` | E |
-
-Tổng: **39 bảng**.
-
-### 2.1. Những gì đã rút gọn (✂️)
-
-| Bỏ | Thay bằng | Lý do |
-|---|---|---|
-| `ingredient_groups` | Cột `recipe_ingredients.group_name` | Dữ liệu cào không có công thức nào nhiều hơn một nhóm |
-| `recipe_meal_types` | Cột `recipes.for_breakfast`, `for_lunch`, `for_dinner`, `is_snack` | Danh sách cố định 4 giá trị |
-| `recipe_dietary_tags` | Cột `recipe_nutrition.diet_labels VARCHAR[]` | Chỉ để hiển thị |
-| `ai_generation_requests`, `ai_quota_usage`, `nutrition_attempts` | Một bảng `ai_requests` | Một chỗ cho mọi lượt dùng AI; hạn mức tính bằng `COUNT` |
-| `unit_aliases`, `ingredient_aliases` | File ánh xạ CSV đi kèm script nhập (mục 5) | Chỉ dùng lúc nhập dữ liệu cào; người dùng gõ thì tìm trigram |
-| `unit_conversions` | Hằng số trong code | Spec 040 chỉ đổi g ↔ kg, ml ↔ l (FR-007) |
-| `user_identities` | Cột `users.google_sub` | Chỉ có một nhà cung cấp (Google) |
-| `dietary_profiles` | Cột `users.diet_type`, `household_size`, `max_cook_time_minutes` | Quan hệ 1–1 |
-| `featured_recipes` | Cột `recipes.featured_position` | |
-| `equipment`, `cooking_methods`, `recipe_equipment`, `recipe_cooking_methods` | `tags.kind` (`TAG`, `EQUIPMENT`, `METHOD`) + `recipe_tags` | Cùng cấu trúc với `tags` |
+| Topic | Rule in the migrations |
+| :--- | :--- |
+| Primary key | `BIGINT GENERATED ALWAYS AS IDENTITY`. Link tables use a composite primary key; `recipe_embeddings`, `recipe_nutrition` use the recipe id as primary key (one row per recipe); `blocked_emails` uses the e-mail hash. |
+| Enumerations | `VARCHAR` with a `CHECK (... IN (...))` constraint, mapped to Java enums with `@Enumerated(EnumType.STRING)`. All values are listed in Section 7. |
+| Time | `created_at` and `updated_at` are `TIMESTAMPTZ NOT NULL DEFAULT now()` where present. `updated_at` is set by the application; there is no trigger (V501 says so on purpose). |
+| Names | `snake_case`, plural table names, `uq_` prefix for unique indexes, `idx_` for the others, `chk_` for named check constraints. |
+| Deletion | A published recipe is never deleted; it becomes `ARCHIVED`. Lookup rows (`cuisines`, `categories`, `tags`, `units`) and ingredients are deactivated with `is_active` where the column exists. Personal data is deleted with the account (`ON DELETE CASCADE`). Every foreign key states its `ON DELETE` action; none uses the default (Section 6). |
+| Polymorphic targets | Not stored as `target_type` plus `target_id` when integrity matters: `reports` and `moderation_actions` use one nullable foreign key per target with `CHECK (num_nonnulls(...) = 1)`. The only exception is `audit_logs`, which has no foreign keys so that the trail outlives its subjects. |
+| Small facts | One-to-one facts are columns, not tables: the dietary profile is `users.diet_type`, `household_size` and `max_cook_time_minutes`; the Google identity is `users.google_sub`; the featured position is `recipes.featured_position`; meal suitability is `recipes.for_breakfast`, `for_lunch`, `for_dinner`, `is_snack`. |
+| Extensions | `unaccent`, `pg_trgm`, `vector` (pgvector), created by `V001`. |
+| Migration numbering | `V0xx` shared base, `V1xx` accounts, `V2xx` ingredients, recipes and profile, `V3xx` planner, AI and nutrition, `V4xx` shopping, `V5xx` community and admin. `V102` to `V105`, `V205`, `V211` are lower than the highest version that already ran on shared databases, so Spring runs Flyway with `out-of-order` enabled (`application.yml`, `spring.flyway`) and the `migrate` container sets `FLYWAY_OUT_OF_ORDER`. There is no `V502`. |
 
 ---
 
-## 3. Sơ đồ quan hệ
+## 2. Module-to-Table Map
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Thành Dự (ThanhDu14), original draft of 2026-10-18*
 
-### 3.1. Sơ đồ tổng (chỉ quan hệ)
+The migrations create **44 tables**. The "Migration" column is the file that creates the table; later changes are shown in Section 4.
+
+| Group | Specs | Tables (creating migration) |
+| :--- | :--- | :--- |
+| Shared lookups | — | `allergens` (V010), `aisle_categories` (V010), `units` (V010), `cuisines` (V010), `categories` (V010), `tags` (V010) |
+| Accounts, sessions and security | 010 | `users` (V101), `user_sessions` (V101), `one_time_tokens` (V101), `login_attempts` (V101), `password_check_failures` (V103), `blocked_emails` (V103), `email_send_requests` (V104), `email_outbox` (V104), `audit_logs` (V102), `user_suspensions` (V102) |
+| Dietary profile | 011 | `user_allergens` (V210), `user_excluded_ingredients` (V210), `user_preferred_cuisines` (V210), `dietary_notices` (V211), `profile_write_requests` (V211) |
+| Ingredients | 060, 011, 040 | `ingredients` (V201), `ingredient_allergens` (V201) |
+| Recipes | 060, 020 | `recipes` (V202), `recipe_ingredients` (V202), `recipe_steps` (V202), `recipe_media` (V202), `recipe_tags` (V202), `recipe_revisions` (V203), `recipe_status_history` (V203) |
+| Meal planner | 030 | `meal_plans` (V301), `meal_plan_items` (V301) |
+| AI planner and nutrition | 031, 090 | `recipe_embeddings` (V302), `ai_requests` (V302), `recipe_nutrition` (V303) |
+| Shopping list | 040 | `shopping_lists` (V401), `shopping_list_items` (V401), `shopping_list_item_sources` (V401), `user_aisle_preferences` (V401) |
+| Reviews, Cooksnaps and reports | 070, 100 | `reviews` (V501), `cooksnaps` (V501), `review_helpful_votes` (V501), `reports` (V501) |
+| Moderation | 100 | `moderation_actions` (V503) |
+| Cooking mode | 050 | No table. Cooking sessions live in the browser (`localStorage`). |
+| Bookmarks and collections | 080 | **No table on `main`** (planned, Section 9). |
+
+Spec `090` (nutrition) has its table (`recipe_nutrition`, `V303`) but its code is not on `main`; see Section 4.7.
+
+---
+
+## 3. Entity-Relationship Diagrams
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Thành Dự (ThanhDu14), original draft of 2026-10-18*
+
+Every line is a foreign key of the SQL (Section 6 lists them with their `ON DELETE` action). The label is the foreign-key column. `||--o{` means the child row must have a parent, `|o--o{` that the foreign key may be NULL, `||--o|` that the foreign key is itself unique (at most one child). Attributes are left out: they are in Section 4.
+
+### 3.1. Overview
 
 ```mermaid
 erDiagram
-    users ||--o{ user_sessions : ""
-    users ||--o{ one_time_tokens : ""
-    users |o--o{ login_attempts : ""
-    users ||--o{ user_allergens : ""
-    allergens ||--o{ user_allergens : ""
-    users ||--o{ user_excluded_ingredients : ""
-    ingredients ||--o{ user_excluded_ingredients : ""
-    users ||--o{ user_preferred_cuisines : ""
-    cuisines ||--o{ user_preferred_cuisines : ""
-
-    users |o--o{ recipes : "viết"
-    cuisines ||--o{ recipes : ""
-    categories ||--o{ recipes : ""
-    recipes ||--o{ recipe_ingredients : ""
-    ingredients ||--o{ recipe_ingredients : ""
-    units ||--o{ recipe_ingredients : ""
-    ingredients ||--o{ ingredient_allergens : ""
-    allergens ||--o{ ingredient_allergens : ""
-    aisle_categories |o--o{ ingredients : ""
-    recipes ||--o{ recipe_steps : ""
-    recipes ||--o{ recipe_media : ""
-    recipe_steps |o--o{ recipe_media : ""
-    recipes ||--o{ recipe_tags : ""
-    tags ||--o{ recipe_tags : ""
-    recipes ||--o{ recipe_revisions : ""
-    recipes ||--o{ recipe_status_history : ""
-    recipe_revisions |o--o{ recipe_status_history : ""
-
-    users ||--o{ meal_plans : ""
-    meal_plans ||--o{ meal_plan_items : ""
-    recipes |o--o{ meal_plan_items : ""
-    recipes ||--o| recipe_embeddings : ""
-    recipes ||--o| recipe_nutrition : ""
-    users |o--o{ ai_requests : ""
-    recipes |o--o{ ai_requests : ""
-
-    users ||--o{ shopping_lists : ""
-    shopping_lists ||--o{ shopping_list_items : ""
-    ingredients |o--o{ shopping_list_items : ""
-    aisle_categories ||--o{ shopping_list_items : ""
-    shopping_list_items ||--o{ shopping_list_item_sources : ""
-    recipes |o--o{ shopping_list_item_sources : ""
-    meal_plan_items |o--o{ shopping_list_item_sources : ""
-    users ||--o{ user_aisle_preferences : ""
-
-    recipes ||--o{ reviews : ""
-    users |o--o{ reviews : ""
-    recipes ||--o{ cooksnaps : ""
-    users |o--o{ cooksnaps : ""
-    users ||--o{ collections : ""
-    collections ||--o{ collection_recipes : ""
-    recipes ||--o{ collection_recipes : ""
-
-    users |o--o{ reports : "báo cáo"
-    reports |o--o{ moderation_actions : ""
-    users ||--o{ user_suspensions : ""
-    users |o--o{ audit_logs : ""
+    users ||--o{ user_sessions : "user_id"
+    users ||--o{ one_time_tokens : "user_id"
+    user_sessions |o--o{ one_time_tokens : "session_id"
+    users |o--o{ login_attempts : "user_id"
+    users ||--o{ user_suspensions : "user_id"
+    users |o--o{ user_suspensions : "created_by"
+    users |o--o{ user_suspensions : "lifted_by"
+    users ||--o{ password_check_failures : "user_id"
+    users ||--o{ email_outbox : "user_id"
+    users |o--o{ ingredients : "proposed_by"
+    aisle_categories |o--o{ ingredients : "aisle_category_id"
+    ingredients ||--o{ ingredient_allergens : "ingredient_id"
+    allergens ||--o{ ingredient_allergens : "allergen_id"
+    users |o--o{ recipes : "author_id"
+    cuisines |o--o{ recipes : "cuisine_id"
+    categories |o--o{ recipes : "category_id"
+    recipes ||--o{ recipe_ingredients : "recipe_id"
+    ingredients ||--o{ recipe_ingredients : "ingredient_id"
+    units ||--o{ recipe_ingredients : "unit_id"
+    recipes ||--o{ recipe_steps : "recipe_id"
+    recipes ||--o{ recipe_media : "recipe_id"
+    recipe_steps |o--o{ recipe_media : "step_id"
+    users |o--o{ recipe_media : "uploaded_by"
+    recipes ||--o{ recipe_tags : "recipe_id"
+    tags ||--o{ recipe_tags : "tag_id"
+    recipes ||--o{ recipe_revisions : "recipe_id"
+    recipes ||--o{ recipe_status_history : "recipe_id"
+    recipe_revisions |o--o{ recipe_status_history : "revision_id"
+    users |o--o{ recipe_status_history : "actor_id"
+    users ||--o{ user_allergens : "user_id"
+    allergens ||--o{ user_allergens : "allergen_id"
+    users ||--o{ user_excluded_ingredients : "user_id"
+    ingredients ||--o{ user_excluded_ingredients : "ingredient_id"
+    users ||--o{ user_preferred_cuisines : "user_id"
+    cuisines ||--o{ user_preferred_cuisines : "cuisine_id"
+    users ||--o{ dietary_notices : "user_id"
+    users ||--o{ profile_write_requests : "user_id"
+    users ||--o{ meal_plans : "user_id"
+    meal_plans ||--o{ meal_plan_items : "meal_plan_id"
+    recipes |o--o{ meal_plan_items : "recipe_id"
+    recipes ||--o| recipe_embeddings : "recipe_id"
+    users |o--o{ ai_requests : "user_id"
+    recipes |o--o{ ai_requests : "recipe_id"
+    users |o--o{ ai_requests : "actor_id"
+    recipes ||--o| recipe_nutrition : "recipe_id"
+    users |o--o{ recipe_nutrition : "hidden_by"
+    users ||--o{ shopping_lists : "user_id"
+    shopping_lists ||--o{ shopping_list_items : "list_id"
+    ingredients |o--o{ shopping_list_items : "ingredient_id"
+    units |o--o{ shopping_list_items : "unit_id"
+    aisle_categories ||--o{ shopping_list_items : "aisle_category_id"
+    shopping_list_items ||--o{ shopping_list_item_sources : "item_id"
+    recipes |o--o{ shopping_list_item_sources : "recipe_id"
+    meal_plan_items |o--o{ shopping_list_item_sources : "meal_plan_item_id"
+    units |o--o{ shopping_list_item_sources : "unit_id"
+    users ||--o{ user_aisle_preferences : "user_id"
+    ingredients ||--o{ user_aisle_preferences : "ingredient_id"
+    aisle_categories ||--o{ user_aisle_preferences : "aisle_category_id"
+    recipes ||--o{ reviews : "recipe_id"
+    users |o--o{ reviews : "user_id"
+    recipes ||--o{ cooksnaps : "recipe_id"
+    reviews ||--o{ cooksnaps : "review_id"
+    users |o--o{ cooksnaps : "user_id"
+    reviews ||--o{ review_helpful_votes : "review_id"
+    users |o--o{ review_helpful_votes : "user_id"
+    users |o--o{ reports : "reporter_id"
+    recipes |o--o{ reports : "recipe_id"
+    reviews |o--o{ reports : "review_id"
+    cooksnaps |o--o{ reports : "cooksnap_id"
+    users |o--o{ reports : "reported_user_id"
+    users |o--o{ reports : "handled_by"
+    users |o--o{ moderation_actions : "actor_id"
+    reports |o--o{ moderation_actions : "report_id"
+    reviews |o--o{ moderation_actions : "review_id"
+    cooksnaps |o--o{ moderation_actions : "cooksnap_id"
+    users |o--o{ moderation_actions : "target_user_id"
 ```
 
-### 3.2. Tài khoản, hồ sơ, bộ sưu tập (A)
+### 3.2. Accounts, security and dietary profile
 
 ```mermaid
 erDiagram
-    users {
-        bigint id PK
-        varchar email UK
-        varchar google_sub UK
-        varchar role
-        varchar status
-        varchar diet_type
-        smallint household_size
-        boolean is_system
-    }
-    user_sessions {
-        bigint id PK
-        bigint user_id FK
-        char token_hash UK
-    }
-    one_time_tokens {
-        bigint id PK
-        bigint user_id FK
-        varchar purpose
-        char token_hash UK
-    }
-    login_attempts {
-        bigint id PK
-        bigint user_id FK
-        varchar email_normalized
-    }
-    allergens {
-        bigint id PK
-        varchar code UK
-    }
-    user_allergens {
-        bigint user_id PK, FK
-        bigint allergen_id PK, FK
-    }
-    user_excluded_ingredients {
-        bigint user_id PK, FK
-        bigint ingredient_id PK, FK
-    }
-    user_preferred_cuisines {
-        bigint user_id PK, FK
-        bigint cuisine_id PK, FK
-    }
-    collections {
-        bigint id PK
-        bigint user_id FK
-        boolean is_default
-    }
-    collection_recipes {
-        bigint collection_id PK, FK
-        bigint recipe_id PK, FK
-    }
-    users ||--o{ user_sessions : ""
-    users ||--o{ one_time_tokens : ""
-    users |o--o{ login_attempts : ""
-    users ||--o{ user_allergens : ""
-    allergens ||--o{ user_allergens : ""
-    users ||--o{ user_excluded_ingredients : ""
-    users ||--o{ user_preferred_cuisines : ""
-    users ||--o{ collections : ""
-    collections ||--o{ collection_recipes : ""
+    users ||--o{ user_sessions : "user_id"
+    users ||--o{ one_time_tokens : "user_id"
+    user_sessions |o--o{ one_time_tokens : "session_id"
+    users |o--o{ login_attempts : "user_id"
+    users ||--o{ password_check_failures : "user_id"
+    users ||--o{ email_outbox : "user_id"
+    users ||--o{ user_suspensions : "user_id"
+    users |o--o{ user_suspensions : "created_by"
+    users |o--o{ user_suspensions : "lifted_by"
+    users ||--o{ user_allergens : "user_id"
+    allergens ||--o{ user_allergens : "allergen_id"
+    users ||--o{ user_excluded_ingredients : "user_id"
+    ingredients ||--o{ user_excluded_ingredients : "ingredient_id"
+    users ||--o{ user_preferred_cuisines : "user_id"
+    cuisines ||--o{ user_preferred_cuisines : "cuisine_id"
+    users ||--o{ dietary_notices : "user_id"
+    users ||--o{ profile_write_requests : "user_id"
+    users |o--o{ ingredients : "proposed_by"
 ```
 
-### 3.3. Công thức và nguyên liệu (B)
+Not drawn because they have no foreign key: `blocked_emails`, `email_send_requests` (both keyed by an e-mail hash) and `audit_logs` (deliberately without foreign keys).
+
+### 3.3. Recipes and ingredients
 
 ```mermaid
 erDiagram
-    recipes {
-        bigint id PK
-        bigint author_id FK
-        bigint cuisine_id FK
-        bigint category_id FK
-        varchar status
-        boolean for_breakfast
-        boolean for_lunch
-        boolean for_dinner
-        boolean is_snack
-        varchar source_url UK
-        smallint featured_position UK
-    }
-    ingredients {
-        bigint id PK
-        varchar name_normalized UK
-        varchar kind
-        bigint aisle_category_id FK
-    }
-    ingredient_allergens {
-        bigint ingredient_id PK, FK
-        bigint allergen_id PK, FK
-    }
-    units {
-        bigint id PK
-        varchar code UK
-        varchar unit_type
-    }
-    recipe_ingredients {
-        bigint id PK
-        bigint recipe_id FK
-        bigint ingredient_id FK
-        bigint unit_id FK
-        varchar group_name
-    }
-    recipe_steps {
-        bigint id PK
-        bigint recipe_id FK
-        smallint position
-    }
-    recipe_media {
-        bigint id PK
-        bigint recipe_id FK
-        bigint step_id FK
-        varchar external_url
-    }
-    tags {
-        bigint id PK
-        varchar kind
-        varchar slug
-    }
-    recipe_tags {
-        bigint recipe_id PK, FK
-        bigint tag_id PK, FK
-    }
-    recipe_revisions {
-        bigint id PK
-        bigint recipe_id FK
-        jsonb content
-    }
-    recipe_status_history {
-        bigint id PK
-        bigint recipe_id FK
-        bigint revision_id FK
-        bigint actor_id FK
-    }
-    recipes ||--o{ recipe_ingredients : ""
-    ingredients ||--o{ recipe_ingredients : ""
-    units ||--o{ recipe_ingredients : ""
-    ingredients ||--o{ ingredient_allergens : ""
-    recipes ||--o{ recipe_steps : ""
-    recipes ||--o{ recipe_media : ""
-    recipe_steps |o--o{ recipe_media : ""
-    recipes ||--o{ recipe_tags : ""
-    tags ||--o{ recipe_tags : ""
-    recipes ||--o{ recipe_revisions : ""
-    recipes ||--o{ recipe_status_history : ""
-    recipe_revisions |o--o{ recipe_status_history : ""
+    users |o--o{ recipes : "author_id"
+    cuisines |o--o{ recipes : "cuisine_id"
+    categories |o--o{ recipes : "category_id"
+    recipes ||--o{ recipe_ingredients : "recipe_id"
+    ingredients ||--o{ recipe_ingredients : "ingredient_id"
+    units ||--o{ recipe_ingredients : "unit_id"
+    recipes ||--o{ recipe_steps : "recipe_id"
+    recipes ||--o{ recipe_media : "recipe_id"
+    recipe_steps |o--o{ recipe_media : "step_id"
+    users |o--o{ recipe_media : "uploaded_by"
+    recipes ||--o{ recipe_tags : "recipe_id"
+    tags ||--o{ recipe_tags : "tag_id"
+    recipes ||--o{ recipe_revisions : "recipe_id"
+    recipes ||--o{ recipe_status_history : "recipe_id"
+    recipe_revisions |o--o{ recipe_status_history : "revision_id"
+    users |o--o{ recipe_status_history : "actor_id"
+    users |o--o{ ingredients : "proposed_by"
+    aisle_categories |o--o{ ingredients : "aisle_category_id"
+    ingredients ||--o{ ingredient_allergens : "ingredient_id"
+    allergens ||--o{ ingredient_allergens : "allergen_id"
 ```
 
-`cuisines` và `categories` là danh mục đơn giản (mục 4.3), không vẽ lại.
-
-### 3.4. Meal planner, AI và dinh dưỡng (C)
+### 3.4. Meal planner, AI and nutrition
 
 ```mermaid
 erDiagram
-    meal_plans {
-        bigint id PK
-        bigint user_id FK
-        date week_start
-    }
-    meal_plan_items {
-        bigint id PK
-        bigint meal_plan_id FK
-        bigint recipe_id FK
-        smallint day_of_week
-        varchar meal
-        smallint position
-        varchar source
-    }
-    recipe_embeddings {
-        bigint recipe_id PK, FK
-        vector embedding
-        char content_hash
-    }
-    recipe_nutrition {
-        bigint recipe_id PK, FK
-        varchar status
-        smallint kcal
-        varchar diet_labels
-        boolean is_hidden
-        bigint hidden_by FK
-    }
-    ai_requests {
-        bigint id PK
-        varchar feature
-        bigint user_id FK
-        bigint recipe_id FK
-        bigint actor_id FK
-        varchar outcome
-        boolean called_llm
-        boolean counted
-    }
-    users ||--o{ meal_plans : ""
-    meal_plans ||--o{ meal_plan_items : ""
-    recipes |o--o{ meal_plan_items : ""
-    recipes ||--o| recipe_embeddings : ""
-    recipes ||--o| recipe_nutrition : ""
-    users |o--o{ ai_requests : ""
-    recipes |o--o{ ai_requests : ""
+    users ||--o{ meal_plans : "user_id"
+    meal_plans ||--o{ meal_plan_items : "meal_plan_id"
+    recipes |o--o{ meal_plan_items : "recipe_id"
+    recipes ||--o| recipe_embeddings : "recipe_id"
+    users |o--o{ ai_requests : "user_id"
+    recipes |o--o{ ai_requests : "recipe_id"
+    users |o--o{ ai_requests : "actor_id"
+    recipes ||--o| recipe_nutrition : "recipe_id"
+    users |o--o{ recipe_nutrition : "hidden_by"
+    users |o--o{ recipes : "author_id"
 ```
 
-### 3.5. Shopping list (D)
+### 3.5. Shopping list
 
 ```mermaid
 erDiagram
-    shopping_lists {
-        bigint id PK
-        bigint user_id FK
-        varchar status
-    }
-    shopping_list_items {
-        bigint id PK
-        bigint list_id FK
-        bigint ingredient_id FK
-        bigint unit_id FK
-        bigint aisle_category_id FK
-        uuid client_uuid UK
-    }
-    shopping_list_item_sources {
-        bigint id PK
-        bigint item_id FK
-        bigint recipe_id FK
-        bigint meal_plan_item_id FK
-    }
-    aisle_categories {
-        bigint id PK
-        varchar code UK
-    }
-    user_aisle_preferences {
-        bigint user_id PK, FK
-        bigint ingredient_id PK, FK
-        bigint aisle_category_id FK
-    }
-    shopping_lists ||--o{ shopping_list_items : ""
-    shopping_list_items ||--o{ shopping_list_item_sources : ""
-    aisle_categories ||--o{ shopping_list_items : ""
-    aisle_categories ||--o{ user_aisle_preferences : ""
+    users ||--o{ shopping_lists : "user_id"
+    shopping_lists ||--o{ shopping_list_items : "list_id"
+    ingredients |o--o{ shopping_list_items : "ingredient_id"
+    units |o--o{ shopping_list_items : "unit_id"
+    aisle_categories ||--o{ shopping_list_items : "aisle_category_id"
+    shopping_list_items ||--o{ shopping_list_item_sources : "item_id"
+    recipes |o--o{ shopping_list_item_sources : "recipe_id"
+    meal_plan_items |o--o{ shopping_list_item_sources : "meal_plan_item_id"
+    units |o--o{ shopping_list_item_sources : "unit_id"
+    users ||--o{ user_aisle_preferences : "user_id"
+    ingredients ||--o{ user_aisle_preferences : "ingredient_id"
+    aisle_categories ||--o{ user_aisle_preferences : "aisle_category_id"
+    users |o--o{ ingredients : "proposed_by"
+    aisle_categories |o--o{ ingredients : "aisle_category_id"
+    recipes |o--o{ meal_plan_items : "recipe_id"
+    users |o--o{ recipes : "author_id"
 ```
 
-### 3.6. Cộng đồng và quản trị (E)
+### 3.6. Community and moderation
 
 ```mermaid
 erDiagram
-    reviews {
-        bigint id PK
-        bigint recipe_id FK
-        bigint user_id FK
-        smallint rating
-    }
-    cooksnaps {
-        bigint id PK
-        bigint recipe_id FK
-        bigint user_id FK
-    }
-    reports {
-        bigint id PK
-        bigint reporter_id FK
-        bigint recipe_id FK
-        bigint review_id FK
-        bigint cooksnap_id FK
-        bigint reported_user_id FK
-        bigint handled_by FK
-    }
-    moderation_actions {
-        bigint id PK
-        bigint actor_id FK
-        bigint report_id FK
-        bigint review_id FK
-        bigint cooksnap_id FK
-        bigint target_user_id FK
-    }
-    user_suspensions {
-        bigint id PK
-        bigint user_id FK
-        bigint created_by FK
-        varchar kind
-    }
-    audit_logs {
-        bigint id PK
-        bigint actor_id FK
-        varchar target_type
-        bigint target_id
-    }
-    reviews |o--o{ reports : ""
-    cooksnaps |o--o{ reports : ""
-    reports |o--o{ moderation_actions : ""
-    reviews |o--o{ moderation_actions : ""
-    cooksnaps |o--o{ moderation_actions : ""
+    recipes ||--o{ reviews : "recipe_id"
+    users |o--o{ reviews : "user_id"
+    recipes ||--o{ cooksnaps : "recipe_id"
+    reviews ||--o{ cooksnaps : "review_id"
+    users |o--o{ cooksnaps : "user_id"
+    reviews ||--o{ review_helpful_votes : "review_id"
+    users |o--o{ review_helpful_votes : "user_id"
+    users |o--o{ reports : "reporter_id"
+    recipes |o--o{ reports : "recipe_id"
+    reviews |o--o{ reports : "review_id"
+    cooksnaps |o--o{ reports : "cooksnap_id"
+    users |o--o{ reports : "reported_user_id"
+    users |o--o{ reports : "handled_by"
+    users |o--o{ moderation_actions : "actor_id"
+    reports |o--o{ moderation_actions : "report_id"
+    reviews |o--o{ moderation_actions : "review_id"
+    cooksnaps |o--o{ moderation_actions : "cooksnap_id"
+    users |o--o{ moderation_actions : "target_user_id"
+    users |o--o{ recipes : "author_id"
 ```
 
 ---
 
-## 4. Đặc tả từng bảng
+## 4. Table Specifications
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Thành Dự (ThanhDu14), original draft of 2026-10-18*
 
-Cột `created_at`, `updated_at` có ở mọi bảng trừ khi ghi "chỉ `created_at`". Cột "Tham chiếu" ghi bảng đích và hành vi `ON DELETE`.
+Types, nullability, defaults and constraints are those of the SQL. "Null: NO" also covers primary-key columns. An index marked with a version was added after the table was created.
 
-### 4.1. Tài khoản, bảo mật và hồ sơ (010, 011 – A)
+### 4.1. Shared lookups
+
+#### `allergens`
+
+*Migration: V010.* Fixed list of ten allergens a person can avoid (spec 011 FR-009). Seeded by V211.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `code` | `VARCHAR(20)` | NO |  | UNIQUE |
+| `name_vi` | `VARCHAR(50)` | NO |  |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+#### `aisle_categories`
+
+*Migration: V010.* Supermarket aisles used to group shopping-list items (spec 040). Seeded by V402.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `code` | `VARCHAR(20)` | NO |  | UNIQUE; CHECK (code IN ('PRODUCE', 'MEAT_SEAFOOD', 'DAIRY_EGGS', 'PANTRY_SPICES', 'FROZEN', 'GENERAL')) |
+| `name_vi` | `VARCHAR(50)` | NO |  |  |
+| `icon_name` | `VARCHAR(50)` | yes |  |  |
+| `position` | `SMALLINT` | NO | 0 |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+#### `units`
+
+*Migration: V010.* Measurement units of recipe and shopping-list quantities. `unit_type` decides which units can be added together. Seeded by V402 (7 rows); the importer adds the rest.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `code` | `VARCHAR(20)` | NO |  | UNIQUE |
+| `name_vi` | `VARCHAR(30)` | NO |  |  |
+| `unit_type` | `VARCHAR(10)` | NO |  | CHECK (unit_type IN ('MASS', 'VOLUME', 'COUNT', 'NONE')) |
+| `requires_quantity` | `BOOLEAN` | NO | true |  |
+| `is_active` | `BOOLEAN` | NO | true |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+#### `cuisines`
+
+*Migration: V010.* Cuisine of a recipe (Vietnamese, Japanese, ...). Deactivated with `is_active`, never deleted. Seeded by `R__seed_recipe_taxonomy.sql`.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `name` | `VARCHAR(60)` | NO |  |  |
+| `slug` | `VARCHAR(60)` | NO |  | UNIQUE |
+| `is_active` | `BOOLEAN` | NO | true |  |
+| `position` | `SMALLINT` | NO | 0 |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+#### `categories`
+
+*Migration: V010.* Dish category of a recipe (Soup, Stir-fry, ...). Not seeded by a migration: the importer creates them from `categories.csv`.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `name` | `VARCHAR(60)` | NO |  |  |
+| `slug` | `VARCHAR(60)` | NO |  | UNIQUE |
+| `is_active` | `BOOLEAN` | NO | true |  |
+| `position` | `SMALLINT` | NO | 0 |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+#### `tags`
+
+*Migration: V010.* Tags, cooking equipment and cooking methods share this table; `kind` tells them apart. Seeded by `R__seed_recipe_taxonomy.sql`.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `kind` | `VARCHAR(10)` | NO |  | CHECK (kind IN ('TAG', 'EQUIPMENT', 'METHOD')) |
+| `name` | `VARCHAR(60)` | NO |  |  |
+| `slug` | `VARCHAR(60)` | NO |  |  |
+| `is_active` | `BOOLEAN` | NO | true |  |
+| `position` | `SMALLINT` | NO | 0 |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Table constraints:
+
+- `UNIQUE (kind, slug)`
+
+### 4.2. Accounts, sessions and security
+
+#### `users`
+
+*Migration: V101 (changed by V103, V211).* Account, credentials, role, state, public profile and dietary preferences (one row per person; the dietary profile is columns here, not a table). `password_hash` is NULL for a Google-only account; the system account has neither password nor Google id.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `email` | `VARCHAR(254)` | NO |  | UNIQUE |
+| `password_hash` | `VARCHAR(100)` | yes |  |  |
+| `google_sub` | `VARCHAR(255)` | yes |  | UNIQUE |
+| `display_name` | `VARCHAR(50)` | NO |  |  |
+| `avatar_storage_key` | `VARCHAR(255)` | yes |  |  |
+| `role` | `VARCHAR(15)` | NO | 'MEMBER' | CHECK (role IN ('MEMBER', 'CONTRIBUTOR', 'MODERATOR', 'ADMINISTRATOR')) |
+| `status` | `VARCHAR(10)` | NO | 'ACTIVE' | CHECK (status IN ('ACTIVE', 'SUSPENDED', 'BANNED')) |
+| `email_verified_at` | `TIMESTAMPTZ` | yes |  |  |
+| `locked_until` | `TIMESTAMPTZ` | yes |  |  |
+| `last_sign_in_at` | `TIMESTAMPTZ` | yes |  |  |
+| `diet_type` | `VARCHAR(15)` | NO | 'NONE' | CHECK (diet_type IN ('NONE', 'VEGETARIAN', 'VEGAN', 'PESCATARIAN')) |
+| `household_size` | `SMALLINT` | yes |  | CHECK (household_size BETWEEN 1 AND 20) |
+| `max_cook_time_minutes` | `SMALLINT` | yes |  | CHECK (max_cook_time_minutes BETWEEN 10 AND 240) |
+| `is_system` | `BOOLEAN` | NO | false |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `pending_role_notice_from` (added V103) | `VARCHAR(15)` | yes |  | CHECK (pending_role_notice_from IN ('MEMBER', 'CONTRIBUTOR', 'MODERATOR', 'ADMINISTRATOR')) |
+| `bio` (added V211) | `VARCHAR(300)` | yes |  |  |
+| `profile_version` (added V211) | `INTEGER` | NO | 0 |  |
+| `dietary_version` (added V211) | `INTEGER` | NO | 0 |  |
+
+Table constraints:
+
+- `chk_users_email_normalized`: `CHECK (email = lower(trim(email)))`
+- `chk_users_system_no_credentials`: `CHECK (NOT is_system OR (password_hash IS NULL AND google_sub IS NULL))`
+
+Indexes:
+
+- `idx_users_unverified_created` on `created_at` WHERE `email_verified_at IS NULL` (V103).
+
+#### `user_sessions`
+
+*Migration: V101 (changed by V103).* Refresh-token sessions. Holds the hash of the current and previous token for rotation, and `reauthenticated_at`, the time the session last proved its owner again (by password, or by an e-mailed link).
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `user_id` | `BIGINT` | NO |  | FK to `users` ON DELETE CASCADE |
+| `token_hash` | `CHAR(64)` | NO |  | UNIQUE |
+| `remember_me` | `BOOLEAN` | NO |  |  |
+| `last_activity_at` | `TIMESTAMPTZ` | NO |  |  |
+| `expires_at` | `TIMESTAMPTZ` | NO |  |  |
+| `revoked_at` | `TIMESTAMPTZ` | yes |  |  |
+| `user_agent` | `VARCHAR(255)` | yes |  |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `previous_token_hash` (added V103) | `CHAR(64)` | yes |  |  |
+| `rotated_at` (added V103) | `TIMESTAMPTZ` | yes |  |  |
+| `reauthenticated_at` (added V103) | `TIMESTAMPTZ` | yes |  |  |
+
+Indexes:
+
+- `idx_user_sessions_active` on `user_id` WHERE `revoked_at IS NULL`.
+- `idx_user_sessions_previous_token` on `previous_token_hash` WHERE `previous_token_hash IS NOT NULL` (V103).
+- `idx_user_sessions_expires` on `expires_at` (V103).
 
-**`users`**
+#### `one_time_tokens`
 
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `email` | `VARCHAR(254)` | NOT NULL | UK | Lưu dạng đã chuẩn hóa (`lower(trim)`) – 010 FR-002 |
-| `password_hash` | `VARCHAR(100)` | NULL | | BCrypt cost 12; NULL với tài khoản chỉ dùng Google hoặc tài khoản hệ thống |
-| `google_sub` | `VARCHAR(255)` | NULL | UK | ✂️ Thay `user_identities`; mã tài khoản Google (010 FR-018, FR-019) |
-| `display_name` | `VARCHAR(50)` | NOT NULL | | |
-| `avatar_storage_key` | `VARCHAR(255)` | NULL | | 011 |
-| `role` | `VARCHAR(15)` | NOT NULL | | `CHECK IN ('MEMBER','CONTRIBUTOR','MODERATOR','ADMINISTRATOR')`, mặc định `MEMBER` |
-| `status` | `VARCHAR(10)` | NOT NULL | | `CHECK IN ('ACTIVE','SUSPENDED','BANNED')`; lịch sử ở `user_suspensions` |
-| `email_verified_at` | `TIMESTAMPTZ` | NULL | | |
-| `locked_until` | `TIMESTAMPTZ` | NULL | | Khóa 15 phút sau 5 lần sai (010 FR-012) |
-| `last_sign_in_at` | `TIMESTAMPTZ` | NULL | | |
-| `diet_type` | `VARCHAR(15)` | NOT NULL | | ✂️ Từ `dietary_profiles`; `CHECK IN ('NONE','VEGETARIAN','VEGAN','PESCATARIAN')`, mặc định `NONE` – chỉ các kiểu suy ra được từ `ingredients.kind` (031 FR-009a) ❓ |
-| `household_size` | `SMALLINT` | NULL | | ✂️ `CHECK BETWEEN 1 AND 20`; NULL → khẩu phần "Theo công thức" |
-| `max_cook_time_minutes` | `SMALLINT` | NULL | | ✂️ `CHECK (... >= 10)` |
-| `is_system` | `BOOLEAN` | NOT NULL | | 🆕 `DEFAULT false`; `true` cho tài khoản "WikiCook" sở hữu công thức cào; `CHECK (NOT is_system OR (password_hash IS NULL AND google_sub IS NULL))` |
+*Migration: V101 (changed by V103, V105).* Single-use links: e-mail verification, password reset, account closure of a banned user, and e-mail re-authentication. `session_id` ties a re-authentication link to the session that asked for it.
 
-Quy tắc "còn ít nhất một Administrator" (010 FR-023) kiểm tra ở Service.
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `user_id` | `BIGINT` | NO |  | FK to `users` ON DELETE CASCADE |
+| `purpose` | `VARCHAR(20)` | NO |  | CHECK (purpose IN ('EMAIL_VERIFICATION', 'PASSWORD_RESET', 'ACCOUNT_CLOSURE', 'REAUTH_EMAIL')) |
+| `token_hash` | `CHAR(64)` | NO |  | UNIQUE |
+| `expires_at` | `TIMESTAMPTZ` | NO |  |  |
+| `used_at` | `TIMESTAMPTZ` | yes |  |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `session_id` (added V105) | `BIGINT` | yes |  | FK to `user_sessions` ON DELETE CASCADE |
+
+Indexes:
+
+- `idx_one_time_tokens_user` on `user_id, purpose, created_at DESC`.
+
+#### `login_attempts`
 
-**`user_sessions`** – phiên đăng nhập / refresh token (010 FR-009, FR-016)
+*Migration: V101 (changed by V103).* Sign-in attempts that feed the lockout counter. Keeps only the hash of the e-mail, also for unknown e-mails. Rows older than 90 days are purged.
 
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `user_id` | `BIGINT` | NOT NULL | FK → `users` `CASCADE` | |
-| `token_hash` | `CHAR(64)` | NOT NULL | UK | SHA-256 của refresh token, không lưu token gốc |
-| `remember_me` | `BOOLEAN` | NOT NULL | | |
-| `last_activity_at`, `expires_at` | `TIMESTAMPTZ` | NOT NULL | | 30 ngày hoặc 24 giờ |
-| `revoked_at` | `TIMESTAMPTZ` | NULL | | Đăng xuất, đặt lại mật khẩu |
-| `user_agent` | `VARCHAR(255)` | NULL | | |
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `user_id` | `BIGINT` | yes |  | FK to `users` ON DELETE CASCADE |
+| `success` | `BOOLEAN` | NO |  |  |
+| `ip_address` | `INET` | yes |  |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `email_hash` (added V103) | `CHAR(64)` | NO |  |  |
+
+Indexes:
+
+- `idx_login_attempts_user` on `user_id, created_at DESC`.
+- `idx_login_attempts_email` on `email_hash, created_at DESC` (V103).
+- `idx_login_attempts_ip` on `ip_address, created_at DESC` (V103).
+
+#### `password_check_failures`
+
+*Migration: V103.* Wrong passwords typed by an already signed-in user (change password, delete account), counted apart from sign-in attempts.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `user_id` | `BIGINT` | NO |  | FK to `users` ON DELETE CASCADE |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Indexes:
+
+- `idx_password_check_failures_user` on `user_id, created_at DESC`.
 
-Index `(user_id) WHERE revoked_at IS NULL`.
+#### `blocked_emails`
 
-**`one_time_tokens`** – link xác minh email và đặt lại mật khẩu (010 FR-005, FR-015); gộp `email_verification_tokens` và `password_reset_tokens` của file phân công ❓. Chỉ `created_at`.
+*Migration: V103.* HMAC-SHA256 hashes of e-mails that may not register again (banned account closed by its owner). The e-mail itself is never stored.
 
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `user_id` | `BIGINT` | NOT NULL | FK → `users` `CASCADE` | |
-| `purpose` | `VARCHAR(20)` | NOT NULL | | `CHECK IN ('EMAIL_VERIFICATION','PASSWORD_RESET')` |
-| `token_hash` | `CHAR(64)` | NOT NULL | UK | |
-| `expires_at` | `TIMESTAMPTZ` | NOT NULL | | 24 giờ / 30 phút |
-| `used_at` | `TIMESTAMPTZ` | NULL | | Dùng một lần |
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `email_hash` | `CHAR(64)` | NO |  | PK |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
 
-Index `(user_id, purpose, created_at DESC)` – giới hạn 3 email/15 phút (010 FR-017), vô hiệu link cũ.
+#### `email_send_requests`
 
-**`login_attempts`** (010 FR-012, FR-025) – chỉ `created_at`
+*Migration: V104 (changed by V105).* Counts e-mails sent per address hash and purpose for the rate limit (3 per address per 15 minutes), also for addresses with no account, so a 429 does not reveal whether one exists.
 
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `user_id` | `BIGINT` | NULL | FK → `users` `CASCADE` | NULL khi email không tồn tại |
-| `email_normalized` | `VARCHAR(254)` | NOT NULL | | |
-| `success` | `BOOLEAN` | NOT NULL | | |
-| `ip_address` | `INET` | NULL | | |
-
-Index `(user_id, created_at DESC)`; xóa dòng cũ hơn 90 ngày.
-
-**`allergens`** – danh mục chất gây dị ứng (seed: gluten, đậu phộng, hạt cây, sữa, trứng, cá, giáp xác, nhuyễn thể, đậu nành, mè…): `id` PK; `code VARCHAR(20)` UK (`PEANUT`, `MILK`…); `name_vi VARCHAR(50)`.
-
-**`user_allergens`** – PK `(user_id, allergen_id)`; `user_id` → `users` `CASCADE`; `allergen_id` → `allergens` `RESTRICT`.
-
-**`user_excluded_ingredients`** – PK `(user_id, ingredient_id)`; `user_id` → `users` `CASCADE`; `ingredient_id` → `ingredients` `RESTRICT`.
-
-**`user_preferred_cuisines`** – PK `(user_id, cuisine_id)`; `user_id` → `users` `CASCADE`; `cuisine_id` → `cuisines` `RESTRICT`. Dùng cho AI planner (031 FR-002).
-
-### 4.2. Bộ sưu tập (080 – A)
-
-**`collections`**: `id` PK; `user_id` FK → `users` `CASCADE`; `name VARCHAR(60)`; `is_default BOOLEAN` ("Yêu thích" = bookmark). `UNIQUE (user_id, name)`, `UNIQUE (user_id) WHERE is_default`.
-
-**`collection_recipes`**: PK `(collection_id, recipe_id)`; `collection_id` → `collections` `CASCADE`; `recipe_id` → `recipes` `CASCADE`; `added_at TIMESTAMPTZ`. Công thức `ARCHIVED` vẫn nằm trong bộ sưu tập, hiển thị "Không còn khả dụng".
-
-### 4.3. Danh mục dùng chung (B, D)
-
-**`cuisines`, `categories`** – cùng cấu trúc
-
-| Cột | Kiểu | NULL | Khóa | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `name` | `VARCHAR(60)` | NOT NULL | | |
-| `slug` | `VARCHAR(60)` | NOT NULL | UK | Dùng trên URL lọc (020 FR-023) |
-| `is_active` | `BOOLEAN` | NOT NULL | | `DEFAULT true`; admin "xóa" = tắt |
-| `position` | `SMALLINT` | NOT NULL | | `DEFAULT 0` |
-
-**`tags`** ✂️ – gộp thẻ, dụng cụ và cách nấu
-
-| Cột | Kiểu | NULL | Khóa | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `kind` | `VARCHAR(10)` | NOT NULL | | `CHECK IN ('TAG','EQUIPMENT','METHOD')` |
-| `name` | `VARCHAR(60)` | NOT NULL | | "Nồi chiên không dầu", "Hấp", "Tiệc" |
-| `slug` | `VARCHAR(60)` | NOT NULL | | `UNIQUE (kind, slug)` |
-| `is_active` | `BOOLEAN` | NOT NULL | | |
-| `position` | `SMALLINT` | NOT NULL | | |
-
-Bộ lọc "cách nấu" của 020 lọc theo `kind = 'METHOD'`; giới hạn 10 thẻ `TAG` mỗi công thức kiểm tra ở Service.
-
-**`units`**
-
-| Cột | Kiểu | NULL | Khóa | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `code` | `VARCHAR(20)` | NOT NULL | UK | `g`, `kg`, `ml`, `l`, `tbsp`, `tsp`, `cup`, `piece`, `to_taste`, 🆕 `cu`, `trai`, `nhanh`, `tep`, `cay`, `con`, `lat`, `bo`, `goi`, `hop`, `chen`, `mieng`, `la` |
-| `name_vi` | `VARCHAR(30)` | NOT NULL | | "muỗng canh", "củ", "vừa ăn"… |
-| `unit_type` | `VARCHAR(10)` | NOT NULL | | `CHECK IN ('MASS','VOLUME','COUNT','NONE')` |
-| `requires_quantity` | `BOOLEAN` | NOT NULL | | `false` với `to_taste` |
-| `is_active` | `BOOLEAN` | NOT NULL | | |
-
-Quy đổi g ↔ kg, ml ↔ l của 040 (FR-007) là hằng số trong code ✂️.
-
-**`aisle_categories`** (040 – D): `id` PK; `code VARCHAR(20)` UK `CHECK IN ('PRODUCE','MEAT_SEAFOOD','DAIRY_EGGS','PANTRY_SPICES','FROZEN','GENERAL')`; `name_vi`; `icon_name`; `position`.
-
-### 4.4. Nguyên liệu (B)
-
-**`ingredients`**
-
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `name` | `VARCHAR(100)` | NOT NULL | | "Hành lá" |
-| `name_normalized` | `VARCHAR(100)` | NOT NULL | UK (khi `APPROVED`) | `f_unaccent(lower(trim(name)))` |
-| `kind` | `VARCHAR(10)` | NOT NULL | | 🆕 `CHECK IN ('MEAT','SEAFOOD','EGG','DAIRY','HONEY','PLANT','OTHER')`; nguồn suy ra món chay/thuần chay (031 FR-009a, 090 FR-011, 020). Nước mắm, mắm tôm = `SEAFOOD`; mỡ heo = `MEAT` |
-| `status` | `VARCHAR(10)` | NOT NULL | | `CHECK IN ('APPROVED','PROPOSED','REJECTED')` |
-| `proposed_by` | `BIGINT` | NULL | FK → `users` `SET NULL` | |
-| `aisle_category_id` | `BIGINT` | NULL | FK → `aisle_categories` `SET NULL` | Quầy mặc định (040) |
-
-`UNIQUE (name_normalized) WHERE status = 'APPROVED'`; index GIN trigram trên `name_normalized` cho gợi ý khi gõ và tìm tên gần đúng.
-
-**`ingredient_allergens`** – PK `(ingredient_id, allergen_id)`; `ingredient_id` → `ingredients` `CASCADE`; `allergen_id` → `allergens` `RESTRICT`; index `(allergen_id)`. **Nguồn sự thật duy nhất** cho lọc dị ứng (020, 031) và cảnh báo dị ứng (090).
-
-### 4.5. Công thức (060, 020 – B)
-
-**`recipes`**
-
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `author_id` | `BIGINT` | NULL | FK → `users` `SET NULL` | Xóa tài khoản → "Người dùng đã xóa" ❓; công thức cào thuộc tài khoản hệ thống |
-| `title` | `VARCHAR(100)` | NULL | | |
-| `description` | `VARCHAR(500)` | NULL | | |
-| `cuisine_id` | `BIGINT` | NULL | FK → `cuisines` `RESTRICT` | Dữ liệu cào mặc định "Việt Nam" |
-| `category_id` | `BIGINT` | NULL | FK → `categories` `RESTRICT` | |
-| `difficulty` | `VARCHAR(10)` | NULL | | `CHECK IN ('EASY','MEDIUM','HARD')` |
-| `prep_time_minutes` | `SMALLINT` | NULL | | 0–1440 |
-| `cook_time_minutes` | `SMALLINT` | NULL | | 0–1440 |
-| `total_time_minutes` | `SMALLINT` | | | `GENERATED ALWAYS AS (COALESCE(prep_time_minutes,0) + COALESCE(cook_time_minutes,0)) STORED` |
-| `servings` | `SMALLINT` | NULL | | 1–50 |
-| `for_breakfast` | `BOOLEAN` | NOT NULL | | ✂️ `DEFAULT false` |
-| `for_lunch`, `for_dinner` | `BOOLEAN` | NOT NULL | | ✂️ `DEFAULT true` (030: không có thông tin bữa thì coi là trưa + tối) |
-| `is_snack` | `BOOLEAN` | NOT NULL | | ✂️ `DEFAULT false`; đồ uống, chè, kem, ăn vặt – planner không chọn |
-| `video_url`, `video_platform` | `VARCHAR` | NULL | | Như bản của B |
-| `status` | `VARCHAR(20)` | NOT NULL | | `DRAFT/PENDING/PUBLISHED/REJECTED/REVISION_REQUESTED/ARCHIVED` |
-| `last_wizard_step` | `SMALLINT` | NOT NULL | | |
-| `rating_avg` | `NUMERIC(3,2)` | NOT NULL | | `DEFAULT 0`; cập nhật bởi Service của 070 |
-| `review_count` | `INTEGER` | NOT NULL | | `DEFAULT 0` |
-| `featured_position` | `SMALLINT` | NULL | UK (khi khác NULL) | ✂️ Thay `featured_recipes`; NULL = không nổi bật |
-| `search_vector` | `TSVECTOR` | NULL | | Full-text (020) |
-| `source_name` | `VARCHAR(50)` | NULL | | 🆕 "angingon.com" |
-| `source_url` | `VARCHAR(500)` | NULL | UK (khi khác NULL) | 🆕 Ghi nguồn; chạy lại script nhập không tạo bản trùng |
-| `imported_at` | `TIMESTAMPTZ` | NULL | | 🆕 |
-| `version` | `INTEGER` | NOT NULL | | Optimistic lock |
-| `submitted_at`, `published_at`, `archived_at` | `TIMESTAMPTZ` | NULL | | |
-
-Ràng buộc:
-- `CHECK (NOT is_snack OR NOT (for_breakfast OR for_lunch OR for_dinner))` – món ăn vặt không thuộc bữa chính.
-- `chk_recipes_complete` 🆕 **không bắt buộc** `prep_time_minutes` (129/1.000 công thức cào thiếu), chỉ yêu cầu `cook_time_minutes IS NOT NULL AND total_time_minutes > 0`.
-- Index `(for_breakfast, for_lunch, for_dinner) WHERE status = 'PUBLISHED' AND NOT is_snack` cho hộp chọn món (030) và bước lọc trước của AI (031).
-
-**`recipe_ingredients`**
-
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `recipe_id` | `BIGINT` | NOT NULL | FK → `recipes` `CASCADE` | |
-| `group_name` | `VARCHAR(60)` | NULL | | ✂️ Thay `ingredient_groups` ("Phần nước dùng") |
-| `ingredient_id` | `BIGINT` | NOT NULL | FK → `ingredients` `RESTRICT` | |
-| `quantity` | `NUMERIC(10,3)` | NULL | | `> 0` hoặc NULL |
-| `unit_id` | `BIGINT` | NOT NULL | FK → `units` `RESTRICT` | |
-| `amount_text` | `VARCHAR(50)` | NULL | | 🆕 Chữ gốc ("1 ít", "1/2 củ") |
-| `note` | `VARCHAR(100)` | NULL | | |
-| `is_optional` | `BOOLEAN` | NOT NULL | | |
-| `position` | `SMALLINT` | NOT NULL | | `UNIQUE (recipe_id, position)` |
-
-Index `(ingredient_id, recipe_id)` – dùng cho quy tắc loại công thức theo dị ứng/loại nguyên liệu (`NOT EXISTS`).
-
-**`recipe_steps`**
-
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `recipe_id` | `BIGINT` | NOT NULL | FK → `recipes` `CASCADE` | |
-| `position` | `SMALLINT` | NOT NULL | | `UNIQUE (recipe_id, position)` |
-| `title` | `VARCHAR(100)` | NULL | | 🆕 "Sơ chế nguyên liệu" |
-| `content` | `VARCHAR(3000)` | NULL | | 🆕 Nới từ 1.000 (118 bước cào dài hơn) |
-| `timer_seconds` | `INTEGER` | NULL | | 10–86.400; dữ liệu cào để NULL |
-
-**`recipe_media`**
-
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `recipe_id` | `BIGINT` | NOT NULL | FK → `recipes` `CASCADE` | |
-| `step_id` | `BIGINT` | NULL | FK → `recipe_steps` `CASCADE` | |
-| `role` | `VARCHAR(10)` | NOT NULL | | `COVER` / `STEP` |
-| `position` | `SMALLINT` | NOT NULL | | 🆕 Nhiều ảnh mỗi bước (dữ liệu cào trung bình 2,5) |
-| `storage_key` | `VARCHAR(255)` | NULL | | File upload |
-| `external_url` | `VARCHAR(500)` | NULL | | 🆕 Link ảnh gốc của dữ liệu cào |
-| `content_type`, `size_bytes` | | NULL | | Bắt buộc khi có `storage_key` |
-| `uploaded_by` | `BIGINT` | NULL | FK → `users` `SET NULL` | |
-
-`CHECK (num_nonnulls(storage_key, external_url) = 1)`; `UNIQUE (recipe_id) WHERE role = 'COVER'`; `UNIQUE (step_id, position) WHERE role = 'STEP'`.
-
-**`recipe_tags`** ✂️ – PK `(recipe_id, tag_id)`; `recipe_id` → `recipes` `CASCADE`; `tag_id` → `tags` `RESTRICT`; index `(tag_id)`. Thay cả `recipe_equipment` và `recipe_cooking_methods`.
-
-**`recipe_revisions`** và **`recipe_status_history`**: giữ nguyên bản của B (mục 4.11, 4.12 trong bản nháp của B). `recipe_status_history.actor_id` → `users` `SET NULL`; `revision_id` → `recipe_revisions` `CASCADE`.
-
-### 4.6. Meal planner (030 – C)
-
-**`meal_plans`**
-
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `user_id` | `BIGINT` | NOT NULL | FK → `users` `CASCADE` | |
-| `week_start` | `DATE` | NOT NULL | | Thứ Hai, giờ Việt Nam; `CHECK (EXTRACT(ISODOW FROM week_start) = 1)` |
-
-`UNIQUE (user_id, week_start)` (030 FR-002).
-
-**`meal_plan_items`**
-
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `meal_plan_id` | `BIGINT` | NOT NULL | FK → `meal_plans` `CASCADE` | |
-| `day_of_week` | `SMALLINT` | NOT NULL | | `CHECK BETWEEN 1 AND 7` |
-| `meal` | `VARCHAR(10)` | NOT NULL | | `CHECK IN ('BREAKFAST','LUNCH','DINNER')` |
-| `position` | `SMALLINT` | NOT NULL | | Thứ tự món trong bữa, `CHECK BETWEEN 0 AND 3` (030 FR-004, thêm ở V304) |
-| `recipe_id` | `BIGINT` | NULL | FK → `recipes` `SET NULL` | NULL → "Không còn khả dụng" |
-| `recipe_name_snapshot` | `VARCHAR(100)` | NOT NULL | | Tên lúc thêm (030 FR-020) |
-| `servings` | `SMALLINT` | NOT NULL | | `CHECK BETWEEN 1 AND 20`; "Theo công thức" được quy ra số lúc lưu |
-| `source` | `VARCHAR(10)` | NOT NULL | | `CHECK IN ('MANUAL','AI','AUTO')` (031 FR-016, FR-027) |
-| `version` | `INTEGER` | NOT NULL | | Phát hiện sửa trên 2 thiết bị (030 Edge Cases) |
-
-`UNIQUE (meal_plan_id, day_of_week, meal, position) DEFERRABLE INITIALLY DEFERRED` (tối đa 4 món mỗi
-bữa, đổi thứ tự trong một transaction – 030 FR-004, sửa 2026-11-02; trước đó là một món mỗi ô);
-index `(recipe_id)`.
-
-### 4.7. AI planner và dinh dưỡng (031, 090 – C)
-
-**`recipe_embeddings`** – 1–1 với công thức đã xuất bản
-
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `recipe_id` | `BIGINT` | NOT NULL | PK, FK → `recipes` `CASCADE` | |
-| `embedding` | `VECTOR(768)` | NOT NULL | | Số chiều theo mô hình chọn ở họp 14/10 ❓ |
-| `model` | `VARCHAR(50)` | NOT NULL | | Đổi mô hình → tạo lại |
-| `content_hash` | `CHAR(64)` | NOT NULL | | Hash nội dung đem đi embedding (tên, nguyên liệu, danh mục, bữa, thời gian); khác → tạo lại (031 FR-029) |
-
-Index HNSW `(embedding vector_cosine_ops)`. Truy vấn luôn `JOIN recipes ... WHERE status = 'PUBLISHED'` và lọc cứng trước (031 FR-008a).
-
-**`recipe_nutrition`** – 1–1 với công thức (090)
-
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `recipe_id` | `BIGINT` | NOT NULL | PK, FK → `recipes` `CASCADE` | |
-| `status` | `VARCHAR(12)` | NOT NULL | | `CHECK IN ('CALCULATING','AVAILABLE','FAILED')` |
-| `kcal` | `SMALLINT` | NULL | | `CHECK BETWEEN 0 AND 3000` |
-| `protein_g`, `carbs_g`, `fat_g` | `SMALLINT` | NULL | | `CHECK BETWEEN 0 AND 300` |
-| `diet_labels` | `VARCHAR(15)[]` | NOT NULL | | ✂️ Thay `recipe_dietary_tags`; `DEFAULT '{}'`; `CHECK (diet_labels <@ ARRAY['GLUTEN_FREE','DAIRY_FREE','NUT_FREE','LOW_SODIUM','VEGETARIAN','VEGAN']::VARCHAR[])`. Chỉ hiển thị, không dùng để lọc |
-| `low_confidence` | `BOOLEAN` | NOT NULL | | |
-| `excluded_ingredients` | `JSONB` | NULL | | Nguyên liệu "vừa ăn"/tùy chọn bị bỏ qua |
-| `input_fingerprint` | `CHAR(64)` | NOT NULL | | Hash danh sách nguyên liệu + khẩu phần (090 FR-005) |
-| `last_error` | `VARCHAR(30)` | NULL | | Nhóm lý do lỗi |
-| `is_hidden` | `BOOLEAN` | NOT NULL | | `DEFAULT false` |
-| `hidden_reason` | `VARCHAR(300)` | NULL | | `CHECK (NOT is_hidden OR hidden_reason IS NOT NULL)` |
-| `hidden_by` | `BIGINT` | NULL | FK → `users` `SET NULL` | |
-| `computed_at` | `TIMESTAMPTZ` | NULL | | |
-
-`CHECK (status <> 'AVAILABLE' OR (kcal IS NOT NULL AND protein_g IS NOT NULL AND carbs_g IS NOT NULL AND fat_g IS NOT NULL))`. Index `(kcal) WHERE status = 'AVAILABLE' AND NOT is_hidden` – bộ lọc calo của 020.
-
-**`ai_requests`** ✂️ – mọi lượt dùng AI của 031 và 090, thay `ai_generation_requests`, `ai_quota_usage`, `nutrition_attempts`. Chỉ `created_at`.
-
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `feature` | `VARCHAR(15)` | NOT NULL | | `CHECK IN ('MEAL_PLANNER','NUTRITION')` |
-| `user_id` | `BIGINT` | NULL | FK → `users` `CASCADE` | Người tạo thực đơn (031) |
-| `recipe_id` | `BIGINT` | NULL | FK → `recipes` `CASCADE` | Công thức được ước tính (090) |
-| `actor_id` | `BIGINT` | NULL | FK → `users` `SET NULL` | Admin bấm "Tính lại" (090 FR-024) |
-| `trigger` | `VARCHAR(15)` | NOT NULL | | `CHECK IN ('USER','APPROVAL','REVISION','IMPORT','ADMIN_RECALC')` |
-| `outcome` | `VARCHAR(15)` | NOT NULL | | `CHECK IN ('AI_DRAFT','AUTO_DRAFT','NOT_ENOUGH','SUCCESS','FAILED','REJECTED','TIMEOUT','CANCELLED','QUOTA_CAP')` |
-| `called_llm` | `BOOLEAN` | NOT NULL | | Lượt này có gọi LLM không – tính vào hạn mức chung (031 FR-025a, 090 FR-020) |
-| `counted` | `BOOLEAN` | NOT NULL | | Tính vào 5 lượt/người/giờ: `CHECK (counted = (feature = 'MEAL_PLANNER' AND outcome = 'AI_DRAFT'))` |
-| `week_start` | `DATE` | NULL | | 031 |
-| `requested_slots`, `removed_picks` | `SMALLINT` | NULL | | 031 FR-032 |
-| `constraints` | `JSONB` | NULL | | Ràng buộc đã dùng (031) |
-| `request_id` | `UUID` | NULL | | `requestId` client gửi khi tạo thực đơn (031, `V305`); "Gợi ý cho bạn" tìm lại ràng buộc của bản nháp đang mở theo nó (031 FR-040) |
-| `reason` | `VARCHAR(100)` | NULL | | Nhóm lý do lỗi |
-
-Ràng buộc: `CHECK (feature <> 'MEAL_PLANNER' OR (user_id IS NOT NULL AND week_start IS NOT NULL))`, `CHECK (feature <> 'NUTRITION' OR recipe_id IS NOT NULL)`.
-
-Index và cách dùng:
-- `(user_id, created_at DESC) WHERE counted` – đếm 5 lượt trong 60 phút.
-- `(feature, created_at) WHERE called_llm` – hạn mức theo ngày: `COUNT(*) WHERE feature = ? AND called_llm AND created_at >= đầu ngày (giờ Việt Nam)`. Kiểm tra và ghi trong cùng transaction có `pg_advisory_xact_lock` theo `feature` để hai request đồng thời không vượt trần.
-- `(recipe_id, created_at DESC)` – lịch sử ước tính cho admin (090 FR-023).
-- `(user_id, request_id) WHERE request_id IS NOT NULL` – tìm ràng buộc của lượt tạo theo `requestId` (031 FR-040).
-- Xóa dòng `NUTRITION` cũ hơn 30 ngày (090 NFR-009), dòng `MEAL_PLANNER` cũ hơn 90 ngày.
-
-### 4.8. Shopping list (040 – D)
-
-**`shopping_lists`**
-
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `user_id` | `BIGINT` | NOT NULL | FK → `users` `CASCADE` | |
-| `title` | `VARCHAR(100)` | NOT NULL | | "Danh sách mua sắm 18/10" |
-| `status` | `VARCHAR(10)` | NOT NULL | | `CHECK IN ('ACTIVE','ARCHIVED')` |
-| `archived_at` | `TIMESTAMPTZ` | NULL | | |
-
-`UNIQUE (user_id) WHERE status = 'ACTIVE'` – đúng một list đang dùng (040 FR-001).
-
-**`shopping_list_items`**
-
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `list_id` | `BIGINT` | NOT NULL | FK → `shopping_lists` `CASCADE` | |
-| `client_uuid` | `UUID` | NOT NULL | UK | Tạo ở client khi offline; đồng bộ không tạo trùng (FR-021) |
-| `ingredient_id` | `BIGINT` | NULL | FK → `ingredients` `RESTRICT` | NULL với món tự nhập |
-| `custom_name` | `VARCHAR(100)` | NULL | | `CHECK (num_nonnulls(ingredient_id, custom_name) >= 1)` |
-| `quantity` | `NUMERIC(10,3)` | NULL | | |
-| `unit_id` | `BIGINT` | NULL | FK → `units` `RESTRICT` | |
-| `aisle_category_id` | `BIGINT` | NOT NULL | FK → `aisle_categories` `RESTRICT` | |
-| `is_checked`, `is_cleared`, `is_manually_edited` | `BOOLEAN` | NOT NULL | | |
-| `cleared_at` | `TIMESTAMPTZ` | NULL | | |
-| `version` | `INTEGER` | NOT NULL | | Last-write-wins theo từng dòng |
-
-Giới hạn 200 dòng mỗi list kiểm tra ở Service (FR-025).
-
-**`shopping_list_item_sources`** – nguồn đóng góp của mỗi dòng (FR-009)
-
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `item_id` | `BIGINT` | NOT NULL | FK → `shopping_list_items` `CASCADE` | |
-| `recipe_id` | `BIGINT` | NULL | FK → `recipes` `SET NULL` | |
-| `meal_plan_item_id` | `BIGINT` | NULL | FK → `meal_plan_items` `SET NULL` | 🆕 Món nào trong lịch tuần sinh ra dòng này |
-| `recipe_title_snapshot` | `VARCHAR(100)` | NOT NULL | | |
-| `contributed_quantity` | `NUMERIC(10,3)` | NULL | | |
-| `unit_id` | `BIGINT` | NULL | FK → `units` `RESTRICT` | |
-| `scaled_servings` | `SMALLINT` | NOT NULL | | |
-
-**`user_aisle_preferences`** – PK `(user_id, ingredient_id)`; `user_id` → `users` `CASCADE`; `ingredient_id` → `ingredients` `CASCADE`; `aisle_category_id` → `aisle_categories` `RESTRICT`.
-
-### 4.9. Đánh giá & Cooksnap (070 – E)
-
-**`reviews`**
-
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `recipe_id` | `BIGINT` | NOT NULL | FK → `recipes` `CASCADE` | |
-| `user_id` | `BIGINT` | NULL | FK → `users` `SET NULL` | "Người dùng đã xóa" ❓ |
-| `rating` | `SMALLINT` | NOT NULL | | `CHECK BETWEEN 1 AND 5` |
-| `comment` | `VARCHAR(2000)` | NULL | | |
-| `substitution_tip` | `VARCHAR(500)` | NULL | | Mẹo thay nguyên liệu |
-| `status` | `VARCHAR(10)` | NOT NULL | | `CHECK IN ('VISIBLE','HIDDEN')` |
-
-`UNIQUE (recipe_id, user_id) WHERE user_id IS NOT NULL` – mỗi người một đánh giá mỗi công thức. Thêm/sửa/xóa cập nhật `recipes.rating_avg`, `review_count` trong cùng transaction.
-
-**`cooksnaps`**
-
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `recipe_id` | `BIGINT` | NOT NULL | FK → `recipes` `CASCADE` | |
-| `user_id` | `BIGINT` | NULL | FK → `users` `SET NULL` | |
-| `storage_key` | `VARCHAR(255)` | NOT NULL | | |
-| `content_type`, `size_bytes` | | NOT NULL | | ≤ 5 MB |
-| `caption` | `VARCHAR(300)` | NULL | | |
-| `status` | `VARCHAR(10)` | NOT NULL | | `VISIBLE` / `HIDDEN` |
-
-### 4.10. Quản trị (100, 010 – E)
-
-**`reports`**
-
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `reporter_id` | `BIGINT` | NULL | FK → `users` `SET NULL` | |
-| `recipe_id` | `BIGINT` | NULL | FK → `recipes` `CASCADE` | |
-| `review_id` | `BIGINT` | NULL | FK → `reviews` `CASCADE` | |
-| `cooksnap_id` | `BIGINT` | NULL | FK → `cooksnaps` `CASCADE` | |
-| `reported_user_id` | `BIGINT` | NULL | FK → `users` `CASCADE` | |
-| `reason` | `VARCHAR(15)` | NOT NULL | | `CHECK IN ('SPAM','OFFENSIVE','COPYRIGHT','UNSAFE','OTHER')` |
-| `details` | `VARCHAR(1000)` | NULL | | |
-| `status` | `VARCHAR(10)` | NOT NULL | | `CHECK IN ('OPEN','RESOLVED','DISMISSED')` |
-| `handled_by` | `BIGINT` | NULL | FK → `users` `SET NULL` | |
-| `handled_at` | `TIMESTAMPTZ` | NULL | | |
-
-`CHECK (num_nonnulls(recipe_id, review_id, cooksnap_id, reported_user_id) = 1)` – đúng một đối tượng bị báo cáo; index `(status, created_at)`.
-
-**`moderation_actions`** – xử lý đánh giá, Cooksnap, người dùng (công thức dùng `recipe_status_history`). Chỉ `created_at`.
-
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `actor_id` | `BIGINT` | NULL | FK → `users` `SET NULL` | |
-| `report_id` | `BIGINT` | NULL | FK → `reports` `SET NULL` | |
-| `review_id` | `BIGINT` | NULL | FK → `reviews` `CASCADE` | |
-| `cooksnap_id` | `BIGINT` | NULL | FK → `cooksnaps` `CASCADE` | |
-| `target_user_id` | `BIGINT` | NULL | FK → `users` `CASCADE` | |
-| `action` | `VARCHAR(10)` | NOT NULL | | `CHECK IN ('HIDE','UNHIDE','DELETE','WARN')` |
-| `reason` | `VARCHAR(500)` | NULL | | |
-
-`CHECK (num_nonnulls(review_id, cooksnap_id, target_user_id) = 1)`.
-
-**`user_suspensions`**
-
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `user_id` | `BIGINT` | NOT NULL | FK → `users` `CASCADE` | |
-| `kind` | `VARCHAR(10)` | NOT NULL | | `CHECK IN ('SUSPENSION','BAN')` |
-| `reason` | `VARCHAR(500)` | NOT NULL | | |
-| `starts_at` | `TIMESTAMPTZ` | NOT NULL | | |
-| `ends_at` | `TIMESTAMPTZ` | NULL | | `CHECK ((kind = 'BAN') = (ends_at IS NULL))` |
-| `created_by` | `BIGINT` | NULL | FK → `users` `SET NULL` | |
-| `lifted_at` | `TIMESTAMPTZ` | NULL | | |
-| `lifted_by` | `BIGINT` | NULL | FK → `users` `SET NULL` | |
-
-`users.status` được cập nhật cùng transaction để kiểm tra nhanh mỗi request (010 FR-024).
-
-**`audit_logs`** (010 FR-025, 090 FR-026, 100) – chỉ `created_at`, giữ ≥ 90 ngày
-
-| Cột | Kiểu | NULL | Khóa / Tham chiếu | Ghi chú |
-|---|---|---|---|---|
-| `id` | `BIGINT` | NOT NULL | PK | |
-| `actor_id` | `BIGINT` | NULL | FK → `users` `SET NULL` | |
-| `action` | `VARCHAR(50)` | NOT NULL | | `SIGN_IN_FAILED`, `ROLE_CHANGED`, `NUTRITION_HIDDEN`, `RECIPE_FEATURED`… |
-| `target_type` | `VARCHAR(30)` | NULL | | Cố ý **không** có FK: nhật ký phải giữ được khi đối tượng bị xóa |
-| `target_id` | `BIGINT` | NULL | | |
-| `details` | `JSONB` | NULL | | |
-| `ip_address` | `INET` | NULL | | |
-
-Index `(created_at DESC)`, `(target_type, target_id)`. Ai đặt/bỏ món nổi bật ghi ở đây (`RECIPE_FEATURED`) thay cho cột `created_by` của bảng `featured_recipes` cũ.
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `email_hash` | `CHAR(64)` | NO |  |  |
+| `purpose` | `VARCHAR(20)` | NO |  | CHECK (purpose IN ('EMAIL_VERIFICATION', 'PASSWORD_RESET', 'REAUTH_EMAIL')) |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Indexes:
+
+- `idx_email_send_requests_lookup` on `email_hash, purpose, created_at DESC`.
+
+#### `email_outbox`
+
+*Migration: V104.* Queue of notification e-mails without a link (lock, suspension, ban). Rows are written by the application; no dispatcher reads them on `main` (Section 11).
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `user_id` | `BIGINT` | NO |  | FK to `users` ON DELETE CASCADE |
+| `template` | `VARCHAR(30)` | NO |  | CHECK (template IN ('ACCOUNT_LOCKED', 'ACCOUNT_SUSPENDED', 'ACCOUNT_BANNED', 'SUSPENSION_ENDED', 'BAN_LIFTED')) |
+| `payload` | `JSONB` | NO |  |  |
+| `attempts` | `SMALLINT` | NO | 0 |  |
+| `next_attempt_at` | `TIMESTAMPTZ` | NO |  |  |
+| `sent_at` | `TIMESTAMPTZ` | yes |  |  |
+| `failed_at` | `TIMESTAMPTZ` | yes |  |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Indexes:
+
+- `idx_email_outbox_due` on `next_attempt_at` WHERE `sent_at IS NULL AND failed_at IS NULL`.
+
+#### `audit_logs`
+
+*Migration: V102 (changed by V503).* Append-only audit trail. No foreign keys, so rows survive the deletion of the actor or the target; a trigger rejects every UPDATE and DELETE. `details` never holds an e-mail or a display name.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `actor_id` | `BIGINT` | yes |  |  |
+| `action` | `VARCHAR(50)` | NO |  |  |
+| `target_type` | `VARCHAR(30)` | yes |  |  |
+| `target_id` | `BIGINT` | yes |  |  |
+| `details` | `JSONB` | yes |  |  |
+| `ip_address` | `INET` | yes |  |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Indexes:
+
+- `idx_audit_logs_created` on `created_at DESC`.
+- `idx_audit_logs_target` on `target_type, target_id`.
+- `idx_audit_logs_actor` on `actor_id, created_at DESC` WHERE `actor_id IS NOT NULL` (V503). Created only if the table exists (guard in V503).
+- `idx_audit_logs_action` on `action, created_at DESC` (V503). Created only if the table exists (guard in V503).
+
+#### `user_suspensions`
+
+*Migration: V102 (changed by V503).* Suspensions and bans of an account. At most one sanction runs per account (partial unique index).
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `user_id` | `BIGINT` | NO |  | FK to `users` ON DELETE CASCADE |
+| `kind` | `VARCHAR(10)` | NO |  | CHECK (kind IN ('SUSPENSION', 'BAN')) |
+| `reason` | `VARCHAR(500)` | NO |  |  |
+| `starts_at` | `TIMESTAMPTZ` | NO |  |  |
+| `ends_at` | `TIMESTAMPTZ` | yes |  |  |
+| `created_by` | `BIGINT` | yes |  | FK to `users` ON DELETE SET NULL |
+| `lifted_at` | `TIMESTAMPTZ` | yes |  |  |
+| `lifted_by` | `BIGINT` | yes |  | FK to `users` ON DELETE SET NULL |
+| `lift_reason` | `VARCHAR(20)` | yes |  | CHECK (lift_reason IN ('EXPIRED', 'LIFTED', 'REPLACED_BY_BAN')) |
+
+Table constraints:
+
+- `chk_user_suspensions_ends_at`: `CHECK ((kind = 'BAN') = (ends_at IS NULL))`
+- `chk_user_suspensions_lift`: `CHECK ((lifted_at IS NULL) = (lift_reason IS NULL))`
+
+Indexes:
+
+- UNIQUE `uq_user_suspensions_running` on `user_id` WHERE `lifted_at IS NULL`.
+- `idx_user_suspensions_expiry` on `ends_at` WHERE `lifted_at IS NULL AND kind = 'SUSPENSION'`.
+- `idx_user_suspensions_user_history` on `user_id, starts_at DESC` (V503). Created only if the table exists (guard in V503).
+
+### 4.3. Dietary profile
+
+#### `user_allergens`
+
+*Migration: V210.* Allergens a person avoids (link table).
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `user_id` | `BIGINT` | NO |  | PK (part); FK to `users` ON DELETE CASCADE |
+| `allergen_id` | `BIGINT` | NO |  | PK (part); FK to `allergens` ON DELETE RESTRICT |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Table constraints:
+
+- Primary key: `(user_id, allergen_id)`
+
+#### `user_excluded_ingredients`
+
+*Migration: V210.* Ingredients a person never wants (link table).
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `user_id` | `BIGINT` | NO |  | PK (part); FK to `users` ON DELETE CASCADE |
+| `ingredient_id` | `BIGINT` | NO |  | PK (part); FK to `ingredients` ON DELETE RESTRICT |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Table constraints:
+
+- Primary key: `(user_id, ingredient_id)`
+
+#### `user_preferred_cuisines`
+
+*Migration: V210.* Cuisines a person prefers; used by the AI planner (spec 031 FR-002).
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `user_id` | `BIGINT` | NO |  | PK (part); FK to `users` ON DELETE CASCADE |
+| `cuisine_id` | `BIGINT` | NO |  | PK (part); FK to `cuisines` ON DELETE RESTRICT |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Table constraints:
+
+- Primary key: `(user_id, cuisine_id)`
+
+#### `dietary_notices`
+
+*Migration: V211.* Message shown to the owner at the next visit when an ingredient or allergen in the dietary profile was merged or removed. Stores the name because the catalogue row may be gone.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `user_id` | `BIGINT` | NO |  | FK to `users` ON DELETE CASCADE |
+| `kind` | `VARCHAR(20)` | NO |  | CHECK (kind IN ('INGREDIENT_MERGED', 'INGREDIENT_REMOVED', 'ALLERGEN_REMOVED')) |
+| `subject_name` | `VARCHAR(100)` | NO |  |  |
+| `replacement_name` | `VARCHAR(100)` | yes |  |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Indexes:
+
+- `idx_dietary_notices_user` on `user_id, created_at DESC`.
+
+#### `profile_write_requests`
+
+*Migration: V211.* Counts profile saves and avatar uploads per user for the limit of 20 writes per hour per kind. The limiter deletes the rows of the person it counts once they are an hour old.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `user_id` | `BIGINT` | NO |  | FK to `users` ON DELETE CASCADE |
+| `kind` | `VARCHAR(15)` | NO |  | CHECK (kind IN ('PROFILE_SAVE', 'AVATAR_UPLOAD')) |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Indexes:
+
+- `idx_profile_write_requests_user` on `user_id, kind, created_at DESC`.
+
+### 4.4. Ingredients
+
+#### `ingredients`
+
+*Migration: V201 (changed by V503).* Shared ingredient catalogue. `kind` drives the vegetarian and vegan rules; `status` is the proposal workflow; `is_active` is the soft-deactivation flag of the admin taxonomy.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `name` | `VARCHAR(100)` | NO |  |  |
+| `name_normalized` | `VARCHAR(100)` | NO |  |  |
+| `kind` | `VARCHAR(10)` | NO |  | CHECK (kind IN ('MEAT', 'SEAFOOD', 'EGG', 'DAIRY', 'HONEY', 'PLANT', 'OTHER')) |
+| `status` | `VARCHAR(10)` | NO | 'APPROVED' | CHECK (status IN ('APPROVED', 'PROPOSED', 'REJECTED')) |
+| `proposed_by` | `BIGINT` | yes |  | FK to `users` ON DELETE SET NULL |
+| `aisle_category_id` | `BIGINT` | yes |  | FK to `aisle_categories` ON DELETE SET NULL |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `is_active` (added V503) | `BOOLEAN` | NO | true |  |
+
+Table constraints:
+
+- `chk_ingredients_name_normalized`: `CHECK (name_normalized = f_unaccent(lower(trim(name))))`
+
+Indexes:
+
+- UNIQUE `uq_ingredients_approved_name` on `name_normalized` WHERE `status = 'APPROVED'`.
+- `idx_ingredients_name_trgm` on `gin: name_normalized gin_trgm_ops`.
+- `idx_ingredients_proposed` on `created_at ASC` WHERE `status = 'PROPOSED'` (V503).
+
+#### `ingredient_allergens`
+
+*Migration: V201.* Which allergens an ingredient contains: the single source for allergen filtering and warnings.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `ingredient_id` | `BIGINT` | NO |  | PK (part); FK to `ingredients` ON DELETE CASCADE |
+| `allergen_id` | `BIGINT` | NO |  | PK (part); FK to `allergens` ON DELETE RESTRICT |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Table constraints:
+
+- Primary key: `(ingredient_id, allergen_id)`
+
+Indexes:
+
+- `idx_ingredient_allergens_allergen` on `allergen_id`.
+
+### 4.5. Recipes
+
+#### `recipes`
+
+*Migration: V202 (changed by V205, V503).* A recipe in any state (`DRAFT` to `ARCHIVED`). Holds the published content, the search document, rating counters and the featured position. A check constraint requires a complete recipe once it leaves `DRAFT`.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `author_id` | `BIGINT` | yes |  | FK to `users` ON DELETE SET NULL |
+| `title` | `VARCHAR(100)` | yes |  |  |
+| `description` | `VARCHAR(500)` | yes |  |  |
+| `cuisine_id` | `BIGINT` | yes |  | FK to `cuisines` ON DELETE RESTRICT |
+| `category_id` | `BIGINT` | yes |  | FK to `categories` ON DELETE RESTRICT |
+| `difficulty` | `VARCHAR(10)` | yes |  | CHECK (difficulty IN ('EASY', 'MEDIUM', 'HARD')) |
+| `prep_time_minutes` | `SMALLINT` | yes |  | CHECK (prep_time_minutes BETWEEN 0 AND 1440) |
+| `cook_time_minutes` | `SMALLINT` | yes |  | CHECK (cook_time_minutes BETWEEN 0 AND 1440) |
+| `total_time_minutes` | `SMALLINT` | NO | generated: COALESCE(prep_time_minutes, 0) + COALESCE(cook_time_minutes, 0) |  |
+| `servings` | `SMALLINT` | yes |  | CHECK (servings BETWEEN 1 AND 50) |
+| `for_breakfast` | `BOOLEAN` | NO | false |  |
+| `for_lunch` | `BOOLEAN` | NO | true |  |
+| `for_dinner` | `BOOLEAN` | NO | true |  |
+| `is_snack` | `BOOLEAN` | NO | false |  |
+| `video_url` | `VARCHAR(500)` | yes |  |  |
+| `video_platform` | `VARCHAR(10)` | yes |  | CHECK (video_platform IN ('YOUTUBE', 'TIKTOK')) |
+| `status` | `VARCHAR(20)` | NO | 'DRAFT' | CHECK (status IN ('DRAFT', 'PENDING', 'PUBLISHED', 'REJECTED', 'REVISION_REQUESTED', 'ARCHIVED')) |
+| `last_wizard_step` | `SMALLINT` | NO | 1 | CHECK (last_wizard_step BETWEEN 1 AND 6) |
+| `rating_avg` | `NUMERIC(3, 2)` | NO | 0 |  |
+| `review_count` | `INTEGER` | NO | 0 |  |
+| `featured_position` | `SMALLINT` | yes |  |  |
+| `search_vector` | `TSVECTOR` | yes |  |  |
+| `source_name` | `VARCHAR(50)` | yes |  |  |
+| `source_url` | `VARCHAR(500)` | yes |  |  |
+| `imported_at` | `TIMESTAMPTZ` | yes |  |  |
+| `version` | `INTEGER` | NO | 0 |  |
+| `submitted_at` | `TIMESTAMPTZ` | yes |  |  |
+| `published_at` | `TIMESTAMPTZ` | yes |  |  |
+| `archived_at` | `TIMESTAMPTZ` | yes |  |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `client_draft_id` (added V205) | `UUID` | yes |  |  |
+| `view_count` (added V503) | `INTEGER` | NO | 0 | CHECK (view_count >= 0) |
+
+Table constraints:
+
+- `chk_recipes_video`: `CHECK ((video_url IS NULL) = (video_platform IS NULL))`
+- `chk_recipes_snack`: `CHECK (NOT is_snack OR NOT (for_breakfast OR for_lunch OR for_dinner))`
+- `chk_recipes_complete`: `CHECK ( status = 'DRAFT' OR ( title IS NOT NULL AND char_length(title) >= 5 AND cuisine_id IS NOT NULL AND category_id IS NOT NULL AND difficulty IS NOT NULL AND servings IS NOT NULL AND cook_time_minutes IS NOT NULL AND total_time_minutes > 0 ) )`
+- `chk_recipes_published_at`: `CHECK (status NOT IN ('PUBLISHED', 'ARCHIVED') OR published_at IS NOT NULL)`
+- `chk_recipes_featured_position`: `CHECK (featured_position IS NULL OR (featured_position BETWEEN 1 AND 10))` (V503)
+
+Indexes:
+
+- UNIQUE `uq_recipes_source_url` on `source_url` WHERE `source_url IS NOT NULL`.
+- UNIQUE `uq_recipes_featured` on `featured_position` WHERE `featured_position IS NOT NULL`.
+- `idx_recipes_published` on `published_at DESC, id DESC` WHERE `status = 'PUBLISHED'`.
+- `idx_recipes_search` on `gin: search_vector` WHERE `status = 'PUBLISHED'`.
+- `idx_recipes_author_status` on `author_id, status, updated_at DESC`.
+- `idx_recipes_filter` on `cuisine_id, category_id, difficulty, total_time_minutes` WHERE `status = 'PUBLISHED'`.
+- `idx_recipes_rating` on `rating_avg DESC, review_count DESC` WHERE `status = 'PUBLISHED'`.
+- `idx_recipes_pending` on `submitted_at` WHERE `status = 'PENDING'`.
+- `idx_recipes_meals` on `for_breakfast, for_lunch, for_dinner` WHERE `status = 'PUBLISHED' AND NOT is_snack`.
+- UNIQUE `uq_recipes_client_draft` on `author_id, client_draft_id` WHERE `client_draft_id IS NOT NULL` (V205).
+
+#### `recipe_ingredients`
+
+*Migration: V202.* Ingredient lines of a recipe, in order, optionally grouped by `group_name`.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `recipe_id` | `BIGINT` | NO |  | FK to `recipes` ON DELETE CASCADE |
+| `group_name` | `VARCHAR(60)` | yes |  |  |
+| `ingredient_id` | `BIGINT` | NO |  | FK to `ingredients` ON DELETE RESTRICT |
+| `quantity` | `NUMERIC(10, 3)` | yes |  | CHECK (quantity > 0) |
+| `unit_id` | `BIGINT` | NO |  | FK to `units` ON DELETE RESTRICT |
+| `amount_text` | `VARCHAR(50)` | yes |  |  |
+| `note` | `VARCHAR(100)` | yes |  |  |
+| `is_optional` | `BOOLEAN` | NO | false |  |
+| `position` | `SMALLINT` | NO |  |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Table constraints:
+
+- `UNIQUE (recipe_id, position)`
+
+Indexes:
+
+- `idx_recipe_ingredients_ingredient` on `ingredient_id, recipe_id`.
+
+#### `recipe_steps`
+
+*Migration: V202.* Steps of a recipe, in order, with an optional timer for cooking mode.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `recipe_id` | `BIGINT` | NO |  | FK to `recipes` ON DELETE CASCADE |
+| `position` | `SMALLINT` | NO |  |  |
+| `title` | `VARCHAR(100)` | yes |  |  |
+| `content` | `VARCHAR(3000)` | yes |  |  |
+| `timer_seconds` | `INTEGER` | yes |  | CHECK (timer_seconds BETWEEN 10 AND 86400) |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Table constraints:
+
+- `UNIQUE (recipe_id, position)`
+
+#### `recipe_media`
+
+*Migration: V202.* Cover image and step images. Either an uploaded file (`storage_key`) or an external URL (`external_url`), never both.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `recipe_id` | `BIGINT` | NO |  | FK to `recipes` ON DELETE CASCADE |
+| `step_id` | `BIGINT` | yes |  | FK to `recipe_steps` ON DELETE CASCADE |
+| `role` | `VARCHAR(10)` | NO |  | CHECK (role IN ('COVER', 'STEP')) |
+| `position` | `SMALLINT` | NO | 0 |  |
+| `storage_key` | `VARCHAR(255)` | yes |  |  |
+| `external_url` | `VARCHAR(500)` | yes |  |  |
+| `content_type` | `VARCHAR(50)` | yes |  |  |
+| `size_bytes` | `INTEGER` | yes |  | CHECK (size_bytes > 0) |
+| `uploaded_by` | `BIGINT` | yes |  | FK to `users` ON DELETE SET NULL |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Table constraints:
+
+- `chk_recipe_media_source`: `CHECK (num_nonnulls(storage_key, external_url) = 1)`
+- `chk_recipe_media_upload`: `CHECK (storage_key IS NULL OR (content_type IS NOT NULL AND size_bytes IS NOT NULL))`
+- `chk_recipe_media_step`: `CHECK ((role = 'STEP') = (step_id IS NOT NULL))`
+
+Indexes:
+
+- UNIQUE `uq_recipe_media_cover` on `recipe_id` WHERE `role = 'COVER'`.
+- UNIQUE `uq_recipe_media_step_position` on `step_id, position` WHERE `role = 'STEP'`.
+
+#### `recipe_tags`
+
+*Migration: V202.* Tags, equipment and methods of a recipe (link table).
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `recipe_id` | `BIGINT` | NO |  | PK (part); FK to `recipes` ON DELETE CASCADE |
+| `tag_id` | `BIGINT` | NO |  | PK (part); FK to `tags` ON DELETE RESTRICT |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Table constraints:
+
+- Primary key: `(recipe_id, tag_id)`
+
+Indexes:
+
+- `idx_recipe_tags_tag` on `tag_id`.
+
+#### `recipe_revisions`
+
+*Migration: V203.* Edit of a published recipe waiting for moderation, stored as a JSON document. At most one open revision per recipe.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `recipe_id` | `BIGINT` | NO |  | FK to `recipes` ON DELETE CASCADE |
+| `status` | `VARCHAR(20)` | NO |  | CHECK (status IN ('DRAFT', 'PENDING', 'REVISION_REQUESTED', 'REJECTED', 'APPROVED')) |
+| `content` | `JSONB` | NO |  |  |
+| `version` | `INTEGER` | NO | 0 |  |
+| `submitted_at` | `TIMESTAMPTZ` | yes |  |  |
+| `decided_at` | `TIMESTAMPTZ` | yes |  |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Indexes:
+
+- UNIQUE `uq_recipe_revisions_open` on `recipe_id` WHERE `status IN ('DRAFT', 'PENDING', 'REVISION_REQUESTED')`.
+
+#### `recipe_status_history`
+
+*Migration: V203.* Moderation and lifecycle trail of a recipe or of one of its revisions. A rejection or a revision request must carry a message.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `recipe_id` | `BIGINT` | NO |  | FK to `recipes` ON DELETE CASCADE |
+| `revision_id` | `BIGINT` | yes |  | FK to `recipe_revisions` ON DELETE CASCADE |
+| `from_status` | `VARCHAR(20)` | yes |  |  |
+| `to_status` | `VARCHAR(20)` | NO |  |  |
+| `actor_id` | `BIGINT` | yes |  | FK to `users` ON DELETE SET NULL |
+| `message` | `VARCHAR(1000)` | yes |  |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Table constraints:
+
+- `chk_recipe_status_history_message`: `CHECK (to_status NOT IN ('REJECTED', 'REVISION_REQUESTED') OR message IS NOT NULL)`
+
+Indexes:
+
+- `idx_recipe_status_history_recipe` on `recipe_id, created_at DESC`.
+
+### 4.6. Meal planner
+
+#### `meal_plans`
+
+*Migration: V301.* One row per user and week (Monday).
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `user_id` | `BIGINT` | NO |  | FK to `users` ON DELETE CASCADE |
+| `week_start` | `DATE` | NO |  | CHECK (EXTRACT(ISODOW FROM week_start) = 1) |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Table constraints:
+
+- `UNIQUE (user_id, week_start)`
+
+#### `meal_plan_items`
+
+*Migration: V301 (changed by V304).* Dishes of a meal, up to four per (day, meal), ordered by `position`. Keeps a snapshot of the recipe name for when the recipe is later removed.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `meal_plan_id` | `BIGINT` | NO |  | FK to `meal_plans` ON DELETE CASCADE |
+| `day_of_week` | `SMALLINT` | NO |  | CHECK (day_of_week BETWEEN 1 AND 7) |
+| `meal` | `VARCHAR(10)` | NO |  | CHECK (meal IN ('BREAKFAST', 'LUNCH', 'DINNER')) |
+| `recipe_id` | `BIGINT` | yes |  | FK to `recipes` ON DELETE SET NULL |
+| `recipe_name_snapshot` | `VARCHAR(100)` | NO |  |  |
+| `servings` | `SMALLINT` | NO |  | CHECK (servings BETWEEN 1 AND 20) |
+| `source` | `VARCHAR(10)` | NO |  | CHECK (source IN ('MANUAL', 'AI', 'AUTO')) |
+| `version` | `INTEGER` | NO | 0 |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `position` (added V304) | `SMALLINT` | NO | 0 | CHECK (position BETWEEN 0 AND 3) |
+
+Table constraints:
+
+- `meal_plan_items_meal_position_key`: `UNIQUE (meal_plan_id, day_of_week, meal, position) DEFERRABLE INITIALLY DEFERRED` (V304)
+
+Indexes:
+
+- `idx_meal_plan_items_recipe` on `recipe_id`.
+
+### 4.7. AI planner and nutrition
+
+`recipe_nutrition` (`V303`) is ahead of the code: on `main` only `common.diet.DietRuleSql` reads it and nothing writes it, because the nutrition feature (spec 090, PR #143) is not merged. `ai_requests` already allows the `NUTRITION` feature value for the same reason.
+
+#### `recipe_embeddings`
+
+*Migration: V302.* One 768-dimension embedding per published recipe, for similarity retrieval in the AI planner. `content_hash` tells whether the text changed.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `recipe_id` | `BIGINT` | NO |  | PK; FK to `recipes` ON DELETE CASCADE |
+| `embedding` | `VECTOR(768)` | NO |  |  |
+| `model` | `VARCHAR(50)` | NO |  |  |
+| `content_hash` | `CHAR(64)` | NO |  |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Indexes:
+
+- `idx_recipe_embeddings_hnsw` on `hnsw: embedding vector_cosine_ops`.
+
+#### `ai_requests`
+
+*Migration: V302 (changed by V305).* Log of every AI call of the meal planner and of nutrition; the daily and hourly quotas are COUNT queries on this table.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `feature` | `VARCHAR(15)` | NO |  | CHECK (feature IN ('MEAL_PLANNER', 'NUTRITION')) |
+| `user_id` | `BIGINT` | yes |  | FK to `users` ON DELETE CASCADE |
+| `recipe_id` | `BIGINT` | yes |  | FK to `recipes` ON DELETE CASCADE |
+| `actor_id` | `BIGINT` | yes |  | FK to `users` ON DELETE SET NULL |
+| `trigger` | `VARCHAR(15)` | NO |  | CHECK (trigger IN ('USER', 'APPROVAL', 'REVISION', 'IMPORT', 'ADMIN_RECALC')) |
+| `outcome` | `VARCHAR(15)` | NO |  | CHECK (outcome IN ('AI_DRAFT', 'AUTO_DRAFT', 'NOT_ENOUGH', 'SUCCESS', 'FAILED', 'REJECTED', 'TIMEOUT', 'CANCELLED', 'QUOTA_CAP')) |
+| `called_llm` | `BOOLEAN` | NO |  |  |
+| `counted` | `BOOLEAN` | NO |  |  |
+| `week_start` | `DATE` | yes |  |  |
+| `requested_slots` | `SMALLINT` | yes |  |  |
+| `removed_picks` | `SMALLINT` | yes |  |  |
+| `constraints` | `JSONB` | yes |  |  |
+| `reason` | `VARCHAR(100)` | yes |  |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `request_id` (added V305) | `UUID` | yes |  |  |
+
+Table constraints:
+
+- `chk_ai_requests_counted`: `CHECK (counted = (feature = 'MEAL_PLANNER' AND outcome = 'AI_DRAFT'))`
+- `chk_ai_requests_meal_planner`: `CHECK (feature <> 'MEAL_PLANNER' OR (user_id IS NOT NULL AND week_start IS NOT NULL))`
+- `chk_ai_requests_nutrition`: `CHECK (feature <> 'NUTRITION' OR recipe_id IS NOT NULL)`
+
+Indexes:
+
+- `idx_ai_requests_user_counted` on `user_id, created_at DESC` WHERE `counted`.
+- `idx_ai_requests_feature_llm` on `feature, created_at` WHERE `called_llm`.
+- `idx_ai_requests_recipe` on `recipe_id, created_at DESC`.
+- `idx_ai_requests_user_request` on `user_id, request_id` WHERE `request_id IS NOT NULL` (V305).
+
+#### `recipe_nutrition`
+
+*Migration: V303.* AI nutrition estimate of a recipe. No row means never estimated. Table created by V303; the code that fills it (spec 090, PR #143) is not on `main`.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `recipe_id` | `BIGINT` | NO |  | PK; FK to `recipes` ON DELETE CASCADE |
+| `status` | `VARCHAR(12)` | NO |  | CHECK (status IN ('CALCULATING', 'AVAILABLE', 'FAILED')) |
+| `kcal` | `SMALLINT` | yes |  | CHECK (kcal BETWEEN 0 AND 3000) |
+| `protein_g` | `SMALLINT` | yes |  | CHECK (protein_g BETWEEN 0 AND 300) |
+| `carbs_g` | `SMALLINT` | yes |  | CHECK (carbs_g BETWEEN 0 AND 300) |
+| `fat_g` | `SMALLINT` | yes |  | CHECK (fat_g BETWEEN 0 AND 300) |
+| `diet_labels` | `VARCHAR(15)[]` | NO | '{}' | CHECK (diet_labels <@ ARRAY ['GLUTEN_FREE','DAIRY_FREE','NUT_FREE','LOW_SODIUM','VEGETARIAN','VEGAN']::VARCHAR[]) |
+| `low_confidence` | `BOOLEAN` | NO | false |  |
+| `excluded_ingredients` | `JSONB` | yes |  |  |
+| `input_fingerprint` | `CHAR(64)` | NO |  |  |
+| `last_error` | `VARCHAR(30)` | yes |  |  |
+| `is_hidden` | `BOOLEAN` | NO | false |  |
+| `hidden_reason` | `VARCHAR(300)` | yes |  |  |
+| `hidden_by` | `BIGINT` | yes |  | FK to `users` ON DELETE SET NULL |
+| `computed_at` | `TIMESTAMPTZ` | yes |  |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Table constraints:
+
+- `chk_recipe_nutrition_hidden`: `CHECK (NOT is_hidden OR hidden_reason IS NOT NULL)`
+- `chk_recipe_nutrition_available`: `CHECK ( status <> 'AVAILABLE' OR (kcal IS NOT NULL AND protein_g IS NOT NULL AND carbs_g IS NOT NULL AND fat_g IS NOT NULL) )`
+
+Indexes:
+
+- `idx_recipe_nutrition_kcal` on `kcal` WHERE `status = 'AVAILABLE' AND NOT is_hidden`.
+- `idx_recipe_nutrition_status` on `status`.
+
+### 4.8. Shopping list
+
+#### `shopping_lists`
+
+*Migration: V401.* A shopping list. A user has at most one `ACTIVE` list; finished lists are `ARCHIVED`.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `user_id` | `BIGINT` | NO |  | FK to `users` ON DELETE CASCADE |
+| `title` | `VARCHAR(100)` | NO | 'Danh sách mua sắm' |  |
+| `status` | `VARCHAR(10)` | NO |  | CHECK (status IN ('ACTIVE', 'ARCHIVED')) |
+| `archived_at` | `TIMESTAMPTZ` | yes |  |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Indexes:
+
+- UNIQUE `uq_shopping_lists_active_user` on `user_id` WHERE `status = 'ACTIVE'`.
+- `idx_shopping_lists_user_status` on `user_id, status`.
+
+#### `shopping_list_items`
+
+*Migration: V401.* An item of a list, either an ingredient or a custom name. `client_uuid` lets the client retry a write safely; `version` is for optimistic locking.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `list_id` | `BIGINT` | NO |  | FK to `shopping_lists` ON DELETE CASCADE |
+| `client_uuid` | `UUID` | NO |  | UNIQUE |
+| `ingredient_id` | `BIGINT` | yes |  | FK to `ingredients` ON DELETE RESTRICT |
+| `custom_name` | `VARCHAR(100)` | yes |  |  |
+| `quantity` | `NUMERIC(10,3)` | yes |  |  |
+| `unit_id` | `BIGINT` | yes |  | FK to `units` ON DELETE RESTRICT |
+| `aisle_category_id` | `BIGINT` | NO |  | FK to `aisle_categories` ON DELETE RESTRICT |
+| `is_checked` | `BOOLEAN` | NO | false |  |
+| `is_cleared` | `BOOLEAN` | NO | false |  |
+| `is_manually_edited` | `BOOLEAN` | NO | false |  |
+| `cleared_at` | `TIMESTAMPTZ` | yes |  |  |
+| `version` | `INTEGER` | NO | 0 |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Table constraints:
+
+- `chk_shopping_list_items_name_or_ing`: `CHECK (ingredient_id IS NOT NULL OR (custom_name IS NOT NULL AND length(trim(custom_name)) > 0))`
+
+Indexes:
+
+- `idx_shopping_list_items_list_id` on `list_id`.
+- `idx_shopping_list_items_ingredient` on `list_id, ingredient_id` WHERE `is_cleared = false`.
+
+#### `shopping_list_item_sources`
+
+*Migration: V401.* Which recipes and meal-plan items an item came from, with the quantity each contributed (provenance).
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `item_id` | `BIGINT` | NO |  | FK to `shopping_list_items` ON DELETE CASCADE |
+| `recipe_id` | `BIGINT` | yes |  | FK to `recipes` ON DELETE SET NULL |
+| `meal_plan_item_id` | `BIGINT` | yes |  | FK to `meal_plan_items` ON DELETE SET NULL |
+| `recipe_title_snapshot` | `VARCHAR(100)` | NO |  |  |
+| `contributed_quantity` | `NUMERIC(10,3)` | yes |  |  |
+| `unit_id` | `BIGINT` | yes |  | FK to `units` ON DELETE RESTRICT |
+| `scaled_servings` | `INTEGER` | NO | 1 |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Indexes:
+
+- `idx_shopping_list_item_sources_item` on `item_id`.
+
+#### `user_aisle_preferences`
+
+*Migration: V401.* The aisle a person prefers for an ingredient (overrides the ingredient default).
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `user_id` | `BIGINT` | NO |  | PK (part); FK to `users` ON DELETE CASCADE |
+| `ingredient_id` | `BIGINT` | NO |  | PK (part); FK to `ingredients` ON DELETE CASCADE |
+| `aisle_category_id` | `BIGINT` | NO |  | FK to `aisle_categories` ON DELETE RESTRICT |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Table constraints:
+
+- Primary key: `(user_id, ingredient_id)`
+
+### 4.9. Reviews, Cooksnaps and reports
+
+#### `reviews`
+
+*Migration: V501.* Star rating and comment of one user on one recipe. An owner deletion is a hard delete; a moderation hide keeps the row (and keeps blocking a second review).
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `recipe_id` | `BIGINT` | NO |  | FK to `recipes` ON DELETE CASCADE |
+| `user_id` | `BIGINT` | yes |  | FK to `users` ON DELETE SET NULL |
+| `rating` | `SMALLINT` | NO |  | CHECK (rating BETWEEN 1 AND 5) |
+| `comment` | `VARCHAR(2000)` | yes |  |  |
+| `substitution_tip` | `VARCHAR(500)` | yes |  |  |
+| `status` | `VARCHAR(10)` | NO | 'VISIBLE' | CHECK (status IN ('VISIBLE', 'HIDDEN')) |
+| `helpful_count` | `INTEGER` | NO | 0 | CHECK (helpful_count >= 0) |
+| `created_at` | `TIMESTAMPTZ` | NO | NOW() |  |
+| `updated_at` | `TIMESTAMPTZ` | NO | NOW() |  |
+
+Indexes:
+
+- UNIQUE `uq_reviews_recipe_user` on `recipe_id, user_id` WHERE `user_id IS NOT NULL`.
+- `idx_reviews_recipe_lookup` on `recipe_id, created_at DESC` WHERE `status = 'VISIBLE'`.
+- `idx_reviews_recipe_rating` on `recipe_id, rating DESC, created_at DESC` WHERE `status = 'VISIBLE'`.
+- `idx_reviews_recipe_helpful` on `recipe_id, helpful_count DESC, created_at DESC` WHERE `status = 'VISIBLE'`.
+- `idx_reviews_user_lookup` on `user_id, created_at DESC` WHERE `user_id IS NOT NULL`.
+
+#### `cooksnaps`
+
+*Migration: V501.* Photos a cook uploads with a review.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `recipe_id` | `BIGINT` | NO |  | FK to `recipes` ON DELETE CASCADE |
+| `review_id` | `BIGINT` | NO |  | FK to `reviews` ON DELETE CASCADE |
+| `user_id` | `BIGINT` | yes |  | FK to `users` ON DELETE SET NULL |
+| `storage_key` | `VARCHAR(255)` | NO |  | UNIQUE |
+| `content_type` | `VARCHAR(50)` | NO |  | CHECK (content_type IN ('image/jpeg', 'image/png', 'image/webp')) |
+| `size_bytes` | `INTEGER` | NO |  | CHECK (size_bytes > 0 AND size_bytes <= 5242880) |
+| `caption` | `VARCHAR(300)` | yes |  |  |
+| `status` | `VARCHAR(10)` | NO | 'VISIBLE' | CHECK (status IN ('VISIBLE', 'HIDDEN')) |
+| `created_at` | `TIMESTAMPTZ` | NO | NOW() |  |
+
+Indexes:
+
+- `idx_cooksnaps_review` on `review_id` WHERE `status = 'VISIBLE'`.
+- `idx_cooksnaps_recipe` on `recipe_id, created_at DESC` WHERE `status = 'VISIBLE'`.
+- `idx_cooksnaps_user` on `user_id` WHERE `user_id IS NOT NULL`.
+
+#### `review_helpful_votes`
+
+*Migration: V501.* One helpful vote per user and review. The vote survives the deletion of its user (anonymous) so that `reviews.helpful_count` equals the number of rows.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `review_id` | `BIGINT` | NO |  | FK to `reviews` ON DELETE CASCADE |
+| `user_id` | `BIGINT` | yes |  | FK to `users` ON DELETE SET NULL |
+| `created_at` | `TIMESTAMPTZ` | NO | NOW() |  |
+
+Table constraints:
+
+- `uq_review_helpful_votes`: `UNIQUE (review_id, user_id)`
+
+Indexes:
+
+- `idx_review_helpful_votes_user` on `user_id, review_id` WHERE `user_id IS NOT NULL`.
+
+#### `reports`
+
+*Migration: V501 (changed by V503).* Shared report queue of reviews, Cooksnaps, recipes and users. Exactly one target column is set.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `reporter_id` | `BIGINT` | yes |  | FK to `users` ON DELETE SET NULL |
+| `recipe_id` | `BIGINT` | yes |  | FK to `recipes` ON DELETE CASCADE |
+| `review_id` | `BIGINT` | yes |  | FK to `reviews` ON DELETE CASCADE |
+| `cooksnap_id` | `BIGINT` | yes |  | FK to `cooksnaps` ON DELETE CASCADE |
+| `reported_user_id` | `BIGINT` | yes |  | FK to `users` ON DELETE CASCADE |
+| `reason` | `VARCHAR(15)` | NO |  | CHECK (reason IN ('SPAM', 'OFFENSIVE', 'COPYRIGHT', 'UNSAFE', 'OTHER')) |
+| `details` | `VARCHAR(1000)` | yes |  |  |
+| `status` | `VARCHAR(10)` | NO | 'OPEN' | CHECK (status IN ('OPEN', 'RESOLVED', 'DISMISSED')) |
+| `handled_by` | `BIGINT` | yes |  | FK to `users` ON DELETE SET NULL |
+| `handled_at` | `TIMESTAMPTZ` | yes |  |  |
+| `created_at` | `TIMESTAMPTZ` | NO | NOW() |  |
+
+Table constraints:
+
+- `chk_reports_single_target`: `CHECK (num_nonnulls(recipe_id, review_id, cooksnap_id, reported_user_id) = 1)`
+
+Indexes:
+
+- UNIQUE `uq_reports_review_reporter` on `review_id, reporter_id` WHERE `review_id IS NOT NULL AND reporter_id IS NOT NULL`.
+- UNIQUE `uq_reports_cooksnap_reporter` on `cooksnap_id, reporter_id` WHERE `cooksnap_id IS NOT NULL AND reporter_id IS NOT NULL`.
+- `idx_reports_status_created` on `status, created_at`.
+- UNIQUE `uq_reports_recipe_reporter` on `recipe_id, reporter_id` WHERE `recipe_id IS NOT NULL AND reporter_id IS NOT NULL` (V503).
+- UNIQUE `uq_reports_user_reporter` on `reported_user_id, reporter_id` WHERE `reported_user_id IS NOT NULL AND reporter_id IS NOT NULL` (V503).
+- `idx_reports_open_recipe` on `recipe_id, created_at ASC` WHERE `status = 'OPEN' AND recipe_id IS NOT NULL` (V503).
+- `idx_reports_open_review` on `review_id, created_at ASC` WHERE `status = 'OPEN' AND review_id IS NOT NULL` (V503).
+- `idx_reports_open_cooksnap` on `cooksnap_id, created_at ASC` WHERE `status = 'OPEN' AND cooksnap_id IS NOT NULL` (V503).
+- `idx_reports_open_user` on `reported_user_id, created_at ASC` WHERE `status = 'OPEN' AND reported_user_id IS NOT NULL` (V503).
+
+### 4.10. Moderation
+
+#### `moderation_actions`
+
+*Migration: V503.* Disciplinary actions on reviews, Cooksnaps and users, optionally linked to the report that caused them.
+
+| Column | Type | Null | Default | Key / constraint |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `BIGINT` | NO |  | PK |
+| `actor_id` | `BIGINT` | yes |  | FK to `users` ON DELETE SET NULL |
+| `report_id` | `BIGINT` | yes |  | FK to `reports` ON DELETE SET NULL |
+| `review_id` | `BIGINT` | yes |  | FK to `reviews` ON DELETE CASCADE |
+| `cooksnap_id` | `BIGINT` | yes |  | FK to `cooksnaps` ON DELETE CASCADE |
+| `target_user_id` | `BIGINT` | yes |  | FK to `users` ON DELETE CASCADE |
+| `action` | `VARCHAR(10)` | NO |  | CHECK (action IN ('HIDE', 'UNHIDE', 'DELETE', 'WARN')) |
+| `reason` | `VARCHAR(500)` | yes |  |  |
+| `created_at` | `TIMESTAMPTZ` | NO | now() |  |
+
+Table constraints:
+
+- `chk_moderation_actions_single_target`: `CHECK (num_nonnulls(review_id, cooksnap_id, target_user_id) = 1)`
+
+Indexes:
+
+- `idx_moderation_actions_target_user` on `target_user_id, created_at DESC` WHERE `target_user_id IS NOT NULL`.
+- `idx_moderation_actions_review` on `review_id, created_at DESC` WHERE `review_id IS NOT NULL`.
+- `idx_moderation_actions_cooksnap` on `cooksnap_id, created_at DESC` WHERE `cooksnap_id IS NOT NULL`.
+- `idx_moderation_actions_report` on `report_id` WHERE `report_id IS NOT NULL`.
 
 ---
 
-## 5. Nạp dữ liệu cào (`tools/angingon-scraper/data/recipes.jsonl`)
+## 5. Database Objects Other Than Tables
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Thành Dự (ThanhDu14), original draft of 2026-10-18*
 
-Script nhập một lần (thuộc plan của 031, chạy sau migration). Mỗi công thức một transaction; trùng `source_url` thì bỏ qua. Ba file ánh xạ ✂️ đi kèm script thay cho bảng alias trong CSDL:
+| Object | Migration | Purpose |
+| :--- | :---: | :--- |
+| Extensions `unaccent`, `pg_trgm`, `vector` | V001 | Accent-insensitive search, trigram index on ingredient names, 768-dimension embeddings. |
+| Function `f_unaccent(text)` | V001 | `IMMUTABLE` wrapper around `unaccent` with a fixed dictionary, so it can be used in indexes, generated columns and the check constraint `chk_ingredients_name_normalized`. |
+| Function `audit_logs_reject_change()` and trigger `trg_audit_logs_append_only` | V102 | Raises an exception on every UPDATE or DELETE of `audit_logs`. |
+| Function `f_recipe_search_vector(bigint)` | V204 | Builds the weighted search document of a recipe: title (weight A), ingredient names and `TAG`/`METHOD` tag names (B), description (C), with the `simple` configuration over `f_unaccent(lower(...))`. **There is no trigger:** whoever moves a recipe to `PUBLISHED`, or replaces its published content, runs `UPDATE recipes SET search_vector = f_recipe_search_vector(id) WHERE id = :id` in the same transaction (`search.api.RecipeSearchIndexFacade`, called by `admin`). V204 also fills the vector of every recipe already `PUBLISHED`. |
 
-| File | Cột | Ví dụ |
-|---|---|---|
-| `mappings/units.csv` | `raw_unit` → `unit_code` | `gr`, `gram` → `g`; `thìa canh` → `tbsp`; `quả` → `trai`; `bát` → `chen`; `ít`, `nhúm`, *(trống)* → `to_taste` |
-| `mappings/ingredients.csv` | `raw_name_normalized` → `canonical_name`, `kind`, `allergens`, `aisle` | `ba chi heo` → *Thịt ba chỉ*, `MEAT`, –, `MEAT_SEAFOOD` |
-| `mappings/categories.csv` | `category` → `for_breakfast`, `for_lunch`, `for_dinner`, `is_snack`, `skip` | Món cháo, Món nước → sáng + trưa; Kho, Canh, Xào, Chiên → trưa + tối; Thức uống, Trà sữa, Sinh tố, Nước ép, Chè, Kem, Ăn vặt → ăn vặt; Mẹo vào bếp → bỏ |
+Seed data written by migrations:
 
-| Trường JSONL | Bảng.cột | Xử lý |
-|---|---|---|
-| `source`, `source_url`, `scraped_at` | `recipes.source_name`, `source_url`, `imported_at` | |
-| — | `recipes.author_id` | Tài khoản hệ thống "WikiCook" (`users.is_system`) |
-| — | `recipes.status`, `published_at` | `PUBLISHED`, thời điểm nhập |
-| `title`, `description` | `recipes.title`, `description` | |
-| `category` | `recipes.category_id`, `for_*`, `is_snack` | Theo `categories.csv`; bỏ 15 bài "Mẹo vào bếp" |
-| — | `recipes.cuisine_id` | "Việt Nam" |
-| `difficulty` | `recipes.difficulty` | Dễ → `EASY`, Trung bình → `MEDIUM`, Khó → `HARD` |
-| `prep_time_minutes`, `cook_time_minutes`, `servings` | cùng tên | `prep` thiếu → NULL |
-| `image_url` | `recipe_media` (`COVER`, `external_url`) | |
-| `ingredients[].group` | `recipe_ingredients.group_name` | |
-| `ingredients[].name` | `recipe_ingredients.ingredient_id` | Theo `ingredients.csv`; tên mới → tạo `ingredients` (`APPROVED`) và `ingredient_allergens` |
-| `ingredients[].unit` | `recipe_ingredients.unit_id` | Theo `units.csv` |
-| `ingredients[].quantity`, `amount_text` | `quantity`, `amount_text` | |
-| `steps[].order`, `title`, `text` | `recipe_steps.position`, `title`, `content` | Bỏ đoạn "Xem thêm: …"; giữ "Mẹo" một lần |
-| `steps[].images[]` | `recipe_media` (`STEP`, `external_url`, `position`) | |
-
-Sau khi nhập: tạo `recipe_embeddings`; xếp hàng ước tính dinh dưỡng (090, mỗi công thức một lần, rải theo hạn mức trong `ai_requests`). Việc tốn công nhất là điền `ingredients.csv` (khoảng 2.900 tên trước khi gộp) – đây cũng là phần quyết định độ an toàn của lọc dị ứng.
+| Migration | Table | Rows |
+| :---: | :--- | :--- |
+| V211 | `allergens` | 10: `GLUTEN`, `PEANUT`, `TREE_NUT`, `MILK`, `EGG`, `FISH`, `CRUSTACEAN`, `MOLLUSC`, `SOY`, `SESAME` (`ON CONFLICT DO NOTHING`). |
+| V402 | `aisle_categories` | 6 rows with explicit ids 1 to 6 (`OVERRIDING SYSTEM VALUE`). |
+| V402 | `units` | 7 rows with explicit ids 1 to 7: `g`, `kg`, `ml`, `l`, `qua`, `cu`, `cay`. |
+| V403 | — | Moves the identity sequences of `aisle_categories` and `units` past the explicit ids. |
+| `R__seed_recipe_taxonomy.sql` (repeatable) | `cuisines`, `tags` | 6 cuisines; 20 tags (9 `METHOD`, 7 `EQUIPMENT`, 4 `TAG`). Rows that already exist are left alone, so an admin may rename or deactivate them. `categories` are not seeded here. |
 
 ---
 
-## 6. Tổng hợp khóa ngoại và hành vi khi xóa
+## 6. Foreign Keys and Delete Behaviour
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Thành Dự (ThanhDu14), original draft of 2026-10-18*
 
-**Xóa tài khoản (`users`)**
+The migrations declare **76 foreign keys**: CASCADE 43, RESTRICT 14, SET NULL 19. The table is complete.
 
-| Bảng con | Hành vi | Lý do |
-|---|---|---|
-| `user_sessions`, `one_time_tokens`, `login_attempts`, `user_allergens`, `user_excluded_ingredients`, `user_preferred_cuisines`, `collections`, `meal_plans`, `ai_requests.user_id`, `shopping_lists`, `user_aisle_preferences`, `user_suspensions` | `CASCADE` | Dữ liệu cá nhân |
-| `recipes.author_id`, `reviews.user_id`, `cooksnaps.user_id`, `reports.reporter_id` | `SET NULL` | Giữ nội dung cộng đồng, hiển thị "Người dùng đã xóa" ❓ |
-| `ingredients.proposed_by`, `recipe_media.uploaded_by`, `recipe_status_history.actor_id`, `recipe_nutrition.hidden_by`, `ai_requests.actor_id`, `reports.handled_by`, `moderation_actions.actor_id`, `user_suspensions.created_by/lifted_by`, `audit_logs.actor_id` | `SET NULL` | Giữ lịch sử thao tác |
+| Child table | Column | Parent | On delete | Since |
+| :--- | :--- | :--- | :---: | :---: |
+| `ai_requests` | `actor_id` | `users` | SET NULL | V302 |
+| `ai_requests` | `recipe_id` | `recipes` | CASCADE | V302 |
+| `ai_requests` | `user_id` | `users` | CASCADE | V302 |
+| `cooksnaps` | `recipe_id` | `recipes` | CASCADE | V501 |
+| `cooksnaps` | `review_id` | `reviews` | CASCADE | V501 |
+| `cooksnaps` | `user_id` | `users` | SET NULL | V501 |
+| `dietary_notices` | `user_id` | `users` | CASCADE | V211 |
+| `email_outbox` | `user_id` | `users` | CASCADE | V104 |
+| `ingredient_allergens` | `allergen_id` | `allergens` | RESTRICT | V201 |
+| `ingredient_allergens` | `ingredient_id` | `ingredients` | CASCADE | V201 |
+| `ingredients` | `aisle_category_id` | `aisle_categories` | SET NULL | V201 |
+| `ingredients` | `proposed_by` | `users` | SET NULL | V201 |
+| `login_attempts` | `user_id` | `users` | CASCADE | V101 |
+| `meal_plan_items` | `meal_plan_id` | `meal_plans` | CASCADE | V301 |
+| `meal_plan_items` | `recipe_id` | `recipes` | SET NULL | V301 |
+| `meal_plans` | `user_id` | `users` | CASCADE | V301 |
+| `moderation_actions` | `actor_id` | `users` | SET NULL | V503 |
+| `moderation_actions` | `cooksnap_id` | `cooksnaps` | CASCADE | V503 |
+| `moderation_actions` | `report_id` | `reports` | SET NULL | V503 |
+| `moderation_actions` | `review_id` | `reviews` | CASCADE | V503 |
+| `moderation_actions` | `target_user_id` | `users` | CASCADE | V503 |
+| `one_time_tokens` | `session_id` | `user_sessions` | CASCADE | V105 |
+| `one_time_tokens` | `user_id` | `users` | CASCADE | V101 |
+| `password_check_failures` | `user_id` | `users` | CASCADE | V103 |
+| `profile_write_requests` | `user_id` | `users` | CASCADE | V211 |
+| `recipe_embeddings` | `recipe_id` | `recipes` | CASCADE | V302 |
+| `recipe_ingredients` | `ingredient_id` | `ingredients` | RESTRICT | V202 |
+| `recipe_ingredients` | `recipe_id` | `recipes` | CASCADE | V202 |
+| `recipe_ingredients` | `unit_id` | `units` | RESTRICT | V202 |
+| `recipe_media` | `recipe_id` | `recipes` | CASCADE | V202 |
+| `recipe_media` | `step_id` | `recipe_steps` | CASCADE | V202 |
+| `recipe_media` | `uploaded_by` | `users` | SET NULL | V202 |
+| `recipe_nutrition` | `hidden_by` | `users` | SET NULL | V303 |
+| `recipe_nutrition` | `recipe_id` | `recipes` | CASCADE | V303 |
+| `recipe_revisions` | `recipe_id` | `recipes` | CASCADE | V203 |
+| `recipe_status_history` | `actor_id` | `users` | SET NULL | V203 |
+| `recipe_status_history` | `recipe_id` | `recipes` | CASCADE | V203 |
+| `recipe_status_history` | `revision_id` | `recipe_revisions` | CASCADE | V203 |
+| `recipe_steps` | `recipe_id` | `recipes` | CASCADE | V202 |
+| `recipe_tags` | `recipe_id` | `recipes` | CASCADE | V202 |
+| `recipe_tags` | `tag_id` | `tags` | RESTRICT | V202 |
+| `recipes` | `author_id` | `users` | SET NULL | V202 |
+| `recipes` | `category_id` | `categories` | RESTRICT | V202 |
+| `recipes` | `cuisine_id` | `cuisines` | RESTRICT | V202 |
+| `reports` | `cooksnap_id` | `cooksnaps` | CASCADE | V501 |
+| `reports` | `handled_by` | `users` | SET NULL | V501 |
+| `reports` | `recipe_id` | `recipes` | CASCADE | V501 |
+| `reports` | `reported_user_id` | `users` | CASCADE | V501 |
+| `reports` | `reporter_id` | `users` | SET NULL | V501 |
+| `reports` | `review_id` | `reviews` | CASCADE | V501 |
+| `review_helpful_votes` | `review_id` | `reviews` | CASCADE | V501 |
+| `review_helpful_votes` | `user_id` | `users` | SET NULL | V501 |
+| `reviews` | `recipe_id` | `recipes` | CASCADE | V501 |
+| `reviews` | `user_id` | `users` | SET NULL | V501 |
+| `shopping_list_item_sources` | `item_id` | `shopping_list_items` | CASCADE | V401 |
+| `shopping_list_item_sources` | `meal_plan_item_id` | `meal_plan_items` | SET NULL | V401 |
+| `shopping_list_item_sources` | `recipe_id` | `recipes` | SET NULL | V401 |
+| `shopping_list_item_sources` | `unit_id` | `units` | RESTRICT | V401 |
+| `shopping_list_items` | `aisle_category_id` | `aisle_categories` | RESTRICT | V401 |
+| `shopping_list_items` | `ingredient_id` | `ingredients` | RESTRICT | V401 |
+| `shopping_list_items` | `list_id` | `shopping_lists` | CASCADE | V401 |
+| `shopping_list_items` | `unit_id` | `units` | RESTRICT | V401 |
+| `shopping_lists` | `user_id` | `users` | CASCADE | V401 |
+| `user_aisle_preferences` | `aisle_category_id` | `aisle_categories` | RESTRICT | V401 |
+| `user_aisle_preferences` | `ingredient_id` | `ingredients` | CASCADE | V401 |
+| `user_aisle_preferences` | `user_id` | `users` | CASCADE | V401 |
+| `user_allergens` | `allergen_id` | `allergens` | RESTRICT | V210 |
+| `user_allergens` | `user_id` | `users` | CASCADE | V210 |
+| `user_excluded_ingredients` | `ingredient_id` | `ingredients` | RESTRICT | V210 |
+| `user_excluded_ingredients` | `user_id` | `users` | CASCADE | V210 |
+| `user_preferred_cuisines` | `cuisine_id` | `cuisines` | RESTRICT | V210 |
+| `user_preferred_cuisines` | `user_id` | `users` | CASCADE | V210 |
+| `user_sessions` | `user_id` | `users` | CASCADE | V101 |
+| `user_suspensions` | `created_by` | `users` | SET NULL | V102 |
+| `user_suspensions` | `lifted_by` | `users` | SET NULL | V102 |
+| `user_suspensions` | `user_id` | `users` | CASCADE | V102 |
 
-**Xóa công thức (`recipes`)** – chỉ xảy ra với `DRAFT`/`REJECTED`; công thức đã xuất bản chỉ `ARCHIVED`
+Reading guide:
 
-| Bảng con | Hành vi |
-|---|---|
-| `recipe_ingredients`, `recipe_steps`, `recipe_media`, `recipe_tags`, `recipe_revisions`, `recipe_status_history`, `recipe_embeddings`, `recipe_nutrition`, `ai_requests.recipe_id`, `reviews`, `cooksnaps`, `collection_recipes`, `reports` | `CASCADE` |
-| `meal_plan_items.recipe_id`, `shopping_list_item_sources.recipe_id` | `SET NULL` (giữ tên snapshot) |
-
-**Danh mục** (`cuisines`, `categories`, `tags`, `units`, `allergens`, `aisle_categories`, `ingredients`): FK từ dữ liệu sang danh mục đều `RESTRICT`; admin "xóa" bằng `is_active = false`.
+- **Deleting an account** (`users`): personal data goes with it (sessions, tokens, attempts, dietary lists and notices, meal plans, shopping lists, AI requests of the user, suspensions, e-mail outbox). Community content and history stay with the author set to NULL: `recipes.author_id`, `reviews.user_id`, `cooksnaps.user_id`, `review_helpful_votes.user_id`, `reports.reporter_id`, `reports.handled_by`, `recipe_status_history.actor_id`, `recipe_media.uploaded_by`, `ingredients.proposed_by`, `recipe_nutrition.hidden_by`, `ai_requests.actor_id`, `moderation_actions.actor_id`, `user_suspensions.created_by` and `lifted_by`. `audit_logs` has no foreign key at all.
+- **Deleting a recipe** only happens for `DRAFT` or `REJECTED` recipes (a published recipe is archived). It cascades to its ingredients, steps, media, tags, revisions, status history, embedding, nutrition, `ai_requests` of the recipe, reviews, Cooksnaps and reports; `meal_plan_items.recipe_id` and `shopping_list_item_sources.recipe_id` become NULL because those tables keep a name snapshot.
+- **Lookups** (`cuisines`, `categories`, `units`, `allergens`, `aisle_categories`) and **ingredients** referenced by data use `RESTRICT`, except `user_aisle_preferences.ingredient_id` (`CASCADE`), `ingredient_allergens.ingredient_id` (`CASCADE`) and `ingredients.aisle_category_id` (`SET NULL`).
 
 ---
 
-## 7. Thứ tự migration Flyway
+## 7. Enumerations
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Thành Dự (ThanhDu14), original draft of 2026-10-18*
 
-FK chéo giữa các nhóm buộc danh mục dùng chung phải tạo trước, nên các bảng tra cứu nằm ở `V0xx`:
+All 35 constrained value lists of the schema, as the current `CHECK` constraints state them (after the changes of `V103`, `V105`, `V211`).
 
-| File | Bảng | Người |
-|---|---|---|
-| `V001__extensions.sql` | `unaccent`, `pg_trgm`, `vector`, hàm `f_unaccent` | C |
-| `V010__shared_lookups.sql` | `allergens`, `aisle_categories`, `units`, `cuisines`, `categories`, `tags` | A, B, D |
-| `V101__users_auth.sql` | `users`, `user_sessions`, `one_time_tokens`, `login_attempts` | A |
-| `V201__ingredients.sql` | `ingredients`, `ingredient_allergens` | B |
-| `V202__recipes.sql` | `recipes`, `recipe_ingredients`, `recipe_steps`, `recipe_media`, `recipe_tags` | B |
-| `V203__recipe_revisions_history.sql` | `recipe_revisions`, `recipe_status_history` | B |
-| `V210__dietary_profiles.sql` | `user_allergens`, `user_excluded_ingredients`, `user_preferred_cuisines` (cần `ingredients`, nên đánh số sau `V201`) | A |
-| `V301__meal_plans.sql` | `meal_plans`, `meal_plan_items` | C |
-| `V302__ai.sql` | `recipe_embeddings`, `recipe_nutrition`, `ai_requests` | C |
-| `V401__shopping_lists.sql` | `shopping_lists`, `shopping_list_items`, `shopping_list_item_sources`, `user_aisle_preferences` | D |
-| `V501__community.sql` | `reviews`, `cooksnaps` | E |
-| `V502__collections.sql` | `collections`, `collection_recipes` | A |
-| `V503__admin.sql` | `reports`, `moderation_actions`, `user_suspensions`, `audit_logs` | E |
-| `R__seed_*.sql` | Dữ liệu mặc định: đơn vị, quầy, chất gây dị ứng, danh mục, thẻ/dụng cụ/cách nấu, tài khoản hệ thống | Cả nhóm |
+| Table | Column | Allowed values |
+| :--- | :--- | :--- |
+| `aisle_categories` | `code` | `PRODUCE`, `MEAT_SEAFOOD`, `DAIRY_EGGS`, `PANTRY_SPICES`, `FROZEN`, `GENERAL` |
+| `units` | `unit_type` | `MASS`, `VOLUME`, `COUNT`, `NONE` |
+| `tags` | `kind` | `TAG`, `EQUIPMENT`, `METHOD` |
+| `users` | `role` | `MEMBER`, `CONTRIBUTOR`, `MODERATOR`, `ADMINISTRATOR` |
+| `users` | `status` | `ACTIVE`, `SUSPENDED`, `BANNED` |
+| `users` | `diet_type` | `NONE`, `VEGETARIAN`, `VEGAN`, `PESCATARIAN` |
+| `users` | `pending_role_notice_from` | `MEMBER`, `CONTRIBUTOR`, `MODERATOR`, `ADMINISTRATOR` |
+| `one_time_tokens` | `purpose` | `EMAIL_VERIFICATION`, `PASSWORD_RESET`, `ACCOUNT_CLOSURE`, `REAUTH_EMAIL` |
+| `user_suspensions` | `kind` | `SUSPENSION`, `BAN` |
+| `user_suspensions` | `lift_reason` | `EXPIRED`, `LIFTED`, `REPLACED_BY_BAN` |
+| `email_send_requests` | `purpose` | `EMAIL_VERIFICATION`, `PASSWORD_RESET`, `REAUTH_EMAIL` |
+| `email_outbox` | `template` | `ACCOUNT_LOCKED`, `ACCOUNT_SUSPENDED`, `ACCOUNT_BANNED`, `SUSPENSION_ENDED`, `BAN_LIFTED` |
+| `ingredients` | `kind` | `MEAT`, `SEAFOOD`, `EGG`, `DAIRY`, `HONEY`, `PLANT`, `OTHER` |
+| `ingredients` | `status` | `APPROVED`, `PROPOSED`, `REJECTED` |
+| `recipes` | `difficulty` | `EASY`, `MEDIUM`, `HARD` |
+| `recipes` | `video_platform` | `YOUTUBE`, `TIKTOK` |
+| `recipes` | `status` | `DRAFT`, `PENDING`, `PUBLISHED`, `REJECTED`, `REVISION_REQUESTED`, `ARCHIVED` |
+| `recipe_media` | `role` | `COVER`, `STEP` |
+| `recipe_revisions` | `status` | `DRAFT`, `PENDING`, `REVISION_REQUESTED`, `REJECTED`, `APPROVED` |
+| `dietary_notices` | `kind` | `INGREDIENT_MERGED`, `INGREDIENT_REMOVED`, `ALLERGEN_REMOVED` |
+| `profile_write_requests` | `kind` | `PROFILE_SAVE`, `AVATAR_UPLOAD` |
+| `meal_plan_items` | `meal` | `BREAKFAST`, `LUNCH`, `DINNER` |
+| `meal_plan_items` | `source` | `MANUAL`, `AI`, `AUTO` |
+| `ai_requests` | `feature` | `MEAL_PLANNER`, `NUTRITION` |
+| `ai_requests` | `trigger` | `USER`, `APPROVAL`, `REVISION`, `IMPORT`, `ADMIN_RECALC` |
+| `ai_requests` | `outcome` | `AI_DRAFT`, `AUTO_DRAFT`, `NOT_ENOUGH`, `SUCCESS`, `FAILED`, `REJECTED`, `TIMEOUT`, `CANCELLED`, `QUOTA_CAP` |
+| `recipe_nutrition` | `status` | `CALCULATING`, `AVAILABLE`, `FAILED` |
+| `shopping_lists` | `status` | `ACTIVE`, `ARCHIVED` |
+| `reviews` | `status` | `VISIBLE`, `HIDDEN` |
+| `cooksnaps` | `content_type` | `image/jpeg`, `image/png`, `image/webp` |
+| `cooksnaps` | `status` | `VISIBLE`, `HIDDEN` |
+| `reports` | `reason` | `SPAM`, `OFFENSIVE`, `COPYRIGHT`, `UNSAFE`, `OTHER` |
+| `reports` | `status` | `OPEN`, `RESOLVED`, `DISMISSED` |
+| `moderation_actions` | `action` | `HIDE`, `UNHIDE`, `DELETE`, `WARN` |
+| `recipe_nutrition` | `diet_labels` (array) | each element of `GLUTEN_FREE`, `DAIRY_FREE`, `NUT_FREE`, `LOW_SODIUM`, `VEGETARIAN`, `VEGAN` |
 
 ---
 
-## 8. Câu hỏi cần chốt
+## 8. Migration Order
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Thành Dự (ThanhDu14), original draft of 2026-10-18*
 
-| # | Với | Câu hỏi | Đề xuất |
-|---|---|---|---|
-| 1 | A | Gộp `email_verification_tokens` và `password_reset_tokens` thành `one_time_tokens`? | Gộp, phân biệt bằng `purpose` |
-| 2 | A | Bỏ `user_identities`, `dietary_profiles`, chuyển thành cột của `users` (`google_sub`, `diet_type`, `household_size`, `max_cook_time_minutes`)? | Có |
-| 3 | A, E | Xóa tài khoản: công thức, đánh giá, Cooksnap giữ lại dạng "Người dùng đã xóa"? | Giữ (`SET NULL`) |
-| 4 | A, B | `diet_type` chỉ gồm kiểu suy ra được từ `ingredients.kind` (chay, thuần chay, ăn cá)? Spec 020 nhắc "keto" | Chỉ 4 giá trị; keto để sau vì không suy ra được |
-| 5 | B | Chấp nhận các thay đổi 🆕 và ✂️ trên nhóm bảng công thức (`source_url`, `external_url`, `for_*`/`is_snack`, `ingredients.kind`, `group_name`, `tags.kind` thay `equipment`/`cooking_methods`, bỏ bắt buộc `prep_time`)? | Có |
-| 6 | B, C | Ai điền `mappings/ingredients.csv` (loại, chất gây dị ứng, quầy) cho khoảng 2.900 tên cào? | B và C chia đôi, moderator duyệt |
-| 7 | C | Mô hình embedding và số chiều vector? | Chốt theo LLM đã chọn ở họp 14/10 |
-| 8 | D | Quy đổi đơn vị để trong code thay vì bảng `unit_conversions`; thêm `shopping_list_item_sources.meal_plan_item_id`? | Có |
-| 9 | E | Món nổi bật dùng cột `recipes.featured_position` thay bảng `featured_recipes` (mất lịch hẹn ngày bắt đầu/kết thúc)? | Có |
-| 10 | Cả nhóm | Dải số migration và file `V010__shared_lookups.sql` dùng chung do ai giữ? | A (Tech Lead) |
+Shared lookups come first because several groups reference them; the numbering inside a group follows the dependency order (for example `V210` needs `ingredients` from `V201`).
+
+| File | Creates or changes |
+| :--- | :--- |
+| `V001__extensions.sql` | extensions `unaccent`, `pg_trgm`, `vector`; function `f_unaccent` |
+| `V010__shared_lookups.sql` | creates `allergens`; creates `aisle_categories`; creates `units`; creates `cuisines`; creates `categories`; creates `tags` |
+| `V101__users_auth.sql` | creates `users`; creates `user_sessions`; creates `one_time_tokens`; creates `login_attempts` |
+| `V102__audit_and_suspensions.sql` | creates `audit_logs`; creates `user_suspensions`; function and trigger that make `audit_logs` append-only |
+| `V103__auth_schema_updates.sql` | creates `blocked_emails`; creates `password_check_failures`; adds `users.pending_role_notice_from`, `user_sessions.previous_token_hash`, `rotated_at`, `reauthenticated_at`; replaces `login_attempts.email_normalized` by `email_hash`; adds purpose `ACCOUNT_CLOSURE` to `one_time_tokens` |
+| `V104__auth_mail.sql` | creates `email_send_requests`; creates `email_outbox` |
+| `V105__reauth_email_link.sql` | adds `one_time_tokens.session_id`; adds purpose `REAUTH_EMAIL` to `one_time_tokens` and `email_send_requests` |
+| `V201__ingredients.sql` | creates `ingredients`; creates `ingredient_allergens` |
+| `V202__recipes.sql` | creates `recipes`; creates `recipe_ingredients`; creates `recipe_steps`; creates `recipe_media`; creates `recipe_tags` |
+| `V203__recipe_revisions_history.sql` | creates `recipe_revisions`; creates `recipe_status_history` |
+| `V204__recipe_search_vector.sql` | function `f_recipe_search_vector`; fills `recipes.search_vector` of published recipes |
+| `V205__recipe_client_draft_id.sql` | adds `recipes.client_draft_id` and its unique index |
+| `V210__dietary_profiles.sql` | creates `user_allergens`; creates `user_excluded_ingredients`; creates `user_preferred_cuisines` |
+| `V211__profile_schema_updates.sql` | creates `dietary_notices`; creates `profile_write_requests`; adds `users.bio`, `profile_version`, `dietary_version`; tightens the range of `max_cook_time_minutes` to 10–240; seeds `allergens` |
+| `V301__meal_plans.sql` | creates `meal_plans`; creates `meal_plan_items` |
+| `V302__ai_requests_embeddings.sql` | creates `recipe_embeddings`; creates `ai_requests` |
+| `V303__recipe_nutrition.sql` | creates `recipe_nutrition` |
+| `V304__meal_plan_items_multi.sql` | adds `meal_plan_items.position` and replaces the unique key by a deferrable one that includes it |
+| `V305__ai_requests_request_id.sql` | adds `ai_requests.request_id` and an index |
+| `V401__shopping_lists.sql` | creates `shopping_lists`; creates `shopping_list_items`; creates `shopping_list_item_sources`; creates `user_aisle_preferences` |
+| `V402__shopping_list_seed_lookups.sql` | seeds `aisle_categories` and `units` |
+| `V403__fix_seed_lookup_sequences.sql` | repairs the identity sequences after the explicit ids of V402 |
+| `V501__community.sql` | creates `reviews`; creates `cooksnaps`; creates `review_helpful_votes`; creates `reports` |
+| `V503__admin.sql` | creates `moderation_actions`; adds `ingredients.is_active`, `recipes.view_count`, the featured-position range check, duplicate-report guards and open-report indexes on `reports`, and forensic indexes on `audit_logs` and `user_suspensions` |
+| `R__seed_recipe_taxonomy.sql` | seeds `cuisines` and `tags` (repeatable, idempotent) |
+
+The `migrate` container (`docker compose run --rm migrate`) applies the same files with `FLYWAY_OUT_OF_ORDER=true`; `app` applies them at startup.
+
+---
+
+## 9. Planned, Not Migrated
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Thành Dự (ThanhDu14), original draft of 2026-10-18*
+
+Spec `080` (bookmarks and custom collections, PR #134, open) plans two tables. **No migration on `main` creates them** and the number `V502` is unused. They are not part of the 44 tables above and appear in no diagram of this file. The meal planner reaches the feature only through the stand-in port `CollectionRecipePort` (`architecture.md`, Section 5.6).
+
+| Planned table | Design of the spec | Notes |
+| :--- | :--- | :--- |
+| `collections` | `id` PK; `user_id` FK to `users` ON DELETE CASCADE; `name VARCHAR(60)`; `is_default BOOLEAN` (the default collection is the bookmark list); `UNIQUE (user_id, name)`; `UNIQUE (user_id) WHERE is_default`. | From the draft of 2026-10-18. Final DDL comes with the 080 migration. |
+| `collection_recipes` | PK `(collection_id, recipe_id)`; `collection_id` FK to `collections` ON DELETE CASCADE; `recipe_id` FK to `recipes` ON DELETE CASCADE; `added_at TIMESTAMPTZ`. An `ARCHIVED` recipe stays in the collection and is shown as unavailable. | `TBC` when PR #134 is merged: column names and the migration number. |
+
+---
+
+## 10. Scraped Data Import
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Thành Dự (ThanhDu14), original draft of 2026-10-18*
+
+`tools/angingon-scraper/import.sh` loads `data/recipes.jsonl` through `tools/angingon-scraper/import.sql` in one transaction. It is re-runnable: a recipe whose `source_url` exists is skipped. What the script really does, as read from the SQL:
+
+| Step | Result in the schema |
+| :--- | :--- |
+| Mapping files | `mappings/units.csv` (raw unit to `units.code`) and `mappings/categories.csv` (category to `categories`, meal flags, `skip`). A missing unit or category aborts the import. **There is no `mappings/ingredients.csv`.** |
+| Lookups | Inserts the six aisles, 26 units (`ON CONFLICT (code) DO NOTHING`), the cuisine "Việt Nam" and the categories of `categories.csv`. |
+| Author | Creates the system account `system@wikicook.local` (`is_system = true`, role `ADMINISTRATOR`) as `recipes.author_id`. |
+| Ingredients | One `APPROVED` row per normalized name with **`kind = 'OTHER'`** and no `ingredient_allergens`. The script itself warns that diet and allergen filters must not trust these rows until an ingredient mapping exists. |
+| Recipes | `recipes` as `PUBLISHED` with `last_wizard_step = 6`, `source_name`, `source_url`, `imported_at`, `published_at = now()`; a recipe whose servings are outside 1–50 is imported as `DRAFT`. Difficulty `Dễ`, `Trung bình`, `Khó` becomes `EASY`, `MEDIUM`, `HARD`. |
+| Parts | `recipe_ingredients` (unit by `units.csv`, otherwise `to_taste`), `recipe_steps`, `recipe_media` (`COVER` and `STEP` with `external_url`). |
+
+The import does not write `search_vector`, `recipe_embeddings` or `recipe_nutrition`; the search vector of imported recipes comes from `V204` (existing rows) or from `RecipeSearchIndexFacade`, and embeddings from the nightly reconcile job of `aiplanner`.
+
+---
+
+## 11. Findings: Schema Versus Earlier Documents and Code
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Thành Dự (ThanhDu14), original draft of 2026-10-18*
+
+Recorded for the review of `SCRUM-110`; none was changed (this task edits documents only).
+
+| # | Finding | Evidence |
+| :-: | :--- | :--- |
+| 1 | The design draft counted 39 tables and several that do not exist on `main` (`collections`, `collection_recipes`) and missed seven that do: `blocked_emails`, `password_check_failures`, `email_send_requests`, `email_outbox`, `dietary_notices`, `profile_write_requests`, `review_helpful_votes`. This file lists all 44. | Sections 2 and 9 |
+| 2 | The draft placed `reports`, `moderation_actions`, `user_suspensions` and `audit_logs` in `V503`. Really: `audit_logs` and `user_suspensions` are in `V102`, `reports` in `V501`, and only `moderation_actions` (plus columns and indexes) in `V503`. It also named `V302__ai.sql` and `V502__collections.sql`; the real files are `V302__ai_requests_embeddings.sql`, `V303__recipe_nutrition.sql` and no `V502` exists. | Section 8 |
+| 3 | `email_outbox` is written (`AccountAdminService`, `SignInThrottle`, `SuspensionExpiryJob`) but no class reads it to send a mail, and `resources/mail/` has no template for its five templates. Queued rows stay unsent. | `auth/service/AccountAdminService.java`, `auth/job/SuspensionExpiryJob.java` |
+| 4 | Imported ingredients have `kind = 'OTHER'` and no allergen rows, so the vegetarian, vegan and allergen filters (`common.diet.DietRuleSql`) cannot exclude them correctly for scraped recipes until a mapping is loaded. | `tools/angingon-scraper/import.sql` |
+| 5 | The same unit exists twice under different codes when both sources run: `V402` inserts `qua` (name "quả") and the importer inserts `trai` (name "quả"). | `V402__shopping_list_seed_lookups.sql`, `import.sql` |
+| 6 | The comment of `V010` refers to a file `R__seed_lookups.sql` that does not exist. Allergens are seeded in `V211`, aisles and units in `V402`, cuisines and tags in `R__seed_recipe_taxonomy.sql`, categories only by the importer. | `V010__shared_lookups.sql` |
+| 7 | `recipe_nutrition` exists without a writer on `main` (spec 090 is open as PR #143). | Section 4.7 |
+| 8 | Three indexes of `V503` (`idx_audit_logs_actor`, `idx_audit_logs_action`, `idx_user_suspensions_user_history`) are created inside a `DO` block guarded by `to_regclass`, so they exist only when the tables exist. On a normal database they are present. | `V503__admin.sql` |
+
+---
+
+## Revision History
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Thành Dự (ThanhDu14), original draft of 2026-10-18*
+
+| Version | Date | Task | Baseline | Change |
+| :---: | :---: | :---: | :---: | :--- |
+| 0.1 | 2026-10-18 | draft | `da96106` (added to the repository 2026-10-22) | Abbreviated design of the schema of all twelve specs (in Vietnamese). |
+| 1.0 (final) | 2026-12-09 | `SCRUM-110` | `4fc9622` | Rewritten in English from the migrations `V001` to `V503`: 44 tables with columns, constraints, indexes, foreign keys and enumerations; ERD per area; objects other than tables; seed data; migration order; planned-not-migrated tables (`080`); import behaviour; findings. |
+
