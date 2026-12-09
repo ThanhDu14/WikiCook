@@ -136,6 +136,18 @@ describe('RecipeDetailPage (060 T037, W-NU01)', () => {
     });
   });
 
+  it.each(['javascript:alert(document.cookie)', ' JavaScript:alert(1)', 'data:text/html,<script>alert(1)</script>', 'not a url'])(
+    'credits the source as plain text, never a link, when its url is %j',
+    async (url) => {
+      server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe({ source: { name: 'angingon.com', url } }))));
+      renderPage();
+
+      expect((await screen.findAllByText('angingon.com')).length).toBeGreaterThan(0);
+      expect(screen.queryByRole('link', { name: 'angingon.com' })).toBeNull();
+      expect(document.querySelector('a[href^="javascript" i], a[href^="data" i]')).toBeNull();
+    },
+  );
+
   it('renders user text as text, never as HTML', async () => {
     server.use(
       http.get(DETAIL_URL, () =>

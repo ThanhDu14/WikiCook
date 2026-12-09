@@ -14,7 +14,8 @@ import org.springframework.stereotype.Component;
  * 060's real {@link RecipeDetailPort} for 040: the ingredients of a recipe from the recipe tables, so "Thêm vào danh
  * sách đi chợ" on the detail page works for every recipe. The 040 seed adapter backs off once this bean exists
  * ({@code @Primary} also wins when both happen to be registered). Optional ingredients are left out, as in the
- * meal-plan import.
+ * meal-plan import. Only published recipes are served: a DRAFT, PENDING or REJECTED recipe reads as not found, so no
+ * member can pull another author's unpublished ingredients through the import (060 FR-002).
  */
 @Component
 @Primary
@@ -29,7 +30,8 @@ public class JdbcRecipeImportAdapter implements RecipeDetailPort {
     @Override
     public Optional<RecipeImportDto> getRecipeForImport(Long recipeId) {
         Map<String, Object> params = Map.of("id", recipeId);
-        List<RecipeImportDto> recipe = jdbc.query("SELECT title, servings FROM recipes WHERE id = :id", params,
+        List<RecipeImportDto> recipe = jdbc.query(
+                "SELECT title, servings FROM recipes WHERE id = :id AND status = 'PUBLISHED'", params,
                 (rs, n) -> {
                     int servings = rs.getInt("servings");
                     return new RecipeImportDto(recipeId, rs.getString("title"),
