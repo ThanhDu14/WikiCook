@@ -194,3 +194,17 @@ This document records all Phase 0 & Phase 1 technical research decisions for the
      - `wikicook-app/pom.xml` adds a JaCoCo `PACKAGE` rule enforcing `LINE >= 0.70` and `BRANCH >= 0.70` on `com.wikicook.admin.service`.
      - All backend services are unit-tested first (JUnit 5 + Mockito) and integration-tested on real **PostgreSQL 16 via Testcontainers** (`*IT.java`); frontend flows are tested with **Vitest + React Testing Library**.
 - **Rationale**: Complies 100% with Constitution Principles I–V and `architecture.md` Sections 5.3 & 6.3.
+
+---
+
+## R8. PR #123 Review Decisions & Follow-up Scope (`SCRUM-95`, `SCRUM-129`)
+
+- **Decision**:
+  1. **Retain `moderation_actions.target_user_id ON DELETE CASCADE` (no schema change to `V503__admin.sql`)**:
+     - `V503__admin.sql` (lines 15, 19–20) defines `target_user_id BIGINT NULL REFERENCES users(id) ON DELETE CASCADE` together with `CONSTRAINT chk_moderation_actions_single_target CHECK (num_nonnulls(review_id, cooksnap_id, target_user_id) = 1)`, matching `docs/analysis-and-design/database/full-schema.md` (`moderation_actions`, lines 842 & 846).
+     - Changing `target_user_id` to `ON DELETE SET NULL` would clear the only non-null target column when a user account is permanently deleted under GDPR (`UC-011-04`), causing PostgreSQL to reject the `DELETE FROM users` with a `CHECK` constraint violation (`num_nonnulls(...) = 0`).
+     - Immutable forensic audit evidence is preserved in `audit_logs` (`full-schema.md`, lines 864–875), where `actor_id` uses `ON DELETE SET NULL` (line 869) and `target_type`/`target_id` deliberately have no foreign key (line 871) so audit records survive target or user deletion.
+  2. **Defer `recipes.view_count` increment to a Module `060` follow-up (no change to `RecipeDetailService`)**:
+     - `RecipeDetailService.detail(long, Optional<Long>)` (`com.wikicook.recipe.service`, lines 44–45) belongs to Feature `060` and runs under `@Transactional(readOnly = true)`.
+     - Module `100` (`com.wikicook.admin`) provides the `recipes.view_count` column (`V503__admin.sql`, lines 48–49) and reads it for the `AD01` popular recipes widget, but deliberately does not alter `060` read paths inside this feature's scope to preserve C4 Level 3 ownership boundaries. Incrementing `recipes.view_count` on public recipe views is tracked as a follow-up in Module `060`.
+- **Rationale**: Keeps `V503__admin.sql` aligned with the ratified database schema and GDPR deletion invariants, preserves forensic immutability via `audit_logs`, and maintains strict module ownership boundaries between `060` and `100`.

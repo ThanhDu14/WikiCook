@@ -52,7 +52,7 @@ public class AdminRecipeModerationRepository {
                        COALESCE(cu.name, '') AS cuisine_name,
                        COALESCE(cat.name, '') AS category_name,
                        COALESCE(m.external_url,
-                                CASE WHEN m.storage_key IS NOT NULL THEN '/api/v1/media/recipes/' || m.storage_key END) AS cover_url,
+                                CASE WHEN m.storage_key IS NOT NULL THEN '/api/v1/media/' || m.storage_key END) AS cover_url,
                        COALESCE(rev.submitted_at, r.submitted_at, r.created_at) AS effective_submitted_at,
                        r.version,
                        rev.id AS pending_revision_id,
@@ -122,7 +122,7 @@ public class AdminRecipeModerationRepository {
                        r.servings,
                        r.video_url,
                        COALESCE(m.external_url,
-                                CASE WHEN m.storage_key IS NOT NULL THEN '/api/v1/media/recipes/' || m.storage_key END) AS cover_url,
+                                CASE WHEN m.storage_key IS NOT NULL THEN '/api/v1/media/' || m.storage_key END) AS cover_url,
                        r.version,
                        COALESCE(rev.submitted_at, r.submitted_at, r.created_at) AS effective_submitted_at,
                        rev.id AS pending_revision_id,
@@ -196,7 +196,7 @@ public class AdminRecipeModerationRepository {
         jdbc.query("""
                 SELECT step_id,
                        COALESCE(external_url,
-                                CASE WHEN storage_key IS NOT NULL THEN '/api/v1/media/recipes/' || storage_key END) AS media_url
+                                CASE WHEN storage_key IS NOT NULL THEN '/api/v1/media/' || storage_key END) AS media_url
                   FROM recipe_media
                  WHERE recipe_id = :recipeId
                    AND role = 'STEP'

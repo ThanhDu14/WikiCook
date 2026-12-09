@@ -19,7 +19,7 @@ const MAIN: { label: string; icon: Icon; to?: string }[] = [
   { label: 'Khám phá', icon: CompassIcon, to: '/' },
   { label: 'Thực đơn', icon: CalendarIcon, to: '/meal-planner' },
   { label: 'Đi chợ', icon: BagIcon, to: '/shopping-list' },
-  { label: 'Đã lưu', icon: BookmarkIcon },
+  { label: 'Đã lưu', icon: BookmarkIcon, to: '/saved' },
 ];
 
 const SOON = 'Sắp có';

@@ -322,8 +322,10 @@ paths:
     post:
       summary: Duyệt hoặc từ chối hàng loạt tối đa 20 công thức (AD02)
       description: |
-        Thực thi nguyên tử trong 1 transaction cho tối đa 20 công thức. Kiểm tra `SelfModerationForbidden` (403)
-        và `expectedVersion` (409 `MODERATION_CONFLICT` kèm rollback toàn bộ lô nếu bất kỳ bài nào đã bị thay đổi).
+        Thực thi nguyên tử (all-or-nothing) trong một transaction duy nhất cho tối đa 20 công thức.
+        Nếu bất kỳ công thức nào trong lô gặp xung đột phiên bản (`409 MODERATION_CONFLICT`) hoặc
+        vi phạm tự duyệt (`403 SELF_MODERATION_FORBIDDEN`), toàn bộ lô sẽ được hoàn tác
+        (không có công thức nào bị thay đổi).
       operationId: bulkModerateRecipes
       tags: [Recipe Moderation]
       requestBody:
