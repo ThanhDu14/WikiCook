@@ -1,6 +1,6 @@
 # Nhật ký sử dụng AI – Mai Văn Hiển
 
-Mỗi thành viên ghi log vào một file riêng; file này là của **Mai Văn Hiển** (mã **A**, AI Architect & Technical Lead, phụ trách spec `010-user-authentication-roles` (làm rõ bằng `/speckit-clarify`), `011-user-profile-dietary` và `080-bookmark-collection` theo [phân công tuần 12/10 – 18/10](../management/w1-spec-design-assignment.md), và `SCRUM-29`, `SCRUM-36`, `SCRUM-45` của Sprint 2 trong [project plan](../management/project-plan.md), và `SCRUM-59` của Sprint 3 (sửa project plan lần 2 và `Changes.md` section A); từ Sprint 4: `SCRUM-72`, `SCRUM-74` (backend 010), `SCRUM-80` (Part B) và các lần review PR của nhóm, xem Mục 28 – 38). Mỗi lần dùng AI là một mục mới, mục mới nhất ở cuối.
+Mỗi thành viên ghi log vào một file riêng; file này là của **Mai Văn Hiển** (mã **A**, AI Architect & Technical Lead, phụ trách spec `010-user-authentication-roles` (làm rõ bằng `/speckit-clarify`), `011-user-profile-dietary` và `080-bookmark-collection` theo [phân công tuần 12/10 – 18/10](../management/w1-spec-design-assignment.md), và `SCRUM-29`, `SCRUM-36`, `SCRUM-45` của Sprint 2 trong [project plan](../management/project-plan.md), và `SCRUM-59` của Sprint 3 (sửa project plan lần 2 và `Changes.md` section A); từ Sprint 4: `SCRUM-72`, `SCRUM-74` (backend 010), `SCRUM-80` (Part B) và các lần review PR của nhóm, xem Mục 28 – 38; `SCRUM-110` chốt architecture, C4, deployment và schema, xem Mục 51). Mỗi lần dùng AI là một mục mới, mục mới nhất ở cuối.
 
 | # | Ngày | Nội dung | Spec / Tài liệu |
 |---|---|---|---|
@@ -54,6 +54,7 @@ Mỗi thành viên ghi log vào một file riêng; file này là của **Mai Vă
 | 48 | 2026-11-19 | Task SCRUM-81 – kiểm tra, soạn prompt, viết C4 Level 2 và Backend Level 3, PR #106 | `architecture.md` |
 | 49 | 2026-11-19 | Viết các mục AI log còn thiếu (Mục 39 – 49) | `ai_log_hien.md` |
 | 50 | 2026-12-02 | Task SCRUM-100 – đóng known gap Sprint 04 mục 4.5 cho 010 và 011: Spec Kit (giai đoạn A), `intent=reauth`, đổi/đặt mật khẩu, xóa và đóng tài khoản, CSP ở nginx, kiểm chứng trên Docker Compose (giai đoạn B) | 010, 011, `src/backend`, `src/frontend`, `docs/test/scrum-100-acceptance-criteria.md`, `docs/management/reports/sprint-05/` |
+| 51 | 2026-12-09 | Task SCRUM-110 – chốt architecture, C4, deployment và schema theo code cuối (`4fc9622`) | `architecture.md`, `full-schema.md`, `sprint-05-report.md` (Contract Freeze) |
 
 ---
 
@@ -3080,3 +3081,56 @@ hãy viết những phần AI log chưa có và tự điền cho tôi
 ### Cách kiểm chứng
 
 - `git log` của bốn nhánh `SCRUM-100` và `tmp/scrum-100-integration`; `mvn clean verify` (nhánh reauth: 656 + 686; nhánh US3/US4: 672 + 744; nhánh tích hợp gộp ba nhánh: 674 unit + 761 IT, JaCoCo đạt), `npx vitest run`, `npx playwright test` (có và không có `E2E_BASE_URL`), `docker compose` và `curl` trong transcript `477f7d31`. Lượt sửa T164: `git log feature/SCRUM-100-suspension-expiry` (`fc9a792`), `mvn clean verify` 672 + 756, script Q24 trên Compose (33 kiểm tra PASS, 0 FAIL, kết quả `ALL PASS`).
+
+## Mục 51: Task SCRUM-110 – chốt architecture, C4, deployment và schema theo code cuối
+
+**Task: SCRUM-110 (Hiển làm, Dự duyệt, hạn 11/12/2026)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-09 |
+| Giờ truy cập | không ghi lại |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/analysis-and-design/architecture.md`, `docs/analysis-and-design/database/full-schema.md`, `docs/analysis-and-design/database/draft-recipes-ingredients.md`, `docs/management/reports/sprint-05/sprint-05-report.md` (mục 4, Contract Freeze), migration `V001` – `V503`, các hợp đồng trong `specs/` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), file transcript `71cae086` |
+| Mục đích | Đối chiếu tài liệu kiến trúc và schema với code đã merge ở `main` (`4fc9622`), cập nhật C4 L2/L3, bảng parity code–sơ đồ, Deployment, viết lại `full-schema.md` từ `V001` – `V503`, ghi bản ghi Contract Freeze với các mục `TBC` |
+| Nhánh Git | `docs/SCRUM-110-final-architecture` (tạo từ `origin/main`); các commit `5c6dd78`, `d45a447`, `8babdce` và commit của mục này. Chưa push, chưa có PR |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code trong VS Code trên Windows 11*, truy cập ngày 09/12/2026, prompt: "Nhiệm vụ: SCRUM-110 — Chốt Architecture, C4, Deployment và Schema theo code cuối" (prompt dài, nêu các bước 0 – 4b, ràng buộc chỉ sửa `docs/`, không bịa thành phần, dùng `TBC` khi thiếu bằng chứng), rồi "tiếp tục chạy", dùng để quét code, viết lại `architecture.md` và `full-schema.md`, viết Contract Freeze và mục log này; AI sửa các file tài liệu trên; Hiển cần đọc lại trước khi Dự duyệt.
+
+### Prompt đã dùng
+
+1. Prompt nhiệm vụ SCRUM-110: các bước 0 – 4b, chỉ sửa `docs/` (và `src/specs/` nếu cần), tài liệu bằng tiếng Anh, Mermaid phải render, giữ CRLF, không commit sáu file chưa theo dõi (`pa4-guide.md`, `pa5-guide.md`, `wikicook-pa3-team-assignment.md`, `wikicook-pa5-handoff-prompt.md`, `wikicook-pa5-team-assignment.md`, `AI Usage Guidelines.pdf`), không push, không mở PR, không thêm dòng `Co-Authored-By`.
+2. "tiếp tục chạy" (sau khi tôi ngắt lượt tóm tắt baseline đầu tiên; AI bỏ các câu hỏi và làm theo mặc định).
+
+### Tóm tắt phản hồi của AI
+
+- **Baseline:** `4fc9622` (`origin/main`, 09/12/2026); bước 0 không sửa gì.
+- **`architecture.md`:** cập nhật C4 L2 và các tác nhân; §3 (nginx security headers, `V001` – `V503`, đường dẫn media, mục đích mail); §4 bảng thay đổi `b259a6a` → `4fc9622`; §5 – §6 viết lại (13 thành phần backend, 14 thành phần frontend, lệch D1 – D8 và FD1 – FD4, FD6 – FD8, sơ đồ tuần tự reauth bằng link email và luồng công thức nháp → duyệt → đánh lại chỉ mục → embedding → tìm kiếm); §6.7 bảng parity; §7 nginx headers và ảnh công thức trên volume `media`, compose không đổi; thêm Revision History. Không sửa `architecture-diagram.html` và `.drawio`.
+- **`full-schema.md`:** viết lại bằng tiếng Anh (khoảng 1495 dòng) từ SQL: 44 bảng, 6 sơ đồ ER, 76 khóa ngoại kèm `ON DELETE`, 75 chỉ mục, hàm và trigger, dữ liệu seed, thứ tự migration, mục "Planned, Not Migrated" (`collections`, `collection_recipes` của 080), mục 8 phát hiện. Sinh phần lớn từ SQL bằng script để tránh chép sai. Thêm ghi chú "superseded" vào `draft-recipes-ingredients.md`.
+- **`sprint-05-report.md`:** mục 4 "Contract Freeze Record (Gate 1)": không có biên bản Gate 1 nên không khẳng định kết quả gate; kiểm kê hợp đồng 060, 080, 090, 100; kiểm tra bản sao `specs/` và `src/specs/`; xác minh trong code việc bàn giao khi công bố; sáu mục `TBC`.
+- **Lỗi AI gặp và tự sửa:** nêu nhầm công thức có 9 controller (thực tế 7 controller có mapping), đã sửa ở cả hai tài liệu; regex `ON DELETE` bỏ sót một số khóa ngoại, sửa rồi 76/76 khóa ngoại có hành động; script parity báo sai một đường dẫn frontend, đã thêm thư mục gốc `src/frontend/src`; mất dấu gạch chéo ngược trong heredoc nên chuyển script sang file.
+- **Phát hiện lệch code/spec (chỉ báo cáo, không sửa code):** Google `intent=reauth` chưa có trong `main` dù đề bài giả định có; `email_outbox` chưa có bộ gửi; nguyên liệu nhập từ dữ liệu cào mang `kind='OTHER'`; đơn vị trùng `qua`/`trai`; chú thích `V010` trỏ tới file seed không tồn tại; bản sao 030/031 trong `src/specs/` khác `specs/`; hợp đồng 090 vẫn v0.1.0; PR #119, #134, #143 chưa merge.
+- **Không đạt hoặc chưa kiểm:** kiểm tra Mermaid là phân tích cú pháp, không phải render hình; sơ đồ PA1 trong `architecture-diagram.html` và `.drawio` chưa đồng bộ; không có bằng chứng Gate 1 nên các mục duyệt hợp đồng đều `TBC`.
+- **Điểm AI nêu:** quyết định D06 (`DRAFT` → `PENDING` → `PUBLISHED`) khớp code (`PENDING_REVIEW` không có); các thành phần chưa vào `main` được đánh dấu Planned, không vẽ như đã giao.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Toàn bộ nội dung `architecture.md` mới | Dùng; **Hiển đọc lại, Dự duyệt** | AI tự viết từ code, chưa ai duyệt |
+| Phần `full-schema.md` sinh từ SQL | Dùng; Hiển soát mục "Findings" và mục 10 | Bảng và cột sinh bằng script; phần văn xuôi do AI viết |
+| Bản ghi Contract Freeze và sáu mục `TBC` | Dùng; **Hiển và Dự điền bằng chứng** | Không có biên bản Gate 1, AI không được bịa ngày hay quyết định |
+| Ghi chú "superseded" trong `draft-recipes-ingredients.md` | Dùng | Bản nháp cũ khác schema thật |
+| Sơ đồ PA1 (`architecture-diagram.html`, `.drawio`) | Bỏ, ghi trong Revision History | Ngoài phạm vi, không đổi từ 2026-10-27 |
+| Sửa code hoặc spec để khớp tài liệu | Bỏ | Quy định chỉ sửa `docs/`; lệch được báo cáo |
+| Commit không có `Co-Authored-By` hay "Generated with Claude Code" | Theo quy tắc của Hiển | Quy tắc trong memory |
+
+### Cách kiểm chứng
+
+- Phân tích cú pháp Mermaid bằng script `check.mjs` (jsdom): 13 sơ đồ (7 trong `architecture.md`, 6 trong `full-schema.md`), 0 lỗi.
+- Script parity: 130 lớp và 99 file frontend được kiểm, 13 hộp thành phần backend và 14 hộp frontend, 0 đường dẫn thiếu.
+- Đếm `CREATE TABLE` trong `V001` – `V503`: 44 bảng, khớp 44 tiêu đề trong `full-schema.md`; mọi mục `##` của hai tài liệu có dòng ghi nhận người thực hiện; có hàng 1.0 (final) trong Revision History.
+- `git status --short` chỉ còn sáu file chưa theo dõi đã nêu; `git diff origin/main --stat`: 4 file docs, mọi file có 0 dòng LF trần (CRLF giữ nguyên).
