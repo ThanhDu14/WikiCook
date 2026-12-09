@@ -22,7 +22,8 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 16 | 2026-11-20 – 2026-11-25 | Kiểm toán đối chiếu Use-Case Spec v2.1/v2.1.1 (`SCRUM-71`), chuẩn hóa quan hệ UC-100-02, thanh tra AI Log toàn đội (`SCRUM-85`) và kiểm toán chất lượng bàn giao PA4 (`SCRUM-86`) | `docs/requirements/use-case-specification.md`, `docs/ai_log/`, `sprint-04-report.md` (PR #109, PR #116, PR #117) |
 | 17 | 2026-11-28 – 2026-11-29 | Thiết lập hồ sơ Spec Kit hoàn chỉnh cho Feature `100-admin-moderation`, đối soát hợp đồng liên module và bảo toàn bất biến `010 NFR-009` (`AuditLogIT`) | `specs/100-admin-moderation/`, `src/specs/100-admin-moderation/` |
 | 18 | 2026-11-29 | Hiện thực TDD Full-stack Feature `100-admin-moderation` (`V503`, Backend `US1`–`US6` + `AD11`, Frontend `AD01`–`AD11`), gỡ lỗi CI/Vitest/ESLint React Compiler và cập nhật kiến trúc C4 | `src/backend/`, `src/frontend/src/features/admin/`, `docs/analysis-and-design/architecture.md` |
-| 19 | 2026-12-08 | Soạn bộ PA5 Manual Test Cases `UC-050-01` (Section 6, 14 ca `TC-UC-050-01-01`–`14`), kiểm toán 6 sai lệch spec-vs-code (`G-050-01`–`G-050-06`) và rà soát toàn bộ 23 file test Vitest của Feature `050-cooking-mode` (`SCRUM-106`) | `docs/test/test-cases.md` (Section 6), `docs/ai_log/ai_log_chung.md` |
+| 19 | 2026-12-08 | Sửa lỗi prefix URL ảnh quản trị (`SCRUM-129` / F04 / I-01), xử lý review kỹ thuật PR #123 (`SCRUM-95`), làm rõ mô tả bulk all-or-nothing, ghi nhận quyết định kiến trúc & đồng bộ Spec Kit `100` | `com.wikicook.{admin,review}`, `src/frontend/src/features/admin/`, `specs/100-admin-moderation/` |
+| 20 | 2026-12-08 | Soạn bộ PA5 Manual Test Cases `UC-050-01` (Section 6, 14 ca `TC-UC-050-01-01`–`14`), kiểm toán 6 sai lệch spec-vs-code (`G-050-01`–`G-050-06`) và rà soát toàn bộ 23 file test Vitest của Feature `050-cooking-mode` (`SCRUM-106`) | `docs/test/test-cases.md` (Section 6), `docs/ai_log/ai_log_chung.md` |
 
 ---
 
@@ -1045,13 +1046,72 @@ Prompt 5 (Giai đoạn 6 — Cổng kiểm toán DoD cuối cùng, đồng bộ 
 
 ---
 
-## Mục 19: Thiết kế PA5 Manual Test Cases `UC-050-01` và rà soát 23 file test Vitest Feature `050-cooking-mode` (`SCRUM-106`)
+## Mục 19: Khắc phục lỗi URL ảnh quản trị (`SCRUM-129` / I-01) và xử lý phản hồi review kỹ thuật PR #123 (`SCRUM-95`)
 
 ### 19.1. Thông tin phiên làm việc (Session Metadata)
 
 | Trường | Nội dung |
 |---|---|
-| **Mục** | **Mục 19** \| **Ngày thực hiện:** 2026-12-08 |
+| **Mục** | **Mục 19** \| **Ngày thực hiện:** 2026-12-08 (18:40 – 19:15 ngày 08/12) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead, Compliance Auditor & Member E |
+| **Nhiệm vụ / Scope** | Bugfix tích hợp `SCRUM-129` (F04 / I-01 trong `SCRUM-96`) & xử lý các góp ý review kỹ thuật PR #123 của `@MaiHien3507` (`SCRUM-95`) |
+| **Tài liệu & Mã nguồn liên quan** | `AdminRecipeModerationRepository.java`, `AdminReportQueryRepository.java`, `AdminModerationController.java`, `ReportModerationService.java`, `ReviewReportService.java`, `AdminModerationControllerIT.java`, `AdminReportControllerIT.java`, `ReportModerationServiceTest.java`, `specs/100-admin-moderation/{contracts/openapi.yaml,research.md}`, `src/specs/100-admin-moderation/`, `src/frontend/src/features/admin/{strings.vi.ts,components/RejectOrRevisionDialog.tsx}` |
+| **Công cụ AI & Model** | Google Antigravity, Maven (`failsafe`/`surefire`), Testcontainers PostgreSQL 16, Vitest, ESLint, Vite |
+| **Mục đích làm việc** | Sửa lỗi sai tiền tố URL ảnh công thức (`/api/v1/media/recipes/` → `/api/v1/media/`) khiến ảnh bìa/ảnh bước bị 401 trên `AD02`/`AD03`/`AD06`; bổ sung Integration Test gọi qua HTTP endpoint thật của `060` (giữ sạch ranh giới C4 L3); xóa constructor 4 tham số no-op thừa ở `ReviewReportService`; bổ sung guard chặn tự xử lý báo cáo (`403 SELF_MODERATION_FORBIDDEN`) ở `ReportModerationService`; làm rõ tài liệu/UI cơ chế bulk all-or-nothing; ghi nhận quyết định giữ nguyên `V503` & tách follow-up `view_count` vào `research.md` và đồng bộ gương `src/specs/100-admin-moderation/`. |
+| **Nhánh Git** | `fix/SCRUM-129-admin-media-and-review-fixes` |
+| **Minh chứng (Evidence)** | Các commit `417cee0`, `9ca1cab`, `2a133fc` và commit tài liệu/đồng bộ Spec Kit cuối nhánh; kiểm chứng Backend (`AdminModerationControllerIT` `7/7`, `AdminReportControllerIT` `7/7`, `ReviewReportServiceTest` `9/9`, `ReportModerationServiceTest` `10/10`) và Frontend (`npm run lint` 0 lỗi, `npm test` `141/141` files / `1,083/1,083` tests PASS, `npm run build` PASS). |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity**, truy cập ngày 08/12/2026; prompt: đối chiếu báo cáo tích hợp `SCRUM-96` (Issue I-01 / F04) và mã nguồn thực tế (`MediaController`, `MediaStorage`, `PublicRoutes`, `AdminFeaturedRecipeRepository`) để đổi 4 tiền tố `/api/v1/media/recipes/` thành `/api/v1/media/` (giữ nguyên `/api/v1/media/cooksnaps/`), bổ sung IT không import `com.wikicook.recipe.*`, xử lý 2 điểm code review #2/#3 (`ReviewReportService` bỏ constructor 4 tham số, `ReportModerationService.resolveReport` chặn tự xử lý report `403 SELF_MODERATION_FORBIDDEN`), làm rõ mô tả bulk `@Transactional` all-or-nothing (#5) trong OpenAPI/Controller/UI, và ghi nhận căn cứ kỹ thuật (#1/#4) vào `research.md` + đồng bộ `src/specs/100-admin-moderation/`; AI thực hiện các chỉnh sửa khoanh vùng và bổ sung test; sinh viên kiểm duyệt từng chặng theo nguyên tắc 100% bám mã nguồn thật, tách thành các atomic commit theo Conventional Commits và đối chiếu kết quả kiểm thử Backend/Frontend.
+
+---
+
+### 19.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (SCRUM-129 / Issue I-01 / F04 — Sửa prefix URL ảnh công thức và bổ sung IT):
+"Đọc trước báo cáo SCRUM-96 (Section 4, Issue I-01 / F04 / SCRUM-129), MediaController, MediaStorage, PublicRoutes, AdminFeaturedRecipeRepository và 2 repository quản trị. Đổi '/api/v1/media/recipes/' thành '/api/v1/media/' tại AdminRecipeModerationRepository (dòng 55, 125, 199) và AdminReportQueryRepository (dòng 176), giữ nguyên '/api/v1/media/cooksnaps/' (dòng 173). Bổ sung IT trong AdminModerationControllerIT và AdminReportControllerIT gọi HTTP endpoint thật của 060 (POST /api/v1/recipes + POST /api/v1/recipes/{id}/cover với ảnh PNG 1x1 hợp lệ, không import com.wikicook.recipe.*), chèn dòng recipe_media (role='STEP'), assert URL AD02/AD03/AD06 và GET trực tiếp trả về 200 image/png. Kiểm tra git grep -n 'media/recipes' src/backend phải rỗng."
+
+Prompt 2 (PR #123 Review #2 & #3 — Dọn constructor ReviewReportService và guard tự xử lý report):
+"Chỉ sửa đúng 2 điểm review #2 và #3 của @MaiHien3507:
+1. Chạy git grep -n 'new ReviewReportService' src/backend, xóa constructor 4 tham số (no-op AuditWriter) và bỏ @Autowired dư thừa trong ReviewReportService.java.
+2. Trong ReportModerationService.resolveReport ngay sau loadAndVerifyStaffShield, thêm guard ném AdminDomainException(AdminErrorCode.SELF_MODERATION_FORBIDDEN, ...) (HTTP 403) khi record.subjectUserId() trùng actorId; bổ sung Unit Test (ReportModerationServiceTest) và IT (AdminReportControllerIT) cho ADMINISTRATOR tự xử lý report bài/tài khoản của chính mình. Không sửa V503__admin.sql hay RecipeDetailService.java."
+
+Prompt 3 (PR #123 Review #5 — Làm rõ mô tả hành vi bulk all-or-nothing):
+"Không thay đổi logic nghiệp vụ. Cập nhật @Operation trong AdminModerationController.java và description của /admin/moderation/recipes/bulk trong openapi.yaml nêu rõ cơ chế nguyên tử (all-or-nothing) rollback toàn bộ lô khi có 409 MODERATION_CONFLICT hoặc 403 SELF_MODERATION_FORBIDDEN. Cập nhật chuỗi xác nhận bulk trong strings.vi.ts và hiển thị ở hộp thoại xác nhận bulk (cả duyệt và từ chối) mà không làm vỡ Vitest. Chạy npm run lint, npm test, npm run build."
+
+Prompt 4 (PR #123 Review #1 & #4 — Ghi nhận quyết định trong research.md, đồng bộ mirror và AI log):
+"Đọc full-schema.md (dòng 831–875), V503__admin.sql, RecipeDetailService.java và research.md. Thêm mục nhỏ cuối research.md ghi rõ căn cứ giữ nguyên moderation_actions.target_user_id ON DELETE CASCADE (khớp full-schema.md & chk_moderation_actions_single_target, bằng chứng lưu bất biến ở audit_logs) và giữ việc tăng recipes.view_count là follow-up của module 060. Đồng bộ zero-diff specs/100-admin-moderation/ -> src/specs/100-admin-moderation/ và cập nhật phiên 2026-12-08 vào docs/ai_log/ai_log_chung.md."
+```
+
+---
+
+### 19.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- Bản vá 4 chuỗi tiền tố `/api/v1/media/` trong `AdminRecipeModerationRepository.java` và `AdminReportQueryRepository.java`, kèm 2 bài Integration Test xác thực tải ảnh thực tế qua `GET /api/v1/media/<key>` (`417cee0`).
+- Bản dọn constructor 4 tham số trong `ReviewReportService.java`, guard `SELF_MODERATION_FORBIDDEN` trong `ReportModerationService.java`, cùng Unit Test và Integration Test tương ứng (`9ca1cab`).
+- Bản cập nhật mô tả `@Operation`, `specs/100-admin-moderation/contracts/openapi.yaml`, `strings.vi.ts` và `RejectOrRevisionDialog.tsx` cho cơ chế bulk nguyên tử (`2a133fc`).
+- Mục `R8` trong `specs/100-admin-moderation/research.md`, bản đồng bộ `src/specs/100-admin-moderation/` và mục nhật ký AI này.
+
+---
+
+### 19.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+
+| Hạng mục kiểm soát & Quyết định | Quyết định của sinh viên | Phân tích lý do kỹ thuật & Can thiệp chuyên môn |
+|---|---|---|
+| **Phân tách tiền tố media `060` vs `070` (`SCRUM-129`)** | **Sửa** 4 prefix công thức sang `/api/v1/media/`; **Giữ nguyên** `/api/v1/media/cooksnaps/` | Đối chiếu `MediaController` (`GET /api/v1/media/{storageKey}`), `PublicRoutes` và `AdminFeaturedRecipeRepository` dòng 40 xác nhận ảnh công thức chỉ dùng 1 segment, trong khi Cooksnap của `070` dùng `/api/v1/media/cooksnaps/**`. Bắt buộc IT gọi HTTP endpoint thật của `060` và không import `com.wikicook.recipe.*` để giữ sạch C4 L3. |
+| **Chặn tự xử lý báo cáo cho cả `ADMINISTRATOR` (`SCRUM-95`)** | **Bổ sung** guard `SELF_MODERATION_FORBIDDEN` ngay sau Staff shield | Staff shield chỉ chặn `MODERATOR` thao tác report của Staff, còn `ADMINISTRATOR` đi qua được shield nên cần thêm guard riêng so sánh `record.subjectUserId()` với `actorId` để chặn tự bỏ qua report nhắm vào bài viết hoặc tài khoản của chính mình. |
+| **Giữ nguyên `V503__admin.sql` & không chạm `RecipeDetailService` (`060`)** | **Từ chối** đổi `ON DELETE SET NULL` và **tách** `view_count` làm follow-up `060` | Đổi `target_user_id` thành `SET NULL` sẽ vi phạm `chk_moderation_actions_single_target` (`num_nonnulls(...) = 1`) khi xóa tài khoản GDPR (`UC-011-04`), trong khi bằng chứng kiểm toán đã được lưu bất biến ở `audit_logs`. `RecipeDetailService.detail()` thuộc module `060` và đang `@Transactional(readOnly = true)`, nên giữ đúng ranh giới ownership. |
+| **Kiểm soát phạm vi & chất lượng kiểm thử** | **Rà soát từng commit** và đối chiếu kết quả chạy thực tế | Xác nhận `git grep -n "media/recipes" src/backend` rỗng, `git diff --no-index specs/100-admin-moderation src/specs/100-admin-moderation` bằng 0; Backend targeted suites (`33/33` tests) và Frontend (`lint` 0 lỗi, `141/141` files / `1,083/1,083` Vitest tests, `tsc -b && vite build`) đều PASS. |
+
+---
+
+## Mục 20: Thiết kế PA5 Manual Test Cases `UC-050-01` và rà soát 23 file test Vitest Feature `050-cooking-mode` (`SCRUM-106`)
+
+### 20.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 20** \| **Ngày thực hiện:** 2026-12-08 |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
 | **Nhiệm vụ / Scope** | `SCRUM-106` — PA5 Manual Test Cases & Existing Spec Kit Test Review cho `UC-050-01` (Launch Full-Screen Cooking Mode & hệ sinh thái `050-cooking-mode`) |
 | **Tài liệu & Mã nguồn liên quan** | `docs/test/test-cases.md` (Metadata Matrix & Section 6: §6.1–§6.5), `docs/requirements/use-case-specification.md` (`UC-050-01`–`UC-050-05`, `UC-070-06`), `specs/050-cooking-mode/{spec.md,quickstart.md,tasks.md}`, `src/frontend/src/app/routes.tsx`, `src/frontend/src/features/cooking-mode/` (toàn bộ component/hook/adapter và 23 file `*.test.*` trong `__tests__/`) |
@@ -1065,7 +1125,7 @@ Prompt 5 (Giai đoạn 6 — Cổng kiểm toán DoD cuối cùng, đồng bộ 
 
 ---
 
-### 19.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+### 20.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
 
 ```text
 Prompt 1 (Phần 3A — Thiết kế Section 6: §6.1, §6.2, §6.3 và §6.5 trong docs/test/test-cases.md):
@@ -1077,18 +1137,18 @@ Prompt 2 (Phần 3B — Đọc trực tiếp 23/23 file test Vitest & Chèn §6.
 
 ---
 
-### 19.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+### 20.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
 - Hàng Section 6 trong bảng `DOCUMENT METADATA & RESPONSIBILITY MATRIX` và toàn bộ Section 6 (`§6.1`–`§6.5`) trong `docs/test/test-cases.md`:
   - `§6.1`: Baseline `main @ 16082159`, ghi chú phụ thuộc `PR #150` cho dữ liệu thật `060`/`070`, và danh sách snapshot mẫu thực tế (`101`, `6`, `999999`).
   - `§6.2`: 14 kịch bản kiểm thử thủ công (`TC-UC-050-01-01` đến `TC-UC-050-01-14`) phủ trọn luồng chính, biến thể và trường hợp biên của `UC-050-01`–`UC-050-05` và bàn giao `UC-070-06`.
   - `§6.3`: Bảng 6 sai lệch thực tế giữa đặc tả và mã nguồn (`G-050-01`–`G-050-06`) kèm số dòng cụ thể trên `routes.tsx`, `CookingPage.tsx`, `CookingView.tsx`, `TimerDrawer.tsx`, `speechAdapter.ts` và `CookingRuntimeProvider.tsx`.
   - `§6.4`: Bảng rà soát toàn bộ 23/23 file test Vitest trong `src/frontend/src/features/cooking-mode/__tests__/` (kèm 1 hàng khoảng trống tích hợp `CookingPage.tsx`/`060`/`070`) và ghi chú đối chiếu artifact Spec Kit (`specs/050-cooking-mode/` vs `src/specs/050-cooking-mode/`, `54/54` task cô lập frontend).
   - `§6.5`: Bảng `Execution Log` 10 cột chuẩn PA5 với 14 dòng `Not Run` chờ thực thi trên build RC.
-- Mục 19 trong `docs/ai_log/ai_log_chung.md`.
+- Mục 20 trong `docs/ai_log/ai_log_chung.md`.
 
 ---
 
-### 19.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+### 20.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
 
 | Hạng mục kiểm soát | Quyết định của sinh viên | Phân tích lý do kỹ thuật & Xác minh thực tế |
 |---|---|---|
@@ -1099,4 +1159,4 @@ Prompt 2 (Phần 3B — Đọc trực tiếp 23/23 file test Vitest & Chèn §6.
 
 #### Kết quả nghiệm thu cuối nhánh (Final Verified Outcomes)
 - **`docs/test/test-cases.md`:** Bổ sung hoàn chỉnh Section 6 (`§6.1`–`§6.5`) với 14 ca `TC-UC-050-01-01`–`14` (`Not Run`), 6 sai lệch `G-050-01`–`G-050-06`, và 23/23 file test Vitest được rà soát trực tiếp kèm link tương đối hợp lệ; `0` dòng thay đổi trong Section 1–5.
-- **`docs/ai_log/ai_log_chung.md`:** Bổ sung hàng 19 và `Mục 19` đầy đủ 7 yêu cầu bắt buộc theo quy chế AI Usage Guidelines.
+- **`docs/ai_log/ai_log_chung.md`:** Bổ sung hàng 20 và `Mục 20` đầy đủ 7 yêu cầu bắt buộc theo quy chế AI Usage Guidelines.

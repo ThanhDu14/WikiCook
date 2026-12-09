@@ -360,4 +360,39 @@ class ReportModerationServiceTest {
                 .extracting(ex -> ((AdminDomainException) ex).code())
                 .isEqualTo(AdminErrorCode.RESOURCE_NOT_FOUND);
     }
+
+    @Test
+    @DisplayName("Administrator resolving report targeting own content or own account throws 403 SELF_MODERATION_FORBIDDEN")
+    void administratorCannotSelfResolveReportTargetingOwnContentOrAccount() {
+        long adminId = 99L;
+        ReportTargetRecord ownRecipeReport = new ReportTargetRecord(
+                401L, ReportTargetType.RECIPE, 501L, "OPEN", "SPAM", "Báo cáo bài của admin", "Người báo",
+                Instant.now(), 1L, false, adminId, "Quản trị viên", "ADMINISTRATOR",
+                501L, "Món của Admin", null, "Mô tả", null, "PUBLISHED");
+        ReportTargetRecord ownAccountReport = new ReportTargetRecord(
+                402L, ReportTargetType.USER, adminId, "OPEN", "OTHER", "Báo cáo tài khoản admin", "Người báo",
+                Instant.now(), 1L, false, adminId, "Quản trị viên", "ADMINISTRATOR",
+                null, null, null, null, null, "ACTIVE");
+
+        when(reportQueryRepository.findReportRecordById(401L)).thenReturn(Optional.of(ownRecipeReport));
+        when(reportQueryRepository.findReportRecordById(402L)).thenReturn(Optional.of(ownAccountReport));
+
+        assertThatThrownBy(() -> service.resolveReport(
+                401L, adminId, Role.ADMINISTRATOR,
+                new ResolveReportRequest(ReportResolutionType.DISMISS, "Tự bỏ qua", null)))
+                .isInstanceOf(AdminDomainException.class)
+                .extracting(ex -> ((AdminDomainException) ex).code())
+                .isEqualTo(AdminErrorCode.SELF_MODERATION_FORBIDDEN);
+
+        assertThatThrownBy(() -> service.resolveReport(
+                402L, adminId, Role.ADMINISTRATOR,
+                new ResolveReportRequest(ReportResolutionType.DISMISS, "Tự bỏ qua", null)))
+                .isInstanceOf(AdminDomainException.class)
+                .extracting(ex -> ((AdminDomainException) ex).code())
+                .isEqualTo(AdminErrorCode.SELF_MODERATION_FORBIDDEN);
+
+        verify(reportQueryRepository, never()).batchCloseOpenReportsForTarget(any(), anyLong(), anyString(), anyLong());
+        verify(moderationActionRepository, never()).save(any());
+        verify(auditWriter, never()).write(anyString(), any(), anyString(), anyLong(), any());
+    }
 }

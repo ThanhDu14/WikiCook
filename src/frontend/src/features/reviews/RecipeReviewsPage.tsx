@@ -1,5 +1,6 @@
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { NotFoundPage } from '@/app/NotFoundPage';
+import { RecipeSaveControl } from '@/features/collections/components/RecipeSaveControl';
 import { ReviewSection } from './ReviewSection';
 import { strings } from './strings.vi';
 
@@ -28,6 +29,8 @@ export function RecipeReviewsPage() {
           {strings.page.startCooking}
         </Link>
       </div>
+      {/* 080 stop-gap (research TA-4): the real detail page from #119 mounts this itself, then this line goes. */}
+      <RecipeSaveControl recipeId={recipeId} />
       <ReviewSection key={recipeId} recipeId={recipeId} recipeTitle={title} />
     </div>
   );

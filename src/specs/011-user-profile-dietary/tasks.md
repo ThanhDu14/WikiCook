@@ -243,6 +243,8 @@ ghi mã acceptance scenario (`US1-3`…) hoặc edge case (`Edge: …`) mà nó 
 - [x] T096 [P] [US4] Tạo record `DeleteAccountRequest`, `AccountClosureRequest` trong src/backend/wikicook-app/src/main/java/com/wikicook/profile/dto/
 - [x] T097 [US4] ⛓ B 🕓 #6 Tạo `AuthoredRecipeCleanupPort` và stand-in `JdbcAuthoredRecipeCleanup`: xóa `DRAFT`, `PENDING`, `REVISION_REQUESTED`, `REJECTED` và revision `DRAFT`, `PENDING`, `REVISION_REQUESTED` của công thức được giữ, khai báo trong `ProfileDefaultsConfig`, trong src/backend/wikicook-app/src/main/java/com/wikicook/profile/port/ (060 cài bean thật, gồm xóa ảnh)
 - [x] T098 [US4] ⛓ E 🕓 #4 Tạo `CooksnapCleanupPort` trong src/backend/wikicook-app/src/main/java/com/wikicook/profile/port/CooksnapCleanupPort.java. **Đề xuất mới 2026-12-02, chờ duyệt (🕓 #4):** `V501` đã vào `main` và đặt `cooksnaps.user_id` là `ON DELETE SET NULL` (không phải `CASCADE` như dòng 4 của bảng chờ chốt từng giả định), nên bean mặc định "không làm gì" sẽ để lại ảnh cá nhân ẩn danh, trái FR-035 và SC-006. Thay bằng stand-in `JdbcCooksnapCleanup` (khai báo trong `ProfileDefaultsConfig`, `@ConditionalOnMissingBean`): `SELECT storage_key FROM cooksnaps WHERE user_id = ?`, `DELETE`, rồi `StorageService.registerPostCommitDeletion` của `review.service` cho từng khóa; 070 có thể thay bằng bean của mình
+- [ ] T098a [US4] ⛓ E 🕓 #4 Theo quyết định 2026-12-09 (PR #151, mục 5): gỡ `CooksnapCleanupPort` và stand-in `JdbcCooksnapCleanup` (T098), sửa `ReviewCooksnapOnDeletionIT` (T088) và `AccountDeletionFailureIT` (T091) để cooksnap của người xóa **còn lại** với `user_id` NULL, ảnh còn trong `StorageService`, hiện "Người dùng đã xóa"; không còn bước xóa cooksnap trong transaction xóa tài khoản. Giao diện và test xác nhận xóa ở T098b
+- [ ] T098b [P] [US4] E 🕓 #4 Theo FR-031 đã sửa (2026-12-09): trong src/frontend/src/features/profile/strings.vi.ts chuyển "Ảnh nấu thử bạn đã đăng" từ `deletedItems` ("Sẽ bị xóa") sang `keptItems` ("Được giữ lại, ẩn danh", hiện tác giả là "Người dùng đã xóa"), kiểm `components/DeletionSummary.tsx` và mọi trang dùng nó (`DeleteAccountPage`, `AccountClosurePage`); sửa `__tests__/DeleteAccountPage.test.tsx` (T094, US4-1) để ảnh nấu thử **không** còn trong vùng "Sẽ bị xóa" mà nằm trong vùng "Được giữ lại, ẩn danh"; kiểm Q22 trong quickstart. Chưa làm: chờ cài đặt và chạy test
 - [x] T099 [US4] Tạo `AccountRowRepository` (`SELECT email, status, avatar_storage_key … FOR UPDATE`, `DELETE FROM users`) trong src/backend/wikicook-app/src/main/java/com/wikicook/profile/repository/AccountRowRepository.java
 - [x] T100 [US4] ⛓ A Cài `AccountDeletionService` một `@Transactional` theo bảng research R11, `afterCommit` xóa avatar; audit `ACCOUNT_DELETED` với `{"banned": …}` trong src/backend/wikicook-app/src/main/java/com/wikicook/profile/service/AccountDeletionService.java (làm T085 xanh; cần T168, T166, T117, T092 của 010)
 - [x] T101 [US4] ⛓ A Tạo `AccountDeletionController` (`POST /me/deletion`), `AccountClosureController` (`POST /account-closure`) trong src/backend/wikicook-app/src/main/java/com/wikicook/profile/controller/ (làm T086, T087, T088, T089, T090, T091, T092, T093 xanh)
@@ -380,7 +382,7 @@ Thứ tự chạy: Phase 1 → 2 → 3, 4 → 7, 8b, 8c → (010 merge) → 8a �
 | T040 | B, E | `JdbcIngredientCatalog`, `JdbcCuisineCatalog` | Bean thật tự thay |
 | T064 | B | `JdbcPublicRecipes` | 060 cài bean thật |
 | T097, T086, T087 | B | `JdbcAuthoredRecipeCleanup`, chưa xóa file ảnh | 060 cài bean thật, gồm file |
-| T098, T088 | E | `V501` đã có: stand-in `JdbcCooksnapCleanup` xóa dòng và file (đề xuất 2026-12-02, chờ duyệt); nếu không được duyệt thì port không làm gì và SC-006 phần cooksnap **không** đóng | 070 thay bằng bean của mình |
+| T098, T088 | E | Đổi 2026-12-09: cooksnap được giữ và ẩn danh (`V501` `SET NULL`), không cần port nữa; xem T098a | Gỡ port và stand-in |
 | T122, T125 | B, E | Test gọi trực tiếp interface | 100 gọi khi merge, gộp `ingredient_allergens` |
 | T128, T129 | B, E | 060, 070 chưa gọi | Dùng khi có màn tác giả |
 | T034, T034a, T042a, T046, T047 | C, D | Không cần: chữ ký port giữ nguyên | C sửa test theo T047 nếu xung đột |
@@ -396,7 +398,7 @@ Thứ tự chạy: Phase 1 → 2 → 3, 4 → 7, 8b, 8c → (010 merge) → 8a �
 |---|---|---|---|
 | #1 | T001 | Duyệt PR SCRUM-72 (mã Jira đã có) | Không bắt đầu code khi PR chưa được duyệt |
 | #2 | T106, T109 | Dự sửa 030, 031 | 011 không sửa `ServingsPolicy` |
-| #4 | T088, T098 | Chung sửa 070, chốt cấu trúc `cooksnaps`. `V501` đã vào `main` với `user_id ON DELETE SET NULL` (khác giả định `CASCADE`); chờ duyệt stand-in `JdbcCooksnapCleanup` | Không coi cooksnap đã xóa theo tài khoản nếu chưa có test thật trên `V501` |
+| #4 | T088, T098 | Chung sửa 070, chốt cấu trúc `cooksnaps`. `V501` đã vào `main` với `user_id ON DELETE SET NULL` (khác giả định `CASCADE`); PO chốt 2026-12-09 (PR #151): giữ cooksnap, ẩn danh; chờ 070 xác nhận | Sửa code theo T098a, rồi test thật trên `V501` |
 | #6 | T087, T097 | Duy duyệt FR-034, B xác nhận | Giữ `ARCHIVED` mới là quyết định chờ duyệt, đổi lại một điều kiện SQL |
 | #7 | T105 | Dự sửa 031, 030 | Không đổi code picker trong nhánh 011 |
 | #8 | T122, T125 | Chung thêm merge vào 100 | Không viết thao tác merge ở 011 |
