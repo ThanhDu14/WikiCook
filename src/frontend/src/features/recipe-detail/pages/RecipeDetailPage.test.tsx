@@ -98,6 +98,14 @@ describe('RecipeDetailPage (060 T037, W-NU01)', () => {
     expect(screen.getByRole('link', { name: 'Bắt đầu nấu' })).toHaveAttribute('href', '/cooking/101');
   });
 
+  it('hides "Bắt đầu nấu" on the author\'s own draft, since Cooking Mode opens only published recipes', async () => {
+    server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe({ status: 'DRAFT', isOwner: true }))));
+    renderPage();
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Gà kho gừng' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Bắt đầu nấu' })).toBeNull();
+  });
+
   it('says "Chưa có đánh giá" when nobody rated the recipe', async () => {
     server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe({ ratingAvg: null, reviewCount: 0 }))));
     renderPage();

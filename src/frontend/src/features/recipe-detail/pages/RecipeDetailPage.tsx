@@ -144,10 +144,12 @@ export function RecipeDetailPage() {
           )}
           {recipe.description && <p className="wk-muted wx-detail__desc">{recipe.description}</p>}
           <div className="sx-row" style={{ flexWrap: 'wrap' }}>
-            {/* 050 cooking mode */}
-            <Link className="wk-btn wk-btn--primary wk-btn--lg" to={`/cooking/${recipe.id}`}>
-              Bắt đầu nấu
-            </Link>
+            {/* 050 cooking mode: it opens only published recipes, so a draft gets no dead link */}
+            {recipe.status === 'PUBLISHED' && (
+              <Link className="wk-btn wk-btn--primary wk-btn--lg" to={`/cooking/${recipe.id}`}>
+                Bắt đầu nấu
+              </Link>
+            )}
             {/* 030 meal planner */}
             <BlockSlot owner="030">
               {recipe.status === 'PUBLISHED' && (
