@@ -22,7 +22,7 @@ export function EmailVerificationBanner() {
   }
 
   return (
-    <div className="wk-banner wk-banner--warning" role="status" style={{ marginBottom: 'var(--space-5)' }}>
+    <div id="email-verification" className="wk-banner wk-banner--warning" role="status" style={{ marginBottom: 'var(--space-5)' }}>
       <div>
         <strong>{strings.banner.unverifiedTitle}</strong>
         {strings.banner.unverifiedBody}{' '}

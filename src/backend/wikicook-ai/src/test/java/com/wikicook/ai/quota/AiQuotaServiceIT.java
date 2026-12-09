@@ -238,4 +238,22 @@ class AiQuotaServiceIT extends AbstractPostgresIT {
         assertThat(allowance.remaining()).isZero();
         assertThat(allowance.nextAvailableAt()).isEqualTo(oldest.plus(Duration.ofMinutes(60)));
     }
+
+    @Test
+    void constraintsOfAGenerationAreFoundByItsRequestIdForItsOwnerOnly_FR_040() {
+        UUID requestId = UUID.randomUUID();
+        AiQuotaService service = service(10);
+        service.reserve(AiFeature.MEAL_PLANNER, AiTrigger.USER, userId, null, WEEK, 21,
+                Map.of("servings", 2, "maxCookTimeMinutes", 20), requestId);
+        long other = insertUser("quota-other-" + UUID.randomUUID() + "@wikicook.test");
+
+        assertThat(service.constraintsOf(userId, requestId)).hasValueSatisfying(json ->
+                assertThat(json).contains("\"maxCookTimeMinutes\": 20"));
+        assertThat(service.constraintsOf(other, requestId)).isEmpty();
+        assertThat(service.constraintsOf(userId, UUID.randomUUID())).isEmpty();
+        // a reservation without request id (090) is never found
+        reservePlanner(service);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM ai_requests WHERE request_id IS NULL", Integer.class))
+                .isEqualTo(1);
+    }
 }

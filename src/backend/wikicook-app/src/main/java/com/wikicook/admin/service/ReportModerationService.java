@@ -12,6 +12,7 @@ import com.wikicook.admin.dto.ReportQueuePageDto;
 import com.wikicook.admin.dto.ReportResolutionResultDto;
 import com.wikicook.admin.dto.ResolveReportRequest;
 import com.wikicook.admin.exception.AdminDomainException;
+import com.wikicook.admin.exception.AdminErrorCode;
 import com.wikicook.admin.repository.AdminRecipeModerationRepository;
 import com.wikicook.admin.repository.AdminReportQueryRepository;
 import com.wikicook.admin.repository.AdminReportQueryRepository.ReportTargetRecord;
@@ -119,6 +120,11 @@ public class ReportModerationService {
         }
 
         ReportTargetRecord record = loadAndVerifyStaffShield(reportId, callerRole);
+        if (record.subjectUserId() != null && record.subjectUserId().equals(actorId)) {
+            throw new AdminDomainException(
+                    AdminErrorCode.SELF_MODERATION_FORBIDDEN,
+                    "Không được phép tự xử lý báo cáo vi phạm nhắm vào nội dung hoặc tài khoản của chính mình.");
+        }
         if (!"OPEN".equals(record.reportStatus())) {
             throw AdminDomainException.moderationConflict();
         }

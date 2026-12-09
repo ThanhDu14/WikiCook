@@ -7,6 +7,7 @@ import { ForgotPasswordPage } from '@/features/auth/pages/ForgotPasswordPage';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { RegisterPage } from '@/features/auth/pages/RegisterPage';
 import { ResetPasswordPage } from '@/features/auth/pages/ResetPasswordPage';
+import { ReauthConfirmPage } from '@/features/auth/pages/ReauthConfirmPage';
 import { VerifyEmailPage } from '@/features/auth/pages/VerifyEmailPage';
 import { RedirectIfAuthenticated, RequireAuth, RequireRole } from '@/features/auth/guards';
 import { AdminLayout } from '@/features/admin/components/AdminLayout';
@@ -35,6 +36,8 @@ import { DeleteAccountPage } from '@/features/profile/pages/DeleteAccountPage';
 import { EditProfilePage } from '@/features/profile/pages/EditProfilePage';
 import { GoodbyePage } from '@/features/profile/pages/GoodbyePage';
 import { MyAccountPage } from '@/features/profile/pages/MyAccountPage';
+import { RecipeWizardPage } from '@/features/recipe-editor/RecipeWizardPage';
+import { MyRecipesPage } from '@/features/recipe-editor/MyRecipesPage';
 import { SecurityPage } from '@/features/profile/pages/SecurityPage';
 import { RecipeReviewsPage } from '@/features/reviews/RecipeReviewsPage';
 import { PublicProfilePage } from '@/features/profile/pages/PublicProfilePage';
@@ -103,6 +106,8 @@ export const routes: RouteObject[] = [
   { path: 'auth/callback', element: <AuthCallbackPage /> },
   { path: 'check-email', element: <CheckEmailPage /> },
   { path: 'verify-email', element: <VerifyEmailPage /> },
+  // 010 FR-022b: the link of the e-mail re-authentication of a Google-only account; public, it may be opened in another browser.
+  { path: 'reauth/confirm', element: <ReauthConfirmPage /> },
   { path: 'account-status', element: <AccountStatusPage /> },
   // 011 US4: a banned user closes the account with the closure token of the link (no session), and everyone lands on /goodbye.
   { path: 'account-closure', element: <AccountClosurePage /> },
@@ -125,6 +130,9 @@ export const routes: RouteObject[] = [
           { path: 'profile', element: <MyAccountPage /> },
           { path: 'profile/edit', element: <EditProfilePage /> },
           { path: 'profile/dietary', element: <DietaryProfilePage /> },
+          { path: 'me/recipes', element: <MyRecipesPage /> },
+          { path: 'recipes/new', element: <RecipeWizardPage /> },
+          { path: 'recipes/:id/edit', element: <RecipeWizardPage /> },
           { path: 'profile/security', element: <SecurityPage /> },
           { path: 'profile/delete', element: <DeleteAccountPage /> },
         ],

@@ -79,7 +79,11 @@ public class AdminModerationController {
         return moderationService.requestRevision(recipeId, currentAccount.id(), request);
     }
 
-    @Operation(summary = "Duyệt hoặc từ chối hàng loạt tối đa 20 công thức (AD02)")
+    @Operation(
+            summary = "Duyệt hoặc từ chối hàng loạt tối đa 20 công thức (AD02)",
+            description = "Thực thi nguyên tử (all-or-nothing) trong một transaction duy nhất: "
+                    + "nếu bất kỳ công thức nào trong lô gặp xung đột phiên bản (409 MODERATION_CONFLICT) "
+                    + "hoặc vi phạm tự duyệt (403 SELF_MODERATION_FORBIDDEN), toàn bộ lô sẽ được hoàn tác.")
     @PostMapping("/bulk")
     public BulkModerationResultDto bulkModerate(@Valid @RequestBody BulkModerationRequest request) {
         return moderationService.bulkModerate(currentAccount.id(), request);
