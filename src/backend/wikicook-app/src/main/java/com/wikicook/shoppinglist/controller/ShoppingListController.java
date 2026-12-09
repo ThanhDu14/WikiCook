@@ -5,6 +5,7 @@ import com.wikicook.shoppinglist.dto.CreateCustomItemRequest;
 import com.wikicook.shoppinglist.dto.ImportMealPlanRequest;
 import com.wikicook.shoppinglist.dto.ImportRecipeRequest;
 import com.wikicook.shoppinglist.dto.ItemProvenanceDto;
+import com.wikicook.shoppinglist.dto.MealPlanImportPreviewDto;
 import com.wikicook.shoppinglist.dto.ShoppingListResponse;
 import com.wikicook.shoppinglist.dto.UpdateTitleRequest;
 import com.wikicook.shoppinglist.service.ShoppingListService;
@@ -19,9 +20,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -90,6 +93,12 @@ public class ShoppingListController {
     public ResponseEntity<Void> deleteShoppingListItem(@PathVariable UUID clientUuid) {
         shoppingListService.deleteItem(currentUser.id(), clientUuid);
         return ResponseEntity.noContent().build();
+    }
+
+    /** What a meal-plan import of this week would add, for the review before confirming (Q10); 422 when empty. */
+    @GetMapping({"/import/meal-plan/preview", "/active/import/meal-plan/preview"})
+    public ResponseEntity<MealPlanImportPreviewDto> previewMealPlanImport(@RequestParam LocalDate weekStart) {
+        return ResponseEntity.ok(shoppingListService.previewMealPlan(currentUser.id(), weekStart));
     }
 
     @PostMapping({"/import/meal-plan", "/active/import/meal-plan"})

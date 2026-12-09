@@ -1,6 +1,7 @@
 package com.wikicook.shoppinglist;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -194,5 +195,47 @@ class MealPlanImportIT extends AbstractPostgresIT {
                 .isEqualTo("/api/v1/media/" + storageKey);
         assertThat(list.path("recipeCovers").path(String.valueOf(boKho)).asText())
                 .isEqualTo("https://img.example/bo-kho.jpg");
+    }
+
+    @Test
+    @DisplayName("the preview lists the week's dishes with their unscaled ingredients and planned servings")
+    void previewListsDishes() throws Exception {
+        String body = mvc.perform(get(URL + "/preview").param("weekStart", WEEK.toString())
+                        .header(HeaderCurrentUser.HEADER, user))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        JsonNode preview = json.readTree(body);
+
+        assertThat(preview.path("dishes").findValuesAsText("recipeTitle"))
+                .containsExactlyInAnyOrder("Bò kho IT", "Gà xào hành IT");
+        JsonNode boKhoDish = java.util.stream.StreamSupport.stream(preview.path("dishes").spliterator(), false)
+                .filter(d -> d.path("recipeId").asLong() == boKho).findFirst().orElseThrow();
+        assertThat(boKhoDish.path("servings").decimalValue()).isEqualByComparingTo("4");
+        assertThat(boKhoDish.path("baseServings").decimalValue()).isEqualByComparingTo("2");
+        assertThat(boKhoDish.path("ingredients").get(0).path("ingredientId").asLong()).isEqualTo(onion);
+        assertThat(boKhoDish.path("ingredients").get(0).path("quantity").decimalValue()).isEqualByComparingTo("100");
+
+        mvc.perform(get(URL + "/preview").param("weekStart", "2026-11-30").header(HeaderCurrentUser.HEADER, user))
+                .andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.code").value("EMPTY_MEAL_PLAN"));
+    }
+
+    @Test
+    @DisplayName("an ingredient deselected in the preview and a serving override reach the import")
+    void exclusionsAndOverridesFromPreview() throws Exception {
+        long gaXaoItem = jdbc.queryForObject(
+                "SELECT id FROM meal_plan_items WHERE meal_plan_id = ? AND recipe_id = ?", Long.class, planId, gaXao);
+        String body = mvc.perform(post(URL).header(HeaderCurrentUser.HEADER, user)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"weekStart":"%s","mode":"MERGE","excludedIngredientIds":[%d],
+                                 "servingOverrides":[{"mealPlanItemId":%d,"targetServings":4}]}
+                                """.formatted(WEEK, chicken, gaXaoItem)))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        JsonNode list = json.readTree(body);
+
+        assertThat(items(list)).noneMatch(i -> i.path("ingredientId").asLong() == chicken);
+        assertThat(item(list, onion).path("displayQuantity").decimalValue()).isEqualByComparingTo("400"); // 200 + 200
     }
 }

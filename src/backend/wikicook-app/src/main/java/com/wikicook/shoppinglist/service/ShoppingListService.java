@@ -259,6 +259,26 @@ public class ShoppingListService {
         return toShoppingListResponse(saved);
     }
 
+    /**
+     * The dishes and ingredients {@link #importMealPlan} would use for this week, unscaled, for the pre-import review
+     * (Q10). Same handoff as the import, so the preview never shows a dish or ingredient the import leaves out.
+     */
+    @Transactional(readOnly = true)
+    public MealPlanImportPreviewDto previewMealPlan(Long userId, LocalDate weekStart) {
+        MealPlanHandoffPort.MealPlanHandoffDto plan = mealPlanHandoffPort.getMealPlanForShoppingList(userId, weekStart)
+                .filter(p -> !p.items().isEmpty())
+                .orElseThrow(() -> new EmptyMealPlanException("Thực đơn tuần này chưa có món nào để đi chợ."));
+        List<MealPlanImportPreviewDto.Dish> dishes = plan.items().stream()
+                .map(dish -> new MealPlanImportPreviewDto.Dish(dish.mealPlanItemId(), dish.recipeId(),
+                        dish.recipeTitle(), dish.recipeBaseServings(), dish.effectiveServings(),
+                        dish.rawIngredients().stream()
+                                .map(i -> new MealPlanImportPreviewDto.Ingredient(i.ingredientId(),
+                                        i.ingredientName(), i.rawQuantity(), i.unitName()))
+                                .toList()))
+                .toList();
+        return new MealPlanImportPreviewDto(plan.weekStart(), plan.skippedUnavailable(), dishes);
+    }
+
     public ShoppingListResponse importRecipeIngredients(Long userId, ImportRecipeRequest request) {
         return importRecipeIngredients(userId, request, null);
     }
