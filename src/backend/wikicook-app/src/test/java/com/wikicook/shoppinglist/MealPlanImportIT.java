@@ -15,6 +15,7 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -64,8 +65,16 @@ class MealPlanImportIT extends AbstractPostgresIT {
     }
 
     private JsonNode importWeek(String mode, LocalDate week, int expectedStatus) throws Exception {
-        String body = mvc.perform(post(URL)
-                        .header(HeaderCurrentUser.HEADER, user)
+        return importWeek(mode, week, expectedStatus, null);
+    }
+
+    private JsonNode importWeek(String mode, LocalDate week, int expectedStatus, String idempotencyKey)
+            throws Exception {
+        var request = post(URL).header(HeaderCurrentUser.HEADER, user);
+        if (idempotencyKey != null) {
+            request = request.header("Idempotency-Key", idempotencyKey);
+        }
+        String body = mvc.perform(request
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"weekStart\":\"%s\",\"mode\":\"%s\"}".formatted(week, mode)))
                 .andExpect(status().is(expectedStatus))
@@ -139,5 +148,51 @@ class MealPlanImportIT extends AbstractPostgresIT {
         mvc.perform(post(URL).header(HeaderCurrentUser.HEADER, user).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"weekStart\":\"2026-11-23\"}"))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    @DisplayName("a replay with the same Idempotency-Key imports nothing; a new key is a deliberate second import")
+    void sameKeyReplayIsDeduplicated() throws Exception {
+        String key = UUID.randomUUID().toString();
+        JsonNode first = importWeek("MERGE", WEEK, 200, key);
+        assertThat(item(first, onion).path("displayQuantity").decimalValue()).isEqualByComparingTo("300");
+
+        JsonNode replay = importWeek("MERGE", WEEK, 200, key);
+        assertThat(item(replay, onion).path("displayQuantity").decimalValue()).isEqualByComparingTo("300");
+        assertThat(replay.path("id").asLong()).isEqualTo(first.path("id").asLong());
+
+        JsonNode second = importWeek("MERGE", WEEK, 200, UUID.randomUUID().toString());
+        assertThat(item(second, onion).path("displayQuantity").decimalValue()).isEqualByComparingTo("600");
+    }
+
+    @Test
+    @DisplayName("ARCHIVE_AND_NEW retried with the same key archives once and answers with the new list")
+    void archiveReplayArchivesOnce() throws Exception {
+        importWeek("MERGE", WEEK, 200);
+        String key = UUID.randomUUID().toString();
+        JsonNode fresh = importWeek("ARCHIVE_AND_NEW", WEEK, 200, key);
+        JsonNode replay = importWeek("ARCHIVE_AND_NEW", WEEK, 200, key);
+
+        assertThat(replay.path("id").asLong()).isEqualTo(fresh.path("id").asLong());
+        assertThat(item(replay, onion).path("displayQuantity").decimalValue()).isEqualByComparingTo("300");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM shopping_lists WHERE user_id = ? AND status = 'ARCHIVED'",
+                Long.class, user)).isEqualTo(1L);
+    }
+
+    @Test
+    @DisplayName("a cover uploaded in the 060 editor is answered as its served /api/v1/media/ path, not a bare key")
+    void uploadedCoverIsServedPath() throws Exception {
+        String storageKey = "r_12345678-1234-1234-1234-123456789012.webp";
+        jdbc.update("""
+                INSERT INTO recipe_media (recipe_id, role, storage_key, content_type, size_bytes)
+                VALUES (?, 'COVER', ?, 'image/webp', 10)
+                """, gaXao, storageKey);
+
+        JsonNode list = importWeek("MERGE", WEEK, 200);
+
+        assertThat(list.path("recipeCovers").path(String.valueOf(gaXao)).asText())
+                .isEqualTo("/api/v1/media/" + storageKey);
+        assertThat(list.path("recipeCovers").path(String.valueOf(boKho)).asText())
+                .isEqualTo("https://img.example/bo-kho.jpg");
     }
 }

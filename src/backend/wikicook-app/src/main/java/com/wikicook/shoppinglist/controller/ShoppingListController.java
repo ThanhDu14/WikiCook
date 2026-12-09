@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
@@ -93,14 +94,18 @@ public class ShoppingListController {
 
     @PostMapping({"/import/meal-plan", "/active/import/meal-plan"})
     public ResponseEntity<ShoppingListResponse> importMealPlanIngredients(
-            @Valid @RequestBody ImportMealPlanRequest request) {
-        return ResponseEntity.ok(shoppingListService.importMealPlan(currentUser.id(), request));
+            @Valid @RequestBody ImportMealPlanRequest request,
+            @RequestHeader(name = "Idempotency-Key", required = false) UUID idempotencyKey) {
+        return ResponseEntity.ok(shoppingListService.importMealPlan(currentUser.id(), request, idempotencyKey));
     }
 
+    /** The optional {@code Idempotency-Key} (a UUID) makes a repeated request a no-op that returns the same list. */
     @PostMapping({"/import/recipe", "/active/import/recipe"})
     public ResponseEntity<ShoppingListResponse> importRecipeIngredients(
-            @Valid @RequestBody ImportRecipeRequest request) {
-        ShoppingListResponse response = shoppingListService.importRecipeIngredients(currentUser.id(), request);
+            @Valid @RequestBody ImportRecipeRequest request,
+            @RequestHeader(name = "Idempotency-Key", required = false) UUID idempotencyKey) {
+        ShoppingListResponse response = shoppingListService.importRecipeIngredients(currentUser.id(), request,
+                idempotencyKey);
         return ResponseEntity.ok(response);
     }
 

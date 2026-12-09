@@ -11,6 +11,8 @@ import com.wikicook.shoppinglist.domain.Unit;
 import com.wikicook.shoppinglist.dto.*;
 import com.wikicook.shoppinglist.port.RecipeCoverPort;
 import com.wikicook.shoppinglist.port.RecipeDetailPort;
+import com.wikicook.shoppinglist.repository.ImportKeyRepository;
+import com.wikicook.shoppinglist.repository.ImportKeyRepository.Operation;
 import com.wikicook.shoppinglist.repository.ShoppingListItemRepository;
 import com.wikicook.shoppinglist.repository.ShoppingListRepository;
 import com.wikicook.shoppinglist.repository.UnitRepository;
@@ -58,6 +60,7 @@ public class ShoppingListService {
     private final UnitRepository unitRepository;
     private final MealPlanHandoffPort mealPlanHandoffPort;
     private final RecipeCoverPort recipeCoverPort;
+    private final ImportKeyRepository importKeys;
 
     @Autowired
     public ShoppingListService(ShoppingListRepository shoppingListRepository,
@@ -67,7 +70,8 @@ public class ShoppingListService {
                                IngredientAggregationService ingredientAggregationService,
                                UnitRepository unitRepository,
                                MealPlanHandoffPort mealPlanHandoffPort,
-                               RecipeCoverPort recipeCoverPort) {
+                               RecipeCoverPort recipeCoverPort,
+                               ImportKeyRepository importKeys) {
         this.shoppingListRepository = shoppingListRepository;
         this.shoppingListItemRepository = shoppingListItemRepository;
         this.userAislePreferenceRepository = userAislePreferenceRepository;
@@ -76,6 +80,7 @@ public class ShoppingListService {
         this.unitRepository = unitRepository;
         this.mealPlanHandoffPort = mealPlanHandoffPort;
         this.recipeCoverPort = recipeCoverPort;
+        this.importKeys = importKeys;
     }
 
     public ShoppingListResponse getActiveShoppingList(Long userId) {
@@ -207,6 +212,19 @@ public class ShoppingListService {
      * provenance row with its {@code mealPlanItemId}. One transaction: a capacity overflow leaves the list unchanged.
      */
     public ShoppingListResponse importMealPlan(Long userId, ImportMealPlanRequest request) {
+        return importMealPlan(userId, request, null);
+    }
+
+    /**
+     * As {@link #importMealPlan(Long, ImportMealPlanRequest)}, deduplicated by {@code idempotencyKey} when there is
+     * one: a replay of a key this user already used for a meal-plan import imports nothing and answers with the list
+     * the first request filled (contracts/openapi.yaml, integration.md 3.2).
+     */
+    public ShoppingListResponse importMealPlan(Long userId, ImportMealPlanRequest request, UUID idempotencyKey) {
+        Optional<ShoppingListResponse> replay = replay(userId, Operation.MEAL_PLAN, idempotencyKey);
+        if (replay.isPresent()) {
+            return replay.get();
+        }
         MealPlanHandoffPort.MealPlanHandoffDto plan = mealPlanHandoffPort
                 .getMealPlanForShoppingList(userId, request.weekStart())
                 .filter(p -> !p.items().isEmpty())
@@ -237,10 +255,20 @@ public class ShoppingListService {
         }
 
         ShoppingList saved = shoppingListRepository.save(activeList);
+        completeKey(userId, Operation.MEAL_PLAN, idempotencyKey, saved);
         return toShoppingListResponse(saved);
     }
 
     public ShoppingListResponse importRecipeIngredients(Long userId, ImportRecipeRequest request) {
+        return importRecipeIngredients(userId, request, null);
+    }
+
+    /** As {@link #importRecipeIngredients(Long, ImportRecipeRequest)}, deduplicated by {@code idempotencyKey} (3.1). */
+    public ShoppingListResponse importRecipeIngredients(Long userId, ImportRecipeRequest request, UUID idempotencyKey) {
+        Optional<ShoppingListResponse> replay = replay(userId, Operation.RECIPE, idempotencyKey);
+        if (replay.isPresent()) {
+            return replay.get();
+        }
         ShoppingList activeList = shoppingListRepository.findByUserIdAndStatus(userId, ShoppingListStatus.ACTIVE)
                 .orElseGet(() -> createDefaultActiveList(userId));
 
@@ -262,7 +290,29 @@ public class ShoppingListService {
         );
 
         ShoppingList saved = shoppingListRepository.save(activeList);
+        completeKey(userId, Operation.RECIPE, idempotencyKey, saved);
         return toShoppingListResponse(saved);
+    }
+
+    /**
+     * Claims the key in the import's transaction. Empty when there is no key or this request is its first use (then
+     * the caller imports); otherwise the list the first request filled, so the replay changes nothing.
+     */
+    private Optional<ShoppingListResponse> replay(Long userId, Operation operation, UUID key) {
+        if (key == null || importKeys.claim(userId, operation, key)) {
+            return Optional.empty();
+        }
+        ShoppingList list = importKeys.findListId(userId, operation, key)
+                .flatMap(id -> shoppingListRepository.findByIdAndUserId(id, userId))
+                .or(() -> shoppingListRepository.findByUserIdAndStatus(userId, ShoppingListStatus.ACTIVE))
+                .orElseGet(() -> createDefaultActiveList(userId));
+        return Optional.of(toShoppingListResponse(list));
+    }
+
+    private void completeKey(Long userId, Operation operation, UUID key, ShoppingList saved) {
+        if (key != null) {
+            importKeys.complete(userId, operation, key, saved.getId());
+        }
     }
 
     @Transactional(readOnly = true)

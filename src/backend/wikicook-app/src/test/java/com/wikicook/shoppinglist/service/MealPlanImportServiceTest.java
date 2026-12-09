@@ -59,7 +59,7 @@ class MealPlanImportServiceTest {
     @BeforeEach
     void setUp() {
         IngredientAggregationService aggregation = new IngredientAggregationService(new UnitConversionService(), units);
-        service = new ShoppingListService(lists, items, aislePreferences, recipes, aggregation, units, mealPlans, ids -> Map.of(1L, "https://img/bo-kho.jpg"));
+        service = new ShoppingListService(lists, items, aislePreferences, recipes, aggregation, units, mealPlans, ids -> Map.of(1L, "https://img/bo-kho.jpg"), null);
         active = new ShoppingList(USER, "Danh sách mua sắm");
         when(lists.findByUserIdAndStatus(USER, ShoppingListStatus.ACTIVE)).thenReturn(Optional.of(active));
         when(lists.save(any(ShoppingList.class))).thenAnswer(inv -> inv.getArgument(0));
