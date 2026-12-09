@@ -23,7 +23,7 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 17 | 2026-11-28 – 2026-11-29 | Thiết lập hồ sơ Spec Kit hoàn chỉnh cho Feature `100-admin-moderation`, đối soát hợp đồng liên module và bảo toàn bất biến `010 NFR-009` (`AuditLogIT`) | `specs/100-admin-moderation/`, `src/specs/100-admin-moderation/` |
 | 18 | 2026-11-29 | Hiện thực TDD Full-stack Feature `100-admin-moderation` (`V503`, Backend `US1`–`US6` + `AD11`, Frontend `AD01`–`AD11`), gỡ lỗi CI/Vitest/ESLint React Compiler và cập nhật kiến trúc C4 | `src/backend/`, `src/frontend/src/features/admin/`, `docs/analysis-and-design/architecture.md` |
 | 19 | 2026-12-08 | Sửa lỗi prefix URL ảnh quản trị (`SCRUM-129` / F04 / I-01), xử lý review kỹ thuật PR #123 (`SCRUM-95`), làm rõ mô tả bulk all-or-nothing, ghi nhận quyết định kiến trúc & đồng bộ Spec Kit `100` | `com.wikicook.{admin,review}`, `src/frontend/src/features/admin/`, `specs/100-admin-moderation/` |
-| 20 | 2026-12-08 | Soạn bộ PA5 Manual Test Cases `UC-050-01` (Section 6, 14 ca `TC-UC-050-01-01`–`14`), kiểm toán 6 sai lệch spec-vs-code (`G-050-01`–`G-050-06`) và rà soát toàn bộ 23 file test Vitest của Feature `050-cooking-mode` (`SCRUM-106`) | `docs/test/test-cases.md` (Section 6), `docs/ai_log/ai_log_chung.md` |
+| 20 | 2026-12-08 – 2026-12-09 | Soạn bộ PA5 Manual Test Cases `UC-050-01` (`TC-UC-050-01-01`–`15`), rà soát `24` file test Vitest (gồm `recipeReader.test.ts` từ PR `#150`) và xử lý 3 yêu cầu review PR `#159` của `@LqHung06` (`SCRUM-106`) | `docs/test/test-cases.md` (Section 6), `docs/ai_log/ai_log_chung.md` |
 
 ---
 
@@ -1105,23 +1105,23 @@ Prompt 4 (PR #123 Review #1 & #4 — Ghi nhận quyết định trong research.m
 
 ---
 
-## Mục 20: Thiết kế PA5 Manual Test Cases `UC-050-01` và rà soát 23 file test Vitest Feature `050-cooking-mode` (`SCRUM-106`)
+## Mục 20: Thiết kế PA5 Manual Test Cases `UC-050-01`, rà soát 24 file test Vitest Feature `050-cooking-mode` và xử lý review PR `#159` (`SCRUM-106`)
 
 ### 20.1. Thông tin phiên làm việc (Session Metadata)
 
 | Trường | Nội dung |
 |---|---|
-| **Mục** | **Mục 20** \| **Ngày thực hiện:** 2026-12-08 |
+| **Mục** | **Mục 20** \| **Ngày thực hiện:** 2026-12-08 – 2026-12-09 |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
-| **Nhiệm vụ / Scope** | `SCRUM-106` — PA5 Manual Test Cases & Existing Spec Kit Test Review cho `UC-050-01` (Launch Full-Screen Cooking Mode & hệ sinh thái `050-cooking-mode`) |
-| **Tài liệu & Mã nguồn liên quan** | `docs/test/test-cases.md` (Metadata Matrix & Section 6: §6.1–§6.5), `docs/requirements/use-case-specification.md` (`UC-050-01`–`UC-050-05`, `UC-070-06`), `specs/050-cooking-mode/{spec.md,quickstart.md,tasks.md}`, `src/frontend/src/app/routes.tsx`, `src/frontend/src/features/cooking-mode/` (toàn bộ component/hook/adapter và 23 file `*.test.*` trong `__tests__/`) |
+| **Nhiệm vụ / Scope** | `SCRUM-106` — PA5 Manual Test Cases & Existing Spec Kit Test Review cho `UC-050-01` (Launch Full-Screen Cooking Mode & hệ sinh thái `050-cooking-mode`, kèm vòng xử lý review PR `#159` sau `PR #150`) |
+| **Tài liệu & Mã nguồn liên quan** | `docs/test/test-cases.md` (Metadata Matrix & Section 6: §6.1–§6.5), `docs/requirements/use-case-specification.md` (`UC-050-01`–`UC-050-05`, `UC-070-06`), `specs/050-cooking-mode/{spec.md,quickstart.md,tasks.md}`, `src/frontend/src/app/routes.tsx`, `src/frontend/src/features/reviews/RecipeReviewsPage.tsx`, `src/frontend/src/features/cooking-mode/` (`adapters/recipeReader.ts`, `adapters/recipeSnapshotMapper.ts`, `pages/CookingPage.tsx`, `i18n/vi.ts`, và toàn bộ `24` file `*.test.*` trong `__tests__/`) |
 | **Công cụ AI & Model** | Google Antigravity |
-| **Mục đích làm việc** | Thiết kế trọn vẹn Section 6 (100% tiếng Anh, gắn 3-Tier Metadata dưới mọi heading, giữ nguyên Section 1–5 và trạng thái `Not Run`) gồm 14 ca kiểm thử thủ công `TC-UC-050-01-01`–`14`, bảng 6 sai lệch thực tế spec-vs-code (`G-050-01`–`G-050-06`) đối chiếu trực tiếp mã nguồn trên `main @ 16082159`, và bảng §6.4 đánh giá đầy đủ 23 file test Vitest hiện có sau khi đọc trực tiếp toàn bộ nội dung từng file. |
+| **Mục đích làm việc** | Thiết kế trọn vẹn Section 6 (100% tiếng Anh, gắn 3-Tier Metadata dưới mọi heading, giữ nguyên Section 1–5 và trạng thái `Not Run`) gồm 15 ca kiểm thử thủ công `TC-UC-050-01-01`–`15`, bảng 7 sai lệch spec-vs-code (`G-050-01`–`G-050-07`) đối chiếu trực tiếp mã nguồn `origin/main @ 6146583` (sau `PR #150`), bảng §6.4 đánh giá đầy đủ `24` file test Vitest (bổ sung `recipeReader.test.ts`), chuyển kỳ vọng Case 01/08/10 sang chuẩn Pass/Fail theo spec, tách nhánh `INVALID_DATA` (`UC-050-01 AF 1.4`) thành `TC-UC-050-01-15` và ghi rõ phạm vi đo `NFR-003`/`SC-003`. |
 | **Nhánh Git** | `docs/SCRUM-106-cooking-mode-tests` |
-| **Minh chứng (Evidence)** | `docs/test/test-cases.md` (Section 6: §6.1–§6.5, 14 ca kiểm thử thủ công ở trạng thái `Not Run`, 6 gap `G-050-01`–`G-050-06`, 23/23 file test Vitest có liên kết tương đối hợp lệ trong §6.4); kiểm toán tĩnh bằng PowerShell xác nhận 6/6 heading của Section 6 có 3-Tier Metadata chuẩn, `0` dòng xóa trên Section 1–5. |
+| **Minh chứng (Evidence)** | `docs/test/test-cases.md` (Section 6: §6.1–§6.5, `15` ca kiểm thử thủ công ở trạng thái `Not Run`, `7` gap `G-050-01`–`G-050-07`, `24/24` file test Vitest có liên kết tương đối hợp lệ trong §6.4); kiểm toán tĩnh bằng PowerShell xác nhận `6/6` heading của Section 6 có 3-Tier Metadata chuẩn, `0` dòng thay đổi trên Section 1–5. |
 
 #### Dòng tóm tắt theo mẫu AI Usage Notes
-**Google Antigravity**, truy cập ngày 08/12/2026; prompt: đọc trực tiếp SSoT (`use-case-specification.md`, `specs/050-cooking-mode/`, `routes.tsx`, toàn bộ mã nguồn `features/cooking-mode/` và cả 23 file `*.test.*` trong `features/cooking-mode/__tests__/`) rồi bổ sung Section 6 (`§6.1`–`§6.5`) vào `docs/test/test-cases.md` bằng 100% tiếng Anh, gắn 3-Tier Metadata cho reviewer `@LqHung06`, không sửa Section 1–5 và không bịa kết quả thực thi; AI hỗ trợ tổng hợp 14 ca kiểm thử `TC-UC-050-01-01`–`14`, bảng đối chiếu 6 sai lệch spec-vs-code (`G-050-01`–`G-050-06`) và bảng đánh giá §6.4 bao phủ 23/23 bộ test Vitest; sinh viên áp đặt quy tắc đọc trực tiếp từng file test trước khi kết luận, xác minh từng số dòng/biểu tượng/fixture thật (`MockRecipeReader`, `TimerDrawer`, `CookingView`, `CookingRuntimeProvider`, `CookingPage`) và chạy kiểm toán tự động xác nhận đủ 23 link, 6/6 attribution và 14/14 dòng `Not Run`.
+**Google Antigravity**, truy cập ngày 08/12/2026 và 09/12/2026; prompt: đọc trực tiếp SSoT (`use-case-specification.md`, `specs/050-cooking-mode/`, `routes.tsx`, `RecipeReviewsPage.tsx`, `recipeReader.ts`, `recipeReader.test.ts`, `CookingPage.tsx`, `i18n/vi.ts` và cả `24` file `*.test.*` trong `features/cooking-mode/__tests__/`) rồi cập nhật Section 6 (`§6.1`–`§6.5`) trong `docs/test/test-cases.md` bằng 100% tiếng Anh cho reviewer `@LqHung06`, không sửa Section 1–5 và không bịa kết quả thực thi; AI hỗ trợ tổng hợp `15` ca kiểm thử `TC-UC-050-01-01`–`15` dùng fixture API tái lặp (`<RECIPE_A_ID>`, `<RECIPE_B_ID>`, `<INVALID_DATA_ID>`) + controlled component harness cho `ingredientRowIds`, chuẩn hóa kỳ vọng Pass/Fail ở Case 01/08/10, tách `AF 1.4` (`INVALID_DATA` / `G-050-07`) sang Case 15, bổ sung đánh giá `recipeReader.test.ts` (suite thứ 24) và ghi chú phạm vi đo `NFR-003`/`SC-003`; sinh viên đọc trực tiếp từng file nguồn/test sau `PR #150`, xác minh số dòng thực tế (`CookingPage.tsx:37–39`, `RecipeReviewsPage.tsx:28–30`) và chạy kiểm toán tự động xác nhận đủ `24/24` link, `6/6` attribution và `15/15` dòng `Not Run`.
 
 ---
 
@@ -1133,18 +1133,21 @@ Prompt 1 (Phần 3A — Thiết kế Section 6: §6.1, §6.2, §6.3 và §6.5 tr
 
 Prompt 2 (Phần 3B — Đọc trực tiếp 23/23 file test Vitest & Chèn §6.4 + Cập nhật AI Log):
 "Đứng trên nhánh docs/SCRUM-106-cooking-mode-tests. Nguyên tắc cứng: PHẢI đọc trực tiếp toàn bộ 23 file test trong src/frontend/src/features/cooking-mode/ trước khi viết bảng đánh giá, không tóm tắt theo tên file mà không đọc nội dung. Đọc lại §5.4 của docs/test/test-cases.md để giữ đúng cấu trúc bảng (Suite and source | What the existing tests check | PA5 disposition | Expected check and remaining evidence). Chèn §6.4 giữa §6.3 và §6.5 bao phủ đủ 23 file test kèm đường dẫn tương đối, gắn nhãn Reviewed/Refined/Added nối về TC-UC-050-01-XX và nêu rõ bằng chứng thủ công còn thiếu trên trình duyệt/thiết bị thật. Bổ sung phiên SCRUM-106 (2026-12-08, đủ 7 mục) vào docs/ai_log/ai_log_chung.md và xuất PR title + PR description gửi @LqHung06."
+
+Prompt 3 (2026-12-09 — Xử lý 3 yêu cầu review PR #159 của @LqHung06 sau PR #150):
+"Đứng trên nhánh docs/SCRUM-106-cooking-mode-tests sau khi đã merge origin/main chứa PR #150. Đọc trực tiếp recipeReader.ts, recipeReader.test.ts (suite thứ 24), recipeSnapshotMapper.ts, CookingPage.tsx, i18n/vi.ts, spec.md, quickstart.md và UC-050-01 AF 1.4 / UC-050-04 AF 4.5. Cập nhật Section 6 trong docs/test/test-cases.md: (1) giữ main @ 16082159 làm mốc lịch sử và thay các fixture tĩnh đã xóa bằng quy trình synthetic API fixtures cho ApiRecipeReader (<RECIPE_A_ID>, <RECIPE_B_ID>, <UNPUBLISHED_ID>, <INVALID_DATA_ID>) + controlled component harness cho ingredientRowIds (Case 06), cập nhật G-050-01 và nâng §6.4 lên 24 suites với recipeReader.test.ts; (2) chuyển kỳ vọng các gap ở Case 01, 08, 10 sang chuẩn Pass/Fail theo spec (nêu rõ điều kiện Fail cho G-050-03/04/05); (3) tách UC-050-01 AF 1.4 (INVALID_DATA) khỏi Case 13 sang Case 15 mới (TC-UC-050-01-15) và thêm G-050-07 + dòng thứ 15 Not Run ở §6.5; thêm ghi chú phạm vi đo NFR-003 và SC-003 còn pending measurement. Cập nhật Mục 20 trong docs/ai_log/ai_log_chung.md và commit 1 atomic commit."
 ```
 
 ---
 
 ### 20.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
 - Hàng Section 6 trong bảng `DOCUMENT METADATA & RESPONSIBILITY MATRIX` và toàn bộ Section 6 (`§6.1`–`§6.5`) trong `docs/test/test-cases.md`:
-  - `§6.1`: Baseline `main @ 16082159`, ghi chú phụ thuộc `PR #150` cho dữ liệu thật `060`/`070`, và danh sách snapshot mẫu thực tế (`101`, `6`, `999999`).
-  - `§6.2`: 14 kịch bản kiểm thử thủ công (`TC-UC-050-01-01` đến `TC-UC-050-01-14`) phủ trọn luồng chính, biến thể và trường hợp biên của `UC-050-01`–`UC-050-05` và bàn giao `UC-070-06`.
-  - `§6.3`: Bảng 6 sai lệch thực tế giữa đặc tả và mã nguồn (`G-050-01`–`G-050-06`) kèm số dòng cụ thể trên `routes.tsx`, `CookingPage.tsx`, `CookingView.tsx`, `TimerDrawer.tsx`, `speechAdapter.ts` và `CookingRuntimeProvider.tsx`.
-  - `§6.4`: Bảng rà soát toàn bộ 23/23 file test Vitest trong `src/frontend/src/features/cooking-mode/__tests__/` (kèm 1 hàng khoảng trống tích hợp `CookingPage.tsx`/`060`/`070`) và ghi chú đối chiếu artifact Spec Kit (`specs/050-cooking-mode/` vs `src/specs/050-cooking-mode/`, `54/54` task cô lập frontend).
-  - `§6.5`: Bảng `Execution Log` 10 cột chuẩn PA5 với 14 dòng `Not Run` chờ thực thi trên build RC.
-- Mục 20 trong `docs/ai_log/ai_log_chung.md`.
+  - `§6.1`: Mốc lịch sử `main @ 16082159` và mốc hiện hành `origin/main @ 6146583` (sau `PR #150` `6759a40`), quy trình tạo synthetic API fixtures lặp lại được cho `ApiRecipeReader` (`<RECIPE_A_ID>`, `<RECIPE_B_ID>`, `<UNPUBLISHED_ID>`, `<INVALID_DATA_ID>`) và tách controlled component harness cho per-step `ingredientRowIds`.
+  - `§6.2`: `15` kịch bản kiểm thử thủ công (`TC-UC-050-01-01` đến `TC-UC-050-01-15`) với kỳ vọng Pass/Fail chuẩn theo spec ở Case 01/08/10, tách `AF 1.4` (`INVALID_DATA`) sang Case 15 và bổ sung `Measurement Scope Note` cho `NFR-003` & `SC-003`.
+  - `§6.3`: Bảng `7` sai lệch spec-vs-code (`G-050-01`–`G-050-07`) cập nhật trạng thái sau `PR #150` (`ApiRecipeReader` + `RecipeReviewsPage.tsx` link tạm + `CookingPage.tsx:37–39` gộp `INVALID_DATA` vào thông báo chung).
+  - `§6.4`: Bảng rà soát toàn bộ `24/24` file test Vitest trong `src/frontend/src/features/cooking-mode/__tests__/` (bổ sung dòng `recipeReader.test.ts` từ `PR #150`, kèm 1 hàng khoảng trống kiểm thử trang `CookingPage.tsx`/tích hợp `060`–`070`) và ghi chú đối chiếu Spec Kit.
+  - `§6.5`: Bảng `Execution Log` 10 cột chuẩn PA5 với `15` dòng `Not Run` chờ thực thi.
+- Bản cập nhật `Mục 20` trong `docs/ai_log/ai_log_chung.md`.
 
 ---
 
@@ -1152,11 +1155,11 @@ Prompt 2 (Phần 3B — Đọc trực tiếp 23/23 file test Vitest & Chèn §6.
 
 | Hạng mục kiểm soát | Quyết định của sinh viên | Phân tích lý do kỹ thuật & Xác minh thực tế |
 |---|---|---|
-| **Chống suy đoán trên 23 file test Vitest** | **Bắt buộc** đọc trực tiếp từng dòng cả 23 file `*.test.*` trước khi tổng hợp §6.4 | Ngăn lỗi tóm tắt sai theo tên file; phát hiện chính xác rằng `TimerControls.test.tsx` và `TimerDrawer.test.tsx` đang khóa cứng chuỗi `Quá giờ MM:SS` (xác nhận `G-050-04` so với đặc tả `Đã quá hạn X phút`), còn `BackgroundTimerWidget.test.tsx` mock callback nên không phát hiện lỗi reload `window.location.assign` (`G-050-06`). |
-| **Xác minh 6 sai lệch spec-vs-code (`G-050-01`–`G-050-06`)** | **Đối chiếu từng số dòng** trên `main @ 16082159` | Xác nhận thực tế `/recipes/:id` chưa có nút **Bắt đầu nấu** và `CookingPage.tsx` đọc `MockRecipeReader` (`G-050-01`), hoàn tất điều hướng sang `/shopping-list` thay vì `070` (`G-050-02`), fullscreen/audio unlock kích hoạt thủ công (`G-050-03`), `COOKING_VI.micPermissionDenied` chưa được dùng trong `CookingView.tsx` (`G-050-05`). |
-| **Bảo toàn tính toàn vẹn tài liệu & không bịa kết quả** | **Cấm** sửa Section 1–5; **Bắt buộc** giữ 14/14 dòng §6.5 ở trạng thái `Not Run` | Bảo vệ phần PA2/PA5 của các thành viên khác (`§1`–`§5`) với `0` dòng bị chỉnh sửa và giữ minh bạch tuyệt đối vì bộ kiểm thử thủ công chưa chạy trên trình duyệt/thiết bị thật. |
-| **Tuân thủ 100% tiếng Anh & 3-Tier Metadata PA5** | **Kiểm toán tĩnh** bằng script PowerShell | Xác nhận 6/6 heading của Section 6 mang đúng dòng `*Performed by: Trần Nguyễn Công Chung (itzchugnn) \| Reviewed by: Lê Quốc Hưng (LqHung06), pending \| Edited by: Trần Nguyễn Công Chung (itzchugnn)*`, đủ 23/23 đường dẫn file test hợp lệ và working tree sạch chỉ chứa 2 file mục tiêu. |
+| **Chống suy đoán trên 24 file test Vitest (gồm `recipeReader.test.ts`)** | **Bắt buộc** đọc trực tiếp từng dòng cả 24 file `*.test.*` trước khi tổng hợp §6.4 | Phát hiện chính xác `recipeReader.test.ts` xác minh `ApiRecipeReader`, `amountLabel`, `UNAVAILABLE`/`INVALID_DATA`/`NETWORK_ERROR`; `TimerControls.test.tsx` và `TimerDrawer.test.tsx` khóa cứng chuỗi `Quá giờ MM:SS` (`G-050-04`), còn `BackgroundTimerWidget.test.tsx` mock callback nên che khuất lỗi reload `window.location.assign` (`G-050-06`). |
+| **Xác minh mã nguồn thực tế sau `PR #150` (`G-050-01`–`G-050-07`)** | **Đối chiếu từng số dòng** trên `origin/main @ 6146583` | Xác nhận `PR #150` đã nối `CookingPage` sang `ApiRecipeReader` và thêm link tạm **Bắt đầu nấu** ở `RecipeReviewsPage.tsx:28–30` (nhưng chưa thay bằng trang chi tiết `060` đầy đủ và `RecipeDetailWire` chưa có `ingredientRowIds`), đồng thời phát hiện `CookingPage.tsx:37–39` đang gộp `INVALID_DATA` (`AF 1.4`) chung nhánh `else` với `NETWORK_ERROR` (`G-050-07`). |
+| **Chuẩn hóa Pass/Fail & tách `INVALID_DATA` theo review `@LqHung06`** | **Siết kỳ vọng chuẩn spec** tại Case 01/08/10 và **thêm Case 15 (`AF 1.4`)** | Không dùng ngôn ngữ "note/record behavior" làm lờ lỗi trên các gap đã biết (`G-050-03`/`04`/`05`), thay bằng điều kiện **Fail** rõ ràng; tách riêng `UNAVAILABLE` (Case 13) và `INVALID_DATA` (Case 15); giữ `NFR-003` và `SC-003` ở trạng thái chờ đo theo giao thức `quickstart.md`. |
+| **Bảo toàn tính toàn vẹn tài liệu & tuân thủ PA5** | **Cấm** sửa Section 1–5; **Bắt buộc** giữ `15/15` dòng §6.5 ở trạng thái `Not Run` | Bảo vệ phần PA2/PA5 của các thành viên khác (`§1`–`§5`) với `0` dòng chỉnh sửa; kiểm toán tĩnh xác nhận `6/6` heading Section 6 có 3-Tier Metadata cho `@LqHung06`, đủ `24/24` link file test hợp lệ và không còn fixture tĩnh `101`/`6`/`realRecipesSeed.ts` làm tiền điều kiện chạy hiện tại. |
 
 #### Kết quả nghiệm thu cuối nhánh (Final Verified Outcomes)
-- **`docs/test/test-cases.md`:** Bổ sung hoàn chỉnh Section 6 (`§6.1`–`§6.5`) với 14 ca `TC-UC-050-01-01`–`14` (`Not Run`), 6 sai lệch `G-050-01`–`G-050-06`, và 23/23 file test Vitest được rà soát trực tiếp kèm link tương đối hợp lệ; `0` dòng thay đổi trong Section 1–5.
-- **`docs/ai_log/ai_log_chung.md`:** Bổ sung hàng 20 và `Mục 20` đầy đủ 7 yêu cầu bắt buộc theo quy chế AI Usage Guidelines.
+- **`docs/test/test-cases.md`:** Cập nhật hoàn chỉnh Section 6 (`§6.1`–`§6.5`) với `15` ca `TC-UC-050-01-01`–`15` (`Not Run`), `7` sai lệch `G-050-01`–`G-050-07`, và `24/24` file test Vitest được rà soát trực tiếp kèm link tương đối hợp lệ; `0` dòng thay đổi trong Section 1–5.
+- **`docs/ai_log/ai_log_chung.md`:** Cập nhật hàng 20 và `Mục 20` phản ánh đầy đủ cả phiên khởi tạo `SCRUM-106` (08/12) và vòng xử lý review PR `#159` (09/12) theo 7 yêu cầu AI Usage Guidelines.
