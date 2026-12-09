@@ -1,6 +1,7 @@
 import { Children, cloneElement, isValidElement, useEffect, useId, useState, type ChangeEvent, type ReactNode } from 'react';
 import { recipeEditorApi } from './api';
-import { difficultyNames, ingredientGroups, issueMessage, videoPreview } from './model';
+import { difficultyNames, issueMessage, videoPreview } from './model';
+import { ingredientGroups, moveIngredientGroup, moveIngredientToGroup, moveRow } from './lib/draftDocument';
 import type { Difficulty, EditorOptions, General, Ingredient, IngredientSuggestion, Issue, Option, Step } from './model';
 
 type ErrorAt = (name: string) => Issue | undefined;
@@ -167,12 +168,6 @@ function IngredientName({ row, change, issue, offline }: { row: Ingredient; chan
   );
 }
 
-function move<T>(items: T[], index: number, delta: number) {
-  const next = [...items];
-  [next[index], next[index + delta]] = [next[index + delta], next[index]];
-  return next;
-}
-
 function RowActions({ index, total, shift, remove }: { index: number; total: number; shift: (delta: number) => void; remove?: () => void }) {
   return <div className="re-row-actions">
     <button type="button" className="wk-btn wk-btn--secondary wk-btn--sm" disabled={index === 0} onClick={() => shift(-1)}>Lên</button>
@@ -196,7 +191,7 @@ export function IngredientFields({ rows, options, change, errorAt, warnings, off
             if (groupName !== group.name) change(rows.map(row => group.rows.includes(row) ? { ...row, groupName } : row));
           }} /> : <span>Không phân nhóm</span>}
         <RowActions index={index} total={groups.length}
-          shift={delta => change(move(groups, index, delta).flatMap(entry => entry.rows))} />
+          shift={delta => change(moveIngredientGroup(rows, index, delta))} />
       </div>)}
     </fieldset>}
     {rows.map((row, index) => {
@@ -209,7 +204,7 @@ export function IngredientFields({ rows, options, change, errorAt, warnings, off
           <IngredientName row={row} change={replace} issue={issue('ingredientId') ?? issue('proposedName')} offline={offline} />
           <Field label="Nhóm" issue={issue('groupName')}>
             <input className="wk-input" value={row.groupName ?? ''} maxLength={60} placeholder="Ví dụ: Nước dùng"
-              onChange={event => replace({ ...row, groupName: event.target.value })} />
+              onChange={event => change(moveIngredientToGroup(rows, index, event.target.value))} />
           </Field>
           <Field label="Lượng" issue={issue('quantityText')}>
             <input className="wk-input" value={row.quantityText ?? ''} maxLength={20} onChange={event => replace({ ...row, quantityText: event.target.value })} />
@@ -221,7 +216,7 @@ export function IngredientFields({ rows, options, change, errorAt, warnings, off
             onChange={event => replace({ ...row, optional: event.target.checked })} /> Không bắt buộc</label>
         </div>
         {warning && <p className="wk-banner wk-banner--warning">{issueMessage(warning)}</p>}
-        <RowActions index={index} total={rows.length} shift={delta => change(move(rows, index, delta))}
+        <RowActions index={index} total={rows.length} shift={delta => change(moveRow(rows, index, delta))}
           remove={() => change(rows.filter((_, position) => position !== index))} />
       </fieldset>;
     })}
@@ -267,7 +262,7 @@ export function StepFields({ rows, change, errorAt }: { rows: Step[]; change: (r
           issue={errorAt(`steps[${index}].content`)} change={content => update({ ...step, content })} />
         <StepTimer value={step.timerSeconds} change={timerSeconds => update({ ...step, timerSeconds })}
           issue={errorAt(`steps[${index}].timerSeconds`)} />
-        <RowActions index={index} total={rows.length} shift={delta => change(move(rows, index, delta))}
+        <RowActions index={index} total={rows.length} shift={delta => change(moveRow(rows, index, delta))}
           remove={() => change(rows.filter((_, position) => position !== index))} />
       </fieldset>;
     })}

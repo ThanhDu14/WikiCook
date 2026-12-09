@@ -1,3 +1,4 @@
+import { RecipeSaveButton } from '@/features/collections/components/RecipeSaveButton';
 import { RecipeCard } from '@/shared/ui/RecipeCard';
 import type { RecipeCard as RecipeCardType } from '../types';
 
@@ -13,7 +14,7 @@ export function ResultsList({ items, className = '' }: ResultsListProps) {
       data-testid="search-results-list"
     >
       {items.map((recipe) => (
-        <RecipeCard key={recipe.id} recipe={recipe} />
+        <RecipeCard key={recipe.id} recipe={recipe} actions={<RecipeSaveButton recipeId={recipe.id} />} />
       ))}
     </div>
   );

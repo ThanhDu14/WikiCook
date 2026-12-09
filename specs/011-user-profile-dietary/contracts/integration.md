@@ -78,8 +78,9 @@ public interface AuthoredRecipeCleanupPort {
 }
 
 /**
- * Cài bởi 070 (E). Cùng transaction (FR-035). Xóa hẳn cooksnap của người dùng; file xóa ở afterCommit.
- * Mặc định: không làm gì, vì bảng cooksnaps chưa có.
+ * Sẽ gỡ (quyết định 2026-12-09, PR #151 mục 5): FR-035 giờ giữ cooksnap và ẩn danh tác giả, `V501` đã đặt
+ * `cooksnaps.user_id ON DELETE SET NULL` nên không còn gì để xóa. Code hiện tại (`JdbcCooksnapCleanup`)
+ * vẫn xóa, chờ sửa ở T098a.
  */
 public interface CooksnapCleanupPort {
     void deleteAll(long userId);

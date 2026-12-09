@@ -9,7 +9,7 @@ export function RecipeReview({ draft, options, cover, issues = [], jump }: {
   draft: DraftInput; options: EditorOptions; cover?: string | null; issues?: Issue[]; jump?: (issue: Issue) => void;
 }) {
   const { general } = draft;
-  const groups = ingredientGroups(draft.ingredients).sort((a, b) => Number(Boolean(a.name)) - Number(Boolean(b.name)));
+  const groups = ingredientGroups(draft.ingredients);
   const video = draft.video?.url && videoPreview(draft.video.url.trim());
   const details = [
     ['Ẩm thực', optionName(options.cuisines, general.cuisineId)],

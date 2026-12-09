@@ -74,52 +74,8 @@ export const statusNames: Record<RecipeStatus, string> = {
   ARCHIVED: 'Đã lưu trữ',
 };
 
-export const emptyDraft = (): DraftInput => ({
-  version: 0,
-  lastWizardStep: 1,
-  general: {},
-  ingredients: [],
-  equipmentIds: [],
-  steps: [],
-  video: null,
-});
-
-export function draftInput(draft: DraftInput): DraftInput {
-  const { version, lastWizardStep, general, ingredients, equipmentIds, steps, video } = draft;
-  return {
-    version, lastWizardStep, general,
-    ingredients: ingredients.map(({ ingredientId, proposedName, groupName, quantityText, unitId, note, optional }) =>
-      ({ ingredientId, proposedName, groupName, quantityText, unitId, note, optional })),
-    equipmentIds,
-    steps: steps.map(({ content, timerSeconds }) => ({ content, timerSeconds })),
-    video: video ? { url: video.url.trim() } : video,
-  };
-}
-
-export function withRowKeys(draft: DraftInput, previous?: DraftInput): DraftInput {
-  return {
-    ...draft,
-    ingredients: draft.ingredients.map((row, index) => ({
-      ...row, clientKey: row.clientKey ?? previous?.ingredients[index]?.clientKey ?? crypto.randomUUID(),
-    })),
-    steps: draft.steps.map((step, index) => ({
-      ...step, clientKey: step.clientKey ?? previous?.steps[index]?.clientKey ?? crypto.randomUUID(),
-    })),
-  };
-}
-
-const ingredientGroupKey = (name?: string | null) => name?.trim().normalize('NFC').toLocaleLowerCase('vi') ?? '';
-
-export function ingredientGroups(rows: Ingredient[]) {
-  const groups = new Map<string, { key: string; name: string; rows: Ingredient[] }>();
-  for (const row of rows) {
-    const key = ingredientGroupKey(row.groupName);
-    const group = groups.get(key);
-    if (group) group.rows.push(row);
-    else groups.set(key, { key, name: row.groupName?.trim() ?? '', rows: [row] });
-  }
-  return [...groups.values()];
-}
+// Compatibility exports for existing editor consumers; document operations live together.
+export { emptyDraft, draftInput, withRowKeys, ingredientGroups } from './lib/draftDocument';
 
 function ingredientNameKey(name?: string | null) {
   return name?.trim().toLocaleLowerCase('vi').normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd').replace(/\s+/g, ' ');
