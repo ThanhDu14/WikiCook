@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useState } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthContext } from '@/features/auth/authContext';
 import { searchApi } from '../api/searchApi';
@@ -7,21 +7,16 @@ import { QuickFilters } from '../components/QuickFilters';
 import { RecipeRow } from '../components/RecipeRow';
 import { SearchBox } from '../components/SearchBox';
 import { strings } from '../strings.vi';
-import type { RecipeCard as RecipeCardType } from '../types';
+import type { RecipeCard as RecipeCardType, SearchResponse, TaxonomyOption } from '../types';
 
-/** Categories offered as tiles under the hero, slugs of GET /recipes/search/options. */
-const CATEGORY_TILES = [
-  { slug: 'mon-kho', name: 'Món kho', tone: 'warm' },
-  { slug: 'mon-canh', name: 'Món canh', tone: 'olive' },
-  { slug: 'mon-xao', name: 'Món xào', tone: 'saffron' },
-  { slug: 'mon-nuoc', name: 'Món nước', tone: 'cream' },
-  { slug: 'mon-chien', name: 'Món chiên', tone: 'warm' },
-  { slug: 'mon-nuong', name: 'Món nướng', tone: 'saffron' },
-  { slug: 'mon-lau', name: 'Món lẩu', tone: 'olive' },
-  { slug: 'mon-chay', name: 'Món chay', tone: 'cream' },
-] as const;
+const TONES = ['warm', 'olive', 'saffron', 'cream'] as const;
+const MAX_TILES = 8;
 
-/** Rows of everyday family dishes, so the page is not only the latest posts. */
+/**
+ * Rows of everyday family dishes, so the page is not only the latest posts. Only presentation: a row shows only while
+ * its slug is an active category of GET /recipes/search/options (020 FR-009), since an unknown slug would be dropped
+ * by the search and the row would list unrelated dishes under its title.
+ */
 const CATEGORY_ROWS = [
   { slug: 'mon-kho', title: 'Món kho đưa cơm', subtitle: 'Đậm đà, để được lâu, hợp bữa cơm nhà' },
   { slug: 'mon-canh', title: 'Canh cho bữa cơm', subtitle: 'Thanh mát, nấu nhanh trong 30 phút' },
@@ -29,13 +24,49 @@ const CATEGORY_ROWS = [
 ] as const;
 
 const loadNewest = () => searchApi.searchRecipes({ sort: 'NEWEST' });
-const rowLoaders = Object.fromEntries(
-  CATEGORY_ROWS.map((row) => [row.slug, () => searchApi.searchRecipes({ category: [row.slug] })]),
-);
+
+/**
+ * One search per category for the whole page: its tile and its row share it. A failure is forgotten, so a retry of
+ * the row searches again.
+ */
+function categorySearches() {
+  const cache = new Map<string, Promise<SearchResponse>>();
+  return (slug: string) => {
+    let search = cache.get(slug);
+    if (!search) {
+      search = searchApi.searchRecipes({ category: [slug] });
+      search.catch(() => cache.delete(slug));
+      cache.set(slug, search);
+    }
+    return search;
+  };
+}
 
 export function HomePage() {
   const navigate = useNavigate();
   const displayName = useContext(AuthContext)?.account?.displayName;
+
+  // The admin-managed categories (020 FR-009); null while loading, [] when they cannot be loaded.
+  const [categories, setCategories] = useState<TaxonomyOption[] | null>(null);
+  useEffect(() => {
+    let active = true;
+    searchApi.getSearchOptions().then(
+      (options) => active && setCategories(options.categories),
+      () => active && setCategories([]),
+    );
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const [loadCategory] = useState(categorySearches);
+  const loaders = useMemo(() => {
+    const bySlug = new Map<string, () => Promise<SearchResponse>>();
+    (categories ?? []).forEach((c) => bySlug.set(c.slug, () => loadCategory(c.slug)));
+    return bySlug;
+  }, [categories, loadCategory]);
+  const tiles = (categories ?? []).slice(0, MAX_TILES);
+  const rows = CATEGORY_ROWS.filter((row) => loaders.has(row.slug));
 
   const [featured, setFeatured] = useState<RecipeCardType | null>(null);
   const [loadingFeatured, setLoadingFeatured] = useState(true);
@@ -103,14 +134,22 @@ export function HomePage() {
         )}
       </section>
 
-      <section aria-labelledby="categories-heading" className="flex flex-col gap-ds-4">
-        <h2 id="categories-heading">Tìm theo loại món</h2>
-        <nav className="wx-home-cats" aria-label="Loại món">
-          {CATEGORY_TILES.map((tile) => (
-            <CategoryTile key={tile.slug} slug={tile.slug} name={tile.name} tone={tile.tone} />
-          ))}
-        </nav>
-      </section>
+      {tiles.length > 0 && (
+        <section aria-labelledby="categories-heading" className="flex flex-col gap-ds-4">
+          <h2 id="categories-heading">Tìm theo loại món</h2>
+          <nav className="wx-home-cats" aria-label="Loại món">
+            {tiles.map((tile, index) => (
+              <CategoryTile
+                key={tile.slug}
+                slug={tile.slug}
+                name={tile.name}
+                tone={TONES[index % TONES.length]}
+                load={loaders.get(tile.slug)!}
+              />
+            ))}
+          </nav>
+        </section>
+      )}
 
       <RecipeRow
         id="newest-heading"
@@ -121,14 +160,14 @@ export function HomePage() {
         skeletonTestId="newest-skeleton"
       />
 
-      {CATEGORY_ROWS.map((row) => (
+      {rows.map((row) => (
         <RecipeRow
           key={row.slug}
           id={`row-${row.slug}`}
           title={row.title}
           subtitle={row.subtitle}
           viewAllTo={`/search?category=${row.slug}`}
-          load={rowLoaders[row.slug]}
+          load={loaders.get(row.slug)!}
           errorText="Không tải được danh sách món."
         />
       ))}

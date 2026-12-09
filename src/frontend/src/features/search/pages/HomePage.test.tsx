@@ -4,7 +4,7 @@ import { delay, http, HttpResponse } from 'msw';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { routerFuture } from '@/app/routes';
 import { server } from '@/test/server';
-import { searchHandlers } from '../__tests__/handlers';
+import { mockSearchOptions, searchHandlers } from '../__tests__/handlers';
 import type { RecipeCard as RecipeCardType } from '../types';
 import { HomePage } from './HomePage';
 
@@ -367,5 +367,48 @@ describe('HomePage (T026, T027, T033, SR-01 / W-SR01)', () => {
     expect(await screen.findByText('Gỏi cuốn tôm')).toBeInTheDocument();
     expect(featuredCalls).toBe(1);
     expect(newestCalls).toBe(2);
+  });
+  it('offers only the active categories of the options: no "Món kho" tile or row once it is not in the catalogue', async () => {
+    const searched: string[] = [];
+    server.use(
+      http.get('/api/v1/recipes/search/options', () =>
+        HttpResponse.json({
+          ...mockSearchOptions,
+          categories: [
+            { slug: 'mon-canh', name: 'Canh nhà làm' },
+            { slug: 'mon-chay', name: 'Món chay' },
+          ],
+        }),
+      ),
+      http.get('/api/v1/recipes/search', ({ request }) => {
+        const url = new URL(request.url);
+        const category = url.searchParams.get('category');
+        if (category) searched.push(category);
+        return HttpResponse.json(
+          makeNewestResponse(url.searchParams.get('sort') === 'NEWEST' || category === 'mon-canh' ? sixNewestRecipes : []),
+        );
+      }),
+    );
+    renderHomePage();
+
+    const nav = await screen.findByRole('navigation', { name: 'Loại món' });
+    const tiles = within(nav).getAllByRole('link');
+    expect(tiles.map((t) => t.textContent)).toEqual(['Canh nhà làm', 'Món chay']);
+    expect(tiles[0]).toHaveAttribute('href', '/search?category=mon-canh');
+    expect(await screen.findByRole('heading', { name: 'Canh cho bữa cơm' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Món kho đưa cơm' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Món kho' })).not.toBeInTheDocument();
+    expect(searched).not.toContain('mon-kho');
+    // the tile and the row of a category share one search
+    expect(searched.filter((slug) => slug === 'mon-canh')).toHaveLength(1);
+  });
+
+  it('shows no category tiles or rows when the options cannot be loaded', async () => {
+    server.use(http.get('/api/v1/recipes/search/options', () => HttpResponse.json({}, { status: 500 })));
+    renderHomePage();
+
+    expect(await screen.findByRole('heading', { name: 'Mới đăng' })).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Loại món' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Món kho đưa cơm' })).not.toBeInTheDocument();
   });
 });
