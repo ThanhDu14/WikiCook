@@ -164,3 +164,14 @@ family. `MediaController` lives in `recipe` until a media module exists (week 9 
 - Session-expiry re-login in place (AS 2.4) waits for spec 010.
 - Step photos, US3 (except withdraw), US4 UI, US5, US6 → week 9.
 - Media reads are not owner-checked (random keys); week 9 together with step photos.
+
+## SCRUM-94 T021 implementation follow-up — 09/12/2026
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending this change | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+This dated implementation note supplements the original plan; its historical scope/ownership records are retained. Branch `test/SCRUM-94-draft-document` starts from main `4fc9622`. No contract, schema, dependency, route, authentication or autosave policy changes are introduced.
+
+T021's document operations live in `src/frontend/src/features/recipe-editor/lib/draftDocument.ts`, with 19 dedicated tests in `__tests__/draftDocument.test.ts`. The API-facing names in the actual editor model remain `RecipeDraft` / `DraftInput` rather than adding parallel DTO types solely to match the original filename plan. `fromRecipeDraft` copies the editable fields, `draftInput` projects the allowed wire payload, and `withRowKeys` keeps UI identity across an ordered save response using the saved snapshot. Neither API metadata nor client keys/display-only row fields are sent back in the payload.
+
+Row/step moves, moving an ingredient to a group and moving an entire group share immutable helpers with the wizard. Group identity uses the existing trimmed/NFC/case-normalized names; group order follows first appearance and each group's rows retain their order. Invalid/boundary moves are no-ops for contents. `RecipeReview` uses that same group order; a regression test protects an unnamed group after a named one (US1 AS5, FR-008). `model.ts` re-exports its previous document helpers for compatibility, while the server-loading/saving hook uses the shared module.
+
+The conversion round-trip is a JSON response simulation and unit/component check; it does not establish new backend acceptance, T030 recovery/auth behavior or final RC readiness. Validation and pending assigned review are recorded in [tasks.md](tasks.md#scrum-94-t021-follow-up--09122026). Canonical and submission-mirror plan/tasks are synchronized byte-for-byte.
