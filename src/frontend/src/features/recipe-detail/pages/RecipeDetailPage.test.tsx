@@ -1,12 +1,14 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { createMemoryRouter, MemoryRouter, Route, RouterProvider, Routes } from 'react-router-dom';
 import { AuthContext, type AuthContextValue } from '@/features/auth/authContext';
+import { setup as setupSaves, Where } from '@/features/collections/__tests__/helpers';
 import { emptyList } from '@/features/reviews/__tests__/fixtures';
 import { listHandler } from '@/features/reviews/__tests__/handlers';
 import { installMemoryStorage } from '@/shared/api/memoryStorage.testutil';
 import { server } from '@/test/server';
+import { recipeDetailApi } from '../api';
 import type { RecipeDetail } from '../types';
 import { RecipeDetailPage } from './RecipeDetailPage';
 
@@ -189,5 +191,154 @@ describe('RecipeDetailPage (060 T037, W-NU01)', () => {
     fail = false;
     await userEvent.click(retry);
     expect(await screen.findByRole('heading', { level: 1, name: 'Gà kho gừng' })).toBeInTheDocument();
+  });
+  it('keeps the route\'s recipe when an older request resolves after a navigation', async () => {
+    const pending = new Map<number, (recipe: RecipeDetail) => void>();
+    const spy = vi.spyOn(recipeDetailApi, 'get').mockImplementation(
+      (id: number) => new Promise<RecipeDetail>((resolve) => pending.set(id, resolve)),
+    );
+    try {
+      const router = createMemoryRouter([{ path: '/recipes/:id', element: <RecipeDetailPage /> }], {
+        initialEntries: ['/recipes/101'],
+      });
+      render(
+        <AuthContext.Provider value={guest}>
+          <RouterProvider router={router} future={{ v7_startTransition: true }} />
+        </AuthContext.Provider>,
+      );
+      await waitFor(() => expect(pending.has(101)).toBe(true));
+      await act(() => router.navigate('/recipes/202'));
+      await waitFor(() => expect(pending.has(202)).toBe(true));
+
+      await act(async () => pending.get(202)!(makeRecipe({ id: 202, title: 'Canh chua' })));
+      expect(await screen.findByRole('heading', { level: 1, name: 'Canh chua' })).toBeInTheDocument();
+      await act(async () => pending.get(101)!(makeRecipe()));
+
+      expect(screen.getByRole('heading', { level: 1, name: 'Canh chua' })).toBeInTheDocument();
+      expect(screen.queryByRole('heading', { level: 1, name: 'Gà kho gừng' })).toBeNull();
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it('shows every ingredient group under its heading, with row notes and the equipment', async () => {
+    server.use(
+      http.get(DETAIL_URL, () =>
+        HttpResponse.json(
+          makeRecipe({
+            equipment: [{ id: 3, slug: 'noi-dat', name: 'Nồi đất' }],
+            ingredientGroups: [
+              {
+                name: 'Phần gà',
+                items: [
+                  { ingredientId: 12, name: 'Thịt gà', quantity: 500, unit: { code: 'g', name: 'g' }, amountText: '500', note: 'chặt miếng vừa ăn', optional: false },
+                ],
+              },
+              {
+                name: 'Nước sốt',
+                items: [
+                  { ingredientId: 50, name: 'Nước mắm', quantity: 2, unit: { code: 'tbsp', name: 'muỗng canh' }, amountText: '2', note: null, optional: false },
+                ],
+              },
+            ],
+          }),
+        ),
+      ),
+    );
+    renderPage();
+
+    const panel = (await screen.findByRole('heading', { name: 'Nguyên liệu' })).closest('section')!;
+    expect(within(panel).getByRole('heading', { name: 'Phần gà' })).toBeInTheDocument();
+    expect(within(within(panel).getByRole('list', { name: 'Nước sốt' })).getByText(/Nước mắm/)).toBeInTheDocument();
+    expect(within(panel).getByText('chặt miếng vừa ăn')).toBeInTheDocument();
+    const equipment = screen.getByRole('heading', { name: 'Dụng cụ' }).closest('section')!;
+    expect(within(equipment).getByText('Nồi đất')).toBeInTheDocument();
+  });
+
+  it('shows optional ingredients but leaves them out of the import, so the count matches what is added', async () => {
+    let body: { excludedIngredientIds: number[] } | null = null;
+    server.use(
+      http.get(DETAIL_URL, () =>
+        HttpResponse.json(
+          makeRecipe({
+            ingredientGroups: [
+              {
+                name: null,
+                items: [
+                  { ingredientId: 12, name: 'Thịt gà', quantity: 500, unit: { code: 'g', name: 'g' }, amountText: '500', note: null, optional: false },
+                  { ingredientId: 77, name: 'Ớt', quantity: 1, unit: { code: 'qua', name: 'quả' }, amountText: '1', note: null, optional: true },
+                ],
+              },
+            ],
+          }),
+        ),
+      ),
+      http.post('/api/v1/shopping-lists/active/import/recipe', async ({ request }) => {
+        body = (await request.json()) as { excludedIngredientIds: number[] };
+        return HttpResponse.json({});
+      }),
+    );
+    renderPage();
+    const user = userEvent.setup();
+
+    const panel = (await screen.findByRole('heading', { name: 'Nguyên liệu' })).closest('section')!;
+    expect(within(panel).getByText(/Ớt/)).toHaveTextContent('(tùy chọn)');
+    await user.click(within(panel).getByRole('button', { name: /Thêm vào danh sách đi chợ/ }));
+    const sheet = await screen.findByRole('dialog');
+    expect(within(sheet).queryByText(/Ớt/)).toBeNull();
+    await user.click(within(sheet).getByRole('button', { name: 'Thêm 1 món' }));
+
+    expect(await screen.findByText(/Đã thêm 1 món vào danh sách đi chợ/)).toBeInTheDocument();
+    expect(body).toMatchObject({ excludedIngredientIds: [] });
+  });
+});
+
+describe('RecipeDetailPage save block (080 on the real route)', () => {
+  const routes = [
+    {
+      path: '/recipes/:id',
+      element: (
+        <>
+          <RecipeDetailPage />
+          <Where />
+        </>
+      ),
+    },
+    { path: '/login', element: <Where /> },
+  ];
+  const detail = (status = 'PUBLISHED') =>
+    http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe({ id: 1, status })));
+
+  it('saves and unsaves a published recipe and opens "Lưu vào bộ sưu tập"', async () => {
+    const { fake } = setupSaves(routes, '/recipes/1', { extra: [detail()] });
+    const user = userEvent.setup();
+
+    const save = await screen.findByRole('button', { name: 'Lưu công thức' });
+    await waitFor(() => expect(fake.calls).toContain('GET /api/v1/saved-recipes/status?recipeIds=1'));
+    await user.click(save);
+    await waitFor(() => expect(fake.status(1).saved).toBe(true));
+    expect(screen.getByTestId('saved-line')).toHaveTextContent('Đã lưu');
+
+    await user.click(screen.getByRole('button', { name: 'Lưu vào bộ sưu tập' }));
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+  });
+
+  it('sends a guest to sign-in and saves once when they come back', async () => {
+    const guestView = setupSaves(routes, '/recipes/1', { guest: true, extra: [detail()] });
+    await userEvent.click(await screen.findByRole('button', { name: 'Lưu công thức' }));
+    await waitFor(() => expect(guestView.router.state.location.pathname).toBe('/login'));
+    expect(new URLSearchParams(guestView.router.state.location.search).get('redirect')).toBe('/recipes/1?saveRecipe=1');
+    guestView.unmount();
+
+    const { fake, router } = setupSaves(routes, '/recipes/1?saveRecipe=1', { extra: [detail()] });
+    await waitFor(() => expect(fake.status(1).saved).toBe(true));
+    await waitFor(() => expect(router.state.location.search).toBe(''));
+    expect(fake.calls.filter((c) => c === 'PUT /api/v1/saved-recipes/1')).toHaveLength(1);
+  });
+
+  it('offers no save on a draft', async () => {
+    setupSaves(routes, '/recipes/1', { extra: [detail('DRAFT')] });
+    expect(await screen.findByRole('heading', { level: 1, name: 'Gà kho gừng' })).toBeInTheDocument();
+    expect(screen.queryByTestId('recipe-save-control')).toBeNull();
   });
 });

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useIngredientAggregation, type RecipeForImport } from '../hooks/useIngredientAggregation';
 import { formatQuantity } from '../services/format';
@@ -31,6 +31,23 @@ function ingredientLine(name: string, quantity: number | null, unit: string | nu
  */
 export function RecipeIngredientsPanel({ recipe, importRecipe = defaultImport }: RecipeIngredientsPanelProps) {
   const preview = useIngredientAggregation({ baseServings: recipe.baseServings, ingredients: recipe.ingredients });
+  // Optional ingredients stay in the reader but are never imported (the 060 import port leaves them out), so the
+  // sheet and the success count only ever count what really lands on the list.
+  const importable = useMemo(
+    () => ({ ...recipe, ingredients: recipe.ingredients.filter((ingredient) => !ingredient.optional) }),
+    [recipe],
+  );
+  const hasOptional = importable.ingredients.length < recipe.ingredients.length;
+  const groups = useMemo(() => {
+    const result: { name: string | null; rows: typeof preview.rows }[] = [];
+    preview.rows.forEach((row) => {
+      const name = row.group ?? null;
+      const last = result[result.length - 1];
+      if (last && last.name === name) last.rows.push(row);
+      else result.push({ name, rows: [row] });
+    });
+    return result;
+  }, [preview.rows]);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [addedCount, setAddedCount] = useState<number | null>(null);
@@ -43,7 +60,8 @@ export function RecipeIngredientsPanel({ recipe, importRecipe = defaultImport }:
       setError(IMPORT_ERROR);
       throw cause; // the sheet stays open so the user can retry
     }
-    setAddedCount(recipe.ingredients.length - request.excludedIngredientIds.length);
+    const excluded = new Set(request.excludedIngredientIds);
+    setAddedCount(importable.ingredients.filter((ingredient) => !excluded.has(ingredient.ingredientId)).length);
   }
 
   function openSheet() {
@@ -66,16 +84,29 @@ export function RecipeIngredientsPanel({ recipe, importRecipe = defaultImport }:
           </button>
         </span>
       </div>
-      <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 0 }}>
-        {preview.rows.map((row) => (
-          <li key={row.ingredientId}>
-            <label className="wk-check">
-              <input type="checkbox" />
-              {ingredientLine(row.name, row.quantity, row.unit)}
-            </label>
-          </li>
-        ))}
-      </ul>
+      {groups.map((group, groupIndex) => (
+        <div key={`${group.name ?? ''}-${groupIndex}`} className="sx-stack" style={{ gap: 4 }}>
+          {group.name && <h3 className="wk-small wk-muted">{group.name}</h3>}
+          <ul
+            aria-label={group.name ?? undefined}
+            style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 0 }}
+          >
+            {group.rows.map((row, rowIndex) => (
+              <li key={`${row.ingredientId}-${rowIndex}`}>
+                <label className="wk-check">
+                  <input type="checkbox" />
+                  {ingredientLine(row.name, row.quantity, row.unit)}
+                  {row.optional && <span className="wk-muted"> (tùy chọn)</span>}
+                </label>
+                {row.note && <p className="wk-small wk-muted" style={{ margin: '0 0 4px 32px' }}>{row.note}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {hasOptional && (
+        <p className="wk-small wk-muted">Nguyên liệu tùy chọn không được thêm vào danh sách đi chợ.</p>
+      )}
       {addedCount != null && (
         <div className="wk-banner wk-banner--success" role="status">
           <Icon name="check" />
@@ -93,7 +124,7 @@ export function RecipeIngredientsPanel({ recipe, importRecipe = defaultImport }:
       </button>
       {sheetOpen && (
         <PreImportBottomSheet
-          recipe={recipe}
+          recipe={importable}
           initialServings={preview.servings}
           error={error}
           onConfirm={confirmImport}

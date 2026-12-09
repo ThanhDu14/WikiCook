@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { NotFoundPage } from '@/app/NotFoundPage';
+import { RecipeSaveControl } from '@/features/collections/components/RecipeSaveControl';
 import { AddToPlanButton } from '@/features/meal-planner/components/AddToPlanButton';
 import { ReviewSection } from '@/features/reviews/ReviewSection';
 import { RecipeIngredientsPanel } from '@/features/shopping-list/components/RecipeIngredientsPanel';
@@ -35,20 +36,28 @@ export function RecipeDetailPage() {
   const { id } = useParams();
   const recipeId = Number(id);
   const valid = Number.isInteger(recipeId) && recipeId > 0;
-  const [state, setState] = useState<State>({ kind: 'loading' });
-
-  const load = useCallback(
-    () =>
-      recipeDetailApi.get(recipeId).then(
-        (recipe) => setState({ kind: 'ready', recipe }),
-        (error: unknown) => setState({ kind: error instanceof ApiError && error.status === 404 ? 'notFound' : 'error' }),
-      ),
-    [recipeId],
-  );
+  // The state remembers which recipe it belongs to: right after the route changes, the old recipe is not shown.
+  const [loaded, setLoaded] = useState<{ recipeId: number; state: State } | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const state: State = loaded?.recipeId === recipeId ? loaded.state : { kind: 'loading' };
 
   useEffect(() => {
-    if (valid) void load();
-  }, [valid, load]);
+    if (!valid) return undefined;
+    // A response for a recipe the user already left (or an older attempt) is ignored.
+    let current = true;
+    recipeDetailApi.get(recipeId).then(
+      (recipe) => current && setLoaded({ recipeId, state: { kind: 'ready', recipe } }),
+      (error: unknown) =>
+        current &&
+        setLoaded({
+          recipeId,
+          state: { kind: error instanceof ApiError && error.status === 404 ? 'notFound' : 'error' },
+        }),
+    );
+    return () => {
+      current = false;
+    };
+  }, [valid, recipeId, attempt]);
 
   if (!valid) return <NotFoundPage />;
 
@@ -87,8 +96,8 @@ export function RecipeDetailPage() {
           type="button"
           className="wk-btn wk-btn--secondary"
           onClick={() => {
-            setState({ kind: 'loading' });
-            void load();
+            setLoaded(null);
+            setAttempt((n) => n + 1);
           }}
         >
           Thử lại
@@ -99,11 +108,14 @@ export function RecipeDetailPage() {
 
   const { recipe } = state;
   const eyebrow = [recipe.category?.name, recipe.cuisine?.name].filter(Boolean).join(' · ');
-  const ingredients = recipe.ingredientGroups.flatMap((group) => group.items);
+  const ingredients = recipe.ingredientGroups.flatMap((group) =>
+    group.items.map((item) => ({ ...item, group: group.name })),
+  );
   const embed = recipe.video?.platform === 'YOUTUBE' ? youtubeEmbedUrl(recipe.video.url) : null;
 
   return (
-    <div className="sx-stack wx-detail" style={{ gap: 32 }}>
+    // keyed by recipe: moving to another recipe starts its blocks (servings, reviews) afresh
+    <div key={recipe.id} className="sx-stack wx-detail" style={{ gap: 32 }}>
       <nav className="wx-crumbs" aria-label="Vị trí">
         <Link to="/">Khám phá</Link>
         {recipe.category && <Link to={`/search?category=${recipe.category.slug}`}>{recipe.category.name}</Link>}
@@ -164,8 +176,10 @@ export function RecipeDetailPage() {
                 />
               )}
             </BlockSlot>
-            {/* 080 bookmark "Lưu": not built yet */}
-            <BlockSlot owner="080" />
+            {/* 080 save and collections, with the guest sign-in detour; only a published recipe can be saved */}
+            <BlockSlot owner="080">
+              {recipe.status === 'PUBLISHED' && <RecipeSaveControl recipeId={recipe.id} />}
+            </BlockSlot>
           </div>
         </div>
       </div>
@@ -181,13 +195,28 @@ export function RecipeDetailPage() {
                 baseServings: recipe.servings ?? 1,
                 ingredients: ingredients.map((item) => ({
                   ingredientId: item.ingredientId,
-                  name: item.optional ? `${item.name} (tùy chọn)` : item.name,
+                  name: item.name,
                   quantity: item.quantity,
                   unit: item.unit.name,
+                  group: item.group,
+                  note: item.note,
+                  optional: item.optional,
                 })),
               }}
             />
           </BlockSlot>
+          {recipe.equipment.length > 0 && (
+            <section className="wx-panel" aria-labelledby="equipment-heading">
+              <h2 id="equipment-heading" className="wk-h3">
+                Dụng cụ
+              </h2>
+              <ul style={{ margin: 0, paddingLeft: 20 }}>
+                {recipe.equipment.map((item) => (
+                  <li key={item.id}>{item.name}</li>
+                ))}
+              </ul>
+            </section>
+          )}
           {/* 090 nutrition and allergens: not built yet */}
           <BlockSlot owner="090" />
         </div>
