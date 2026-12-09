@@ -6,7 +6,7 @@ Running 1 test using 1 worker
   ✘  1 [desktop] › src/frontend/e2e-stack/ai-planner-case04.spec.ts:12:1 › TC-UC-031-01-04: past days, elapsed meal and previous week are excluded (1.3s)
 
 
-  1) [desktop] › src/frontend/e2e-stack/ai-planner-case04.spec.ts:12:1 › TC-UC-031-01-04: past days, elapsed meal and previous week are excluded 
+  1) [desktop] › src/frontend/e2e-stack/ai-planner-case04.spec.ts:12:1 › TC-UC-031-01-04: past days, elapsed meal and previous week are excluded
 
     Error: expect(received).toBe(expected) // Object.is equality
 
@@ -25,4 +25,4 @@ Running 1 test using 1 worker
     Error Context: ../../../../../../../../..<PRIVATE_RUNTIME>/browser-results/ai-planner-case04-TC-UC-03-ab389--previous-week-are-excluded-desktop/error-context.md
 
   1 failed
-    [desktop] › src/frontend/e2e-stack/ai-planner-case04.spec.ts:12:1 › TC-UC-031-01-04: past days, elapsed meal and previous week are excluded 
+    [desktop] › src/frontend/e2e-stack/ai-planner-case04.spec.ts:12:1 › TC-UC-031-01-04: past days, elapsed meal and previous week are excluded
