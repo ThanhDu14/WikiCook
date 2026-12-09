@@ -57,6 +57,8 @@ describe('recipe draft autosave and session recovery', () => {
     expect(recipeEditorApi.save).not.toHaveBeenCalled();
     expect(recoverDrafts(owner)[0].document.general.title).toBe('Canh chưa đồng bộ');
     rerender({ authenticated: true });
+    await waitFor(() => expect(result.current.recovery).toBeDefined());
+    act(() => result.current.resolveRecovery(true));
     await waitFor(() => expect(result.current.draft?.dirty).toBe(false));
     expect(recipeEditorApi.save).toHaveBeenCalledTimes(1);
     expect(result.current.draft?.document.general.title).toBe('Canh chưa đồng bộ');
@@ -117,6 +119,8 @@ describe('recipe draft autosave and session recovery', () => {
     checkpoint(owner, { key, id: 42, status: 'DRAFT', dirty: true, issues: [], coverPending: owner + '/cover',
       document: { ...emptyDraft(), general: { title: 'Giữ công thức này' } } });
     const { result } = renderHook(() => useRecipeDraft(owner, 42, key, true));
+    await waitFor(() => expect(result.current.recovery).toBeDefined());
+    act(() => result.current.resolveRecovery(true));
     await waitFor(() => expect(result.current.paused).toBe(true));
     expect(result.current.draft?.coverPending).toBeUndefined();
     expect(result.current.draft?.document.general.title).toBe('Giữ công thức này');
