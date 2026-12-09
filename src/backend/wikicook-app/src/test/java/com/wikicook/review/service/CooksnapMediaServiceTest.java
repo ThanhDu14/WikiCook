@@ -1,7 +1,5 @@
 package com.wikicook.review.service;
 
-import com.wikicook.review.domain.Cooksnap;
-import com.wikicook.review.domain.Review;
 import com.wikicook.review.domain.ReviewStatus;
 import com.wikicook.review.exception.ReviewNotFoundException;
 import com.wikicook.review.repository.CooksnapRepository;
@@ -13,6 +11,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -20,6 +19,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
+/**
+ * The visibility gate itself (Cooksnap and review both VISIBLE) is the repository query, covered on Postgres by
+ * {@code CooksnapMediaControllerIT}; here the service around it.
+ */
 @ExtendWith(MockitoExtension.class)
 class CooksnapMediaServiceTest {
 
@@ -37,98 +40,55 @@ class CooksnapMediaServiceTest {
     }
 
     @Test
-    @DisplayName("Get media succeeds when both Cooksnap and parent Review are VISIBLE")
-    void testGetMediaSuccess() {
-        String storageKey = "cs_105_123.webp";
-        Review review = Review.builder().id(10L).status(ReviewStatus.VISIBLE).build();
-        Cooksnap cooksnap = Cooksnap.builder()
-                .id(1L)
-                .storageKey(storageKey)
-                .contentType("image/webp")
-                .status(ReviewStatus.VISIBLE)
-                .review(review)
-                .build();
+    @DisplayName("A visible Cooksnap gives its content type, without touching the media store")
+    void visibleContentType() {
+        when(cooksnapRepository.findContentTypeByStorageKeyWhenBoth("cs_105_123.webp", ReviewStatus.VISIBLE))
+                .thenReturn(Optional.of("image/webp"));
 
-        Resource mockResource = new ByteArrayResource(new byte[]{1, 2, 3});
-        when(cooksnapRepository.findByStorageKey(storageKey)).thenReturn(Optional.of(cooksnap));
-        when(storageService.loadAsResource(storageKey, false)).thenReturn(mockResource);
+        assertThat(mediaService.visibleContentType("cs_105_123.webp")).isEqualTo("image/webp");
+        verifyNoInteractions(storageService);
+    }
 
-        CooksnapMediaService.MediaResult result = mediaService.getMedia(storageKey, false);
+    @Test
+    @DisplayName("A missing or hidden Cooksnap (or one under a hidden review) is a 404")
+    void notVisibleIs404() {
+        when(cooksnapRepository.findContentTypeByStorageKeyWhenBoth("cs_hidden.webp", ReviewStatus.VISIBLE))
+                .thenReturn(Optional.empty());
 
-        assertThat(result).isNotNull();
+        assertThatThrownBy(() -> mediaService.visibleContentType("cs_hidden.webp"))
+                .isInstanceOf(ReviewNotFoundException.class)
+                .hasMessageContaining("Không tìm thấy ảnh Cooksnap");
+    }
+
+    @Test
+    @DisplayName("Load reads the file and its length")
+    void load() {
+        Resource resource = new ByteArrayResource(new byte[]{1, 2, 3});
+        when(storageService.loadAsResource("cs_105_123.webp", true)).thenReturn(resource);
+
+        CooksnapMediaService.MediaResult result = mediaService.load("cs_105_123.webp", true, "image/webp");
+
+        assertThat(result.resource()).isEqualTo(resource);
         assertThat(result.contentType()).isEqualTo("image/webp");
         assertThat(result.contentLength()).isEqualTo(3L);
-        assertThat(result.resource()).isEqualTo(mockResource);
     }
 
     @Test
-    @DisplayName("Get media throws 404 when Cooksnap is not found in database")
-    void testGetMediaNotFound() {
-        String storageKey = "cs_missing.webp";
-        when(cooksnapRepository.findByStorageKey(storageKey)).thenReturn(Optional.empty());
+    @DisplayName("Load is a 404 when the file is gone from the media store")
+    void loadMissingFile() {
+        when(storageService.loadAsResource("cs_file_lost.webp", false)).thenReturn(null);
 
-        assertThatThrownBy(() -> mediaService.getMedia(storageKey, false))
-                .isInstanceOf(ReviewNotFoundException.class)
-                .hasMessageContaining("Không tìm thấy ảnh Cooksnap");
-    }
-
-    @Test
-    @DisplayName("Security Gate: Throws 404 when Cooksnap is HIDDEN")
-    void testGetMediaCooksnapHiddenThrows404() {
-        String storageKey = "cs_hidden.webp";
-        Review review = Review.builder().id(10L).status(ReviewStatus.VISIBLE).build();
-        Cooksnap cooksnap = Cooksnap.builder()
-                .id(1L)
-                .storageKey(storageKey)
-                .status(ReviewStatus.HIDDEN)
-                .review(review)
-                .build();
-
-        when(cooksnapRepository.findByStorageKey(storageKey)).thenReturn(Optional.of(cooksnap));
-
-        assertThatThrownBy(() -> mediaService.getMedia(storageKey, false))
-                .isInstanceOf(ReviewNotFoundException.class)
-                .hasMessageContaining("Không tìm thấy ảnh Cooksnap");
-    }
-
-    @Test
-    @DisplayName("Security Gate: Throws 404 when parent Review is HIDDEN even if Cooksnap is VISIBLE")
-    void testGetMediaParentReviewHiddenThrows404() {
-        String storageKey = "cs_quarantine.webp";
-        Review review = Review.builder().id(10L).status(ReviewStatus.HIDDEN).build();
-        Cooksnap cooksnap = Cooksnap.builder()
-                .id(1L)
-                .storageKey(storageKey)
-                .status(ReviewStatus.VISIBLE)
-                .review(review)
-                .build();
-
-        when(cooksnapRepository.findByStorageKey(storageKey)).thenReturn(Optional.of(cooksnap));
-
-        assertThatThrownBy(() -> mediaService.getMedia(storageKey, false))
-                .isInstanceOf(ReviewNotFoundException.class)
-                .hasMessageContaining("Không tìm thấy ảnh Cooksnap");
-    }
-
-    @Test
-    @DisplayName("Throws 404 when storage resource does not exist on disk")
-    void testGetMediaResourceMissingOnDiskThrows404() {
-        String storageKey = "cs_file_lost.webp";
-        Review review = Review.builder().id(10L).status(ReviewStatus.VISIBLE).build();
-        Cooksnap cooksnap = Cooksnap.builder()
-                .id(1L)
-                .storageKey(storageKey)
-                .contentType("image/webp")
-                .status(ReviewStatus.VISIBLE)
-                .review(review)
-                .build();
-
-        when(cooksnapRepository.findByStorageKey(storageKey)).thenReturn(Optional.of(cooksnap));
-        when(storageService.loadAsResource(storageKey, false)).thenReturn(null);
-
-        assertThatThrownBy(() -> mediaService.getMedia(storageKey, false))
+        assertThatThrownBy(() -> mediaService.load("cs_file_lost.webp", false, "image/webp"))
                 .isInstanceOf(ReviewNotFoundException.class)
                 .hasMessageContaining("Không tìm thấy file ảnh trên hệ thống lưu trữ");
     }
-}
 
+    @Test
+    @DisplayName("No method holds a transaction, so no connection is kept while a file streams from S3")
+    void noTransactionAroundTheFileRead() {
+        for (var method : CooksnapMediaService.class.getDeclaredMethods()) {
+            assertThat(method.isAnnotationPresent(Transactional.class)).as(method.getName()).isFalse();
+        }
+        assertThat(CooksnapMediaService.class.isAnnotationPresent(Transactional.class)).isFalse();
+    }
+}

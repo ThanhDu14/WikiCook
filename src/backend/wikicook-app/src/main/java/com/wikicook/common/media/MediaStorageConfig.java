@@ -1,6 +1,7 @@
 package com.wikicook.common.media;
 
 import java.net.URI;
+import java.time.Duration;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -28,7 +29,11 @@ public class MediaStorageConfig {
     @Bean(destroyMethod = "close")
     @ConditionalOnProperty(prefix = "wikicook.media", name = "storage", havingValue = "s3")
     S3Client mediaS3Client(MediaProperties properties) {
-        S3ClientBuilder builder = S3Client.builder();
+        // bounded calls: a slow S3 must fail fast instead of piling up request threads (a photo is at most 5 MB)
+        S3ClientBuilder builder = S3Client.builder()
+                .overrideConfiguration(c -> c
+                        .apiCallAttemptTimeout(Duration.ofSeconds(10))
+                        .apiCallTimeout(Duration.ofSeconds(30)));
         MediaProperties.S3 s3 = properties.s3();
         if (!s3.region().isBlank()) {
             builder.region(Region.of(s3.region()));
