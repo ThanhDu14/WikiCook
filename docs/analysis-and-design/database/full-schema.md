@@ -495,9 +495,9 @@ Index `(user_id, created_at DESC)`; xóa dòng cũ hơn 90 ngày.
 
 ### 4.2. Bộ sưu tập (080 – A)
 
-**`collections`**: `id` PK; `user_id` FK → `users` `CASCADE`; `name VARCHAR(60)`; `is_default BOOLEAN` ("Yêu thích" = bookmark). `UNIQUE (user_id, name)`, `UNIQUE (user_id) WHERE is_default`.
+**`collections`**: `id` PK; `user_id` FK → `users` `CASCADE`; `name VARCHAR(50)` (1–50 ký tự); `is_default BOOLEAN` (danh sách mặc định "Đã lưu" = bookmark, chứa mọi công thức đã lưu; xem 080 FR-005; tên có thể đổi theo quyết định của TA). `UNIQUE (user_id, name)`, `UNIQUE (user_id, lower(btrim(name)))`, `UNIQUE (user_id) WHERE is_default`. Giới hạn 1.000 / 50 / 500 do service kiểm tra.
 
-**`collection_recipes`**: PK `(collection_id, recipe_id)`; `collection_id` → `collections` `CASCADE`; `recipe_id` → `recipes` `CASCADE`; `added_at TIMESTAMPTZ`. Công thức `ARCHIVED` vẫn nằm trong bộ sưu tập, hiển thị "Không còn khả dụng".
+**`collection_recipes`**: PK `(collection_id, recipe_id)`; `collection_id` → `collections` `CASCADE`; `recipe_id` → `recipes` `CASCADE`; `recipe_name VARCHAR(100)` (tên lúc lưu, hiển thị khi không còn khả dụng); `added_at TIMESTAMPTZ`. Công thức `ARCHIVED` vẫn nằm trong bộ sưu tập, hiển thị "Không còn khả dụng".
 
 ### 4.3. Danh mục dùng chung (B, D)
 
