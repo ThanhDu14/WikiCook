@@ -91,8 +91,13 @@ class S3MediaStorageIT {
     void cooksnapLifecycle() {
         s3Context().run(context -> {
             MediaStorage storage = context.getBean(MediaStorage.class);
-            MediaStorageCooksnapService cooksnaps = new MediaStorageCooksnapService(storage,
-                    org.mockito.Mockito.mock(com.wikicook.review.repository.CooksnapFilesPendingRepository.class));
+            var ledger = org.mockito.Mockito.mock(com.wikicook.review.repository.CooksnapFilesPendingRepository.class);
+            org.mockito.Mockito.when(ledger.moveIfPending(org.mockito.ArgumentMatchers.anyString(),
+                    org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any())).thenAnswer(call -> {
+                        call.<Runnable>getArgument(2).run();
+                        return true;
+                    });
+            MediaStorageCooksnapService cooksnaps = new MediaStorageCooksnapService(storage, ledger);
             String key = "cs_1_2_it.webp";
 
             cooksnaps.store(key, new byte[] {1, 2}, new byte[] {3});

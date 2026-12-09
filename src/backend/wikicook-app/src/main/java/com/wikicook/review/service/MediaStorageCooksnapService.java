@@ -107,17 +107,18 @@ public class MediaStorageCooksnapService implements StorageService {
         return done;
     }
 
-    /** Moves the files and clears the mark; on failure the mark stays for the next retry. */
+    /**
+     * Moves the files and clears the mark, only while {@code move} is still the pending one (see
+     * {@link CooksnapFilesPendingRepository#moveIfPending}); on failure the mark stays for the next retry.
+     */
     private boolean sync(String storageKey, Move move) {
         try {
-            moveFiles(storageKey, move == Move.HIDE);
+            return pending.moveIfPending(storageKey, move, () -> moveFiles(storageKey, move == Move.HIDE));
         } catch (RuntimeException e) {
             log.warn("Failed to {} the files of storageKey {}, will retry: {}", move == Move.HIDE ? "hide" : "restore",
                     storageKey, e.getMessage());
             return false;
         }
-        pending.clear(storageKey, move);
-        return true;
     }
 
     private void afterCommit(String storageKey, String what, Runnable action) {

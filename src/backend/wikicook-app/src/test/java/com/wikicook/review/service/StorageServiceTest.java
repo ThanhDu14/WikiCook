@@ -18,8 +18,11 @@ import java.io.IOException;
 import java.nio.file.Path;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -35,6 +38,11 @@ class StorageServiceTest {
     @BeforeEach
     void setUp() {
         pending = mock(CooksnapFilesPendingRepository.class);
+        // the ledger says every move is still pending: run it, as the real row-locked moveIfPending does
+        when(pending.moveIfPending(anyString(), any(), any())).thenAnswer(call -> {
+            call.<Runnable>getArgument(2).run();
+            return true;
+        });
         storageService = new MediaStorageCooksnapService(new LocalDiskMediaStorage(tempDir), pending);
     }
 
@@ -134,7 +142,7 @@ class StorageServiceTest {
     }
 
     @Test
-    @DisplayName("Hide marks files_pending, then clears it once the files moved")
+    @DisplayName("Hide marks files_pending, then moves the files through the ledger, which clears it")
     void testHideMarksAndClearsPending() {
         String key = "cs_mark.webp";
         storageService.store(key, new byte[]{1}, new byte[]{2});
@@ -142,7 +150,21 @@ class StorageServiceTest {
         storageService.registerPostCommitHide(key);
 
         verify(pending).mark(key, Move.HIDE);
-        verify(pending).clear(key, Move.HIDE);
+        verify(pending).moveIfPending(eq(key), eq(Move.HIDE), any());
+    }
+
+    @Test
+    @DisplayName("A move the ledger no longer has pending (a newer decision won) leaves the files where they are")
+    void testStaleMoveIsSkipped() {
+        String key = "cs_stale.webp";
+        storageService.store(key, new byte[]{1}, new byte[]{2});
+        when(pending.moveIfPending(eq(key), eq(Move.HIDE), any())).thenReturn(false);
+        when(pending.findPending(100)).thenReturn(List.of(new Pending(key, Move.HIDE)));
+
+        assertThat(storageService.retryPending(100)).isZero();
+
+        assertThat(tempDir.resolve("cooksnaps/" + key)).exists();
+        assertThat(tempDir.resolve("hidden/cooksnaps/" + key)).doesNotExist();
     }
 
     @Test
@@ -178,7 +200,6 @@ class StorageServiceTest {
         service.registerPostCommitHide(key);
 
         verify(pending).mark(key, Move.HIDE);
-        verify(pending, never()).clear(key, Move.HIDE);
         assertThat(tempDir.resolve("cooksnaps/" + key)).exists();
 
         outage.set(false);
@@ -186,7 +207,7 @@ class StorageServiceTest {
 
         assertThat(service.retryPending(100)).isEqualTo(1);
 
-        verify(pending).clear(key, Move.HIDE);
+        verify(pending, times(2)).moveIfPending(eq(key), eq(Move.HIDE), any());
         assertThat(tempDir.resolve("cooksnaps/" + key)).doesNotExist();
         assertThat(tempDir.resolve("cooksnaps/thumb_" + key)).doesNotExist();
         assertThat(tempDir.resolve("hidden/cooksnaps/" + key)).exists();

@@ -5,14 +5,23 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.wikicook.common.media.MediaStorage;
 import com.wikicook.review.repository.CooksnapFilesPendingRepository;
 import com.wikicook.review.repository.CooksnapFilesPendingRepository.Move;
+import com.wikicook.review.repository.CooksnapFilesPendingRepository.Pending;
+import com.wikicook.review.service.MediaStorageCooksnapService;
 import com.wikicook.support.AbstractPostgresIT;
+import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
 /** The files_pending ledger (V504) on the real schema, and the job that retries a Cooksnap hide (070 FR-008). */
 @SpringBootTest
@@ -29,6 +38,15 @@ class CooksnapFileSyncJobIT extends AbstractPostgresIT {
 
     @Autowired
     private MediaStorage storage;
+
+    @Autowired
+    private MediaStorageCooksnapService cooksnapFiles;
+
+    @Autowired
+    private NamedParameterJdbcTemplate namedJdbc;
+
+    @Autowired
+    private PlatformTransactionManager transactions;
 
     private String storageKey;
 
@@ -80,6 +98,71 @@ class CooksnapFileSyncJobIT extends AbstractPostgresIT {
 
         assertThat(filesPending()).isEqualTo("RESTORE");
         assertThat(pending.findPending(10)).extracting(p -> p.storageKey()).contains(storageKey);
+    }
+
+    @Test
+    @DisplayName("A stale HIDE read before a completed RESTORE does nothing: the photo stays public, nothing pending")
+    void staleHideAfterCompletedRestoreIsSkipped() {
+        storage.store("cooksnaps/" + storageKey, new byte[] {1, 2});
+        storage.store("cooksnaps/thumb_" + storageKey, new byte[] {3});
+        pending.mark(storageKey, Move.HIDE); // the hide's move failed, so the photo is still public
+        List<Pending> staleRead = pending.findPending(10);
+        assertThat(staleRead).contains(new Pending(storageKey, Move.HIDE));
+
+        // an admin restores the Cooksnap before the retry worker gets to it
+        jdbc.update("UPDATE cooksnaps SET status = 'VISIBLE' WHERE storage_key = ?", storageKey);
+        cooksnapFiles.registerPostCommitRestore(storageKey);
+        assertThat(filesPending()).isNull();
+
+        // the worker resumes with what it read before the restore
+        CooksnapFilesPendingRepository staleLedger = new CooksnapFilesPendingRepository(namedJdbc, transactions) {
+            @Override
+            public List<Pending> findPending(int limit) {
+                return staleRead;
+            }
+        };
+        assertThat(new MediaStorageCooksnapService(storage, staleLedger).retryPending(10)).isZero();
+
+        assertThat(storage.load("cooksnaps/" + storageKey)).isPresent();
+        assertThat(storage.load("cooksnaps/thumb_" + storageKey)).isPresent();
+        assertThat(storage.load("hidden/cooksnaps/" + storageKey)).isEmpty();
+        assertThat(filesPending()).isNull();
+
+        storage.delete("cooksnaps/" + storageKey);
+        storage.delete("cooksnaps/thumb_" + storageKey);
+    }
+
+    @Test
+    @DisplayName("A newer decision waits for a move in progress, so it is never overtaken by the older move")
+    void newerDecisionWaitsForMoveInProgress() throws Exception {
+        pending.mark(storageKey, Move.HIDE);
+        CountDownLatch moving = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+
+        CompletableFuture<Boolean> hide = CompletableFuture.supplyAsync(() -> pending.moveIfPending(storageKey,
+                Move.HIDE, () -> {
+                    moving.countDown();
+                    await(release);
+                }));
+        assertThat(moving.await(10, TimeUnit.SECONDS)).isTrue();
+
+        CompletableFuture<Void> restore = CompletableFuture.runAsync(() -> new TransactionTemplate(transactions)
+                .executeWithoutResult(tx -> pending.mark(storageKey, Move.RESTORE)));
+        Thread.sleep(300);
+        assertThat(restore).isNotDone();
+
+        release.countDown();
+        assertThat(hide.get(10, TimeUnit.SECONDS)).isTrue();
+        restore.get(10, TimeUnit.SECONDS);
+        assertThat(filesPending()).isEqualTo("RESTORE");
+    }
+
+    private static void await(CountDownLatch latch) {
+        try {
+            latch.await(10, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     private String filesPending() {
