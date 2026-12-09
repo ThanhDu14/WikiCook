@@ -93,6 +93,7 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-076](#ai-076) | OpenAI Codex desktop (Linux), model Codex 6.1 Sol (High); không nhớ phiên bản app | 08/12/2026 (UTC+7); không nhớ giờ | Còn hội thoại, chưa xuất; trích nguyên văn lưu trong bản ghi: “Bạn hãy review lại #132 trước rồi review #148, đối chiếu các góp ý và kết quả kiểm thử. Nếu ổn thì approve chính thức giúp tôi nhé.” | Đọc đối chiếu kết quả kiểm tra của Codex cho #132 (5ea883b) và #148 (24a8e37); tự rà soát trên GitHub và xác nhận có tự chạy lại kiểm tra với python3 tools/smoke/admin_moderation_smoke.py cho PR #132 (không ghi chú lại SHA và log kết quả riêng); không tự chạy kiểm thử cho #148 | 08/12/2026; thiếu phiên bản app, giờ truy cập cụ thể, SHA/log kết quả tự chạy riêng cho #132 và file export hội thoại |
 | [AI-077](#ai-077) | OpenAI Codex desktop (Linux), model Codex 6.1 Sol (High) (chuẩn hóa khung); Antigravity (Gemini 4 Hydrogen) (phiên điền bảng xác nhận); không nhớ phiên bản app | 08/12/2026 (UTC+7): phiên Codex không nhớ giờ; phiên Antigravity từ 18:12 (theo timestamp phiên hiện tại) | Còn hội thoại, chưa xuất; Codex có prompt nguyên văn ở mục AI-077; Antigravity tóm lược: đọc repo và trả lời trắc nghiệm điền dòng 56–94 | Đưa guideline và yêu cầu Codex chuẩn hóa cấu trúc file; tự đọc lại bảng/quy tắc; trực tiếp trả lời xác nhận dữ kiện PA5 (dòng 56–94) trong phiên Antigravity hiện tại | 08/12/2026; thiếu phiên bản app Codex/Antigravity, giờ truy cập phiên Codex và file export hai hội thoại |
 | [AI-078](#ai-078) | OpenAI Codex desktop (Linux), model Codex 6.1 Sol (High); không nhớ phiên bản app | 08/12/2026 (UTC+7); không nhớ giờ | Còn hội thoại, chưa xuất; prompt nguyên văn lưu ở mục AI-078 bên dưới | Gửi 39 dòng xác nhận (AI-039–077), yêu cầu rà soát AI log và review PR #148 (05025f5) / #150 (67386b3), đọc báo cáo kiểm tra của Codex; không tự chạy Vitest/probe/build hay tự test #148/#150 | 08/12/2026; thiếu phiên bản app, giờ truy cập cụ thể và file export hội thoại |
+| [AI-083](#ai-083) | Codex desktop, workspace Linux; model và phiên bản app phiên này chưa xác nhận | 09/12/2026: ngày thao tác; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-083; không có chat export bàn giao | Hưng xác nhận C1/C2 ngày 09/12: đúng vai trò; Codex sửa/chạy, Hưng giao việc/đọc kết quả, chưa tự chạy lại; C3 chỉ nêu công việc có bằng chứng | Hưng chốt C4 ngày 09/12: lưu đúng bản 5 câu; chưa gửi Hiển hoặc commit/push; không thêm trải nghiệm cá nhân |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -180,6 +181,7 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-076](#ai-076) | Bổ sung muộn — review lại #132 rồi review #148 (08/12/2026) | 08/12/2026 (ngày công việc/bổ sung theo hội thoại; chưa xác minh giờ truy cập AI) | bổ sung từ hội thoại hiện tại và liên kết thao tác đã quan sát; ghi ngày 08/12/2026 |
 | [AI-077](#ai-077) | Chuẩn hóa AI log theo guideline (08/12/2026) | 08/12/2026 (ngày công việc/bổ sung theo hội thoại; chưa xác minh giờ truy cập AI) | bổ sung từ hội thoại hiện tại và liên kết thao tác đã quan sát; ghi ngày 08/12/2026 |
 | [AI-078](#ai-078) | Rà soát Hưng bổ sung AI log; review lại #148 rồi review #150 | 08/12/2026: ngày thao tác tài liệu/review; giờ truy cập AI chưa xác minh | Hội thoại hiện tại và review GitHub; chưa có chat export bàn giao |
+| [AI-083](#ai-083) | SCRUM-112: cập nhật bản nháp đóng góp cá nhân theo bằng chứng 09/12 và các mục cần Hưng xác nhận | 09/12/2026: ngày thao tác; giờ truy cập AI chưa xác nhận | Yêu cầu hiện tại; Jira SCRUM-112, PR #142/#146/#163–166 và artifact nguồn |
 
 ---
 
@@ -3764,6 +3766,52 @@ Codex đọc Mục 5 của AI Usage Guidelines, chuẩn hóa bố cục, lập v
 ### Theo dõi bàn giao cùng phiên — 08/12/2026
 
 Yêu cầu người dùng: “Bạn hãy kiểm tra điều kiện và merge #148 giúp tôi, rồi commit và push các thay đổi AI log lên nhánh hiện tại, tạo PR vào main và gán Duy làm reviewer nhé.” Codex kiểm tra #148 tại head 05025f5: APPROVED, không Draft, MERGEABLE/CLEAN, không có check đang chờ được liệt kê. Merge #148 thành công tại e336b66, sau đó fast-forward nhánh docs/SCRUM-113-hung-ai-log-guideline lên main mới và giữ các chỉnh sửa AI log. Không có thay đổi mã ứng dụng hoặc kiểm thử runtime mới. Kiểm tra bảo toàn câu trả lời Hưng, các bản ghi gốc, bảy trường, số mục/liên kết/bảng và whitespace trước commit. Commit/push và PR là các bước bàn giao được yêu cầu; chỉ xác nhận kết quả qua Git/GitHub sau khi thao tác hoàn tất. Model/giờ truy cập và phần Hưng tự kiểm chứng riêng của lượt này chưa được xác nhận thêm.
+
+<a id="ai-083"></a>
+
+## Mục 83 — SCRUM-112: đóng góp cá nhân và xác nhận trước bàn giao (09/12/2026)
+
+AI-079/080/081/082 đang ở PR #164/#146/#165/#166, chưa merge vào baseline main 4fc9622. Dùng ID 83 để tránh trùng, không nhập các bản ghi của các PR đó hoặc sửa lịch sử 001–078.
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex desktop trong workspace Linux; model và phiên bản ứng dụng của phiên này chưa được Hưng xác nhận. Không áp tên model của các phiên lịch sử cho phiên mới. |
+| 2. Thời gian truy cập (ngày và giờ) | Ngày công việc/bổ sung 09/12/2026, UTC+7; giờ truy cập AI chưa xác nhận. Không lấy thời gian test/commit/PR làm giờ dùng AI. |
+| 3. Prompt đã sử dụng | Nguyên văn: “Bạn hãy bắt đầu cập nhật phần đóng góp cá nhân SCRUM-112 theo đề xuất nhé, bám đúng bằng chứng mới và ghi rõ những nội dung cần tôi xác nhận trước khi gửi Hiển.” |
+| 4. Mục đích sử dụng | Cập nhật bản nháp cá nhân theo PR/test/Jira hiện có, tách vai trò điều phối và chỉ đạo công việc dùng AI khỏi việc tự code/chạy test; giữ bản cũ và chỉ ra xác nhận cần có trước bàn giao. |
+| 5. Nội dung do AI tạo/sửa | Codex tạo nhánh docs/SCRUM-112-hung-update-2026-12-09 từ main 4fc9622; đọc Jira SCRUM-112, trạng thái/reviewer/head PR #146/#164/#165/#166, bản #142 đã merge và review #163. Bổ sung 5 câu đề xuất, ma trận bằng chứng/phạm vi, mục C1–C4, trạng thái chưa gửi Hiển và Revision History vào hung-pa5-contribution.md. Giữ nguyên phần thân bản 05–07/12 dưới nhãn lịch sử, không xóa dấu vết lời nháp cũ. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu cập nhật bằng chứng; ngày 09/12 trực tiếp trả lời C1/C2/C3: vai trò mô tả đúng; Codex sửa file/chạy lệnh, Hưng giao việc và đọc kết quả, chưa tự chạy lại; chỉ nêu công việc có bằng chứng, không thêm nhận xét cá nhân. Sau đó Hưng chốt C4 đúng bản 5 câu để lưu, chưa gửi Hiển hoặc commit/push. Không suy thêm tự code/test, reviewer approval hoặc việc đã bàn giao từ xác nhận này hay merge #142/kết quả công cụ. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn hiện có của Hưng: không đính kèm ảnh/hội thoại AI; dùng nhật ký làm bản kê khai. Ghi nguyên văn prompt hiện tại; PR/ticket/test report là tài liệu bổ trợ đầu ra, không phải chat export hoặc xác nhận đóng góp cá nhân đã được Hưng duyệt. |
+
+### Phạm vi đối chiếu và giới hạn
+
+- Bản mới dẫn đúng nguồn và phạm vi: #146 ca 04 Pass riêng trên 4fc9622 + clock kiểm soát/mock AUTO; #164 retest 6 browser checks (4 API thật, 2 fake HTTP) và 39/39 smoke; #166 T021 19 document + 1 preview test mới, 102/102 editor tests và 2 fake-browser checks; #165 là cập nhật quản lý. Các PR vẫn chờ reviewer/merge ở lần đọc này; không cộng kết quả khác build hay coi là nghiệm thu toàn bộ feature.
+- Review #163 Request changes do Codex thực hiện/đăng theo yêu cầu Hưng; số 18 backend / 26 frontend là kết quả của phiên review trước, không phải Hưng tự chạy hoặc test chạy mới khi sửa đoạn đóng góp. Xác nhận cũ cho phiên khác không được áp vào hoạt động mới.
+- 5 câu mới chỉ là đề xuất dùng vai trò “coordinated / was responsible for / directed Codex-assisted work”. Hưng cần đọc, hiệu chỉnh bằng lời của mình và xác nhận C1/C2/C4; C3 chỉ thêm nếu tự cung cấp trải nghiệm cá nhân. Không tự viết rằng Hưng đã học được điều gì, thấy khó khăn gì hoặc tự kiểm chứng điều chưa xác nhận.
+- Giữ mốc chuẩn bị 05/12 và nội dung 05–07/12; thêm snapshot 09/12 cùng nguồn/trạng thái hiện tại. Review/merge bản #142 trước đó không duyệt đoạn mới. Không ghi kết quả họp/Retro 11/12 hoặc chuyển nháp thành báo cáo nhóm hoàn chỉnh.
+- Lượt này chỉ đọc nguồn và sửa tài liệu; không chạy lại runtime/test/build, sửa Jira, gửi tin nhắn cho Hiển, commit/push hoặc tạo PR. Kiểm tra phù hợp: đúng 5 câu, nguồn/link/bảng/attribution, bảo toàn bản cũ/AI log và whitespace. Mốc trước 10/12 cho đoạn cá nhân, 12/12 cho full SCRUM-112 được giữ theo kế hoạch; không bịa ngày gửi hoặc approval.
+
+
+### Xác nhận C1–C3 và chuẩn bị chốt C4 — 09/12/2026
+
+Sau phần soạn nháp ở trên, Hưng yêu cầu hỏi dưới dạng trắc nghiệm và đã trực tiếp trả lời:
+
+| Mục | Câu trả lời nguyên văn |
+| --- | --- |
+| C1 — vai trò | Đúng vai trò; giữ cách phân biệt trách nhiệm và phần Codex thực hiện. |
+| C2 — phần tự thực hiện | Codex sửa file/chạy lệnh; tôi giao việc và đọc kết quả, chưa tự chạy lại. |
+| C3 — nhận xét cá nhân | Chỉ nêu công việc có bằng chứng; không thêm nhận xét cá nhân. |
+
+Codex cập nhật bảng xác nhận và câu 3 để ghi rõ việc Hưng đọc kết quả được báo cáo, giữ đúng 5 câu và không thêm lời tự nhận trực tiếp code/chạy lại. C1 không được coi là chốt toàn bộ câu chữ: C4 cho bản 5 câu hiện tại còn phải hỏi riêng sau khi nội dung đã hiển thị. C4 pending, chưa gửi Hiển, chưa commit/push hoặc sửa trạng thái Jira. Các câu “chưa xác nhận” trong phạm vi soạn nháp trước lượt trắc nghiệm ở trên là snapshot trước khi nhận ba câu trả lời này; bảng hiện hành và mục này ghi xác nhận mới.
+
+
+### Chốt C4 — lưu đúng bản 5 câu, chưa bàn giao — 09/12/2026
+
+Hưng trả lời nguyên văn sau khi được hiển thị đầy đủ bản 5 câu: “Chốt bản 5 câu này để lưu; chưa gửi Hiển hoặc commit/push.” Codex giữ nguyên từng câu của phiên bản đã đưa ra ở C4, cập nhật trạng thái cá nhân xác nhận và bản ghi bàn giao thành đã chốt câu chữ nhưng chưa gửi. Các dòng C4 pending trong giai đoạn trước ở trên là snapshot trước câu trả lời này. Không thêm quyền gửi tin nhắn, thao tác Git, approval của Duy, tự chạy test, trải nghiệm cá nhân hoặc kết quả Review/Retro từ việc chốt câu chữ. Không commit/push, tạo PR, sửa Jira hoặc gửi Hiển trong lượt ghi nhận này.
+
+### Yêu cầu xuất bản Git tiếp theo — 09/12/2026
+
+Hưng yêu cầu nguyên văn: “Bạn hãy commit và push các thay đổi SCRUM-112 lên nhánh hiện tại với message đã đề xuất, tạo PR vào main và gán Duy làm reviewer giúp tôi nhé.” Yêu cầu này cho phép Codex thực hiện commit với message `docs(SCRUM-112): update Hung contribution with confirmed wording`, push nhánh `docs/SCRUM-112-hung-update-2026-12-09`, tạo PR vào main và yêu cầu `DucDuyNguyen15-IT` review. Các ghi chú chưa commit/push ở giai đoạn soạn nháp/C4 phía trên được giữ làm lịch sử; phạm vi Git được mở bằng yêu cầu mới này. Không gửi Hiển, không đổi 5 câu đã chốt, không coi yêu cầu review là approval hoặc SCRUM-112 Done. Kiểm tra tài liệu/whitespace và bảo toàn lịch sử do Codex thực hiện; không chạy lại runtime/test/build và không khai là Hưng tự chạy. Kết quả commit/push/PR được đối chiếu qua Git/GitHub sau thao tác, không tự điền giờ truy cập, model hay phiên bản ứng dụng.
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 
