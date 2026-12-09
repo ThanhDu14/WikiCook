@@ -355,7 +355,7 @@ thì ghi ở bảng cuối.
   | 3 | `SELECT email, status, avatar_storage_key FROM users WHERE id = ? FOR UPDATE`, đọc lại `status` | Không có dòng → 404; `status` không khớp cửa vào → 409 `ACCOUNT_STATE_CHANGED` hoặc 403 `ACCOUNT_SUSPENDED` |
   | 4 | **Chỉ khi `BANNED`**: `BlockedEmails.block(email)`, trước khi xóa `users` | Rollback |
   | 5 | Audit `ACCOUNT_DELETED`, `details = {"banned": true/false}`; `actor_id` tự về NULL theo FK | Rollback |
-  | 6 | `AuthoredRecipeCleanupPort.deleteUnpublished(userId)`, `CooksnapCleanupPort.deleteAll(userId)` | Rollback |
+  | 6 | `AuthoredRecipeCleanupPort.deleteUnpublished(userId)`. **Bỏ `CooksnapCleanupPort.deleteAll(userId)`** theo quyết định 2026-12-09 (PR #151, quyết định 5): cooksnap và ảnh được giữ, `cooksnaps.user_id` về NULL ở bước 7 (`V501` `SET NULL`), xem T098a. Code hiện tại còn gọi port này cho tới khi T098a xong | Rollback |
   | 7 | `DELETE FROM users WHERE id = ?` | Rollback |
   | 8 | `afterCommit`: xóa file avatar | Log `ERROR`, không đổi kết quả |
 
@@ -378,7 +378,7 @@ thì ghi ở bảng cuối.
   - **FR-034, FR-035**: phần `CASCADE` không làm được đi qua port (bảng cuối, mục 4, 6). Công thức
     `PUBLISHED`, `ARCHIVED` được giữ, tác giả về NULL; các trạng thái còn lại và revision đang mở bị
     xóa. 060 chưa có code nên `ProfileDefaultsConfig` có stand-in `JdbcAuthoredRecipeCleanup`; bảng
-    `cooksnaps` chưa có nên `CooksnapCleanupPort` mặc định không làm gì. *(Cập nhật 2026-12-02: `V501` đã có với `user_id SET NULL`, nên stand-in `JdbcCooksnapCleanup` thay bean không làm gì, xem dòng 4 của bảng cuối.)*
+    `cooksnaps` chưa có nên `CooksnapCleanupPort` mặc định không làm gì. *(Cập nhật 2026-12-02: `V501` đã có với `user_id SET NULL`, nên stand-in `JdbcCooksnapCleanup` thay bean không làm gì, xem dòng 4 của bảng cuối.)* **Thay thế 2026-12-09 (PR #151, quyết định 5):** cooksnap không còn đi qua port; bước 7 đặt `cooksnaps.user_id` về NULL và giữ dòng lẫn ảnh, hiện "Người dùng đã xóa" như review. Hai câu trên về `CooksnapCleanupPort` và `JdbcCooksnapCleanup` chỉ mô tả code cũ; phần còn lại của đoạn này (công thức) vẫn đúng. Việc sửa code ở T098a, giao diện ở T098b.
   - **Sau khi xóa**: frontend xóa token, báo tab khác qua `BroadcastChannel`, rồi
     `location.replace('/goodbye')`. Cookie `wc_rt` còn lại vô hại: refresh kế tiếp nhận 401 vì phiên
     đã mất (FR-032). Phiên khác bị từ chối ở bước 1 của 010 R1.
