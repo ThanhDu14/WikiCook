@@ -89,26 +89,33 @@ export function ImportMealPlanDialog({
 }: Props) {
   const [weekStart, setWeekStart] = useState(initialWeek);
   const [mode, setMode] = useState<ImportMealPlanRequest['mode']>('MERGE');
-  const [preview, setPreview] = useState<Preview>({ kind: 'loading' });
+  // The preview remembers which week and attempt it answers: while another loads, the dialog shows the skeleton.
+  const [reloadToken, setReloadToken] = useState(0);
+  const [loaded, setLoaded] = useState<{ request: string; preview: Preview } | null>(null);
+  const previewRequest = `${weekStart}#${reloadToken}`;
+  const preview: Preview = useMemo(
+    () => (loaded?.request === previewRequest ? loaded.preview : { kind: 'loading' }),
+    [loaded, previewRequest],
+  );
   const [excluded, setExcluded] = useState<ReadonlySet<number>>(new Set());
   const [servings, setServings] = useState<ReadonlyMap<number, number>>(new Map());
-  const [reloadToken, setReloadToken] = useState(0);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const inFlight = useRef(false);
   const lastRequest = useRef<{ body: string; key: string } | null>(null);
 
   useEffect(() => {
+    // a preview of a week the user already left is ignored
     let current = true;
-    setPreview({ kind: 'loading' });
-    setExcluded(new Set());
-    setServings(new Map());
+    const request = `${weekStart}#${reloadToken}`;
     loadPreview(weekStart).then(
-      (data) => current && setPreview(data.dishes.length > 0 ? { kind: 'ready', data } : { kind: 'empty' }),
+      (data) =>
+        current &&
+        setLoaded({ request, preview: data.dishes.length > 0 ? { kind: 'ready', data } : { kind: 'empty' } }),
       (cause: unknown) => {
         if (!current) return;
         const status = (cause as { status?: number } | null)?.status;
-        setPreview({ kind: status === 422 ? 'empty' : 'error' });
+        setLoaded({ request, preview: { kind: status === 422 ? 'empty' : 'error' } });
       },
     );
     return () => {
@@ -127,6 +134,8 @@ export function ImportMealPlanDialog({
 
   function changeWeek(delta: number) {
     setFailed(false);
+    setExcluded(new Set());
+    setServings(new Map());
     setWeekStart((w) => addWeeks(w, delta));
   }
 

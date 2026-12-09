@@ -38,16 +38,17 @@ export function RecipeIngredientsPanel({ recipe, importRecipe = defaultImport }:
     [recipe],
   );
   const hasOptional = importable.ingredients.length < recipe.ingredients.length;
+  const previewRows = preview.rows;
   const groups = useMemo(() => {
-    const result: { name: string | null; rows: typeof preview.rows }[] = [];
-    preview.rows.forEach((row) => {
+    const result: { name: string | null; rows: typeof previewRows }[] = [];
+    previewRows.forEach((row) => {
       const name = row.group ?? null;
       const last = result[result.length - 1];
       if (last && last.name === name) last.rows.push(row);
       else result.push({ name, rows: [row] });
     });
     return result;
-  }, [preview.rows]);
+  }, [previewRows]);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [addedCount, setAddedCount] = useState<number | null>(null);
