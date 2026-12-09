@@ -2,6 +2,9 @@ package com.wikicook.review.service;
 
 import com.wikicook.common.media.CooksnapKeys;
 import com.wikicook.common.media.MediaStorage;
+import com.wikicook.review.repository.CooksnapFilesPendingRepository;
+import com.wikicook.review.repository.CooksnapFilesPendingRepository.Move;
+import com.wikicook.review.repository.CooksnapFilesPendingRepository.Pending;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,6 +17,11 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
  * Cooksnap files in the shared {@link MediaStorage} (local disk or S3, {@code wikicook.media.storage}), under the keys
  * of {@link CooksnapKeys}. Writes are undone when the transaction rolls back; deletions and hiding happen after it
  * commits, so the database and the files never disagree about a committed Cooksnap.
+ *
+ * <p>A hide or restore is first recorded in {@code cooksnaps.files_pending}, inside the transaction that changes the
+ * status. The move after commit clears it; when the media store fails (an S3 outage, say) the mark stays and
+ * {@link #retryPending(int)}, run by {@code CooksnapFileSyncJob}, moves the files later. A hidden photo therefore never
+ * stays on the public path for good (070 FR-008, UC-070-02 §8).
  */
 @Service
 public class MediaStorageCooksnapService implements StorageService {
@@ -21,9 +29,11 @@ public class MediaStorageCooksnapService implements StorageService {
     private static final Logger log = LoggerFactory.getLogger(MediaStorageCooksnapService.class);
 
     private final MediaStorage storage;
+    private final CooksnapFilesPendingRepository pending;
 
-    public MediaStorageCooksnapService(MediaStorage storage) {
+    public MediaStorageCooksnapService(MediaStorage storage, CooksnapFilesPendingRepository pending) {
         this.storage = storage;
+        this.pending = pending;
     }
 
     @Override
@@ -72,12 +82,42 @@ public class MediaStorageCooksnapService implements StorageService {
 
     @Override
     public void registerPostCommitHide(String storageKey) {
-        afterCommit(storageKey, "moving hidden files off the public paths", () -> moveFiles(storageKey, true));
+        pending.mark(storageKey, Move.HIDE);
+        afterCommit(storageKey, "moving hidden files off the public paths", () -> sync(storageKey, Move.HIDE));
     }
 
     @Override
     public void registerPostCommitRestore(String storageKey) {
-        afterCommit(storageKey, "moving restored files back to the public paths", () -> moveFiles(storageKey, false));
+        pending.mark(storageKey, Move.RESTORE);
+        afterCommit(storageKey, "moving restored files back to the public paths", () -> sync(storageKey, Move.RESTORE));
+    }
+
+    /**
+     * Moves the files of every Cooksnap still marked in {@code files_pending}, oldest first, at most {@code limit}.
+     *
+     * @return how many were moved and cleared
+     */
+    public int retryPending(int limit) {
+        int done = 0;
+        for (Pending p : pending.findPending(limit)) {
+            if (sync(p.storageKey(), p.move())) {
+                done++;
+            }
+        }
+        return done;
+    }
+
+    /** Moves the files and clears the mark; on failure the mark stays for the next retry. */
+    private boolean sync(String storageKey, Move move) {
+        try {
+            moveFiles(storageKey, move == Move.HIDE);
+        } catch (RuntimeException e) {
+            log.warn("Failed to {} the files of storageKey {}, will retry: {}", move == Move.HIDE ? "hide" : "restore",
+                    storageKey, e.getMessage());
+            return false;
+        }
+        pending.clear(storageKey, move);
+        return true;
     }
 
     private void afterCommit(String storageKey, String what, Runnable action) {
@@ -94,7 +134,12 @@ public class MediaStorageCooksnapService implements StorageService {
         }
     }
 
+    /**
+     * Moves the photo and its thumbnail; both are tried even when one fails, then the first failure is thrown. A move
+     * is a no-op once its source is gone, so a retry after a half-done move is safe.
+     */
     private void moveFiles(String storageKey, boolean hide) {
+        RuntimeException failure = null;
         for (boolean thumbnail : new boolean[] {false, true}) {
             String publicKey = CooksnapKeys.publicKey(storageKey, thumbnail);
             String hiddenKey = CooksnapKeys.hiddenKey(storageKey, thumbnail);
@@ -105,9 +150,15 @@ public class MediaStorageCooksnapService implements StorageService {
                     storage.move(hiddenKey, publicKey);
                 }
             } catch (RuntimeException e) {
-                log.warn("Failed to {} file {} of storageKey {}: {}", hide ? "hide" : "restore",
-                        thumbnail ? "thumbnail" : "full", storageKey, e.getMessage());
+                if (failure == null) {
+                    failure = e;
+                } else {
+                    failure.addSuppressed(e);
+                }
             }
+        }
+        if (failure != null) {
+            throw failure;
         }
     }
 

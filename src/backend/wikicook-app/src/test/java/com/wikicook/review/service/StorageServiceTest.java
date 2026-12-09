@@ -1,6 +1,13 @@
 package com.wikicook.review.service;
 
 import com.wikicook.common.media.LocalDiskMediaStorage;
+import com.wikicook.common.media.MediaStorage;
+import com.wikicook.review.repository.CooksnapFilesPendingRepository;
+import com.wikicook.review.repository.CooksnapFilesPendingRepository.Move;
+import com.wikicook.review.repository.CooksnapFilesPendingRepository.Pending;
+import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -11,6 +18,10 @@ import java.io.IOException;
 import java.nio.file.Path;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 /** Cooksnap files over the shared media store; the local disk store stands in for S3, which shares its contract. */
 class StorageServiceTest {
@@ -19,10 +30,12 @@ class StorageServiceTest {
     Path tempDir;
 
     private MediaStorageCooksnapService storageService;
+    private CooksnapFilesPendingRepository pending;
 
     @BeforeEach
     void setUp() {
-        storageService = new MediaStorageCooksnapService(new LocalDiskMediaStorage(tempDir));
+        pending = mock(CooksnapFilesPendingRepository.class);
+        storageService = new MediaStorageCooksnapService(new LocalDiskMediaStorage(tempDir), pending);
     }
 
     @Test
@@ -118,5 +131,65 @@ class StorageServiceTest {
 
         assertThat(tempDir.resolve("hidden/cooksnaps/cs_twice.webp")).doesNotExist();
         assertThat(tempDir.resolve("cooksnaps/cs_twice.webp")).doesNotExist();
+    }
+
+    @Test
+    @DisplayName("Hide marks files_pending, then clears it once the files moved")
+    void testHideMarksAndClearsPending() {
+        String key = "cs_mark.webp";
+        storageService.store(key, new byte[]{1}, new byte[]{2});
+
+        storageService.registerPostCommitHide(key);
+
+        verify(pending).mark(key, Move.HIDE);
+        verify(pending).clear(key, Move.HIDE);
+    }
+
+    @Test
+    @DisplayName("When the store fails the hide stays pending; the retry moves the files and clears it (070 FR-008)")
+    void testFailedHideIsRetried() {
+        String key = "cs_outage.webp";
+        AtomicBoolean outage = new AtomicBoolean(true);
+        MediaStorage disk = new LocalDiskMediaStorage(tempDir);
+        // an S3 outage: every write fails while it lasts
+        MediaStorage flaky = new MediaStorage() {
+            @Override
+            public void store(String k, byte[] content) {
+                if (outage.get()) {
+                    throw new IllegalStateException("S3 unavailable");
+                }
+                disk.store(k, content);
+            }
+
+            @Override
+            public Optional<Resource> load(String k) {
+                return disk.load(k);
+            }
+
+            @Override
+            public void delete(String k) {
+                disk.delete(k);
+            }
+        };
+        disk.store("cooksnaps/" + key, new byte[]{1, 2});
+        disk.store("cooksnaps/thumb_" + key, new byte[]{3});
+        MediaStorageCooksnapService service = new MediaStorageCooksnapService(flaky, pending);
+
+        service.registerPostCommitHide(key);
+
+        verify(pending).mark(key, Move.HIDE);
+        verify(pending, never()).clear(key, Move.HIDE);
+        assertThat(tempDir.resolve("cooksnaps/" + key)).exists();
+
+        outage.set(false);
+        when(pending.findPending(100)).thenReturn(List.of(new Pending(key, Move.HIDE)));
+
+        assertThat(service.retryPending(100)).isEqualTo(1);
+
+        verify(pending).clear(key, Move.HIDE);
+        assertThat(tempDir.resolve("cooksnaps/" + key)).doesNotExist();
+        assertThat(tempDir.resolve("cooksnaps/thumb_" + key)).doesNotExist();
+        assertThat(tempDir.resolve("hidden/cooksnaps/" + key)).exists();
+        assertThat(tempDir.resolve("hidden/cooksnaps/thumb_" + key)).exists();
     }
 }
