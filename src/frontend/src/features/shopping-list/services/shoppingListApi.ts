@@ -4,6 +4,7 @@ import type {
   ImportMealPlanRequest,
   ImportRecipeRequest,
   ItemProvenance,
+  MealPlanImportPreview,
   ShoppingList,
 } from './types';
 
@@ -34,6 +35,10 @@ export const shoppingListApi = {
       body: JSON.stringify(request),
       headers: { 'Idempotency-Key': idempotencyKey },
     }),
+
+  /** The dishes and ingredients a meal-plan import of this week would use, for the review before it (Q10). */
+  previewMealPlan: (weekStart: string) =>
+    api.get<MealPlanImportPreview>(`${BASE}/active/import/meal-plan/preview?weekStart=${encodeURIComponent(weekStart)}`),
 
   /** Every available dish of a week, scaled and summed (US2 FR-004). */
   importMealPlan: (request: ImportMealPlanRequest, idempotencyKey: string) =>

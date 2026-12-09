@@ -466,9 +466,9 @@ export function ChecklistScreen() {
           skippedUnavailable={importing.skippedUnavailable}
           listHasItems={total > 0}
           error={error}
-          onSubmit={async (request) => {
+          onSubmit={async (request, idempotencyKey) => {
             setNotice(null);
-            await importMealPlan(request);
+            await importMealPlan(request, idempotencyKey);
           }}
           onClose={closeImport}
         />

@@ -124,9 +124,9 @@ export function useShoppingList() {
     [mutate],
   );
 
-  /** One click is one import: the key travels with the request so a repeat can be recognised (FR-004). */
+  /** As importRecipe: the dialog keeps one key per request so its retry is recognised as a repeat (FR-004). */
   const importMealPlan = useCallback(
-    (request: ImportMealPlanRequest, idempotencyKey: string = crypto.randomUUID()) =>
+    (request: ImportMealPlanRequest, idempotencyKey: string) =>
       mutate(() => shoppingListApi.importMealPlan(request, idempotencyKey)),
     [mutate],
   );

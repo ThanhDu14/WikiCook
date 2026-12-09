@@ -204,36 +204,55 @@ describe('ChecklistScreen (SL-01 / SL-02)', () => {
     await waitFor(() => expect(screen.getAllByText('Thịt bò').length).toBeGreaterThan(0));
   });
 
-  it('imports a week of the meal plan from the empty list', async () => {
+  it('imports a week of the meal plan from the empty list, after its review', async () => {
     let body: unknown = null;
+    let key: string | null = null;
     server.use(
+      http.get(`${BASE}/active/import/meal-plan/preview`, ({ request }) =>
+        HttpResponse.json({
+          weekStart: new URL(request.url).searchParams.get('weekStart'),
+          skippedUnavailable: 0,
+          dishes: [
+            {
+              mealPlanItemId: 7,
+              recipeId: 1,
+              recipeTitle: 'Bò kho',
+              baseServings: 2,
+              servings: 2,
+              ingredients: [{ ingredientId: 1, name: 'Thịt bò', quantity: 500, unit: 'g' }],
+            },
+          ],
+        }),
+      ),
       http.post(`${BASE}/active/import/meal-plan`, async ({ request }) => {
         body = await request.json();
+        key = request.headers.get('Idempotency-Key');
         return HttpResponse.json(fullList);
       }),
     );
     const user = setup(makeList({ aisleGroups: [] }));
 
     await user.click((await screen.findAllByRole('button', { name: 'Nhập từ thực đơn tuần' }))[0]);
+    expect(await screen.findByRole('checkbox', { name: 'Thịt bò' })).toBeChecked();
     await user.click(screen.getByRole('button', { name: 'Nhập nguyên liệu' }));
 
     expect((await screen.findAllByText('Thịt bò')).length).toBe(2);
-    expect(body).toMatchObject({ mode: 'MERGE' });
+    expect(body).toMatchObject({ mode: 'MERGE', excludedIngredientIds: [], servingOverrides: [] });
+    expect(key).toMatch(/^[0-9a-f-]{36}$/);
   });
 
-  it('explains an empty week and keeps the dialog open', async () => {
+  it('explains an empty week and offers nothing to import', async () => {
     server.use(
-      http.post(`${BASE}/active/import/meal-plan`, () =>
+      http.get(`${BASE}/active/import/meal-plan/preview`, () =>
         HttpResponse.json({ status: 422, code: 'EMPTY_MEAL_PLAN', detail: 'empty' }, { status: 422 }),
       ),
     );
     const user = setup(makeList({ aisleGroups: [] }));
 
     await user.click((await screen.findAllByRole('button', { name: 'Nhập từ thực đơn tuần' }))[0]);
-    await user.click(screen.getByRole('button', { name: 'Nhập nguyên liệu' }));
 
     expect(await screen.findByText('Thực đơn tuần này chưa có món nào để đi chợ.')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Nhập nguyên liệu' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Nhập nguyên liệu' })).toBeDisabled();
   });
 
   it('copies the list as text', async () => {

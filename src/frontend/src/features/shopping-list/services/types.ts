@@ -57,6 +57,24 @@ export interface CreateCustomItemRequest {
 export interface ImportMealPlanRequest {
   weekStart: string;
   mode: 'MERGE' | 'ARCHIVE_AND_NEW';
+  /** Ingredients deselected in the review, left out of every dish of the week. */
+  excludedIngredientIds?: number[];
+  /** Servings changed in the review, per dish of the plan. */
+  servingOverrides?: { mealPlanItemId: number; targetServings: number }[];
+}
+
+/** GET /shopping-lists/import/meal-plan/preview: what the weekly import would use, unscaled (Q10). */
+export interface MealPlanImportPreview {
+  weekStart: string;
+  skippedUnavailable: number;
+  dishes: {
+    mealPlanItemId: number;
+    recipeId: number;
+    recipeTitle: string;
+    baseServings: number;
+    servings: number;
+    ingredients: { ingredientId: number; name: string; quantity: number | null; unit: string | null }[];
+  }[];
 }
 
 export interface ImportRecipeRequest {
