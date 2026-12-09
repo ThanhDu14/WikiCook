@@ -136,16 +136,16 @@ public interface DietaryProfilePort {
 - Nút bấm *"Thêm vào danh sách mua sắm"* (kèm icon giỏ hàng) xuất hiện bên cạnh phần "Khẩu phần" của công thức.
 - Khi người dùng bấm nút:
   1. Frontend đọc số lượng khẩu phần hiện tại đang chọn trên giao diện (`targetServings`).
-  2. Mở `PreImportBottomSheet` hiển thị danh sách nguyên liệu của công thức.
+  2. Mở `PreImportBottomSheet` hiển thị danh sách nguyên liệu của công thức. Nguyên liệu tùy chọn vẫn hiện trong phần đọc công thức (ghi "(tùy chọn)") nhưng không có trong sheet, vì cổng import của 060 bỏ qua chúng; số món báo "Đã thêm N món" chỉ đếm những gì thật sự vào danh sách.
   3. Cung cấp checkbox bỏ chọn từng món và nút tiện ích 1-chạm *"Bỏ chọn gia vị cơ bản"*.
-  4. Bấm "Thêm vào danh sách": Gọi `POST /api/v1/shopping-lists/import/recipe` kèm header `Idempotency-Key` (UUIDv4) để chống double-click.
+  4. Bấm "Thêm vào danh sách": Gọi `POST /api/v1/shopping-lists/import/recipe` kèm header `Idempotency-Key` (UUIDv4), sinh một lần cho mỗi lần mở sheet và giữ nguyên khi thử lại. Backend ghi khóa theo (người dùng, thao tác) trong cùng transaction với lần import (bảng `shopping_list_import_keys`, V505): yêu cầu lặp lại cùng khóa không nhập thêm và trả về danh sách của lần đầu.
 
 ### 3.2. Điểm nhúng tại Meal Planner Grid (`030-meal-planner` & `031-ai-weekly-meal-planner`)
 - Nút bấm *"Tạo danh sách mua sắm"* ở thanh công cụ đầu tuần của lịch ăn.
 - Khi bấm:
   1. Kiểm tra kế hoạch tuần có món nào chưa. Nếu 0 món, hiển thị alert theo Edge Case 1.
-  2. Mở modal tổng hợp tất cả nguyên liệu trong 21 ô.
+  2. Mở modal tổng hợp tất cả nguyên liệu trong 21 ô: modal gọi `GET /api/v1/shopping-lists/import/meal-plan/preview?weekStart=` (cùng nguồn với lệnh import), hiển thị từng món với nút đổi khẩu phần và bảng nguyên liệu đã nhân, cộng dồn, có checkbox từng dòng và nút *"Bỏ chọn gia vị cơ bản"* (Q10). Đổi tuần thì tải lại và bỏ các lựa chọn cũ.
   3. Nếu người dùng đang có một active shopping list có sẵn món, modal hiển thị thêm lựa chọn 2 radio buttons (Q3):
      - `MERGE`: Gộp thêm vào danh sách hiện tại.
      - `ARCHIVE_AND_NEW`: Lưu trữ danh sách cũ vào lịch sử và bắt đầu danh sách mới toanh.
-  4. Bấm "Xác nhận tạo": Gọi `POST /api/v1/shopping-lists/import/meal-plan`.
+  4. Bấm "Xác nhận tạo": Gọi `POST /api/v1/shopping-lists/import/meal-plan` với `excludedIngredientIds`, `servingOverrides` (chỉ các món đã đổi khẩu phần) và header `Idempotency-Key`. Khóa giữ nguyên khi thử lại đúng yêu cầu đó; đổi tuần, chế độ, lựa chọn hay khẩu phần thì sinh khóa mới.

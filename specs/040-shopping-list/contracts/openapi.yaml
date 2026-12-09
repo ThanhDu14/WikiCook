@@ -319,7 +319,10 @@ paths:
           schema:
             type: string
             format: uuid
-          description: Khóa duy nhất do client sinh ra để chống gửi trùng lặp yêu cầu.
+          description: >-
+            Khóa do client sinh ra, giữ nguyên khi thử lại cùng một yêu cầu. Phạm vi là (người dùng, thao tác import):
+            yêu cầu lặp lại cùng khóa không nhập thêm gì và trả về danh sách mà yêu cầu đầu tiên đã tạo; hai yêu cầu
+            đồng thời cùng khóa chỉ nhập một lần. Khóa được giữ 24 giờ.
       requestBody:
         required: true
         content:
@@ -352,6 +355,10 @@ paths:
           schema:
             type: string
             format: uuid
+          description: >-
+            Như import công thức: lặp lại cùng khóa không cộng dồn lần nữa và không lưu trữ danh sách thêm lần nào
+            (ARCHIVE_AND_NEW), mà trả về danh sách của yêu cầu đầu tiên. Đổi tuần, chế độ, lựa chọn hay khẩu phần là
+            một yêu cầu mới với khóa mới.
       requestBody:
         required: true
         content:
@@ -371,6 +378,36 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '422':
           $ref: '#/components/responses/UnprocessableEntity'
+
+  /shopping-lists/import/meal-plan/preview:
+    get:
+      summary: Xem trước nguyên liệu của tuần trước khi nhập (Q10, FR-004)
+      description: >-
+        Các món khả dụng của tuần và nguyên liệu chưa nhân khẩu phần, lấy từ cùng nguồn với lệnh nhập (bỏ nguyên liệu
+        tùy chọn và món không còn khả dụng). Client nhân theo khẩu phần, cho bỏ chọn nguyên liệu (kể cả "Bỏ chọn gia vị
+        cơ bản") và đổi khẩu phần từng món, rồi gửi excludedIngredientIds và servingOverrides cho POST import/meal-plan.
+      operationId: previewMealPlanImport
+      parameters:
+        - name: weekStart
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+          description: Thứ Hai của tuần (yyyy-MM-dd)
+      responses:
+        '200':
+          description: Các món và nguyên liệu của tuần.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MealPlanImportPreview'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          description: Tuần chưa có món nào khả dụng (code EMPTY_MEAL_PLAN).
 
 components:
   securitySchemes:
@@ -745,6 +782,55 @@ components:
           items:
             type: integer
             format: int64
+
+    MealPlanImportPreview:
+      type: object
+      required: [weekStart, skippedUnavailable, dishes]
+      properties:
+        weekStart:
+          type: string
+          format: date
+        skippedUnavailable:
+          type: integer
+          description: Số món bị bỏ qua vì công thức không còn khả dụng (030 FR-025)
+        dishes:
+          type: array
+          items:
+            type: object
+            required: [mealPlanItemId, recipeId, recipeTitle, baseServings, servings, ingredients]
+            properties:
+              mealPlanItemId:
+                type: integer
+                format: int64
+              recipeId:
+                type: integer
+                format: int64
+              recipeTitle:
+                type: string
+              baseServings:
+                type: number
+                description: Khẩu phần gốc của công thức, cơ sở của quantity
+              servings:
+                type: number
+                description: Khẩu phần đã lên trong thực đơn
+              ingredients:
+                type: array
+                items:
+                  type: object
+                  required: [ingredientId, name]
+                  properties:
+                    ingredientId:
+                      type: integer
+                      format: int64
+                    name:
+                      type: string
+                    quantity:
+                      type: number
+                      nullable: true
+                      description: null với lượng định tính ("vừa đủ")
+                    unit:
+                      type: string
+                      nullable: true
 
     ServingOverrideDto:
       type: object
