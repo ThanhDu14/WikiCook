@@ -6,6 +6,10 @@ export interface PreviewIngredient {
   /** null for qualitative amounts such as "vừa đủ"; the text then sits in `unit`. */
   quantity: number | null;
   unit: string | null;
+  /** Reader-only details of the recipe page: the group heading, the row's note, and whether it is optional. */
+  group?: string | null;
+  note?: string | null;
+  optional?: boolean;
 }
 
 /** What the 020 recipe detail view hands to the pre-import sheet (contracts/integration.md 3.1). */

@@ -1,49 +1,92 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { RecipeSaveButton } from '@/features/collections/components/RecipeSaveButton';
-import { RecipeCard } from '@/shared/ui/RecipeCard';
+import { AuthContext } from '@/features/auth/authContext';
 import { searchApi } from '../api/searchApi';
+import { CategoryTile } from '../components/CategoryTile';
 import { QuickFilters } from '../components/QuickFilters';
+import { RecipeRow } from '../components/RecipeRow';
 import { SearchBox } from '../components/SearchBox';
 import { strings } from '../strings.vi';
-import type { RecipeCard as RecipeCardType } from '../types';
+import type { RecipeCard as RecipeCardType, SearchResponse, TaxonomyOption } from '../types';
+
+const TONES = ['warm', 'olive', 'saffron', 'cream'] as const;
+const MAX_TILES = 8;
+
+/**
+ * Rows of everyday family dishes, so the page is not only the latest posts. Only presentation: a row shows only while
+ * its slug is an active category of GET /recipes/search/options (020 FR-009), since an unknown slug would be dropped
+ * by the search and the row would list unrelated dishes under its title.
+ */
+const CATEGORY_ROWS = [
+  { slug: 'mon-kho', title: 'Món kho đưa cơm', subtitle: 'Đậm đà, để được lâu, hợp bữa cơm nhà' },
+  { slug: 'mon-canh', title: 'Canh cho bữa cơm', subtitle: 'Thanh mát, nấu nhanh trong 30 phút' },
+  { slug: 'mon-xao', title: 'Món xào nhanh gọn', subtitle: 'Lửa lớn, vài phút là xong' },
+] as const;
+
+const loadNewest = () => searchApi.searchRecipes({ sort: 'NEWEST' });
+
+/**
+ * One search per category for the whole page: its tile and its row share it. A failure is forgotten, so a retry of
+ * the row searches again.
+ */
+function categorySearches() {
+  const cache = new Map<string, Promise<SearchResponse>>();
+  return (slug: string) => {
+    let search = cache.get(slug);
+    if (!search) {
+      search = searchApi.searchRecipes({ category: [slug] });
+      search.catch(() => cache.delete(slug));
+      cache.set(slug, search);
+    }
+    return search;
+  };
+}
 
 export function HomePage() {
   const navigate = useNavigate();
+  const displayName = useContext(AuthContext)?.account?.displayName;
 
-  const [featured, setFeatured] = useState<RecipeCardType[]>([]);
+  // The admin-managed categories (020 FR-009); null while loading, [] when they cannot be loaded.
+  const [categories, setCategories] = useState<TaxonomyOption[] | null>(null);
+  useEffect(() => {
+    let active = true;
+    searchApi.getSearchOptions().then(
+      (options) => active && setCategories(options.categories),
+      () => active && setCategories([]),
+    );
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const [loadCategory] = useState(categorySearches);
+  const loaders = useMemo(() => {
+    const bySlug = new Map<string, () => Promise<SearchResponse>>();
+    (categories ?? []).forEach((c) => bySlug.set(c.slug, () => loadCategory(c.slug)));
+    return bySlug;
+  }, [categories, loadCategory]);
+  const tiles = (categories ?? []).slice(0, MAX_TILES);
+  const rows = CATEGORY_ROWS.filter((row) => loaders.has(row.slug));
+
+  const [featured, setFeatured] = useState<RecipeCardType | null>(null);
   const [loadingFeatured, setLoadingFeatured] = useState(true);
   const [errorFeatured, setErrorFeatured] = useState(false);
-
-  const [newest, setNewest] = useState<RecipeCardType[]>([]);
-  const [loadingNewest, setLoadingNewest] = useState(true);
-  const [errorNewest, setErrorNewest] = useState(false);
+  const [coverFailed, setCoverFailed] = useState(false);
 
   // setState only after the response, so the effect below never sets state synchronously.
   const fetchFeatured = useCallback(
     () =>
       searchApi
         .getFeaturedRecipes()
-        .then((res) => setFeatured(res.items))
+        .then((res) => setFeatured(res.items[0] ?? null))
         .catch(() => setErrorFeatured(true))
         .finally(() => setLoadingFeatured(false)),
     [],
   );
 
-  const fetchNewest = useCallback(
-    () =>
-      searchApi
-        .searchRecipes({ sort: 'NEWEST' })
-        .then((res) => setNewest(res.items))
-        .catch(() => setErrorNewest(true))
-        .finally(() => setLoadingNewest(false)),
-    [],
-  );
-
   useEffect(() => {
     void fetchFeatured();
-    void fetchNewest();
-  }, [fetchFeatured, fetchNewest]);
+  }, [fetchFeatured]);
 
   const retryFeatured = () => {
     setLoadingFeatured(true);
@@ -51,115 +94,83 @@ export function HomePage() {
     void fetchFeatured();
   };
 
-  const retryNewest = () => {
-    setLoadingNewest(true);
-    setErrorNewest(false);
-    void fetchNewest();
-  };
-
   const handleSearch = (keyword: string) => {
     const trimmed = keyword.trim();
-    if (trimmed) {
-      const params = new URLSearchParams({ q: trimmed });
-      navigate(`/search?${params.toString()}`);
-    } else {
-      navigate('/search');
-    }
+    navigate(trimmed ? `/search?${new URLSearchParams({ q: trimmed }).toString()}` : '/search');
   };
 
-  const featuredRecipe = featured[0] ?? null;
+  const cover = featured?.coverImageUrl && !coverFailed ? featured.coverImageUrl : null;
 
   return (
-    <div className="wk-desktop flex flex-col gap-ds-6">
-      <section className="wx-hero">
-        <div className="sx-stack gap-5">
-          <p className="wk-eyebrow">{strings.home.greeting}</p>
+    <div className="wk-desktop flex flex-col gap-ds-7">
+      <section className={`wx-hero wx-home-hero${cover ? ' has-cover' : ''}`}>
+        {cover && <img className="wx-home-hero__bg" src={cover} alt="" onError={() => setCoverFailed(true)} />}
+        {loadingFeatured && <div className="wx-home-hero__bg wk-skel" aria-busy="true" data-testid="featured-skeleton" />}
+
+        <div className="wx-home-hero__content">
+          <p className="wk-eyebrow">{displayName ? `Chào ${displayName}` : strings.home.greeting}</p>
           <h1 className="wk-display">{strings.home.title}</h1>
-          <SearchBox
-            onSearch={handleSearch}
-            inputClassName="min-h-[56px] min-[901px]:min-h-[60px] shadow-1"
-          />
+          <SearchBox onSearch={handleSearch} inputClassName="min-h-[56px] min-[901px]:min-h-[60px] shadow-2" />
           <QuickFilters />
         </div>
 
-        {loadingFeatured && (
-          <div
-            className="wk-skel min-h-[260px] rounded-md"
-            aria-busy="true"
-            data-testid="featured-skeleton"
-          />
-        )}
-
         {!loadingFeatured && errorFeatured && (
-          <div className="wk-state wk-state--error" role="alert">
+          <div className="wx-home-hero__featured wk-state wk-state--error" role="alert">
             <p>{strings.home.featuredError}</p>
-            <button
-              type="button"
-              className="wk-btn wk-btn--secondary wk-btn--sm"
-              onClick={retryFeatured}
-            >
+            <button type="button" className="wk-btn wk-btn--secondary wk-btn--sm" onClick={retryFeatured}>
               {strings.errorState.retry}
             </button>
           </div>
         )}
 
-        {!loadingFeatured && !errorFeatured && featuredRecipe && (
-          <RecipeCard
-            recipe={featuredRecipe}
-            featured
-            badge={strings.home.featuredBadge}
-            actions={<RecipeSaveButton recipeId={featuredRecipe.id} />}
-          />
+        {!loadingFeatured && !errorFeatured && featured && (
+          <Link to={`/recipes/${featured.id}`} state={{ title: featured.title }} className="wx-home-hero__featured">
+            <span className="wk-badge wk-badge--ai">{strings.home.featuredBadge}</span>
+            <strong className="wx-home-hero__title">{featured.title}</strong>
+            <span className="wk-small wk-muted">
+              {strings.recipeCard.timeMinutes(featured.totalTimeMinutes)} · {strings.difficulty[featured.difficulty] ?? featured.difficulty}
+            </span>
+          </Link>
         )}
       </section>
 
-      {(loadingNewest || errorNewest || newest.length > 0) && (
-        <section className="flex flex-col gap-ds-4" aria-labelledby="newest-heading">
-          <div className="wx-head">
-            <div>
-              <h2 id="newest-heading">{strings.home.newRecipesTitle}</h2>
-            </div>
-            <div className="sx-row flex-wrap">
-              <Link to="/search?sort=NEWEST" className="wk-link inline-flex min-h-[44px] items-center">
-                {strings.home.viewAll}
-              </Link>
-            </div>
-          </div>
-
-          {loadingNewest && (
-            <div
-              className="wx-cards wx-cards--4"
-              aria-busy="true"
-              data-testid="newest-skeleton"
-            >
-              {[0, 1, 2, 3].map((i) => (
-                <div key={i} className="wk-skel min-h-[240px] rounded-md" />
-              ))}
-            </div>
-          )}
-
-          {!loadingNewest && errorNewest && (
-            <div className="wk-state wk-state--error" role="alert">
-              <p>{strings.home.newestError}</p>
-              <button
-                type="button"
-                className="wk-btn wk-btn--secondary wk-btn--sm"
-                onClick={retryNewest}
-              >
-                {strings.errorState.retry}
-              </button>
-            </div>
-          )}
-
-          {!loadingNewest && !errorNewest && newest.length > 0 && (
-            <div className="wx-cards wx-cards--4">
-              {newest.slice(0, 4).map((recipe) => (
-                <RecipeCard key={recipe.id} recipe={recipe} actions={<RecipeSaveButton recipeId={recipe.id} />} />
-              ))}
-            </div>
-          )}
+      {tiles.length > 0 && (
+        <section aria-labelledby="categories-heading" className="flex flex-col gap-ds-4">
+          <h2 id="categories-heading">Tìm theo loại món</h2>
+          <nav className="wx-home-cats" aria-label="Loại món">
+            {tiles.map((tile, index) => (
+              <CategoryTile
+                key={tile.slug}
+                slug={tile.slug}
+                name={tile.name}
+                tone={TONES[index % TONES.length]}
+                load={loaders.get(tile.slug)!}
+              />
+            ))}
+          </nav>
         </section>
       )}
+
+      <RecipeRow
+        id="newest-heading"
+        title={strings.home.newRecipesTitle}
+        viewAllTo="/search?sort=NEWEST"
+        load={loadNewest}
+        errorText={strings.home.newestError}
+        skeletonTestId="newest-skeleton"
+      />
+
+      {rows.map((row) => (
+        <RecipeRow
+          key={row.slug}
+          id={`row-${row.slug}`}
+          title={row.title}
+          subtitle={row.subtitle}
+          viewAllTo={`/search?category=${row.slug}`}
+          load={loaders.get(row.slug)!}
+          errorText="Không tải được danh sách món."
+        />
+      ))}
     </div>
   );
 }
