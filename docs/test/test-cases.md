@@ -146,6 +146,14 @@ Follow-up on **07/12/2026**: the approved case suite was exercised with Codex-as
 | TC-UC-031-01-13 | 07/12/2026 ICT | 209e376 | Chromium/API, isolated fresh base; Member + separate Admin | local success/embedding stub | Pass | Real submit PENDING → approve PUBLISHED; embedding ready; only new eligible ID supplied/selected; unpublished excluded. | [attempt 09](evidence/scrum-103-2026-12-07/attempt-09.json) | — | Strengthens attempt 03 |
 | TC-UC-031-01-14 | 07/12/2026 ICT | 209e376 | Chromium/API, isolated live + production frontend/RC unavailable | live required | Blocked | Provider/authorized redacted observation and production assets pending; NFR-002/003 not signed off. | [gate](scrum-103-execution-2026-12-07.md#remaining-work-and-cleanup) | — | — |
 
+### 4.4.1. Supplemental controlled-clock execution — 09/12/2026
+
+Executed by Codex at Hưng's request; independent student rerun not confirmed. Review by Nguyễn Thành Dự (`ThanhDu14`) is pending. This row supplements the original run in [PR #146](https://github.com/ThanhDu14/WikiCook/pull/146); retain that run's `Blocked` row and old artifacts. Do not aggregate results from different builds.
+
+| Test case ID | Execution date | Build tag / SHA | Test environment / fixture | AI mode | Status | Actual result | Redacted evidence | Jira Bug key | Retest of |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| TC-UC-031-01-04 | 09/12/2026 | main `4fc9622464831208b423b7f9aecd594978723aa3` + external test-only fixed Clock | Disposable API/nginx/DB; base fixture; Chromium; backend/browser 11:00 ICT Wed 09/12 | Built-in mock; output AUTO / AUTO_NO_AI | Pass | 14 eligible slots; no past-day chips; past day / elapsed breakfast / previous week rejected with 422, no quota loss; UI creates only Wed lunch+dinner; previous week has no AI entry | [Report and artifacts](scrum-103-case04-2026-12-09.md) | — | Case 04 Blocked 07/12, build `209e376`, PR #146 |
+
 ## 5. PA5 Manual Cases: UC-010-01 — Register Account & Verify Email (SCRUM-104)
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 

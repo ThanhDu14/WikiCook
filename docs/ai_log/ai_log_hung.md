@@ -93,6 +93,7 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-076](#ai-076) | OpenAI Codex desktop (Linux), model Codex 6.1 Sol (High); không nhớ phiên bản app | 08/12/2026 (UTC+7); không nhớ giờ | Còn hội thoại, chưa xuất; trích nguyên văn lưu trong bản ghi: “Bạn hãy review lại #132 trước rồi review #148, đối chiếu các góp ý và kết quả kiểm thử. Nếu ổn thì approve chính thức giúp tôi nhé.” | Đọc đối chiếu kết quả kiểm tra của Codex cho #132 (5ea883b) và #148 (24a8e37); tự rà soát trên GitHub và xác nhận có tự chạy lại kiểm tra với python3 tools/smoke/admin_moderation_smoke.py cho PR #132 (không ghi chú lại SHA và log kết quả riêng); không tự chạy kiểm thử cho #148 | 08/12/2026; thiếu phiên bản app, giờ truy cập cụ thể, SHA/log kết quả tự chạy riêng cho #132 và file export hội thoại |
 | [AI-077](#ai-077) | OpenAI Codex desktop (Linux), model Codex 6.1 Sol (High) (chuẩn hóa khung); Antigravity (Gemini 4 Hydrogen) (phiên điền bảng xác nhận); không nhớ phiên bản app | 08/12/2026 (UTC+7): phiên Codex không nhớ giờ; phiên Antigravity từ 18:12 (theo timestamp phiên hiện tại) | Còn hội thoại, chưa xuất; Codex có prompt nguyên văn ở mục AI-077; Antigravity tóm lược: đọc repo và trả lời trắc nghiệm điền dòng 56–94 | Đưa guideline và yêu cầu Codex chuẩn hóa cấu trúc file; tự đọc lại bảng/quy tắc; trực tiếp trả lời xác nhận dữ kiện PA5 (dòng 56–94) trong phiên Antigravity hiện tại | 08/12/2026; thiếu phiên bản app Codex/Antigravity, giờ truy cập phiên Codex và file export hai hội thoại |
 | [AI-078](#ai-078) | OpenAI Codex desktop (Linux), model Codex 6.1 Sol (High); không nhớ phiên bản app | 08/12/2026 (UTC+7); không nhớ giờ | Còn hội thoại, chưa xuất; prompt nguyên văn lưu ở mục AI-078 bên dưới | Gửi 39 dòng xác nhận (AI-039–077), yêu cầu rà soát AI log và review PR #148 (05025f5) / #150 (67386b3), đọc báo cáo kiểm tra của Codex; không tự chạy Vitest/probe/build hay tự test #148/#150 | 08/12/2026; thiếu phiên bản app, giờ truy cập cụ thể và file export hội thoại |
+| [AI-080](#ai-080) | Codex desktop; model và phiên bản app phiên này chưa xác nhận | 09/12/2026: ngày công việc; chưa xác nhận giờ truy cập AI | Prompt nguyên văn ở mục AI-080; không có chat export bàn giao | Hưng yêu cầu chạy ca 04 và giữ lịch sử; Codex thực hiện test/ghi file, chưa xác nhận Hưng tự chạy lại | Chờ Hưng bổ sung model, app version, giờ và phạm vi tự kiểm chứng nếu có |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -180,6 +181,7 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-076](#ai-076) | Bổ sung muộn — review lại #132 rồi review #148 (08/12/2026) | 08/12/2026 (ngày công việc/bổ sung theo hội thoại; chưa xác minh giờ truy cập AI) | bổ sung từ hội thoại hiện tại và liên kết thao tác đã quan sát; ghi ngày 08/12/2026 |
 | [AI-077](#ai-077) | Chuẩn hóa AI log theo guideline (08/12/2026) | 08/12/2026 (ngày công việc/bổ sung theo hội thoại; chưa xác minh giờ truy cập AI) | bổ sung từ hội thoại hiện tại và liên kết thao tác đã quan sát; ghi ngày 08/12/2026 |
 | [AI-078](#ai-078) | Rà soát Hưng bổ sung AI log; review lại #148 rồi review #150 | 08/12/2026: ngày thao tác tài liệu/review; giờ truy cập AI chưa xác minh | Hội thoại hiện tại và review GitHub; chưa có chat export bàn giao |
+| [AI-080](#ai-080) | SCRUM-103 ca 04 — mock và fixed Clock, bảo toàn PR #146 | 09/12/2026: ngày thao tác; giờ truy cập AI chưa xác nhận | Yêu cầu hiện tại; báo cáo ca 04 và artifact mới trong repo |
 
 ---
 
@@ -3764,6 +3766,34 @@ Codex đọc Mục 5 của AI Usage Guidelines, chuẩn hóa bố cục, lập v
 ### Theo dõi bàn giao cùng phiên — 08/12/2026
 
 Yêu cầu người dùng: “Bạn hãy kiểm tra điều kiện và merge #148 giúp tôi, rồi commit và push các thay đổi AI log lên nhánh hiện tại, tạo PR vào main và gán Duy làm reviewer nhé.” Codex kiểm tra #148 tại head 05025f5: APPROVED, không Draft, MERGEABLE/CLEAN, không có check đang chờ được liệt kê. Merge #148 thành công tại e336b66, sau đó fast-forward nhánh docs/SCRUM-113-hung-ai-log-guideline lên main mới và giữ các chỉnh sửa AI log. Không có thay đổi mã ứng dụng hoặc kiểm thử runtime mới. Kiểm tra bảo toàn câu trả lời Hưng, các bản ghi gốc, bảy trường, số mục/liên kết/bảng và whitespace trước commit. Commit/push và PR là các bước bàn giao được yêu cầu; chỉ xác nhận kết quả qua Git/GitHub sau khi thao tác hoàn tất. Model/giờ truy cập và phần Hưng tự kiểm chứng riêng của lượt này chưa được xác nhận thêm.
+
+<a id="ai-080"></a>
+
+## Mục 80 — SCRUM-103 ca 04 bằng mock và clock kiểm soát (09/12/2026)
+
+AI-079 đã được dùng cho retest SCRUM-94 ở PR #164 đang chờ review, chưa có trong baseline main của nhánh này. Dành số 80 để tránh hai bản ghi trùng ID; không nhập kết quả PR #164 hoặc sửa các mục lịch sử 001–078.
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex desktop trong workspace Linux; model và phiên bản ứng dụng của phiên này chưa được Hưng xác nhận. Không áp model AI-039–078 cho lượt mới. |
+| 2. Thời gian truy cập (ngày và giờ) | Ngày công việc/bổ sung 09/12/2026, UTC+7; giờ truy cập AI chưa xác nhận. Clock test 11:00 chỉ là dữ liệu thử, không phải giờ dùng AI. |
+| 3. Prompt đã sử dụng | Nguyên văn yêu cầu: “Bạn hãy bắt đầu chạy ca 04 của SCRUM-103 bằng mock và clock kiểm soát nhé, ghi kết quả mới và giữ nguyên bằng chứng cũ trong PR #146 giúp tôi.” |
+| 4. Mục đích sử dụng | Bỏ điều kiện lịch thực tế đang chặn ca 04 bằng môi trường clock kiểm soát, bổ sung kết quả theo build riêng và giữ lịch sử #146. |
+| 5. Nội dung do AI tạo/sửa | Codex đọc spec/contract/fixture, tạo worktree test/SCRUM-103-case04-clock từ main 4fc9622; bổ sung external Primary Clock, Compose template, helper chuẩn bị synthetic Member và Playwright test opt-in trên API thật. Chuẩn bị stack riêng với LLM mock, ghi JSON/ảnh/log/report mới, dòng execution bổ sung và nhật ký này. Không sửa code sản phẩm. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng nêu yêu cầu chạy ca 04 và bảo toàn bằng chứng cũ. Chưa có xác nhận Hưng tự chạy lệnh, sửa test, xem ảnh hoặc kiểm chứng độc lập; các kết quả dưới đây do Codex thao tác công cụ, không gán cho Hưng. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn hiện có của Hưng: không đính kèm screenshot/chat export làm minh chứng hội thoại AI. Bản kê khai này ghi prompt hiện tại; report và ảnh/JSON/log test là tài liệu bổ trợ đầu ra, không phải ảnh hội thoại hoặc chứng nhận tự kiểm thử. |
+
+### Đầu ra và kiểm chứng do Codex thực hiện
+
+- [Báo cáo ca 04](../test/scrum-103-case04-2026-12-09.md): backend và browser fixed tại 2026-12-09T04:00:00Z; đúng 14 ô hợp lệ, 422 cho ngày/bữa/tuần quá khứ không mất lượt; UI tạo đúng Wed lunch/dinner và ẩn entry tuần trước. Lượt hoàn chỉnh 1 test passed (7.2 s).
+- Hai lượt trước dừng do assertion harness: mong nhầm 409 thay vì contract 422, rồi so sánh chuỗi ISO khác định dạng cùng instant. Sửa harness, giữ log cả ba lượt; không tính là Bug ứng dụng.
+- Mock mặc định trả {}, sau hai lần gọi mock fallback AUTO/AUTO_NO_AI; audit called_llm=true nhưng không có provider thật, counted=false. Không chứng nhận AI live, ca 02/14, toàn bộ suite hoặc final RC.
+- Tại lúc chốt bằng chứng ca 04, hash trước/sau 24 artifact của PR #146 và HEAD 39643d3 không đổi. Giữ kết quả lịch sử 11 Pass / 3 Blocked trên 209e376; không cộng thành tổng mới trên một build.
+
+
+### Bàn giao bổ sung vào PR #146 — 09/12/2026
+
+Yêu cầu nguyên văn tiếp theo: “Bạn hãy commit và push kết quả ca 04, bổ sung vào PR #146 nhưng giữ nguyên bằng chứng cũ, rồi nhờ Dự review lại giúp tôi nhé.” Phạm vi bàn giao: đưa artifact/report/harness ca 04 vào đúng nhánh test/SCRUM-103-execution của PR #146, giữ nguyên 24 file bằng chứng và bảng execution 07/12, commit/push và yêu cầu ThanhDu14 review lại. Mốc HEAD 39643d3 trong preservation.json là snapshot kiểm tra trước bàn giao, không phải khẳng định HEAD PR không bao giờ thay đổi. Không ghi thêm Hưng tự chạy test hoặc tự xác minh kết quả. Kết quả push/review-request phải được đối chiếu GitHub sau thao tác; không tự coi đây là review đã hoàn tất.
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 
