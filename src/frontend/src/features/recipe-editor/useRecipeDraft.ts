@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ApiError } from '@/shared/api/client';
 import { recipeEditorApi } from './api';
-import { draftInput, emptyDraft, withRowKeys } from './model';
+import { draftInput, emptyDraft, fromRecipeDraft, withRowKeys } from './lib/draftDocument';
 import type { DraftInput, EditorOptions, Issue, RecipeDraft } from './model';
 import { checkpoint, pendingCovers, recoverDrafts, removeDraft } from './recovery';
 import type { RecoveryDraft } from './recovery';
@@ -16,8 +16,8 @@ function previousOptions(): EditorOptions {
 }
 
 function fromServer(key: string, value: RecipeDraft, previous?: DraftInput): RecoveryDraft {
-  const { id, status, coverImageUrl, issues, updatedAt, lastMessage, ...document } = value;
-  return { key, id, status, document: withRowKeys(document, previous), dirty: false, coverImageUrl, savedAt: updatedAt, issues, lastMessage };
+  const { id, status, coverImageUrl, issues, updatedAt, lastMessage } = value;
+  return { key, id, status, document: withRowKeys(fromRecipeDraft(value), previous), dirty: false, coverImageUrl, savedAt: updatedAt, issues, lastMessage };
 }
 
 function restore(owner: string, recipeId: number | undefined, key: string): RecoveryDraft | null {

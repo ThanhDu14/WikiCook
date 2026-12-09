@@ -21,14 +21,14 @@ This file describes the database exactly as the Flyway migrations of `src/backen
 | Polymorphic targets | Not stored as `target_type` plus `target_id` when integrity matters: `reports` and `moderation_actions` use one nullable foreign key per target with `CHECK (num_nonnulls(...) = 1)`. The only exception is `audit_logs`, which has no foreign keys so that the trail outlives its subjects. |
 | Small facts | One-to-one facts are columns, not tables: the dietary profile is `users.diet_type`, `household_size` and `max_cook_time_minutes`; the Google identity is `users.google_sub`; the featured position is `recipes.featured_position`; meal suitability is `recipes.for_breakfast`, `for_lunch`, `for_dinner`, `is_snack`. |
 | Extensions | `unaccent`, `pg_trgm`, `vector` (pgvector), created by `V001`. |
-| Migration numbering | `V0xx` shared base, `V1xx` accounts, `V2xx` ingredients, recipes and profile, `V3xx` planner, AI and nutrition, `V4xx` shopping, `V5xx` community and admin. `V102` to `V105`, `V205`, `V211` are lower than the highest version that already ran on shared databases, so Spring runs Flyway with `out-of-order` enabled (`application.yml`, `spring.flyway`) and the `migrate` container sets `FLYWAY_OUT_OF_ORDER`. There is no `V502`. |
+| Migration numbering | `V0xx` shared base, `V1xx` accounts, `V2xx` ingredients, recipes and profile, `V3xx` planner, AI and nutrition, `V4xx` shopping, `V5xx` community and admin. `V102` to `V105`, `V205`, `V211` are lower than the highest version that already ran on shared databases, so Spring runs Flyway with `out-of-order` enabled (`application.yml`, `spring.flyway`) and the `migrate` container sets `FLYWAY_OUT_OF_ORDER`. `V502` (`080` collections) was merged with PR #134 after the baseline of this file (see Section 9). |
 
 ---
 
 ## 2. Module-to-Table Map
 *Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Thành Dự (ThanhDu14), original draft of 2026-10-18*
 
-The migrations create **44 tables**. The "Migration" column is the file that creates the table; later changes are shown in Section 4.
+The migrations up to `V503` at the baseline `4fc9622` create **44 tables**; `V502__collections.sql` (merged later with PR #134) adds two more, `collections` and `collection_recipes`, described in Section 9 and not yet in the table list or diagrams below. The "Migration" column is the file that creates the table; later changes are shown in Section 4.
 
 | Group | Specs | Tables (creating migration) |
 | :--- | :--- | :--- |
@@ -43,7 +43,7 @@ The migrations create **44 tables**. The "Migration" column is the file that cre
 | Reviews, Cooksnaps and reports | 070, 100 | `reviews` (V501), `cooksnaps` (V501), `review_helpful_votes` (V501), `reports` (V501) |
 | Moderation | 100 | `moderation_actions` (V503) |
 | Cooking mode | 050 | No table. Cooking sessions live in the browser (`localStorage`). |
-| Bookmarks and collections | 080 | **No table on `main`** (planned, Section 9). |
+| Bookmarks and collections | 080 | `V502`: `collections`, `collection_recipes` (merged after the baseline; Section 9). |
 
 Spec `090` (nutrition) has its table (`recipe_nutrition`, `V303`) but its code is not on `main`; see Section 4.7.
 
@@ -1438,13 +1438,17 @@ The `migrate` container (`docker compose run --rm migrate`) applies the same fil
 
 ---
 
-## 9. Planned, Not Migrated
+## 9. Added After the Baseline: `080` Collections (`V502`)
 *Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Thành Dự (ThanhDu14), original draft of 2026-10-18*
 
-Spec `080` (bookmarks and custom collections, PR #134, open) plans two tables. **No migration on `main` creates them** and the number `V502` is unused. They are not part of the 44 tables above and appear in no diagram of this file. The meal planner reaches the feature only through the stand-in port `CollectionRecipePort` (`architecture.md`, Section 5.6).
+Spec `080` (bookmarks and custom collections) was merged with PR #134 after the baseline `4fc9622` of this file. `V502__collections.sql` creates two tables, so `main` now has **46 tables**. They are not in the 44-table list of Section 2 and appear in no diagram of this file. The meal planner reaches the feature through the port `CollectionRecipePort` (`architecture.md`, Section 5.6).
 
-| Planned table | Design of the spec | Notes |
+| Table | Columns and constraints (from `V502__collections.sql`) | Notes |
 | :--- | :--- | :--- |
+| `collections` | `id` PK identity; `user_id` FK to `users` ON DELETE CASCADE; `name VARCHAR(50)` with `CHECK (char_length(btrim(name)) BETWEEN 1 AND 50)`; `is_default BOOLEAN` default `false`; `created_at`, `updated_at TIMESTAMPTZ`. `UNIQUE (user_id, name)`; unique index on `(user_id, lower(btrim(name)))`; unique index on `(user_id) WHERE is_default`; index `(user_id, updated_at DESC)`. | The default list ("Đã lưu") holds every saved recipe; the limits 1,000 / 50 / 500 are enforced by `com.wikicook.collection`, not by the database. |
+| `collection_recipes` | PK `(collection_id, recipe_id)`; `collection_id` FK to `collections` ON DELETE CASCADE; `recipe_id` FK to `recipes` ON DELETE CASCADE; `recipe_name VARCHAR(100)` (title when saved); `added_at TIMESTAMPTZ`. Indexes on `(recipe_id)` and `(collection_id, added_at DESC, recipe_id DESC)`. | An `ARCHIVED` or removed recipe stays in the collection and is shown with its saved title as unavailable. |
+
+--- | :--- | :--- |
 | `collections` | `id` PK; `user_id` FK to `users` ON DELETE CASCADE; `name VARCHAR(60)`; `is_default BOOLEAN` (the default collection is the bookmark list); `UNIQUE (user_id, name)`; `UNIQUE (user_id) WHERE is_default`. | From the draft of 2026-10-18. Final DDL comes with the 080 migration. |
 | `collection_recipes` | PK `(collection_id, recipe_id)`; `collection_id` FK to `collections` ON DELETE CASCADE; `recipe_id` FK to `recipes` ON DELETE CASCADE; `added_at TIMESTAMPTZ`. An `ARCHIVED` recipe stays in the collection and is shown as unavailable. | `TBC` when PR #134 is merged: column names and the migration number. |
 
@@ -1475,7 +1479,7 @@ Recorded for the review of `SCRUM-110`; none was changed (this task edits docume
 
 | # | Finding | Evidence |
 | :-: | :--- | :--- |
-| 1 | The design draft counted 39 tables and several that do not exist on `main` (`collections`, `collection_recipes`) and missed seven that do: `blocked_emails`, `password_check_failures`, `email_send_requests`, `email_outbox`, `dietary_notices`, `profile_write_requests`, `review_helpful_votes`. This file lists all 44. | Sections 2 and 9 |
+| 1 | The design draft counted 39 tables and several that do not exist on `main` (`collections`, `collection_recipes`) and missed seven that do: `blocked_emails`, `password_check_failures`, `email_send_requests`, `email_outbox`, `dietary_notices`, `profile_write_requests`, `review_helpful_votes`. The baseline of this file lists 44; `V502` later added the two tables, now in Section 9. | Sections 2 and 9 |
 | 2 | The draft placed `reports`, `moderation_actions`, `user_suspensions` and `audit_logs` in `V503`. Really: `audit_logs` and `user_suspensions` are in `V102`, `reports` in `V501`, and only `moderation_actions` (plus columns and indexes) in `V503`. It also named `V302__ai.sql` and `V502__collections.sql`; the real files are `V302__ai_requests_embeddings.sql`, `V303__recipe_nutrition.sql` and no `V502` exists. | Section 8 |
 | 3 | `email_outbox` is written (`AccountAdminService`, `SignInThrottle`, `SuspensionExpiryJob`) but no class reads it to send a mail, and `resources/mail/` has no template for its five templates. Queued rows stay unsent. | `auth/service/AccountAdminService.java`, `auth/job/SuspensionExpiryJob.java` |
 | 4 | Imported ingredients have `kind = 'OTHER'` and no allergen rows, so the vegetarian, vegan and allergen filters (`common.diet.DietRuleSql`) cannot exclude them correctly for scraped recipes until a mapping is loaded. | `tools/angingon-scraper/import.sql` |
@@ -1492,5 +1496,5 @@ Recorded for the review of `SCRUM-110`; none was changed (this task edits docume
 | Version | Date | Task | Baseline | Change |
 | :---: | :---: | :---: | :---: | :--- |
 | 0.1 | 2026-10-18 | draft | `da96106` (added to the repository 2026-10-22) | Abbreviated design of the schema of all twelve specs (in Vietnamese). |
-| 1.0 (final) | 2026-12-09 | `SCRUM-110` | `4fc9622` | Rewritten in English from the migrations `V001` to `V503`: 44 tables with columns, constraints, indexes, foreign keys and enumerations; ERD per area; objects other than tables; seed data; migration order; planned-not-migrated tables (`080`); import behaviour; findings. |
+| 1.0 (final) | 2026-12-09 | `SCRUM-110` | `4fc9622` | Rewritten in English from the migrations `V001` to `V503`: 44 tables with columns, constraints, indexes, foreign keys and enumerations; ERD per area; objects other than tables; seed data; migration order; the `080` tables added by `V502` after the baseline (Section 9); import behaviour; findings. |
 

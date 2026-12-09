@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { strings } from '@/features/search/strings.vi';
 import type { RecipeCard as RecipeCardType } from '@/features/search/types';
@@ -9,6 +9,8 @@ export interface RecipeCardProps {
   featured?: boolean;
   badge?: string;
   className?: string;
+  /** Top-right of the card (`wk-card__save`): the save icon of 080, put there by the page that lists the cards. */
+  actions?: ReactNode;
 }
 
 export function RecipeCard({
@@ -17,6 +19,7 @@ export function RecipeCard({
   featured = false,
   badge,
   className = '',
+  actions,
 }: RecipeCardProps) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const showCoverImage = Boolean(recipe.coverImageUrl && failedUrl !== recipe.coverImageUrl);
@@ -37,6 +40,7 @@ export function RecipeCard({
     <article
       className={`wk-card ${horizontal ? 'wk-card--horizontal' : ''} ${featured ? 'max-[900px]:flex-row' : ''} ${className}`.trim()}
     >
+      {actions && <div className="wk-card__save">{actions}</div>}
       {showCoverImage && recipe.coverImageUrl ? (
         <div className={photoBaseClass}>
           <img

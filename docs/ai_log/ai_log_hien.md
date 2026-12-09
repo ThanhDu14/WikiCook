@@ -54,7 +54,14 @@ Mỗi thành viên ghi log vào một file riêng; file này là của **Mai Vă
 | 48 | 2026-11-19 | Task SCRUM-81 – kiểm tra, soạn prompt, viết C4 Level 2 và Backend Level 3, PR #106 | `architecture.md` |
 | 49 | 2026-11-19 | Viết các mục AI log còn thiếu (Mục 39 – 49) | `ai_log_hien.md` |
 | 50 | 2026-12-02 | Task SCRUM-100 – đóng known gap Sprint 04 mục 4.5 cho 010 và 011: Spec Kit (giai đoạn A), `intent=reauth`, đổi/đặt mật khẩu, xóa và đóng tài khoản, CSP ở nginx, kiểm chứng trên Docker Compose (giai đoạn B) | 010, 011, `src/backend`, `src/frontend`, `docs/test/scrum-100-acceptance-criteria.md`, `docs/management/reports/sprint-05/` |
-| 51 | 2026-12-09 | Task SCRUM-110 – chốt architecture, C4, deployment và schema theo code cuối (`4fc9622`) | `architecture.md`, `full-schema.md`, `sprint-05-report.md` (Contract Freeze) |
+| 51 | 2026-12-05 | Task SCRUM-99 – Spec Kit, backend, frontend và smoke Compose cho `080` | `specs/080-bookmark-collection/` |
+| 52 | 2026-12-05 | Review PR #131 và đăng review, approve | PR #131 |
+| 53 | 2026-12-05 | Soạn prompt hoàn thiện SCRUM-99 từ bản phân công PA5 | `wikicook-pa5-team-assignment.md`, `pa5-guide.md` |
+| 54 | 2026-12-05 | SCRUM-100 – chạy Q22 đầy đủ trên Compose, push các nhánh, mở PR #135 – #139 | `docs/test/q22-compose.sh`, PR #135 – #139 |
+| 55 | 2026-12-06 | Sửa PR #135 và #136 theo review của Hưng | PR #135, #136, `docs/test/q22-compose.sh` |
+| 56 | 2026-12-06 | Giải quyết conflict PR #134 (SCRUM-99) và push | PR #134, `routes.tsx` |
+| 57 | 2026-12-05 → 2026-12-06 | Viết AI log cho các việc ngày 05 – 06/12 | `ai_log_hien.md` |
+| 58 | 2026-12-09 | Task SCRUM-110 – chốt architecture, C4, deployment và schema theo code cuối (`4fc9622`) | `architecture.md`, `full-schema.md`, `sprint-05-report.md` (Contract Freeze) |
 
 ---
 
@@ -3082,7 +3089,262 @@ hãy viết những phần AI log chưa có và tự điền cho tôi
 
 - `git log` của bốn nhánh `SCRUM-100` và `tmp/scrum-100-integration`; `mvn clean verify` (nhánh reauth: 656 + 686; nhánh US3/US4: 672 + 744; nhánh tích hợp gộp ba nhánh: 674 unit + 761 IT, JaCoCo đạt), `npx vitest run`, `npx playwright test` (có và không có `E2E_BASE_URL`), `docker compose` và `curl` trong transcript `477f7d31`. Lượt sửa T164: `git log feature/SCRUM-100-suspension-expiry` (`fc9a792`), `mvn clean verify` 672 + 756, script Q24 trên Compose (33 kiểm tra PASS, 0 FAIL, kết quả `ALL PASS`).
 
-## Mục 51: Task SCRUM-110 – chốt architecture, C4, deployment và schema theo code cuối
+## Mục 51: Task SCRUM-99 – Spec Kit, backend, frontend và smoke Compose cho `080` Bookmarks & Custom Collections
+
+**Task: SCRUM-99 (`080` Bookmarks & Custom Collections, Sprint 5)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-05 |
+| Giờ truy cập | Hiển điền theo giờ mở phiên (transcript `dabffdcc-6bde-45b6-bfbb-c99be4c015e8`) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `specs/080-bookmark-collection/`, `src/specs/080-bookmark-collection/`, `docs/test/080-bookmark-smoke.md`, `docs/management/reports/sprint-05/scrum-99-bookmarks-collections.md`, `wikicook-pa5-team-assignment.md` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
+| Mục đích | Làm hết phần việc SCRUM-99: Spec Kit, migration V502, backend `com.wikicook.collection`, frontend `features/collections`, smoke Compose, bằng chứng kiểm thử và tài liệu |
+| Nhánh Git | `feature/SCRUM-99-bookmark-collection` (từ `main @ da8ed04`) |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code trong VS Code trên Windows 11*, ngày 05/12/2026, prompt: nhiệm vụ SCRUM-99 dán nguyên khối (mục 0–6 của bản giao việc), dùng để viết spec, mã, test và tài liệu cho `080`; kết quả được kiểm bằng `mvn`, Vitest, `tsc`, ESLint, Compose smoke và đối chiếu với PR #123.
+
+### Prompt đã dùng
+
+```text
+Nhiệm vụ: Hoàn thiện SCRUM-99 — `080` Bookmarks & Custom Collections (WikiCook PA5 / Sprint 5)
+(khối dài gồm: tài liệu cần đọc, mục tiêu và tiêu chí chấp nhận, các việc 2.1–2.5, bằng chứng kiểm thử,
+tài liệu và AI log, quy tắc làm việc: không Co-Authored-By, commit nhỏ, nhánh mới từ main, CRLF,
+chỉ push/PR khi Hiển đồng ý, thiếu thông tin thì dừng và nêu giả định)
+```
+
+### Tóm tắt phản hồi của AI
+
+- **Spec Kit:** 6 tệp trong `specs/080-bookmark-collection/` và bản sao ở `src/specs/`; `research.md` có bảng đối chiếu với PR #123 và 7 câu hỏi cho TA (TA-1 … TA-7).
+- **Cơ sở dữ liệu và backend:** `V502__collections.sql`; module `com.wikicook.collection` dùng JDBC; `CollectionRecipePortAdapter` hiện thực port của 030 thay vì viết lại.
+- **Frontend:** nút lưu trên thẻ và trang công thức, hộp thoại bộ sưu tập, `/saved` và `/saved/:id`, MSW fake API.
+- **Kiểm chứng:** smoke trên Compose (đăng nhập, lưu, mở Đã lưu, restart app, đọc lại) 8 dòng Pass; `mvn clean verify` có 1 lỗi (assertion cũ chờ V501), đã sửa và chạy lại toàn bộ (692 test, 0 lỗi); Vitest 952 test Pass.
+- **Phân tích Spec Kit:** `speckit-analyze` tìm ra 2 điểm HIGH (E1, E2) và vài điểm MEDIUM; AI không tự sửa code cho E1/E2 mà ghi vào mục "chưa làm".
+- **Hạn chế:** chưa đo NFR-001, chưa kiểm a11y bằng công cụ, các câu TA-1 … TA-7 chưa có trả lời.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Mã backend, frontend, migration và test | Dùng, Hiển cần đọc lại | Do AI viết; Hiển review trước khi mở PR |
+| Tên danh sách mặc định "Đã lưu" | Giữ, chờ TA | Spec dùng "Đã lưu", `full-schema.md` ghi "Yêu thích" (TA-1) |
+| E1 (số bộ sưu tập trong xác nhận), E2 (Undo đúng vị trí) | Chưa làm | Cần quyết định hoặc sửa API; ghi rõ là chưa đạt |
+| Cắt bớt tính năng khi thiếu thời gian | Không tự quyết | Đưa thành câu hỏi TA-5 |
+| Dòng ghi công của Claude trong commit và PR | Bỏ | Quy tắc của nhóm, đã nhắc trong prompt |
+
+### Cách kiểm chứng
+
+- Đọc `docs/test/080-bookmark-smoke.md` và chạy lại: `mvn clean verify` (PowerShell, qua `D:\wk`), `npx vitest run`, `docker compose up` rồi kịch bản smoke trong `quickstart.md`.
+- Đối chiếu số test với `git log` (`929d0c2`, `7936a72`) và thư mục ảnh `docs/assets/screenshots/080-compose-smoke/`.
+- Lưu ý đánh số: Mục 50 (SCRUM-100) đã vào `main` qua PR #135, nên mục này nối tiếp sau Mục 50.
+
+## Mục 52: Review PR #131 và đăng review
+
+**Task: Review PR (SCRUM-99 giai đoạn chuẩn bị)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-05 (09:20 – 09:25) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | PR #131 |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
+| Mục đích | Đọc PR #131, kiểm chứng nội dung và đăng review |
+| Nhánh Git | `pr131` (checkout cục bộ để đọc) |
+
+### Prompt đã dùng
+
+```text
+lên github review PR#131 cho tôi
+```
+
+```text
+đăng review lên PR và approve giúp tôi
+```
+
+### Tóm tắt phản hồi của AI
+
+- AI lấy thông tin và diff của PR bằng `gh`, checkout nhánh để đối chiếu các spec liên quan, soạn review gồm các điểm đã kiểm chứng và 7 nhận xét nhỏ (có T001, T020, T065).
+- Sau yêu cầu thứ hai, AI đăng review lên PR #131 bằng tài khoản của Hiển với trạng thái APPROVED. AI không merge và không sửa file.
+
+### Cách kiểm chứng
+
+- `gh pr view 131 --json reviews` cho thấy review gần nhất là APPROVED.
+
+## Mục 53: Soạn prompt hoàn thiện SCRUM-99
+
+**Task: SCRUM-99 (chuẩn bị)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-05 (09:33) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `wikicook-pa5-handoff-prompt.md`, `wikicook-pa5-team-assignment.md`, `pa5-guide.md` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
+| Mục đích | Biến bản phân công PA5 thành một prompt giao việc cho phiên triển khai SCRUM-99 |
+| Nhánh Git | `feature/SCRUM-99-bookmark-collection` |
+
+### Prompt đã dùng
+
+```text
+hãy làm đọc yêu cầu @wikicook-pa5-handoff-prompt.md @wikicook-pa5-team-assignment.md @pa5-guide.md và viết cho tôi Prompt để hoàn thiện Scrum 99
+```
+
+### Tóm tắt phản hồi của AI
+
+- AI đọc ba tài liệu, kiểm hiện trạng repo (`specs/080-bookmark-collection/` mới có `spec.md` và checklist, chưa có `com.wikicook.collection`, migration mới nhất V501) rồi viết prompt gồm: tài liệu cần đọc, mục tiêu, các việc 2.1 – 2.5, bằng chứng kiểm thử, quy tắc làm việc. Chỉ soạn văn bản, không sửa file.
+- Prompt này là đầu vào của Mục 51.
+
+### Cách kiểm chứng
+
+- Đối chiếu prompt với mục SCRUM-99 trong `wikicook-pa5-team-assignment.md`.
+
+## Mục 54: SCRUM-100 – chạy Q22 đầy đủ, push nhánh và mở PR
+
+**Task: SCRUM-100 (bước kết thúc của Mục 50)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-05 (10:57 – 12:30) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/test/q22-compose.sh`, `docs/test/scrum-100-acceptance-criteria.md`, PR #135 – #139 |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
+| Mục đích | Chạy kịch bản Q22 đầy đủ trên Compose, push các nhánh SCRUM-100, mở PR kèm mô tả, đưa base về `main` |
+| Nhánh Git | `docs/SCRUM-100-close-gap-spec-kit`, `feature/SCRUM-100-password-account-deletion`, `feature/SCRUM-100-reauth-email-link`, `feature/SCRUM-100-suspension-expiry`, `feature/SCRUM-100-nginx-csp` |
+
+### Prompt đã dùng
+
+```text
+chạy Q22 đầy đủ trên Compose
+```
+
+```text
+push các nhánh SCRUM-100 lên remote
+```
+
+```text
+mở PR cho các nhánh SCRUM-100 và viết description
+```
+
+```text
+sao ko pr gộp vô main đi Gộp vô nhánh khác chi rồi mở pr nữa
+```
+
+### Tóm tắt phản hồi của AI
+
+- AI dựng stack Compose từ dữ liệu sạch trong worktree riêng, viết `q22-compose.sh` và chép vào nhánh docs, rồi push các nhánh và mở PR #135 – #139 với mô tả.
+- Sau góp ý của Hiển, AI đổi base của #138 sang `main`. #139 không đổi được vì đã được merge (cùng #137) bởi người khác trong repo; AI không merge PR nào. #139 vào nhánh của #136, nên sẽ vào `main` cùng #136.
+- AI nêu #138 tạm chứa các commit của #136 và #139 cho đến khi #136 được merge.
+
+### Cách kiểm chứng
+
+- `gh pr list --state all` cho trạng thái và base của từng PR; chưa kiểm #136 có xung đột sau khi nhận #139.
+
+## Mục 55: Sửa PR #135 và #136 theo review của Hưng
+
+**Task: SCRUM-100 (review PR)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-06 (02:06 – 02:10) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | PR #135, #136, `docs/test/q22-compose.sh`, `docs/test/q22-compose-selftest.sh`, `specs/010-*`, `specs/011-*`, `src/specs/` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
+| Mục đích | Đọc review của Hưng, sửa lỗi trên hai PR và đăng comment |
+| Nhánh Git | `docs/SCRUM-100-close-gap-spec-kit` (commit `62bcf08`), `feature/SCRUM-100-password-account-deletion` (commit `c3c151d`) |
+
+### Prompt đã dùng
+
+```text
+lên github và sửa lại PR#135 dựa theo review
+```
+
+```text
+lên github và sửa lại PR#136 dựa theo review
+```
+
+```text
+sửa tiếp hai finding trên nhánh docs và đăng comment
+```
+
+### Tóm tắt phản hồi của AI
+
+- **Q22 luôn thoát 0:** `q22-compose.sh` thoát 1 khi có assertion fail, thoát 2 khi thiếu docker/curl/python, stack chưa chạy hoặc setup lỗi; thêm `q22-compose-selftest.sh` với 3 case (assertion fail, stack không chạy, setup lỗi), cả 3 đạt.
+- **Mirror `src/specs`:** chép đủ artifact của 010 và 011; `diff -rq` giữa `specs/` và `src/specs/` hết khác biệt; các câu "không sửa `src/specs/`" đổi thành quy tắc đồng bộ PA5.
+- **PR #136:** AI merge nhánh docs vào nhánh PR (không xung đột), gỡ theo dõi 424 file Cooksnap sinh khi test nhưng giữ quy tắc ignore, push, rồi đăng comment gắn Hưng trên #135 và #136.
+- **Chưa làm:** chưa chạy lại Q22 trên Compose thật sau khi đổi mã thoát (Docker đang tắt); AI ghi rõ điều này trong comment. Hai PR vẫn BLOCKED chờ Hưng xem lại. Worktree `../wt136` còn lại, cần `git worktree remove`.
+
+### Cách kiểm chứng
+
+- Chạy `q22-compose-selftest.sh`; `diff -rq specs/010-user-authentication-roles src/specs/010-user-authentication-roles` (và 011); `gh pr view 135` và `136`.
+
+## Mục 56: Giải quyết conflict PR #134 (SCRUM-99) và push
+
+**Task: SCRUM-99**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-06 (08:47 – 08:49) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | PR #134, `src/frontend/.../routes.tsx`, migration Flyway |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
+| Mục đích | Gộp `origin/main` vào nhánh SCRUM-99, giải quyết conflict rồi push |
+| Nhánh Git | `feature/SCRUM-99-bookmark-collection` (`63e7667..0fdbe74`) |
+
+### Prompt đã dùng
+
+```text
+ở PR#134 có conflict, hãy pull code về rồi giải quyết conflict cho tôi
+```
+
+```text
+push lên origin đi
+```
+
+### Tóm tắt phản hồi của AI
+
+- AI merge `origin/main`, giải conflict ở route và số phiên bản Flyway (đổi sang 503, commit `0fdbe74`), rồi push theo yêu cầu thứ hai.
+- AI nói rõ chưa chạy test hay biên dịch sau merge; cần xem CI của PR #134.
+
+### Cách kiểm chứng
+
+- Xem CI của PR #134 và chạy lại `mvn clean verify`, Vitest trước khi merge.
+
+## Mục 57: Viết AI log cho các việc ngày 05 – 06/12
+
+**Task: Tài liệu**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-06 |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/ai_log/ai_log_hien.md` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
+| Mục đích | Thêm Mục 52 – 57 và các dòng 51 – 57 vào bảng đầu file |
+| Nhánh Git | `feature/SCRUM-99-bookmark-collection` |
+
+### Prompt đã dùng
+
+```text
+hãy thêm AI_log cho tôi
+```
+
+```text
+hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay tiếp tục hay ok thì bỏ qua
+```
+
+### Tóm tắt phản hồi của AI
+
+- AI đọc các transcript `.jsonl` của ngày 05 – 06/12 chưa có trong log, chỉ lấy prompt chính (bỏ "tiếp tục", "ok", yêu cầu sửa lỗi nhỏ) và kết quả cuối mỗi phiên rồi viết các mục này.
+- Mục 51 (đã có) được thêm vào bảng đầu file. Sau khi merge `main`, Mục 50 (SCRUM-100, PR #135) đứng trước Mục 51 và các mục mới đánh số từ 52.
+
+### Cách kiểm chứng
+
+- Hiển cần đọc lại; giờ lấy từ dấu thời gian transcript, chưa kiểm lại kết quả test ghi trong từng phiên.
+
+## Mục 58: Task SCRUM-110 – chốt architecture, C4, deployment và schema theo code cuối
 
 **Task: SCRUM-110 (Hiển làm, Dự duyệt, hạn 11/12/2026)**
 

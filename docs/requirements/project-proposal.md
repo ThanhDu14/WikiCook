@@ -9,6 +9,13 @@
 | **Section 3** | Key Functional Features (10 Modules) | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Nguyễn Thành Dự (ThanhDu14)** | **Lê Quốc Hưng (LqHung06)** |
 | **Section 4** | AI Weekly Meal Planner & Data Flow | **Mai Văn Hiển (MaiHien3507)** | **Nguyễn Thành Dự (ThanhDu14)** | **Lê Quốc Hưng (LqHung06)** |
 | **Section 5** | End-to-End User Journey & Workflow Diagram | **Nguyễn Đức Duy (DucDuyNguyen15-IT), Lê Quốc Hưng (LqHung06)** | **Nguyễn Thành Dự (ThanhDu14)** | **Mai Văn Hiển (MaiHien3507)** |
+| **Final Edition** *(v3.0)* | Final-product status in Sections 2.2, 3 and 4.8 | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Trần Nguyễn Công Chung (itzchugnn)**, pending | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** |
+
+### Revision History
+
+| Date | Version | Description | Author |
+| :---: | :---: | :--- | :--- |
+| **08/12/2026** | `v3.0` | Final Edition (`SCRUM-109`): the PA1 proposal is kept as written; a *Final product status* line under each feature of Section 3, a note in Section 2.2 and in Section 4.8 state what the final product on `main` (`d580fbb`, 08/12/2026) delivers, and the duplicated "What it does" line of Section 3.1 is removed. Features 3.8 (collections, PR #134) and 3.9 (nutrition, PR #143) are recorded as in progress. Earlier versions are in the Git history of this file. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 
 ---
 
@@ -99,6 +106,7 @@ WikiCook bridges the divide between **daily meal confusion** and **delightful di
 - **Operating Constraints & Resilience:**
   - Requires active internet connectivity for cloud search, account synchronization, and AI queries.
   - Incorporates client-side caching (Local Storage / Service Workers) allowing an active cooking session (recipe text, timers, step checklists) to remain uninterrupted even if home Wi-Fi temporarily drops.
+- **Final product status *(v3.0)*:** WikiCook ships as a responsive single-page application without a service worker or installable PWA. Cooking Mode keeps its session in the browser's local storage, the recipe wizard keeps unsaved drafts on the device, and the meal planner tolerates a lost connection; the offline shopping list is not built.
 
 ---
 
@@ -110,48 +118,56 @@ WikiCook provides a robust suite of **10 core feature modules**, engineered to d
 ### 3.1. User Authentication & Profile Management
 
 - **What it does:** Allows users to register, log in (via Email/Password or OAuth 2.0 with Google), manage their personal avatar, and define dietary profiles (e.g., vegetarian, halal, keto, specific allergies, household size).
-- **What it does:** Allows users to register, log in (via Email/Password or OAuth 2.0 with Google), manage their personal avatar, and define dietary profiles (e.g., vegetarian, halal, keto, specific allergies, household size).
 - **Why it is useful:** Personalizes all downstream recommendations according to the user's family size and dietary constraints, preventing accidental exposure to food allergens and saving preference setup time.
+- **Final product status *(v3.0)*:** Delivered. Registration with e-mail verification, sign-in with e-mail or Google, password reset and change, avatar and public profile, account deletion, and a dietary profile with allergens, excluded ingredients, preferred cuisines, household size and maximum cooking time. The diet types offered are None, Vegetarian, Vegan and Pescatarian; halal and keto are not offered.
 
 ### 3.2. Smart Recipe Discovery & Multi-Criteria Filtering
 
 - **What it does:** Provides full-text keyword search alongside multi-dimensional filters based on preparation time, cuisine origin (Vietnamese, Italian, Japanese, etc.), difficulty level, cooking method (air fryer, boiling, baking), and calories.
 - **Why it is useful:** Enables users to find exactly what they desire within seconds rather than browsing through hundreds of irrelevant food posts.
+- **Final product status *(v3.0)*:** Delivered: keyword search ignoring diacritics, filters by time, cuisine, difficulty, method and category, hiding of recipes that conflict with the dietary profile, sorting and shareable URLs. The calories filter waits for the nutrition feature (3.9), and the full recipe detail page is in an open pull request (#119).
 
 ### 3.3. Weekly Meal Planner & Schedule
 
 - **What it does:** Provides an intuitive drag-and-drop calendar interface where users can assign breakfast, lunch, and dinner recipes for each day of the upcoming week. Includes an AI-powered auto-generation feature that suggests balanced daily menus.
 - **Why it is useful:** Eradicates daily decision fatigue, promotes balanced home nutrition, and facilitates planned, stress-free bulk cooking.
+- **Final product status *(v3.0)*:** Delivered, with a 7-day calendar of breakfast, lunch and dinner and the AI Weekly Meal Planner of Section 4. Dishes are moved with a "Move to" menu rather than drag-and-drop.
 
 ### 3.4. Automated Smart Shopping List
 
 - **What it does:** Automatically compiles ingredients from selected recipes or weekly meal plans into a consolidated shopping checklist, merging duplicate items and grouping entries by supermarket aisle category (Produce, Meat & Seafood, Spices & Condiments, Dairy & Eggs).
 - **Why it is useful:** Eliminates duplicate purchases, speeds up supermarket grocery trips, and guarantees no crucial seasoning or herb is forgotten before cooking begins.
+- **Final product status *(v3.0)*:** Delivered in part: the active list with custom items, archive and history, and merging and scaling of a recipe's ingredients in the backend. Importing a whole meal plan and opening the recipe import from a page are in an open pull request (#119); grouping by supermarket aisle and offline use are not built.
 
 ### 3.5. Interactive Hands-Free Cooking Mode & Integrated Timers
 
 - **What it does:** Displays recipe execution in a clean, high-contrast, distraction-free fullscreen view with large text steps. Users can trigger concurrent countdown timers for distinct cooking stages (e.g., simmering broth for 15 mins while sautéing garlic for 2 mins) with audible alarms.
 - **Why it is useful:** Prevents messy kitchen accidents on device touchscreens, eliminates overcooking or burned meals, and keeps the cook fully focused on food preparation.
+- **Final product status *(v3.0)*:** Delivered in the browser: full-screen step cards, concurrent timers with alarms, optional voice commands and a screen kept awake. It reads recipes from a bundled copy of the catalogue and is opened from the meal planner until the recipe detail page is merged.
 
 ### 3.6. Rich Recipe Creation & Multimedia Contribution Editor
 
 - **What it does:** Provides a structured, multi-step creation wizard for community members to submit new recipes with ingredient measurements, equipment tags, yield adjustments, high-resolution step photos, and optional YouTube/TikTok embed links.
 - **Why it is useful:** Maintains consistent, high-quality recipe documentation standards across the platform and incentivizes home chefs to share their culinary creations.
+- **Final product status *(v3.0)*:** Delivered in part: the six-step wizard with structured ingredients, equipment, steps with timers, a cover photo and a YouTube/TikTok link, automatic drafts, submission for moderation (verified e-mail required) and a "My Recipes" page. Step photos, editing a published recipe and archiving or deleting recipes are not built.
 
 ### 3.7. Community Reviews, Cooksnaps & Interactive Ratings
 
 - **What it does:** Allows cooks to rate recipes on a 5-star scale, post text comments, share helpful modifications (e.g., "substituted fish sauce with soy sauce for vegan version"), and upload photos of their own finished results (*Cooksnaps*).
 - **Why it is useful:** Fosters social trust and community engagement, providing real-world proof of whether a recipe turns out as promised before someone attempts it.
+- **Final product status *(v3.0)*:** Delivered: 1–5 star ratings, comments with substitution tips, up to three Cooksnap photos per review, "helpful" votes and reports. The prompt to review at the end of Cooking Mode is not built.
 
 ### 3.8. Personal Recipe Bookmarks & Custom Collections
 
 - **What it does:** Enables users to save favorite recipes and organize them into personalized themed cookbooks (e.g., "Quick 15-Minute Dinners", "Tet Holiday Specials", "Healthy Lunchboxes").
 - **Why it is useful:** Empowers users to curate their own private culinary repertoire for quick recall without having to search the entire global catalog repeatedly.
+- **Final product status *(v3.0)*:** In progress — the feature is in an open pull request (#134) and is not part of the delivered product.
 
 ### 3.9. LLM-Powered Nutritional Analysis & Dietary Warning Badges
 
 - **What it does:** Leverages a Large Language Model (LLM) API (e.g., Gemini, GPT) to automatically analyze a recipe's ingredient list and estimate caloric values, macronutrient distributions (protein, carbohydrates, fats), and prominent allergen/dietary safety tags (Gluten-Free, Dairy-Free, Nut-Free, Low-Sodium) per serving. Results are displayed with a disclaimer: *"Nutritional estimates are AI-generated and intended for reference purposes only."*
 - **Why it is useful:** Eliminates the need for a complex nutritional database while still providing actionable dietary insights. Safeguards vulnerable family members with severe allergies and assists health-conscious users in meeting their fitness and wellness targets effortlessly.
+- **Final product status *(v3.0)*:** In progress — the estimates and badges are in an open pull request (#143) and are not part of the delivered product. As decided in the Vision Document §5.9, allergen badges come from moderator-curated ingredient–allergen links, not from the LLM.
 
 ### 3.10. Admin Dashboard & Content Moderation
 
@@ -161,6 +177,7 @@ WikiCook provides a robust suite of **10 core feature modules**, engineered to d
   - **User & Community Management:** View registered user accounts, handle user reports, suspend or ban accounts violating community guidelines, and manage user roles (regular user, verified contributor, moderator).
   - **Platform Analytics Overview:** Dashboard widgets displaying key metrics such as total recipes, new submissions pending review, active users, most popular recipes, and community engagement statistics.
 - **Why it is useful:** Ensures content quality, community safety, and platform integrity. Prevents spam, plagiarized, or inappropriate recipe submissions from reaching end users. Enables efficient platform governance at scale as the recipe catalog and user base grow.
+- **Final product status *(v3.0)*:** Delivered: moderation queue with bulk approve/reject and revision requests, a queue for ingredients proposed by authors, report handling, suspensions, bans and roles, taxonomies, featured recipes, a metrics dashboard and an audit log. Moderators do not create or edit recipes themselves (no recipe CRUD in the back office); recipes come from the contribution wizard (3.6) and the seeded catalogue.
 
 ---
 
@@ -463,6 +480,8 @@ flowchart TB
 ### 4.8. API Contract
 
 > **Status: Proposed** — This endpoint is the proposed design for PA1. Backend implementation status should be confirmed before marking as implemented.
+>
+> **Final product status (v3.0):** this endpoint was not built as written. The AI planner is implemented under `/api/v1/ai-planner` (for example `POST /api/v1/ai-planner/weeks/{weekStart}/generations` to start a draft and `POST /api/v1/ai-planner/weeks/{weekStart}/confirm` to save it); the authoritative contract is `specs/031-ai-weekly-meal-planner/contracts/openapi.yaml`. The JSON below is kept as the PA1 design.
 
 **Endpoint:** `POST /api/ai/weekly-meal-plan`
 

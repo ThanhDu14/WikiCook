@@ -93,6 +93,7 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-076](#ai-076) | OpenAI Codex desktop (Linux), model Codex 6.1 Sol (High); không nhớ phiên bản app | 08/12/2026 (UTC+7); không nhớ giờ | Còn hội thoại, chưa xuất; trích nguyên văn lưu trong bản ghi: “Bạn hãy review lại #132 trước rồi review #148, đối chiếu các góp ý và kết quả kiểm thử. Nếu ổn thì approve chính thức giúp tôi nhé.” | Đọc đối chiếu kết quả kiểm tra của Codex cho #132 (5ea883b) và #148 (24a8e37); tự rà soát trên GitHub và xác nhận có tự chạy lại kiểm tra với python3 tools/smoke/admin_moderation_smoke.py cho PR #132 (không ghi chú lại SHA và log kết quả riêng); không tự chạy kiểm thử cho #148 | 08/12/2026; thiếu phiên bản app, giờ truy cập cụ thể, SHA/log kết quả tự chạy riêng cho #132 và file export hội thoại |
 | [AI-077](#ai-077) | OpenAI Codex desktop (Linux), model Codex 6.1 Sol (High) (chuẩn hóa khung); Antigravity (Gemini 4 Hydrogen) (phiên điền bảng xác nhận); không nhớ phiên bản app | 08/12/2026 (UTC+7): phiên Codex không nhớ giờ; phiên Antigravity từ 18:12 (theo timestamp phiên hiện tại) | Còn hội thoại, chưa xuất; Codex có prompt nguyên văn ở mục AI-077; Antigravity tóm lược: đọc repo và trả lời trắc nghiệm điền dòng 56–94 | Đưa guideline và yêu cầu Codex chuẩn hóa cấu trúc file; tự đọc lại bảng/quy tắc; trực tiếp trả lời xác nhận dữ kiện PA5 (dòng 56–94) trong phiên Antigravity hiện tại | 08/12/2026; thiếu phiên bản app Codex/Antigravity, giờ truy cập phiên Codex và file export hai hội thoại |
 | [AI-078](#ai-078) | OpenAI Codex desktop (Linux), model Codex 6.1 Sol (High); không nhớ phiên bản app | 08/12/2026 (UTC+7); không nhớ giờ | Còn hội thoại, chưa xuất; prompt nguyên văn lưu ở mục AI-078 bên dưới | Gửi 39 dòng xác nhận (AI-039–077), yêu cầu rà soát AI log và review PR #148 (05025f5) / #150 (67386b3), đọc báo cáo kiểm tra của Codex; không tự chạy Vitest/probe/build hay tự test #148/#150 | 08/12/2026; thiếu phiên bản app, giờ truy cập cụ thể và file export hội thoại |
+| [AI-082](#ai-082) | Codex desktop trong workspace Linux; model và phiên bản app phiên này chưa xác nhận | 09/12/2026: ngày thao tác; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-082; không có chat export bàn giao | Hưng yêu cầu triển khai T021 từ main và cập nhật Spec Kit/AI log; Codex viết code/test, chưa có xác nhận Hưng tự sửa hoặc chạy lại | Chờ Hưng bổ sung model, app version, giờ hoặc phạm vi tự kiểm chứng nếu có |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -180,6 +181,7 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-076](#ai-076) | Bổ sung muộn — review lại #132 rồi review #148 (08/12/2026) | 08/12/2026 (ngày công việc/bổ sung theo hội thoại; chưa xác minh giờ truy cập AI) | bổ sung từ hội thoại hiện tại và liên kết thao tác đã quan sát; ghi ngày 08/12/2026 |
 | [AI-077](#ai-077) | Chuẩn hóa AI log theo guideline (08/12/2026) | 08/12/2026 (ngày công việc/bổ sung theo hội thoại; chưa xác minh giờ truy cập AI) | bổ sung từ hội thoại hiện tại và liên kết thao tác đã quan sát; ghi ngày 08/12/2026 |
 | [AI-078](#ai-078) | Rà soát Hưng bổ sung AI log; review lại #148 rồi review #150 | 08/12/2026: ngày thao tác tài liệu/review; giờ truy cập AI chưa xác minh | Hội thoại hiện tại và review GitHub; chưa có chat export bàn giao |
+| [AI-082](#ai-082) | SCRUM-94/T021: shared draft document operations, round-trip tests và preview order | 09/12/2026: ngày thao tác; giờ truy cập AI chưa xác nhận | Yêu cầu hiện tại; nhánh test/SCRUM-94-draft-document, Spec Kit và test source |
 
 ---
 
@@ -3764,6 +3766,35 @@ Codex đọc Mục 5 của AI Usage Guidelines, chuẩn hóa bố cục, lập v
 ### Theo dõi bàn giao cùng phiên — 08/12/2026
 
 Yêu cầu người dùng: “Bạn hãy kiểm tra điều kiện và merge #148 giúp tôi, rồi commit và push các thay đổi AI log lên nhánh hiện tại, tạo PR vào main và gán Duy làm reviewer nhé.” Codex kiểm tra #148 tại head 05025f5: APPROVED, không Draft, MERGEABLE/CLEAN, không có check đang chờ được liệt kê. Merge #148 thành công tại e336b66, sau đó fast-forward nhánh docs/SCRUM-113-hung-ai-log-guideline lên main mới và giữ các chỉnh sửa AI log. Không có thay đổi mã ứng dụng hoặc kiểm thử runtime mới. Kiểm tra bảo toàn câu trả lời Hưng, các bản ghi gốc, bảy trường, số mục/liên kết/bảng và whitespace trước commit. Commit/push và PR là các bước bàn giao được yêu cầu; chỉ xác nhận kết quả qua Git/GitHub sau khi thao tác hoàn tất. Model/giờ truy cập và phần Hưng tự kiểm chứng riêng của lượt này chưa được xác nhận thêm.
+
+<a id="ai-082"></a>
+
+## Mục 82 — SCRUM-94/T021: thao tác bản nháp và kiểm thử round-trip (09/12/2026)
+
+AI-079/080/081 đã được dùng ở PR #164/#146/#165 và chưa có trong baseline main 4fc9622 của nhánh này. Dùng số 82 để tránh trùng ID, không nhập hoặc sửa lịch sử của các nhánh đó.
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex desktop trong workspace Linux; model và phiên bản ứng dụng của phiên hiện tại chưa được Hưng xác nhận. Không áp tên model của AI-039–078 cho lượt mới. |
+| 2. Thời gian truy cập (ngày và giờ) | Ngày công việc/bổ sung 09/12/2026, UTC+7; giờ truy cập AI chưa xác nhận. Timestamp test/build không được chuyển thành giờ dùng AI. |
+| 3. Prompt đã sử dụng | Nguyên văn: “Bạn hãy bắt đầu SCRUM-94/T021 theo đề xuất nhé, triển khai trên nhánh riêng từ main và cập nhật Spec Kit cùng AI log giúp tôi.” |
+| 4. Mục đích sử dụng | Hoàn thiện T021 độc lập với các PR đang review: document operations dùng chung, giữ dữ liệu/thứ tự khi chuyển đổi payload và kiểm thử quy tắc trước khi ghi hoàn thành trên nhánh. |
+| 5. Nội dung do AI tạo/sửa | Codex tạo nhánh test/SCRUM-94-draft-document từ main 4fc9622464831208b423b7f9aecd594978723aa3; viết test trước, tạo lib/draftDocument.ts, nối WizardFields và useRecipeDraft, giữ compatibility exports ở model.ts; bỏ sort tự đẩy nhóm không tên lên đầu ở RecipeReview. Cập nhật plan/tasks 060 cùng mirror src/specs và bản ghi này. Không sửa backend, hợp đồng API hay trạng thái Jira. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng nêu phạm vi triển khai, yêu cầu nhánh riêng và cập nhật Spec Kit/AI log. Chưa có xác nhận Hưng tự sửa code, chạy lệnh hoặc kiểm chứng độc lập. Phần code/test và kết quả công cụ bên dưới do Codex thực hiện, không gán thành tự kiểm thử của Hưng. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn Hưng đã khai: không đính kèm ảnh/hội thoại AI, dùng nhật ký làm bản kê khai. Prompt hiện tại được ghi nguyên văn; source/test/Spec Kit là tài liệu bổ trợ, không phải chat export hoặc bằng chứng Hưng tự chạy test. |
+
+### Đầu ra và kiểm chứng do Codex thực hiện
+
+- TDD red: test module chưa tồn tại thất bại ở import; regression UI cho thứ tự nhóm thất bại vì nhận Muối/Gừng thay vì Gừng/Muối. Sau triển khai: `draftDocument.test.ts` 19 tests và `RecipeReview.test.tsx` 1 test mới; toàn bộ recipe-editor 8 file / 102 tests pass (16.26 s).
+- Helper kiểm tra document trống, move row/step/group, group được chuẩn hóa và nhóm không tên, key ổn định, fraction/optional/note/timer, JSON round-trip, không rò field chỉ dành cho UI/server vào payload và không dùng chung object/array có thể bị sửa giữa các bản sao. Đây là response mô phỏng/unit/component, không phải lượt chạy backend/API thật mới.
+- `npm run build` pass TypeScript + Vite (20.92 s phần Vite, cảnh báo chunk lớn); full ESLint 0 errors / 2 warnings có sẵn ở CookingRuntimeProvider. Không tuyên bố chạy lại toàn bộ frontend/backend tests.
+- Existing Playwright recipe-editor: 2/2 pass (22.2 s), desktop và 360 px Chromium, per-test fake HTTP. Lượt đầu cũng 2/2 nhưng font bị chặn bởi Vite allowlist khi dùng symlink cache; đã chỉnh config tạm để cấp quyền đúng thư mục node_modules và chạy lại, không sửa cấu hình sản phẩm. Không coi đây là physical-device, production/Compose hoặc final RC evidence.
+- Canonical 060 plan/tasks được đồng bộ byte-for-byte sang src/specs. Tick T021 ghi rõ implemented/tested trên nhánh, chờ review/merge của Duy; T030 và các criterion khác không tự đóng. Config kiểm thử tạm và symlink dependencies được gỡ; không commit/push/tạo PR hoặc sửa các PR chờ review trong lượt này.
+
+
+### Bàn giao theo yêu cầu tiếp theo — 09/12/2026
+
+Yêu cầu nguyên văn: “Bạn hãy commit và push các thay đổi SCRUM-94/T021 lên nhánh hiện tại, tạo PR vào main và gán Duy làm reviewer giúp tôi nhé.” Phần chưa commit/push ở trên mô tả lượt triển khai trước yêu cầu này. Phạm vi bàn giao mới: kiểm tra lại source diff, kết quả kiểm chứng đã chạy, canonical/mirror, lịch sử AI log và whitespace; commit/push nhánh test/SCRUM-94-draft-document, tạo PR vào main và gán Nguyễn Đức Duy (DucDuyNguyen15-IT) review. Codex thao tác Git/GitHub theo chỉ đạo của Hưng; không bổ sung xác nhận Hưng tự chạy lại test. Chỉ xác nhận commit/push/PR/reviewer qua read-back sau thao tác; review request không phải approval hoặc nghiệm thu toàn bộ SCRUM-94. T030 và final RC vẫn mở.
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 
