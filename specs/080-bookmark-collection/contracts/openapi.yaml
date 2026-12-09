@@ -1,0 +1,290 @@
+openapi: 3.0.3
+info:
+  title: WikiCook — Bookmarks & Collections API (080)
+  version: 1.0.0
+  description: |
+    Saved recipes ("Đã lưu") and the user's collections. Every route needs a signed-in, active Member or above (FR-001) and works only
+    on the caller's own data (FR-002): a collection id that does not exist **or** belongs to someone else answers the same
+    `404 COLLECTION_NOT_FOUND` (FR-003). Errors are RFC 7807 `ProblemDetail` with a `code` extension (same shape as 100 admin).
+    Package: `com.wikicook.collection`. Migration: `V502__collections.sql`.
+servers:
+  - url: /api/v1
+security:
+  - bearerAuth: []
+tags:
+  - name: collections
+  - name: saved-recipes
+
+paths:
+  /collections:
+    get:
+      tags: [collections]
+      operationId: listCollections
+      summary: "Đã lưu first, then the user's collections by most recently updated (US4, FR-017)"
+      description: Creates the default list on first call (research R2). With `recipeId`, each item says whether it contains that recipe (dialog, FR-012).
+      parameters:
+        - { name: recipeId, in: query, required: false, schema: { type: integer, format: int64 } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CollectionList' } } } }
+        '401': { $ref: '#/components/responses/Problem' }
+    post:
+      tags: [collections]
+      operationId: createCollection
+      summary: Create a collection (US3, FR-015)
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/CollectionNameRequest' } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/CollectionSummary' } } } }
+        '400': { $ref: '#/components/responses/Problem' }   # COLLECTION_NAME_INVALID
+        '409': { $ref: '#/components/responses/Problem' }   # COLLECTION_NAME_DUPLICATE
+        '422': { $ref: '#/components/responses/Problem' }   # COLLECTION_LIMIT_REACHED (51st)
+
+  /collections/{collectionId}:
+    parameters:
+      - { name: collectionId, in: path, required: true, schema: { type: integer, format: int64 } }
+    patch:
+      tags: [collections]
+      operationId: renameCollection
+      summary: Rename (never the default list)
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/CollectionNameRequest' } } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CollectionSummary' } } } }
+        '400': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }   # COLLECTION_NAME_DUPLICATE, DEFAULT_COLLECTION_IMMUTABLE
+    delete:
+      tags: [collections]
+      operationId: deleteCollection
+      summary: Delete a collection; its recipes stay in Đã lưu (FR-016)
+      responses:
+        '204': { description: Deleted (a second call answers 404, FR-003) }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }   # DEFAULT_COLLECTION_IMMUTABLE
+
+  /collections/{collectionId}/recipes:
+    parameters:
+      - { name: collectionId, in: path, required: true, schema: { type: integer, format: int64 } }
+    get:
+      tags: [collections]
+      operationId: listCollectionRecipes
+      summary: Items of Đã lưu or a collection, paged (FR-018)
+      parameters:
+        - { name: sort, in: query, schema: { type: string, enum: [ADDED, NAME], default: ADDED } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CollectionRecipePage' } } } }
+        '404': { $ref: '#/components/responses/Problem' }
+
+  /collections/{collectionId}/recipes/{recipeId}:
+    parameters:
+      - { name: collectionId, in: path, required: true, schema: { type: integer, format: int64 } }
+      - { name: recipeId, in: path, required: true, schema: { type: integer, format: int64 } }
+    put:
+      tags: [collections]
+      operationId: addRecipeToCollection
+      summary: Idempotent add; also puts the recipe in Đã lưu (FR-005, FR-010)
+      responses:
+        '204': { description: In the collection (already or now) }
+        '404': { $ref: '#/components/responses/Problem' }   # COLLECTION_NOT_FOUND, RECIPE_NOT_FOUND
+        '422': { $ref: '#/components/responses/Problem' }   # RECIPE_UNAVAILABLE, COLLECTION_FULL, SAVED_LIST_FULL
+    delete:
+      tags: [collections]
+      operationId: removeRecipeFromCollection
+      summary: Idempotent remove from this collection only (FR-019); on Đã lưu it is the same as unsave
+      responses:
+        '204': { description: Not in the collection any more }
+        '404': { $ref: '#/components/responses/Problem' }
+
+  /collections/{collectionId}/recipes/unavailable:
+    parameters:
+      - { name: collectionId, in: path, required: true, schema: { type: integer, format: int64 } }
+    delete:
+      tags: [collections]
+      operationId: removeUnavailable
+      summary: "Bỏ tất cả món không còn khả dụng (FR-021): in a collection only there; in Đã lưu also from every collection"
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/RemovedCount' } } } }
+        '404': { $ref: '#/components/responses/Problem' }
+
+  /saved-recipes/status:
+    get:
+      tags: [saved-recipes]
+      operationId: savedStatus
+      summary: Saved state of up to 50 recipes at once, for cards (FR-006) — one call per page of cards
+      parameters:
+        - { name: recipeIds, in: query, required: true, schema: { type: array, maxItems: 50, items: { type: integer, format: int64 } }, style: form, explode: false }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/SavedStatus' } } } } }
+
+  /saved-recipes/{recipeId}:
+    parameters:
+      - { name: recipeId, in: path, required: true, schema: { type: integer, format: int64 } }
+    put:
+      tags: [saved-recipes]
+      operationId: saveRecipe
+      summary: One-tap save into Đã lưu — idempotent (US1)
+      responses:
+        '200': { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/SavedStatus' } } } }
+        '404': { $ref: '#/components/responses/Problem' }   # RECIPE_NOT_FOUND
+        '422': { $ref: '#/components/responses/Problem' }   # RECIPE_UNAVAILABLE, SAVED_LIST_FULL
+    delete:
+      tags: [saved-recipes]
+      operationId: unsaveRecipe
+      summary: Remove from Đã lưu and every collection; returns the snapshot Undo needs (FR-006, FR-008)
+      responses:
+        '200': { description: Removed (empty snapshot when it was not saved), content: { application/json: { schema: { $ref: '#/components/schemas/UnsaveSnapshot' } } } }
+
+  /saved-recipes/{recipeId}/collections:
+    parameters:
+      - { name: recipeId, in: path, required: true, schema: { type: integer, format: int64 } }
+    put:
+      tags: [saved-recipes]
+      operationId: setRecipeCollections
+      summary: Dialog "Lưu vào bộ sưu tập": set the full membership in one transaction (FR-013)
+      description: Adds to every listed collection, removes from every other one, saves the recipe first when it was not saved. An empty list keeps it in Đã lưu.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/SetCollectionsRequest' } } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/SavedStatus' } } } }
+        '404': { $ref: '#/components/responses/Problem' }   # a foreign/unknown collection id fails the whole request
+        '422': { $ref: '#/components/responses/Problem' }   # RECIPE_UNAVAILABLE, COLLECTION_FULL, SAVED_LIST_FULL; nothing is stored
+
+  /saved-recipes/{recipeId}/restore:
+    parameters:
+      - { name: recipeId, in: path, required: true, schema: { type: integer, format: int64 } }
+    post:
+      tags: [saved-recipes]
+      operationId: restoreRecipe
+      summary: Undo of an unsave (FR-008); allowed for a recipe archived meanwhile (FR-009 exception) but limits still apply
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/UnsaveSnapshot' } } }
+      responses:
+        '200': { description: Restored, content: { application/json: { schema: { $ref: '#/components/schemas/SavedStatus' } } } }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }   # SAVED_LIST_FULL / COLLECTION_FULL; nothing half-restored
+
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  responses:
+    Problem:
+      description: RFC 7807 problem; `code` is one of the values listed in `ProblemCode`
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+  schemas:
+    Problem:
+      type: object
+      required: [status, code]
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        code: { $ref: '#/components/schemas/ProblemCode' }
+        errors:
+          type: array
+          items: { type: object, properties: { field: { type: string }, code: { type: string } } }
+    ProblemCode:
+      type: string
+      enum:
+        - COLLECTION_NOT_FOUND
+        - RECIPE_NOT_FOUND
+        - RECIPE_UNAVAILABLE
+        - COLLECTION_NAME_INVALID
+        - COLLECTION_NAME_DUPLICATE
+        - DEFAULT_COLLECTION_IMMUTABLE
+        - COLLECTION_LIMIT_REACHED
+        - COLLECTION_FULL
+        - SAVED_LIST_FULL
+        - VALIDATION_ERROR
+    CollectionNameRequest:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 50, description: Trimmed on the server; 1–50 characters after trimming }
+    CollectionSummary:
+      type: object
+      required: [id, name, isDefault, recipeCount, unavailableCount, full, updatedAt, previewImageUrls]
+      properties:
+        id: { type: integer, format: int64 }
+        name: { type: string }
+        isDefault: { type: boolean }
+        recipeCount: { type: integer, description: Includes unavailable items }
+        unavailableCount: { type: integer }
+        full: { type: boolean, description: "500 items in a collection / 1,000 in Đã lưu" }
+        updatedAt: { type: string, format: date-time }
+        previewImageUrls: { type: array, maxItems: 4, items: { type: string }, description: Available recipes only (US5-8) }
+        containsRecipe: { type: boolean, description: Only when the request had `recipeId` }
+    CollectionList:
+      type: object
+      required: [items, limits]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/CollectionSummary' }, description: Đã lưu first }
+        limits:
+          type: object
+          required: [maxCollections, maxPerCollection, maxSaved]
+          properties:
+            maxCollections: { type: integer, example: 50 }
+            maxPerCollection: { type: integer, example: 500 }
+            maxSaved: { type: integer, example: 1000 }
+    CollectionRecipeItem:
+      type: object
+      required: [recipeId, available, title, addedAt]
+      properties:
+        recipeId: { type: integer, format: int64 }
+        available: { type: boolean }
+        title: { type: string, description: Live title when available, the name saved at that time when not }
+        addedAt: { type: string, format: date-time }
+        coverImageUrl: { type: string, nullable: true, description: Null when unavailable }
+        totalTimeMinutes: { type: integer, nullable: true }
+        difficulty: { type: string, enum: [EASY, MEDIUM, HARD], nullable: true }
+        ratingAvg: { type: number, nullable: true }
+        reviewCount: { type: integer, nullable: true }
+    CollectionRecipePage:
+      type: object
+      required: [collection, items, page, size, totalItems, totalPages]
+      properties:
+        collection: { $ref: '#/components/schemas/CollectionSummary' }
+        items: { type: array, items: { $ref: '#/components/schemas/CollectionRecipeItem' } }
+        page: { type: integer }
+        size: { type: integer }
+        totalItems: { type: integer }
+        totalPages: { type: integer }
+    SavedStatus:
+      type: object
+      required: [recipeId, saved, collectionIds]
+      properties:
+        recipeId: { type: integer, format: int64 }
+        saved: { type: boolean }
+        collectionIds: { type: array, items: { type: integer, format: int64 }, description: Non-default collections that hold the recipe }
+    SetCollectionsRequest:
+      type: object
+      required: [collectionIds]
+      properties:
+        collectionIds: { type: array, maxItems: 50, uniqueItems: true, items: { type: integer, format: int64 } }
+    UnsaveSnapshot:
+      type: object
+      required: [recipeId, memberships]
+      properties:
+        recipeId: { type: integer, format: int64 }
+        savedAt: { type: string, format: date-time, nullable: true, description: Null when the recipe was not saved (nothing to undo) }
+        memberships:
+          type: array
+          items:
+            type: object
+            required: [collectionId, addedAt]
+            properties:
+              collectionId: { type: integer, format: int64 }
+              addedAt: { type: string, format: date-time }
+    RemovedCount:
+      type: object
+      required: [removed]
+      properties:
+        removed: { type: integer }

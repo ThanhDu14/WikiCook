@@ -1,11 +1,13 @@
 # SOFTWARE DEVELOPMENT PLAN (PROJECT PLAN): WIKICOOK
 
-**Course:** CS300 - CSC13002 - Introduction to Software Engineering  
-**Project Name:** WikiCook — Intelligent Culinary & Meal Planning Ecosystem  
-**Team:** Group 05  
-**Process Model:** Agile Scrum (5 Sprints, replacing the classic RUP lifecycle phases of the `rup_sdpln_sp.dot` template)  
-**Document Version:** 2.0 (Sprint 03 Final Revision, Second Edition — Project Assignment 3; baseline `v1.4` from Project Assignment 2)  
-**Date:** November 06, 2026  
+**Course:** CS300 - CSC13002 - Introduction to Software Engineering
+**Project Name:** WikiCook — Intelligent Culinary & Meal Planning Ecosystem
+**Team:** Group 05
+**Process Model:** Agile Scrum (5 Sprints, replacing the classic RUP lifecycle phases of the `rup_sdpln_sp.dot` template)
+**Document Version:** 2.1-draft (SCRUM-115 PA5 update; v2.0 retained as the historical PA3 baseline)
+**Date:** December 05, 2026 (PA5 draft update; final Review/Retrospective pending)
+
+> **PA5 control note (05/12/2026, SCRUM-115):** Section 6 supersedes the old Sprint 4/5 estimates, release dates, role names and demo assumptions elsewhere in this historical plan. Sections 1–5 retain the decisions and estimates recorded for PA2/PA3. Section 6 is a progress draft, not a final release sign-off.
 
 ---
 
@@ -40,6 +42,7 @@
 | **24/10/2026** | `v1.4` | Sprint 02 close-out: corrected group number to Group 05, synchronized deliverable statuses, Sprint 2 Gantt chart and Appendix A with the final Jira board (18/18 Done), and translated Jira task titles into English. | Nguyễn Thành Dự (`ThanhDu14`) |
 | **04/11/2026** | `v2.0-draft` | PA3 draft revision (`SCRUM-59`): Sprint 3 schedule moved to the real milestones (all work done by 05/11/2026, Moodle deadline 00:00 on 08/11/2026, buffer 06–07/11) replacing the old 13/11 estimate; `Build v0.5` scope, date and gate aligned with the repository; new Sprint 03 risks `RSK-S3-01` to `RSK-S3-03`; per-subsection attribution lines. No TA feedback was available, so changes follow a consistency audit (see `Changes.md`, section A). | Mai Văn Hiển (`MaiHien3507`) — review by Lê Quốc Hưng pending |
 | **06/11/2026** | `v2.0` | PA3 final revision (`SCRUM-67`): cross-checked with Vision `v2.0` (`SCRUM-60`), the Use-Case Model (`SCRUM-49`: 10 features, 64 use cases) and the Sprint 03 Report; `Build v0.5` statements re-checked against `main` (Flyway `V001`–`V303` and `V401`–`V403`, in-process Mock LLM, CI steps, JaCoCo rule, health endpoint); Sprint 3 timeline task IDs aligned with the Jira due dates; TA feedback status recorded (none received, `SCRUM-47`). Finalised on 06/11, one day after the `SCRUM-67` due date of 05/11, inside the buffer (see `Changes.md`, section A). | Mai Văn Hiển (`MaiHien3507`); editor Nguyễn Đức Duy; reviewer Lê Quốc Hưng — approved 06/11/2026 |
+| **05/12/2026** | `v2.1-draft` | Added the operative PA5 schedule, ten-group evidence matrix, RC plan and current risks in Section 6; retained prior history and marked final retrospective/acceptance pending. | Lê Quốc Hưng (`LqHung06`); reviewer Trần Nguyễn Công Chung pending |
 
 ---
 
@@ -462,7 +465,7 @@ flowchart LR
     T40 & T41 & T43 --> T44["SCRUM-44<br/>PDF, ZIP & Submit"]
 ```
 
-**Critical Path:** `SCRUM-27` $\to$ `SCRUM-32` $\to$ `SCRUM-33` $\to$ `SCRUM-34` $\to$ `SCRUM-42` $\to$ `SCRUM-43` $\to$ `SCRUM-44`.  
+**Critical Path:** `SCRUM-27` $\to$ `SCRUM-32` $\to$ `SCRUM-33` $\to$ `SCRUM-34` $\to$ `SCRUM-42` $\to$ `SCRUM-43` $\to$ `SCRUM-44`.
 Any delay in authoring the 10 core features or the technical roadmap propagates directly into the QA audit and packaging steps. Therefore, progress on these items is reviewed daily and reported during Standup 1.
 
 #### 4.3.3. Preliminary Backlog & Engineering Plan for Sprints 03, 04, and 05
@@ -731,3 +734,79 @@ No Jira task in Sprint 2 or subsequent sprints may be transitioned to the **DONE
 | **`v1.4`** | 24/10/2026 | Nguyễn Thành Dự (`ThanhDu14`) | Lê Quốc Hưng | Sprint 02 close-out: corrected group number to Group 05, synchronized statuses in Section 2.3, the Sprint 2 Gantt chart and Appendix A with the final Jira board, and translated Jira task titles into English. |
 | **`v2.0-draft`** | 04/11/2026 | Mai Văn Hiển (`MaiHien3507`) | Lê Quốc Hưng — approved 06/11/2026 (editor: Nguyễn Đức Duy) | PA3 draft revision (`SCRUM-59`): Sprint 3 moved to the real milestones (done by 05/11/2026, Moodle deadline 00:00 on 08/11/2026, replacing 13/11); `Build v0.5` scope, date and gate aligned with the repository; risks `RSK-S3-01`–`RSK-S3-03`; new Sec 4.3.4; per-subsection attribution lines. Based on a consistency audit because no TA feedback was available; see `Changes.md`, section A. |
 | **`v2.0`** | 06/11/2026 | Mai Văn Hiển (`MaiHien3507`) | Lê Quốc Hưng — approved 06/11/2026 (editor: Nguyễn Đức Duy) | PA3 final revision (`SCRUM-67`): cross-checked with Vision `v2.0`, the Use-Case Model (10 features, 64 use cases) and the Sprint 03 Report; `Build v0.5` scope, gate, integration roadmap and environments corrected against `main` (Flyway `V001`–`V303` and `V401`–`V403`, in-process Mock LLM, CI steps, JaCoCo rule, health endpoint); Sprint 3 timeline task IDs aligned with the Jira due dates; ASM-03 and Sec 1.2 record that no TA feedback was received; attribution lines added to every subsection revised in PA3. Finalised on 06/11, one day after the `SCRUM-67` due date; see `Changes.md`, section A. |
+
+
+## 6. PA5 Operating Plan and Closeout Draft (SCRUM-115)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Snapshot refreshed: 07/12/2026 (ICT), `main @ 209e376`; initial draft was prepared on 05/12. Sources: GitHub merge ancestry and open PRs, live Jira Sprint 38 plus SCRUM-92 children, and the confirmed [Sprint 05 minutes](reports/sprint-05/sprint-05-report.md). Jira statuses and merged code are separate evidence: SCRUM-91 and Hưng’s reconciliation child SCRUM-127 were closed after scoped DoD checks on 07/12; parent SCRUM-92 remains In Progress. SCRUM-93 remains To Do despite its merged PR. Owners must reconcile board status with full acceptance criteria. No final RC tag was found in the fetched tag inventory.
+
+### 6.1. Current Schedule and Release Controls
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+The team targets all ten functional groups. Jira dates are planning estimates; delay requires team agreement. Official Moodle deadline, demo date and the 130/160-point discrepancy remain awaiting TA confirmation. The internal target dates below do not assert an official course deadline. Jira Sprint 38's scheduled end remains 11/12, 15:11 ICT per Planning; PM must confirm or extend it before closeout work through 13/12.
+
+| Checkpoint | Actual record or planned date (ICT) | Owner / acceptance evidence |
+| --- | --- | --- |
+| Planning | Held 01/12, 18:01–19:23; #124 merged 05/12 | Hưng; confirmed minutes |
+| Contract agreement / Standup 01 | Held 03/12, 19:30–21:00; #133 merged 05/12 | All five; 060/080/090 principles and PENDING agreed; detailed handoffs remain open |
+| Integration Day | Planned 06/12 | Duy/Chung/Dự; clean-data submission, moderation, search/detail and dependent flows; record SHA/results |
+| Standup 02 / Code Freeze | Planned 08/12, 22:00 / 23:59 | Hưng and team; confirm actual readiness, bugs, test progress and any approved exceptions |
+| rc.1 / Bug Bash | Planned 09/12; Bug Bash 20:00–22:00 | Dự tags the accepted main SHA; Chung coordinates cross-testing |
+| Rehearsal 1 | Planned 10/12 | Duy; timed demo and ticketed defects |
+| Review / Retrospective / package dry run | Planned 11/12; meeting 20:00 | Hưng/Chung/Dự; actual findings, Jira evidence and package QA |
+| Rehearsal 2 / QA | Planned 12/12 | Duy/Chung; use the intended submission package |
+| Internal packaging target | 12–13/12 | Dự; all Markdown/PDF, code, Spec Kit/mirror, logs, test/reflection evidence |
+| Rehearsal 3 / official demo | Date awaiting course announcement | All five; actual demo machine and final accepted RC |
+
+### 6.2. Ten-Group Delivery Evidence
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+This is an evidence matrix, not a percentage of completed features. A merged slice does not certify a whole group. No unmerged PR is described as deployed on main.
+
+| Group | On main at snapshot | Remaining delivery / acceptance | Responsible issues |
+| --- | --- | --- | --- |
+| 010/011 | PA4 auth/profile; CSP #137 and suspension expiry #138; password/deletion pieces also present via the branch history | Email-link delta/spec updates #135/#136 still need Q22 stub correction and review; Cooksnap cleanup owner handoff; collection-dependent deletion acceptance | SCRUM-100; Hiển, review Hưng |
+| 020 | Search/home from PA4 | Search → real recipe detail and post-publication reindex smoke; no final RC result | SCRUM-101/105; Dự/Hiển |
+| 030/031 | Manual/AI planning baseline plus #145 offline/cancel/suggestions; #127 reviewed cases/fixtures merged | Early execution: 11 Pass / 3 Blocked, evidence [#146](https://github.com/ThanhDu14/WikiCook/pull/146), review Dự; live configuration pending Hưng, date case and RC replay still required | SCRUM-103/108; Hưng/Chung |
+| 040 | Shopping-list US1/US2 plus local checklist baseline | Real meal-plan import and remaining backend criteria; split #119 | SCRUM-101/108; Dự/Chung |
+| 050 | Independent Cooking Mode implementation | Device/Wake Lock/timer/voice fallbacks and reviewed manual execution on RC | SCRUM-106; Chung, review Hưng |
+| 060 | Backend #129 and frontend #128 merged | Main 209e376 real-API Chromium editor journey passed 1/1; evidence [#147](https://github.com/ThanhDu14/WikiCook/pull/147), review Duy; final RC, published-reader/revision/step-photo checks remain | SCRUM-93/94; Duy/Hưng |
+| 070 | PA4 review/Cooksnap baseline and media fix | Cross-module moderation, account-deletion semantics confirmation, image persistence regression | SCRUM-95/100/107; Chung/Hiển/Dự |
+| 080 | No collection implementation on main | #134 open, review Dự; integrate save/reopen/private collections and verify deletion cascade | SCRUM-99; Hiển |
+| 090 | V303/spec baseline; no nutrition feature package on main | PR #143 revised US1–US7 needs changes: enqueue after commit and await allergen data in test; final integration/accuracy checks remain | SCRUM-97/98/105; Dự/Hiển |
+| 100 | Admin moderation #123 merged 06/12 | #132 smoke script still needs changes; final clean/upgrade/RBAC and publish/search tests | SCRUM-95/96; Chung/Duy |
+
+### 6.3. RC Build, Test and Packaging Plan
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+`v1.0.0-rc.1` is a planned tag for 09/12, not an existing release. Dự creates annotated tags on accepted main SHAs and records matching image IDs/digests, database migrations, seed version, environment, AI mode and outstanding issues. Further RCs contain reviewed fixes after Code Freeze; do not silently add scope or overwrite a tag.
+
+- Before tagging: merge the required reviewed slices, pass CI, start Compose with clean data, verify upgrade migrations and all demo handoffs. Use real current roles (Guest, Member, Contributor, Moderator, Administrator), with separate accounts per scenario.
+- Part A: builder review before manual execution; at least five core use cases with ten cases each, plus AI correctness and 090 verification. Record date, SHA/tag, fixture, mode, actual result and Bug key for every failure. A test-case document merge alone is not execution evidence.
+- The clean-data stack currently consists of backend app, PostgreSQL/pgvector and Mailpit with frontend nginx; there is no Redis service in the checked Compose files. Java 21 and Node 22+ follow current build configuration. Choose mock/live/offline AI explicitly; mark prepared fallback data as such during demos.
+- Readiness requires the full ten-group acceptance scope, not only the old Must subset. Keep performance/accessibility/device requirements marked unmeasured until their tests run. Do not infer coverage or latency from selected tests.
+- Dự packages code without node_modules/target/dist/venv or runtime uploads, canonical specs plus matching src/specs, Markdown and rendered PDFs, git log, test plan/cases/execution/bugs/summary, AI report/logs and reflection. Chung audits the exact ZIP and SHA. Review mixed PDF paper sizes/crowded C4 labels; #126 merged on 06/12; final exports and ZIP audit remain pending.
+
+### 6.4. Current Risk Register and Ownership
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+| Risk | Evidence / impact | Owner and next mitigation | Closure evidence |
+| --- | --- | --- | --- |
+| R5-01 Integration incomplete | 080/090 not merged; 100 merged but final cross-module acceptance absent; detail/import still #119 | Hiển/Dự/Chung/Duy: deliver reviewed slices, then verify complete handoffs | Main SHA + clean Compose results |
+| R5-02 Board does not reflect merges | SCRUM-93/104 still To Do, reconciliation children partly To Do | Hưng coordinates owners; reconcile statuses without closing incomplete acceptance | Jira read-back + PR/test evidence |
+| R5-03 Manual testing evidence incomplete | #127 approved/merged; early main execution 11 Pass / 3 Blocked in #146, pending review; live/date gates and final RC remain | Chung/Hưng/Dự: review cases, prepare controlled fixtures, run suitable builds and repeat on RC | Execution log, Bug/retest links |
+| R5-04 False-green verification / stale submission artifacts | Q22 Python stub still flaky in #135/#136; #132 script finding pending. Prior mirror/upload issues are resolved on branches, not yet on main | Hiển/Duy: fix exit behavior and mirror/clean-source issues; assigned reviewers recheck | Negative-run proof, mirror equality, clean tree |
+| R5-05 AI/provider availability and correctness | Live quota/provider and nutrition outcomes not accepted on RC | Dự/Hiển: synthetic data, quota check, constrained outputs and disclosed fallback | Redacted live evidence + timeout/quota tests |
+| R5-06 Schedule/official dates unresolved | Sprint ends before planned closeout; TA answers outstanding | Hưng/Duy: confirm official dates; record team-approved delays and sprint extension if needed | Actual TA answer and dated team decision |
+| R5-07 Final reports/PDF/ZIP not accepted | Reflection, test report, AI summary and final package not yet on main | All owners: staged evidence collection, rehearsal and package audit | Chung QA of exact ZIP/tag |
+
+### 6.5. Finalization Gates
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+- [ ] Recheck the ten-group matrix against the final RC and close or explicitly disposition each gap.
+- [ ] Record actual Sprint Review/Retrospective on 11/12; collect team and project-level Glad/Sad/Mad inputs without inventing meeting outcomes.
+- [ ] Preserve historical PA1–PA4 dates/approvals; add dated current-state notes only where needed (see [management audit](reports/sprint-05/scrum-115-management-audit.md)).
+- [ ] Capture actual Jira evidence and reconcile status with owner/acceptance, rather than treating every merged PR as a Done task.
+- [ ] Confirm official course dates, final execution/bug results, remaining NFR measurements and RC/package identity.
+- [ ] Obtain Chung’s review before labeling this plan final.

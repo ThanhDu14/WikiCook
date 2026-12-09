@@ -53,7 +53,7 @@ moderation); changing the email address; two-factor authentication; data export;
 
 - Q: Besides allergens and excluded ingredients, are diet type and maximum cooking time hard rules for search (020) and the AI planner (031)? → A: No. Only allergens and excluded ingredients are hard rules; diet type, maximum cooking time and preferred cuisines are preferences (ranking / pre-fill). In the AI planner dialog (031) the user may confirm diet type and maximum cooking time as hard rules for that one generation only.
 - Q: What is the default number of servings when the user has not entered a household size? → A: 2 in every spec. Household size stays optional (whole number 1–20); when empty, specs 030, 031 and 040 all use 2, never the recipe's own servings.
-- Q: What happens to the user's recipes, reviews, cooksnaps and personal data when they delete their account? → A: After re-authentication (password, or the e-mail link of spec 010 FR-022b for a Google-only account) and typing `DELETE`, the account is deleted immediately. PUBLISHED recipes stay, author shown as "Người dùng đã xóa"; ARCHIVED recipes stay hidden with no author (changed 2026-11-06, see below); recipes in draft, pending, revision requested or rejected are deleted; reviews stay anonymously and the recipe's stored average rating and review count stay unchanged; cooksnaps (personal photos) are deleted; dietary profile, meal plans, shopping lists and collections are deleted; the last Administrator cannot delete their own account.
+- Q: What happens to the user's recipes, reviews, cooksnaps and personal data when they delete their account? → A: After re-authentication (password, or the e-mail link of spec 010 FR-022b for a Google-only account) and typing `DELETE`, the account is deleted immediately. PUBLISHED recipes stay, author shown as "Người dùng đã xóa"; ARCHIVED recipes stay hidden with no author (changed 2026-11-06, see below); recipes in draft, pending, revision requested or rejected are deleted; reviews stay anonymously and the recipe's stored average rating and review count stay unchanged; cooksnaps stay too, with their photos, shown anonymously as "Người dùng đã xóa" (changed 2026-12-09, decision 5 of the PO on PR #151); dietary profile, meal plans, shopping lists and collections are deleted; the last Administrator cannot delete their own account.
 - Q: (SCRUM-100, 2026-12-03) How does a Google-only account re-authenticate for "Set password" and for deletion, now that the real Google returned no `auth_time` (spec 010 research R7, item 40)? → A: With a one-time link sent to the e-mail address of the account, valid 10 minutes, usable once, stored only as a hash, tied to the session that asked for it, so opening it in the same or another browser stamps that session (spec 010 FR-022b; FR-029, FR-031). *Spec change approved by Duy on 2026-12-05.*
 - Q: Do the Assumptions defaults stand (bio 300 characters, 50 excluded ingredients, no email change, fixed allergen / diet lists changed only by migration), and who may see what? → A: Defaults stand except: excluded ingredients are limited to **50** per user (a longer list leaves 020 and 031 with almost no results). Administrators see only email and account information — NOT the dietary profile or household size (least privilege, health information) — and cannot edit another user's profile, dietary profile or password. Account deletion requires re-authentication AND typing `DELETE`, on a screen that lists the data deleted and the data kept anonymously.
 - Q: What happens to a user's excluded ingredient when it is merged into another ingredient or deleted from the catalogue? → A: Merge: the exclusion moves to the target ingredient, keeping a single entry if the target was already excluded. Delete: removed from the profile; the catalogue only allows deleting an ingredient that no recipe uses, so nothing unsafe slips through. The owner is told at the next visit, and the merge operation of spec 100 triggers the move.
@@ -213,7 +213,7 @@ sign in.
    archived recipes stay hidden, with no author.
 6. **Given** the deleted user had written reviews, **When** the deletion runs, **Then** the reviews stay
    and the rating totals do not change, shown anonymously ("Người dùng đã xóa"); **Given** they had
-   posted cooksnaps, **Then** the cooksnaps are deleted.
+   posted cooksnaps, **Then** the cooksnaps stay with their photos, shown anonymously ("Người dùng đã xóa") with no name, avatar or link.
 7. **Given** the deleted user had a dietary profile, meal plans, shopping lists and collections,
    **When** the deletion runs, **Then** all of them are deleted.
 8. **Given** the user is the last Administrator, **When** they try to delete the account, **Then** the
@@ -413,8 +413,8 @@ about allergens, excluded ingredients, diet type, cooking time, cuisines and ser
 - **FR-031**: A user MUST be able to delete their own account only after BOTH re-authenticating
   (password, or the e-mail link of spec 010 FR-022b for Google-only accounts) AND typing the confirmation word `DELETE` in a
   confirmation screen. That screen MUST list the data that will be deleted (dietary profile, meal plans,
-  shopping lists, collections, cooksnaps, drafts and recipes in review or rejected) and the data
-  that will be kept in anonymous form (published and archived recipes, reviews and ratings), and the delete button MUST stay
+  shopping lists, collections, drafts and recipes in review or rejected) and the data
+  that will be kept in anonymous form (published and archived recipes, reviews, ratings and cooksnaps), and the delete button MUST stay
   disabled until `DELETE` is typed exactly.
 - **FR-032**: Deletion MUST happen immediately and atomically; all sessions of the user end, and the
   credentials no longer work.
@@ -424,7 +424,8 @@ about allergens, excluded ingredients, diet type, cooking time, cuisines and ser
 - **FR-034**: Every recipe of the user in DRAFT, PENDING, REVISION_REQUESTED or REJECTED MUST be deleted
   with the account, as MUST every open revision of a recipe that stays.
 - **FR-035**: Reviews and ratings MUST remain, shown anonymously, and a recipe's stored average rating and review count MUST NOT change;
-  cooksnaps MUST be deleted. *(Ownership to be confirmed by E, see Integration Points.)*
+  cooksnaps MUST remain too, with their photos, shown anonymously in the same way and with the author reference cleared.
+  *(Changed 2026-12-09: cooksnaps used to be deleted. Ownership to be confirmed by E, see Integration Points.)*
 - **FR-036**: Dietary profile, meal plans, shopping lists and collections of the user MUST be deleted.
 - **FR-037**: The last Administrator MUST NOT be able to delete their account; the server MUST refuse and
   explain.
@@ -516,7 +517,7 @@ about allergens, excluded ingredients, diet type, cooking time, cuisines and ser
 | Ingredient catalogue — merge / delete | B (060 / ingredient catalogue), E (100 admin screen) | 011 reads approved ingredients with accent-insensitive search. An ingredient may be deleted outright only when no recipe uses it (rule of the catalogue, B/060, and the admin screen, E/100), so dropping it from a profile never lets a dangerous recipe through. The **merge** operation of spec 100 MUST trigger the move of users' exclusions to the target ingredient in 011 (FR-019), keeping one entry when the target is already excluded. |
 | Diet type on recipes | B (060), C (090) | Closed: a recipe's diet is derived from its ingredient kinds (031 FR-009a); no label is stored and there is no `diet_types` table. Not part of 011. |
 | Reviews on account deletion | E (070) | Confirm reviews stay anonymised with unchanged rating totals (FR-035) and how the author reference is cleared. |
-| Cooksnaps on account deletion | E | Confirm cooksnaps are deleted with the account (FR-035), including their images and counters. |
+| Cooksnaps on account deletion | E (070) | Confirm cooksnaps stay anonymised with their photos, with the author reference cleared (`cooksnaps.user_id` `SET NULL`, FR-035), and that 070 Edge Case 5 says the same. Decided 2026-12-09 (PR #151, decision 5); settle with the owner of 070. |
 | Meal plans, shopping lists, collections | C (030), D (040), 080 | Confirm each deletes the user's data on account deletion (FR-036) and which spec runs the delete. |
 | Published recipes after deletion | B (060) | Confirm the recipe keeps its content with a "deleted user" author, that archived recipes stay with no author, and that the user's recipes in other statuses and open revisions are deleted (FR-033, FR-034). |
 | Preferred cuisines | E (100) | Cuisine list is maintained in the admin area. A deactivated cuisine stays on saved profiles, is not offered on the form and drops at the next save; a cuisine on any profile is deactivated rather than deleted. |
