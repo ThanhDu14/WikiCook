@@ -173,7 +173,7 @@ public class AdminReportQueryRepository {
                                THEN '/api/v1/media/cooksnaps/' || cs.storage_key
                            WHEN rp.recipe_id IS NOT NULL
                                THEN COALESCE(cov.external_url,
-                                             CASE WHEN cov.storage_key IS NOT NULL THEN '/api/v1/media/recipes/' || cov.storage_key END)
+                                             CASE WHEN cov.storage_key IS NOT NULL THEN '/api/v1/media/' || cov.storage_key END)
                            ELSE NULL
                        END AS media_url,
                        CASE

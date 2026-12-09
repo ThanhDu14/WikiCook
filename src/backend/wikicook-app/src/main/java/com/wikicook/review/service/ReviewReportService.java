@@ -15,7 +15,6 @@ import com.wikicook.review.repository.ReportRepository;
 import com.wikicook.review.repository.ReviewRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -36,18 +35,6 @@ public class ReviewReportService {
     private final JdbcTemplate jdbcTemplate;
     private final AuditWriter auditWriter;
 
-    public ReviewReportService(
-            ReportRepository reportRepository,
-            ReviewRepository reviewRepository,
-            CooksnapRepository cooksnapRepository,
-            JdbcTemplate jdbcTemplate
-    ) {
-        this(reportRepository, reviewRepository, cooksnapRepository, jdbcTemplate,
-                (action, actorId, targetType, targetId, details) -> {
-                });
-    }
-
-    @Autowired
     public ReviewReportService(
             ReportRepository reportRepository,
             ReviewRepository reviewRepository,

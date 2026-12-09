@@ -2,7 +2,9 @@ package com.wikicook.admin.controller;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -18,6 +20,7 @@ import com.wikicook.support.AbstractPostgresIT;
 import com.wikicook.support.AuthTestSupport;
 import com.wikicook.support.AuthTestSupport.SignedIn;
 import java.math.BigDecimal;
+import java.util.Base64;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -36,6 +39,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpServletResponse;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.MockMvc;
 
 @SpringBootTest
@@ -44,6 +48,8 @@ import org.springframework.test.web.servlet.MockMvc;
 class AdminReportControllerIT extends AbstractPostgresIT {
 
     private static final String BASE_URL = "/api/v1/admin/reports";
+    private static final byte[] ONE_BY_ONE_PNG = Base64.getDecoder().decode(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=");
 
     @Autowired
     private MockMvc mvc;
@@ -416,5 +422,140 @@ class AdminReportControllerIT extends AbstractPostgresIT {
             assertThat(json.readTree(conflict.getContentAsString()).get("code").asText())
                     .isEqualTo("MODERATION_CONFLICT");
         }
+    }
+
+    @Test
+    @DisplayName("SCRUM-129 / F04: AD06 returns /api/v1/media/<key> for recipe cover that serves image/png and preserves /api/v1/media/cooksnaps/ prefix")
+    void reportedRecipeCoverUrlInAd06LoadsDirectlyAndPreservesCooksnapPrefix() throws Exception {
+        SignedIn author = support.signedIn(Role.CONTRIBUTOR, AccountStatus.ACTIVE, true);
+
+        String draftJson = mvc.perform(post("/api/v1/recipes")
+                        .header("Authorization", author.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of("clientDraftId", UUID.randomUUID().toString()))))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        long recipeId = json.readTree(draftJson).get("id").asLong();
+
+        MockMultipartFile pngFile = new MockMultipartFile("file", "cover.png", "image/png", ONE_BY_ONE_PNG);
+        String uploadJson = mvc.perform(multipart("/api/v1/recipes/{id}/cover", recipeId)
+                        .file(pngFile)
+                        .header("Authorization", author.bearer()))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        String uploadedCoverUrl = json.readTree(uploadJson).get("coverImageUrl").asText();
+
+        String storageKey = jdbc.queryForObject(
+                "SELECT storage_key FROM recipe_media WHERE recipe_id = ? AND role = 'COVER'",
+                String.class, recipeId);
+        assertThat(storageKey).isNotBlank().endsWith(".png");
+        String expectedMediaUrl = "/api/v1/media/" + storageKey;
+        assertThat(uploadedCoverUrl).isEqualTo(expectedMediaUrl);
+
+        jdbc.update("""
+                UPDATE recipes
+                   SET title = 'Bánh mì chảo Hà Nội',
+                       description = 'Món ăn sáng đậm đà.',
+                       cuisine_id = ?,
+                       category_id = ?,
+                       difficulty = 'EASY',
+                       prep_time_minutes = 10,
+                       cook_time_minutes = 15,
+                       servings = 2,
+                       status = 'PUBLISHED',
+                       published_at = now()
+                 WHERE id = ?
+                """, cuisineId, categoryId, recipeId);
+
+        long stepId = jdbc.queryForObject("""
+                INSERT INTO recipe_steps (recipe_id, position, title, content, timer_seconds)
+                VALUES (?, 1, 'Chiên trứng ốp la', 'Đun nóng chảo gang và cho trứng vào.', 90)
+                RETURNING id
+                """, Long.class, recipeId);
+
+        jdbc.update("""
+                INSERT INTO recipe_media (
+                    recipe_id, step_id, role, position, storage_key, content_type, size_bytes, uploaded_by
+                ) VALUES (?, ?, 'STEP', 0, ?, 'image/png', ?, ?)
+                """, recipeId, stepId, storageKey, ONE_BY_ONE_PNG.length, author.userId());
+
+        long recipeReportId = json.readTree(mvc.perform(post("/api/v1/recipes/{id}/reports", recipeId)
+                        .header("Authorization", reporter1.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(new CreateReportRequest(ReportReason.SPAM, "Kiểm thử ảnh AD06"))))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString()).get("reportId").asLong();
+
+        String detailJson = mvc.perform(get(BASE_URL + "/" + recipeReportId).header("Authorization", moderatorA.bearer()))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        String coverImageUrl = json.readTree(detailJson).get("targetContext").get("mediaUrl").asText();
+        assertThat(coverImageUrl).isEqualTo(expectedMediaUrl);
+
+        mvc.perform(get(coverImageUrl))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType("image/png"))
+                .andExpect(content().bytes(ONE_BY_ONE_PNG));
+
+        // Ensure cooksnap reports keep '/api/v1/media/cooksnaps/' prefix unchanged (070 contract)
+        long reviewId = seedReview(recipeId, reviewerId, (short) 5, "Ảnh cooksnap thử nghiệm");
+        String cooksnapKey = "cs_" + UUID.randomUUID() + ".webp";
+        long cooksnapId = jdbc.queryForObject("""
+                INSERT INTO cooksnaps (recipe_id, review_id, user_id, storage_key, content_type, size_bytes, caption, status)
+                VALUES (?, ?, ?, ?, 'image/webp', 1024, 'Cooksnap AD06', 'VISIBLE')
+                RETURNING id
+                """, Long.class, recipeId, reviewId, reviewerId, cooksnapKey);
+
+        long cooksnapReportId = json.readTree(mvc.perform(post("/api/v1/cooksnaps/{id}/reports", cooksnapId)
+                        .header("Authorization", reporter1.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(new CreateReportRequest(ReportReason.OTHER, "Kiểm thử cooksnap AD06"))))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString()).get("reportId").asLong();
+
+        mvc.perform(get(BASE_URL + "/" + cooksnapReportId).header("Authorization", moderatorA.bearer()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.targetContext.mediaUrl").value("/api/v1/media/cooksnaps/" + cooksnapKey));
+    }
+
+    @Test
+    @DisplayName("Administrator resolving report targeting own recipe or own account returns 403 SELF_MODERATION_FORBIDDEN")
+    void administratorCannotSelfResolveReportTargetingOwnRecipeOrAccount() throws Exception {
+        long ownRecipeId = seedPublishedRecipe(admin.userId(), "Món của Quản trị viên", 0, null);
+
+        long recipeReportId = json.readTree(mvc.perform(post("/api/v1/recipes/{id}/reports", ownRecipeId)
+                        .header("Authorization", reporter1.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(new CreateReportRequest(ReportReason.SPAM, "Báo cáo bài của Admin"))))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString()).get("reportId").asLong();
+
+        long userReportId = json.readTree(mvc.perform(post("/api/v1/users/{id}/reports", admin.userId())
+                        .header("Authorization", reporter1.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(new CreateReportRequest(ReportReason.OTHER, "Báo cáo tài khoản Admin"))))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString()).get("reportId").asLong();
+
+        mvc.perform(post(BASE_URL + "/" + recipeReportId + "/resolve")
+                        .header("Authorization", admin.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(
+                                new ResolveReportRequest(ReportResolutionType.DISMISS, "Tự bỏ qua bài của mình", null))))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("SELF_MODERATION_FORBIDDEN"));
+
+        mvc.perform(post(BASE_URL + "/" + userReportId + "/resolve")
+                        .header("Authorization", admin.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(
+                                new ResolveReportRequest(ReportResolutionType.DISMISS, "Tự bỏ qua báo cáo về mình", null))))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("SELF_MODERATION_FORBIDDEN"));
+
+        assertThat(jdbc.queryForObject("SELECT status FROM reports WHERE id = ?", String.class, recipeReportId))
+                .isEqualTo("OPEN");
+        assertThat(jdbc.queryForObject("SELECT status FROM reports WHERE id = ?", String.class, userReportId))
+                .isEqualTo("OPEN");
     }
 }
