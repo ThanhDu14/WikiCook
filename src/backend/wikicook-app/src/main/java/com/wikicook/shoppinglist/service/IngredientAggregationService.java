@@ -89,7 +89,12 @@ public class IngredientAggregationService {
 
             if (matchedItemOpt.isPresent()) {
                 ShoppingListItem existingItem = matchedItemOpt.get();
-                if (scaledQty != null && existingItem.getQuantity() != null) {
+                Optional<BigDecimal> exactDiscreteTotal = exactDiscreteTotal(existingItem, ingredient, scaledQty);
+                if (exactDiscreteTotal.isPresent()) {
+                    UnitQuantityResult normalized = normalizeQuantityAndUnit(exactDiscreteTotal.get(),
+                            existingItem.getUnitId(), existingItem.getUnitName());
+                    existingItem.setQuantity(normalized.quantity());
+                } else if (scaledQty != null && existingItem.getQuantity() != null) {
                     UnitQuantityResult sumResult = sumQuantities(existingItem, ingredient, scaledQty);
                     existingItem.setQuantity(sumResult.quantity());
                     existingItem.setUnitId(sumResult.unitId());
@@ -155,6 +160,32 @@ public class IngredientAggregationService {
                 activeList.addItem(newItem);
             }
         }
+    }
+
+    /**
+     * FR-007: a countable unit is rounded up once, on the total, not per dish: two dishes of half an egg each need one
+     * egg, not two. The stored quantity is already rounded, so the exact total is summed again from the provenance rows,
+     * which keep each dish's unrounded amount. Empty when that does not apply (not a countable unit, a quantity the user
+     * typed, a source without an amount or in another unit); the caller then adds to the stored quantity as before.
+     */
+    private Optional<BigDecimal> exactDiscreteTotal(ShoppingListItem item, RecipeIngredientImportDto ingredient,
+            BigDecimal scaledQty) {
+        String unit = item.getUnitName() != null ? item.getUnitName() : getUnitNameForId(item.getUnitId());
+        String incoming = ingredient.unitName() != null ? ingredient.unitName() : getUnitNameForId(ingredient.unitId());
+        if (scaledQty == null || item.isManuallyEdited() || item.getSources().isEmpty()
+                || !unitConversionService.isDiscreteUnit(unit) || !unit.trim().equalsIgnoreCase(incoming.trim())) {
+            return Optional.empty();
+        }
+        BigDecimal total = scaledQty;
+        for (ShoppingListItemSource source : item.getSources()) {
+            String sourceUnit = source.getUnitName() != null ? source.getUnitName() : getUnitNameForId(source.getUnitId());
+            if (source.getContributedQuantity() == null || sourceUnit == null
+                    || !unit.trim().equalsIgnoreCase(sourceUnit.trim())) {
+                return Optional.empty();
+            }
+            total = total.add(source.getContributedQuantity());
+        }
+        return Optional.of(total);
     }
 
     private boolean isUnitCompatible(ShoppingListItem item, RecipeIngredientImportDto ingredient) {

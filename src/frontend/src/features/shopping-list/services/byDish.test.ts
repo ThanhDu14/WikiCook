@@ -36,11 +36,48 @@ describe('groupByDish', () => {
     expect(dish.entries[0]).toMatchObject({ quantity: 800, unit: 'ml' });
   });
 
-  it('falls back to the item total when a dish share mixes units', () => {
+  it('lists an item of two dishes once, in the shared section, when a dish share mixes units', () => {
     const egg = makeItem({ clientUuid: 'egg', displayName: 'Trứng', displayQuantity: 3, displayUnit: 'quả',
       sources: [src(1, 'A', 1, 'quả'), src(1, 'A', 50, 'g'), src(2, 'B', 2, 'quả')] });
-    const [a] = groupByDish(makeList({ aisleGroups: [makeGroup([egg])] }));
-    expect(a.entries[0]).toMatchObject({ quantity: 3, unit: 'quả' });
+    const flour = makeItem({ clientUuid: 'flour', displayName: 'Bột', sources: [src(1, 'A', 200, 'g')] });
+    const milk = makeItem({ clientUuid: 'milk', displayName: 'Sữa', sources: [src(2, 'B', 200, 'ml')] });
+    const sections = groupByDish(makeList({ aisleGroups: [makeGroup([egg, flour, milk])] }));
+    expect(sections[0]).toMatchObject({ kind: 'shared', entries: [{ item: egg, quantity: 3, unit: 'quả' }] });
+    expect(sections.flatMap((s) => s.entries).filter((e) => e.item === egg)).toHaveLength(1);
+  });
+
+  it('lists a hand-edited item of two dishes once with its total, never the total under each dish', () => {
+    const egg = makeItem({ clientUuid: 'egg', displayName: 'Trứng', displayQuantity: 10, displayUnit: 'quả', isManuallyEdited: true,
+      sources: [src(1, 'A', 1, 'quả'), src(2, 'B', 2, 'quả')] });
+    const flour = makeItem({ clientUuid: 'flour', displayName: 'Bột', sources: [src(1, 'A', 200, 'g')] });
+    const sauce = makeItem({ clientUuid: 'sauce', displayName: 'Nước mắm', sources: [src(2, 'B', 1, 'muỗng canh')] });
+    const sections = groupByDish(makeList({ aisleGroups: [makeGroup([egg, flour, sauce])] }));
+    const eggEntries = sections.flatMap((s) => s.entries).filter((e) => e.item === egg);
+    expect(eggEntries).toEqual([{ item: egg, quantity: 10, unit: 'quả' }]);
+    expect(sections[0].kind).toBe('shared');
+  });
+
+  it('keeps a dish whose every ingredient is shared, listing its own share of them', () => {
+    const oil = makeItem({ clientUuid: 'oil', displayName: 'Dầu ăn', displayQuantity: 4, displayUnit: 'muỗng canh',
+      sources: [src(1, 'Bánh bò', 1, 'muỗng canh'), src(2, 'Bò xào', 2, 'muỗng canh'), src(3, 'Trứng chiên', 1, 'muỗng canh')] });
+    const beef = makeItem({ clientUuid: 'beef', displayName: 'Thịt bò', sources: [src(2, 'Bò xào', 300, 'g')] });
+    const flour = makeItem({ clientUuid: 'flour', displayName: 'Bột', sources: [src(1, 'Bánh bò', 200, 'g')] });
+    const sections = groupByDish(makeList({ aisleGroups: [makeGroup([oil, beef, flour])] }));
+    const omelette = sections.find((s) => s.title === 'Trứng chiên');
+    expect(omelette?.entries).toEqual([{ item: oil, quantity: 1, unit: 'muỗng canh' }]);
+    expect(sections.find((s) => s.title === 'Bò xào')?.entries.map((e) => e.item)).toEqual([beef]);
+  });
+
+  it('rounds a dish share of a countable unit up and turns 1000 g into kg', () => {
+    const egg = makeItem({ clientUuid: 'egg', displayName: 'Trứng', displayQuantity: 1, displayUnit: 'quả',
+      sources: [src(1, 'A', 0.5, 'quả'), src(2, 'B', 0.5, 'quả')] });
+    const beef = makeItem({ clientUuid: 'beef', displayName: 'Thịt bò', displayQuantity: 1.6, displayUnit: 'kg',
+      sources: [src(1, 'A', 600, 'g'), src(1, 'A', 600, 'g'), src(2, 'B', 400, 'g')] });
+    const sections = groupByDish(makeList({ aisleGroups: [makeGroup([egg, beef])] }));
+    const a = sections.find((s) => s.title === 'A');
+    const b = sections.find((s) => s.title === 'B');
+    expect(a?.entries).toEqual([{ item: egg, quantity: 1, unit: 'quả' }, { item: beef, quantity: 1.2, unit: 'kg' }]);
+    expect(b?.entries).toEqual([{ item: egg, quantity: 1, unit: 'quả' }, { item: beef, quantity: 400, unit: 'g' }]);
   });
 
   it('gives a dish the cover photo of its recipe', () => {
