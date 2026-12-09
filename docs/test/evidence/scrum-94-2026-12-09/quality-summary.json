@@ -1,0 +1,54 @@
+{
+  "sourceSha": "4fc9622464831208b423b7f9aecd594978723aa3",
+  "fullLint": {
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 2,
+    "warningScope": "Existing react-refresh/only-export-components warnings in the two CookingRuntimeProvider.tsx files"
+  },
+  "changedHarnessLint": {
+    "exitCode": 0,
+    "errors": 0
+  },
+  "frontendProductionBuild": {
+    "result": "PASS",
+    "command": "npm run build (tsc -b && vite build) inside repository Dockerfile",
+    "bundleWarning": "Existing >500kB chunk-size warning; build succeeds"
+  },
+  "backendPackageBuild": {
+    "result": "PASS",
+    "testsSkipped": true
+  },
+  "baselineCI": [
+    {
+      "workflow": "backend",
+      "conclusion": "success",
+      "url": "https://github.com/ThanhDu14/WikiCook/actions/runs/48201681564"
+    },
+    {
+      "workflow": "frontend",
+      "conclusion": "success",
+      "url": "https://github.com/ThanhDu14/WikiCook/actions/runs/48201681457"
+    }
+  ],
+  "portablePlaywrightConfigList": {
+    "tests": 6,
+    "files": 4,
+    "result": "PASS",
+    "actualExecution": "Equivalent temporary config; no retries; same six selectors/URLs/projects/locale/timezone"
+  },
+  "peerReviewHistory": [
+    {
+      "pr": 128,
+      "reviewer": "DucDuyNguyen15-IT",
+      "state": "APPROVED",
+      "commit": "1cb1a9d2fba56e21a61afbe0f915abf959717f1a",
+      "date": "2026-12-05"
+    },
+    {
+      "pr": 147,
+      "reviewer": "DucDuyNguyen15-IT",
+      "state": "APPROVED"
+    }
+  ]
+}
