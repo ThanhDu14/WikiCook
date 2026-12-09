@@ -275,17 +275,146 @@ Fill one row per execution per build on the integrated release candidate. Record
 - **Historical baseline (`main @ 16082159`, 2026-12-08, dated historical review):** Initial inspection was performed prior to `PR #150`, when `CookingPage` loaded static snapshots (`mockPhoBoSnapshot`, `101`, `6`, `realRecipesSeed.ts`) via `MockRecipeReader`. Those removed static fixtures MUST NOT be used as live run preconditions.
 - **Current review baseline (`origin/main @ 6146583`, 2026-12-09, post-`PR #150` `6759a40`):** Feature `050-cooking-mode` is mounted at `/cooking/:recipeId` (`src/frontend/src/app/routes.tsx`, lines 59–60) inside `<CookingRuntimeProvider>` (`src/frontend/src/app/App.tsx`, line 11). `CookingPage` (`src/frontend/src/features/cooking-mode/pages/CookingPage.tsx`, line 29) now loads live recipe details from `GET /api/v1/recipes/{id}` through `ApiRecipeReader` (`src/frontend/src/features/cooking-mode/adapters/recipeReader.ts`, returning `READY` / `UNAVAILABLE` / `INVALID_DATA` / `NETWORK_ERROR`), `realRecipesSeed.ts` has been removed, and `/recipes/:id` (`RecipeReviewsPage.tsx`, lines 28–30) renders a temporary **Bắt đầu nấu** `<Link to="/cooking/:id">` button while the full `060` recipe detail page and `070` completion handoff remain pending. Record the exact commit SHA or RC tag (`v1.0.0-rc.N`), browser version, viewport, and capability state for every run.
 
-- **Repeatable synthetic API fixture setup (Compose / PostgreSQL + `GET /api/v1/recipes/{id}`):** Create and publish synthetic recipes via the `060` author flow + `100` approval (or repeatable Compose SQL seed scripts) and verify `GET /api/v1/recipes/{id}` responses before starting manual runs, substituting the real database-assigned numeric IDs (`<RECIPE_A_ID>`, `<RECIPE_B_ID>`, `<UNPUBLISHED_ID>`, `<INVALID_DATA_ID>`):
-  - **`<RECIPE_A_ID>` (Primary 5-step `PUBLISHED` synthetic API fixture):** `status = "PUBLISHED"` recipe containing `4+` ingredients across groups (including both bare numeric `amountText` + unit such as `"500"` / `"gam"` and free-text `amountText` such as `"100 gr"` to exercise `amountLabel` in `recipeReader.ts`, lines 39–43) and 5 steps:
-    - Step 1: author `timerSeconds = 300` (5 min) + valid step image URL (`/api/v1/media/<key>`).
-    - Step 2: instruction text containing range duration `"3-5 phút"` (`timerSeconds = null`).
-    - Step 3: instruction text containing compound duration `"1 giờ 30 phút"` (`timerSeconds = null`) + valid step image URL.
-    - Step 4: plain instruction step without timers (`timerSeconds = null`).
-    - Step 5: final instruction step (`timerSeconds = null`) + valid step image URL.
-  - **`<RECIPE_B_ID>` (Secondary `PUBLISHED` synthetic API fixture — multi-tab isolation & broken-image fallback):** A second `PUBLISHED` recipe (`>= 3` steps) whose designated step carries an unresolvable image URL (e.g., `/api/v1/media/missing-step-image.png`) used to test multi-tab session isolation (`cooking_session_<RECIPE_A_ID>` vs. `cooking_session_<RECIPE_B_ID>`) and broken-image fallback rendering (`🖼️ Ảnh minh họa`).
-  - **`<UNPUBLISHED_ID>` and unavailable route inputs (`UNAVAILABLE` branch):** One non-`PUBLISHED` (`DRAFT` or `PENDING`) recipe readable by its author, plus non-existent numeric `/cooking/999999` and non-numeric `/cooking/abc`.
-  - **`<INVALID_DATA_ID>` (`INVALID_DATA` branch for `UC-050-01 AF 1.4`):** A `PUBLISHED` recipe payload returning zero steps (`steps: []`) or blank step `content: "   "` via a controlled DB fixture or DevTools/Playwright network intercept on `GET /api/v1/recipes/<INVALID_DATA_ID>`.
-- **Controlled component harness for per-step `ingredientRowIds` (Case 06 sub-check):** Because `060`'s `RecipeDetailDto` (`RecipeDetailWire`, `recipeReader.ts` lines 15–33) does not currently expose per-step `ingredientRowIds`, `detailToSnapshot` leaves `step.ingredientRowIds = undefined` on live API runs (always exercising the `US2-AC6` full-recipe `IngredientDrawer` fallback). Case 06 therefore splits verification into: (a) the **live API path** (`/cooking/<RECIPE_A_ID>`) checking full-recipe `IngredientDrawer` fallback and `amountLabel` formatting, and (b) a **controlled component harness** (mounting `CookingView` in Vitest/RTL or an isolated story harness with a `RecipeSnapshot` providing `ingredientRowIds` on Steps 1–3 and omitting them on Step 4) verifying embedded **Nguyên liệu cho bước này**.
+- **Executable synthetic API fixture setup (Compose media volume + PostgreSQL seed + `GET` verification):** Because `060`'s author input DTO (`RecipeDraftInput.StepInput(String content, Integer timerSeconds)` in `src/backend/wikicook-app/src/main/java/com/wikicook/recipe/dto/RecipeDraftInput.java`, line 60) does not carry step images, the `060` + `100` UI flow cannot create the valid step images required on `<RECIPE_A_ID>` (Steps 1, 3, 5) or the broken-image URL on `<RECIPE_B_ID>` (and can optionally be used only for text-only drafts). Run the two idempotent Compose setup steps below from the repository root (`docker-compose.yml`), then verify the live `GET` responses and substitute the DB-assigned numeric IDs (`<RECIPE_A_ID>`, `<RECIPE_B_ID>`, `<UNPUBLISHED_ID>`, `<INVALID_DATA_ID>`) when logging runs in §6.5:
+  1. **Provision 3 valid PNG step images in the `app` media volume** (`WIKICOOK_MEDIA_DIR=/var/lib/wikicook/media`, key pattern `MediaStorage.KEY` = `^[0-9a-f-]{36}\.(jpg|png|webp)$` in `LocalMediaStorage.java`; 70-byte 1×1 PNG). Intentionally remove/omit `05000000-0000-4000-8000-000000000404.png` so `<RECIPE_B_ID>` Step 1 returns HTTP `404` and triggers `<img onError>` fallback (`🖼️ Ảnh minh họa`):
+     ```bash
+     docker compose exec -T app sh -c '
+       PNG_B64="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+       mkdir -p /var/lib/wikicook/media
+       for key in 05000000-0000-4000-8000-000000000001.png 05000000-0000-4000-8000-000000000003.png 05000000-0000-4000-8000-000000000005.png; do
+         printf "%s" "$PNG_B64" | base64 -d > "/var/lib/wikicook/media/$key"
+       done
+       rm -f /var/lib/wikicook/media/05000000-0000-4000-8000-000000000404.png
+       ls -l /var/lib/wikicook/media/05000000-0000-4000-8000-000000000*.png
+     '
+     ```
+  2. **Seed all 4 synthetic recipes in PostgreSQL and capture the real numeric IDs** (satisfies `V202__recipes.sql` constraints `chk_recipes_complete`, `chk_recipes_published_at`, `chk_recipe_media_source`, `chk_recipe_media_upload`, `chk_recipe_media_step`, `V201` `chk_ingredients_name_normalized`, and `V402` lookup units):
+     ```bash
+     docker compose exec -T db psql -U wikicook -d wikicook -v ON_ERROR_STOP=1 <<'SQL'
+     BEGIN;
+     DELETE FROM recipes WHERE source_url LIKE 'https://qa.wikicook.local/fixtures/scrum-106/%';
+
+     INSERT INTO cuisines (name, slug, position) VALUES ('Việt Nam', 'viet-nam', 1) ON CONFLICT (slug) DO NOTHING;
+     INSERT INTO categories (name, slug, position) VALUES ('Món nước', 'mon-nuoc', 1) ON CONFLICT (slug) DO NOTHING;
+     INSERT INTO units (code, name_vi, unit_type, requires_quantity, is_active) VALUES
+       ('g', 'g', 'MASS', true, true),
+       ('kg', 'kg', 'MASS', true, true)
+     ON CONFLICT (code) DO NOTHING;
+     INSERT INTO ingredients (name, name_normalized, kind, status) VALUES
+       ('Xương ống bò', f_unaccent(lower(trim('Xương ống bò'))), 'MEAT', 'APPROVED'),
+       ('Thịt bò phi lê', f_unaccent(lower(trim('Thịt bò phi lê'))), 'MEAT', 'APPROVED'),
+       ('Bánh phở tươi', f_unaccent(lower(trim('Bánh phở tươi'))), 'PLANT', 'APPROVED'),
+       ('Hành tây và thảo quả', f_unaccent(lower(trim('Hành tây và thảo quả'))), 'PLANT', 'APPROVED')
+     ON CONFLICT (name_normalized) WHERE status = 'APPROVED' DO NOTHING;
+
+     DO $$
+     DECLARE
+       v_cuisine_id BIGINT; v_cat_id BIGINT; v_u_g BIGINT; v_u_kg BIGINT;
+       v_ing1 BIGINT; v_ing2 BIGINT; v_ing3 BIGINT; v_ing4 BIGINT;
+       v_author_id BIGINT;
+       v_rec_a BIGINT; v_rec_b BIGINT; v_rec_inv BIGINT;
+       v_s1 BIGINT; v_s3 BIGINT; v_s5 BIGINT; v_b1 BIGINT;
+     BEGIN
+       SELECT id INTO v_cuisine_id FROM cuisines WHERE slug = 'viet-nam';
+       SELECT id INTO v_cat_id FROM categories WHERE slug = 'mon-nuoc';
+       SELECT id INTO v_u_g FROM units WHERE code = 'g';
+       SELECT id INTO v_u_kg FROM units WHERE code = 'kg';
+       SELECT id INTO v_ing1 FROM ingredients WHERE name_normalized = f_unaccent(lower(trim('Xương ống bò'))) AND status = 'APPROVED';
+       SELECT id INTO v_ing2 FROM ingredients WHERE name_normalized = f_unaccent(lower(trim('Thịt bò phi lê'))) AND status = 'APPROVED';
+       SELECT id INTO v_ing3 FROM ingredients WHERE name_normalized = f_unaccent(lower(trim('Bánh phở tươi'))) AND status = 'APPROVED';
+       SELECT id INTO v_ing4 FROM ingredients WHERE name_normalized = f_unaccent(lower(trim('Hành tây và thảo quả'))) AND status = 'APPROVED';
+       SELECT id INTO v_author_id FROM users ORDER BY id LIMIT 1;
+
+       -- 1. <RECIPE_A_ID>: Primary 5-step PUBLISHED fixture
+       INSERT INTO recipes (title, description, cuisine_id, category_id, difficulty, prep_time_minutes, cook_time_minutes, servings, status, source_name, source_url, published_at)
+       VALUES ('Phở bò Hà Nội (QA Fixture A)', 'Synthetic 5-step recipe for SCRUM-106', v_cuisine_id, v_cat_id, 'MEDIUM', 15, 90, 4, 'PUBLISHED', 'WikiCook QA', 'https://qa.wikicook.local/fixtures/scrum-106/recipe-a', now())
+       RETURNING id INTO v_rec_a;
+
+       INSERT INTO recipe_ingredients (recipe_id, group_name, ingredient_id, quantity, unit_id, amount_text, note, is_optional, position) VALUES
+         (v_rec_a, 'Nước dùng', v_ing1, 1.5, v_u_kg, '1.5', 'Rửa sạch', false, 1),
+         (v_rec_a, 'Thịt & Bánh phở', v_ing2, 500, v_u_g, '500', 'Thái lát mỏng', false, 2),
+         (v_rec_a, 'Thịt & Bánh phở', v_ing3, 100, v_u_g, '100 gr', NULL, false, 3),
+         (v_rec_a, 'Gia vị', v_ing4, 50, v_u_g, 'vừa đủ', 'Nướng thơm', true, 4);
+
+       INSERT INTO recipe_steps (recipe_id, position, content, timer_seconds) VALUES (v_rec_a, 1, 'Chần sơ xương ống bò với gừng đập dập trong 5 phút.', 300) RETURNING id INTO v_s1;
+       INSERT INTO recipe_steps (recipe_id, position, content, timer_seconds) VALUES (v_rec_a, 2, 'Nướng hành tây và thảo quả trên lửa vừa trong 3-5 phút cho dậy mùi.', NULL);
+       INSERT INTO recipe_steps (recipe_id, position, content, timer_seconds) VALUES (v_rec_a, 3, 'Cho xương bò và gia vị vào nồi nước dùng, ninh nhỏ lửa trong 1 giờ 30 phút.', NULL) RETURNING id INTO v_s3;
+       INSERT INTO recipe_steps (recipe_id, position, content, timer_seconds) VALUES (v_rec_a, 4, 'Chần bánh phở tươi qua nước sôi rồi chia đều ra các tô.', NULL);
+       INSERT INTO recipe_steps (recipe_id, position, content, timer_seconds) VALUES (v_rec_a, 5, 'Chan nước dùng thật sôi ngập bánh phở và thưởng thức nóng.', NULL) RETURNING id INTO v_s5;
+
+       INSERT INTO recipe_media (recipe_id, step_id, role, position, storage_key, content_type, size_bytes) VALUES
+         (v_rec_a, v_s1, 'STEP', 1, '05000000-0000-4000-8000-000000000001.png', 'image/png', 70),
+         (v_rec_a, v_s3, 'STEP', 1, '05000000-0000-4000-8000-000000000003.png', 'image/png', 70),
+         (v_rec_a, v_s5, 'STEP', 1, '05000000-0000-4000-8000-000000000005.png', 'image/png', 70);
+
+       -- 2. <RECIPE_B_ID>: Secondary PUBLISHED fixture with missing step media file (HTTP 404 fallback)
+       INSERT INTO recipes (title, description, cuisine_id, category_id, difficulty, prep_time_minutes, cook_time_minutes, servings, status, source_name, source_url, published_at)
+       VALUES ('Bún chả Hà Nội (QA Fixture B)', 'Synthetic 3-step recipe with broken step image', v_cuisine_id, v_cat_id, 'EASY', 10, 20, 2, 'PUBLISHED', 'WikiCook QA', 'https://qa.wikicook.local/fixtures/scrum-106/recipe-b', now())
+       RETURNING id INTO v_rec_b;
+
+       INSERT INTO recipe_ingredients (recipe_id, group_name, ingredient_id, quantity, unit_id, amount_text, note, is_optional, position)
+       VALUES (v_rec_b, 'Nguyên liệu chính', v_ing2, 300, v_u_g, '300', NULL, false, 1);
+
+       INSERT INTO recipe_steps (recipe_id, position, content, timer_seconds) VALUES (v_rec_b, 1, 'Ướp thịt với nước mắm và đường trước khi nướng.', NULL) RETURNING id INTO v_b1;
+       INSERT INTO recipe_steps (recipe_id, position, content, timer_seconds) VALUES (v_rec_b, 2, 'Nướng thịt trên than hoa đến khi xém cạnh.', NULL);
+       INSERT INTO recipe_steps (recipe_id, position, content, timer_seconds) VALUES (v_rec_b, 3, 'Pha nước chấm chua ngọt và dọn kèm bún tươi.', NULL);
+
+       INSERT INTO recipe_media (recipe_id, step_id, role, position, storage_key, content_type, size_bytes)
+       VALUES (v_rec_b, v_b1, 'STEP', 1, '05000000-0000-4000-8000-000000000404.png', 'image/png', 70);
+
+       -- 3. <UNPUBLISHED_ID>: Non-PUBLISHED fixture (DRAFT) for UNAVAILABLE branch
+       INSERT INTO recipes (author_id, title, description, cuisine_id, category_id, difficulty, prep_time_minutes, cook_time_minutes, servings, status, source_name, source_url)
+       VALUES (v_author_id, 'Nháp chưa xuất bản (QA Fixture Unavailable)', 'Non-PUBLISHED fixture', v_cuisine_id, v_cat_id, 'EASY', 5, 10, 1, 'DRAFT', 'WikiCook QA', 'https://qa.wikicook.local/fixtures/scrum-106/unpublished');
+
+       -- 4. <INVALID_DATA_ID>: PUBLISHED recipe with 0 steps (steps: []) for UC-050-01 AF 1.4
+       INSERT INTO recipes (title, description, cuisine_id, category_id, difficulty, prep_time_minutes, cook_time_minutes, servings, status, source_name, source_url, published_at)
+       VALUES ('Công thức thiếu bước (QA Fixture Invalid Data)', 'PUBLISHED with zero steps', v_cuisine_id, v_cat_id, 'EASY', 5, 10, 1, 'PUBLISHED', 'WikiCook QA', 'https://qa.wikicook.local/fixtures/scrum-106/invalid-data', now())
+       RETURNING id INTO v_rec_inv;
+
+       INSERT INTO recipe_ingredients (recipe_id, group_name, ingredient_id, quantity, unit_id, amount_text, note, is_optional, position)
+       VALUES (v_rec_inv, NULL, v_ing3, 200, v_u_g, '200', NULL, false, 1);
+     END $$;
+     COMMIT;
+
+     SELECT split_part(source_url, '/', 6) AS fixture, id, status
+     FROM recipes
+     WHERE source_url LIKE 'https://qa.wikicook.local/fixtures/scrum-106/%'
+     ORDER BY id;
+     SQL
+     ```
+  3. **Verify `GET` response shapes & media HTTP statuses before browser execution** (replace `<RECIPE_A_ID>`, `<RECIPE_B_ID>`, `<UNPUBLISHED_ID>`, `<INVALID_DATA_ID>` with the numeric IDs printed in Step 2):
+     ```bash
+     RECIPE_A_ID=<ID_FROM_STEP_2>
+     RECIPE_B_ID=<ID_FROM_STEP_2>
+     UNPUBLISHED_ID=<ID_FROM_STEP_2>
+     INVALID_DATA_ID=<ID_FROM_STEP_2>
+
+     curl -sf "http://localhost:8080/api/v1/recipes/$RECIPE_A_ID"
+     # Expected: HTTP 200, "status":"PUBLISHED", 4 ingredients across groups ("500" + unit "g" -> "500 g", "100 gr" -> "100 gr"),
+     # steps[0].timerSeconds == 300, and imageUrls pointing to /api/v1/media/05000000-0000-4000-8000-00000000000{1,3,5}.png.
+     curl -sI "http://localhost:8080/api/v1/media/05000000-0000-4000-8000-000000000001.png"
+     curl -sI "http://localhost:8080/api/v1/media/05000000-0000-4000-8000-000000000003.png"
+     curl -sI "http://localhost:8080/api/v1/media/05000000-0000-4000-8000-000000000005.png"
+     # Expected for each: HTTP/1.1 200 and Content-Type: image/png.
+
+     curl -sf "http://localhost:8080/api/v1/recipes/$RECIPE_B_ID"
+     curl -s -o /dev/null -w "%{http_code}\n" "http://localhost:8080/api/v1/media/05000000-0000-4000-8000-000000000404.png"
+     # Expected: Recipe B returns HTTP 200 with 3 steps and imageUrls ["/api/v1/media/05000000-0000-4000-8000-000000000404.png"]; media check prints 404.
+
+     curl -s -o /dev/null -w "%{http_code}\n" "http://localhost:8080/api/v1/recipes/$UNPUBLISHED_ID"
+     # Expected: 404 as guest (or 200 with "status":"DRAFT" if authenticated as author); both trigger UNAVAILABLE in ApiRecipeReader.
+
+     curl -sf "http://localhost:8080/api/v1/recipes/$INVALID_DATA_ID"
+     # Expected: HTTP 200 with "status":"PUBLISHED" and "steps":[], triggering INVALID_DATA in ApiRecipeReader (AF 1.4).
+     ```
+- **Pinned controlled component harness for per-step `ingredientRowIds` (Case 06 sub-check — component-only boundary):** Because `060`'s `RecipeDetailDto` (`RecipeDetailWire`, `recipeReader.ts` lines 15–33) does not expose per-step `ingredientRowIds`, `detailToSnapshot` leaves `step.ingredientRowIds = undefined` on live API runs (always exercising the `US2-AC6` full-recipe `IngredientDrawer` fallback). Case 06 therefore splits verification into:
+  - **(a) Live API Compose path (`/cooking/<RECIPE_A_ID>`):** verifies `US2-AC6` full-recipe `IngredientDrawer` fallback and `amountLabel` formatting (`"500 g"` vs. `"100 gr"`).
+  - **(b) Pinned existing Vitest component harness (`mockPhoBoSnapshot` in [`recipeFixtures.ts`](../../src/frontend/src/features/cooking-mode/__tests__/fixtures/recipeFixtures.ts), mapping `ingredientRowIds` on Steps 1–3 and omitting them on Step 4):** run the pinned suites [`IngredientDrawer.test.tsx`](../../src/frontend/src/features/cooking-mode/__tests__/IngredientDrawer.test.tsx) and [`CookingView.test.tsx`](../../src/frontend/src/features/cooking-mode/__tests__/CookingView.test.tsx):
+    ```bash
+    cd src/frontend
+    npx vitest run src/features/cooking-mode/__tests__/IngredientDrawer.test.tsx src/features/cooking-mode/__tests__/CookingView.test.tsx
+    ```
+  - **Scope boundary:** This Vitest invocation provides **component-only automated verification** (not live Compose or manual browser acceptance): `IngredientDrawer.test.tsx` verifies step-mapped rendering on Step 1 (`Xương ống bò` only), full-list fallback on Step 4 (`COOKING_VI.allIngredients`), and checkbox toggling; `CookingView.test.tsx` mounts `CookingView` with `mockPhoBoSnapshot` across drawer/theme toggles (note: `CookingView.tsx`'s inline embedded **Nguyên liệu cho bước này** section at lines 568–570 is exercised via the snapshot mapping contract rather than a dedicated assertion in `CookingView.test.tsx`, so §6.5 must keep live Compose/manual verification separate).
 - **Browser & viewport environments:**
   - **Desktop:** Chromium / Google Chrome or Microsoft Edge at desktop viewport (`1440×1000` or `1366×900`) over `http://localhost:3000` (Docker Compose) or `http://localhost:5173` (Vite dev server), which qualifies as a secure context for Screen Wake Lock and Web Speech APIs.
   - **Mobile responsive:** DevTools device emulation at **`360×800`** width (`Pixel 5` profile, `vi-VN` locale).
@@ -304,7 +433,7 @@ Read [UC-050-01 – UC-050-05](../requirements/use-case-specification.md#uc-050-
 | TC-UC-050-01-03 | Active session on `/cooking/<RECIPE_A_ID>` in standard Light theme. | Tap the High-Contrast theme toggle (**🌓** / **Giao diện tương phản cao**). Navigate to Step 2 and back to Step 1. Measure text-to-background contrast in DevTools. Tap **☀️** (**Giao diện sáng**) to switch back. | Root container switches to pure black background (`#000000`, class `theme-high-contrast-dark`) with high-luminance text (`>= 7:1` WCAG 2.1 AAA contrast ratio). High-contrast preference persists across step transitions and saves in `cooking_session_<RECIPE_A_ID>`. Toggling again cleanly restores Light theme. | UC-050-01 AF 1.3, US1-AC4, FR-005, NFR-001 |
 | TC-UC-050-01-04 | Active session on `/cooking/<RECIPE_A_ID>` at Step 1 of 5. | Inspect computed CSS dimensions of **Bước trước** and **Bước tiếp theo**. Confirm **Bước trước** is disabled at Step 1. Tap **Bước tiếp theo** to reach Step 3, then tap **Bước trước** to return to Step 2. Use the **Chuyển đến bước** `<select>` picker to jump directly to Step 5. | Both **Bước trước** and **Bước tiếp theo** (and **Hoàn thành nấu ăn** on Step 5) have minimum dimensions `>= 64×64` CSS px. **Bước trước** is disabled on Step 1; progress indicator updates immediately (`< 100 ms`) to **Bước 2 / 5**, **Bước 3 / 5**, and **Bước 5 / 5**; Step 5 replaces **Bước tiếp theo** with **Hoàn thành nấu ăn**. | UC-050-02 Basic Flow 1–5, US2-AC1/AC2, FR-006/007, NFR-002, SC-001 |
 | TC-UC-050-01-05 | Active session on `/cooking/<RECIPE_A_ID>` at Step 1 with hardware keyboard. | Press `ArrowRight`, then `Spacebar`, then `ArrowLeft`. Next, focus the **Chuyển đến bước** `<select>` or open **+ Thêm hẹn giờ** dialog and type spaces / press arrow keys inside the label `<input>`. | When focus is outside interactive controls/dialogs, `ArrowRight` and `Spacebar` advance steps and `ArrowLeft` returns to the previous step (clamped at Step 1 and Step 5). When focus is inside an input, button, select, or open modal dialog, keyboard shortcuts are ignored and do not hijack typing or cause unintended step changes. | UC-050-02 AF 2.1, US2-AC3/AC4, FR-008 |
-| TC-UC-050-01-06 | (a) Live API `/cooking/<RECIPE_A_ID>` (`060` `RecipeDetailDto` has no per-step `ingredientRowIds`); (b) Controlled component harness mounting `CookingView` with a `RecipeSnapshot` supplying `ingredientRowIds` on Steps 1–3 and none on Step 4. | 1. *(Live API path `/cooking/<RECIPE_A_ID>`)*: Confirm embedded **Nguyên liệu cho bước này** is absent because `detailToSnapshot` leaves `ingredientRowIds` undefined, tap **Xem nguyên liệu**, verify all recipe ingredients render with `amountLabel` quantities (including `"500 gam"` and `"100 gr"`), check off an item, change steps, and reopen the drawer.<br>2. *(Controlled component harness)*: On Step 1 inspect embedded **Nguyên liệu cho bước này** and check off a step-mapped ingredient; advance to Step 4, confirm embedded section is absent, open **Xem nguyên liệu**, check off another ingredient, close drawer, advance to Step 5, and reopen. | 1. Live API path cleanly exercises the `US2-AC6` full-recipe `IngredientDrawer` fallback with accurate `amountLabel` formatting (`G-050-01`), and checked states persist across step transitions and drawer open/close cycles.<br>2. Controlled harness displays only step-mapped ingredients on Step 1, falls back to the complete checklist drawer on Step 4, and preserves all checked states across navigation. | UC-050-02 Basic Flow 2 & AF 2.2, US2-AC5/AC6, FR-009 |
+| TC-UC-050-01-06 | (a) Live API `/cooking/<RECIPE_A_ID>` (`060` `RecipeDetailDto` has no per-step `ingredientRowIds`); (b) Pinned Vitest component harness (`IngredientDrawer.test.tsx` + `CookingView.test.tsx` using `mockPhoBoSnapshot` from `recipeFixtures.ts`, see §6.1). | 1. *(Live API path `/cooking/<RECIPE_A_ID>`)*: Confirm embedded **Nguyên liệu cho bước này** is absent because `detailToSnapshot` leaves `ingredientRowIds` undefined, tap **Xem nguyên liệu**, verify all recipe ingredients render with `amountLabel` quantities (including `"500 g"` and `"100 gr"`), check off an item, change steps, and reopen the drawer.<br>2. *(Pinned component harness — component-only scope)*: Run `npx vitest run src/features/cooking-mode/__tests__/IngredientDrawer.test.tsx src/features/cooking-mode/__tests__/CookingView.test.tsx` from `src/frontend` to verify `mockPhoBoSnapshot` Step 1 mapped ingredients vs. Step 4 fallback (`COOKING_VI.allIngredients`) and checked-state persistence. | 1. Live API path cleanly exercises the `US2-AC6` full-recipe `IngredientDrawer` fallback with accurate `amountLabel` formatting (`G-050-01`), and checked states persist across step transitions and drawer open/close cycles.<br>2. Pinned component harness passes both suites on mapped Step 1 vs. unmapped Step 4 (`US2-AC5`/`US2-AC6`) and checkbox persistence within component-only scope. | UC-050-02 Basic Flow 2 & AF 2.2, US2-AC5/AC6, FR-009 |
 | TC-UC-050-01-07 | Active session on `/cooking/<RECIPE_A_ID>`. Desktop or mobile browser. | 1. On Step 1 verify author quick-start timer (5 min, **Theo công thức**). On Step 2 verify range `"3-5 phút"` offers 5 min primary + 3 min secondary. On Step 3 verify compound `"1 giờ 30 phút"` offers 90 min (`5400s`).<br>2. Start the 5-min timer on Step 1, then tap **+ Thêm hẹn giờ** to add a labeled 2-min custom timer (`Trứng luộc`).<br>3. Navigate across steps; tap **+1 phút** and **+5 phút** on a `RUNNING` timer; pause one timer (confirm `+1`/`+5` chips disappear while `PAUSED` per `A04`), resume it, and delete a timer.<br>4. Background the tab for 30 seconds and return (functional wall-clock check only; see Measurement Scope Note below for `NFR-003`). | All parsed and author timers appear with accurate durations without auto-starting (`A01`). Both timers count down concurrently across step changes. `+1 phút` and `+5 phút` extend `RUNNING` timers immediately by 60s/300s without resetting and are hidden when `PAUSED`. Returning from the 30s backgrounded tab shows accurate wall-clock countdown with `< 1s` drift. | UC-050-03 Basic Flow 1–6, AF 3.1/3.4/3.5, US3-AC1–AC4/AC8, FR-010/011/012, A01/A04 |
 | TC-UC-050-01-08 | Active session on `/cooking/<RECIPE_A_ID>` with audio enabled (unmuted system speakers). | 1. Create two short custom timers (`10s` and `12s`) so both expire nearly simultaneously while tab is visible. Observe alarm audio, pulsing red perimeter, and banner.<br>2. While alarming, press `Spacebar` (or tap anywhere on the view) and check current step index.<br>3. Create a third `5s` custom timer and leave it completely unacknowledged for `> 65` seconds, then dismiss via **Hoàn thành** button. | 1. Within 1 second of `00:00:00`, a single unified alarm loop sounds, screen perimeter flashes red, both expired cards highlight, and banner shows **2 bộ đếm giờ đã hoàn thành!**.<br>2. Tapping or pressing `Spacebar` immediately silences the alarm and transitions cards to **✓ Hoàn thành** **without** advancing steps or triggering underlying buttons (click-through blocked).<br>3. Leaving the third timer unacknowledged auto-mutes audio at 60 seconds while keeping the persistent pulsing red overdue badge reading **`Đã quá hạn X phút`** (`COOKING_VI.overdueMinutes`, `FR-013`) until dismissed. **Mark `Fail`** (`G-050-04`) if the UI renders a divergent label such as `Quá giờ MM:SS`. | UC-050-03 Basic Flow 7–8, AF 3.2/3.3, US3-AC5–AC7, FR-013/014, A05, SC-004 |
 | TC-UC-050-01-09 | Supported Chromium browser with internet connection and granted microphone permission on `/cooking/<RECIPE_A_ID>` at Step 1. | Tap **🎤** (**Bật nhận diện giọng nói**) to enter listening state (**Đang lắng nghe...**). Speak clearly in Vietnamese: **Tiếp theo**, **Quay lại**, **Hẹn giờ** (or **Hẹn giờ 2 phút**), and **Tắt chuông** while a short timer alarm is ringing. Produce low-confidence kitchen chatter/noise (`< 70%`). Finally leave mic idle for 30 seconds without speaking. *(Functional dispatch check only; see Measurement Scope Note below for `SC-003`.)* | Each clear command executes within 1.0s: **Tiếp theo** advances step, **Quay lại** goes back, **Hẹn giờ** opens `CustomTimerDialog` for confirmation (`A07`), and **Tắt chuông** silences the active alarm. Ambiguous/low-confidence noise (`< 0.70`) displays **Không rõ khẩu lệnh** without changing steps or timers. After 30 seconds of silence, listening deactivates automatically. | UC-050-04 Basic Flow 1–5 & 7–8, AF 4.1/4.4, US4-AC1–AC3/AC5, FR-015/016, A07 |
@@ -313,7 +442,7 @@ Read [UC-050-01 – UC-050-05](../requirements/use-case-specification.md#uc-050-
 | TC-UC-050-01-12 | Clean `localStorage`. Open `/cooking/<RECIPE_A_ID>` in Tab 1 and `/cooking/<RECIPE_B_ID>` in Tab 2. | 1. In Tab 1, advance to Step 3, check an ingredient, start a 5-min timer and a 10s timer. Wait 15s (so the 10s timer expires), then force-reload (`F5`).<br>2. Inspect `ResumeSessionDialog`, tap **Tiếp tục**, and check step index, checked ingredient, remaining 5-min time, and overdue 10s timer.<br>3. Reload again and tap **Bắt đầu lại**.<br>4. In DevTools Local Storage, backdate `startedAt` and `expiresAt` (`startedAt + 4h`) on `cooking_session_<RECIPE_A_ID>` by 5 hours and reload.<br>5. Verify Tab 2 (`/cooking/<RECIPE_B_ID>`) maintains its own step and timers independently. | 1–2. Reload shows **Tiếp tục phiên nấu ăn? Bạn đang nấu dở ở Bước 3.**; **Tiếp tục** restores Step 3, checked ingredient, accurate elapsed remaining time on the 5-min timer, and overdue alert on the expired timer without restarting a fresh 60s alarm if >60s past deadline (`A05`).<br>3. **Bắt đầu lại** resets cleanly to Step 1 with 0 timers.<br>4. Expired (>4h TTL) session is purged automatically and opens Step 1 with no resume prompt (`A08`).<br>5. Tab 1 (`cooking_session_<RECIPE_A_ID>`) and Tab 2 (`cooking_session_<RECIPE_B_ID>`) never overwrite or pause each other. | UC-050-05 Basic Flow 1–6, AF 5.1/5.3/5.4, US5-AC1–AC5/AC7, FR-017/018, A05/A08, SC-005 |
 | TC-UC-050-01-13 | Active session on `/cooking/<RECIPE_A_ID>` at Step 5 with zero unresolved timers (all timers either absent, deleted, or acknowledged). Also test unavailable inputs: non-existent `/cooking/999999`, non-numeric `/cooking/abc`, and non-`PUBLISHED` `/cooking/<UNPUBLISHED_ID>`. | 1. On Step 5 with all timers resolved, tap **Hoàn thành nấu ăn**.<br>2. Check Wake Lock release, fullscreen exit, `localStorage`, completion banner, and navigation/prompt to write a review (`070`).<br>3. Navigate to `/cooking/999999`, `/cooking/abc`, and `/cooking/<UNPUBLISHED_ID>` (`UNAVAILABLE` branch). | 1–2. Wake Lock and fullscreen are released, `cooking_session_<RECIPE_A_ID>` is cleared/marked completed, banner **Chúc mừng bạn đã hoàn thành món ăn!** appears, and completion returns to `/recipes/<RECIPE_A_ID>` and triggers the optional `070` review prompt (`UC-070-06`) — **mark `Fail`** (`G-050-02`) if completion stops on a local stub screen routing to `/shopping-list`.<br>3. All three `UNAVAILABLE` inputs abort Cooking Mode without writing to `localStorage` and display **Công thức không tồn tại hoặc chưa xuất bản.** with a working **Quay lại** button. | UC-050-02 AF 2.3, UC-070-06, US1-AC5, A02, A11 |
 | TC-UC-050-01-14 | Chrome DevTools at **`360×800`** mobile width. Keyboard-only operation (`Tab`, `Shift+Tab`, `Enter`, `Space`, `Arrow` keys). Open `/cooking/<RECIPE_B_ID>` and navigate to the step containing the broken image URL. | Traverse all header controls, step content, timer drawer, ingredient drawer, and bottom navigation at `360px` width using keyboard only. Observe horizontal scroll (`scrollWidth <= clientWidth`), focus transfer on step change, and broken-image rendering on `<RECIPE_B_ID>`. | No horizontal overflow occurs at `360px`; all interactive buttons remain reachable and readable (`>= 44px` secondary / `>= 64px` primary nav). Changing steps moves focus to the step counter `<h1>` heading. Failed step image renders a clean dashed fallback placeholder (`🖼️ Ảnh minh họa`) without breaking layout or blocking cooking instructions. | UC-050-01 Special Requirements, NFR-001/005/006, SC-001 |
-| TC-UC-050-01-15 | Clean `localStorage`. Controlled `PUBLISHED` fixture `<INVALID_DATA_ID>` whose `GET /api/v1/recipes/<INVALID_DATA_ID>` payload contains `steps: []` or blank step `content: "   "` (via DB fixture or DevTools/Playwright network intercept). | Navigate to `/cooking/<INVALID_DATA_ID>`. Inspect `ApiRecipeReader` classification, rendered error alert, **Quay lại** button behavior, and `localStorage`. | `ApiRecipeReader` returns `{ kind: 'INVALID_DATA', retryable: false }`, Cooking Mode aborts entry without creating `cooking_session_<INVALID_DATA_ID>`, and displays the `UC-050-01 AF 1.4` alert **Dữ liệu công thức không đầy đủ để bắt đầu nấu. Vui lòng thử lại sau.** with a working **Quay lại** button. **Mark `Fail`** (`G-050-07`) if `CookingPage` displays only the generic fallback **Không thể tải công thức nấu ăn. Vui lòng thử lại.** instead of the `AF 1.4` message. | UC-050-01 AF 1.4, US1, NFR-005 |
+| TC-UC-050-01-15 | Clean `localStorage`. Controlled `PUBLISHED` fixture `<INVALID_DATA_ID>` provisioned by the §6.1 SQL seed (`steps: []` on `GET /api/v1/recipes/<INVALID_DATA_ID>`, or optional DevTools/Playwright network intercept returning blank step `content: "   "`). | Navigate to `/cooking/<INVALID_DATA_ID>`. Inspect `ApiRecipeReader` classification, rendered error alert, **Quay lại** button behavior, and `localStorage`. | `ApiRecipeReader` returns `{ kind: 'INVALID_DATA', retryable: false }`, Cooking Mode aborts entry without creating `cooking_session_<INVALID_DATA_ID>`, and displays the `UC-050-01 AF 1.4` alert **Dữ liệu công thức không đầy đủ để bắt đầu nấu. Vui lòng thử lại sau.** with a working **Quay lại** button. **Mark `Fail`** (`G-050-07`) if `CookingPage` displays only the generic fallback **Không thể tải công thức nấu ăn. Vui lòng thử lại.** instead of the `AF 1.4` message. | UC-050-01 AF 1.4, US1, NFR-005 |
 
 **Measurement Scope Note (`NFR-003` & `SC-003`):**
 - The 30-second background-tab check in `TC-UC-050-01-07` is a functional deadline check and does **not** verify `NFR-003` (`< 1.0 s` cumulative drift over 60 minutes in an active viewport); `NFR-003` remains **pending measurement** until executed with a 60-minute timer against an independent reference clock per `specs/050-cooking-mode/quickstart.md` (`TC-MAN-050-03`).
