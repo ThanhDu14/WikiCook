@@ -7,6 +7,7 @@ import { ForgotPasswordPage } from '@/features/auth/pages/ForgotPasswordPage';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { RegisterPage } from '@/features/auth/pages/RegisterPage';
 import { ResetPasswordPage } from '@/features/auth/pages/ResetPasswordPage';
+import { ReauthConfirmPage } from '@/features/auth/pages/ReauthConfirmPage';
 import { VerifyEmailPage } from '@/features/auth/pages/VerifyEmailPage';
 import { RedirectIfAuthenticated, RequireAuth, RequireRole } from '@/features/auth/guards';
 import { AdminLayout } from '@/features/admin/components/AdminLayout';
@@ -35,6 +36,10 @@ import { EditProfilePage } from '@/features/profile/pages/EditProfilePage';
 import { GoodbyePage } from '@/features/profile/pages/GoodbyePage';
 import { MyAccountPage } from '@/features/profile/pages/MyAccountPage';
 import { RecipeDetailPage } from '@/features/recipe-detail/pages/RecipeDetailPage';
+import { CollectionDetailPage } from '@/features/collections/pages/CollectionDetailPage';
+import { CollectionsPage } from '@/features/collections/pages/CollectionsPage';
+import { RecipeWizardPage } from '@/features/recipe-editor/RecipeWizardPage';
+import { MyRecipesPage } from '@/features/recipe-editor/MyRecipesPage';
 import { SecurityPage } from '@/features/profile/pages/SecurityPage';
 import { PublicProfilePage } from '@/features/profile/pages/PublicProfilePage';
 import { AppLayout } from './AppLayout';
@@ -97,6 +102,8 @@ export const routes: RouteObject[] = [
   { path: 'auth/callback', element: <AuthCallbackPage /> },
   { path: 'check-email', element: <CheckEmailPage /> },
   { path: 'verify-email', element: <VerifyEmailPage /> },
+  // 010 FR-022b: the link of the e-mail re-authentication of a Google-only account; public, it may be opened in another browser.
+  { path: 'reauth/confirm', element: <ReauthConfirmPage /> },
   { path: 'account-status', element: <AccountStatusPage /> },
   // 011 US4: a banned user closes the account with the closure token of the link (no session), and everyone lands on /goodbye.
   { path: 'account-closure', element: <AccountClosurePage /> },
@@ -116,9 +123,15 @@ export const routes: RouteObject[] = [
         element: <RequireAuth />,
         children: [
           { path: 'meal-planner', element: <MealPlannerPage /> },
+          // Saved recipes and collections (080): "Đã lưu" is /saved/:id like any collection.
+          { path: 'saved', element: <CollectionsPage /> },
+          { path: 'saved/:id', element: <CollectionDetailPage /> },
           { path: 'profile', element: <MyAccountPage /> },
           { path: 'profile/edit', element: <EditProfilePage /> },
           { path: 'profile/dietary', element: <DietaryProfilePage /> },
+          { path: 'me/recipes', element: <MyRecipesPage /> },
+          { path: 'recipes/new', element: <RecipeWizardPage /> },
+          { path: 'recipes/:id/edit', element: <RecipeWizardPage /> },
           { path: 'profile/security', element: <SecurityPage /> },
           { path: 'profile/delete', element: <DeleteAccountPage /> },
         ],

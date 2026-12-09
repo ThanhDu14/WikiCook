@@ -98,7 +98,7 @@ export function MyAccountPage() {
           </div>
           <div className="grid grid-cols-1 gap-ds-4 sm:grid-cols-2">
             <Card icon="salad" title={strings.me.dietaryCard} hint={dietarySummary(dietary)} to="/profile/dietary" />
-            <Card icon="chef" title={strings.me.myRecipesCard} hint={strings.me.myRecipesHint} />
+            <Card icon="chef" title={strings.me.myRecipesCard} hint={strings.me.myRecipesHint} to="/me/recipes" />
             <Card icon="history" title={strings.me.historyCard} hint={strings.me.historyCardHint} to="/shopping-list/history" />
             <Card icon="eye" title={strings.me.publicCard} hint={strings.me.publicCardHint} to="/profile/edit" />
             <Card icon="lock" title={strings.me.securityCard} hint={strings.me.securityHint} to="/profile/security" />

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { RecipeSaveButton } from '@/features/collections/components/RecipeSaveButton';
 import { RecipeCard } from '@/shared/ui/RecipeCard';
 import { strings } from '../strings.vi';
 import type { RecipeCard as RecipeCardType } from '../types';
@@ -74,7 +75,7 @@ export function RecipeRow({ id, title, subtitle, viewAllTo, load, errorText, ske
       {!loading && !error && (
         <div className="wx-cards wx-cards--4">
           {items.slice(0, 4).map((recipe) => (
-            <RecipeCard key={recipe.id} recipe={recipe} />
+            <RecipeCard key={recipe.id} recipe={recipe} actions={<RecipeSaveButton recipeId={recipe.id} />} />
           ))}
         </div>
       )}

@@ -55,6 +55,13 @@ export function RejectOrRevisionDialog({
         ? strings.moderation.dialog.revisionTitle
         : strings.moderation.dialog.rejectTitle;
 
+  const hint =
+    mode === 'BULK_REJECT'
+      ? strings.moderation.dialog.bulkRejectHint
+      : isRevision
+        ? strings.moderation.dialog.revisionHint
+        : strings.moderation.dialog.rejectHint;
+
   const handleConfirm = () => {
     const trimmed = notes.trim();
     if (isRevision && trimmed.length < 10) {
@@ -71,9 +78,7 @@ export function RejectOrRevisionDialog({
         <h2 className="wk-h3" id="mod-dialog-title">
           {title}
         </h2>
-        <p className="wk-muted">
-          {isRevision ? strings.moderation.dialog.revisionHint : strings.moderation.dialog.rejectHint}
-        </p>
+        <p className="wk-muted">{hint}</p>
 
         {!isRevision ? (
           <div className="wk-field">

@@ -495,9 +495,9 @@ Index `(user_id, created_at DESC)`; xóa dòng cũ hơn 90 ngày.
 
 ### 4.2. Bộ sưu tập (080 – A)
 
-**`collections`**: `id` PK; `user_id` FK → `users` `CASCADE`; `name VARCHAR(60)`; `is_default BOOLEAN` ("Yêu thích" = bookmark). `UNIQUE (user_id, name)`, `UNIQUE (user_id) WHERE is_default`.
+**`collections`**: `id` PK; `user_id` FK → `users` `CASCADE`; `name VARCHAR(50)` (1–50 ký tự); `is_default BOOLEAN` (danh sách mặc định "Đã lưu" = bookmark, chứa mọi công thức đã lưu; xem 080 FR-005; tên có thể đổi theo quyết định của TA). `UNIQUE (user_id, name)`, `UNIQUE (user_id, lower(btrim(name)))`, `UNIQUE (user_id) WHERE is_default`. Giới hạn 1.000 / 50 / 500 do service kiểm tra.
 
-**`collection_recipes`**: PK `(collection_id, recipe_id)`; `collection_id` → `collections` `CASCADE`; `recipe_id` → `recipes` `CASCADE`; `added_at TIMESTAMPTZ`. Công thức `ARCHIVED` vẫn nằm trong bộ sưu tập, hiển thị "Không còn khả dụng".
+**`collection_recipes`**: PK `(collection_id, recipe_id)`; `collection_id` → `collections` `CASCADE`; `recipe_id` → `recipes` `CASCADE`; `recipe_name VARCHAR(100)` (tên lúc lưu, hiển thị khi không còn khả dụng); `added_at TIMESTAMPTZ`. Công thức `ARCHIVED` vẫn nằm trong bộ sưu tập, hiển thị "Không còn khả dụng".
 
 ### 4.3. Danh mục dùng chung (B, D)
 
@@ -723,6 +723,7 @@ Index HNSW `(embedding vector_cosine_ops)`. Truy vấn luôn `JOIN recipes ... W
 | `week_start` | `DATE` | NULL | | 031 |
 | `requested_slots`, `removed_picks` | `SMALLINT` | NULL | | 031 FR-032 |
 | `constraints` | `JSONB` | NULL | | Ràng buộc đã dùng (031) |
+| `request_id` | `UUID` | NULL | | `requestId` client gửi khi tạo thực đơn (031, `V305`); "Gợi ý cho bạn" tìm lại ràng buộc của bản nháp đang mở theo nó (031 FR-040) |
 | `reason` | `VARCHAR(100)` | NULL | | Nhóm lý do lỗi |
 
 Ràng buộc: `CHECK (feature <> 'MEAL_PLANNER' OR (user_id IS NOT NULL AND week_start IS NOT NULL))`, `CHECK (feature <> 'NUTRITION' OR recipe_id IS NOT NULL)`.
@@ -731,6 +732,7 @@ Index và cách dùng:
 - `(user_id, created_at DESC) WHERE counted` – đếm 5 lượt trong 60 phút.
 - `(feature, created_at) WHERE called_llm` – hạn mức theo ngày: `COUNT(*) WHERE feature = ? AND called_llm AND created_at >= đầu ngày (giờ Việt Nam)`. Kiểm tra và ghi trong cùng transaction có `pg_advisory_xact_lock` theo `feature` để hai request đồng thời không vượt trần.
 - `(recipe_id, created_at DESC)` – lịch sử ước tính cho admin (090 FR-023).
+- `(user_id, request_id) WHERE request_id IS NOT NULL` – tìm ràng buộc của lượt tạo theo `requestId` (031 FR-040).
 - Xóa dòng `NUTRITION` cũ hơn 30 ngày (090 NFR-009), dòng `MEAL_PLANNER` cũ hơn 90 ngày.
 
 ### 4.8. Shopping list (040 – D)

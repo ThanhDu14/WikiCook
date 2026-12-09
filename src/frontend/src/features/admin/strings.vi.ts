@@ -68,7 +68,8 @@ export const strings = {
     bulkApprove: 'Duyệt hàng loạt',
     bulkReject: 'Từ chối hàng loạt',
     bulkApproveConfirmTitle: (count: number) => `Xác nhận duyệt ${count} công thức?`,
-    bulkApproveConfirmBody: 'Các công thức được chọn sẽ chuyển sang trạng thái Đã xuất bản ngay lập tức.',
+    bulkApproveConfirmBody:
+      'Các công thức được chọn sẽ chuyển sang trạng thái Đã xuất bản ngay lập tức. Toàn bộ lô được xử lý nguyên tử (all-or-nothing): nếu bất kỳ công thức nào gặp xung đột phiên bản hoặc không hợp lệ, cả lô sẽ được hoàn tác.',
     bulkSuccess: (count: number) => `Đã xử lý thành công ${count} công thức.`,
     columns: {
       recipe: 'Công thức',
@@ -119,6 +120,8 @@ export const strings = {
       rejectTitle: 'Từ chối công thức',
       bulkRejectTitle: (count: number) => `Từ chối ${count} công thức đã chọn`,
       rejectHint: 'Tác giả sẽ thấy lý do trong “Công thức của tôi”.',
+      bulkRejectHint:
+        'Tác giả sẽ thấy lý do trong “Công thức của tôi”. Toàn bộ lô được xử lý nguyên tử (all-or-nothing): nếu bất kỳ công thức nào gặp xung đột phiên bản hoặc không hợp lệ, cả lô sẽ được hoàn tác.',
       reasonLabel: 'Lý do',
       notesLabel: 'Ghi chú cho tác giả',
       notesPlaceholder: 'Ảnh bìa mờ, các bước thiếu thời gian nấu…',
