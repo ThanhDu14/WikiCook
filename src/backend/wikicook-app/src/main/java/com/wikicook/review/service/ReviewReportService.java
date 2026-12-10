@@ -33,6 +33,7 @@ public class ReviewReportService {
     private final ReviewRepository reviewRepository;
     private final CooksnapRepository cooksnapRepository;
     private final JdbcTemplate jdbcTemplate;
+    private final StorageService storageService;
     private final AuditWriter auditWriter;
 
     public ReviewReportService(
@@ -40,12 +41,14 @@ public class ReviewReportService {
             ReviewRepository reviewRepository,
             CooksnapRepository cooksnapRepository,
             JdbcTemplate jdbcTemplate,
+            StorageService storageService,
             AuditWriter auditWriter
     ) {
         this.reportRepository = reportRepository;
         this.reviewRepository = reviewRepository;
         this.cooksnapRepository = cooksnapRepository;
         this.jdbcTemplate = jdbcTemplate;
+        this.storageService = storageService;
         this.auditWriter = auditWriter;
     }
 
@@ -83,6 +86,7 @@ public class ReviewReportService {
         if (openCount >= 10 && review.getStatus() == ReviewStatus.VISIBLE) {
             lockRecipe(review.getRecipeId());
             review.hide();
+            review.getCooksnaps().forEach(cs -> storageService.registerPostCommitHide(cs.getStorageKey()));
             reviewRepository.saveAndFlush(review);
             reviewRepository.updateRecipeRatingStats(review.getRecipeId());
             auditWriter.write("CONTENT_AUTO_QUARANTINED", null, "REVIEW", reviewId, Map.of("reportCount", openCount));
@@ -126,6 +130,7 @@ public class ReviewReportService {
         if (openCount >= 10 && cooksnap.getStatus() == ReviewStatus.VISIBLE) {
             cooksnap.hide();
             cooksnapRepository.saveAndFlush(cooksnap);
+            storageService.registerPostCommitHide(cooksnap.getStorageKey());
             auditWriter.write("CONTENT_AUTO_QUARANTINED", null, "COOKSNAP", cooksnapId,
                     Map.of("reportCount", openCount));
             log.info("Cooksnap {} auto-quarantined due to {} open reports", cooksnapId, openCount);

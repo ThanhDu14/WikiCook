@@ -30,12 +30,17 @@ public class CooksnapMediaController {
             @RequestParam(defaultValue = "false") boolean thumbnail,
             WebRequest webRequest
     ) {
-        CooksnapMediaService.MediaResult result = mediaService.getMedia(storageKey, thumbnail);
+        // the visibility gate first, so a hidden Cooksnap is a 404 even for a client that cached it
+        String contentType = mediaService.visibleContentType(storageKey);
 
-        String etag = "\"" + storageKey + (thumbnail ? "-thumb" : "-full") + "-" + result.contentLength() + "\"";
+        // a storage key is written once and never changes, so it is the version of the file: a cached copy is
+        // answered with 304 before anything is read from the media store
+        String etag = "\"" + storageKey + (thumbnail ? "-thumb" : "-full") + "\"";
         if (webRequest.checkNotModified(etag)) {
             return ResponseEntity.status(304).eTag(etag).build();
         }
+
+        CooksnapMediaService.MediaResult result = mediaService.load(storageKey, thumbnail, contentType);
 
         MediaType mediaType;
         try {

@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "scope": "app-container restart with the same fresh-run database/media volumes; not an upgrade test",
+  "recipeId": 1,
+  "statusBefore": "PUBLISHED",
+  "statusAfter": "PUBLISHED",
+  "coverHttpBefore": 200,
+  "coverHttpAfter": 200,
+  "coverMimeType": "image/png",
+  "coverBytes": 176,
+  "coverSha256Before": "af79dbf7064b08b37969d24cfc363f0ba205f26d58bc0bf0fd4b3f352f83f3a8",
+  "coverSha256After": "af79dbf7064b08b37969d24cfc363f0ba205f26d58bc0bf0fd4b3f352f83f3a8"
+}

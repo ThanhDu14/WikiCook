@@ -175,6 +175,43 @@ class IngredientAggregationServiceTest {
     }
 
     @Test
+    @DisplayName("FR-007: discrete units are rounded up once, on the week's total (0.5 + 0.5 quả = 1, not 1 + 1 = 2)")
+    void aggregateRecipeIngredients_roundsDiscreteUnitsOnTheTotal() {
+        ShoppingList activeList = new ShoppingList(100L, "Danh sách mua sắm");
+        RecipeImportDto flan = new RecipeImportDto(10L, "Bánh flan", new BigDecimal("4"),
+                List.of(new RecipeIngredientImportDto(8L, "Trứng gà", new BigDecimal("2"), 8L, "quả", 3L, "DAIRY_EGGS")));
+        RecipeImportDto soup = new RecipeImportDto(11L, "Canh trứng", new BigDecimal("2"),
+                List.of(new RecipeIngredientImportDto(8L, "Trứng gà", new BigDecimal("1"), 8L, "quả", 3L, "DAIRY_EGGS")));
+
+        // 2 quả for 4 people, cooked for 1 -> 0.5; 1 quả for 2 people, cooked for 1 -> 0.5
+        ingredientAggregationService.aggregateRecipe(activeList, flan, new BigDecimal("1"), Collections.emptySet());
+        ingredientAggregationService.aggregateRecipe(activeList, soup, new BigDecimal("1"), Collections.emptySet());
+
+        assertThat(activeList.getItems()).hasSize(1);
+        assertThat(activeList.getItems().get(0).getQuantity()).isEqualByComparingTo(new BigDecimal("1"));
+
+        // a third half egg: 1.5 in total -> 2
+        ingredientAggregationService.aggregateRecipe(activeList, soup, new BigDecimal("1"), Collections.emptySet());
+        assertThat(activeList.getItems().get(0).getQuantity()).isEqualByComparingTo(new BigDecimal("2"));
+    }
+
+    @Test
+    @DisplayName("FR-007: a quantity the user typed is kept as the base, the new dish is added to it")
+    void aggregateRecipeIngredients_discreteMergeOnManuallyEditedKeepsUserQuantity() {
+        ShoppingList activeList = new ShoppingList(100L, "Danh sách mua sắm");
+        RecipeImportDto soup = new RecipeImportDto(11L, "Canh trứng", new BigDecimal("2"),
+                List.of(new RecipeIngredientImportDto(8L, "Trứng gà", new BigDecimal("1"), 8L, "quả", 3L, "DAIRY_EGGS")));
+        ingredientAggregationService.aggregateRecipe(activeList, soup, new BigDecimal("2"), Collections.emptySet());
+        ShoppingListItem egg = activeList.getItems().get(0);
+        egg.setQuantity(new BigDecimal("10"));
+        egg.setManuallyEdited(true);
+
+        ingredientAggregationService.aggregateRecipe(activeList, soup, new BigDecimal("1"), Collections.emptySet());
+
+        assertThat(egg.getQuantity()).isEqualByComparingTo(new BigDecimal("11")); // 10 + ceil(0.5)
+    }
+
+    @Test
     @DisplayName("US2 Scenario 8: filters out excluded basic staple ingredients")
     void aggregateRecipeIngredients_filtersExcludedStaples() {
         ShoppingList activeList = new ShoppingList(100L, "Danh sách mua sắm");

@@ -87,3 +87,11 @@ Baseline: main `209e376` after #123, #128, #127 and #145 merged. Used the separa
 SCRUM-103 separately exercised the real author submission → Admin approval → publication event/embedding → eligible AI candidate path with role-separated synthetic accounts and a local stub; its detailed ledger is under `docs/test/evidence/scrum-103-2026-12-07/` on the execution handoff branch. This API evidence does not verify the visual Admin cover URL, recipe-detail page, revision/step-photo work or physical-device behavior. #119 and the remaining #132 integration findings stay open. Final clean/upgrade RC verification and the assigned review are still required before closing SCRUM-94.
 
 Reproduction reused the existing opt-in test with `RECIPE_EDITOR_MAIN=1`, isolated LIVE_API_URL/LIVE_MAIL_URL, base URL 15175 and installed Chromium. The temporary Playwright config used no trace/token recording and was removed afterward. See the dedicated execution handoff for isolated-stack setup and cleanup; do not point the opt-in journey at shared/demo data.
+
+
+## Integrated-main retest — 09/12/2026
+*Performed by: Lê Quốc Hưng (LqHung06), using Codex tool automation | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending this retest | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+The [dated main retest report](scrum-94-retest-2026-12-09.md) supersedes current-readiness statements above while preserving their historical dates. On main `4fc9622` (including #157), an isolated production nginx/Compose stack passed six browser journeys (four real API, two per-test fake API), the 39 required supporting moderation smoke cases and app-restart cover persistence. F04 returned 200 with image bytes; real Moderator queue/detail images decoded successfully. See the report for unit-attempt history, full results, artifacts and cleanup.
+
+The confirmed REVISION_REQUESTED/rejected-copy flow is distinct from published-recipe revision authoring. Public Recipe Detail/shared-reader, step-photo contract, unverified recovery branches, physical-device and accepted-RC/upgrade evidence remain separate. Duy must review the new evidence before final SCRUM-94 closure; no Jira status was changed.

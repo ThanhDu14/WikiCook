@@ -120,6 +120,8 @@ class CommunityModerationServiceTest {
 
         assertThat(review.getStatus()).isEqualTo(ReviewStatus.HIDDEN);
         assertThat(child.getStatus()).isEqualTo(ReviewStatus.HIDDEN);
+        // the hidden photos leave the CDN paths once the transaction commits
+        verify(storageService).registerPostCommitHide("cs_105_22.webp");
         InOrder order = inOrder(jdbcTemplate, reviewRepository);
         order.verify(jdbcTemplate).queryForList("SELECT id FROM recipes WHERE id = ? FOR UPDATE", 105L);
         order.verify(reviewRepository).saveAndFlush(review);
@@ -153,6 +155,7 @@ class CommunityModerationServiceTest {
 
         assertThat(review.getStatus()).isEqualTo(ReviewStatus.VISIBLE);
         assertThat(child.getStatus()).isEqualTo(ReviewStatus.VISIBLE);
+        verify(storageService).registerPostCommitRestore("cs_105_22.webp");
         verify(reviewRepository).saveAndFlush(review);
         verify(reviewRepository).updateRecipeRatingStats(105L);
     }
@@ -205,9 +208,11 @@ class CommunityModerationServiceTest {
         service.hideCooksnap(55L);
         assertThat(cooksnap.getStatus()).isEqualTo(ReviewStatus.HIDDEN);
         verify(cooksnapRepository).saveAndFlush(cooksnap);
+        verify(storageService).registerPostCommitHide("cs_55.webp");
 
         service.restoreCooksnap(55L);
         assertThat(cooksnap.getStatus()).isEqualTo(ReviewStatus.VISIBLE);
+        verify(storageService).registerPostCommitRestore("cs_55.webp");
 
         service.deleteCooksnapByModeration(55L);
         verify(storageService).registerPostCommitDeletion("cs_55.webp");

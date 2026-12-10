@@ -1,0 +1,43 @@
+{
+  "sourceSha": "4fc9622464831208b423b7f9aecd594978723aa3",
+  "branch": "test/SCRUM-94-main-retest",
+  "date": "2026-12-09",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "project": "wikicook-s94-retest-20261209",
+  "frontend": "production Vite bundle served by nginx in the repository Dockerfile",
+  "api": "real Spring Boot",
+  "database": "fresh PostgreSQL/pgvector volume",
+  "mail": "isolated Mailpit",
+  "ai": "mock; no real provider configured",
+  "images": {
+    "wikicook-s94-retest-app:4fc9622": {
+      "id": "sha256:ee17c5c1eef9bcd23f041ed161e23dccbbd084692933c91c12dc8df406a93603",
+      "revision": "4fc9622464831208b423b7f9aecd594978723aa3",
+      "repoDigests": [
+        "wikicook-s94-retest-app@sha256:ee17c5c1eef9bcd23f041ed161e23dccbbd084692933c91c12dc8df406a93603"
+      ]
+    },
+    "wikicook-s94-retest-web:4fc9622": {
+      "id": "sha256:7913c6e8b20ddba9206188574ff09da69074b753eaf47a6ca866fa567e8460c6",
+      "revision": "4fc9622464831208b423b7f9aecd594978723aa3",
+      "repoDigests": [
+        "wikicook-s94-retest-web@sha256:7913c6e8b20ddba9206188574ff09da69074b753eaf47a6ca866fa567e8460c6"
+      ]
+    },
+    "pgvector/pgvector:pg16": {
+      "id": "sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a",
+      "revision": null,
+      "repoDigests": [
+        "pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a"
+      ]
+    },
+    "axllent/mailpit": {
+      "id": "sha256:aef2aacc11f075ec0fb6874275ee4a421e688e11a96ebb296134d1735c7761ce",
+      "revision": null,
+      "repoDigests": [
+        "axllent/mailpit@sha256:aef2aacc11f075ec0fb6874275ee4a421e688e11a96ebb296134d1735c7761ce"
+      ]
+    }
+  },
+  "dockerVersion": "29.1.3"
+}

@@ -13,7 +13,11 @@ import org.springframework.core.io.Resource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -37,7 +41,8 @@ class CooksnapMediaControllerTest {
         byte[] bytes = new byte[]{1, 2, 3, 4, 5};
         Resource resource = new ByteArrayResource(bytes);
 
-        when(mediaService.getMedia(eq(key), eq(false)))
+        when(mediaService.visibleContentType(key)).thenReturn("image/webp");
+        when(mediaService.load(eq(key), eq(false), eq("image/webp")))
                 .thenReturn(new CooksnapMediaService.MediaResult(resource, "image/webp", bytes.length));
 
         mockMvc.perform(get("/api/v1/media/cooksnaps/{storageKey}", key))
@@ -49,27 +54,36 @@ class CooksnapMediaControllerTest {
     }
 
     @Test
-    @DisplayName("GET /api/v1/media/cooksnaps/{storageKey} returns 304 when ETag matches If-None-Match")
+    @DisplayName("GET /api/v1/media/cooksnaps/{storageKey} returns 304 when ETag matches, without reading the file")
     void testConditionalGet304() throws Exception {
         String key = "cs_105_12_abc123.webp";
-        byte[] bytes = new byte[]{1, 2, 3, 4, 5};
-        Resource resource = new ByteArrayResource(bytes);
-        String expectedEtag = "\"cs_105_12_abc123.webp-full-5\"";
+        String expectedEtag = "\"cs_105_12_abc123.webp-full\"";
 
-        when(mediaService.getMedia(eq(key), eq(false)))
-                .thenReturn(new CooksnapMediaService.MediaResult(resource, "image/webp", bytes.length));
+        when(mediaService.visibleContentType(key)).thenReturn("image/webp");
 
         mockMvc.perform(get("/api/v1/media/cooksnaps/{storageKey}", key)
                         .header("If-None-Match", expectedEtag))
                 .andExpect(status().isNotModified())
                 .andExpect(header().string("ETag", expectedEtag));
+        verify(mediaService, never()).load(any(), anyBoolean(), any());
+    }
+
+    @Test
+    @DisplayName("A hidden Cooksnap is a 404 even for a client holding its ETag")
+    void testHiddenWithCachedEtagIs404() throws Exception {
+        String key = "cs_105_12_abc123.webp";
+        when(mediaService.visibleContentType(key)).thenThrow(new ReviewNotFoundException("Không tìm thấy ảnh Cooksnap"));
+
+        mockMvc.perform(get("/api/v1/media/cooksnaps/{storageKey}", key)
+                        .header("If-None-Match", "\"cs_105_12_abc123.webp-full\""))
+                .andExpect(status().isNotFound());
     }
 
     @Test
     @DisplayName("GET /api/v1/media/cooksnaps/{storageKey} returns 404 when media is HIDDEN or missing")
     void testGetMediaNotFound() throws Exception {
         String key = "cs_missing.webp";
-        when(mediaService.getMedia(eq(key), eq(false)))
+        when(mediaService.visibleContentType(key))
                 .thenThrow(new ReviewNotFoundException("Không tìm thấy ảnh Cooksnap"));
 
         mockMvc.perform(get("/api/v1/media/cooksnaps/{storageKey}", key))
