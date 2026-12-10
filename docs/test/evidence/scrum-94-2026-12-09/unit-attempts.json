@@ -1,0 +1,54 @@
+{
+  "sourceSha": "4fc9622464831208b423b7f9aecd594978723aa3",
+  "attempts": [
+    {
+      "command": "npm test",
+      "outcome": "INTERRUPTED",
+      "exitCode": 143,
+      "context": "Ran concurrently with Docker builds and lint; widespread async timeouts/errors were observed. Terminated only this run. Resource contention is a possible cause, not a proven application diagnosis.",
+      "observedFailedSuiteHeaders": [
+        "src/features/recipe-editor/__tests__/RecipeWizardPage.test.tsx (24 tests | 2 failed) 35495ms",
+        "src/features/admin/__tests__/ReportsAndProposals.test.tsx (3 tests | 2 failed) 12939ms",
+        "src/features/admin/__tests__/ModerationQueueAndDetail.test.tsx (3 tests | 1 failed) 8581ms",
+        "src/features/admin/__tests__/AdminTaxonomyAndFeatured.test.tsx (2 tests | 1 failed) 7883ms",
+        "src/features/auth/__tests__/RegisterPage.test.tsx (11 tests | 3 failed) 34810ms",
+        "src/app/App.test.tsx (15 tests | 2 failed) 14375ms",
+        "src/features/search/pages/SearchResultsPage.test.tsx (12 tests | 1 failed) 23524ms",
+        "src/features/ai-planner/__tests__/SwapPopover.test.tsx (6 tests | 2 failed) 14775ms",
+        "src/features/admin/__tests__/AdminLayoutAndGuards.test.tsx (4 tests | 1 failed) 7247ms"
+      ],
+      "finalTotals": null,
+      "supersededBy": "Attempt 2: complete serial run, 142 files / 1087 tests passed; first observations retained, not reclassified as an application fix.",
+      "observedFailedCases": [
+        "the 060 recipe editor preview > keeps suggestions attached to the right row and marks a new proposal 5076ms",
+        "the 060 recipe editor preview > compares both drafts after a 409 and applies the user choice (keepLocal=false) 1672ms",
+        "ReportsQueuePage & ReportDetailPage (AD05 & AD06) > filters open reports by targetType chips, displays auto-quarantine badge, and renders empty state 2974ms",
+        "ReportsQueuePage & ReportDetailPage (AD05 & AD06) > triages IngredientProposalsPage (AD11): approve with aisle & allergens, merge into nearestMatch, and reject 5189ms",
+        "ModerationQueuePage (AD02) > renders ModerationDetailPage with diff pane, validates revision note length, and handles 409 conflict 5380ms",
+        "AdminTaxonomyPage (AD08) & AdminFeaturedPage (AD09) > switches 4 tabs, creates category, displays 422 TAXONOMY_IN_USE warning, and soft-deactivates 2908ms",
+        "RegisterPage (spec 010 T086) > creates the account and goes to the check-your-mail page with the server answer (US2-1) 5164ms",
+        "RegisterPage (spec 010 T086) > shows a character counter for the name (9/50) and the rules checklist as you type (US2-3) 2097ms",
+        "RegisterPage (spec 010 T086) > refuses a weak password and a mismatched confirmation before calling the server 5135ms",
+        "app shell > sends a guest from a member page to /login with the page as redirect (spec 010 T054) 2418ms",
+        "app shell > renders the account pages for a signed-in member 1051ms",
+        "SearchResultsPage (T025, US1) > displays loading skeleton while fetching initial results 5744ms",
+        "swap on the meal planner page (T086a, SC-010) > \"Đổi món\" of an AI dish opens the alternatives without a request, and choosing keeps the servings and the label 5693ms",
+        "swap on the meal planner page (T086a, SC-010) > \"Chọn món\" of an empty meal opens its alternatives too 2463ms",
+        "AdminLayout, header entry & RequireRole guards (spec 100) > redirects guests to /login and MEMBER users to /access-denied on /admin 2591ms"
+      ]
+    },
+    {
+      "command": "npm test -- --maxWorkers=1",
+      "outcome": "PASS",
+      "exitCode": 0,
+      "filesPassed": 142,
+      "filesTotal": 142,
+      "testsPassed": 1087,
+      "testsTotal": 1087,
+      "durationSeconds": 468.33,
+      "scope": "Full frontend suite; same application source/expectations as the interrupted attempt; no build/lint batch running concurrently.",
+      "editorFiles": 6,
+      "editorTests": 82
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "baseCommit": "6146583b0918fae218059b4788d0b0e94fee694d",
+  "branch": "feature/SCRUM-94-draft-recovery-t030",
+  "state": "uncommitted worktree; hashes identify the tested source",
+  "backendTree": "79f07c5fbcaff0251a77531a6b80386aa75371cf",
+  "filesSha256": {
+    "src/frontend/e2e/recipe-editor-recovery.spec.ts": "59586b22fc611d5e8cd2533dd3b3601deb445fd6743e0cec9cda94effce487e7",
+    "src/frontend/playwright.recipe-recovery.config.ts": "26e141ad678645579913337dc620bc89deaf17aa7766b1fc3f57c150020d5ae7",
+    "src/frontend/src/features/auth/components/UnsavedChangesDialog.tsx": "3f4a2296e7e762bb13632824dd5f9ba81f45d2785903524f448311fbe8b87bbd",
+    "src/frontend/src/features/recipe-editor/RecipeWizardPage.tsx": "d7cb36f15bb059b58abb250b381afd07c53541efcdd9044df651434d21db4a80",
+    "src/frontend/src/features/recipe-editor/__tests__/RecipeRecovery.test.tsx": "89f386d4f1b9f9479f39d7692b2b0d6d8f6a198bafea0a28ba7174231d502f6e",
+    "src/frontend/src/features/recipe-editor/__tests__/RecipeWizardPage.test.tsx": "4282b2b859638adb0bb141ee2dbe3100915b8c509fbf4148d514e2a113cbde3d",
+    "src/frontend/src/features/recipe-editor/__tests__/draftRecovery.test.ts": "1660edcf4c50a9126190cfbc6bd171801ff2bcae98376eb6a222f3de19d53c9b",
+    "src/frontend/src/features/recipe-editor/__tests__/useRecipeDraft.test.ts": "0a66906f40ad42f6103b673e051a1a475ee69f2239c2946f374d8ab24e36bcb9",
+    "src/frontend/src/features/recipe-editor/useRecipeDraft.ts": "77c9832479c270b17fe59f131591a92d69bc05efc41af17584d6b54522e6730a"
+  },
+  "dockerImages": {
+    "wikicook-s94-t030-app:6146583": "sha256:7a754cb791361d9698059263df9ee389d5e8ae53e667e2fe8cb77103576e138d",
+    "wikicook-s94-t030-web:worktree": "sha256:dbe8993127bd3cf2e9c02360ac360c7f4bf2d6cabff6e6dfcbf22772e93e1f8c"
+  }
+}

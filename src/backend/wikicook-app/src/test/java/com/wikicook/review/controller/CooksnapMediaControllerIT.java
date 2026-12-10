@@ -129,5 +129,34 @@ class CooksnapMediaControllerIT extends AbstractPostgresIT {
         mvc.perform(get("/api/v1/media/cooksnaps/{storageKey}", key))
                 .andExpect(status().isNotFound());
     }
-}
 
+    @Test
+    @DisplayName("Return 404 when the cooksnap is VISIBLE but its review is HIDDEN")
+    void testCooksnapUnderHiddenReviewReturns404() throws Exception {
+        String key = "cs_quarantine_" + UUID.randomUUID() + ".webp";
+        storageService.store(key, new byte[]{1, 2}, null);
+
+        Review review = Review.builder()
+                .recipeId(recipeId)
+                .userId(userId)
+                .rating((short) 5)
+                .comment("Đánh giá bị ẩn")
+                .status(ReviewStatus.HIDDEN)
+                .build();
+        reviewRepository.saveAndFlush(review);
+
+        Cooksnap cooksnap = Cooksnap.builder()
+                .recipeId(recipeId)
+                .review(review)
+                .userId(userId)
+                .storageKey(key)
+                .contentType("image/webp")
+                .sizeBytes(2)
+                .status(ReviewStatus.VISIBLE)
+                .build();
+        cooksnapRepository.saveAndFlush(cooksnap);
+
+        mvc.perform(get("/api/v1/media/cooksnaps/{storageKey}", key))
+                .andExpect(status().isNotFound());
+    }
+}

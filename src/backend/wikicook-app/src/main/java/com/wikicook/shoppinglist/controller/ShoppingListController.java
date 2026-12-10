@@ -2,8 +2,10 @@ package com.wikicook.shoppinglist.controller;
 
 import com.wikicook.common.security.CurrentUser;
 import com.wikicook.shoppinglist.dto.CreateCustomItemRequest;
+import com.wikicook.shoppinglist.dto.ImportMealPlanRequest;
 import com.wikicook.shoppinglist.dto.ImportRecipeRequest;
 import com.wikicook.shoppinglist.dto.ItemProvenanceDto;
+import com.wikicook.shoppinglist.dto.MealPlanImportPreviewDto;
 import com.wikicook.shoppinglist.dto.ShoppingListResponse;
 import com.wikicook.shoppinglist.dto.UpdateTitleRequest;
 import com.wikicook.shoppinglist.service.ShoppingListService;
@@ -16,10 +18,13 @@ import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -90,10 +95,26 @@ public class ShoppingListController {
         return ResponseEntity.noContent().build();
     }
 
+    /** What a meal-plan import of this week would add, for the review before confirming (Q10); 422 when empty. */
+    @GetMapping({"/import/meal-plan/preview", "/active/import/meal-plan/preview"})
+    public ResponseEntity<MealPlanImportPreviewDto> previewMealPlanImport(@RequestParam LocalDate weekStart) {
+        return ResponseEntity.ok(shoppingListService.previewMealPlan(currentUser.id(), weekStart));
+    }
+
+    @PostMapping({"/import/meal-plan", "/active/import/meal-plan"})
+    public ResponseEntity<ShoppingListResponse> importMealPlanIngredients(
+            @Valid @RequestBody ImportMealPlanRequest request,
+            @RequestHeader(name = "Idempotency-Key", required = false) UUID idempotencyKey) {
+        return ResponseEntity.ok(shoppingListService.importMealPlan(currentUser.id(), request, idempotencyKey));
+    }
+
+    /** The optional {@code Idempotency-Key} (a UUID) makes a repeated request a no-op that returns the same list. */
     @PostMapping({"/import/recipe", "/active/import/recipe"})
     public ResponseEntity<ShoppingListResponse> importRecipeIngredients(
-            @Valid @RequestBody ImportRecipeRequest request) {
-        ShoppingListResponse response = shoppingListService.importRecipeIngredients(currentUser.id(), request);
+            @Valid @RequestBody ImportRecipeRequest request,
+            @RequestHeader(name = "Idempotency-Key", required = false) UUID idempotencyKey) {
+        ShoppingListResponse response = shoppingListService.importRecipeIngredients(currentUser.id(), request,
+                idempotencyKey);
         return ResponseEntity.ok(response);
     }
 
