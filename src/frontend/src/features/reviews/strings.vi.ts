@@ -6,14 +6,6 @@
 import type { ReportReason, ReviewSortOption } from './types';
 
 export const strings = {
-  page: {
-    eyebrow: 'Đánh giá cho',
-    fallbackTitle: 'Công thức',
-    crumbsLabel: 'Vị trí',
-    explore: 'Khám phá',
-    startCooking: 'Bắt đầu nấu',
-  },
-
   section: {
     title: 'Đánh giá và Cooksnap',
     regionLabel: 'Đánh giá công thức',

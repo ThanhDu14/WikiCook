@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "baseCommit": "6146583b0918fae218059b4788d0b0e94fee694d",
+  "targetedVitest": {
+    "filesPassed": 13,
+    "testsPassed": 161,
+    "scope": "recipe-editor plus AuthProvider, AppLayout.auth and App tests",
+    "durationSeconds": 40.2
+  },
+  "lint": {
+    "errors": 0,
+    "preExistingWarnings": 4
+  },
+  "build": {
+    "mode": "production Docker frontend (tsc -b && vite build)",
+    "status": "passed"
+  },
+  "browser": {
+    "mode": "real nginx/Spring/PostgreSQL; synthetic accounts; built-in mock AI, no external provider",
+    "passed": 6,
+    "durationMs": 33252.146,
+    "cases": [
+      {
+        "project": "desktop",
+        "case": "real API: reopen from My Recipes and explicitly choose local after a remote edit",
+        "status": "passed",
+        "durationMs": 4849,
+        "actual": [
+          {
+            "mode": "real-api",
+            "keepLocal": true,
+            "beforeVersion": 2,
+            "afterVersion": 3,
+            "title": "Canh trên máy này",
+            "step": 5
+          }
+        ]
+      },
+      {
+        "project": "desktop",
+        "case": "real API: reopen from My Recipes and explicitly choose server after a remote edit",
+        "status": "passed",
+        "durationMs": 4787,
+        "actual": [
+          {
+            "mode": "real-api",
+            "keepLocal": false,
+            "beforeVersion": 2,
+            "afterVersion": 2,
+            "title": "Canh trên thiết bị khác",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "project": "desktop",
+        "case": "real API: revoke the session, fail save and refresh, sign back in and save without retyping",
+        "status": "passed",
+        "durationMs": 5911,
+        "actual": [
+          {
+            "mode": "real-api",
+            "revokedSession": true,
+            "saveStatus": 401,
+            "refreshStatus": 401,
+            "afterVersion": 2,
+            "dirty": false,
+            "title": "Canh giữ nguyên sau hết phiên"
+          }
+        ]
+      },
+      {
+        "project": "phone-360",
+        "case": "real API: reopen from My Recipes and explicitly choose local after a remote edit",
+        "status": "passed",
+        "durationMs": 4561,
+        "actual": [
+          {
+            "mode": "real-api",
+            "keepLocal": true,
+            "beforeVersion": 2,
+            "afterVersion": 3,
+            "title": "Canh trên máy này",
+            "step": 5
+          }
+        ]
+      },
+      {
+        "project": "phone-360",
+        "case": "real API: reopen from My Recipes and explicitly choose server after a remote edit",
+        "status": "passed",
+        "durationMs": 4463,
+        "actual": [
+          {
+            "mode": "real-api",
+            "keepLocal": false,
+            "beforeVersion": 2,
+            "afterVersion": 2,
+            "title": "Canh trên thiết bị khác",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "project": "phone-360",
+        "case": "real API: revoke the session, fail save and refresh, sign back in and save without retyping",
+        "status": "passed",
+        "durationMs": 5607,
+        "actual": [
+          {
+            "mode": "real-api",
+            "revokedSession": true,
+            "saveStatus": 401,
+            "refreshStatus": 401,
+            "afterVersion": 2,
+            "dirty": false,
+            "title": "Canh giữ nguyên sau hết phiên"
+          }
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "not a tagged/final RC",
+    "360px browser emulation, not physical mobile",
+    "revoked server session exercises 401/failed-refresh; no 15-minute JWT TTL wait",
+    "no backend unit/integration rerun or performance/coverage claim",
+    "assigned reviewer/merge pending"
+  ],
+  "cleanup": {
+    "project": "wikicook-s94-t030",
+    "containersRemoved": true,
+    "volumesRemoved": true,
+    "privateConfigurationRemoved": true
+  }
+}
