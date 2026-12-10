@@ -1,0 +1,13 @@
+{
+  "recipeId": 1,
+  "coverImageUrl": "/api/v1/media/6ae4f343-688e-4ec6-9d44-68154006672b.png",
+  "pngBytes": 176,
+  "moderatorRole": "MODERATOR",
+  "states": [
+    "PENDING",
+    "PUBLISHED"
+  ],
+  "queueImageDecoded": true,
+  "detailImageDecoded": true,
+  "publicReadStatus": "PUBLISHED"
+}
