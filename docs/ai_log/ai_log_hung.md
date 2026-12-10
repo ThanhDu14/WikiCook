@@ -101,6 +101,9 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-082](#ai-082) | Codex desktop trong workspace Linux; model và phiên bản app phiên này chưa xác nhận | 09/12/2026: ngày thao tác; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-082; không có chat export bàn giao | Hưng yêu cầu triển khai T021 từ main và cập nhật Spec Kit/AI log; Codex viết code/test, chưa có xác nhận Hưng tự sửa hoặc chạy lại | Chờ Hưng bổ sung model, app version, giờ hoặc phạm vi tự kiểm chứng nếu có |
 | [AI-083](#ai-083) | Codex desktop, workspace Linux; model và phiên bản app phiên này chưa xác nhận | 09/12/2026: ngày thao tác; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-083; không có chat export bàn giao | Hưng xác nhận C1/C2 ngày 09/12: đúng vai trò; Codex sửa/chạy, Hưng giao việc/đọc kết quả, chưa tự chạy lại; C3 chỉ nêu công việc có bằng chứng | Hưng chốt C4 ngày 09/12: lưu đúng bản 5 câu; chưa gửi Hiển hoặc commit/push; không thêm trải nghiệm cá nhân |
 | [AI-084](#ai-084) | Codex desktop, Linux; model và phiên bản app phiên này chưa xác nhận | 09/12/2026: ngày đồng bộ; giờ truy cập AI chưa xác nhận | Yêu cầu cập nhật bốn nhánh theo tin nhóm, ghi tại AI-084 | Hưng chuyển yêu cầu đồng bộ; Codex xử lý merge, bảo toàn log/bằng chứng và kiểm tra | Chưa có xác nhận Hưng tự sửa hoặc chạy lại; không tự điền model/giờ |
+| [AI-085](#ai-085) | Codex desktop, Linux; model và phiên bản app phiên này chưa xác nhận | 09/12/2026: ngày triển khai/ghi log; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-085; không có chat export bàn giao | Hưng giao triển khai T030 trên nhánh riêng; Codex sửa code, test, chạy công cụ và ghi bằng chứng | Chưa có xác nhận Hưng tự sửa/chạy lại; không áp xác nhận phiên cũ |
+| [AI-086](#ai-086) | Codex desktop, Linux; model và phiên bản app phiên này chưa xác nhận | 09/12/2026: ngày rà soát/ghi log; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-086; nhật ký tự khai, không chat export | Hưng giao rà soát SCRUM-92; Codex đọc nguồn, so sánh và sửa tài liệu | Chưa có xác nhận Hưng tự sửa/chạy lại; giữ nguyên lịch sử và Jira |
+| [AI-087](#ai-087) | Codex desktop, Linux; model và phiên bản ứng dụng phiên này chưa xác nhận | 10/12/2026: ngày công việc/bổ sung; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-087; nhật ký tự khai, không chat export | Hưng yêu cầu đồng bộ #146/#165/#167 và sửa review #167; Codex đọc nguồn, xử lý merge và kiểm tra tài liệu | Chưa có xác nhận Hưng tự sửa/chạy lại; không áp xác nhận phiên cũ |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -194,6 +197,9 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-082](#ai-082) | SCRUM-94/T021: shared draft document operations, round-trip tests và preview order | 09/12/2026: ngày thao tác; giờ truy cập AI chưa xác nhận | Yêu cầu hiện tại; nhánh test/SCRUM-94-draft-document, Spec Kit và test source |
 | [AI-083](#ai-083) | SCRUM-112: cập nhật bản nháp đóng góp cá nhân theo bằng chứng 09/12 và các mục cần Hưng xác nhận | 09/12/2026: ngày thao tác; giờ truy cập AI chưa xác nhận | Yêu cầu hiện tại; Jira SCRUM-112, PR #142/#146/#163–166 và artifact nguồn |
 | [AI-084](#ai-084) | Đồng bộ main vào #146/#164/#165/#167 và hợp nhất AI log 079–083 | 09/12/2026: ngày thao tác; giờ truy cập AI chưa xác nhận | Yêu cầu hiện tại; main 6146583 và các merge commit trên bốn nhánh |
+| [AI-085](#ai-085) | SCRUM-94/T030: đối chiếu nháp khi mở lại và giữ dữ liệu qua luồng hết phiên/đăng nhập | 09/12/2026: ngày công việc và ghi nhận; giờ truy cập AI chưa xác nhận | Yêu cầu hiện tại; nhánh feature/SCRUM-94-draft-recovery-t030 và báo cáo T030 |
+| [AI-086](#ai-086) | SCRUM-92: reconciliation và bảng bằng chứng ngày 09/12 | 09/12/2026; giờ truy cập chưa xác nhận | Nhánh docs/SCRUM-92-reconciliation-2026-12-09; chưa commit/push/review |
+| [AI-087](#ai-087) | Đồng bộ main cho #146/#165/#167 và sửa #167 theo review của Duy | 10/12/2026; giờ truy cập AI chưa xác nhận | Main ea2470a; GitHub review và bản sửa trên ba nhánh; không chạy runtime mới |
 
 ---
 
@@ -3957,6 +3963,86 @@ Hưng yêu cầu nguyên văn: “Bạn hãy commit và push các thay đổi SC
 - Giữ nguyên các mục 001–078 và phần tổng hợp/xác nhận lịch sử. Bản log dùng cùng nội dung trên bốn nhánh để hạn chế conflict lặp khi các PR được merge lần lượt. Kết quả kiểm tra tích hợp mới (nếu chạy) được ghi riêng theo phạm vi và không thay dữ liệu cũ.
 - Không merge bốn PR vào main trong lượt này, không sửa Jira hoặc gửi nội dung đóng góp cho Hiển. Reviewer cũ được giữ; yêu cầu push không phải approval.
 - Kiểm tra trước commit: mục/anchor và hai bảng A/B đủ 001–084, không trùng hoặc thiếu số; các mục mới đủ bảy trường. Nội dung 001–078 và phần C/D không đổi; 079–083 giữ nguyên nội dung nguồn ngoài hai link báo cáo được ghim SHA. Không đổi file bằng chứng kiểm thử nào. Diff của từng nhánh so với main không có lỗi whitespace; frontend application source và backend tree khớp main. Các file riêng của #146/#164/#165/#167 lần lượt 53/28/2/1 file (ngoài AI log) giữ nguyên blob trước merge. Không chạy lại runtime test/build vì phần xử lý conflict chỉ sửa Markdown; đây không phải kết quả retest trên main 6146583.
+
+<a id="ai-085"></a>
+
+## Mục 85 — SCRUM-94/T030: khôi phục nháp và kiểm thử hết phiên (09/12/2026)
+
+Nhánh tạo riêng từ main `6146583`, không lấy code của #146/#164/#165/#167 chưa merge. Bản log kế thừa đúng các mục 001–084 đã hợp nhất ở `d1d4a8d` (#167) để không làm mất các ID dành trước hoặc tạo lại khoảng trống; việc đưa log sang không phải merge các tính năng/bằng chứng của những PR đó. Các mô tả trạng thái trong 079–084 giữ nguyên mốc lịch sử.
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex desktop và CLI trên Linux; model và phiên bản ứng dụng của phiên mới chưa được Hưng xác nhận. Node 22 và công cụ Vitest/Playwright/Docker phục vụ thực thi, không suy ra model từ công cụ chạy test. |
+| 2. Thời gian truy cập (ngày và giờ) | Ngày công việc/bổ sung 09/12/2026, UTC+7; giờ truy cập AI chưa xác nhận. Không lấy timestamp test/build/ảnh làm giờ truy cập AI. |
+| 3. Prompt đã sử dụng | Nguyên văn: “Bạn hãy bắt đầu SCRUM-94/T030 trên nhánh riêng từ main nhé, hoàn thiện khôi phục nháp và kiểm thử hết phiên như đề xuất, cập nhật Spec Kit cùng AI log giúp tôi.” |
+| 4. Mục đích sử dụng | Hoàn thiện phần T030 có thể làm độc lập: giữ nháp khi mở lại/đối chiếu lỗi, chọn local/server trước khi ghi, kiểm thử 401 + refresh thất bại và đăng nhập trở lại. Giữ lịch sử và tách thực thi khỏi assigned review/RC. |
+| 5. Nội dung do AI tạo/sửa | Codex tạo worktree scrum-94-t030/nhánh feature/SCRUM-94-draft-recovery-t030 từ main 6146583; đọc spec/plan/tasks và auth/editor hiện có, cập nhật plan trước code. Viết 16 ca hook mới và 4 ca HTTP/component, thêm guard/đối chiếu/khôi phục/retry ở useRecipeDraft và dialog ở RecipeWizardPage, cập nhật các test cũ vốn tự đồng bộ khi mở lại. Browser thật phát hiện UnsavedChangesDialog bị che dưới hộp hết phiên; sửa thứ tự lớp 70/60. Thêm config và ba journey real API trên desktop/360 px, báo cáo/ảnh/JSON đã lọc; đồng bộ 060 plan/tasks và mirror src/specs. Backend và shared API/token client không đổi. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng giao phạm vi và yêu cầu nhánh riêng, cập nhật Spec Kit/AI log. Các thao tác sửa file, chạy test/build/browser, xem ảnh và tổng hợp kết quả ở phiên này do Codex thực hiện. Chưa có xác nhận Hưng tự sửa/chạy lại hay kiểm chứng độc lập; không mở rộng xác nhận C1–C4 của đoạn đóng góp cá nhân hoặc model các phiên cũ sang phiên mới. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn Hưng đã khai: không thêm ảnh/hội thoại AI; dùng AI log làm bản kê khai. Prompt hiện tại ghi nguyên văn. Báo cáo, ảnh UI tổng hợp, JSON actual và source/image hash là tài liệu bổ trợ đầu ra/test, không phải ảnh hội thoại AI hoặc chat export. |
+
+### Đầu ra, kết quả và giới hạn
+
+- [Báo cáo T030](../test/scrum-94-t030-2026-12-09.md): final targeted Vitest 13 files / 161 tests pass (editor 122, gồm 20 ca mới); 6/6 browser API thật qua production nginx/Spring/PostgreSQL trên desktop và 360 px pass (33.3 s). Frontend TypeScript/Vite production Docker build pass; lint 0 lỗi / 4 cảnh báo có sẵn. Backend image build dùng skipTests, không gọi là backend unit/integration pass.
+- TDD: 15 ca hook ban đầu đỏ khi chưa có recovery guard/interface; một regression đỏ thêm cho việc gõ tiếp làm mất nút thử đối chiếu. Ba ca hook và bốn ca UI cũ được cập nhật theo lựa chọn khôi phục tường minh, không bỏ các assertion về dữ liệu/409. Build đầu bắt lỗi type của option exact trong RTL rồi sửa. Hai ca browser đầu dừng vì so chuỗi timestamp khác precision Java/PostgreSQL; sửa harness dùng GET authoritative. Journey hết phiên lúc đó bị ngắt để xử lý lớp dialog che cảnh báo; giữ tóm tắt lượt đầu, không tính là pass hay bịa Jira Bug. Lượt cuối đầy đủ 6/6 pass.
+- Hết phiên được kích hoạt bằng revoke session trên backend qua cookie logout, không đổi JS auth state; save và refresh đều trả 401 thật. Sau login cùng tài khoản, bản máy được chọn rồi lưu không cần nhập lại. Đây là kiểm tra đường 401/refresh thất bại, không phải đo hết TTL bằng thời gian thực; dùng luồng login/redirect có sẵn của 010, không phải form mật khẩu inline mới.
+- Giữ chính sách cũ lưu clean checkpoint theo tài khoản sau đồng bộ và xóa dữ liệu riêng khi logout/đổi tài khoản/trạng thái kết thúc. Không khai là đã xóa toàn bộ local copy sau mỗi lần sync: câu gốc T030 về removal được nêu rõ cần Duy review/clarify. T030 còn mở cho assigned acceptance/merge; toàn bộ SCRUM-94, T042/final RC và thiết bị thật không tự hoàn tất.
+- Bằng chứng source gồm baseline main + hash file của working tree và Docker image ID; không gắn SHA main cho code frontend chưa commit. Không sửa kết quả/bằng chứng cũ hoặc nhận lượt này là kết quả mới cho #146/#164; không gọi provider thật, gửi Hiển, sửa Jira, commit/push hoặc tạo PR trong phạm vi triển khai này. Kết quả cleanup stack/config riêng được ghi sau kiểm tra; dữ liệu dùng chung không thuộc lượt chạy.
+
+### Bàn giao Git theo yêu cầu tiếp theo — 09/12/2026
+
+Hưng yêu cầu nguyên văn: “Bạn hãy commit và push các thay đổi SCRUM-94/T030 lên nhánh hiện tại, tạo PR vào main và gán Duy làm reviewer giúp tôi nhé., PR119 có cần merge vào main không”. Phần chưa commit/push ở trên mô tả giai đoạn triển khai trước yêu cầu này. Yêu cầu mới cho phép commit/push nhánh `feature/SCRUM-94-draft-recovery-t030`, tạo PR vào main và yêu cầu `DucDuyNguyen15-IT` review; kết quả Git/GitHub được đọc lại sau thao tác. Không suy Hưng tự chạy lại test, assigned approval, hoàn tất T030/Jira hoặc RC từ việc xuất bản. Code/test source hash, mirror, log/ảnh/bằng chứng và whitespace được kiểm tra lại; không chạy thêm runtime chỉ vì sửa ghi chú bàn giao.
+
+Câu hỏi #119 được đối chiếu chỉ đọc với GitHub/main: nhánh vẫn Draft/conflict và chưa approve; main có GET detail nhưng route `/recipes/:id` vẫn là `RecipeReviewsPage`, chưa có full Recipe Detail và 040 vẫn có seed adapter. Trang chi tiết và luồng nhập 060/030 → 040 cần được tích hợp theo SCRUM-101; không đồng nghĩa phải merge nguyên cả S3/homepage/redesign của #119. Đối chiếu cả các góp ý hiện có và code import/source link, không tự merge/sửa #119 hoặc nhắn người khác khi chỉ được hỏi đánh giá nhu cầu. Phạm vi này là phân tích yêu cầu tích hợp, không phải approval của #119 hay một lượt security/runtime review đầy đủ.
+
+<a id="ai-086"></a>
+
+## Mục 86 — SCRUM-92: rà soát reconciliation và bảng bằng chứng (09/12/2026)
+
+Nhánh riêng `docs/SCRUM-92-reconciliation-2026-12-09` từ main `6146583`. Chỉ kế thừa lịch sử AI-001–085 từ `cd3d225` (#168) để giữ ID liên tục; không nhập code hay coi #146/#164/#165/#167/#168 là đã merge. Mọi mô tả trước đây giữ mốc lịch sử của chính nó.
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex desktop trên Linux, Git/GitHub CLI và Atlassian MCP phục vụ đọc nguồn; model và phiên bản ứng dụng phiên mới chưa được Hưng xác nhận. Không áp khai báo model AI-039–078 cho phiên này. |
+| 2. Thời gian truy cập (ngày và giờ) | Ngày công việc/bổ sung 09/12/2026, UTC+7; giờ truy cập AI chưa xác nhận. Không suy giờ truy cập từ timestamp Git/Jira. |
+| 3. Prompt đã sử dụng | Nguyên văn: “Bạn hãy bắt đầu SCRUM-92 theo đề xuất nhé, tạo nhánh riêng từ main, rà soát reconciliation và cập nhật bảng bằng chứng, giữ nguyên lịch sử và chưa tự đóng subtask của các thành viên khác nhé.” |
+| 4. Mục đích sử dụng | Cập nhật bằng chứng đối soát sau các merge, chỉ rõ owner/reviewer và phần còn thiếu; bảo toàn các snapshot cũ và trạng thái từng thành viên. |
+| 5. Nội dung do AI tạo/sửa | Codex tạo worktree/nhánh từ main; đọc Jira và GitHub, kiểm kê 12 spec/106 file, 6 artifact chung; so SHA-256/nội dung/xuống dòng và task ID/checkbox. Đọc code liên quan rồi viết báo cáo ngày 09/12, ba JSON bằng chứng và §3.6/revision 0.9-draft trong Sprint Report. Không sửa spec/mirror hoặc checkbox của chủ sở hữu khác. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng giao phạm vi, yêu cầu nhánh riêng và bảo toàn lịch sử/trạng thái subtask. Codex thực hiện đọc công cụ, chỉnh file và kiểm tra tài liệu. Chưa có xác nhận Hưng tự sửa/chạy lại/kiểm chứng độc lập; không nhận kết quả test cũ hay thao tác AI là Hưng tự làm. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn đã khai của Hưng: không đính kèm ảnh/hội thoại AI, dùng AI log làm bản kê khai. Prompt hiện tại ghi nguyên văn. Báo cáo/JSON/PR/SHA là nguồn bổ trợ cho đầu ra, không phải chat export hoặc screenshot hội thoại. |
+
+### Kết quả và giới hạn
+
+- [Báo cáo đối soát](../management/reports/sprint-05/scrum-92-reconciliation-2026-12-09.md): cả 106 artifact đều có mirror; 16 khác biệt nội dung ở 030/031. 6 artifact chung bằng nhau. Mỗi feature không trùng task ID; checkbox đếm theo toàn feature, không coi là điểm số hay RC acceptance.
+- Jira đọc thấy SCRUM-92 In Progress, SCRUM-127 Done, bốn subtask còn lại To Do; sáu task hồi tố Done. Giữ nguyên mọi trạng thái/assignee/hạn, không đóng thay ai, không tạo lại ticket lịch sử. Metadata status/dependency có chỗ cũ; nêu hành động cho owner, không tự sửa nội dung chuyên môn hoặc đánh dấu hoàn tất.
+- Tách PR đã merge, approved tại commit nào, reviewer thực tế và reviewer được phân công. #154 còn review yêu cầu thay đổi sau merge nhưng T039 đã được #156 xử lý; không giữ nó như blocker mới. #159 có head mới cần một lượt review riêng; không suy lỗi cũ còn trên head mới. Các PR đang mở giữ vai trò bằng chứng nhánh.
+- Kiểm tra tài liệu đã pass: JSON, hash/count của 106 file, 16 khác biệt nội dung, 6 artifact chung, liên kết mới, bảo toàn báo cáo cũ và AI-001–085, thứ tự/đủ 7 trường AI-086, whitespace. Các báo cáo chưa merge được giữ ở nhánh gốc; có thể theo liên kết từ [bản log cd3d225](https://github.com/ThanhDu14/WikiCook/blob/cd3d22572d2136466265b0c838105c181989ddb9/docs/ai_log/ai_log_hung.md), không chép report/code sang nhánh này. Không chạy test/build/browser/provider, không gán kết quả lịch sử thành runtime mới, không ghi RC hay họp 11/12 hoàn tất. Không gửi tin nhắn, sửa Jira, commit/push hoặc tạo PR ở lượt triển khai này.
+
+### Bàn giao Git theo yêu cầu tiếp theo — 09/12/2026
+
+Hưng yêu cầu nguyên văn: “Bạn hãy commit và push các thay đổi SCRUM-92 lên nhánh hiện tại, tạo PR vào main và gán Duy làm reviewer giúp tôi nhé.” Các câu chưa commit/push ở trên và chỉ mục B mô tả giai đoạn triển khai trước yêu cầu này. Yêu cầu mới cho phép commit/push nhánh `docs/SCRUM-92-reconciliation-2026-12-09`, mở PR vào main và yêu cầu `DucDuyNguyen15-IT` review. Codex kiểm tra lại baseline, JSON/hash/count, bảo toàn lịch sử, liên kết và whitespace trước khi xuất bản; kết quả Git/GitHub được đọc lại sau thao tác. Không suy approval, hoàn tất SCRUM-92 hay phần Hưng tự chạy kiểm chứng từ việc tạo PR. Jira, deadline, checkbox và trạng thái subtask của các thành viên giữ nguyên; không tự merge PR.
+
+<a id="ai-087"></a>
+
+## Mục 87 — Đồng bộ #146/#165/#167 và sửa góp ý SCRUM-112 (10/12/2026)
+
+Một lượt công việc chung, được ghi đồng nhất trên ba nhánh; không đếm thành ba phiên AI. Baseline đồng bộ là main `ea2470ad0938f645ba73010db47c5ba0c1a6edeb`, sau khi #164/#168/#169 đã merge. Các mô tả chưa merge/chưa approve trong AI-001–086 giữ nguyên mốc lịch sử của chúng.
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex desktop trên Linux; dùng Git, GitHub CLI và Python để đối chiếu/sửa tài liệu. Model cụ thể và phiên bản ứng dụng của lượt này chưa được Hưng xác nhận; không lấy model phiên cũ áp sang. |
+| 2. Thời gian truy cập (ngày và giờ) | Ngày công việc và bổ sung 10/12/2026 (UTC+7); giờ truy cập AI chưa xác nhận. Không suy giờ từ commit/review/merge hoặc dùng timestamp công cụ thay giờ Hưng nhớ. |
+| 3. Prompt đã sử dụng | Nguyên văn: “Bạn hãy đồng bộ main, xử lý conflict #146, #165 và #167, sửa #167 theo góp ý của Duy, giữ nguyên lịch sử AI log, rồi commit và push, nhờ Dự review #146, Chung review #165 và Duy review lại #167 nhé.” |
+| 4. Mục đích sử dụng | Khôi phục khả năng merge của ba PR, bảo toàn lịch sử/bằng chứng và sửa trạng thái hỗ trợ phần đóng góp cá nhân SCRUM-112 theo review; bàn giao lại đúng reviewer. |
+| 5. Nội dung do AI tạo/sửa | Codex đối chiếu GitHub và main, merge main vào ba nhánh bằng merge commit, giữ AI-001–086 nguyên văn và thêm mục chung AI-087. Sửa bảng bằng chứng #167: #166 do Dự merge tại 0903af6; #164 đã merge tại b62815b; #163 đã được approve/merge tại 74d2cbd; #143/#159 vẫn Changes requested. Ghi rõ các reviewed head là snapshot, sửa bảng Revision History, giữ nguyên năm câu C4 và toàn bộ phần lịch sử 05–07/12. Cập nhật mô tả PR theo phạm vi cuối và yêu cầu đúng người review sau push. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng nêu yêu cầu và chỉ định Dự/Chung/Duy làm reviewer tương ứng. Chưa có xác nhận Hưng tự sửa file, chạy lại lệnh hoặc kiểm chứng độc lập trong lượt này. Đọc nguồn, xử lý conflict, kiểm tra và thao tác Git/GitHub do Codex thực hiện. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn đã có của Hưng: dùng AI log làm bản kê khai, không đính kèm ảnh/hội thoại AI. Prompt hiện tại được ghi nguyên văn; PR/commit và tài liệu nguồn là minh chứng bổ trợ, không phải chat export hoặc chứng nhận phần Hưng tự chạy kiểm thử. |
+
+### Kiểm tra và giới hạn của lượt đồng bộ
+
+- Trước merge đã đối chiếu từng mục cũ của cả ba nhánh với main: nội dung cũ có nguyên văn trên main; không bỏ phiên để giải quyết conflict. AI-001–086, các dòng chỉ mục cũ và phần C/D được bảo toàn; mục/anchor và chỉ mục A/B sau bổ sung đủ 001–087, không trùng ID. Cùng một AI-087 được dùng cho ba nhánh để tránh tạo bản sao khác nhau khi merge về main.
+- Các file riêng của #146 (53 file ngoài AI log, gồm bằng chứng 07/12 và ca 04 ngày 09/12) và #165 (2 file ngoài AI log) giữ nguyên blob trước đồng bộ. Chỉ #167 có sửa nội dung quản lý theo review. Năm câu đã xác nhận, C1–C4 và phần lịch sử 05–07/12 của #167 không đổi. Không chỉnh các log cũ để biến chúng thành kết quả trên baseline mới.
+- Kiểm tra phù hợp là đối chiếu hash/blob, JSON, link mới, bảng/metadata, tính liền mạch AI log, phạm vi diff và whitespace. Không chạy lại unit/integration/browser/Compose/provider, không gán kết quả lịch sử thành retest trên main mới, không ghi Hưng tự chạy, không xác nhận RC hoặc cuộc họp 11/12 đã hoàn tất.
+- Yêu cầu hiện tại cho phép commit/push và gửi yêu cầu GitHub review: #146 → ThanhDu14, #165 → itzchugnn, #167 → DucDuyNguyen15-IT. Đọc lại head/review request sau thao tác để xác nhận bàn giao; không suy approval hoặc hoàn thành Jira từ việc push. Không force-push, không merge ba PR, không sửa Jira, không gửi phần đóng góp riêng cho Hiển.
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 

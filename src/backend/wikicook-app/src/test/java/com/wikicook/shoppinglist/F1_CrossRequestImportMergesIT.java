@@ -91,12 +91,36 @@ class F1_CrossRequestImportMergesIT {
             ON CONFLICT (id) DO NOTHING
         """);
 
+        // a published recipe needs a cuisine (seeded by migration) and a category (not seeded)
         jdbcTemplate.update("""
-            INSERT INTO recipes (id, title, status) OVERRIDING SYSTEM VALUE
+            INSERT INTO categories (name, slug) VALUES ('Món mặn F1', 'f1-mon-man')
+            ON CONFLICT (slug) DO NOTHING
+        """);
+        jdbcTemplate.update("""
+            INSERT INTO recipes (id, title, status, servings, cuisine_id, category_id, difficulty,
+                                 cook_time_minutes, published_at) OVERRIDING SYSTEM VALUE
+            SELECT v.id, v.title, 'PUBLISHED', v.servings,
+                   (SELECT MIN(id) FROM cuisines), (SELECT MIN(id) FROM categories), 'EASY', 30, now()
+              FROM (VALUES (1, 'Bò kho', 2), (2, 'Bò xào cần tây', 4)) AS v(id, title, servings)
+            ON CONFLICT (id) DO UPDATE SET title = EXCLUDED.title, servings = EXCLUDED.servings,
+                status = EXCLUDED.status, cuisine_id = EXCLUDED.cuisine_id, category_id = EXCLUDED.category_id,
+                difficulty = EXCLUDED.difficulty, cook_time_minutes = EXCLUDED.cook_time_minutes,
+                published_at = EXCLUDED.published_at
+        """);
+        // someone's private draft: importing it must read as not found (060 FR-002)
+        jdbcTemplate.update("""
+            INSERT INTO recipes (id, title, status, servings) OVERRIDING SYSTEM VALUE
+            VALUES (3, 'Món nháp riêng tư', 'DRAFT', 2)
+            ON CONFLICT (id) DO UPDATE SET title = EXCLUDED.title, status = 'DRAFT', published_at = NULL
+        """);
+        // the recipes are read from the database by 060's JdbcRecipeImportAdapter
+        jdbcTemplate.update("DELETE FROM recipe_ingredients WHERE recipe_id IN (1, 2, 3)");
+        jdbcTemplate.update("""
+            INSERT INTO recipe_ingredients (recipe_id, ingredient_id, unit_id, quantity, position)
             VALUES
-                (1, 'Bò kho', 'DRAFT'),
-                (2, 'Bò xào cần tây', 'DRAFT')
-            ON CONFLICT (id) DO NOTHING
+                (1, 1, 1, 300, 1), (1, 2, 6, 2, 2), (1, 3, 7, 3, 3),
+                (2, 1, 1, 400, 1), (2, 4, 1, 200, 2), (2, 5, 6, 1, 3),
+                (3, 1, 1, 500, 1)
         """);
     }
 
@@ -151,5 +175,27 @@ class F1_CrossRequestImportMergesIT {
         JsonNode beef = beefItems.get(0);
         assertThat(beef.path("displayQuantity").asDouble()).as("600g + 400g should aggregate to 1 kg").isEqualTo(1.0);
         assertThat(beef.path("displayUnit").asText()).as("displayUnit must not be null or empty").isEqualTo("kg");
+    }
+
+    @Test
+    @DisplayName("Importing someone's DRAFT recipe is 404 and adds nothing to the list (060 FR-002)")
+    void importingUnpublishedRecipeIsNotFound() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.set(HeaderCurrentUser.HEADER, String.valueOf(testUserId));
+        headers.setContentType(MediaType.APPLICATION_JSON);
+
+        ResponseEntity<String> resp = http.exchange(
+                "/api/v1/shopping-lists/import/recipe",
+                HttpMethod.POST,
+                new HttpEntity<>("{\"recipeId\": 3, \"targetServings\": 2}", headers),
+                String.class
+        );
+
+        assertThat(resp.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
+        assertThat(resp.getBody()).doesNotContain("Món nháp riêng tư");
+        Integer items = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM shopping_list_items i JOIN shopping_lists l ON l.id = i.list_id"
+                        + " WHERE l.user_id = ?", Integer.class, testUserId);
+        assertThat(items).isZero();
     }
 }
