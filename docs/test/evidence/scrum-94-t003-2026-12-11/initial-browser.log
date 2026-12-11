@@ -1,0 +1,54 @@
+[WebServer] (node:1088067) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:1088112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:1088214) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 5:38:30 PM [vite] http proxy error: /actuator/health
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:9
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 5:38:30 PM [vite] http proxy error: /actuator/health
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:9
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 5:38:36 PM [vite] http proxy error: /actuator/health
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:9
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 5:38:36 PM [vite] http proxy error: /actuator/health
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:9
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓  1 [mock-api-chromium] › e2e/mock-recipe-detail.spec.ts:16:1 › Vite mock serves the public detail and the actual guest/404 pages (28.4s)
+  ✘  2 [mock-api-chromium] › e2e/mock-recipe-detail.spec.ts:43:1 › Vite mock keeps a saved/PENDING draft private across guest and member switches (334ms)
+
+
+  1) [mock-api-chromium] › e2e/mock-recipe-detail.spec.ts:43:1 › Vite mock keeps a saved/PENDING draft private across guest and member switches 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 422
+
+      65 |   const { coverImageUrl } = await cover.json();
+      66 |   const latest = await (await request.get(path + '/draft')).json();
+    > 67 |   expect((await request.post(path + '/submit', { data: { version: latest.version } })).status()).toBe(200);
+         |                                                                                                  ^
+      68 |   expect(await (await request.get(path)).json()).toMatchObject({ status: 'PENDING', isOwner: true });
+      69 |
+      70 |   await request.post('/api/v1/auth/logout');
+        at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t003/src/frontend/e2e/mock-recipe-detail.spec.ts:67:98
+
+    Error Context: test-results/mock-recipe-detail-Vite-mo-1c3dc-s-guest-and-member-switches-mock-api-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/mock-recipe-detail-Vite-mo-1c3dc-s-guest-and-member-switches-mock-api-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/mock-recipe-detail-Vite-mo-1c3dc-s-guest-and-member-switches-mock-api-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [mock-api-chromium] › e2e/mock-recipe-detail.spec.ts:43:1 › Vite mock keeps a saved/PENDING draft private across guest and member switches 
+  1 passed (38.5s)
