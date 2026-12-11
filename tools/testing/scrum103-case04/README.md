@@ -1,4 +1,5 @@
 # SCRUM-103 case 04 — disposable real API, mock provider, fixed clock
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Thành Dự (ThanhDu14), 11/12 correction pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
 
 Execution report: [09/12/2026](../../../docs/test/scrum-103-case04-2026-12-09.md).
 The baseline application is main `4fc9622464831208b423b7f9aecd594978723aa3`.
@@ -17,6 +18,7 @@ The template uses loopback ports 13004 / 18004 / 18024 and private internal DB.
 It contains placeholders, not the credentials used for the recorded run.
 
 ## Reproduce
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Thành Dự (ThanhDu14), 11/12 correction pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
 
 Run from the repository root. If the cached images are unavailable, build from a
 clean checkout of the baseline SHA; the revision label alone is not proof of contents:
@@ -52,7 +54,7 @@ for key in ['S103_DATABASE_PASSWORD', 'S103_JWT_SECRET', 'S103_EMAIL_HASH_KEY']:
     text = text.replace('${' + key + ':?set a disposable test value}', secrets.token_hex(32))
 text = text.replace('${S103_CLOCK_JAR:?set absolute path to compiled test-only jar}', str(runtime / 'clock.jar'))
 resolved = runtime / 'compose.json'
-with resolved.open('w', opener=lambda path, flags: os.open(path, flags, 0o600)) as handle:
+with open(resolved, 'w', opener=lambda path, flags: os.open(path, flags, 0o600)) as handle:
     json.dump(json.loads(text), handle, indent=2)
 PY
 docker compose -f "$S103_CASE04_RUNTIME/compose.json" up -d --wait --wait-timeout 180
@@ -95,6 +97,7 @@ called, not that a provider was contacted. This is sufficient for case 04 tempor
 eligibility; it does not validate live quality, AI-mode success or cases 02/14.
 
 ## Cleanup
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Thành Dự (ThanhDu14), 11/12 correction pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
 
 After copying only sanitized JSON/logs/PNGs into a **new** evidence directory:
 

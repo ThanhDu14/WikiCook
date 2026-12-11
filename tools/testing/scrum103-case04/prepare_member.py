@@ -61,6 +61,6 @@ result = subprocess.run(command, input=fixture.read_text(), text=True, capture_o
 if result.returncode:
     raise SystemExit('Fixture refused/failed; inspect private fixture.log')
 credentials = runtime / 'credentials.json'
-with credentials.open('w', opener=lambda path, flags: os.open(path, flags, 0o600)) as handle:
+with open(credentials, 'w', opener=lambda path, flags: os.open(path, flags, 0o600)) as handle:
     json.dump({'email': email, 'password': password, 'userId': user_id}, handle)
 print('Synthetic verified Member and approved base fixture prepared; credentials stay private.')

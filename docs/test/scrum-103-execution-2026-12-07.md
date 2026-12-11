@@ -1,10 +1,16 @@
 # SCRUM-103 — early execution, 07/12/2026
-
 *Performed by: Lê Quốc Hưng (LqHung06), with Codex browser/API assistance | Reviewed by: Nguyễn Thành Dự (ThanhDu14), execution evidence pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+**Editorial note — 11/12/2026:** Section attribution was added to this historical
+ledger; all execution prose, tables, dates, results and artifact links below remain
+unchanged from the [pre-correction snapshot](https://github.com/ThanhDu14/WikiCook/blob/b21acc7ebf95fc5b9b5756961facca32a575b2fe/docs/test/scrum-103-execution-2026-12-07.md).
+Pending statements describe the 07/12 snapshot. Dự approved `b21acc7` on 11/12;
+the present attribution/helper/report correction awaits his re-review.
 
 **11 Pass, 3 Blocked, no confirmed application Fail.** These are early executions of the reviewed manual scenarios using Chromium automation and real frontend/API/database. They are not a human-only manual session, live AI accuracy evaluation, production frontend privacy check or final RC sign-off. Dự approved the case suite in [PR #127](https://github.com/ThanhDu14/WikiCook/pull/127) on 06/12 before these runs; it merged on 07/12.
 
 ## Build and controlled setup
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex browser/API assistance | Reviewed by: Nguyễn Thành Dự (ThanhDu14), this correction pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
 
 - Backend and frontend application source: main `209e376ba1ca951f9878c3f6ff36f99a9e1bec01`, including #123/#127/#128/#145. No application code was changed for these executions. See [environment manifest](evidence/scrum-103-2026-12-07/environment.json) for the built backend image digest.
 - Desktop Chromium, Vietnamese locale, `Asia/Ho_Chi_Minh`, 1440 × 1000; Vite serves the matching frontend. API 18080, Vite 15175, Mailpit 18025 and stub 19090 bind to loopback. Separate Compose project `wikicook-s103-07` has private PostgreSQL/pgvector and media volumes.
@@ -13,6 +19,7 @@
 - See [repeatable helpers](../../tools/testing/README-scrum103.md). The browser helper and corrected stub were exercised. After retaining the case evidence, the packaged stack helper was also reproduced from fresh volumes: `up` reached healthy, `setup base` registered/verified a synthetic account and applied the guarded SQL, then `down` removed its containers/volumes. This confirms the packaged environment setup, not another execution of the 14 cases.
 
 ## Case outcomes
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex browser/API assistance | Reviewed by: Nguyễn Thành Dự (ThanhDu14), this correction pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
 
 The [execution rows](test-cases.md#44-execution-log) carry the required date/build/mode/result/evidence fields. The cases and expected results in §4.2 remain unchanged. Here, “stub AI” means the local provider stub through the real HTTP adapter, never a real AI provider.
 
@@ -34,6 +41,7 @@ The [execution rows](test-cases.md#44-execution-log) carry the required date/bui
 | 14 | Blocked. Approved real provider/redacted outbound observation and production frontend/RC assets are unavailable. No live NFR-002/003 privacy conclusion. | User will provide configuration; maintainer observation and RC still required |
 
 ## Invalid harness attempts retained
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex browser/API assistance | Reviewed by: Nguyễn Thành Dự (ThanhDu14), this correction pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
 
 An assertion failure is not automatically an application defect. The original outcomes remain in the evidence with `originalHarnessOutcome: Fail`; their invalid setup and subsequent runs are recorded below. No valid application Fail was reclassified as Pass, and no Jira Bug was opened for harness errors.
 
@@ -45,6 +53,7 @@ An assertion failure is not automatically an application defect. The original ou
 | [04](evidence/scrum-103-2026-12-07/attempt-04.json), [05](evidence/scrum-103-2026-12-07/attempt-05.json) | 11: harness clicked the noninteractive recipe title rather than Chọn. | Invalid runs. Corrected locator, waits for POST 201, verifies persistence in 06. |
 
 ## Remaining work and cleanup
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex browser/API assistance | Reviewed by: Nguyễn Thành Dự (ThanhDu14), this correction pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
 
 SCRUM-103 remains open: Dự reviews these execution results; configure the real provider for 02/14 without sending keys in chat; satisfy 04's date/clock condition; repeat the reviewed cases on the accepted RC. Every future valid application Fail needs a Jira Bug and linked retest. There is no evidence here for a blanket Done or live AI sign-off.
 

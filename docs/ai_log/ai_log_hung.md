@@ -104,6 +104,7 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-085](#ai-085) | Codex desktop, Linux; model và phiên bản app phiên này chưa xác nhận | 09/12/2026: ngày triển khai/ghi log; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-085; không có chat export bàn giao | Hưng giao triển khai T030 trên nhánh riêng; Codex sửa code, test, chạy công cụ và ghi bằng chứng | Chưa có xác nhận Hưng tự sửa/chạy lại; không áp xác nhận phiên cũ |
 | [AI-086](#ai-086) | Codex desktop, Linux; model và phiên bản app phiên này chưa xác nhận | 09/12/2026: ngày rà soát/ghi log; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-086; nhật ký tự khai, không chat export | Hưng giao rà soát SCRUM-92; Codex đọc nguồn, so sánh và sửa tài liệu | Chưa có xác nhận Hưng tự sửa/chạy lại; giữ nguyên lịch sử và Jira |
 | [AI-087](#ai-087) | Codex desktop, Linux; model và phiên bản ứng dụng phiên này chưa xác nhận | 10/12/2026: ngày công việc/bổ sung; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-087; nhật ký tự khai, không chat export | Hưng yêu cầu đồng bộ #146/#165/#167 và sửa review #167; Codex đọc nguồn, xử lý merge và kiểm tra tài liệu | Chưa có xác nhận Hưng tự sửa/chạy lại; không áp xác nhận phiên cũ |
+| [AI-088](#ai-088) | Codex desktop, Linux; model và phiên bản app lượt này chưa xác nhận | 11/12/2026: ngày sửa và kiểm tra; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-088; nhật ký tự khai, không chat export | Hưng yêu cầu sửa hai điểm review #146; Codex sửa helper/báo cáo, chạy lại quy trình và ghi bằng chứng riêng | Chưa có xác nhận Hưng tự sửa/chạy lại; không áp xác nhận phiên cũ |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -200,6 +201,7 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-085](#ai-085) | SCRUM-94/T030: đối chiếu nháp khi mở lại và giữ dữ liệu qua luồng hết phiên/đăng nhập | 09/12/2026: ngày công việc và ghi nhận; giờ truy cập AI chưa xác nhận | Yêu cầu hiện tại; nhánh feature/SCRUM-94-draft-recovery-t030 và báo cáo T030 |
 | [AI-086](#ai-086) | SCRUM-92: reconciliation và bảng bằng chứng ngày 09/12 | 09/12/2026; giờ truy cập chưa xác nhận | Nhánh docs/SCRUM-92-reconciliation-2026-12-09; chưa commit/push/review |
 | [AI-087](#ai-087) | Đồng bộ main cho #146/#165/#167 và sửa #167 theo review của Duy | 10/12/2026; giờ truy cập AI chưa xác nhận | Main ea2470a; GitHub review và bản sửa trên ba nhánh; không chạy runtime mới |
+| [AI-088](#ai-088) | SCRUM-103: sửa tái lập ca 04 và chuẩn hóa báo cáo theo review #146 | 11/12/2026; giờ truy cập AI chưa xác nhận | Baseline PR b21acc7; báo cáo/bằng chứng riêng scrum-103-review-fixes-2026-12-11 |
 
 ---
 
@@ -4043,6 +4045,29 @@ Một lượt công việc chung, được ghi đồng nhất trên ba nhánh; k
 - Các file riêng của #146 (53 file ngoài AI log, gồm bằng chứng 07/12 và ca 04 ngày 09/12) và #165 (2 file ngoài AI log) giữ nguyên blob trước đồng bộ. Chỉ #167 có sửa nội dung quản lý theo review. Năm câu đã xác nhận, C1–C4 và phần lịch sử 05–07/12 của #167 không đổi. Không chỉnh các log cũ để biến chúng thành kết quả trên baseline mới.
 - Kiểm tra phù hợp là đối chiếu hash/blob, JSON, link mới, bảng/metadata, tính liền mạch AI log, phạm vi diff và whitespace. Không chạy lại unit/integration/browser/Compose/provider, không gán kết quả lịch sử thành retest trên main mới, không ghi Hưng tự chạy, không xác nhận RC hoặc cuộc họp 11/12 đã hoàn tất.
 - Yêu cầu hiện tại cho phép commit/push và gửi yêu cầu GitHub review: #146 → ThanhDu14, #165 → itzchugnn, #167 → DucDuyNguyen15-IT. Đọc lại head/review request sau thao tác để xác nhận bàn giao; không suy approval hoặc hoàn thành Jira từ việc push. Không force-push, không merge ba PR, không sửa Jira, không gửi phần đóng góp riêng cho Hiển.
+
+<a id="ai-088"></a>
+
+## Mục 88 — SCRUM-103: sửa helper và báo cáo theo review #146 (11/12/2026)
+
+Yêu cầu này tiếp nối review ngày 11/12; không thay ngày hoặc kết quả các lượt 07/12 và 09/12. Baseline nhánh `test/SCRUM-103-execution` trước sửa là `b21acc7ebf95fc5b9b5756961facca32a575b2fe`, đã được Dự approve trước khi hai phát hiện bổ sung được đăng. Bản sửa hiện tại cần Dự review lại.
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex desktop trên Linux, Git/GitHub CLI, Python, Docker Compose và Playwright. Model cụ thể và phiên bản ứng dụng phiên này chưa được Hưng xác nhận; không lấy model đã khai cho phiên cũ áp sang. |
+| 2. Thời gian truy cập (ngày và giờ) | Ngày công việc và bổ sung 11/12/2026 (UTC+7); giờ truy cập AI chưa xác nhận. Clock nghiệp vụ 09/12 lúc 11:00 ICT là điều kiện test, không phải giờ truy cập AI hoặc ngày chạy thực tế. |
+| 3. Prompt đã sử dụng | Nguyên văn: “Bạn hãy sửa hai điểm của #146 theo kết quả review, giữ nguyên bằng chứng và lịch sử kiểm thử cũ, rồi commit, push lên PR và nhờ Dự review lại nhé.” |
+| 4. Mục đích sử dụng | Sửa lỗi tái lập do `Path.open(opener=...)`, chuẩn hóa tiếng Anh/attribution của báo cáo và bàn giao lại PR #146, giữ nguyên bằng chứng/lịch sử kiểm thử. |
+| 5. Nội dung do AI tạo/sửa | Codex đổi hai chỗ sang built-in `open`, giữ quyền tạo file 0600; dịch báo cáo 09/12 sang tiếng Anh và dẫn chiếu nguyên bản bằng permalink b21acc7; thêm attribution/ghi chú biên tập cho ledger 07/12 và README. Chạy đúng quy trình đã sửa từ volume mới, không workaround, ghi báo cáo và artifact riêng ngày 11/12; thêm mục này. Không sửa mã sản phẩm hoặc bảng execution cũ. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu sửa hai phát hiện, bảo toàn lịch sử, commit/push và nhờ Dự review lại. Chưa có xác nhận Hưng tự sửa file, chạy lệnh hoặc kiểm chứng độc lập trong lượt này. Sửa file, thao tác công cụ, kiểm tra và ghi kết quả do Codex thực hiện. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn hiện có của Hưng: dùng AI log làm bản kê khai, không đính kèm ảnh/hội thoại AI. Báo cáo và ảnh test là minh chứng thực thi, không phải screenshot hội thoại hoặc bằng chứng Hưng tự chạy. Prompt hiện tại được ghi nguyên văn. |
+
+### Kết quả và giới hạn
+
+- Thực thi hướng dẫn đã sửa: trích thư viện image/biên dịch Clock, tạo Compose, khởi động stack, gọi nguyên helper đã sửa để đăng ký/xác minh/nạp fixture/lưu credentials; cả Compose và credentials có mode 0600. Cài dependencies theo lockfile và chạy lệnh Playwright được công bố: 1 test Pass, 4.6 giây test / 6.1 giây tổng, không workaround. Ứng dụng vẫn là image lịch sử main 4fc9622, Clock cố định 09/12/2026 11:00 ICT; ngày chạy thực tế là 11/12. Không dùng provider thật, không chứng nhận main/RC hiện tại hay cả 14 ca.
+- 40 artifact lịch sử của 07/12 và 09/12 cùng toàn bộ `test-cases.md` giữ nguyên hash so với b21acc7. Ledger 07/12 giữ nguyên nội dung chạy/bảng; báo cáo dịch giữ tám dòng Pass, mọi inline code kỹ thuật và link artifact. Giữ riêng 11 Pass / 3 Blocked trên 209e376 và Pass ca 04 trên 4fc9622, không cộng chéo build hoặc sửa các lần lỗi harness cũ. AI-001–087 và phần C/D không đổi; 088 được thêm ở cuối và hai chỉ mục.
+- [Báo cáo sửa review ngày 11/12](../test/scrum-103-review-fixes-2026-12-11.md) liên kết artifact mới, manifest bảo toàn và cleanup. Scan exact-value không thấy email/password/DB password/JWT secret/HMAC key đã sinh trong artifact mới. Container/volume/runtime chứa secrets riêng đã xóa, không đổi stack dùng chung. Không chạy lại toàn bộ unit/integration hoặc thực hiện live privacy/RC acceptance; ca 02/14 còn chờ cấu hình/quota được phép dùng.
+- Yêu cầu cho phép commit/push lên PR #146 và yêu cầu ThanhDu14 review lại. Đọc lại head/review request sau bàn giao; approval trên b21acc7 không tự chứng minh reviewer đã đọc bản sửa mới. Không tự approve, merge hoặc đóng Jira.
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 
