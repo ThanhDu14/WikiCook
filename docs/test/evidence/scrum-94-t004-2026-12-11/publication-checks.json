@@ -1,0 +1,16 @@
+{
+  "task": "SCRUM-94/T004",
+  "date": "2026-12-11",
+  "branch": "fix/SCRUM-94-recipe-dto-types-t004",
+  "origin_main_at_publication_check": "2497a01d0739e9940b9733c7273e7e913a637184",
+  "frontend_source_hashes_match_tested_snapshot": true,
+  "backend_reference_hashes_match": true,
+  "preceding_doc_and_evidence_hashes_matched_before_publication_note": true,
+  "existing_report_and_evidence_files_preserved": true,
+  "tests_not_rerun": "No implementation changes; verified hashes against the preceding tested snapshot.",
+  "AI_log_change": "Only appended the authorized publication follow-up under AI-093; earlier activities preserved.",
+  "AI_log_sha256_after_publication_note": "f028f8b66dfd77f2c25aad00d6d90dea4c922a1296db703397a518179f2de493",
+  "reviewer_requested_by_user": "DucDuyNguyen15-IT",
+  "publication_actions": "Authorized by the current request; actual commit/push/PR outcome is verified separately.",
+  "whitespace_check": "Source and Markdown/JSON/YAML files pass the staged diff check. Original raw tool logs retain trailing spaces/blank lines emitted by the tools; bytes and historical hashes are preserved."
+}

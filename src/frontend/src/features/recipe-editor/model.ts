@@ -1,66 +1,25 @@
-export type RecipeStatus = 'DRAFT' | 'PENDING' | 'PUBLISHED' | 'REJECTED' | 'REVISION_REQUESTED' | 'ARCHIVED';
-export type Difficulty = 'EASY' | 'MEDIUM' | 'HARD';
-export type Option = { id: number; slug: string; name: string };
-export type IngredientSuggestion = { id: number; name: string; proposed: boolean };
-export type EditorOptions = {
-  cuisines: Option[];
-  categories: Option[];
-  methods: Option[];
-  tags: Option[];
-  equipment: Option[];
-  units: { id: number; code: string; name: string; requiresQuantity: boolean }[];
-};
+import type {
+  Difficulty, EditorOptions, GeneralInput, IngredientRowInput, Issue, LookupOption as Option, MyRecipeCard,
+  RecipeDraft as RecipeDraftDto, RecipeDraftInput, RecipeStatus, StepInput,
+} from './types';
 
-export type General = {
-  title?: string | null;
-  description?: string | null;
-  cuisineId?: number | null;
-  categoryId?: number | null;
-  methodIds?: number[];
-  tagIds?: number[];
-  difficulty?: Difficulty | null;
-  prepTimeMinutes?: number | null;
-  cookTimeMinutes?: number | null;
-  servings?: number | null;
-};
-
-export type Ingredient = {
-  clientKey?: string;
-  proposed?: boolean;
-  ingredientId?: number | null;
-  proposedName?: string | null;
-  ingredientName?: string;
-  groupName?: string | null;
-  quantityText?: string;
-  unitId?: number | null;
-  note?: string | null;
-  optional?: boolean;
-};
-
-export type Step = { clientKey?: string; content?: string | null; timerSeconds?: number | null };
-export type DraftInput = {
-  version: number;
-  lastWizardStep: number;
-  general: General;
+// Compatibility names for editor state/fixtures. API DTOs live in types.ts.
+export type { Difficulty, EditorOptions, IngredientSuggestion, Issue, RecipeList, RecipeStatus } from './types';
+export type { LookupOption as Option } from './types';
+export type General = GeneralInput;
+export type Ingredient = IngredientRowInput & { clientKey?: string; ingredientName?: string | null; proposed?: boolean };
+export type Step = StepInput & { clientKey?: string };
+export type DraftInput = Omit<RecipeDraftInput, 'ingredients' | 'steps' | 'video'> & {
   ingredients: Ingredient[];
-  equipmentIds: number[];
   steps: Step[];
   video?: { url: string } | null;
 };
-export type Issue = { step: number; field: string; code: string };
-export type RecipeDraft = DraftInput & {
-  id: number;
-  status: RecipeStatus;
+/** Editor state can enrich the wire envelope with the My Recipes moderation note. */
+export type RecipeDraft = DraftInput & Pick<RecipeDraftDto, 'id' | 'status' | 'issues' | 'updatedAt'> & {
   coverImageUrl?: string | null;
-  issues: Issue[];
-  updatedAt: string;
   lastMessage?: string | null;
 };
-export type RecipeCard = Pick<RecipeDraft, 'id' | 'status' | 'coverImageUrl' | 'updatedAt' | 'lastWizardStep'> & {
-  title?: string | null;
-  lastMessage?: string | null;
-};
-export type RecipeList = { items: RecipeCard[]; page: number; totalPages: number; counts: Record<RecipeStatus, number> };
+export type RecipeCard = MyRecipeCard;
 
 export const difficultyNames: Record<Difficulty, string> = { EASY: 'Dễ', MEDIUM: 'Vừa', HARD: 'Khó' };
 

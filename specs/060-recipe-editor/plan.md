@@ -187,3 +187,13 @@ Baseline: main `6146583` (includes T021/#166). Planned on branch `feature/SCRUM-
 - Preserve prior reports and build SHAs. T030 stays open until the new checks have evidence and assigned review; no final RC/device/upgrade acceptance is implied.
 
 Implementation evidence: [T030 verification report](../../docs/test/scrum-94-t030-2026-12-09.md). The final branch passed 13 Vitest files / 161 tests and 6 real-API browser checks on desktop/360 px; production Docker build and lint passed (4 existing warnings). The shared leave-confirmation layer was raised above the expiry prompt after the real-browser check exposed blocked navigation. Existing clean checkpoint retention is preserved and explicitly distinguished from the original T030 removal wording; Duy's review/merge and clarification remain pending. This is not final RC/device/TTL-duration acceptance.
+
+## SCRUM-94 T004 DTO alignment follow-up — 11/12/2026
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+Planned before implementation on `fix/SCRUM-94-recipe-dto-types-t004`, from main `2497a01d0739e9940b9733c7273e7e913a637184`. This supplements the original plan and preserves its dated scope records. Pending PRs #171–173 are not implementation dependencies.
+
+- Add regression tests first for private Recipe Detail responses with null/blank title and null difficulty; render explicit display labels without mutating the DTO or inventing an EASY value. Preserve published content, image/video labels and integrations.
+- Put API types in `recipe-editor/types.ts`, sharing closed status/difficulty/video enums with `recipe-detail/types.ts`. Keep compatibility names in `model.ts`; distinguish client row keys and the My Recipes moderation-note enrichment from backend DTO fields. Cover nullable quantities in save/load projection and check the types with TypeScript as well as Vitest.
+- Compare Java DTOs/services and the OpenAPI document. Correct documented private-draft nullability where the backend already permits it; synchronize the submission mirror. No backend runtime, security, endpoint or moderation policy changes are planned.
+- Run editor/detail regressions, lint, production type-check/build and a task-specific browser check if available. Record exact commands/results and limitations in a new report, preserving previous reports. Update the T004 checklist and AI log only for work actually verified; assigned review, merge and final RC acceptance remain pending.

@@ -100,6 +100,38 @@ describe('RecipeDetailPage (060 T037, W-NU01)', () => {
     expect(screen.getByRole('link', { name: 'Bắt đầu nấu' })).toHaveAttribute('href', '/cooking/101');
   });
 
+  it.each([null, '', '   '])('uses presentation labels for a draft title %j and null difficulty', async title => {
+    const draft = makeRecipe({ status: 'DRAFT', title, difficulty: null, isOwner: true,
+      prepTimeMinutes: null, cookTimeMinutes: null, totalTimeMinutes: null, servings: null });
+    server.use(http.get(DETAIL_URL, () => HttpResponse.json(draft)));
+    renderPage();
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Công thức chưa đặt tên' })).toBeInTheDocument();
+    expect(within(screen.getByRole('navigation', { name: 'Vị trí' })).getByText('Công thức chưa đặt tên')).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('img', { name: 'Công thức chưa đặt tên' })).toBeInTheDocument();
+    expect(screen.getByTitle('Video: Công thức chưa đặt tên')).toBeInTheDocument();
+    expect(screen.getByText('Chưa chọn độ khó')).toBeInTheDocument();
+    expect(screen.queryByText('Dễ')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Bắt đầu nấu' })).not.toBeInTheDocument();
+    expect(screen.queryByText('1 phần')).not.toBeInTheDocument();
+    expect(draft.title).toBe(title);
+    expect(draft.difficulty).toBeNull();
+  });
+
+  it('labels a missing cover on an untitled draft', async () => {
+    server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe({ status: 'DRAFT', title: null, difficulty: null, coverImageUrl: null }))));
+    renderPage();
+    expect(await screen.findByRole('img', { name: 'Ảnh Công thức chưa đặt tên' })).toBeInTheDocument();
+  });
+
+  it('keeps a named draft title when only difficulty is null', async () => {
+    server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe({ status: 'DRAFT', difficulty: null }))));
+    renderPage();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Gà kho gừng' })).toBeInTheDocument();
+    expect(screen.getByText('Chưa chọn độ khó')).toBeInTheDocument();
+    expect(screen.queryByText('Dễ')).not.toBeInTheDocument();
+  });
+
   it('hides "Bắt đầu nấu" on the author\'s own draft, since Cooking Mode opens only published recipes', async () => {
     server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe({ status: 'DRAFT', isOwner: true }))));
     renderPage();
@@ -306,7 +338,7 @@ describe('RecipeDetailPage save block (080 on the real route)', () => {
     },
     { path: '/login', element: <Where /> },
   ];
-  const detail = (status = 'PUBLISHED') =>
+  const detail = (status: RecipeDetail['status'] = 'PUBLISHED') =>
     http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe({ id: 1, status })));
 
   it('saves and unsaves a published recipe and opens "Lưu vào bộ sưu tập"', async () => {
