@@ -54,8 +54,8 @@ describe('app shell', () => {
     expect(within(nav).getByRole('link', { name: 'Khám phá' })).not.toHaveAttribute('aria-current', 'page');
     expect(within(nav).getByRole('link', { name: 'Thực đơn' })).toHaveAttribute('href', '/meal-planner');
     expect(within(nav).getByRole('link', { name: 'Đi chợ' })).toHaveAttribute('href', '/shopping-list');
-    // modules that are not built yet are shown but not links
-    expect(within(nav).getByText('Đã lưu').closest('a')).toBeNull();
+    expect(within(nav).getByRole('link', { name: 'Đã lưu' })).toHaveAttribute('href', '/saved'); // 080
+    // modules that are not built yet are shown but not links (the search box and the bell below)
     expect(within(header).getByRole('textbox', { name: 'Tìm kiếm' })).toBeDisabled();
     expect(within(header).getByRole('button', { name: 'Thông báo' })).toBeDisabled();
   });

@@ -28,6 +28,7 @@ import { NutritionPreviewPage } from '@/features/nutrition/pages/NutritionPrevie
 import { HomePage } from '@/features/search/pages/HomePage';
 import { SearchResultsPage } from '@/features/search/pages/SearchResultsPage';
 import { ShoppingHistoryPage } from '@/features/shopping-list/ShoppingHistoryPage';
+import { ShoppingListImportRedirect } from '@/features/shopping-list/ShoppingListImportRedirect';
 import { ShoppingListPage } from '@/features/shopping-list/ShoppingListPage';
 import { CookingPage } from '@/features/cooking-mode/pages/CookingPage';
 import { DietaryProfilePage } from '@/features/profile/pages/DietaryProfilePage';
@@ -36,10 +37,12 @@ import { DeleteAccountPage } from '@/features/profile/pages/DeleteAccountPage';
 import { EditProfilePage } from '@/features/profile/pages/EditProfilePage';
 import { GoodbyePage } from '@/features/profile/pages/GoodbyePage';
 import { MyAccountPage } from '@/features/profile/pages/MyAccountPage';
+import { RecipeDetailPage } from '@/features/recipe-detail/pages/RecipeDetailPage';
+import { CollectionDetailPage } from '@/features/collections/pages/CollectionDetailPage';
+import { CollectionsPage } from '@/features/collections/pages/CollectionsPage';
 import { RecipeWizardPage } from '@/features/recipe-editor/RecipeWizardPage';
 import { MyRecipesPage } from '@/features/recipe-editor/MyRecipesPage';
 import { SecurityPage } from '@/features/profile/pages/SecurityPage';
-import { RecipeReviewsPage } from '@/features/reviews/RecipeReviewsPage';
 import { PublicProfilePage } from '@/features/profile/pages/PublicProfilePage';
 import { NutritionAdminPage } from '@/features/nutrition/admin/NutritionAdminPage';
 import { AppLayout } from './AppLayout';
@@ -118,8 +121,8 @@ export const routes: RouteObject[] = [
       { index: true, element: <HomePage /> },
       { path: 'search', element: <SearchResultsPage /> },
       { path: 'access-denied', element: <AccessDeniedPage /> },
-      // Reviews & Cooksnap (070, W-RV01): public to read; writing asks a guest to sign in.
-      { path: 'recipes/:id', element: <RecipeReviewsPage /> },
+      // Recipe detail (060), which mounts the reviews & Cooksnap (070), add-to-plan and shopping blocks.
+      { path: 'recipes/:id', element: <RecipeDetailPage /> },
       // The public page of a person (011 FR-005): a guest may open it, so it is outside the member routes.
       { path: 'profiles/:id', element: <PublicProfilePage /> },
       // Member pages: a guest is sent to /login?redirect=; an expired session keeps the page (SessionExpiredDialog).
@@ -127,6 +130,9 @@ export const routes: RouteObject[] = [
         element: <RequireAuth />,
         children: [
           { path: 'meal-planner', element: <MealPlannerPage /> },
+          // Saved recipes and collections (080): "Đã lưu" is /saved/:id like any collection.
+          { path: 'saved', element: <CollectionsPage /> },
+          { path: 'saved/:id', element: <CollectionDetailPage /> },
           { path: 'profile', element: <MyAccountPage /> },
           { path: 'profile/edit', element: <EditProfilePage /> },
           { path: 'profile/dietary', element: <DietaryProfilePage /> },
@@ -146,9 +152,8 @@ export const routes: RouteObject[] = [
           { path: 'shopping-list/history', element: <ShoppingHistoryPage /> },
         ],
       },
-      // The import of a week (030 "Đi chợ", 031 "Lưu thực đơn") is D's page, not built yet (040 T041/T044/T045 in PA4):
-      // until then it opens the shopping list instead of the not-found page.
-      { path: 'shopping-list/import', element: <Navigate to="/shopping-list" replace /> },
+      // The import of a week (030 "Đi chợ", 031 "Lưu thực đơn"): the list opens its import dialog for ?weekStart=.
+      { path: 'shopping-list/import', element: <ShoppingListImportRedirect /> },
       // 090 T043: preview of the nutrition and allergen blocks until the recipe page of 060 embeds them (T088).
       // Dev builds only: not routed in production.
       ...(import.meta.env.DEV ? [{ path: 'dev/nutrition/:recipeId', element: <NutritionPreviewPage /> }] : []),
@@ -156,3 +161,4 @@ export const routes: RouteObject[] = [
     ],
   },
 ];
+

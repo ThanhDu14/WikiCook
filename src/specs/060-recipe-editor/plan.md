@@ -164,3 +164,26 @@ family. `MediaController` lives in `recipe` until a media module exists (week 9 
 - Session-expiry re-login in place (AS 2.4) waits for spec 010.
 - Step photos, US3 (except withdraw), US4 UI, US5, US6 → week 9.
 - Media reads are not owner-checked (random keys); week 9 together with step photos.
+
+## SCRUM-94 T021 implementation follow-up — 09/12/2026
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending this change | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+This dated implementation note supplements the original plan; its historical scope/ownership records are retained. Branch `test/SCRUM-94-draft-document` starts from main `4fc9622`. No contract, schema, dependency, route, authentication or autosave policy changes are introduced.
+
+T021's document operations live in `src/frontend/src/features/recipe-editor/lib/draftDocument.ts`, with 19 dedicated tests in `__tests__/draftDocument.test.ts`. The API-facing names in the actual editor model remain `RecipeDraft` / `DraftInput` rather than adding parallel DTO types solely to match the original filename plan. `fromRecipeDraft` copies the editable fields, `draftInput` projects the allowed wire payload, and `withRowKeys` keeps UI identity across an ordered save response using the saved snapshot. Neither API metadata nor client keys/display-only row fields are sent back in the payload.
+
+Row/step moves, moving an ingredient to a group and moving an entire group share immutable helpers with the wizard. Group identity uses the existing trimmed/NFC/case-normalized names; group order follows first appearance and each group's rows retain their order. Invalid/boundary moves are no-ops for contents. `RecipeReview` uses that same group order; a regression test protects an unnamed group after a named one (US1 AS5, FR-008). `model.ts` re-exports its previous document helpers for compatibility, while the server-loading/saving hook uses the shared module.
+
+The conversion round-trip is a JSON response simulation and unit/component check; it does not establish new backend acceptance, T030 recovery/auth behavior or final RC readiness. Validation and pending assigned review are recorded in [tasks.md](tasks.md#scrum-94-t021-follow-up--09122026). Canonical and submission-mirror plan/tasks are synchronized byte-for-byte.
+
+## SCRUM-94 T030 follow-up — 09/12/2026
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+Baseline: main `6146583` (includes T021/#166). Planned on branch `feature/SCRUM-94-draft-recovery-t030` before this follow-up implementation. Scope is US2 AS3/AS4/AS6/AS7 and the open T030 recovery/session criteria; no new API or shared auth-client contract.
+
+- Test first: reopening an account-scoped dirty checkpoint must fetch the server copy before any save. Show both titles and timestamps; require an explicit local/server choice even if the local edit clock is older or unavailable. A device clock is not authority to discard work. Use the chosen server version for a local save; a subsequent remote change must still use the existing 409 conflict path.
+- Keep text/step/pending cover on comparison network failure and expiry; block automatic/manual writes until comparison succeeds. Retry comparison on reconnect or an explicit retry. A server terminal status or 404 follows existing read-only/privacy handling, rather than restoring private stale edits into an uneditable/missing recipe.
+- Exercise actual auth-provider/client refresh failure, shared expiry dialog and sign-in/redirect recovery. Preserve the current shared 010 login flow; do not introduce a second feature-specific sign-in implementation. Test same-account recovery and account isolation. A disposable real-backend browser run is planned if the local runtime is available; simulated HTTP evidence must be labeled separately.
+- Preserve prior reports and build SHAs. T030 stays open until the new checks have evidence and assigned review; no final RC/device/upgrade acceptance is implied.
+
+Implementation evidence: [T030 verification report](../../docs/test/scrum-94-t030-2026-12-09.md). The final branch passed 13 Vitest files / 161 tests and 6 real-API browser checks on desktop/360 px; production Docker build and lint passed (4 existing warnings). The shared leave-confirmation layer was raised above the expiry prompt after the real-browser check exposed blocked navigation. Existing clean checkpoint retention is preserved and explicitly distinguished from the original T030 removal wording; Duy's review/merge and clarification remain pending. This is not final RC/device/TTL-duration acceptance.

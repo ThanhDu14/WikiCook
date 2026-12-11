@@ -3,8 +3,10 @@
 
 - **Course** CS300 / CSC13002 — Introduction to Software Engineering
 - **Assignment** PA5-2026, Group 05
-- **Version** 0.8-draft — Standup 02 preparation; actual meeting and final closeout pending
+- **Version** 0.9-draft — Dated SCRUM-92 reconciliation follow-up; actual Standup 02 and final closeout pending
 - **Snapshot** Repository reconciliation on 03/12/2026 (ICT), with review corrections and Jira read-back on 04/12/2026; the planning snapshot in §1.2 remains dated 01/12/2026. Standup 01 minutes were drafted on 04/12/2026 from Hưng’s confirmation of the 03/12 meeting; later source evidence is dated separately. Standup 02 preparation was added on 05/12/2026 and does not assert future meeting results
+
+- **Current reconciliation follow-up (09/12/2026):** See §3.6 and the [dated evidence report](scrum-92-reconciliation-2026-12-09.md). Earlier snapshots and meeting records remain historical.
 
 ## Document Responsibility and Revision History
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -19,6 +21,7 @@
 | 05/12/2026 | 0.6-draft | Prepared the Standup 02 logistics, member-update, readiness, decision and action templates using the current main/PR/Jira evidence; no future attendance, decisions or Code Freeze result asserted. | [SCRUM-114](https://wikicook.atlassian.net/browse/SCRUM-114) |
 | 07/12/2026 | 0.7-draft | Refreshed the Standup 02 preparation snapshot after #123/#126/#128/#127/#145 merges; retained actual-meeting blanks and listed open integration/review gates. | [SCRUM-114](https://wikicook.atlassian.net/browse/SCRUM-114), PR #141 |
 | 08/12/2026 | 0.8-draft | Refreshed Standup 02 preparation after #135/#136 merged; corrected Q22/mirror follow-up and AI-log section ownership after review. Actual meeting fields remain blank. | [SCRUM-114](https://wikicook.atlassian.net/browse/SCRUM-114), PR #141 |
+| 09/12/2026 | 0.9-draft | Added a main/Jira/PR reconciliation follow-up with file hashes, owner handoff and explicit remaining gates; retained earlier snapshots, all child workflows and unconfirmed meeting fields. | [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92) |
 
 ## 1. Sprint 05 Overview and Jira Backlog
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -402,3 +405,18 @@ Each task must include its PRs, artifact paths, checked/open task counts and unr
 - Mirror equality for 040/050, task counts, report links and Markdown formatting are checked for this change.
 - Live Jira duplicate searches and all 11 issue creations are complete. Read-back confirmed assignees, task types, parent, Sprint 38, due dates and empty start dates. See the [audit comment on SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92?focusedCommentId=10043).
 - Remaining owners' artifact reconciliation, Duy's review and eventual RC confirmation remain open. SCRUM-92 is in progress.
+
+### 3.6. Dated Reconciliation Follow-up — 09/12/2026
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
+
+This section supplements §3.1–3.5 using **main @ `6146583`**, the current Jira records and selected GitHub merge/review metadata. The earlier source counts, owners and workflow states remain historical; they are not rewritten as 09/12 results. See the [complete evidence and handoff report](scrum-92-reconciliation-2026-12-09.md) and its three JSON snapshots.
+
+| Evidence area | 09/12 observation | Remaining gate |
+| --- | --- | --- |
+| Feature mirrors | 12 features, 106 files in each tree; none missing or mirror-only. 16 substantive differences remain in 030/031 (8 each). Shared constitution + 5 templates match. | Dự reconciles canonical content and mirrors under SCRUM-126; Duy reviews. |
+| Jira children | SCRUM-124/125/126/128 remain To Do; SCRUM-127 remains Done. Parent SCRUM-92 is In Progress. Existing due dates remain 05/12. | Owner evidence and assigned review, not automatic closure after a merge. |
+| Previously accepted scope | #125 is merged with Duy approval; Hưng's 040/050 reconciliation completion stays recorded. #150 subsequently put Cooking Mode on the API reader. | Later 050→070/device/RC checks remain separate; the 03/12 MockRecipeReader observation stays historical. |
+| Changed source/status context | 010/011 still show pre-implementation wording; 030/031/080 are Draft despite merged work. V501/V502 and the embedding listener exist; some task dependency notes lag source. 011 retention T098a/T098b and 060's dated numeric status need owner follow-up. | Refresh dated status and actual criteria without ticking other members' tasks or equating checklist totals with acceptance. |
+| Retroactive records / open evidence | SCRUM-118–123 remain Done. #146/#164/#165/#167/#168 are still open at observation; their results/drafts are branch evidence. | Keep existing ticket provenance and pending assigned reviews. #159 has a new revision awaiting a separate review. |
+
+This follow-up did not change Jira, another owner's artifacts/checkboxes, deadlines or meeting facts, and did not execute runtime tests. SCRUM-92 is not declared complete. Duy's review and the four owners' remaining reconciliation are still required.

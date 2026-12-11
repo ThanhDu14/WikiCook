@@ -20,8 +20,9 @@ function Blocked({ blocker }: { blocker: Extract<Blocker, { state: 'blocked' }> 
       previous?.focus?.();
     };
   }, []);
+  // A sign-in redirect can open this above the session-expired prompt (z-index 60).
   return (
-    <div className="wk-scrim" role="presentation" style={{ position: 'fixed', zIndex: 60 }}>
+    <div className="wk-scrim" role="presentation" style={{ position: 'fixed', zIndex: 70 }}>
       <div className="wk-dialog" role="alertdialog" aria-modal="true" aria-labelledby="leave-title" aria-describedby="leave-body">
         <h2 className="wk-h3" id="leave-title">
           {strings.leave.title}

@@ -329,14 +329,15 @@ describe('the 060 recipe editor preview', () => {
 
   it.each([true, false])('compares both drafts after a 409 and applies the user choice (keepLocal=%s)', async (keepLocal) => {
     const user = userEvent.setup();
-    const { draft, key, path } = await createDraft({ general: { title: 'Canh lúc đầu' } });
+    const { draft, path } = await createDraft({ general: { title: 'Canh lúc đầu' } });
+    renderWithAuth(routes, path);
+    await waitFor(() => expect(screen.getByRole('textbox', { name: 'Tên công thức' })).toHaveValue('Canh lúc đầu'));
+    fireEvent.change(screen.getByRole('textbox', { name: 'Tên công thức' }), { target: { value: 'Canh chỉnh trên máy' } });
+    const editedAt = recoverDrafts(owner)[0].editedAt;
     const serverDraft = await mockRequest<RecipeDraft>(`/recipes/${draft.id}/draft`, 'PUT', {
       ...draftInput(draft), general: { title: 'Canh trên máy chủ' },
     });
-    const editedAt = '2026-12-01T13:20:00Z';
-    checkpoint(owner, { key, id: draft.id, status: 'DRAFT', dirty: true, issues: [], editedAt,
-      document: { ...draftInput(draft), general: { title: 'Canh chỉnh trên máy' } } });
-    renderWithAuth(routes, path);
+    await user.click(screen.getByRole('button', { name: 'Lưu nháp' }));
     const dialog = await screen.findByRole('dialog', { name: 'Xung đột bản nháp' });
     expect(within(dialog).getByText('Canh trên máy chủ')).toBeInTheDocument();
     expect(within(dialog).getByText('Canh chỉnh trên máy')).toBeInTheDocument();
@@ -364,6 +365,8 @@ describe('the 060 recipe editor preview', () => {
     await user.click(screen.getByRole('link', { name: 'Tiếp tục chỉnh sửa' }));
     expect(view.router.state.location.pathname).toBe(path);
     expect(await screen.findByDisplayValue('Bản chỉnh ngoại tuyến')).toBeInTheDocument();
+    await user.click(within(await screen.findByRole('dialog', { name: 'Khôi phục bản nháp' }))
+      .getByRole('button', { name: 'Khôi phục bản trên máy này' }));
     await waitFor(() => expect(recoverDrafts(owner)[0].dirty).toBe(false));
   });
 

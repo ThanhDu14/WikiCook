@@ -1,0 +1,1194 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "baseline": "6146583b0918fae218059b4788d0b0e94fee694d",
+  "method": "tracked artifacts; task counts use - [x]/[ ] T<number><suffix> lines; counts are not acceptance or runtime verification",
+  "features": [
+    {
+      "feature": "010-user-authentication-roles",
+      "canonicalFiles": 9,
+      "mirrorFiles": 9,
+      "statusLine": "**Status**: In Review (revised 2026-11-09; needs Duy's approval by PR before implementation)",
+      "canonicalTasks": {
+        "checked": 163,
+        "open": 50,
+        "openIds": [
+          "T026a",
+          "T054a",
+          "T064",
+          "T065",
+          "T066",
+          "T088",
+          "T111",
+          "T112",
+          "T113",
+          "T113a",
+          "T122",
+          "T131",
+          "T139",
+          "T140",
+          "T141",
+          "T142",
+          "T143",
+          "T144",
+          "T145",
+          "T146",
+          "T147",
+          "T149",
+          "T149a",
+          "T152",
+          "T153",
+          "T154",
+          "T156",
+          "T160",
+          "T161",
+          "T162",
+          "T163",
+          "T165",
+          "T169",
+          "T170",
+          "T171",
+          "T172",
+          "T173",
+          "T174",
+          "T176",
+          "T177",
+          "T178",
+          "T179",
+          "T180",
+          "T181",
+          "T182",
+          "T185",
+          "T186",
+          "T187",
+          "T188",
+          "T189"
+        ]
+      },
+      "mirrorTasks": {
+        "checked": 163,
+        "open": 50
+      },
+      "missingInMirror": [],
+      "mirrorOnly": [],
+      "duplicateTaskIds": [],
+      "byteDifferences": [],
+      "artifacts": [
+        {
+          "path": "checklists/requirements.md",
+          "canonicalSha256": "34c1d6dcc46d695484658e9783d719b0b95b5a955ebcec4bcaf25ee43654330e",
+          "mirrorSha256": "34c1d6dcc46d695484658e9783d719b0b95b5a955ebcec4bcaf25ee43654330e"
+        },
+        {
+          "path": "contracts/integration.md",
+          "canonicalSha256": "a8dfbc4e01171e1d4f96dd5242b6aa02aa49f213d841f6b20f5171e9978af9cd",
+          "mirrorSha256": "a8dfbc4e01171e1d4f96dd5242b6aa02aa49f213d841f6b20f5171e9978af9cd"
+        },
+        {
+          "path": "contracts/openapi.yaml",
+          "canonicalSha256": "caec5e35f92149ec558ae7a796503b1f59cf68441d58377dd437d1e32a425a60",
+          "mirrorSha256": "caec5e35f92149ec558ae7a796503b1f59cf68441d58377dd437d1e32a425a60"
+        },
+        {
+          "path": "data-model.md",
+          "canonicalSha256": "8a848aa9d5f00aa47c5c8c5cf47590a3caefd6a13f611c73e45123af8429eed5",
+          "mirrorSha256": "8a848aa9d5f00aa47c5c8c5cf47590a3caefd6a13f611c73e45123af8429eed5"
+        },
+        {
+          "path": "plan.md",
+          "canonicalSha256": "939281368b1648bdb2e42fc88b4d614f73566446c5b0d68afd662b16ee622dc2",
+          "mirrorSha256": "939281368b1648bdb2e42fc88b4d614f73566446c5b0d68afd662b16ee622dc2"
+        },
+        {
+          "path": "quickstart.md",
+          "canonicalSha256": "f70554aee808129a18e35b2af41832635bf970847f4257ae44b4ccdc3b3420a7",
+          "mirrorSha256": "f70554aee808129a18e35b2af41832635bf970847f4257ae44b4ccdc3b3420a7"
+        },
+        {
+          "path": "research.md",
+          "canonicalSha256": "3f981b5de96489b3f0f968a15e3c2766323eb79c3f1d734974a4cd10f43f18b3",
+          "mirrorSha256": "3f981b5de96489b3f0f968a15e3c2766323eb79c3f1d734974a4cd10f43f18b3"
+        },
+        {
+          "path": "spec.md",
+          "canonicalSha256": "7b315b436d551f538ff92228af0fa7fd6b86868ab7a4e06aa4b4459978335a0f",
+          "mirrorSha256": "7b315b436d551f538ff92228af0fa7fd6b86868ab7a4e06aa4b4459978335a0f"
+        },
+        {
+          "path": "tasks.md",
+          "canonicalSha256": "4363327a24567538eec79a2052dc646650e666f4be91c2e75b56ba95bdfb9f1f",
+          "mirrorSha256": "4363327a24567538eec79a2052dc646650e666f4be91c2e75b56ba95bdfb9f1f"
+        }
+      ]
+    },
+    {
+      "feature": "011-user-profile-dietary",
+      "canonicalFiles": 9,
+      "mirrorFiles": 9,
+      "statusLine": "**Status**: In Review (2026-11-11; needs approval of the SCRUM-72 PR before implementation)",
+      "canonicalTasks": {
+        "checked": 123,
+        "open": 34,
+        "openIds": [
+          "T001",
+          "T036",
+          "T038",
+          "T057",
+          "T067",
+          "T098a",
+          "T098b",
+          "T103",
+          "T105",
+          "T106",
+          "T108",
+          "T109",
+          "T111",
+          "T113",
+          "T115",
+          "T117",
+          "T120",
+          "T121",
+          "T122",
+          "T124",
+          "T125",
+          "T128",
+          "T129",
+          "T130",
+          "T130a",
+          "T130b",
+          "T131",
+          "T132",
+          "T133",
+          "T134",
+          "T135",
+          "T137",
+          "T138",
+          "T140"
+        ]
+      },
+      "mirrorTasks": {
+        "checked": 123,
+        "open": 34
+      },
+      "missingInMirror": [],
+      "mirrorOnly": [],
+      "duplicateTaskIds": [],
+      "byteDifferences": [],
+      "artifacts": [
+        {
+          "path": "checklists/requirements.md",
+          "canonicalSha256": "3bd86352b5a5b83c82b7e37c90260af966f14465ede66c4d9d751d63edd8d240",
+          "mirrorSha256": "3bd86352b5a5b83c82b7e37c90260af966f14465ede66c4d9d751d63edd8d240"
+        },
+        {
+          "path": "contracts/integration.md",
+          "canonicalSha256": "6c2daa813ccc777e61ae7230c61f623fd92685d2c1c35f7a8cf6377742429dd1",
+          "mirrorSha256": "6c2daa813ccc777e61ae7230c61f623fd92685d2c1c35f7a8cf6377742429dd1"
+        },
+        {
+          "path": "contracts/openapi.yaml",
+          "canonicalSha256": "9a11479f82df2e12b9a19144ac6a2d604a618779734ade7b012587893ef5862b",
+          "mirrorSha256": "9a11479f82df2e12b9a19144ac6a2d604a618779734ade7b012587893ef5862b"
+        },
+        {
+          "path": "data-model.md",
+          "canonicalSha256": "7b69d3db2f715b81e3fda70a0a90308c519b413077164f917c27ad8eee9d4ea5",
+          "mirrorSha256": "7b69d3db2f715b81e3fda70a0a90308c519b413077164f917c27ad8eee9d4ea5"
+        },
+        {
+          "path": "plan.md",
+          "canonicalSha256": "a6f35bc7731fa63da5f864559b93506093f952499594f51bcf96e395782ab869",
+          "mirrorSha256": "a6f35bc7731fa63da5f864559b93506093f952499594f51bcf96e395782ab869"
+        },
+        {
+          "path": "quickstart.md",
+          "canonicalSha256": "9950bab58ae96caf5d1df2bf469ca9e05aaed5bcf3a8d1cf4996b66a642cd78c",
+          "mirrorSha256": "9950bab58ae96caf5d1df2bf469ca9e05aaed5bcf3a8d1cf4996b66a642cd78c"
+        },
+        {
+          "path": "research.md",
+          "canonicalSha256": "35e258b763bf93055e2a94d789189bb1c93b9e90480757321513c4810f5b1f54",
+          "mirrorSha256": "35e258b763bf93055e2a94d789189bb1c93b9e90480757321513c4810f5b1f54"
+        },
+        {
+          "path": "spec.md",
+          "canonicalSha256": "ffcbb10a387d8dd24bbb5f32cf8505a364fda478d72fc283f3e2b152fe9bff85",
+          "mirrorSha256": "ffcbb10a387d8dd24bbb5f32cf8505a364fda478d72fc283f3e2b152fe9bff85"
+        },
+        {
+          "path": "tasks.md",
+          "canonicalSha256": "c0d60c427a0d7644ab93b3475f76377b6d410c45c25b069b3834503aee4df8f6",
+          "mirrorSha256": "c0d60c427a0d7644ab93b3475f76377b6d410c45c25b069b3834503aee4df8f6"
+        }
+      ]
+    },
+    {
+      "feature": "020-recipe-search-filter",
+      "canonicalFiles": 9,
+      "mirrorFiles": 9,
+      "statusLine": "**Status**: Implemented on main; RC acceptance pending",
+      "canonicalTasks": {
+        "checked": 39,
+        "open": 5,
+        "openIds": [
+          "T002",
+          "T040",
+          "T041",
+          "T043",
+          "T044"
+        ]
+      },
+      "mirrorTasks": {
+        "checked": 39,
+        "open": 5
+      },
+      "missingInMirror": [],
+      "mirrorOnly": [],
+      "duplicateTaskIds": [],
+      "byteDifferences": [],
+      "artifacts": [
+        {
+          "path": "checklists/requirements.md",
+          "canonicalSha256": "55dde6a8c04eb2cb1c7db9f183baae7cf87c2315e5654caec02e1b3e138add3c",
+          "mirrorSha256": "55dde6a8c04eb2cb1c7db9f183baae7cf87c2315e5654caec02e1b3e138add3c"
+        },
+        {
+          "path": "contracts/integration.md",
+          "canonicalSha256": "58449c3cd36613ccf05cd60d5501eaeaeadcefc0f5d7ce33cb2ca38654967ec1",
+          "mirrorSha256": "58449c3cd36613ccf05cd60d5501eaeaeadcefc0f5d7ce33cb2ca38654967ec1"
+        },
+        {
+          "path": "contracts/openapi.yaml",
+          "canonicalSha256": "03ed14b0848d4434170dfb072ffdba3472011835d91a08c9856542c0b5f9b955",
+          "mirrorSha256": "03ed14b0848d4434170dfb072ffdba3472011835d91a08c9856542c0b5f9b955"
+        },
+        {
+          "path": "data-model.md",
+          "canonicalSha256": "aa9717df6649bd1f64c03cc49d00c4a8b969a608a49d231791e79d872627ebf7",
+          "mirrorSha256": "aa9717df6649bd1f64c03cc49d00c4a8b969a608a49d231791e79d872627ebf7"
+        },
+        {
+          "path": "plan.md",
+          "canonicalSha256": "7c31d4dfcc8b2d7f4eba3a58d1e5d4994e44836cbb613b1da1db6a02fc473b5d",
+          "mirrorSha256": "7c31d4dfcc8b2d7f4eba3a58d1e5d4994e44836cbb613b1da1db6a02fc473b5d"
+        },
+        {
+          "path": "quickstart.md",
+          "canonicalSha256": "4620f55ab604b232400757983c5b9b036404be2315708cb7f6f48636b24319eb",
+          "mirrorSha256": "4620f55ab604b232400757983c5b9b036404be2315708cb7f6f48636b24319eb"
+        },
+        {
+          "path": "research.md",
+          "canonicalSha256": "0bf39a2449f3b7ae0c13aadeaf335aaf56ae01688c3d61f2ea8ea154cf6ede01",
+          "mirrorSha256": "0bf39a2449f3b7ae0c13aadeaf335aaf56ae01688c3d61f2ea8ea154cf6ede01"
+        },
+        {
+          "path": "spec.md",
+          "canonicalSha256": "e7866c33ce6fb3cac2ab43b68b16c60292f6859d9f6c5ef8b3292d7e5aec2089",
+          "mirrorSha256": "e7866c33ce6fb3cac2ab43b68b16c60292f6859d9f6c5ef8b3292d7e5aec2089"
+        },
+        {
+          "path": "tasks.md",
+          "canonicalSha256": "c989cf665226ae2cc6c0aee31bcc519f1ea93eba1ea438eb9bdd6b8a792cd47f",
+          "mirrorSha256": "c989cf665226ae2cc6c0aee31bcc519f1ea93eba1ea438eb9bdd6b8a792cd47f"
+        }
+      ]
+    },
+    {
+      "feature": "030-meal-planner",
+      "canonicalFiles": 9,
+      "mirrorFiles": 9,
+      "statusLine": "**Status**: Draft",
+      "canonicalTasks": {
+        "checked": 115,
+        "open": 5,
+        "openIds": [
+          "T024",
+          "T104",
+          "T107",
+          "T108",
+          "T109"
+        ]
+      },
+      "mirrorTasks": {
+        "checked": 0,
+        "open": 109
+      },
+      "missingInMirror": [],
+      "mirrorOnly": [],
+      "duplicateTaskIds": [],
+      "byteDifferences": [
+        {
+          "path": "contracts/integration.md",
+          "canonicalSha256": "552eb69b1c9a69b4585eaaa5fa488d24186c04947931cc6cdf06c94c7855c20a",
+          "mirrorSha256": "23636f81389301f6936f3c75885288cd6eef099aa57955cf982c076350a6336e",
+          "sameAfterLineEndingNormalization": false
+        },
+        {
+          "path": "contracts/openapi.yaml",
+          "canonicalSha256": "ad2093ac9f874d892466a2ee513185e1b75507c9dbb5888a9842fc1039c1ce07",
+          "mirrorSha256": "f1a7b619b68b76529533b153e38d537ebfea3bebf62c31768c1ab5097694481a",
+          "sameAfterLineEndingNormalization": false
+        },
+        {
+          "path": "data-model.md",
+          "canonicalSha256": "2560739f4530a0b25298f2dacc52cc4b839616d613ab4d4ab211252a118c9f72",
+          "mirrorSha256": "0be057d554693394cabbefe6a1fce64d84b3269478a012f2f78f63c4a03869fb",
+          "sameAfterLineEndingNormalization": false
+        },
+        {
+          "path": "plan.md",
+          "canonicalSha256": "01694b811b0ff59a2d6903a5d382f7d642b82a0c9590148e3d7df3663d0cf45e",
+          "mirrorSha256": "1b770e2b9e6ea2370fc147fc5ca12740af70b44e546bb1aba07f423247e984e0",
+          "sameAfterLineEndingNormalization": false
+        },
+        {
+          "path": "quickstart.md",
+          "canonicalSha256": "d1a6aa76cef0c2098bf0c930c821092ee5179fa68e770d0e313ba306b3d5c302",
+          "mirrorSha256": "e3f4074f901073ab2d5f6c8eb7c61c6a9babe5fc476102e90c925f0e2fa2eb61",
+          "sameAfterLineEndingNormalization": false
+        },
+        {
+          "path": "research.md",
+          "canonicalSha256": "781f18c5a72798114866bb87cc62ffce886701923ca41d85f51e04939bd2000c",
+          "mirrorSha256": "9566fc46feb94c246f0a93df7a6d40bf7b8089ebd90c9f22cd40996e01411a1a",
+          "sameAfterLineEndingNormalization": false
+        },
+        {
+          "path": "spec.md",
+          "canonicalSha256": "9d8e20e47fc4f70077c12d947de689b5b8caaf916116fea6f9ff02577fd4391f",
+          "mirrorSha256": "bb6968be24d9e3ae3bed7f4b47b58dd50b40985a0a15e6a9041852ee796d5b3a",
+          "sameAfterLineEndingNormalization": false
+        },
+        {
+          "path": "tasks.md",
+          "canonicalSha256": "ed05cfe58242b62668b702013265819cb50375a2bba0726c123004ab9530e13e",
+          "mirrorSha256": "1656fc3b4e81739fdc0c76c06c6cef948aa96947ae3e5ac2bed1e7d28181d8b2",
+          "sameAfterLineEndingNormalization": false
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "checklists/requirements.md",
+          "canonicalSha256": "cc42569ab9421efc0a93475632dc1af4d49b3f97d31fe3c1cd997e1ae0e64be1",
+          "mirrorSha256": "cc42569ab9421efc0a93475632dc1af4d49b3f97d31fe3c1cd997e1ae0e64be1"
+        },
+        {
+          "path": "contracts/integration.md",
+          "canonicalSha256": "552eb69b1c9a69b4585eaaa5fa488d24186c04947931cc6cdf06c94c7855c20a",
+          "mirrorSha256": "23636f81389301f6936f3c75885288cd6eef099aa57955cf982c076350a6336e"
+        },
+        {
+          "path": "contracts/openapi.yaml",
+          "canonicalSha256": "ad2093ac9f874d892466a2ee513185e1b75507c9dbb5888a9842fc1039c1ce07",
+          "mirrorSha256": "f1a7b619b68b76529533b153e38d537ebfea3bebf62c31768c1ab5097694481a"
+        },
+        {
+          "path": "data-model.md",
+          "canonicalSha256": "2560739f4530a0b25298f2dacc52cc4b839616d613ab4d4ab211252a118c9f72",
+          "mirrorSha256": "0be057d554693394cabbefe6a1fce64d84b3269478a012f2f78f63c4a03869fb"
+        },
+        {
+          "path": "plan.md",
+          "canonicalSha256": "01694b811b0ff59a2d6903a5d382f7d642b82a0c9590148e3d7df3663d0cf45e",
+          "mirrorSha256": "1b770e2b9e6ea2370fc147fc5ca12740af70b44e546bb1aba07f423247e984e0"
+        },
+        {
+          "path": "quickstart.md",
+          "canonicalSha256": "d1a6aa76cef0c2098bf0c930c821092ee5179fa68e770d0e313ba306b3d5c302",
+          "mirrorSha256": "e3f4074f901073ab2d5f6c8eb7c61c6a9babe5fc476102e90c925f0e2fa2eb61"
+        },
+        {
+          "path": "research.md",
+          "canonicalSha256": "781f18c5a72798114866bb87cc62ffce886701923ca41d85f51e04939bd2000c",
+          "mirrorSha256": "9566fc46feb94c246f0a93df7a6d40bf7b8089ebd90c9f22cd40996e01411a1a"
+        },
+        {
+          "path": "spec.md",
+          "canonicalSha256": "9d8e20e47fc4f70077c12d947de689b5b8caaf916116fea6f9ff02577fd4391f",
+          "mirrorSha256": "bb6968be24d9e3ae3bed7f4b47b58dd50b40985a0a15e6a9041852ee796d5b3a"
+        },
+        {
+          "path": "tasks.md",
+          "canonicalSha256": "ed05cfe58242b62668b702013265819cb50375a2bba0726c123004ab9530e13e",
+          "mirrorSha256": "1656fc3b4e81739fdc0c76c06c6cef948aa96947ae3e5ac2bed1e7d28181d8b2"
+        }
+      ]
+    },
+    {
+      "feature": "031-ai-weekly-meal-planner",
+      "canonicalFiles": 9,
+      "mirrorFiles": 9,
+      "statusLine": "**Status**: Draft",
+      "canonicalTasks": {
+        "checked": 107,
+        "open": 15,
+        "openIds": [
+          "T085a",
+          "T091",
+          "T093",
+          "T095",
+          "T097",
+          "T098",
+          "T099",
+          "T100",
+          "T101",
+          "T102",
+          "T103",
+          "T104",
+          "T105",
+          "T106",
+          "T107"
+        ]
+      },
+      "mirrorTasks": {
+        "checked": 0,
+        "open": 104
+      },
+      "missingInMirror": [],
+      "mirrorOnly": [],
+      "duplicateTaskIds": [],
+      "byteDifferences": [
+        {
+          "path": "contracts/integration.md",
+          "canonicalSha256": "4a5cd1ec35820b4d56140970624076856ae3b1667b0cce2431f41071a2a65572",
+          "mirrorSha256": "f3b32054f769233a0d1bc7a8952dcb460ce9299decb1bcce5f71174c397652aa",
+          "sameAfterLineEndingNormalization": false
+        },
+        {
+          "path": "contracts/openapi.yaml",
+          "canonicalSha256": "efabbc99048d351258d350595c8338892dbc9f23756a4ef86b916c3997430178",
+          "mirrorSha256": "5f0217a96d09c16e11e5f25b9519a3006644371a689ed2ff7823f5c75e7ae4ac",
+          "sameAfterLineEndingNormalization": false
+        },
+        {
+          "path": "data-model.md",
+          "canonicalSha256": "22bf0002a950c746eb0a3ea69bed3966f6cb187d3b598796f34a8f7fa81d841d",
+          "mirrorSha256": "ab1a8df8fe5a4fbe5d008f3e7ea8ceb2e12e525e773fbf385ca08d0f8c7d6984",
+          "sameAfterLineEndingNormalization": false
+        },
+        {
+          "path": "plan.md",
+          "canonicalSha256": "e67f69548716bd5341f31c91b2b439d6d3d8065a511ccb1a8590aec0dfce75fc",
+          "mirrorSha256": "a99334d2135a6c0dbb4579fe01a400a5ea7618874822dd58eb73b062cc8c2c51",
+          "sameAfterLineEndingNormalization": false
+        },
+        {
+          "path": "quickstart.md",
+          "canonicalSha256": "ba2c659414d74a057cc2e8ce264fbf5b4f38f541d1ff537a9cc767e454b46a78",
+          "mirrorSha256": "87a8e7426d00e78feb826f36ccd620996ce43d389a67daa05e2e5b2492a27855",
+          "sameAfterLineEndingNormalization": false
+        },
+        {
+          "path": "research.md",
+          "canonicalSha256": "63f429cc83072e3ae8d6104cf19ba7f7bac88fba2d57f934ad8172c81ca2ca1f",
+          "mirrorSha256": "950253daf5a0f46e8976084e41b64ddc2d03d72248353e198a021a496cc5a99b",
+          "sameAfterLineEndingNormalization": false
+        },
+        {
+          "path": "spec.md",
+          "canonicalSha256": "a695f3d74effcc474fe25a5e0601bb469f09f9c0e3c5c8f198d8e4ec8a8d704a",
+          "mirrorSha256": "afa9075902db707228149fbbe07cb3bf34075b31b5832f5a0d0eb9e9ea8daf0b",
+          "sameAfterLineEndingNormalization": false
+        },
+        {
+          "path": "tasks.md",
+          "canonicalSha256": "806dae1c00406c34c746a83d019dbc11e708cc899f7bd9264d63566915939e28",
+          "mirrorSha256": "b09be377addffb9d31561957e6c3acc3dd8cc9d4ed74c2e6c6934dc06158b51c",
+          "sameAfterLineEndingNormalization": false
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "checklists/requirements.md",
+          "canonicalSha256": "6edba28f3601580764a2bc1e33c5cec77e8921f712fce32bdd61a51fe303bd0c",
+          "mirrorSha256": "6edba28f3601580764a2bc1e33c5cec77e8921f712fce32bdd61a51fe303bd0c"
+        },
+        {
+          "path": "contracts/integration.md",
+          "canonicalSha256": "4a5cd1ec35820b4d56140970624076856ae3b1667b0cce2431f41071a2a65572",
+          "mirrorSha256": "f3b32054f769233a0d1bc7a8952dcb460ce9299decb1bcce5f71174c397652aa"
+        },
+        {
+          "path": "contracts/openapi.yaml",
+          "canonicalSha256": "efabbc99048d351258d350595c8338892dbc9f23756a4ef86b916c3997430178",
+          "mirrorSha256": "5f0217a96d09c16e11e5f25b9519a3006644371a689ed2ff7823f5c75e7ae4ac"
+        },
+        {
+          "path": "data-model.md",
+          "canonicalSha256": "22bf0002a950c746eb0a3ea69bed3966f6cb187d3b598796f34a8f7fa81d841d",
+          "mirrorSha256": "ab1a8df8fe5a4fbe5d008f3e7ea8ceb2e12e525e773fbf385ca08d0f8c7d6984"
+        },
+        {
+          "path": "plan.md",
+          "canonicalSha256": "e67f69548716bd5341f31c91b2b439d6d3d8065a511ccb1a8590aec0dfce75fc",
+          "mirrorSha256": "a99334d2135a6c0dbb4579fe01a400a5ea7618874822dd58eb73b062cc8c2c51"
+        },
+        {
+          "path": "quickstart.md",
+          "canonicalSha256": "ba2c659414d74a057cc2e8ce264fbf5b4f38f541d1ff537a9cc767e454b46a78",
+          "mirrorSha256": "87a8e7426d00e78feb826f36ccd620996ce43d389a67daa05e2e5b2492a27855"
+        },
+        {
+          "path": "research.md",
+          "canonicalSha256": "63f429cc83072e3ae8d6104cf19ba7f7bac88fba2d57f934ad8172c81ca2ca1f",
+          "mirrorSha256": "950253daf5a0f46e8976084e41b64ddc2d03d72248353e198a021a496cc5a99b"
+        },
+        {
+          "path": "spec.md",
+          "canonicalSha256": "a695f3d74effcc474fe25a5e0601bb469f09f9c0e3c5c8f198d8e4ec8a8d704a",
+          "mirrorSha256": "afa9075902db707228149fbbe07cb3bf34075b31b5832f5a0d0eb9e9ea8daf0b"
+        },
+        {
+          "path": "tasks.md",
+          "canonicalSha256": "806dae1c00406c34c746a83d019dbc11e708cc899f7bd9264d63566915939e28",
+          "mirrorSha256": "b09be377addffb9d31561957e6c3acc3dd8cc9d4ed74c2e6c6934dc06158b51c"
+        }
+      ]
+    },
+    {
+      "feature": "040-shopping-list",
+      "canonicalFiles": 9,
+      "mirrorFiles": 9,
+      "statusLine": "**Status**: Partially implemented on main (US1/US2 baseline in PRs #52/#59/#63; remaining capabilities and PA5 integration tracked in tasks.md, reconciled 2026-12-03 under SCRUM-92)",
+      "canonicalTasks": {
+        "checked": 37,
+        "open": 44,
+        "openIds": [
+          "T005",
+          "T013",
+          "T015",
+          "T020",
+          "T022",
+          "T027",
+          "T035",
+          "T038",
+          "T041",
+          "T043",
+          "T044",
+          "T045",
+          "T048",
+          "T051",
+          "T052",
+          "T053",
+          "T054",
+          "T055",
+          "T056",
+          "T057",
+          "T058",
+          "T059",
+          "T060",
+          "T061",
+          "T062",
+          "T063",
+          "T064",
+          "T065",
+          "T066",
+          "T067",
+          "T068",
+          "T069",
+          "T070",
+          "T071",
+          "T072",
+          "T073",
+          "T074",
+          "T075",
+          "T076",
+          "T077",
+          "T078",
+          "T079",
+          "T080",
+          "T081"
+        ]
+      },
+      "mirrorTasks": {
+        "checked": 37,
+        "open": 44
+      },
+      "missingInMirror": [],
+      "mirrorOnly": [],
+      "duplicateTaskIds": [],
+      "byteDifferences": [],
+      "artifacts": [
+        {
+          "path": "checklists/requirements.md",
+          "canonicalSha256": "523cf3f274cbecc7b4177a0f7fa68a7cd289fd35dfa68b576c2bb9d880aebd31",
+          "mirrorSha256": "523cf3f274cbecc7b4177a0f7fa68a7cd289fd35dfa68b576c2bb9d880aebd31"
+        },
+        {
+          "path": "contracts/integration.md",
+          "canonicalSha256": "e9c44c057ab59197a4442110df8cd8c518a059e70961021cda45403875ea0cc9",
+          "mirrorSha256": "e9c44c057ab59197a4442110df8cd8c518a059e70961021cda45403875ea0cc9"
+        },
+        {
+          "path": "contracts/openapi.yaml",
+          "canonicalSha256": "2002fc31e3155039928dbd4d4834ad597e3b2e1bd3052e27ecf8f7d947180c4c",
+          "mirrorSha256": "2002fc31e3155039928dbd4d4834ad597e3b2e1bd3052e27ecf8f7d947180c4c"
+        },
+        {
+          "path": "data-model.md",
+          "canonicalSha256": "f444073ab1c059b0fabd9d91a08466032f521c21fd875ca069ca7816591d5c54",
+          "mirrorSha256": "f444073ab1c059b0fabd9d91a08466032f521c21fd875ca069ca7816591d5c54"
+        },
+        {
+          "path": "plan.md",
+          "canonicalSha256": "0d368f5735267a5b702aca375f99681e41be6db7c6fd654545d4974818a394dd",
+          "mirrorSha256": "0d368f5735267a5b702aca375f99681e41be6db7c6fd654545d4974818a394dd"
+        },
+        {
+          "path": "quickstart.md",
+          "canonicalSha256": "94467c67375f8bcbbe4dd27d6ed058bbaca6b9d1bc3b3c1690a0db165d62e3b8",
+          "mirrorSha256": "94467c67375f8bcbbe4dd27d6ed058bbaca6b9d1bc3b3c1690a0db165d62e3b8"
+        },
+        {
+          "path": "research.md",
+          "canonicalSha256": "5c1aa698a641de72d0f9415576bd93ce118770f92708d4e23fe6c5a760fd5ba0",
+          "mirrorSha256": "5c1aa698a641de72d0f9415576bd93ce118770f92708d4e23fe6c5a760fd5ba0"
+        },
+        {
+          "path": "spec.md",
+          "canonicalSha256": "75dd4d05b2d44498a672bc06b2d8cf726bbfea956d0a821a7e5de7a81efa4ffe",
+          "mirrorSha256": "75dd4d05b2d44498a672bc06b2d8cf726bbfea956d0a821a7e5de7a81efa4ffe"
+        },
+        {
+          "path": "tasks.md",
+          "canonicalSha256": "9fe90740fb2d36d29e54c021a263eb80f3a8d6443dda246a675ca2ed345f3db7",
+          "mirrorSha256": "9fe90740fb2d36d29e54c021a263eb80f3a8d6443dda246a675ca2ed345f3db7"
+        }
+      ]
+    },
+    {
+      "feature": "050-cooking-mode",
+      "canonicalFiles": 9,
+      "mirrorFiles": 9,
+      "statusLine": "**Status**: Independent frontend implementation merged in PR #86 (2026-11-12); live 060/070 integration and physical-device acceptance remain open (reconciled 2026-12-03 under SCRUM-92)",
+      "canonicalTasks": {
+        "checked": 54,
+        "open": 0,
+        "openIds": []
+      },
+      "mirrorTasks": {
+        "checked": 54,
+        "open": 0
+      },
+      "missingInMirror": [],
+      "mirrorOnly": [],
+      "duplicateTaskIds": [],
+      "byteDifferences": [],
+      "artifacts": [
+        {
+          "path": "checklists/requirements.md",
+          "canonicalSha256": "ae15917db579e4031fbeb3a96616e4ae4ad79d0e7834129701db813e591a7d19",
+          "mirrorSha256": "ae15917db579e4031fbeb3a96616e4ae4ad79d0e7834129701db813e591a7d19"
+        },
+        {
+          "path": "contracts/integration.md",
+          "canonicalSha256": "73534506612ae62b78dd07bd75b28735c4c113409c300b158f3e79babad1185f",
+          "mirrorSha256": "73534506612ae62b78dd07bd75b28735c4c113409c300b158f3e79babad1185f"
+        },
+        {
+          "path": "data-model.md",
+          "canonicalSha256": "1d05a9806ccaa5504e4628ec355ff01be0ce223c9511303e3308a4aad86f38b8",
+          "mirrorSha256": "1d05a9806ccaa5504e4628ec355ff01be0ce223c9511303e3308a4aad86f38b8"
+        },
+        {
+          "path": "plan.md",
+          "canonicalSha256": "67bd0e8f671753ceb558436d4ebc9f139e6b5df06a60cdfe9f676c06553ebd56",
+          "mirrorSha256": "67bd0e8f671753ceb558436d4ebc9f139e6b5df06a60cdfe9f676c06553ebd56"
+        },
+        {
+          "path": "quickstart.md",
+          "canonicalSha256": "8615e3fc26f5e9ff03489c5874584a22a0e1297c35577e6c3ab0e0f575d64cbe",
+          "mirrorSha256": "8615e3fc26f5e9ff03489c5874584a22a0e1297c35577e6c3ab0e0f575d64cbe"
+        },
+        {
+          "path": "research.md",
+          "canonicalSha256": "c4dd592e380d134eb6259f7118ac749ca73da5fdd58384622b0d23dbc17ae714",
+          "mirrorSha256": "c4dd592e380d134eb6259f7118ac749ca73da5fdd58384622b0d23dbc17ae714"
+        },
+        {
+          "path": "spec.md",
+          "canonicalSha256": "d74e940e0877b96d49a16754dcaba12512be9e1eec30a9ba32444b441dd2afd0",
+          "mirrorSha256": "d74e940e0877b96d49a16754dcaba12512be9e1eec30a9ba32444b441dd2afd0"
+        },
+        {
+          "path": "tasks.md",
+          "canonicalSha256": "373efab2cf883cd2649eb9de3d951f50485b848c135d4d52798355276ff7b92f",
+          "mirrorSha256": "373efab2cf883cd2649eb9de3d951f50485b848c135d4d52798355276ff7b92f"
+        },
+        {
+          "path": "verification-2026-11-11.md",
+          "canonicalSha256": "5239a09a981953d05e2ce384b49e5ff2d7b95a7ade5f7332e14f7aef2b7f73d0",
+          "mirrorSha256": "5239a09a981953d05e2ce384b49e5ff2d7b95a7ade5f7332e14f7aef2b7f73d0"
+        }
+      ]
+    },
+    {
+      "feature": "060-recipe-editor",
+      "canonicalFiles": 9,
+      "mirrorFiles": 9,
+      "statusLine": "**Status**: Partially implemented (reconciled with `main @ 1608215` on 08/12/2026). The week-7 scope is on main: backend PR #129, wizard/autosave/My Recipes PR #128 and acceptance PR #147. Of the 42 tasks in [tasks.md](tasks.md), 32 are done and 10 are open. Still open: the public Recipe Detail page (open PR #119), editing a published recipe, archive/restore/delete, step photos and the RC quickstart run.",
+      "canonicalTasks": {
+        "checked": 33,
+        "open": 9,
+        "openIds": [
+          "T003",
+          "T004",
+          "T005",
+          "T027",
+          "T030",
+          "T037",
+          "T038",
+          "T041",
+          "T042"
+        ]
+      },
+      "mirrorTasks": {
+        "checked": 33,
+        "open": 9
+      },
+      "missingInMirror": [],
+      "mirrorOnly": [],
+      "duplicateTaskIds": [],
+      "byteDifferences": [],
+      "artifacts": [
+        {
+          "path": "checklists/requirements.md",
+          "canonicalSha256": "8aca9f89dd665d442025216c86fd39703f62e06554120fcea39632f72a93e1c9",
+          "mirrorSha256": "8aca9f89dd665d442025216c86fd39703f62e06554120fcea39632f72a93e1c9"
+        },
+        {
+          "path": "contracts/integration.md",
+          "canonicalSha256": "d11256fa9fa85170000c7524d465621752d7e54885d5a848a8851f23291132ef",
+          "mirrorSha256": "d11256fa9fa85170000c7524d465621752d7e54885d5a848a8851f23291132ef"
+        },
+        {
+          "path": "contracts/openapi.yaml",
+          "canonicalSha256": "be79d58ecc3ad5a29c4f2515d706dbcadf04cff28e6861e643b96fd61c3ca662",
+          "mirrorSha256": "be79d58ecc3ad5a29c4f2515d706dbcadf04cff28e6861e643b96fd61c3ca662"
+        },
+        {
+          "path": "data-model.md",
+          "canonicalSha256": "d8dd14dc990e08b179b5444827bf9a12b598a0dc4b1dca8d92b50aca8b0d2eca",
+          "mirrorSha256": "d8dd14dc990e08b179b5444827bf9a12b598a0dc4b1dca8d92b50aca8b0d2eca"
+        },
+        {
+          "path": "plan.md",
+          "canonicalSha256": "adc99f3100c2f4f82fd4a2fddc56cc940a61c3fd81a618918164ae412018ed4d",
+          "mirrorSha256": "adc99f3100c2f4f82fd4a2fddc56cc940a61c3fd81a618918164ae412018ed4d"
+        },
+        {
+          "path": "quickstart.md",
+          "canonicalSha256": "d54e369fab6e362164b90b934797916ca0875bf6a615bb7b3ba4a9743402af94",
+          "mirrorSha256": "d54e369fab6e362164b90b934797916ca0875bf6a615bb7b3ba4a9743402af94"
+        },
+        {
+          "path": "research.md",
+          "canonicalSha256": "2061d1c51db6c49f2ec7cc4382f0bfacee52395f856633ca69d585fdfce19f98",
+          "mirrorSha256": "2061d1c51db6c49f2ec7cc4382f0bfacee52395f856633ca69d585fdfce19f98"
+        },
+        {
+          "path": "spec.md",
+          "canonicalSha256": "6cd5ca0ba348ffafab03a23a61134a1fa5beb13d49176a2995a5398824b9fac1",
+          "mirrorSha256": "6cd5ca0ba348ffafab03a23a61134a1fa5beb13d49176a2995a5398824b9fac1"
+        },
+        {
+          "path": "tasks.md",
+          "canonicalSha256": "9598687542b1a989b59d6a3e3da2ea4658fe82b91708cc946ec05f1eafc215bc",
+          "mirrorSha256": "9598687542b1a989b59d6a3e3da2ea4658fe82b91708cc946ec05f1eafc215bc"
+        }
+      ]
+    },
+    {
+      "feature": "070-review-cooksnap",
+      "canonicalFiles": 8,
+      "mirrorFiles": 8,
+      "statusLine": "**Status**: Clarified",
+      "canonicalTasks": {
+        "checked": 74,
+        "open": 6,
+        "openIds": [
+          "T066",
+          "T067",
+          "T068",
+          "T069",
+          "T070",
+          "T071"
+        ]
+      },
+      "mirrorTasks": {
+        "checked": 74,
+        "open": 6
+      },
+      "missingInMirror": [],
+      "mirrorOnly": [],
+      "duplicateTaskIds": [],
+      "byteDifferences": [],
+      "artifacts": [
+        {
+          "path": "checklists/requirements.md",
+          "canonicalSha256": "e809b996a6d6b74250df41f39bd0b0486ecab30a64e09c7fe5e2d8106bb7e91f",
+          "mirrorSha256": "e809b996a6d6b74250df41f39bd0b0486ecab30a64e09c7fe5e2d8106bb7e91f"
+        },
+        {
+          "path": "contracts/openapi.yaml",
+          "canonicalSha256": "2fc9f850428b806f3f0c5c7c41e23f65ea9ff24e1e0522b884974176b4f3a780",
+          "mirrorSha256": "2fc9f850428b806f3f0c5c7c41e23f65ea9ff24e1e0522b884974176b4f3a780"
+        },
+        {
+          "path": "data-model.md",
+          "canonicalSha256": "e554a12305daa958166ae0225826edfbc42f7b0f54bbb4ddf9f4eb73d86843a9",
+          "mirrorSha256": "e554a12305daa958166ae0225826edfbc42f7b0f54bbb4ddf9f4eb73d86843a9"
+        },
+        {
+          "path": "plan.md",
+          "canonicalSha256": "23108633df69637bde40ee91cc02c51752679fe7655310a6c5c052a455ab89ed",
+          "mirrorSha256": "23108633df69637bde40ee91cc02c51752679fe7655310a6c5c052a455ab89ed"
+        },
+        {
+          "path": "quickstart.md",
+          "canonicalSha256": "6427ce850499755010f9d4c60f6fb47c2a4f9f3f923bc6d0948317bcefe64f5f",
+          "mirrorSha256": "6427ce850499755010f9d4c60f6fb47c2a4f9f3f923bc6d0948317bcefe64f5f"
+        },
+        {
+          "path": "research.md",
+          "canonicalSha256": "8330601da26e3699aa606325b0e7d74d6ff6234992ad19db2c4ad66be7358b37",
+          "mirrorSha256": "8330601da26e3699aa606325b0e7d74d6ff6234992ad19db2c4ad66be7358b37"
+        },
+        {
+          "path": "spec.md",
+          "canonicalSha256": "d3d234d38b3c6242043440005f89b3bfca7e8e3bfeef54a80b8a434b39034233",
+          "mirrorSha256": "d3d234d38b3c6242043440005f89b3bfca7e8e3bfeef54a80b8a434b39034233"
+        },
+        {
+          "path": "tasks.md",
+          "canonicalSha256": "6180fc4ae12e32c8ae2a6216374a08d38e387cce3bc92880d70bb2a79d603e86",
+          "mirrorSha256": "6180fc4ae12e32c8ae2a6216374a08d38e387cce3bc92880d70bb2a79d603e86"
+        }
+      ]
+    },
+    {
+      "feature": "080-bookmark-collection",
+      "canonicalFiles": 8,
+      "mirrorFiles": 8,
+      "statusLine": "**Status**: Draft",
+      "canonicalTasks": {
+        "checked": 38,
+        "open": 2,
+        "openIds": [
+          "T020",
+          "T037"
+        ]
+      },
+      "mirrorTasks": {
+        "checked": 38,
+        "open": 2
+      },
+      "missingInMirror": [],
+      "mirrorOnly": [],
+      "duplicateTaskIds": [],
+      "byteDifferences": [],
+      "artifacts": [
+        {
+          "path": "checklists/requirements.md",
+          "canonicalSha256": "84d174b9b9ed24756431a306bfd45c34198f719233ed3fa665ca57fb72d25517",
+          "mirrorSha256": "84d174b9b9ed24756431a306bfd45c34198f719233ed3fa665ca57fb72d25517"
+        },
+        {
+          "path": "contracts/openapi.yaml",
+          "canonicalSha256": "39b0328ee9ef53b02acf6f37c3fb8e60653645ca0f0d983311d935b5925e6ad0",
+          "mirrorSha256": "39b0328ee9ef53b02acf6f37c3fb8e60653645ca0f0d983311d935b5925e6ad0"
+        },
+        {
+          "path": "data-model.md",
+          "canonicalSha256": "84ff813c54b05c9d22cda1216adcfd33c89e9c10185d9a4785ab073376c260d5",
+          "mirrorSha256": "84ff813c54b05c9d22cda1216adcfd33c89e9c10185d9a4785ab073376c260d5"
+        },
+        {
+          "path": "plan.md",
+          "canonicalSha256": "4f33d0c01b3d0d5413c671eb487edb779f810052ddc448bf7308d64389d238a3",
+          "mirrorSha256": "4f33d0c01b3d0d5413c671eb487edb779f810052ddc448bf7308d64389d238a3"
+        },
+        {
+          "path": "quickstart.md",
+          "canonicalSha256": "1dc571ea0861b4aede7547568b712369809fde37957bc7a404bfd8bd70139553",
+          "mirrorSha256": "1dc571ea0861b4aede7547568b712369809fde37957bc7a404bfd8bd70139553"
+        },
+        {
+          "path": "research.md",
+          "canonicalSha256": "1dc51dae0d3f6ea3bef2fe171844de81cc7ed6bc0381984651a43203489efabf",
+          "mirrorSha256": "1dc51dae0d3f6ea3bef2fe171844de81cc7ed6bc0381984651a43203489efabf"
+        },
+        {
+          "path": "spec.md",
+          "canonicalSha256": "914e246a05a2317ab1e2c7c27e3511819395c1115740d7eb86a37cf5335380ac",
+          "mirrorSha256": "914e246a05a2317ab1e2c7c27e3511819395c1115740d7eb86a37cf5335380ac"
+        },
+        {
+          "path": "tasks.md",
+          "canonicalSha256": "848eda2c3a3989ba5dbfe85e46f1e785f0597cccdc1dbad498704a3c3dd13586",
+          "mirrorSha256": "848eda2c3a3989ba5dbfe85e46f1e785f0597cccdc1dbad498704a3c3dd13586"
+        }
+      ]
+    },
+    {
+      "feature": "090-nutrition-analysis",
+      "canonicalFiles": 9,
+      "mirrorFiles": 9,
+      "statusLine": "**Status**: Draft",
+      "canonicalTasks": {
+        "checked": 0,
+        "open": 82,
+        "openIds": [
+          "T001",
+          "T002",
+          "T003",
+          "T004",
+          "T005",
+          "T006",
+          "T007",
+          "T008",
+          "T009",
+          "T010",
+          "T011",
+          "T012",
+          "T013",
+          "T014",
+          "T015",
+          "T016",
+          "T017",
+          "T018",
+          "T019",
+          "T020",
+          "T021",
+          "T022",
+          "T023",
+          "T024",
+          "T025",
+          "T026",
+          "T027",
+          "T028",
+          "T029",
+          "T030",
+          "T031",
+          "T032",
+          "T033",
+          "T034",
+          "T035",
+          "T036",
+          "T037",
+          "T038",
+          "T039",
+          "T040",
+          "T041",
+          "T042",
+          "T043",
+          "T044",
+          "T045",
+          "T046",
+          "T047",
+          "T048",
+          "T049",
+          "T050",
+          "T051",
+          "T052",
+          "T053",
+          "T054",
+          "T055",
+          "T056",
+          "T057",
+          "T058",
+          "T059",
+          "T060",
+          "T061",
+          "T062",
+          "T063",
+          "T064",
+          "T065",
+          "T066",
+          "T067",
+          "T068",
+          "T069",
+          "T070",
+          "T071",
+          "T072",
+          "T073",
+          "T074",
+          "T075",
+          "T076",
+          "T077",
+          "T078",
+          "T079",
+          "T080",
+          "T081",
+          "T082"
+        ]
+      },
+      "mirrorTasks": {
+        "checked": 0,
+        "open": 82
+      },
+      "missingInMirror": [],
+      "mirrorOnly": [],
+      "duplicateTaskIds": [],
+      "byteDifferences": [],
+      "artifacts": [
+        {
+          "path": "checklists/requirements.md",
+          "canonicalSha256": "8ff9f3a27922de57b7a4d193a4bc4e38b67ebd866b9a2d3e57516c2dc36cf992",
+          "mirrorSha256": "8ff9f3a27922de57b7a4d193a4bc4e38b67ebd866b9a2d3e57516c2dc36cf992"
+        },
+        {
+          "path": "contracts/integration.md",
+          "canonicalSha256": "aa7f99ec68cf2fa5b1759a8a862f09d7afd5655b55c2fcb6d812f4ac471d9ac0",
+          "mirrorSha256": "aa7f99ec68cf2fa5b1759a8a862f09d7afd5655b55c2fcb6d812f4ac471d9ac0"
+        },
+        {
+          "path": "contracts/openapi.yaml",
+          "canonicalSha256": "649c02fd6bc1ab126c0f8e36f869ef0f04ff7f6204f3b7ed0d1c62dbaa8e8578",
+          "mirrorSha256": "649c02fd6bc1ab126c0f8e36f869ef0f04ff7f6204f3b7ed0d1c62dbaa8e8578"
+        },
+        {
+          "path": "data-model.md",
+          "canonicalSha256": "4044260de1bde29b9dbfebef802faae7eaa8730138852264fce9141ae1046f4e",
+          "mirrorSha256": "4044260de1bde29b9dbfebef802faae7eaa8730138852264fce9141ae1046f4e"
+        },
+        {
+          "path": "plan.md",
+          "canonicalSha256": "c6337cf250f20007ffe19969ae7cfb9efddae679cea437fc92d4c8640cf9b387",
+          "mirrorSha256": "c6337cf250f20007ffe19969ae7cfb9efddae679cea437fc92d4c8640cf9b387"
+        },
+        {
+          "path": "quickstart.md",
+          "canonicalSha256": "26d6ed60a1342065ad53a0c8d0b27505717c792e91f5a6f67e7f87309c031d52",
+          "mirrorSha256": "26d6ed60a1342065ad53a0c8d0b27505717c792e91f5a6f67e7f87309c031d52"
+        },
+        {
+          "path": "research.md",
+          "canonicalSha256": "7012d842f5bef0107ce72b1929f29af2f38fde59e272a5982a3f1697d1030055",
+          "mirrorSha256": "7012d842f5bef0107ce72b1929f29af2f38fde59e272a5982a3f1697d1030055"
+        },
+        {
+          "path": "spec.md",
+          "canonicalSha256": "d050a52f2f69ad17015e66c7f5f2dd28fed292e7c39d9c10452657fefcf12c0d",
+          "mirrorSha256": "d050a52f2f69ad17015e66c7f5f2dd28fed292e7c39d9c10452657fefcf12c0d"
+        },
+        {
+          "path": "tasks.md",
+          "canonicalSha256": "2f00ef0fe9dff074821af82eb43006972e03a2a88f56e675b7926964d28fa26b",
+          "mirrorSha256": "2f00ef0fe9dff074821af82eb43006972e03a2a88f56e675b7926964d28fa26b"
+        }
+      ]
+    },
+    {
+      "feature": "100-admin-moderation",
+      "canonicalFiles": 9,
+      "mirrorFiles": 9,
+      "statusLine": "**Status**: Clarified",
+      "canonicalTasks": {
+        "checked": 85,
+        "open": 0,
+        "openIds": []
+      },
+      "mirrorTasks": {
+        "checked": 85,
+        "open": 0
+      },
+      "missingInMirror": [],
+      "mirrorOnly": [],
+      "duplicateTaskIds": [],
+      "byteDifferences": [],
+      "artifacts": [
+        {
+          "path": "checklists/requirements.md",
+          "canonicalSha256": "4377d41270937a2533d066307d559b4fefe625ac427809a953ef9dedd0f0cd95",
+          "mirrorSha256": "4377d41270937a2533d066307d559b4fefe625ac427809a953ef9dedd0f0cd95"
+        },
+        {
+          "path": "contracts/integration.md",
+          "canonicalSha256": "49ed658f0dd028f0e1f4b299e69721f48b508789e498aa56e8a234e045f1902c",
+          "mirrorSha256": "49ed658f0dd028f0e1f4b299e69721f48b508789e498aa56e8a234e045f1902c"
+        },
+        {
+          "path": "contracts/openapi.yaml",
+          "canonicalSha256": "e2864e3d56a680afbe57d208ff629ce93f2cc2e89300fa8111c36e580fb5395a",
+          "mirrorSha256": "e2864e3d56a680afbe57d208ff629ce93f2cc2e89300fa8111c36e580fb5395a"
+        },
+        {
+          "path": "data-model.md",
+          "canonicalSha256": "c36a06bdf411a7933b15741bd6e39f91fbf992bc5caed700d92a7040b9601f10",
+          "mirrorSha256": "c36a06bdf411a7933b15741bd6e39f91fbf992bc5caed700d92a7040b9601f10"
+        },
+        {
+          "path": "plan.md",
+          "canonicalSha256": "9933478c9a486bc7ca3b6d8cfdf88e622fce392e2edfba9d2dda99efcb7cdca3",
+          "mirrorSha256": "9933478c9a486bc7ca3b6d8cfdf88e622fce392e2edfba9d2dda99efcb7cdca3"
+        },
+        {
+          "path": "quickstart.md",
+          "canonicalSha256": "66a1604cc0e789e9424ed97361952a4dbd2e2a0438990f300be5e776c849cf8d",
+          "mirrorSha256": "66a1604cc0e789e9424ed97361952a4dbd2e2a0438990f300be5e776c849cf8d"
+        },
+        {
+          "path": "research.md",
+          "canonicalSha256": "aa2e46bf16abb34848f2e67b8d2c7634bce6338f828daf178c31380d1c1ec7c4",
+          "mirrorSha256": "aa2e46bf16abb34848f2e67b8d2c7634bce6338f828daf178c31380d1c1ec7c4"
+        },
+        {
+          "path": "spec.md",
+          "canonicalSha256": "5fc09822d9cd241a96bfcde99b642856ea8ba07380a0b537d204a8e927027a4c",
+          "mirrorSha256": "5fc09822d9cd241a96bfcde99b642856ea8ba07380a0b537d204a8e927027a4c"
+        },
+        {
+          "path": "tasks.md",
+          "canonicalSha256": "f7192accc3ffe39d0915aa3b54f33226dd126a3f0bbd4913cb4bf2221be9b857",
+          "mirrorSha256": "f7192accc3ffe39d0915aa3b54f33226dd126a3f0bbd4913cb4bf2221be9b857"
+        }
+      ]
+    }
+  ],
+  "sharedArtifacts": [
+    {
+      "canonical": ".specify/templates/checklist-template.md",
+      "mirror": "src/templates/checklist-template.md",
+      "same": true,
+      "canonicalSha256": "856532b3cb66171c662cc16f16b31a5856e4655a8666aad1e545bbfc7f603ca1",
+      "mirrorSha256": "856532b3cb66171c662cc16f16b31a5856e4655a8666aad1e545bbfc7f603ca1"
+    },
+    {
+      "canonical": ".specify/templates/constitution-template.md",
+      "mirror": "src/templates/constitution-template.md",
+      "same": true,
+      "canonicalSha256": "ce7549540fa45543cca797a150201d868e64495fdff39dc38246fb17bd4024b3",
+      "mirrorSha256": "ce7549540fa45543cca797a150201d868e64495fdff39dc38246fb17bd4024b3"
+    },
+    {
+      "canonical": ".specify/templates/plan-template.md",
+      "mirror": "src/templates/plan-template.md",
+      "same": true,
+      "canonicalSha256": "7e637502d41eccf0ca672496636365691fdca62ef37b27ec07fcb412dbfa90d4",
+      "mirrorSha256": "7e637502d41eccf0ca672496636365691fdca62ef37b27ec07fcb412dbfa90d4"
+    },
+    {
+      "canonical": ".specify/templates/spec-template.md",
+      "mirror": "src/templates/spec-template.md",
+      "same": true,
+      "canonicalSha256": "3945437fc35cd30a5b2bf7beea680337c3516826d3efa5a6b92c4a7eca1ba28e",
+      "mirrorSha256": "3945437fc35cd30a5b2bf7beea680337c3516826d3efa5a6b92c4a7eca1ba28e"
+    },
+    {
+      "canonical": ".specify/templates/tasks-template.md",
+      "mirror": "src/templates/tasks-template.md",
+      "same": true,
+      "canonicalSha256": "fc29a233f6f5a27ca31f1aa46b596af6500c627441c6e62b2bc4a1d721525842",
+      "mirrorSha256": "fc29a233f6f5a27ca31f1aa46b596af6500c627441c6e62b2bc4a1d721525842"
+    },
+    {
+      "canonical": ".specify/memory/constitution.md",
+      "mirror": "src/constitution.md",
+      "same": true,
+      "canonicalSha256": "b2617e07411f08fd4dbdb77340fbaca6be5097a260b3c893a84f1057d780e295",
+      "mirrorSha256": "b2617e07411f08fd4dbdb77340fbaca6be5097a260b3c893a84f1057d780e295"
+    }
+  ]
+}

@@ -3,9 +3,9 @@
 **Course:** CS300 - CSC13002 - Introduction to Software Engineering  
 **Project Name:** WikiCook — Intelligent Culinary & Meal Planning Ecosystem  
 **Document Title:** Detailed Use-Case Specifications covering all 10 Vision §5 Product Features (68 Use Cases)  
-**Sprint Cycle:** Sprint 04 (Project Assignment 4 — Part A, Revised Use-Case Specification; first edition Sprint 03 — Part D)  
-**Document Version:** 2.1.1 (Second Edition — PA4 Part A revision of Sections 9, 10, 12, and `UC-100-02`, `SCRUM-71`; first edition `v1.0` – `v1.4`, Sprint 03)  
-**Status:** Finalized / Reviewed for PA4 *(Aligned with Use-Case Model `v2.0.2` and PA4 Part E implementation on `main`; review confirmed in PR #109 and PR #116)*
+**Sprint Cycle:** Sprint 05 (Project Assignment 5 — final product documents, `SCRUM-109`); second edition Sprint 04 (PA4 Part A); first edition Sprint 03 (PA3 Part D)  
+**Document Version:** 3.0 (Final Edition — implementation status of all 68 use cases on `main` and flow corrections, `SCRUM-109`; second edition `v2.0` – `v2.1.1`, Sprint 04; first edition `v1.0` – `v1.4`, Sprint 03)  
+**Status:** Final, review pending *(Aligned with Use-Case Model `v3.0` and the final product on `main` at `d580fbb`, 08/12/2026; reviewer Trần Nguyễn Công Chung, pending)*
 
 ---
 
@@ -13,6 +13,7 @@
 
 | Document Section | Section Title | Performed by (Author) | Reviewed by | Edited by | Jira Task |
 | :---: | :--- | :---: | :---: | :---: | :---: |
+| **Section 0** *(v3.0)* | Final Product Implementation Status (all 68 use cases) and the `v3.0` corrections in Sections 7, 10 and 13 | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Trần Nguyễn Công Chung (itzchugnn)**, pending | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | `SCRUM-109` |
 | **Section 1** | Use-Case Specifications for Feature 040: Smart Shopping List (`UC-040-01` – `UC-040-05`) | **Lê Quốc Hưng (LqHung06)** | **Trần Nguyễn Công Chung (itzchugnn)** | **Lê Quốc Hưng (LqHung06)** | `SCRUM-53` |
 | **Section 2** | Use-Case Specifications for Feature 050: Cooking Mode (`UC-050-01` – `UC-050-05`) | **Lê Quốc Hưng (LqHung06)** | **Trần Nguyễn Công Chung (itzchugnn)** | **Lê Quốc Hưng (LqHung06)** | `SCRUM-53` |
 | **Section 3** | Traceability Matrix (Requirements & User Stories to Use Cases) | **Lê Quốc Hưng (LqHung06)** | **Trần Nguyễn Công Chung (itzchugnn)** | **Lê Quốc Hưng (LqHung06)** | `SCRUM-53` |
@@ -43,6 +44,7 @@
 | **18/11/2026** | `v2.0` | Second Edition, PA4 Part A (`SCRUM-71`). No TA feedback on PA3 was received; self-audit of Sections 9, 10 and 12 against the clarified specs `010`, `011` and `070`, their `contracts/openapi.yaml` and the backend merged into `main` (`SCRUM-74`, `SCRUM-75`, `SCRUM-77`), mirrored on Use-Case Model `v2.0` (`SCRUM-70`). **Added:** `UC-010-05` Sign Out (moved from `UC-010-02` AF 2.13), `UC-011-06` View Public Profile (moved from `UC-011-02` Step 10, AF 2.6, AF 2.17), `UC-070-07` Mark Review as Helpful (moved from `UC-070-04` Step 6) and `UC-070-08` Update Recipe Rating Summary (included use case with a Trigger; the recalculation repeated in `UC-070-01`, `UC-070-03`, `UC-070-05` now refers to it). **Revised:** `UC-010-01` – `UC-010-04` and `UC-011-01` – `UC-011-05` to the clarified specs and contract (closed open questions, endpoints and error codes; implementation status of password, deletion and Google flows); `UC-011-05` also included by `UC-030-01` and `UC-031-05`; `UC-070-01` – `UC-070-06` rewritten against the review code (endpoints, validation, report reasons, `403`/`404`/`409`/`429` answers, upload limits, automatic hiding at 10 reports), `UC-070-06` now **extended by** `UC-070-01` / `UC-070-03`, `UC-070-02` also extends `UC-070-03`. Endpoints, codes and limits not found in the spec, contract or code removed. Traceability, screen mapping and open questions of Sections 9, 10 and 12 updated (`[OQ-011-09]`, `[OQ-070-07]` – `[OQ-070-18]` record spec-vs-code differences); recipe-detail row `EP-6 Reviews` lists `UC-070-03`, `UC-070-05`, `UC-070-07`. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 | **20/11/2026** | `v2.1` | Section 13 (`UC-100-02`): Aligned cascading rating recalculation to include `UC-070-08 Update Recipe Rating Summary` per Use-Case Model v2.0; noted implementation status on `main` via reference to `[OQ-070-18]`. Confirmed QA review for Sections 9, 10, 12 (`SCRUM-71`). | Trần Nguyễn Công Chung (`itzchugnn`) |
 | **21/11/2026** | `v2.1.1` | Added the review record of Sections 9, 10 and 12 below this table: what the reviewer checked them against on `main` and what was found (`SCRUM-71`). No use case changed. | Lê Quốc Hưng (`LqHung06`) |
+| **08/12/2026** | `v3.0` | Final Edition (`SCRUM-109`), checked against the final product on `main` at `d580fbb` (backend controllers, frontend routes, Spec Kit `tasks.md`) and mirrored on Use-Case Model `v3.0`. **Added:** Section 0 with the implementation status of all 68 use cases (45 Implemented, 8 Partial, 8 In progress in open PRs #134 and #143, 7 Not built) and a *Final status (v3.0)* note under every use case that is not fully implemented or whose flow changed. **Corrected to the code:** `UC-060-01` / `UC-060-03` / `UC-060-04` (submit needs a verified e-mail, `403 EMAIL_NOT_VERIFIED`; the recipe stays `PENDING` until a Moderator decides; resubmission from `REVISION_REQUESTED`; withdraw; `409`/`422`/`429` codes; limit of 10 submissions per rolling 24 hours; step photos, copy, delete, archive and restore not built); `UC-011-03` / `UC-011-04` (implemented in PR #136; a Google-only account re-authenticates with a one-time e-mail link, PR #139, instead of Google `intent=reauth`); `UC-070-08` and `UC-100-02` (Moderator hide and restore implemented, `[OQ-070-18]` closed); `UC-060-07` / `UC-100-01` (separate ingredient-proposal queue). No use case added, removed or renumbered; flows of use cases that are not built are kept as the approved specification. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 
 > [!NOTE]
 > **Review record, Sections 9, 10 and 12 (`v2.0`, `SCRUM-71`).** Reviewer: Trần Nguyễn Công Chung (`itzchugnn`), 20–21/11/2026, PR #109. Written down by Lê Quốc Hưng from the reviewer's notes on PR #109 and checked again against `main` at `84844a6` (21/11/2026); four details of those notes are corrected here.
@@ -55,6 +57,93 @@
 
 > [!NOTE]
 > **Use-Case Model Alignment Notice:** The formal Use-Case Model (`docs/requirements/use-case-model.md`) is currently being drafted by Nguyễn Đức Duy under `SCRUM-49` (freeze date: November 02, 2026). The Use Case IDs (`UC-040-01` through `UC-040-05` and `UC-050-01` through `UC-050-05`) and titles documented herein represent the official engineering proposal derived directly from ratified specifications `specs/040-shopping-list/spec.md` and `specs/050-cooking-mode/spec.md`. Once `SCRUM-49` completes model freeze on November 02, any identifier discrepancies will be reconciled during the review phase (`SCRUM-53` final edition, due November 03).
+
+---
+
+## 0. FINAL PRODUCT IMPLEMENTATION STATUS (v3.0)
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
+This section records what the final product on `main` (`d580fbb`, 08/12/2026) actually delivers for each use case of this document, so that a reader can tell approved behaviour from running behaviour. It was checked against the backend controllers under `src/backend/wikicook-app/src/main/java/com/wikicook/`, the frontend routes in `src/frontend/src/app/routes.tsx` and the `tasks.md` of every Spec Kit folder; open pull requests were read only to name the work still in progress. The status values are those of Use-Case Model `v3.0`, Section 1.2:
+
+- **Implemented** — the flow works end to end on `main`.
+- **Partial** — part of the flow is on `main`; the missing part is named in the table.
+- **In progress** — the code is in an open pull request not merged into `main` (#134 for `080`, #143 for `090`, #119 for the full Recipe Detail page and the meal-plan import).
+- **Not built** — no code on `main` and no open pull request.
+
+The specifications in Sections 1 – 17 keep the approved behaviour of each use case. Where the code differs, a *Final status (v3.0)* note directly under the use-case title says so, and the flows of `UC-060-01`, `UC-060-03`, `UC-060-04`, `UC-011-03` and `UC-011-04` are corrected in place (marked *v3.0*). Use cases that are In progress or Not built are **not** delivered by the final product, even though their flows below are written in full.
+
+**Totals:** 45 Implemented, 8 Partial, 8 In progress, 7 Not built (68 use cases).
+
+| UC ID | Use Case | Status on `main` | Note |
+| :--- | :--- | :--- | :--- |
+| `UC-010-01` | Register Account & Verify Email | **Implemented** |  |
+| `UC-010-02` | Sign In with Email & Password | **Implemented** |  |
+| `UC-010-03` | Reset Forgotten Password | **Implemented** |  |
+| `UC-010-04` | Sign In with Google | **Implemented** |  |
+| `UC-010-05` | Sign Out | **Implemented** |  |
+| `UC-011-01` | Set Up Dietary Profile | **Implemented** |  |
+| `UC-011-02` | Edit Public Profile & Avatar | **Implemented** |  |
+| `UC-011-03` | Change or Set Password | **Implemented** | PR #136; a Google-only account re-authenticates by one-time e-mail link (PR #139), not Google `intent=reauth`. |
+| `UC-011-04` | Delete Account | **Implemented** | PR #136, #139; same e-mail-link re-authentication; banned accounts close through `/account-closure`. |
+| `UC-011-05` | Apply Dietary Hard Rules | **Implemented** |  |
+| `UC-011-06` | View Public Profile | **Implemented** |  |
+| `UC-020-01` | Search Recipes by Keyword | **Implemented** |  |
+| `UC-020-02` | Filter Search Results | **Implemented** | The calories group is not offered while `090` provides no estimates (AF 2.3 note; `090` in PR #143). |
+| `UC-020-03` | Hide Recipes Conflicting with Dietary Profile | **Implemented** |  |
+| `UC-020-04` | Sort, Paginate & Share Results | **Implemented** |  |
+| `UC-020-05` | Find Recipes by Pantry Ingredients | **Not built** | Planned increment. |
+| `UC-020-06` | View Recipe Details | **Partial** | `GET /api/v1/recipes/{id}` on `main`; `/recipes/:id` shows only the reviews block; full page in PR #119. |
+| `UC-030-01` | Fill Meal Plan Slots | **Implemented** |  |
+| `UC-030-02` | Add Recipe to Plan from Detail Page | **Partial** | Button component exists, mounted by no page until the detail page (PR #119). |
+| `UC-030-03` | Rearrange, Replace & Remove Planned Dishes | **Implemented** | Moving uses a "Move to" menu, no drag-and-drop. |
+| `UC-030-04` | Navigate Weeks & Start an Empty Week | **Implemented** |  |
+| `UC-030-05` | Send Week to Shopping List | **Partial** | `GET …/shopping-handoff` and the button exist; the import page is not on `main` (PR #119). |
+| `UC-031-01` | Generate AI Weekly Meal Plan | **Implemented** |  |
+| `UC-031-02` | Review, Adjust & Confirm AI Draft | **Implemented** |  |
+| `UC-031-03` | Validate AI Recipe Picks | **Implemented** |  |
+| `UC-031-04` | Generate Backup Draft without AI | **Implemented** | Offline and cancel flows in PR #145. |
+| `UC-031-05` | Suggest Recipes for One Slot | **Implemented** | PR #145. |
+| `UC-031-06` | Sync Recipe Embeddings | **Implemented** | Event listener on publish, approved revision and archive, plus a reconcile job. |
+| `UC-040-01` | Manage Active Shopping List & Custom Items | **Implemented** |  |
+| `UC-040-02` | Import Ingredients from Recipe or Meal Plan | **Partial** | Recipe import (scaling, merge, provenance) in the API, no page opens its panel yet; meal-plan import in PR #119. |
+| `UC-040-03` | In-Store Supermarket Checklist & Aisle Organization | **Partial** | Items can be ticked; aisle change, clear purchased and undo not built. |
+| `UC-040-04` | Offline Shopping Mode & Background Synchronization | **Not built** | No sync endpoint or offline queue. |
+| `UC-040-05` | Export, Plaintext Copy & Print Shopping List | **Not built** |  |
+| `UC-050-01` | Launch Full-Screen Cooking Mode & Keep Display Awake | **Partial** | Recipes come from a bundled catalogue seed, not `GET /recipes/{id}`; started from a meal-plan slot. |
+| `UC-050-02` | Step-by-Step Cooking Navigation & Ingredient View | **Implemented** | Frontend only. |
+| `UC-050-03` | Manage Concurrent Kitchen Timers & Alarms | **Implemented** | Frontend only. |
+| `UC-050-04` | Hands-Free Voice-Assisted Cooking Navigation | **Implemented** | Frontend only, where the browser offers speech recognition. |
+| `UC-050-05` | Session Recovery & Interruption Protection | **Implemented** | Frontend only. |
+| `UC-060-01` | Create Recipe with Wizard & Submit for Review | **Implemented** | Flow corrected in `v3.0`; step photos not built. |
+| `UC-060-02` | Save & Resume Draft | **Implemented** | Local recovery on the device and `409 VERSION_CONFLICT` handling. |
+| `UC-060-03` | Revise Recipe after Moderator Decision | **Partial** | Resubmit and withdraw built; copy of a rejected recipe and delete not built. |
+| `UC-060-04` | Manage My Recipes | **Partial** | Tabs with counts, resume, view, withdraw; delete, archive, restore, edit published not built. |
+| `UC-060-05` | Edit Published Recipe | **Not built** | Moderator side of revisions exists in `100`; the author cannot open a published recipe for editing. |
+| `UC-060-06` | Archive, Restore or Delete Recipe | **Not built** |  |
+| `UC-060-07` | Propose New Ingredient | **Implemented** | Decided in the separate ingredient-proposal queue (approve, merge, reject). |
+| `UC-070-01` | Rate & Review Recipe | **Implemented** |  |
+| `UC-070-02` | Upload Cooksnap Photos | **Implemented** |  |
+| `UC-070-03` | Edit or Delete Own Review | **Implemented** |  |
+| `UC-070-04` | Browse, Sort & Filter Reviews | **Implemented** |  |
+| `UC-070-05` | Report Review or Cooksnap | **Implemented** | The API also accepts recipe and user reports; no screen sends them. |
+| `UC-070-06` | Respond to Post-Cooking Review Prompt | **Not built** | Cooking Mode has a hand-off hook that no review screen uses. |
+| `UC-070-07` | Mark Review as Helpful | **Implemented** |  |
+| `UC-070-08` | Update Recipe Rating Summary | **Implemented** | Also on Moderator hide and restore (`UC-100-02`). |
+| `UC-080-01` | Save Recipe with One Tap | **In progress** | Open PR #134. |
+| `UC-080-02` | Add Recipe to Collections | **In progress** | Open PR #134. |
+| `UC-080-03` | Create, Rename & Delete Collection | **In progress** | Open PR #134. |
+| `UC-080-04` | Browse Saved Recipes & Collections | **In progress** | Open PR #134. |
+| `UC-090-01` | View Nutrition per Serving | **In progress** | Open PR #143. |
+| `UC-090-02` | Estimate Nutrition on Publication or Change | **In progress** | Open PR #143. |
+| `UC-090-03` | Validate AI Nutrition Estimate | **In progress** | Open PR #143. |
+| `UC-090-04` | View Allergen Warnings & AI Diet Labels | **In progress** | Open PR #143. |
+| `UC-090-05` | Review, Recalculate & Hide Estimates | **Not built** | `/admin/nutrition` is an empty slot; PR #143 leaves US7 to later work. |
+| `UC-100-01` | Moderate Recipe Submission | **Implemented** | Includes bulk moderation; the nutrition «include» waits for `090`. |
+| `UC-100-02` | Process Content Reports | **Implemented** |  |
+| `UC-100-03` | Manage User Accounts & Roles | **Implemented** |  |
+| `UC-100-04` | Manage Categories & Taxonomies | **Implemented** |  |
+| `UC-100-05` | Curate Featured Recipes | **Implemented** |  |
+| `UC-100-06` | View Dashboard & Audit Trail | **Implemented** |  |
 
 ---
 
@@ -159,6 +248,8 @@ Enables an authenticated user to maintain a centralized active shopping list (`S
 ### UC-040-02: Import Ingredients from Recipe or Meal Plan with Scaling & Unit Conversion
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Lê Quốc Hưng (LqHung06)*
 
+> **Final status (v3.0, `SCRUM-109`):** **Partial.** Import from one recipe with scaling, merging, unit conversion and provenance works in the API (`POST /api/v1/shopping-lists/active/import/recipe`, `GET …/items/{clientUuid}/provenance`) and its panel exists in the frontend, but no page on `main` opens it until the Recipe Detail page lands. Import from a meal plan is not on `main` (PR #119).
+
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-040-02`
 - **Use Case Name:** Import Ingredients from Recipe or Meal Plan with Serving Scaling and Unit Normalization
@@ -257,6 +348,8 @@ Allows a cook to import ingredient sets into their active shopping list from an 
 ### UC-040-03: In-Store Supermarket Checklist & Aisle Organization
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Lê Quốc Hưng (LqHung06)*
 
+> **Final status (v3.0, `SCRUM-109`):** **Partial.** Items can be ticked on the checklist (optimistic, local). Aisle reclassification, aisle memory, clearing purchased items and undo have no endpoint on `main` (`040` tasks T052 – T060 open).
+
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-040-03`
 - **Use Case Name:** In-Store Checklist Operation, Single-Handed Check, Undo Soft-Clear, and Aisle Reassignment
@@ -265,24 +358,17 @@ Allows a cook to import ingredient sets into their active shopping list from an 
 - **Primary Actor:** **Busy Home Cook** (Member, holding device in one hand in supermarket).
 
 #### 3. Description
-Provides the primary in-store shopping experience. Items are grouped under standard supermarket department headers. The actor checks off items with oversized touch targets, sees items cross out and move to a collapsed "Đã mua" (Purchased) section within 50ms, inspects a live progress meter, soft-clears purchased items with a 5-second undo toast, and reassigns items to different aisles with optional permanent preference persistence.
+Provides the primary in-store shopping experience. Items are grouped by dish (spec 040 Q14, revised 2026-12-09): a "Dùng chung nhiều món" section, one section per dish, then "Món tự thêm". The actor checks off items with oversized touch targets, sees items cross out in place within 50ms (a dish bought in full moves to the end), inspects a live progress meter, soft-clears purchased items with a 5-second undo toast, and reassigns items to different aisles with optional permanent preference persistence.
 
 #### 4. Preconditions
 - The active shopping list contains at least one item.
 - The user is in the shopping list view.
 
 #### 5. Basic Flow
-1. **View Aisle Groupings:** The actor views the active list. Items are organized under standardized aisle category headers:
-   - "Rau củ quả" (Produce)
-   - "Thịt & Hải sản" (Meat & Seafood)
-   - "Trứng & Sữa" (Dairy & Eggs)
-   - "Gia vị & Đồ khô" (Pantry & Spices)
-   - "Thực phẩm đông lạnh" (Frozen)
-   - "Đồ dùng khác" (General / Household)
-   Each header displays an icon and an unpurchased item badge count.
+1. **View Dish Groupings:** The actor views the active list, grouped by dish (spec 040 Q14): "Dùng chung nhiều món" (ingredients of 3+ dishes, listed once with their total), one section per dish with its cover photo, "×N" when planned N times and its own share of each ingredient, then "Món tự thêm". Each section shows its unpurchased count ("còn 3/5", "Đã đủ"); 6 sections per page. Each item keeps its aisle, shown in the item details.
 2. **Check Off Item:** As the actor places an item (e.g., "Cà chua, 500g") into their supermarket cart, they tap the checkbox (dimension $\ge 48 \times 48$px).
-3. **Optimistic Visual Update:** In $< 50$ms, the system updates the checkbox to checked, strikes through the text, decrements the category badge count, and updates the top sticky progress bar (e.g., *"Đã mua 5/12 món (42%)"*).
-4. **Relocate to Purchased Section:** The item smoothly animates and relocates into a collapsed `"Đã mua"` subsection at the bottom of the category.
+3. **Optimistic Visual Update:** In $< 50$ms, the system updates the checkbox to checked, strikes through the text, decrements the section count, and updates the top sticky progress bar (e.g., *"Đã mua 5/12 món (42%)"*).
+4. **Finish a Dish:** The item stays in place, struck through; once every item of a section is checked, the section shows "Đã đủ" and moves to the end of the list.
 5. **Soft-Clear Purchased Items:** After checking several items, the actor taps "Xóa các món đã mua" (Clear Purchased Items) at the bottom of the list.
 6. **Execute Soft-Clear:** The system sets `isCleared = true` on all checked items, instantly hides them from the active checklist view, and displays a 5-second transient undo snackbar: *"Đã xóa 5 món đã mua. [Hoàn tác]"*.
 7. **Complete Shopping Trip:** The actor proceeds through all aisles until the progress bar reaches 100% (*"Đã mua 12/12 món (100%)"*).
@@ -354,6 +440,8 @@ Provides the primary in-store shopping experience. Items are grouped under stand
 
 ### UC-040-04: Offline Shopping Mode & Background Synchronization
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Lê Quốc Hưng (LqHung06)*
+
+> **Final status (v3.0, `SCRUM-109`):** **Not built.** There is no sync endpoint and no offline mutation queue on `main` (`040` tasks T061 – T069 open). The flows below are the approved specification only.
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-040-04`
@@ -428,6 +516,8 @@ Guarantees uninterrupted shopping list usability when cellular and Wi-Fi signals
 ### UC-040-05: Export, Plaintext Copy & Print Shopping List
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Lê Quốc Hưng (LqHung06)*
 
+> **Final status (v3.0, `SCRUM-109`):** **Not built.** Plain-text copy and the print layout are not on `main` (`040` tasks T070 – T075 open).
+
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-040-05`
 - **Use Case Name:** Export Shopping List, Copy Formatted Plaintext, and Print Paper Checklist
@@ -444,16 +534,16 @@ Allows a user to export the active shopping list into clean, structured plain te
 #### 5. Basic Flow
 1. **Open Share Menu:** In the shopping list view, the actor taps the "Chia sẻ" (Share) action button.
 2. **Select Copy Plaintext:** The actor selects "Sao chép danh sách" (Copy List).
-3. **Format Text:** The system reads the active list, filters unpurchased items (or all items, depending on user settings), groups items under aisle headers with appropriate icons, and generates a structured text string:
+3. **Format Text:** The system reads the active list, filters unpurchased items (or all items, depending on user settings), groups items by dish as on screen (spec 040 Q14), and generates a structured text string:
    ```text
-   🛒 DANH SÁCH MUA SẮM WIKICOOK (28/10/2026)
+   Danh sách tuần 14/12
 
-   🥬 RAU CỦ QUẢ
-   [ ] Cà chua: 500 g
-   [ ] Hành lá: 2 nhánh
+   Dùng chung nhiều món
+   [ ] Hành lá — 3 nhánh
 
-   🥩 THỊT & HẢI SẢN
-   [ ] Thịt bò: 1 kg
+   Bò kho ×2
+   [ ] Thịt bò — 1 kg
+   [x] Cà rốt — 2 củ
    ```
 4. **Copy to Clipboard:** The system writes the string to the system clipboard via `navigator.clipboard.writeText()` and displays a confirmation toast: *"Đã sao chép danh sách vào clipboard"*.
 5. **Share via Messaging:** The actor switches to Zalo/SMS and pastes the text to send to their family member.
@@ -499,6 +589,8 @@ Allows a user to export the active shopping list into clean, structured plain te
 
 ### UC-050-01: Launch Full-Screen Cooking Mode & Keep Display Awake
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Lê Quốc Hưng (LqHung06)*
+
+> **Final status (v3.0, `SCRUM-109`):** **Partial.** Cooking Mode is a frontend feature on `main` at `/cooking/:recipeId`, open to Guests (resolves `[OQ-050-01]`). Recipes are read from a bundled seed of the catalogue rather than from `GET /api/v1/recipes/{id}`, and the mode is started from a meal-plan slot, because the Recipe Detail page with "Bắt đầu nấu" is in PR #119.
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-050-01`
@@ -1003,6 +1095,7 @@ To support Trần Nguyễn Công Chung (`@itzchugnn`) in task **`SCRUM-58`** (em
    - *Issue:* Spec 040 explicitly enforces authentication (`Member` role, FR-001) for maintaining shopping lists. However, Spec 050 allows entering Cooking Mode from any published recipe detail page without explicitly demanding a login session.
    - *Current Stance in UC-050-01:* Guest users are permitted to launch Cooking Mode; their session state is stored strictly in client-side LocalStorage without cloud backup.
    - *Status:* Pending confirmation from Product Owner Nguyễn Đức Duy (`SCRUM-49`) during Use-Case Model freeze on November 02.
+   - *Status (v3.0, 08/12/2026):* **Resolved** by the final product: `/cooking/:recipeId` is outside `RequireAuth`, so a Guest can cook (Use-Case Model `v3.0`, issue 4).
 
 2. **`[OQ-050-02]` Timer Extension on Paused / Expired Timers (A04):**
    - *Issue:* In `specs/050-cooking-mode/data-model.md`, decision `A04` notes that the spec currently defines quick-add extension chips (`+1 phút`, `+5 phút`) solely for `RUNNING` timers.
@@ -1362,6 +1455,8 @@ Extends `UC-020-01` at the results page. The actor changes the sort order (Relev
 ### UC-020-05: Find Recipes by Pantry Ingredients *(Brief — planned increment)*
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
+> **Final status (v3.0, `SCRUM-109`):** **Not built.** Pantry matching remains a planned increment; there is no endpoint or screen for it on `main`. The Brief below is kept as the approved scope.
+
 > [!IMPORTANT]
 > Vision §5.2 promises "find recipes by the ingredients in my fridge", but `specs/020-recipe-search-filter/spec.md` lists it as **out of scope** for this release. Following Use-Case Model §6.2 issue 1, this use case is kept in the model and written at the **Brief** level only. It has no functional requirements and is not implemented in Sprint 3. The fully dressed version will be written when a specification is created for it.
 
@@ -1402,6 +1497,8 @@ The actor enters the ingredients they already have (e.g., "trứng", "cà chua",
 
 ### UC-020-06: View Recipe Details
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
+> **Final status (v3.0, `SCRUM-109`):** **Partial.** `GET /api/v1/recipes/{id}` is on `main` (Guests allowed; a draft of another user answers `404`). The route `/recipes/:id` shows only the reviews block (`EP-6`, `UC-070-04`); the header, ingredients, steps and the slots `EP-1` – `EP-5` are in the open PR #119.
 
 > [!NOTE]
 > Spec 020 excludes "the content of the recipe detail page", and no single spec owns the page. Following Use-Case Model §4.11 and §6.2 issue 3, this use case specifies the **page frame** (header, ingredients, equipment, steps, video, serving selector, access rules). The other blocks are separate use cases that **extend** it at the extension points below; each block owner confirms their row in §4.11 of the model.
@@ -1507,6 +1604,8 @@ Shows one published recipe as readers see it: header (cover, name, category and 
 ### UC-060-01: Create Recipe with Wizard & Submit for Review
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
+> **Final status (v3.0, `SCRUM-109`):** **Implemented** (PR #128, PR #129). Corrected to the code in `v3.0`: the server answers `403 EMAIL_NOT_VERIFIED` to an unverified submitter; the recipe stays `PENDING` until a Moderator decides; the submission limit is 10 per rolling 24 hours (`429 SUBMIT_LIMIT` with `retryAt`); step photos are not built (a step has text and an optional timer).
+
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-060-01`
 - **Use Case Name:** Create a Recipe with the 6-Step Wizard and Submit it for Moderation
@@ -1531,12 +1630,12 @@ The Member writes a recipe one step at a time in a six-step wizard — (1) Gener
 4. **Step 2 — Ingredients:** The actor types `ca loc`. Within 500 ms the system suggests catalogue ingredients ignoring diacritics and case ("Cá lóc"). The actor chooses it and fills quantity `800`, unit `g`, note "cắt khúc" (≤ 100 characters) and leaves "optional" unchecked (FR-006, FR-007, NFR-002).
 5. **Group and Order:** The actor adds more rows (1–50 in total), creates the group "Phần nước dùng", moves "Me chua" and "Cà chua" into it and reorders rows with drag-and-drop or the move up / move down buttons (FR-008, NFR-005).
 6. **Step 3 — Equipment:** The actor selects "Nồi" from the equipment list maintained by administrators (zero or more items) (FR-009).
-7. **Step 4 — Steps:** The actor adds steps (1–30), each with text (1–1,000 characters), at most one optional photo and at most one optional timer between 10 seconds and 24 hours (e.g., 15 minutes); steps can be reordered or deleted (FR-010).
+7. **Step 4 — Steps:** The actor adds steps (1–30), each with text (1–1,000 characters), at most one optional photo and at most one optional timer between 10 seconds and 24 hours (e.g., 15 minutes); steps can be reordered or deleted (FR-010). *(v3.0: the final product has no step photos; a step holds text and an optional timer.)*
 8. **Step 5 — Video:** The actor pastes a YouTube link. The system validates that it is a YouTube or TikTok video page and shows a preview (FR-011).
 9. **Step 6 — Review:** The system shows the recipe as readers will see it ("Người đọc sẽ thấy") and confirms that no required item is missing (FR-012).
 10. **Submit:** The actor taps "Gửi duyệt" and confirms in the dialog.
-11. **Validate on Server:** The system re-validates all required items of steps 1, 2 and 4 on the server, checks the email is verified and the daily submission limit, and treats repeated clicks as one submission (FR-003, FR-022, FR-025, FR-030).
-12. **Change Status:** The system sets the status to `PENDING`, records a status-history entry (time, actor, message), and places the recipe in the moderation queue of `UC-100-01` (FR-029).
+11. **Validate on Server:** The system re-validates all required items of steps 1, 2 and 4 on the server, checks the email is verified and the daily submission limit, and treats repeated clicks as one submission (FR-003, FR-022, FR-025, FR-030). *(v3.0)* The browser sends `POST /api/v1/recipes/{id}/submit` with the draft `version`. The server answers `403 EMAIL_NOT_VERIFIED` to an unverified e-mail (AF 1.2), `409 VERSION_CONFLICT` with the current draft when the version is stale (`UC-060-02` AF 2.4), `422 INCOMPLETE` with the list of `issues` (AF 1.3) and `429 SUBMIT_LIMIT` with `retryAt` (AF 1.10). A second submit of a recipe that is already `PENDING` returns it unchanged, without a second history entry.
+12. **Change Status:** The system sets the status to `PENDING`, records a status-history entry (time, actor, message), and places the recipe in the moderation queue of `UC-100-01` (FR-029). *(v3.0)* The recipe stays `PENDING` until a Moderator approves, rejects or requests a revision in `UC-100-01`; no recipe is published automatically, also not for a Verified Contributor.
 13. **Confirm:** The system shows a confirmation; the recipe becomes read-only for the author and appears under the tab "Chờ duyệt" on "Công thức của tôi" (US1 AS9). It is not visible to other Members (FR-002).
 
 #### 6. Alternative Flows
@@ -1551,6 +1650,7 @@ The Member writes a recipe one step at a time in a six-step wizard — (1) Gener
   - *Steps:*
     1. "Gửi duyệt" is disabled; the system shows "Email chưa xác minh — Bạn vẫn lưu nháp được." with a "Xác minh email" link (US1 AS10).
     2. The actor can keep saving the draft and submit after verifying (`UC-010-01`).
+    3. *(v3.0)* If a submission still reaches the server (for example from a tab opened before the e-mail state changed), the server answers `403 EMAIL_NOT_VERIFIED` (`@VerifiedEmailRequired`); the wizard shows "Xác minh email trước khi gửi duyệt. Bản nháp vẫn được giữ." and the recipe stays `DRAFT`.
 - **AF 1.3: Missing Items at Review:**
   - *Trigger:* At Step 9, required items are missing or invalid.
   - *Steps:*
@@ -1560,7 +1660,7 @@ The Member writes a recipe one step at a time in a six-step wizard — (1) Gener
   - *Trigger:* At Step 2 or 7, the actor chooses a file that is not JPEG/PNG/WebP or is larger than 5 MB.
   - *Steps:*
     1. The system refuses the file before uploading and states the allowed types and size (FR-014, SC-003).
-  - *Server check:* The server verifies the real file type and size, not only the file name (NFR-003).
+  - *Server check:* The server verifies the real file type and size, not only the file name (NFR-003). *(v3.0)* It answers `413 FILE_TOO_LARGE` or `415 UNSUPPORTED_MEDIA_TYPE` for the cover photo (`POST /api/v1/recipes/{id}/cover`).
 - **AF 1.5: Image Upload Fails Midway:**
   - *Trigger:* At Step 2 or 7, the upload is interrupted.
   - *Steps:*
@@ -1583,13 +1683,13 @@ The Member writes a recipe one step at a time in a six-step wizard — (1) Gener
   - *Steps:*
     1. The system refuses it with a message naming the two accepted platforms (US1 AS7). The video step is optional and can be left empty.
 - **AF 1.10: Daily Submission Limit Reached:**
-  - *Trigger:* At Step 11, the actor already submitted 10 recipes today.
+  - *Trigger:* At Step 11, the actor already submitted 10 recipes today. *(v3.0: 10 submissions, resubmissions included, in the last 24 hours, a rolling window.)*
   - *Steps:*
-    1. The system refuses the submission and shows the time when submitting becomes possible again; the recipe stays `DRAFT` (FR-030).
+    1. The system refuses the submission and shows the time when submitting becomes possible again; the recipe stays `DRAFT` (FR-030). *(v3.0: `429 SUBMIT_LIMIT` with `retryAt`; the wizard shows "Bạn đã đạt giới hạn 10 lần gửi trong 24 giờ." and that time.)*
 - **AF 1.11: Draft Limit Reached:**
   - *Trigger:* At Step 1, the actor already has 20 open drafts.
   - *Steps:*
-    1. The system does not create a new draft and asks the actor to finish or delete an existing one (FR-030).
+    1. The system does not create a new draft and asks the actor to finish or delete an existing one (FR-030). *(v3.0: `409 DRAFT_LIMIT`; deleting a draft is not built in the final product, see `UC-060-06`.)*
 - **AF 1.12: Taxonomy Value Removed:**
   - *Trigger:* A cuisine, category or equipment item used in the draft was removed by an administrator.
   - *Steps:*
@@ -1727,6 +1827,8 @@ Keeps every character the author types. The draft is saved on demand ("Lưu nhá
 ### UC-060-03: Revise Recipe after Moderator Decision
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
+> **Final status (v3.0, `SCRUM-109`):** **Partial.** Resubmission from `REVISION_REQUESTED` (same `POST /api/v1/recipes/{id}/submit`) and withdrawal (`POST /api/v1/recipes/{id}/withdraw`) are on `main`. Copying a rejected recipe to a new draft and deleting it (AF 3.1) are not built.
+
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-060-03`
 - **Use Case Name:** Read the Moderator's Decision, Revise and Resubmit, Withdraw, or Copy a Rejected Recipe
@@ -1749,7 +1851,7 @@ Closes the moderation loop from the author's side. A recipe set to `REVISION_REQ
 2. **Open for Revision:** The actor taps "Sửa và gửi lại". The system opens the wizard with the banner "Ghi chú của kiểm duyệt viên · 26/10" and the note at the top (US3 AS1).
 3. **Edit:** The actor goes to step 4 and adds a photo to step 3, then to step 2 and corrects units. Every change is saved (`UC-060-02`).
 4. **Resubmit:** On step 6 the actor taps "Gửi lại để duyệt" and confirms.
-5. **Validate and Change Status:** The system validates as in `UC-060-01` Step 11, sets the status from `REVISION_REQUESTED` to `PENDING`, records the history entry and keeps the previous submission so the Moderator can see what changed (FR-023, FR-029, US3 AS2).
+5. **Validate and Change Status:** The system validates as in `UC-060-01` Step 11, sets the status from `REVISION_REQUESTED` to `PENDING`, records the history entry and keeps the previous submission so the Moderator can see what changed (FR-023, FR-029, US3 AS2). *(v3.0)* Resubmission uses the same `POST /api/v1/recipes/{id}/submit` as `UC-060-01`, with the same `403`/`409`/`422`/`429` answers; the button reads "Gửi lại để duyệt".
 6. **Confirm:** The recipe moves to the tab "Chờ duyệt" and becomes read-only.
 
 #### 6. Alternative Flows
@@ -1759,15 +1861,17 @@ Closes the moderation loop from the author's side. A recipe set to `REVISION_REQ
     1. The actor taps "Xem". The system shows the recipe read-only with "Lý do: Trùng lặp" (US3 AS3, FR-026).
     2. The actor taps "Sao chép sang nháp mới". The system creates a new `DRAFT` with the same content (subject to the 20-draft limit) and opens it in the wizard; the rejected recipe is unchanged.
     3. *Alternative:* The actor taps "Xóa" → `UC-060-06` AF 6.2.
+  - *v3.0:* Only step 1 is in the final product ("Xem công thức" opens the rejected recipe read-only with its reason); copying and deleting are not built.
 - **AF 3.2: Withdraw a Pending Recipe:**
   - *Trigger:* The recipe is under "Chờ duyệt" and the actor taps "Rút lại".
   - *Steps:*
     1. The system asks for confirmation; the actor confirms.
     2. The system sets the status to `DRAFT`, removes it from the moderation queue and records the history entry (US3 AS4). The recipe can now be edited as a draft.
+  - *v3.0:* The button is "Rút lại để sửa" on "Công thức của tôi"; the browser sends `POST /api/v1/recipes/{id}/withdraw`, which is idempotent for a recipe that is already `DRAFT` and answers `409 INVALID_TRANSITION` in any other status (AF 4.3).
 - **AF 3.3: Attempt to Edit a Pending Recipe:**
   - *Trigger:* The actor tries to edit a `PENDING` recipe (e.g., from an old address).
   - *Steps:*
-    1. The system refuses and suggests withdrawing it first (US3 AS5).
+    1. The system refuses and suggests withdrawing it first (US3 AS5). *(v3.0: a save answers `409 NOT_EDITABLE`; the wizard locks the form and reloads the current status.)*
 - **AF 3.4: Proposed Ingredient Rejected:**
   - *Trigger:* The Moderator rejected an ingredient proposed in `UC-060-07`.
   - *Steps:*
@@ -1806,6 +1910,8 @@ Closes the moderation loop from the author's side. A recipe set to `REVISION_REQ
 ### UC-060-04: Manage My Recipes
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
+> **Final status (v3.0, `SCRUM-109`):** **Partial.** "Công thức của tôi" (`/me/recipes`, `GET /api/v1/me/recipes`) shows a tab per status with counts, 20 recipes per page, local drafts not yet synchronised, and the actions "Tiếp tục chỉnh sửa", "Xem công thức" and "Rút lại để sửa". "Xóa", "Sửa" (published), "Lưu trữ", "Khôi phục" and "Sao chép sang nháp mới" are not built.
+
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-060-04`
 - **Use Case Name:** View and Act on All of My Recipes Grouped by Status
@@ -1835,7 +1941,8 @@ One page, "Công thức của tôi", lists all recipes of the author in tabs by 
    | `REJECTED` (Bị từ chối) | "Xem", "Sao chép sang nháp mới", "Xóa" | `UC-060-03` AF 3.1; `UC-060-06` |
    | `ARCHIVED` (Lưu trữ) | "Xem", "Khôi phục" | read-only view; `UC-060-06` |
 
-5. **Choose Action:** The actor chooses an action; the corresponding use case begins. Otherwise the actor taps "Tạo mới" to start `UC-060-01`.
+   *(v3.0)* In the final product the cards offer: `DRAFT` and `REVISION_REQUESTED` — "Tiếp tục chỉnh sửa"; `PENDING` — "Xem công thức" and "Rút lại để sửa"; `PUBLISHED`, `REJECTED` and `ARCHIVED` — "Xem công thức". "Xóa", "Sửa", "Lưu trữ", "Khôi phục" and "Sao chép sang nháp mới" are not built. Drafts kept only on the device are listed with "Có thay đổi chưa đồng bộ".
+5. **Choose Action:** The actor chooses an action; the corresponding use case begins. Otherwise the actor taps "Tạo mới" to start `UC-060-01`. *(v3.0: the button is "Viết công thức".)*
 
 #### 6. Alternative Flows
 - **AF 4.1: No Recipes Yet:**
@@ -1878,6 +1985,8 @@ One page, "Công thức của tôi", lists all recipes of the author in tabs by 
 
 ### UC-060-05: Edit Published Recipe
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
+> **Final status (v3.0, `SCRUM-109`):** **Not built.** A published recipe cannot be opened for editing by its author on `main` (`NOT_EDITABLE`). The Moderator side of a pending revision exists in `100`, so the approved flow below is only half present.
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-060-05`
@@ -1945,6 +2054,8 @@ The author corrects or improves a recipe that is already `PUBLISHED`. The change
 
 ### UC-060-06: Archive, Restore or Delete Recipe
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
+> **Final status (v3.0, `SCRUM-109`):** **Not built.** No archive, restore or delete endpoint or button exists on `main`.
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-060-06`
@@ -2014,6 +2125,8 @@ Housekeeping of the author's recipes. Archiving takes a published recipe offline
 
 ### UC-060-07: Propose New Ingredient
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
+> **Final status (v3.0, `SCRUM-109`):** **Implemented.** On `main` the Moderator decides a proposed ingredient in the separate queue "Nguyên liệu đề xuất" (`/admin/ingredient-proposals`): approve, merge into an existing catalogue ingredient, or reject with a reason; a rejection sends the pending recipes that use it back to their authors as `REVISION_REQUESTED` (AF 7.2).
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-060-07`
@@ -3187,13 +3300,15 @@ Lets a signed-in user change the display name (1–50 characters), write a short
 ### UC-011-03: Change or Set Password
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
+> **Final status (v3.0, `SCRUM-109`):** **Implemented** (PR #136, PR #139). `POST /api/v1/me/password` and `POST /api/v1/me/password/initial` are on `main`, with the shared wrong-password counter (`429 PASSWORD_CHECK_LIMITED`). A Google-only account re-authenticates with a one-time e-mail link instead of Google `intent=reauth` (spec `010` FR-022b, clarification of 2026-12-05); AF 3.6 and AF 3.7 are corrected below.
+
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-011-03`
 - **Use Case Name:** Change the Password or Set a Password for a Google-Only Account
 
 #### 2. Actor(s)
 - **Primary Actor:** **Member** — a signed-in, security-conscious user.
-- **Secondary Actor:** **Google OAuth** — re-authenticates a Google-only user before a password is set (AF 3.6).
+- **Secondary Actor:** **Email Service** *(v3.0; Google OAuth in `v2.0`)* — sends the one-time re-authentication link to a Google-only user before a password is set (AF 3.6).
 
 #### 3. Description
 Lets a signed-in user who has a password change it by giving the current password, a new password that satisfies the rules of spec 010 and differs from the current one, and its confirmation; all other sessions of the user are then signed out while the current one stays. A user who signs in only with Google and has no password sees "Set password" instead; setting it requires a Google re-authentication within the last 5 minutes, also signs out the other sessions, and afterwards the account behaves as a password account. Wrong current passwords share one counter per user with every re-authentication of spec 010 (`FR-022b`): 5 wrong passwords within 15 minutes refuse both for 15 minutes, without locking sign-in (FR-030).
@@ -3238,17 +3353,17 @@ Lets a signed-in user who has a password change it by giving the current passwor
 - **AF 3.6: Google-Only Account Sets a Password:**
   - *Trigger:* At Step 1, the account signs in only with Google and has no password (US3 AS5, FR-029).
   - *Steps:*
-    1. The system shows "Đặt mật khẩu" instead of "Đổi mật khẩu", without a current-password field, with the text that the actor must first confirm with Google.
-    2. The actor presses "Xác nhận với Google rồi đặt mật khẩu". The system sends the actor to `GET /api/v1/auth/oauth2/google?intent=reauth` to re-authenticate with Google (US3 AS6).
-    3. After a successful Google re-authentication, the system shows the form for the new password and its confirmation.
-    4. The browser sends `POST /api/v1/me/password/initial` with `newPassword` and `confirmPassword`. The server requires the Google re-authentication to be at most 5 minutes old, validates the new password as in Step 6 and stores its hash.
+    1. The system shows "Đặt mật khẩu" instead of "Đổi mật khẩu", without a current-password field, with the text that the actor must first confirm the request. *(v3.0: by e-mail, not with Google.)*
+    2. *(v3.0)* The actor asks for a confirmation link. The browser sends `POST /api/v1/auth/reauth/email-link`; the system e-mails a one-time link to the account's address, valid 10 minutes, usable once and tied to the current session (spec 010 `FR-022b`, clarification of 2026-12-05; PR #139). *(v2.0 sent the actor to `GET /api/v1/auth/oauth2/google?intent=reauth`; that variant was dropped because Google returned no `auth_time`.)*
+    3. The actor opens the link (in this or another browser); `/reauth/confirm` sends `POST /api/v1/auth/reauth/email-link/confirm`, which marks the requesting session as re-authenticated. Back on the page, the system shows the form for the new password and its confirmation.
+    4. The browser sends `POST /api/v1/me/password/initial` with `newPassword` and `confirmPassword`. The server requires a recent re-authentication, validates the new password as in Step 6 and stores its hash.
     5. The system signs the user out of every other session, keeps the current one and answers `204` (FR-028; Clarification 2026-11-06).
     6. From then on the account can sign in with email and password, and the screen shows "Đổi mật khẩu" (US3 AS5).
 - **AF 3.7: Google Re-Authentication Cancelled, Failed or Not Recent:**
-  - *Trigger:* At AF 3.6, the actor cancels the Google screen, Google fails, another Google account is used, or the re-authentication is older than 5 minutes.
+  - *Trigger:* At AF 3.6, the link is not opened, has expired or was already used, or the re-authentication is no longer recent. *(v3.0; in `v2.0` the trigger was a cancelled or failed Google screen.)*
   - *Steps:*
-    1. The actor returns to the page that asked, still signed in (spec 010 `FR-022b`; Clarification 2026-11-06). No password is accepted and nothing changes.
-    2. A request sent without a recent re-authentication receives `403 REAUTH_REQUIRED`, and the system asks the actor to confirm with Google again (FR-029).
+    1. The actor stays on the page that asked, still signed in (spec 010 `FR-022b`). No password is accepted and nothing changes.
+    2. A request sent without a recent re-authentication receives `403 REAUTH_REQUIRED`, and the system asks the actor to request a new link (FR-029).
 - **AF 3.8: Stale "Change Password" Page for a Google-Only Account:**
   - *Trigger:* A Google-only account submits "Change password" from an out-of-date tab (Edge Cases).
   - *Steps:*
@@ -3285,7 +3400,8 @@ Lets a signed-in user who has a password change it by giving the current passwor
 - **Rate limit:** 5 wrong passwords within 15 minutes per user, shared with re-authentication (spec 010 `FR-022b`), refuse further attempts for 15 minutes and never lock sign-in (FR-030).
 - **Success criterion:** After a password change, 100% of the user's other sessions are rejected at their next request while the current session continues (SC-005).
 - **Usability and accessibility:** Usable from 360 px with touch targets of at least 44 × 44 px; keyboard-only operation; errors announced next to the field (NFR-002, NFR-006).
-- **Dependency:** Google re-authentication (AF 3.6) depends on spec 010 and is not yet verified against a real Google client (spec 011 Assumptions).
+- **Dependency:** The re-authentication of a Google-only account (AF 3.6) depends on spec 010 `FR-022b` and the Email Service. *(v3.0: the Google variant is no longer used.)*
+- **Implementation status (v3.0):** Implemented on `main` (PR #136; e-mail-link re-authentication in PR #139), including the wrong-password counter. The `v2.0` note that follows is kept as history.
 - **Implementation status (v2.0):** `POST /api/v1/me/password` and `POST /api/v1/me/password/initial` are not implemented on `main` yet (spec 011 tasks T073 – T084, deferred after 18/11/2026). Google sign-in of spec 010 is implemented (`GET /api/v1/auth/oauth2/google`, PR #97), but its re-authentication variant `intent=reauth`, which `AF 3.6` and `AF 3.7` need, is not built: the backend answers it as a cancelled re-authentication and sends the browser back to the page that asked with `?reauth=cancelled`, without creating a session (task T149a, blocked by T149b: real Google must first be shown to return `auth_time`). The flows above describe the approved contract; the error codes they quote already exist in `ProfileErrorCode`. See `[OQ-011-09]`.
 - **Testing:** Every acceptance scenario of US3 has at least one automated test (SC-008).
 
@@ -3305,13 +3421,15 @@ Lets a signed-in user who has a password change it by giving the current passwor
 ### UC-011-04: Delete Account
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
+> **Final status (v3.0, `SCRUM-109`):** **Implemented** (PR #136, PR #139). `POST /api/v1/me/deletion` and `POST /api/v1/account-closure` are on `main`. A Google-only account re-authenticates with the one-time e-mail link of `UC-011-03` AF 3.6; AF 4.1 and AF 4.2 are corrected below.
+
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-011-04`
 - **Use Case Name:** Delete One's Own Account After Re-Authentication and Confirmation
 
 #### 2. Actor(s)
 - **Primary Actor:** **Member** — a user who wants to leave and not be tracked after leaving. A banned user acts without a session through the closure link of spec 010 (AF 4.13).
-- **Secondary Actor:** **Google OAuth** — re-authenticates a Google-only user (AF 4.2).
+- **Secondary Actor:** **Email Service** *(v3.0; Google OAuth in `v2.0`)* — sends the one-time re-authentication link to a Google-only user (AF 4.2).
 
 #### 3. Description
 Lets a user delete the own account and personal data immediately, in one step that cannot be undone. The user must re-authenticate (password, or Google for a Google-only account) **and** type `DELETE`, on a screen that lists the data deleted and the data kept anonymously. Published recipes stay with the author shown as "Người dùng đã xóa"; archived recipes stay hidden, with no author; reviews and ratings stay anonymously without changing rating totals. Recipes in draft, pending, revision requested or rejected, open revisions, Cooksnaps, the dietary profile, meal plans, shopping lists and collections are deleted. The last active Administrator cannot delete the account, a temporarily suspended account cannot delete itself until the suspension ends, and a banned account may delete itself through the single-use closure link of spec 010, its email hash going onto the Blocked Email list.
@@ -3343,14 +3461,14 @@ Lets a user delete the own account and personal data immediately, in one step th
   - *Trigger:* At Steps 3–6, the password is wrong, the Google re-authentication is cancelled or fails, or the word is not exactly `DELETE` (US4 AS2).
   - *Steps:*
     1. A wrong password receives `401 INVALID_CREDENTIALS` from `POST /api/v1/auth/reauthenticate` and is counted on the shared wrong-password counter (FR-030; AF 4.12); the password field is cleared (FR-039).
-    2. A cancelled or failed Google re-authentication returns the actor to this page, still signed in (spec 010 `FR-022b`).
+    2. A re-authentication link that was not opened, expired or already used leaves the actor on this page, still signed in (spec 010 `FR-022b`). *(v3.0; `v2.0` described a cancelled Google screen.)*
     3. A wrong word receives `422 CONFIRMATION_MISMATCH`.
     4. In every case the system deletes nothing and tells the actor why.
 - **AF 4.2: Google-Only Account:**
   - *Trigger:* At Step 3, the account has no password (US4 AS1, FR-031).
   - *Steps:*
-    1. The system asks the actor to re-authenticate with Google instead of entering a password and sends the actor to `GET /api/v1/auth/oauth2/google?intent=reauth`.
-    2. After a successful Google re-authentication the actor returns to the confirmation screen and the flow continues at Step 4.
+    1. *(v3.0)* The system asks the actor to confirm by e-mail instead of entering a password and sends `POST /api/v1/auth/reauth/email-link`, as in `UC-011-03` AF 3.6 Steps 2–3 (PR #139). *(v2.0: `GET /api/v1/auth/oauth2/google?intent=reauth`.)*
+    2. After the link is confirmed the actor returns to the confirmation screen and the flow continues at Step 4.
 - **AF 4.3: Last Active Administrator:**
   - *Trigger:* At Step 6, the actor is the last active Administrator (not suspended, banned or deleted) (US4 AS8, FR-037; spec 010 `FR-023`).
   - *Steps:*
@@ -3428,6 +3546,7 @@ Lets a user delete the own account and personal data immediately, in one step th
 - **Privacy:** Only a one-way hash of the email of a banned account is kept, never the plain email (FR-037b); audit entries contain no password or dietary detail (FR-042).
 - **Usability and accessibility:** The confirmation screen is usable from 360 px with touch targets of at least 44 × 44 px and keyboard-only operation (NFR-002, NFR-006).
 - **Testing:** Every acceptance scenario of US4 has at least one automated test (SC-008; constitution Principle II).
+- **Implementation status (v3.0):** Implemented on `main` (PR #136, PR #139): `POST /api/v1/me/deletion`, `POST /api/v1/account-closure` (page `/account-closure`, then `/goodbye`) and the wrong-password counter (`429 PASSWORD_CHECK_LIMITED`). The `v2.0` note that follows is kept as history.
 - **Implementation status (v2.0):** `POST /api/v1/me/deletion` and `POST /api/v1/account-closure` are not implemented on `main` yet (spec 011 tasks T085 – T102). `POST /api/v1/auth/reauthenticate` (Step 3) is implemented and answers `204` or `401 INVALID_CREDENTIALS`, but it does not yet count wrong passwords, so the `429 PASSWORD_CHECK_LIMITED` of AF 4.12 is not returned yet. The Google re-authentication of `AF 4.2` needs `intent=reauth`, which is not built (see `UC-011-03` and `[OQ-011-09]` item 3). See `[OQ-011-09]`.
 
 #### UI Screen References & Asset Gaps (SCRUM-58)
@@ -3719,6 +3838,7 @@ Lets anyone, including a Guest, open the public profile of a user and see the di
      4. The dietary profile is also read by the shopping list (`040`, `ShoppingDietaryAdapter`); spec 011 FR-020 lists only `020`, `030` and `031`. This is an extra reader, not a different rule.
      5. `UC-011-06` matches the code: banned, deleted and missing users all answer `404 USER_NOT_FOUND`; the code comment still calls this rule "not approved yet" (research row 11) although spec 011 FR-005 approves it.
    - *Current Stance:* Flows follow the contract; no behaviour is invented. The items are reported to the owner of `SCRUM-75`.
+   - *Status (v3.0, 08/12/2026):* Items 1 – 3 are **resolved** by PR #136 and PR #139: the four endpoints exist, wrong passwords are counted, and a Google-only account re-authenticates by one-time e-mail link instead of `intent=reauth` (spec 010 `FR-022b`, clarification of 2026-12-05). Items 4 and 5 are unchanged.
    - *Owner:* Mai Văn Hiển (code of `SCRUM-74` / `SCRUM-75`), Nguyễn Đức Duy (spec 011 approval).
    - *Status (v2.0):* **Open.**
 
@@ -3732,6 +3852,8 @@ Lets anyone, including a Guest, open the public profile of a user and see the di
 
 ### UC-080-01: Save Recipe with One Tap
 *Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Edited by: Mai Văn Hiển (MaiHien3507)*
+
+> **Final status (v3.0, `SCRUM-109`):** **In progress.** The whole of feature `080` is in the open PR #134 and is not on `main`; the flows below are the approved specification.
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-080-01`
@@ -3862,6 +3984,8 @@ Lets a signed-in user save a published recipe to the built-in list "Đã lưu" w
 ### UC-080-02: Add Recipe to Collections
 *Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Edited by: Mai Văn Hiển (MaiHien3507)*
 
+> **Final status (v3.0, `SCRUM-109`):** **In progress** (open PR #134), not on `main`.
+
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-080-02`
 - **Use Case Name:** Put a Recipe into One or More Collections with the "Save to Collection" Dialog
@@ -3986,6 +4110,8 @@ Lets a signed-in user add a published recipe to one or more collections, or remo
 ### UC-080-03: Create, Rename & Delete Collection
 *Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Edited by: Mai Văn Hiển (MaiHien3507)*
 
+> **Final status (v3.0, `SCRUM-109`):** **In progress** (open PR #134), not on `main`.
+
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-080-03`
 - **Use Case Name:** Create, Rename and Delete a Collection Without Deleting Any Recipe
@@ -4099,6 +4225,8 @@ Lets a signed-in user create collections such as "Món chay" with a name of 1–
 
 ### UC-080-04: Browse Saved Recipes & Collections
 *Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Edited by: Mai Văn Hiển (MaiHien3507)*
+
+> **Final status (v3.0, `SCRUM-109`):** **In progress** (open PR #134), not on `main`.
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-080-04`
@@ -4809,6 +4937,8 @@ Lets a signed-in user report a review or a Cooksnap photo of someone else with o
 ### UC-070-06: Respond to Post-Cooking Review Prompt
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
+> **Final status (v3.0, `SCRUM-109`):** **Not built.** Cooking Mode calls an optional hand-off hook when a session ends, but no review prompt is connected to it on `main`.
+
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-070-06`
 - **Use Case Name:** Respond to Post-Cooking Review Prompt
@@ -4939,6 +5069,8 @@ Lets a signed-in user toggle a "Hữu ích" vote on a visible review written by 
 ### UC-070-08: Update Recipe Rating Summary *(included use case)*
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
+> **Final status (v3.0, `SCRUM-109`):** **Implemented**, also for the Moderator hide and restore of `UC-100-02` (`ReportModerationService`), which closes `[OQ-070-18]`.
+
 > *New in v2.0 (`SCRUM-71`).* In v1.4 this recalculation was repeated inside `UC-070-01`, `UC-070-03`, `UC-070-05` and `UC-100-02`. Checked against `ReviewRepository.updateRecipeRatingStats` and its callers on `main`.
 
 #### 1. Name and Identifier
@@ -4984,6 +5116,7 @@ Keeps the cached rating summary of a recipe — `recipes.rating_avg` (average of
 - **Consistency:** The displayed average matches the arithmetic mean of the visible reviews at all times, also under concurrent writes, without optimistic-locking errors on recipes (SC-003, NFR-003). The recipe module maps the two columns read-only, so a stale recipe edit cannot overwrite them (Edge Case 1).
 - **Storage:** `rating_avg` is `NUMERIC(3,2)` and holds a value rounded to 1 decimal (for example `4.30`).
 - **Use by other features:** The summary feeds search sorting; the "Top rated" order puts recipes with at least 3 reviews first (FR-025, implemented in the search module of `020`).
+- **Implementation status (v3.0):** Implemented for `UC-070-01`, `UC-070-03`, `UC-070-05` and the Moderator actions of `UC-100-02`.
 - **Implementation status (v2.0):** Implemented for `UC-070-01`, `UC-070-03` and `UC-070-05`. The Moderator hide and restore actions of `UC-100-02` do not exist in the code on `main` yet (`[OQ-070-18]`).
 
 #### UI Screen References & Asset Gaps (SCRUM-58)
@@ -5060,7 +5193,7 @@ Keeps the cached rating summary of a recipe — `recipes.rating_avg` (average of
 13. **`[OQ-070-15]` Reviews of an Unknown Recipe:** contract `GET /recipes/{recipeId}/reviews` answers `404`; the code answers `200` with an empty list (`UC-070-04` AF 4.7). **Open**.
 14. **`[OQ-070-16]` Summary and Photo Filter:** `FR-014` asks for the total number of Cooksnaps in the summary (missing in contract and code); `FR-013` / the contract filter on **visible** Cooksnaps, the code counts any Cooksnap row. **Open**.
 15. **`[OQ-070-17]` Post-Cooking Prompt for a Guest:** spec 070 US6 defines the prompt only for signed-in users; nothing is defined for a Guest who finishes cooking (`UC-070-06` AF 6.4). **Open**.
-16. **`[OQ-070-18]` Moderator Hide and Restore:** `UC-070-08` is included by `UC-100-02`, but the review module on `main` has no Moderator hide or restore endpoint yet (spec 100). **Open**.
+16. **`[OQ-070-18]` Moderator Hide and Restore:** `UC-070-08` is included by `UC-100-02`, but the review module on `main` has no Moderator hide or restore endpoint yet (spec 100). ~~**Open**~~ **Resolved** *(v3.0, 08/12/2026)*: spec 100 (PR #123) hides and restores reviews and Cooksnaps through `POST /api/v1/admin/reports/{reportId}/resolve` and recalculates the rating summary.
 
 #### 12.3.2. Domain Assumptions Reaffirmed
 - **Rating precision:** `rating_avg` is rounded to 1 decimal and stored as `NUMERIC(3,2)` (`UC-070-08`).
@@ -5075,6 +5208,8 @@ Keeps the cached rating summary of a recipe — `recipes.rating_avg` (average of
 
 ### UC-100-01: Moderate Recipe Submission
 *Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
+
+> **Final status (v3.0, `SCRUM-109`):** **Implemented** (PR #123), including bulk moderation and the moderation of pending revisions. The «include» of `UC-090-02` is not active until `090` is merged; proposed ingredients are decided in their own queue (see `UC-060-07`).
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-100-01`
@@ -5182,6 +5317,8 @@ Provides an administrative interface to inspect user-submitted recipes in `PENDI
 ### UC-100-02: Process Content Reports
 *Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
 
+> **Final status (v3.0, `SCRUM-109`):** **Implemented**, including hide and restore with `UC-070-08`. The API also accepts reports about a recipe and about a user (`POST /api/v1/recipes/{recipeId}/reports`, `POST /api/v1/users/{userId}/reports`), which reach this queue; no screen sends them yet.
+
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-100-02`
 - **Use Case Name:** Process Content Reports
@@ -5189,7 +5326,7 @@ Provides an administrative interface to inspect user-submitted recipes in `PENDI
 #### 2. Actor(s)
 - **Primary Actor:** **Content Moderator** or **System Administrator**.
 - **Secondary Actor / Systems:** **Notification Service**, **Audit Service**.
-- **Including / Extended Use Cases:** Includes `UC-070-08 Update Recipe Rating Summary` when hiding, deleting, or restoring a review (implementation on `main` is pending, see `[OQ-070-18]`).
+- **Including / Extended Use Cases:** Includes `UC-070-08 Update Recipe Rating Summary` when hiding, deleting, or restoring a review (implemented on `main`, *v3.0*; see `[OQ-070-18]`).
 
 #### 3. Description
 Provides a triage interface for user reports on recipes, reviews, Cooksnaps, or abusive users. The moderator reviews the reported content in context, checks the author's violation history, and executes disciplinary actions (Hide, Delete, Warn, Suspend, or Dismiss).
@@ -5258,7 +5395,7 @@ Provides a triage interface for user reports on recipes, reviews, Cooksnaps, or 
 
 #### 7. Postconditions
 - **Database:** `reports.status` set to `RESOLVED` or `DISMISSED` with `handled_by` and `handled_at`. Target content hidden (`status = 'HIDDEN'`) or restored (`status = 'VISIBLE'`); suspension recorded in `user_suspensions` if AF 2.5 selected; logged in `moderation_actions` and `audit_logs`.
-- **Implementation Status Note (`SCRUM-71`):** While `UC-100-02` formally includes `UC-070-08 Update Recipe Rating Summary` in the Use-Case Model v2.0, the Moderator hide/restore endpoints (`POST /api/v1/moderation/...`) have not yet been implemented on `main` (documented in `[OQ-070-18]`).
+- **Implementation Status Note (`SCRUM-71`):** While `UC-100-02` formally includes `UC-070-08 Update Recipe Rating Summary` in the Use-Case Model v2.0, the Moderator hide/restore endpoints (`POST /api/v1/moderation/...`) have not yet been implemented on `main` (documented in `[OQ-070-18]`). *(v3.0: resolved — the actions are part of `POST /api/v1/admin/reports/{reportId}/resolve` with `HIDE_CONTENT`, `DELETE_CONTENT` and `DISMISS`, which restores automatically hidden content.)*
 
 #### 8. Special Requirements
 - **Privacy:** Reported user is never shown the identity of the person who reported them.
@@ -5832,6 +5969,8 @@ Lets a signed-in user open the Meal Planner on the current week, see each day's 
 ### UC-030-02: Add Recipe to Plan from Detail Page
 *Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Lê Quốc Hưng (LqHung06) | Edited by: Nguyễn Thành Dự (ThanhDu14)*
 
+> **Final status (v3.0, `SCRUM-109`):** **Partial.** The "Thêm vào thực đơn" button and its picker exist in the meal-planner module, but no page mounts them until the Recipe Detail page of PR #119 is merged.
+
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-030-02`
 - **Use Case Name:** Add the Recipe Being Read to a Chosen Week, Day and Meal of the Plan
@@ -6116,6 +6255,8 @@ Lets the user move from the current week to the previous or next week and back t
 
 ### UC-030-05: Send Week to Shopping List
 *Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Lê Quốc Hưng (LqHung06) | Edited by: Nguyễn Thành Dự (ThanhDu14)*
+
+> **Final status (v3.0, `SCRUM-109`):** **Partial.** `GET /api/v1/meal-plans/{weekStart}/shopping-handoff` and the "Đi chợ" button are on `main`, including the notice about unavailable dishes. The shopping-list import page is not: `/shopping-list/import` opens the shopping list, and the meal-plan import of `040` is in PR #119.
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-030-05`
@@ -6758,6 +6899,8 @@ The AI planner and the slot suggestions choose from a prepared, searchable descr
 ### UC-090-01: View Nutrition per Serving
 *Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Lê Quốc Hưng (LqHung06) | Edited by: Nguyễn Thành Dự (ThanhDu14)*
 
+> **Final status (v3.0, `SCRUM-109`):** **In progress.** `UC-090-01` – `UC-090-04` are in the open PR #143 (US1 – US4) and are not on `main`; the blocks will be mounted on the Recipe Detail page after PR #119.
+
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-090-01`
 - **Use Case Name:** Read the Estimated Calories, Protein, Carbohydrates and Fat per Serving on the Recipe Page, with the AI Disclaimer
@@ -6854,6 +6997,8 @@ Shows the nutrition block of a published recipe: calories, protein, carbohydrate
 
 ### UC-090-02: Estimate Nutrition on Publication or Change *(included use case)*
 *Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Lê Quốc Hưng (LqHung06) | Edited by: Nguyễn Thành Dự (ThanhDu14)*
+
+> **Final status (v3.0, `SCRUM-109`):** **In progress** (open PR #143), not on `main`. `UC-100-01` therefore does not trigger an estimate on the final product.
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-090-02`
@@ -6958,6 +7103,8 @@ When a recipe is approved, the system queues exactly one estimate request and le
 ### UC-090-03: Validate AI Nutrition Estimate *(included use case)*
 *Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Lê Quốc Hưng (LqHung06) | Edited by: Nguyễn Thành Dự (ThanhDu14)*
 
+> **Final status (v3.0, `SCRUM-109`):** **In progress** (open PR #143), not on `main`.
+
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-090-03`
 - **Use Case Name:** Reject Malformed or Implausible AI Nutrition Answers and Drop Labels that Contradict the Catalogue
@@ -7022,6 +7169,8 @@ The AI can be confidently wrong — a "5,000 kcal salad", negative protein, or "
 
 ### UC-090-04: View Allergen Warnings & AI Diet Labels
 *Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Lê Quốc Hưng (LqHung06) | Edited by: Nguyễn Thành Dự (ThanhDu14)*
+
+> **Final status (v3.0, `SCRUM-109`):** **In progress** (open PR #143), not on `main`.
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-090-04`
@@ -7095,6 +7244,8 @@ Tells the reader plainly which allergens a recipe contains, from checked data, a
 
 ### UC-090-05: Review, Recalculate & Hide Estimates
 *Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Lê Quốc Hưng (LqHung06) | Edited by: Nguyễn Thành Dự (ThanhDu14)*
+
+> **Final status (v3.0, `SCRUM-109`):** **Not built.** `/admin/nutrition` on `main` is an empty slot, and PR #143 leaves US7 to a later pull request.
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-090-05`

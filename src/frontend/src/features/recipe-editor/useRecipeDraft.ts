@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ApiError } from '@/shared/api/client';
 import { recipeEditorApi } from './api';
-import { draftInput, emptyDraft, withRowKeys } from './model';
+import { draftInput, emptyDraft, fromRecipeDraft, withRowKeys } from './lib/draftDocument';
 import type { DraftInput, EditorOptions, Issue, RecipeDraft } from './model';
 import { checkpoint, pendingCovers, recoverDrafts, removeDraft } from './recovery';
 import type { RecoveryDraft } from './recovery';
@@ -16,8 +16,8 @@ function previousOptions(): EditorOptions {
 }
 
 function fromServer(key: string, value: RecipeDraft, previous?: DraftInput): RecoveryDraft {
-  const { id, status, coverImageUrl, issues, updatedAt, lastMessage, ...document } = value;
-  return { key, id, status, document: withRowKeys(document, previous), dirty: false, coverImageUrl, savedAt: updatedAt, issues, lastMessage };
+  const { id, status, coverImageUrl, issues, updatedAt, lastMessage } = value;
+  return { key, id, status, document: withRowKeys(fromRecipeDraft(value), previous), dirty: false, coverImageUrl, savedAt: updatedAt, issues, lastMessage };
 }
 
 function restore(owner: string, recipeId: number | undefined, key: string): RecoveryDraft | null {
@@ -45,6 +45,11 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
   const [coverUploadFailed, setCoverUploadFailed] = useState(false);
   const [conflict, setConflict] = useState<RecipeDraft>();
   const pendingConflict = useRef(false);
+  const [recovering, setRecovering] = useState(Boolean(draft?.dirty && draft.id != null));
+  const pendingRecovery = useRef(recovering);
+  const [recovery, setRecovery] = useState<RecipeDraft>();
+  const [recoveryAttempt, setRecoveryAttempt] = useState(0);
+  const retryRecovery = useCallback(() => setRecoveryAttempt(attempt => attempt + 1), []);
   const [coverPreview, setCoverPreview] = useState<{ key: string; url: string }>();
 
   const remember = useCallback((value: RecoveryDraft) => {
@@ -78,22 +83,41 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
       setOptions(value);
       try { localStorage.setItem(OPTIONS_KEY, JSON.stringify(value)); } catch { /* the live options remain usable */ }
     }).catch(() => { if (!ignore && navigator.onLine && !previousOptions().units.length) setError('Không tải được danh mục. Hãy mở lại khi có kết nối.'); });
-    if (recipeId != null) {
+    const serverId = recipeId ?? current.current?.id;
+    if (serverId != null) {
       const beforeFetch = current.current;
-      void recipeEditorApi.get(recipeId).then(value => {
-        if (ignore || current.current !== beforeFetch || current.current?.dirty || busy.current) return;
+      void recipeEditorApi.get(serverId).then(value => {
+        if (ignore) return;
+        if (pendingRecovery.current) {
+          setError('');
+          if (['DRAFT', 'REVISION_REQUESTED'].includes(value.status)) {
+            // Never let a device clock or an automatic PUT silently choose a dirty checkpoint.
+            setRecovery(value);
+          } else {
+            pendingRecovery.current = false;
+            setRecovering(false);
+            remember(fromServer(current.current?.key ?? key, value));
+          }
+          return;
+        }
+        if (current.current !== beforeFetch || current.current?.dirty || busy.current) return;
         if (current.current?.document.version === value.version && current.current.status === value.status && current.current.savedAt === value.updatedAt) return;
         remember(fromServer(current.current?.key ?? key, value));
       }).catch(cause => {
         if (ignore) return;
         if (cause instanceof ApiError && cause.problem.code === 'NOT_FOUND') {
-          void removeDraft(owner, current.current?.key ?? key, recipeId).catch(() => setStorageError(true));
+          pendingRecovery.current = false;
+          setRecovering(false);
+          setRecovery(undefined);
+          void removeDraft(owner, current.current?.key ?? key, serverId).catch(() => setStorageError(true));
           current.current = null; setDraft(null); setError('Công thức không còn tồn tại hoặc bạn không có quyền mở.');
+        } else if (pendingRecovery.current) {
+          setError('Không thể đối chiếu bản nháp với máy chủ. Dữ liệu vẫn được giữ trên máy này; hãy kết nối hoặc đăng nhập lại rồi thử lại.');
         } else if (!current.current) setError('Không mở được công thức này.');
       });
     }
     return () => { ignore = true; };
-  }, [authenticated, key, owner, recipeId, remember]);
+  }, [authenticated, key, owner, recipeId, recoveryAttempt, remember]);
 
   const coverKey = draft?.coverPending;
   useEffect(() => {
@@ -114,7 +138,7 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
 
   const save = useCallback(async (submit = false) => {
     const initial = current.current;
-    if (!initial || busy.current || pendingConflict.current) return;
+    if (!initial || busy.current || pendingConflict.current || pendingRecovery.current) return;
     if (!authenticated || !navigator.onLine) {
       remember(initial);
       return;
@@ -229,13 +253,18 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
 
   const unsynced = Boolean(draft?.dirty);
   useEffect(() => {
-    if (!authenticated || !unsynced || offline || paused) return;
+    if (!authenticated || !unsynced || offline || paused || recovering) return;
     const timer = window.setInterval(() => void save(), SAVE_INTERVAL);
     return () => window.clearInterval(timer);
-  }, [authenticated, offline, paused, save, unsynced]);
+  }, [authenticated, offline, paused, recovering, save, unsynced]);
 
   useEffect(() => {
-    const online = () => { setOffline(false); if (current.current?.dirty && !blocked.current) void save(); };
+    const online = () => {
+      setOffline(false);
+      if (pendingRecovery.current) {
+        if (!recovery) retryRecovery();
+      } else if (current.current?.dirty && !blocked.current) void save();
+    };
     const disconnected = () => setOffline(true);
     window.addEventListener('online', online);
     window.addEventListener('offline', disconnected);
@@ -245,12 +274,13 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
       window.removeEventListener('online', online);
       window.removeEventListener('offline', disconnected);
     };
-  }, [save]);
+  }, [recovery, retryRecovery, save]);
 
   const edit = (update: (value: DraftInput) => DraftInput) => {
     const value = current.current;
     if (locked || !alive.current) return;
-    blocked.current = false; setPaused(false); setError('');
+    blocked.current = false; setPaused(false);
+    if (!pendingRecovery.current) setError('');
     if (value) remember({
       ...value, document: update(value.document), dirty: true, editedAt: new Date().toISOString(), issues: [],
     });
@@ -268,7 +298,7 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
       if (!value || !alive.current) { await pendingCovers.delete(fileKey); return; }
       if (value.coverPending) void pendingCovers.delete(value.coverPending).catch(() => undefined);
       remember({ ...value, coverPending: fileKey, dirty: true, editedAt: new Date().toISOString(), issues: [] });
-      setError('');
+      if (!pendingRecovery.current) setError('');
       setCoverUploadFailed(false);
       blocked.current = false; setPaused(false);
     } catch {
@@ -305,9 +335,26 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
     }
   };
 
+  const resolveRecovery = (keepLocal: boolean) => {
+    if (!recovery || !current.current) return;
+    const local = current.current;
+    pendingRecovery.current = false;
+    setRecovering(false);
+    setRecovery(undefined);
+    setError('');
+    if (keepLocal) {
+      remember({ ...local, document: { ...local.document, version: recovery.version }, status: recovery.status, dirty: true });
+      void save(); // A later remote change still returns 409; the server remains authoritative.
+    } else {
+      if (local.coverPending) void pendingCovers.delete(local.coverPending).catch(() => undefined);
+      remember(fromServer(local.key, recovery));
+    }
+  };
+
   return {
     draft, options, save, edit, selectCover, saving, offline, error, storageError, conflict, resolveConflict,
     coverUploadFailed, paused, locked, refresh, withdraw,
+    recovering, recovery, resolveRecovery, retryRecovery,
     cover: coverPreview && coverPreview.key === draft?.coverPending ? coverPreview.url : draft?.coverImageUrl,
   };
 }
