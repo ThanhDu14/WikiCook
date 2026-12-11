@@ -140,7 +140,7 @@ export function AdminLayout() {
   const visibleItems = SIDEBAR_ITEMS.filter((item) => !item.adminOnly || isAdministrator);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="admin-layout min-h-screen flex flex-col">
       <div className="wk-desktop sx-desk flex-1">
         <aside className="sx-side" aria-label={strings.sidebar.ariaLabel}>
           <Link className="wk-logo" to="/" style={{ padding: '0 12px 16px' }}>
@@ -165,7 +165,7 @@ export function AdminLayout() {
               );
             })}
           </nav>
-          <div style={{ marginTop: 'auto', paddingTop: 'var(--space-4)' }}>
+          <div className="admin-layout__account" style={{ marginTop: 'auto', paddingTop: 'var(--space-4)' }}>
             <hr className="wk-rule" style={{ margin: '8px 0' }} />
             {account ? (
               <p className="wk-caption wk-muted" style={{ padding: '0 12px 8px' }}>

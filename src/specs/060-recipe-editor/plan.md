@@ -187,3 +187,10 @@ Baseline: main `6146583` (includes T021/#166). Planned on branch `feature/SCRUM-
 - Preserve prior reports and build SHAs. T030 stays open until the new checks have evidence and assigned review; no final RC/device/upgrade acceptance is implied.
 
 Implementation evidence: [T030 verification report](../../docs/test/scrum-94-t030-2026-12-09.md). The final branch passed 13 Vitest files / 161 tests and 6 real-API browser checks on desktop/360 px; production Docker build and lint passed (4 existing warnings). The shared leave-confirmation layer was raised above the expiry prompt after the real-browser check exposed blocked navigation. Existing clean checkpoint retention is preserved and explicitly distinguished from the original T030 removal wording; Duy's review/merge and clarification remain pending. This is not final RC/device/TTL-duration acceptance.
+
+## SCRUM-94 real-web demo and layout audit — 11/12/2026
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex execution assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+Planned before fixes on `fix/SCRUM-94-demo-ui-audit`, baseline main `2497a01`. Preserve the uncommitted SCRUM-114 report and the user's separate stack/results. Use a new isolated real backend/DB/Mailpit and production frontend; AI remains mock. Exercise the actual browser flow with synthetic Author/Admin/Cook identities, including review POST/persistence, and capture viewport-only screenshots plus layout measurements at desktop, intermediate and 360 px widths. Retain baseline failures before applying bounded fixes and retest changed screens/flows. Existing pending #173/#174 changes are not counted as merged or independently rediscovered contributions. No commit/push/PR or Jira closure is authorized by this audit request.
+
+Audit outcome: source/image hashes and before/after screenshots are recorded in `docs/test/scrum-94-ui-audit-2026-12-11.md`; bounded header/Admin repairs passed the independent browser retest. Shopping tick persistence remains failed; pending reader PR/device/RC gates remain open.

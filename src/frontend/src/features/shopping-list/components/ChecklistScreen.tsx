@@ -72,11 +72,13 @@ function DishPanel({
   onOpen,
   isItemChecked,
   onToggle,
+  pendingChecked,
 }: {
   section: DishSection;
   onOpen: (item: ShoppingListItem) => void;
   isItemChecked: (item: ShoppingListItem) => boolean;
   onToggle: (clientUuid: string) => void;
+  pendingChecked: ReadonlySet<string>;
 }) {
   const remaining = section.entries.filter((e) => !isItemChecked(e.item)).length;
   const [coverFailed, setCoverFailed] = useState(false);
@@ -108,6 +110,7 @@ function DishPanel({
                     type="checkbox"
                     aria-label={item.displayName}
                     checked={checked}
+                    disabled={pendingChecked.has(item.clientUuid)}
                     onChange={() => onToggle(item.clientUuid)}
                     style={{ cursor: 'pointer' }}
                   />
@@ -154,7 +157,7 @@ interface ImportRequestState {
 
 /** `/shopping-list`: the list grouped by dish (design 2026-11-24), SL-02 when empty, US1 + US2 + US5 (copy, print). */
 export function ChecklistScreen() {
-  const { list, loading, error, reload, rename, addItem, deleteItem, archive, importMealPlan } = useShoppingList();
+  const { list, loading, error, pendingChecked, setChecked, reload, rename, addItem, deleteItem, archive, importMealPlan } = useShoppingList();
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
   // "Đi chợ" of the planner (030) lands here with ?weekStart=: the import of that week opens straight away
@@ -186,7 +189,6 @@ export function ChecklistScreen() {
     next.delete('weekStart');
     setSearchParams(next, { replace: true });
   }, [searchParams, setSearchParams]);
-  const [localChecked, setLocalChecked] = useState<Record<string, boolean>>({});
   const [adding, setAdding] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
@@ -208,21 +210,11 @@ export function ChecklistScreen() {
   const [archiving, setArchiving] = useState(false);
   const [opened, setOpened] = useState<{ item: ShoppingListItem; aisleName: string } | null>(null);
 
-  const isItemChecked = useCallback(
-    (item: ShoppingListItem) => localChecked[item.clientUuid] ?? item.isChecked,
-    [localChecked],
-  );
-
-  const onToggle = useCallback(
-    (clientUuid: string) => {
-      setLocalChecked((prev) => {
-        const item = list?.aisleGroups.flatMap((g) => g.items).find((i) => i.clientUuid === clientUuid);
-        const current = prev[clientUuid] ?? item?.isChecked ?? false;
-        return { ...prev, [clientUuid]: !current };
-      });
-    },
-    [list],
-  );
+  const isItemChecked = (item: ShoppingListItem) => item.isChecked;
+  const onToggle = (clientUuid: string) => {
+    const item = list?.aisleGroups.flatMap(group => group.items).find(row => row.clientUuid === clientUuid);
+    if (item) void setChecked(clientUuid, !item.isChecked).catch(() => undefined);
+  };
 
   const closeAdd = useCallback(() => setAdding(false), []);
   const closeArchive = useCallback(() => setConfirmArchive(false), []);
@@ -276,7 +268,7 @@ export function ChecklistScreen() {
 
   async function doCopy() {
     if (!list) return;
-    const text = listToPlainText(list, (uuid, fallback) => localChecked[uuid] ?? fallback);
+    const text = listToPlainText(list, (_uuid, checked) => checked);
     try {
       await copyText(text);
       setNotice('Đã sao chép danh sách. Dán vào Zalo, tin nhắn hoặc ghi chú.');
@@ -310,7 +302,7 @@ export function ChecklistScreen() {
           // .wx-head>div is a grid; the actions stay on one row
           style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 12, position: 'relative' }}
         >
-          <button className="wk-btn wk-btn--secondary" type="button" onClick={openImport}>
+          <button className="wk-btn wk-btn--secondary" type="button" disabled={pendingChecked.size > 0} onClick={openImport}>
             <Icon name="calendar" />
             Nhập từ thực đơn tuần
           </button>
@@ -416,6 +408,10 @@ export function ChecklistScreen() {
         </div>
       )}
 
+      {pendingChecked.size > 0 && (
+        <p className="wk-small wk-muted wx-print-hide" role="status">Đang lưu trạng thái đã mua…</p>
+      )}
+
       {notice && (
         <div className="wk-banner wx-print-hide" role="status">
           <Icon name="check" />
@@ -447,6 +443,7 @@ export function ChecklistScreen() {
               onOpen={(item) => setOpened({ item, aisleName: aisleOf(item) })}
               isItemChecked={isItemChecked}
               onToggle={onToggle}
+              pendingChecked={pendingChecked}
             />
           ))}
         </div>
@@ -486,7 +483,7 @@ export function ChecklistScreen() {
             <button
               className={`wk-btn wk-btn--primary${archiving ? ' is-loading' : ''}`}
               type="button"
-              disabled={archiving}
+              disabled={archiving || pendingChecked.size > 0}
               aria-busy={archiving || undefined}
               onClick={() => void doArchive()}
             >

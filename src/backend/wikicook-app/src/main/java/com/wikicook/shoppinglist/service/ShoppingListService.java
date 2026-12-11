@@ -136,6 +136,16 @@ public class ShoppingListService {
         return toShoppingListResponse(saved);
     }
 
+    public ShoppingListItemDto updateItemChecked(Long userId, UUID clientUuid, boolean checked) {
+        ShoppingListItem item = shoppingListItemRepository.findByClientUuid(clientUuid)
+                .filter(found -> found.getShoppingList().getUserId().equals(userId)
+                        && found.getShoppingList().getStatus() == ShoppingListStatus.ACTIVE
+                        && !found.isCleared())
+                .orElseThrow(() -> new ShoppingListNotFoundException("Shopping list item not found"));
+        item.setChecked(checked);
+        return toItemDto(shoppingListItemRepository.saveAndFlush(item));
+    }
+
     public void deleteItem(Long userId, UUID clientUuid) {
         ShoppingListItem item = shoppingListItemRepository.findByClientUuid(clientUuid)
                 .orElseThrow(() -> new ShoppingListNotFoundException("Shopping list item not found with clientUuid: " + clientUuid));

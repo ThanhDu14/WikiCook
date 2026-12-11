@@ -212,3 +212,9 @@ Baseline: main `6146583` (T021/#166 already merged). [Dated evidence](../../docs
 | Regression/build | 13 Vitest files / 161 tests passed; production Docker frontend TypeScript/Vite build passed; lint 0 errors / 4 existing warnings. | Targeted frontend checks; no new backend/full-suite/coverage or p95 claim. |
 
 T030 stays **open for Duy's review/merge and storage wording clarification**, despite completed branch code/tests. Successful sync retains the existing clean account-scoped checkpoint; only dirty state is cleared, not the whole copy described in the original task sentence. Pending local covers are discarded on choosing server; existing terminal/logout/account-switch privacy cleanup is preserved. The final RC quickstart remains T042; other FE/backend/reader criteria are unchanged. No Jira status or due date changed.
+
+## Supplementary real-web audit — 11/12/2026 (SCRUM-94 / SCRUM-114)
+
+On `fix/SCRUM-94-demo-ui-audit`, based on main `2497a01`, Codex independently ran the real Compose/API journey on desktop and 360 px, with viewport screenshots and geometric assertions. Header wrapping/search compression at tablet widths and mobile Admin sidebar/moderation-grid overflow were repaired and verified locally. See `docs/test/scrum-94-ui-audit-2026-12-11.md` for source/image identity, before/after screenshots, exact check results and remaining gates.
+
+The shopping-list checkbox fails persistence after reload in both final runs; it remains an open 040 integration defect. Headless audio/physical-device acceptance, pending #173/#174 and final RC gates are not closed. Historical task status above is retained as its original snapshot; no extra implementation task, new PR, Jira completion or all-green DoD claim is introduced. Changes await assigned review. AI usage is declared in AI-095, with Hưng's earlier guided manual run kept separate.

@@ -1,0 +1,3122 @@
+
+ RUN  v3.2.7 /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-ui-audit/src/frontend
+
+ ❯ src/features/shopping-list/components/ChecklistPersistence.test.tsx (4 tests | 4 failed) 3183ms
+   × purchased-state persistence regression > persists an explicit check and uncheck, including shared dish views and remount 1099ms
+     → expected false to be true // Object.is equality
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"sx-stack"[39m
+        [33mstyle[39m=[32m"gap: 24px;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"wx-head"[39m
+          [33mstyle[39m=[32m"align-items: flex-end;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"min-width: 0;"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"wk-eyebrow"[39m
+            [36m>[39m
+              [0mDanh sách đi chợ[0m
+            [36m</p>[39m
+            [36m<h1>[39m
+              [36m<button[39m
+                [33mstyle[39m=[32m"font: inherit; color: inherit; background: none none; border: 0px; padding: 0px; min-height: 44px; cursor: text; text-align: left;"[39m
+                [33mtitle[39m=[32m"Bấm để đổi tên"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDanh sách mua sắm 31/10[0m
+              [36m</button>[39m
+            [36m</h1>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"sx-row wx-print-hide"[39m
+            [33mstyle[39m=[32m"display: flex; align-items: center; flex-wrap: wrap; gap: 12px; position: relative;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"wk-btn wk-btn--secondary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"wk-icon"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M8 2v4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 2v4"[39m
+                [36m/>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"18"[39m
+                  [33mrx[39m=[32m"2"[39m
+                  [33mwidth[39m=[32m"18"[39m
+                  [33mx[39m=[32m"3"[39m
+                  [33my[39m=[32m"4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M3 10h18"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mNhập từ thực đơn tuần[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"wk-btn wk-btn--primary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"wk-icon"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M5 12h14"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 5v14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mThêm món[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-haspopup[39m=[32m"menu"[39m
+              [33maria-label[39m=[32m"Tùy chọn"[39m
+              [33mclass[39m=[32m"wk-icon-btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"wk-icon"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [36m>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"12"[39m
+                  [33mcy[39m=[32m"12"[39m
+                  [33mr[39m=[32m"1"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"19"[39m
+                  [33mcy[39m=[32m"12"[39m
+                  [33mr[39m=[32m"1"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"5"[39m
+                  [33mcy[39m=[32m"12"[39m
+                  [33mr[39m=[32m"1"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-stack wx-print-hide"[39m
+          [33mstyle[39m=[32m"gap: 8px;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"sx-between wk-small"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0mĐã mua 1/1 món[0m
+            [36m</strong>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"wk-muted"[39m
+            [36m>[39m
+              [0m100%[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Tiến độ mua"[39m
+            [33maria-valuemax[39m=[32m"100"[39m
+            [33maria-valuemin[39m=[32m"0"[39m
+            [33maria-valuenow[39m=[32m"100"[39m
+            [33mclass[39m=[32m"wk-cook__progress"[39m
+            [33mrole[39m=[32m"progressbar"[39m
+            [33mstyle[39m=[32m"margin: 0px; background: var(--color-surface-alt);"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"width: 100%;"[39m
+            [36m/>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"wx-dish-list"[39m
+        [36m>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Bò kho"[39m
+            [33mclass[39m=[32m"wx-dish wx-panel is-done"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M3 6h18"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__body"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wx-dish__head"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"wk-h3"[39m
+                [36m>[39m
+                  [0mBò kho[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-aisle__count"[39m
+                [36m>[39m
+                  [0mĐã đủ[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wx-dish__items"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"wk-item is-checked"[39m
+                [36m>[39m
+                  [36m<label[39m
+                    [33mclass[39m=[32m"wk-item__box"[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                  [36m>[39m
+                    [36m<input[39m
+                      [33maria-label[39m=[32m"Thịt bò"[39m
+                      [33mstyle[39m=[32m"cursor: pointer;"[39m
+                      [33mtype[39m=[32m"checkbox"[39m
+                    [36m/>[39m
+                  [36m</label>[39m
+                  [36m<button[39m
+                    [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"wk-item__name"[39m
+                    [36m>[39m
+                      [0mThịt bò[0m
+                    [36m</span>[39m
+                  [36m</button>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__qty"[39m
+                  [36m>[39m
+                    [0m1 kg[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Bò xào"[39m
+            [33mclass[39m=[32m"wx-dish wx-panel is-done"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M3 6h18"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__body"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wx-dish__head"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"wk-h3"[39m
+                [36m>[39m
+                  [0mBò xào[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-aisle__count"[39m
+                [36m>[39m
+                  [0mĐã đủ[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wx-dish__items"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"wk-item is-checked"[39m
+                [36m>[39m
+                  [36m<label[39m
+                    [33mclass[39m=[32m"wk-item__box"[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                  [36m>[39m
+                    [36m<input[39m
+                      [33maria-label[39m=[32m"Thịt bò"[39m
+                      [33mstyle[39m=[32m"cursor: pointer;"[39m
+                      [33mtype[39m=[32m"checkbox"[39m
+                    [36m/>[39m
+                  [36m</label>[39m
+                  [36m<button[39m
+                    [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"wk-item__name"[39m
+                    [36m>[39m
+                      [0mThịt bò[0m
+                    [36m</span>[39m
+                  [36m</button>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__qty"[39m
+                  [36m>[39m
+                    [0m1 kg[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"wx-print-hide"[39m
+        [36m/>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+   × purchased-state persistence regression > rolls back a failed save starting at false and shows the error 1028ms
+     → Unable to find role="alert"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"sx-stack"[39m
+      [33mstyle[39m=[32m"gap: 24px;"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-head"[39m
+        [33mstyle[39m=[32m"align-items: flex-end;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"min-width: 0;"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"wk-eyebrow"[39m
+          [36m>[39m
+            [0mDanh sách đi chợ[0m
+          [36m</p>[39m
+          [36m<h1>[39m
+            [36m<button[39m
+              [33mstyle[39m=[32m"font: inherit; color: inherit; background: none none; border: 0px; padding: 0px; min-height: 44px; cursor: text; text-align: left;"[39m
+              [33mtitle[39m=[32m"Bấm để đổi tên"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDanh sách mua sắm 31/10[0m
+            [36m</button>[39m
+          [36m</h1>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-row wx-print-hide"[39m
+          [33mstyle[39m=[32m"display: flex; align-items: center; flex-wrap: wrap; gap: 12px; position: relative;"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"wk-btn wk-btn--secondary"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M8 2v4"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 2v4"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"18"[39m
+                [33mrx[39m=[32m"2"[39m
+                [33mwidth[39m=[32m"18"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"4"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 10h18"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mNhập từ thực đơn tuần[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"wk-btn wk-btn--primary"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mThêm món[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33maria-haspopup[39m=[32m"menu"[39m
+            [33maria-label[39m=[32m"Tùy chọn"[39m
+            [33mclass[39m=[32m"wk-icon-btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"12"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"19"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"5"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"sx-stack wx-print-hide"[39m
+        [33mstyle[39m=[32m"gap: 8px;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-between wk-small"[39m
+        [36m>[39m
+          [36m<strong>[39m
+            [0mĐã mua 1/1 món[0m
+          [36m</strong>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"wk-muted"[39m
+          [36m>[39m
+            [0m100%[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Tiến độ mua"[39m
+          [33maria-valuemax[39m=[32m"100"[39m
+          [33maria-valuemin[39m=[32m"0"[39m
+          [33maria-valuenow[39m=[32m"100"[39m
+          [33mclass[39m=[32m"wk-cook__progress"[39m
+          [33mrole[39m=[32m"progressbar"[39m
+          [33mstyle[39m=[32m"margin: 0px; background: var(--color-surface-alt);"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mstyle[39m=[32m"width: 100%;"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-dish-list"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Bò kho"[39m
+          [33mclass[39m=[32m"wx-dish wx-panel is-done"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 6h18"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__head"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"wk-h3"[39m
+              [36m>[39m
+                [0mBò kho[0m
+              [36m</h3>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"wk-aisle__count"[39m
+              [36m>[39m
+                [0mĐã đủ[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__items"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wk-item is-checked"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"wk-item__box"[39m
+                  [33mstyle[39m=[32m"cursor: pointer;"[39m
+                [36m>[39m
+                  [36m<input[39m
+                    [33maria-label[39m=[32m"Thịt bò"[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                    [33mtype[39m=[32m"checkbox"[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__name"[39m
+                  [36m>[39m
+                    [0mThịt bò[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-item__qty"[39m
+                [36m>[39m
+                  [0m1 kg[0m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Bò xào"[39m
+          [33mclass[39m=[32m"wx-dish wx-panel is-done"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 6h18"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__head"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"wk-h3"[39m
+              [36m>[39m
+                [0mBò xào[0m
+              [36m</h3>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"wk-aisle__count"[39m
+              [36m>[39m
+                [0mĐã đủ[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__items"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wk-item is-checked"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"wk-item__box"[39m
+                  [33mstyle[39m=[32m"cursor: pointer;"[39m
+                [36m>[39m
+                  [36m<input[39m
+                    [33maria-label[39m=[32m"Thịt bò"[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                    [33mtype[39m=[32m"checkbox"[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__name"[39m
+                  [36m>[39m
+                    [0mThịt bò[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-item__qty"[39m
+                [36m>[39m
+                  [0m1 kg[0m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-print-hide"[39m
+      [36m/>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"sx-stack"[39m
+      [33mstyle[39m=[32m"gap: 24px;"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-head"[39m
+        [33mstyle[39m=[32m"align-items: flex-end;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"min-width: 0;"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"wk-eyebrow"[39m
+          [36m>[39m
+            [0mDanh sách đi chợ[0m
+          [36m</p>[39m
+          [36m<h1>[39m
+            [36m<button[39m
+              [33mstyle[39m=[32m"font: inherit; color: inherit; background: none none; border: 0px; padding: 0px; min-height: 44px; cursor: text; text-align: left;"[39m
+              [33mtitle[39m=[32m"Bấm để đổi tên"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDanh sách mua sắm 31/10[0m
+            [36m</button>[39m
+          [36m</h1>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-row wx-print-hide"[39m
+          [33mstyle[39m=[32m"display: flex; align-items: center; flex-wrap: wrap; gap: 12px; position: relative;"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"wk-btn wk-btn--secondary"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M8 2v4"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 2v4"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"18"[39m
+                [33mrx[39m=[32m"2"[39m
+                [33mwidth[39m=[32m"18"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"4"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 10h18"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mNhập từ thực đơn tuần[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"wk-btn wk-btn--primary"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mThêm món[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33maria-haspopup[39m=[32m"menu"[39m
+            [33maria-label[39m=[32m"Tùy chọn"[39m
+            [33mclass[39m=[32m"wk-icon-btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"12"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"19"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"5"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"sx-stack wx-print-hide"[39m
+        [33mstyle[39m=[32m"gap: 8px;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-between wk-small"[39m
+        [36m>[39m
+          [36m<strong>[39m
+            [0mĐã mua 1/1 món[0m
+          [36m</strong>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"wk-muted"[39m
+          [36m>[39m
+            [0m100%[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Tiến độ mua"[39m
+          [33maria-valuemax[39m=[32m"100"[39m
+          [33maria-valuemin[39m=[32m"0"[39m
+          [33maria-valuenow[39m=[32m"100"[39m
+          [33mclass[39m=[32m"wk-cook__progress"[39m
+          [33mrole[39m=[32m"progressbar"[39m
+          [33mstyle[39m=[32m"margin: 0px; background: var(--color-surface-alt);"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mstyle[39m=[32m"width: 100%;"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-dish-list"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Bò kho"[39m
+          [33mclass[39m=[32m"wx-dish wx-panel is-done"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 6h18"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__head"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"wk-h3"[39m
+              [36m>[39m
+                [0mBò kho[0m
+              [36m</h3>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"wk-aisle__count"[39m
+              [36m>[39m
+                [0mĐã đủ[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__items"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wk-item is-checked"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"wk-item__box"[39m
+                  [33mstyle[39m=[32m"cursor: pointer;"[39m
+                [36m>[39m
+                  [36m<input[39m
+                    [33maria-label[39m=[32m"Thịt bò"[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                    [33mtype[39m=[32m"checkbox"[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__name"[39m
+                  [36m>[39m
+                    [0mThịt bò[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-item__qty"[39m
+                [36m>[39m
+                  [0m1 kg[0m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Bò xào"[39m
+          [33mclass[39m=[32m"wx-dish wx-panel is-done"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 6h18"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__head"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"wk-h3"[39m
+              [36m>[39m
+                [0mBò xào[0m
+              [36m</h3>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"wk-aisle__count"[39m
+              [36m>[39m
+                [0mĐã đủ[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__items"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wk-item is-checked"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"wk-item__box"[39m
+                  [33mstyle[39m=[32m"cursor: pointer;"[39m
+                [36m>[39m
+                  [36m<input[39m
+                    [33maria-label[39m=[32m"Thịt bò"[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                    [33mtype[39m=[32m"checkbox"[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__name"[39m
+                  [36m>[39m
+                    [0mThịt bò[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-item__qty"[39m
+                [36m>[39m
+                  [0m1 kg[0m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-print-hide"[39m
+      [36m/>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+   × purchased-state persistence regression > rolls back a failed save starting at true and shows the error 1031ms
+     → Unable to find role="alert"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"sx-stack"[39m
+      [33mstyle[39m=[32m"gap: 24px;"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-head"[39m
+        [33mstyle[39m=[32m"align-items: flex-end;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"min-width: 0;"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"wk-eyebrow"[39m
+          [36m>[39m
+            [0mDanh sách đi chợ[0m
+          [36m</p>[39m
+          [36m<h1>[39m
+            [36m<button[39m
+              [33mstyle[39m=[32m"font: inherit; color: inherit; background: none none; border: 0px; padding: 0px; min-height: 44px; cursor: text; text-align: left;"[39m
+              [33mtitle[39m=[32m"Bấm để đổi tên"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDanh sách mua sắm 31/10[0m
+            [36m</button>[39m
+          [36m</h1>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-row wx-print-hide"[39m
+          [33mstyle[39m=[32m"display: flex; align-items: center; flex-wrap: wrap; gap: 12px; position: relative;"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"wk-btn wk-btn--secondary"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M8 2v4"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 2v4"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"18"[39m
+                [33mrx[39m=[32m"2"[39m
+                [33mwidth[39m=[32m"18"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"4"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 10h18"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mNhập từ thực đơn tuần[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"wk-btn wk-btn--primary"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mThêm món[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33maria-haspopup[39m=[32m"menu"[39m
+            [33maria-label[39m=[32m"Tùy chọn"[39m
+            [33mclass[39m=[32m"wk-icon-btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"12"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"19"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"5"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"sx-stack wx-print-hide"[39m
+        [33mstyle[39m=[32m"gap: 8px;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-between wk-small"[39m
+        [36m>[39m
+          [36m<strong>[39m
+            [0mĐã mua 0/1 món[0m
+          [36m</strong>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"wk-muted"[39m
+          [36m>[39m
+            [0m0%[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Tiến độ mua"[39m
+          [33maria-valuemax[39m=[32m"100"[39m
+          [33maria-valuemin[39m=[32m"0"[39m
+          [33maria-valuenow[39m=[32m"0"[39m
+          [33mclass[39m=[32m"wk-cook__progress"[39m
+          [33mrole[39m=[32m"progressbar"[39m
+          [33mstyle[39m=[32m"margin: 0px; background: var(--color-surface-alt);"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mstyle[39m=[32m"width: 0%;"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-dish-list"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Bò kho"[39m
+          [33mclass[39m=[32m"wx-dish wx-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 6h18"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__head"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"wk-h3"[39m
+              [36m>[39m
+                [0mBò kho[0m
+              [36m</h3>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"wk-aisle__count"[39m
+              [36m>[39m
+                [0mcòn 1/1[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__items"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wk-item"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"wk-item__box"[39m
+                  [33mstyle[39m=[32m"cursor: pointer;"[39m
+                [36m>[39m
+                  [36m<input[39m
+                    [33maria-label[39m=[32m"Thịt bò"[39m
+                    [33mchecked[39m=[32m""[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                    [33mtype[39m=[32m"checkbox"[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__name"[39m
+                  [36m>[39m
+                    [0mThịt bò[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-item__qty"[39m
+                [36m>[39m
+                  [0m1 kg[0m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Bò xào"[39m
+          [33mclass[39m=[32m"wx-dish wx-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 6h18"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__head"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"wk-h3"[39m
+              [36m>[39m
+                [0mBò xào[0m
+              [36m</h3>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"wk-aisle__count"[39m
+              [36m>[39m
+                [0mcòn 1/1[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__items"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wk-item"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"wk-item__box"[39m
+                  [33mstyle[39m=[32m"cursor: pointer;"[39m
+                [36m>[39m
+                  [36m<input[39m
+                    [33maria-label[39m=[32m"Thịt bò"[39m
+                    [33mchecked[39m=[32m""[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                    [33mtype[39m=[32m"checkbox"[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__name"[39m
+                  [36m>[39m
+                    [0mThịt bò[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-item__qty"[39m
+                [36m>[39m
+                  [0m1 kg[0m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-print-hide"[39m
+      [36m/>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"sx-stack"[39m
+      [33mstyle[39m=[32m"gap: 24px;"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-head"[39m
+        [33mstyle[39m=[32m"align-items: flex-end;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"min-width: 0;"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"wk-eyebrow"[39m
+          [36m>[39m
+            [0mDanh sách đi chợ[0m
+          [36m</p>[39m
+          [36m<h1>[39m
+            [36m<button[39m
+              [33mstyle[39m=[32m"font: inherit; color: inherit; background: none none; border: 0px; padding: 0px; min-height: 44px; cursor: text; text-align: left;"[39m
+              [33mtitle[39m=[32m"Bấm để đổi tên"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDanh sách mua sắm 31/10[0m
+            [36m</button>[39m
+          [36m</h1>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-row wx-print-hide"[39m
+          [33mstyle[39m=[32m"display: flex; align-items: center; flex-wrap: wrap; gap: 12px; position: relative;"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"wk-btn wk-btn--secondary"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M8 2v4"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 2v4"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"18"[39m
+                [33mrx[39m=[32m"2"[39m
+                [33mwidth[39m=[32m"18"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"4"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 10h18"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mNhập từ thực đơn tuần[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"wk-btn wk-btn--primary"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mThêm món[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33maria-haspopup[39m=[32m"menu"[39m
+            [33maria-label[39m=[32m"Tùy chọn"[39m
+            [33mclass[39m=[32m"wk-icon-btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"12"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"19"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"5"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"sx-stack wx-print-hide"[39m
+        [33mstyle[39m=[32m"gap: 8px;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-between wk-small"[39m
+        [36m>[39m
+          [36m<strong>[39m
+            [0mĐã mua 0/1 món[0m
+          [36m</strong>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"wk-muted"[39m
+          [36m>[39m
+            [0m0%[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Tiến độ mua"[39m
+          [33maria-valuemax[39m=[32m"100"[39m
+          [33maria-valuemin[39m=[32m"0"[39m
+          [33maria-valuenow[39m=[32m"0"[39m
+          [33mclass[39m=[32m"wk-cook__progress"[39m
+          [33mrole[39m=[32m"progressbar"[39m
+          [33mstyle[39m=[32m"margin: 0px; background: var(--color-surface-alt);"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mstyle[39m=[32m"width: 0%;"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-dish-list"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Bò kho"[39m
+          [33mclass[39m=[32m"wx-dish wx-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 6h18"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__head"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"wk-h3"[39m
+              [36m>[39m
+                [0mBò kho[0m
+              [36m</h3>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"wk-aisle__count"[39m
+              [36m>[39m
+                [0mcòn 1/1[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__items"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wk-item"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"wk-item__box"[39m
+                  [33mstyle[39m=[32m"cursor: pointer;"[39m
+                [36m>[39m
+                  [36m<input[39m
+                    [33maria-label[39m=[32m"Thịt bò"[39m
+                    [33mchecked[39m=[32m""[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                    [33mtype[39m=[32m"checkbox"[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__name"[39m
+                  [36m>[39m
+                    [0mThịt bò[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-item__qty"[39m
+                [36m>[39m
+                  [0m1 kg[0m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Bò xào"[39m
+          [33mclass[39m=[32m"wx-dish wx-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 6h18"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__head"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"wk-h3"[39m
+              [36m>[39m
+                [0mBò xào[0m
+              [36m</h3>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"wk-aisle__count"[39m
+              [36m>[39m
+                [0mcòn 1/1[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__items"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wk-item"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"wk-item__box"[39m
+                  [33mstyle[39m=[32m"cursor: pointer;"[39m
+                [36m>[39m
+                  [36m<input[39m
+                    [33maria-label[39m=[32m"Thịt bò"[39m
+                    [33mchecked[39m=[32m""[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                    [33mtype[39m=[32m"checkbox"[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__name"[39m
+                  [36m>[39m
+                    [0mThịt bò[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-item__qty"[39m
+                [36m>[39m
+                  [0m1 kg[0m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-print-hide"[39m
+      [36m/>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+   × purchased-state persistence regression > disables both shared checkboxes until the server confirms the write 21ms
+     → expect(element).toBeDisabled()
+
+Received element is not disabled:
+  <input
+  aria-label="Thịt bò"
+  style="cursor: pointer;"
+  type="checkbox"
+/>
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/shopping-list/components/ChecklistPersistence.test.tsx > purchased-state persistence regression > persists an explicit check and uncheck, including shared dish views and remount
+AssertionError: expected false to be true // Object.is equality
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"sx-stack"[39m
+        [33mstyle[39m=[32m"gap: 24px;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"wx-head"[39m
+          [33mstyle[39m=[32m"align-items: flex-end;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"min-width: 0;"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"wk-eyebrow"[39m
+            [36m>[39m
+              [0mDanh sách đi chợ[0m
+            [36m</p>[39m
+            [36m<h1>[39m
+              [36m<button[39m
+                [33mstyle[39m=[32m"font: inherit; color: inherit; background: none none; border: 0px; padding: 0px; min-height: 44px; cursor: text; text-align: left;"[39m
+                [33mtitle[39m=[32m"Bấm để đổi tên"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDanh sách mua sắm 31/10[0m
+              [36m</button>[39m
+            [36m</h1>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"sx-row wx-print-hide"[39m
+            [33mstyle[39m=[32m"display: flex; align-items: center; flex-wrap: wrap; gap: 12px; position: relative;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"wk-btn wk-btn--secondary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"wk-icon"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M8 2v4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 2v4"[39m
+                [36m/>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"18"[39m
+                  [33mrx[39m=[32m"2"[39m
+                  [33mwidth[39m=[32m"18"[39m
+                  [33mx[39m=[32m"3"[39m
+                  [33my[39m=[32m"4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M3 10h18"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mNhập từ thực đơn tuần[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"wk-btn wk-btn--primary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"wk-icon"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M5 12h14"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 5v14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mThêm món[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-haspopup[39m=[32m"menu"[39m
+              [33maria-label[39m=[32m"Tùy chọn"[39m
+              [33mclass[39m=[32m"wk-icon-btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"wk-icon"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [36m>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"12"[39m
+                  [33mcy[39m=[32m"12"[39m
+                  [33mr[39m=[32m"1"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"19"[39m
+                  [33mcy[39m=[32m"12"[39m
+                  [33mr[39m=[32m"1"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"5"[39m
+                  [33mcy[39m=[32m"12"[39m
+                  [33mr[39m=[32m"1"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-stack wx-print-hide"[39m
+          [33mstyle[39m=[32m"gap: 8px;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"sx-between wk-small"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0mĐã mua 1/1 món[0m
+            [36m</strong>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"wk-muted"[39m
+            [36m>[39m
+              [0m100%[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Tiến độ mua"[39m
+            [33maria-valuemax[39m=[32m"100"[39m
+            [33maria-valuemin[39m=[32m"0"[39m
+            [33maria-valuenow[39m=[32m"100"[39m
+            [33mclass[39m=[32m"wk-cook__progress"[39m
+            [33mrole[39m=[32m"progressbar"[39m
+            [33mstyle[39m=[32m"margin: 0px; background: var(--color-surface-alt);"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"width: 100%;"[39m
+            [36m/>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"wx-dish-list"[39m
+        [36m>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Bò kho"[39m
+            [33mclass[39m=[32m"wx-dish wx-panel is-done"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M3 6h18"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__body"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wx-dish__head"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"wk-h3"[39m
+                [36m>[39m
+                  [0mBò kho[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-aisle__count"[39m
+                [36m>[39m
+                  [0mĐã đủ[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wx-dish__items"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"wk-item is-checked"[39m
+                [36m>[39m
+                  [36m<label[39m
+                    [33mclass[39m=[32m"wk-item__box"[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                  [36m>[39m
+                    [36m<input[39m
+                      [33maria-label[39m=[32m"Thịt bò"[39m
+                      [33mstyle[39m=[32m"cursor: pointer;"[39m
+                      [33mtype[39m=[32m"checkbox"[39m
+                    [36m/>[39m
+                  [36m</label>[39m
+                  [36m<button[39m
+                    [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"wk-item__name"[39m
+                    [36m>[39m
+                      [0mThịt bò[0m
+                    [36m</span>[39m
+                  [36m</button>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__qty"[39m
+                  [36m>[39m
+                    [0m1 kg[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Bò xào"[39m
+            [33mclass[39m=[32m"wx-dish wx-panel is-done"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M3 6h18"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__body"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wx-dish__head"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"wk-h3"[39m
+                [36m>[39m
+                  [0mBò xào[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-aisle__count"[39m
+                [36m>[39m
+                  [0mĐã đủ[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wx-dish__items"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"wk-item is-checked"[39m
+                [36m>[39m
+                  [36m<label[39m
+                    [33mclass[39m=[32m"wk-item__box"[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                  [36m>[39m
+                    [36m<input[39m
+                      [33maria-label[39m=[32m"Thịt bò"[39m
+                      [33mstyle[39m=[32m"cursor: pointer;"[39m
+                      [33mtype[39m=[32m"checkbox"[39m
+                    [36m/>[39m
+                  [36m</label>[39m
+                  [36m<button[39m
+                    [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"wk-item__name"[39m
+                    [36m>[39m
+                      [0mThịt bò[0m
+                    [36m</span>[39m
+                  [36m</button>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__qty"[39m
+                  [36m>[39m
+                    [0m1 kg[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"wx-print-hide"[39m
+        [36m/>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/features/shopping-list/components/ChecklistPersistence.test.tsx:32:41
+     30|     const user = userEvent.setup(); let view = mount();
+     31|     await user.click(await within(await screen.findByRole('region', { …
+     32|     await waitFor(() => expect(checked).toBe(true));
+       |                                         ^
+     33|     await waitFor(() => expect(screen.getAllByRole('checkbox').every(e…
+     34|     expect(screen.getAllByRole('checkbox')).toHaveLength(2);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/features/shopping-list/components/ChecklistPersistence.test.tsx > purchased-state persistence regression > rolls back a failed save starting at false and shows the error
+TestingLibraryElementError: Unable to find role="alert"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"sx-stack"[39m
+      [33mstyle[39m=[32m"gap: 24px;"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-head"[39m
+        [33mstyle[39m=[32m"align-items: flex-end;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"min-width: 0;"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"wk-eyebrow"[39m
+          [36m>[39m
+            [0mDanh sách đi chợ[0m
+          [36m</p>[39m
+          [36m<h1>[39m
+            [36m<button[39m
+              [33mstyle[39m=[32m"font: inherit; color: inherit; background: none none; border: 0px; padding: 0px; min-height: 44px; cursor: text; text-align: left;"[39m
+              [33mtitle[39m=[32m"Bấm để đổi tên"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDanh sách mua sắm 31/10[0m
+            [36m</button>[39m
+          [36m</h1>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-row wx-print-hide"[39m
+          [33mstyle[39m=[32m"display: flex; align-items: center; flex-wrap: wrap; gap: 12px; position: relative;"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"wk-btn wk-btn--secondary"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M8 2v4"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 2v4"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"18"[39m
+                [33mrx[39m=[32m"2"[39m
+                [33mwidth[39m=[32m"18"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"4"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 10h18"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mNhập từ thực đơn tuần[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"wk-btn wk-btn--primary"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mThêm món[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33maria-haspopup[39m=[32m"menu"[39m
+            [33maria-label[39m=[32m"Tùy chọn"[39m
+            [33mclass[39m=[32m"wk-icon-btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"12"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"19"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"5"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"sx-stack wx-print-hide"[39m
+        [33mstyle[39m=[32m"gap: 8px;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-between wk-small"[39m
+        [36m>[39m
+          [36m<strong>[39m
+            [0mĐã mua 1/1 món[0m
+          [36m</strong>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"wk-muted"[39m
+          [36m>[39m
+            [0m100%[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Tiến độ mua"[39m
+          [33maria-valuemax[39m=[32m"100"[39m
+          [33maria-valuemin[39m=[32m"0"[39m
+          [33maria-valuenow[39m=[32m"100"[39m
+          [33mclass[39m=[32m"wk-cook__progress"[39m
+          [33mrole[39m=[32m"progressbar"[39m
+          [33mstyle[39m=[32m"margin: 0px; background: var(--color-surface-alt);"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mstyle[39m=[32m"width: 100%;"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-dish-list"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Bò kho"[39m
+          [33mclass[39m=[32m"wx-dish wx-panel is-done"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 6h18"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__head"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"wk-h3"[39m
+              [36m>[39m
+                [0mBò kho[0m
+              [36m</h3>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"wk-aisle__count"[39m
+              [36m>[39m
+                [0mĐã đủ[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__items"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wk-item is-checked"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"wk-item__box"[39m
+                  [33mstyle[39m=[32m"cursor: pointer;"[39m
+                [36m>[39m
+                  [36m<input[39m
+                    [33maria-label[39m=[32m"Thịt bò"[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                    [33mtype[39m=[32m"checkbox"[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__name"[39m
+                  [36m>[39m
+                    [0mThịt bò[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-item__qty"[39m
+                [36m>[39m
+                  [0m1 kg[0m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Bò xào"[39m
+          [33mclass[39m=[32m"wx-dish wx-panel is-done"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 6h18"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__head"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"wk-h3"[39m
+              [36m>[39m
+                [0mBò xào[0m
+              [36m</h3>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"wk-aisle__count"[39m
+              [36m>[39m
+                [0mĐã đủ[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__items"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wk-item is-checked"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"wk-item__box"[39m
+                  [33mstyle[39m=[32m"cursor: pointer;"[39m
+                [36m>[39m
+                  [36m<input[39m
+                    [33maria-label[39m=[32m"Thịt bò"[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                    [33mtype[39m=[32m"checkbox"[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__name"[39m
+                  [36m>[39m
+                    [0mThịt bò[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-item__qty"[39m
+                [36m>[39m
+                  [0m1 kg[0m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-print-hide"[39m
+      [36m/>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"sx-stack"[39m
+      [33mstyle[39m=[32m"gap: 24px;"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-head"[39m
+        [33mstyle[39m=[32m"align-items: flex-end;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"min-width: 0;"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"wk-eyebrow"[39m
+          [36m>[39m
+            [0mDanh sách đi chợ[0m
+          [36m</p>[39m
+          [36m<h1>[39m
+            [36m<button[39m
+              [33mstyle[39m=[32m"font: inherit; color: inherit; background: none none; border: 0px; padding: 0px; min-height: 44px; cursor: text; text-align: left;"[39m
+              [33mtitle[39m=[32m"Bấm để đổi tên"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDanh sách mua sắm 31/10[0m
+            [36m</button>[39m
+          [36m</h1>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-row wx-print-hide"[39m
+          [33mstyle[39m=[32m"display: flex; align-items: center; flex-wrap: wrap; gap: 12px; position: relative;"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"wk-btn wk-btn--secondary"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M8 2v4"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 2v4"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"18"[39m
+                [33mrx[39m=[32m"2"[39m
+                [33mwidth[39m=[32m"18"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"4"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 10h18"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mNhập từ thực đơn tuần[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"wk-btn wk-btn--primary"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mThêm món[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33maria-haspopup[39m=[32m"menu"[39m
+            [33maria-label[39m=[32m"Tùy chọn"[39m
+            [33mclass[39m=[32m"wk-icon-btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"12"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"19"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"5"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"sx-stack wx-print-hide"[39m
+        [33mstyle[39m=[32m"gap: 8px;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-between wk-small"[39m
+        [36m>[39m
+          [36m<strong>[39m
+            [0mĐã mua 1/1 món[0m
+          [36m</strong>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"wk-muted"[39m
+          [36m>[39m
+            [0m100%[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Tiến độ mua"[39m
+          [33maria-valuemax[39m=[32m"100"[39m
+          [33maria-valuemin[39m=[32m"0"[39m
+          [33maria-valuenow[39m=[32m"100"[39m
+          [33mclass[39m=[32m"wk-cook__progress"[39m
+          [33mrole[39m=[32m"progressbar"[39m
+          [33mstyle[39m=[32m"margin: 0px; background: var(--color-surface-alt);"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mstyle[39m=[32m"width: 100%;"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-dish-list"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Bò kho"[39m
+          [33mclass[39m=[32m"wx-dish wx-panel is-done"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 6h18"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__head"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"wk-h3"[39m
+              [36m>[39m
+                [0mBò kho[0m
+              [36m</h3>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"wk-aisle__count"[39m
+              [36m>[39m
+                [0mĐã đủ[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__items"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wk-item is-checked"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"wk-item__box"[39m
+                  [33mstyle[39m=[32m"cursor: pointer;"[39m
+                [36m>[39m
+                  [36m<input[39m
+                    [33maria-label[39m=[32m"Thịt bò"[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                    [33mtype[39m=[32m"checkbox"[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__name"[39m
+                  [36m>[39m
+                    [0mThịt bò[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-item__qty"[39m
+                [36m>[39m
+                  [0m1 kg[0m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Bò xào"[39m
+          [33mclass[39m=[32m"wx-dish wx-panel is-done"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 6h18"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__head"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"wk-h3"[39m
+              [36m>[39m
+                [0mBò xào[0m
+              [36m</h3>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"wk-aisle__count"[39m
+              [36m>[39m
+                [0mĐã đủ[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__items"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wk-item is-checked"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"wk-item__box"[39m
+                  [33mstyle[39m=[32m"cursor: pointer;"[39m
+                [36m>[39m
+                  [36m<input[39m
+                    [33maria-label[39m=[32m"Thịt bò"[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                    [33mtype[39m=[32m"checkbox"[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__name"[39m
+                  [36m>[39m
+                    [0mThịt bò[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-item__qty"[39m
+                [36m>[39m
+                  [0m1 kg[0m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-print-hide"[39m
+      [36m/>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/shopping-list/components/ChecklistPersistence.test.tsx:55:25
+     53|     await screen.findByRole('region', { name: 'Bò kho' });
+     54|     await user.click(screen.getAllByRole('checkbox')[0]);
+     55|     expect(await screen.findByRole('alert')).toHaveTextContent('Chưa l…
+       |                         ^
+     56|     screen.getAllByRole('checkbox').forEach(e => { expect(e).toBeEnabl…
+     57|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/features/shopping-list/components/ChecklistPersistence.test.tsx > purchased-state persistence regression > rolls back a failed save starting at true and shows the error
+TestingLibraryElementError: Unable to find role="alert"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"sx-stack"[39m
+      [33mstyle[39m=[32m"gap: 24px;"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-head"[39m
+        [33mstyle[39m=[32m"align-items: flex-end;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"min-width: 0;"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"wk-eyebrow"[39m
+          [36m>[39m
+            [0mDanh sách đi chợ[0m
+          [36m</p>[39m
+          [36m<h1>[39m
+            [36m<button[39m
+              [33mstyle[39m=[32m"font: inherit; color: inherit; background: none none; border: 0px; padding: 0px; min-height: 44px; cursor: text; text-align: left;"[39m
+              [33mtitle[39m=[32m"Bấm để đổi tên"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDanh sách mua sắm 31/10[0m
+            [36m</button>[39m
+          [36m</h1>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-row wx-print-hide"[39m
+          [33mstyle[39m=[32m"display: flex; align-items: center; flex-wrap: wrap; gap: 12px; position: relative;"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"wk-btn wk-btn--secondary"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M8 2v4"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 2v4"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"18"[39m
+                [33mrx[39m=[32m"2"[39m
+                [33mwidth[39m=[32m"18"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"4"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 10h18"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mNhập từ thực đơn tuần[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"wk-btn wk-btn--primary"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mThêm món[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33maria-haspopup[39m=[32m"menu"[39m
+            [33maria-label[39m=[32m"Tùy chọn"[39m
+            [33mclass[39m=[32m"wk-icon-btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"12"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"19"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"5"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"sx-stack wx-print-hide"[39m
+        [33mstyle[39m=[32m"gap: 8px;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-between wk-small"[39m
+        [36m>[39m
+          [36m<strong>[39m
+            [0mĐã mua 0/1 món[0m
+          [36m</strong>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"wk-muted"[39m
+          [36m>[39m
+            [0m0%[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Tiến độ mua"[39m
+          [33maria-valuemax[39m=[32m"100"[39m
+          [33maria-valuemin[39m=[32m"0"[39m
+          [33maria-valuenow[39m=[32m"0"[39m
+          [33mclass[39m=[32m"wk-cook__progress"[39m
+          [33mrole[39m=[32m"progressbar"[39m
+          [33mstyle[39m=[32m"margin: 0px; background: var(--color-surface-alt);"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mstyle[39m=[32m"width: 0%;"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-dish-list"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Bò kho"[39m
+          [33mclass[39m=[32m"wx-dish wx-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 6h18"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__head"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"wk-h3"[39m
+              [36m>[39m
+                [0mBò kho[0m
+              [36m</h3>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"wk-aisle__count"[39m
+              [36m>[39m
+                [0mcòn 1/1[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__items"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wk-item"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"wk-item__box"[39m
+                  [33mstyle[39m=[32m"cursor: pointer;"[39m
+                [36m>[39m
+                  [36m<input[39m
+                    [33maria-label[39m=[32m"Thịt bò"[39m
+                    [33mchecked[39m=[32m""[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                    [33mtype[39m=[32m"checkbox"[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__name"[39m
+                  [36m>[39m
+                    [0mThịt bò[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-item__qty"[39m
+                [36m>[39m
+                  [0m1 kg[0m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Bò xào"[39m
+          [33mclass[39m=[32m"wx-dish wx-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 6h18"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__head"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"wk-h3"[39m
+              [36m>[39m
+                [0mBò xào[0m
+              [36m</h3>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"wk-aisle__count"[39m
+              [36m>[39m
+                [0mcòn 1/1[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__items"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wk-item"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"wk-item__box"[39m
+                  [33mstyle[39m=[32m"cursor: pointer;"[39m
+                [36m>[39m
+                  [36m<input[39m
+                    [33maria-label[39m=[32m"Thịt bò"[39m
+                    [33mchecked[39m=[32m""[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                    [33mtype[39m=[32m"checkbox"[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__name"[39m
+                  [36m>[39m
+                    [0mThịt bò[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-item__qty"[39m
+                [36m>[39m
+                  [0m1 kg[0m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-print-hide"[39m
+      [36m/>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"sx-stack"[39m
+      [33mstyle[39m=[32m"gap: 24px;"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-head"[39m
+        [33mstyle[39m=[32m"align-items: flex-end;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"min-width: 0;"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"wk-eyebrow"[39m
+          [36m>[39m
+            [0mDanh sách đi chợ[0m
+          [36m</p>[39m
+          [36m<h1>[39m
+            [36m<button[39m
+              [33mstyle[39m=[32m"font: inherit; color: inherit; background: none none; border: 0px; padding: 0px; min-height: 44px; cursor: text; text-align: left;"[39m
+              [33mtitle[39m=[32m"Bấm để đổi tên"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDanh sách mua sắm 31/10[0m
+            [36m</button>[39m
+          [36m</h1>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-row wx-print-hide"[39m
+          [33mstyle[39m=[32m"display: flex; align-items: center; flex-wrap: wrap; gap: 12px; position: relative;"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"wk-btn wk-btn--secondary"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M8 2v4"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 2v4"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"18"[39m
+                [33mrx[39m=[32m"2"[39m
+                [33mwidth[39m=[32m"18"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"4"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 10h18"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mNhập từ thực đơn tuần[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"wk-btn wk-btn--primary"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mThêm món[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33maria-haspopup[39m=[32m"menu"[39m
+            [33maria-label[39m=[32m"Tùy chọn"[39m
+            [33mclass[39m=[32m"wk-icon-btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"12"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"19"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"5"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"1"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"sx-stack wx-print-hide"[39m
+        [33mstyle[39m=[32m"gap: 8px;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-between wk-small"[39m
+        [36m>[39m
+          [36m<strong>[39m
+            [0mĐã mua 0/1 món[0m
+          [36m</strong>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"wk-muted"[39m
+          [36m>[39m
+            [0m0%[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Tiến độ mua"[39m
+          [33maria-valuemax[39m=[32m"100"[39m
+          [33maria-valuemin[39m=[32m"0"[39m
+          [33maria-valuenow[39m=[32m"0"[39m
+          [33mclass[39m=[32m"wk-cook__progress"[39m
+          [33mrole[39m=[32m"progressbar"[39m
+          [33mstyle[39m=[32m"margin: 0px; background: var(--color-surface-alt);"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mstyle[39m=[32m"width: 0%;"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-dish-list"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Bò kho"[39m
+          [33mclass[39m=[32m"wx-dish wx-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 6h18"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__head"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"wk-h3"[39m
+              [36m>[39m
+                [0mBò kho[0m
+              [36m</h3>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"wk-aisle__count"[39m
+              [36m>[39m
+                [0mcòn 1/1[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__items"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wk-item"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"wk-item__box"[39m
+                  [33mstyle[39m=[32m"cursor: pointer;"[39m
+                [36m>[39m
+                  [36m<input[39m
+                    [33maria-label[39m=[32m"Thịt bò"[39m
+                    [33mchecked[39m=[32m""[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                    [33mtype[39m=[32m"checkbox"[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__name"[39m
+                  [36m>[39m
+                    [0mThịt bò[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-item__qty"[39m
+                [36m>[39m
+                  [0m1 kg[0m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Bò xào"[39m
+          [33mclass[39m=[32m"wx-dish wx-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__media wx-dish__media--icon"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"wk-icon wk-icon--32"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 6h18"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 10a4 4 0 0 1-8 0"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wx-dish__body"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__head"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"wk-h3"[39m
+              [36m>[39m
+                [0mBò xào[0m
+              [36m</h3>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"wk-aisle__count"[39m
+              [36m>[39m
+                [0mcòn 1/1[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"wx-dish__items"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"wk-item"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"wk-item__box"[39m
+                  [33mstyle[39m=[32m"cursor: pointer;"[39m
+                [36m>[39m
+                  [36m<input[39m
+                    [33maria-label[39m=[32m"Thịt bò"[39m
+                    [33mchecked[39m=[32m""[39m
+                    [33mstyle[39m=[32m"cursor: pointer;"[39m
+                    [33mtype[39m=[32m"checkbox"[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"wk-item__text wx-dish__name"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"wk-item__name"[39m
+                  [36m>[39m
+                    [0mThịt bò[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-item__qty"[39m
+                [36m>[39m
+                  [0m1 kg[0m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-print-hide"[39m
+      [36m/>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/shopping-list/components/ChecklistPersistence.test.tsx:55:25
+     53|     await screen.findByRole('region', { name: 'Bò kho' });
+     54|     await user.click(screen.getAllByRole('checkbox')[0]);
+     55|     expect(await screen.findByRole('alert')).toHaveTextContent('Chưa l…
+       |                         ^
+     56|     screen.getAllByRole('checkbox').forEach(e => { expect(e).toBeEnabl…
+     57|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/features/shopping-list/components/ChecklistPersistence.test.tsx > purchased-state persistence regression > disables both shared checkboxes until the server confirms the write
+Error: expect(element).toBeDisabled()
+
+Received element is not disabled:
+  <input
+  aria-label="Thịt bò"
+  style="cursor: pointer;"
+  type="checkbox"
+/>
+ ❯ src/features/shopping-list/components/ChecklistPersistence.test.tsx:68:87
+     66|     const user = userEvent.setup(); mount(); await screen.findByRole('…
+     67|     await user.click(screen.getAllByRole('checkbox')[0]);
+     68|     screen.getAllByRole('checkbox').forEach(e => { expect(e).toBeCheck…
+       |                                                                                       ^
+     69|     expect(screen.getByRole('status')).toHaveTextContent('Đang lưu trạ…
+     70|     release(); await waitFor(() => expect(screen.getAllByRole('checkbo…
+ ❯ src/features/shopping-list/components/ChecklistPersistence.test.tsx:68:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  23:12:14
+   Duration  4.25s (transform 192ms, setup 209ms, collect 265ms, tests 3.18s, environment 187ms, prepare 60ms)
+

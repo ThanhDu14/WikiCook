@@ -1,0 +1,400 @@
+{
+  "retained": [
+    {
+      "path": "after-desktop/01-home-1440.png",
+      "sha256": "bed954a2be66842e69531a6ea9c781500be6e8591a7dfa4c4e47b872d6d8e6f9"
+    },
+    {
+      "path": "after-desktop/03-profile-1024.png",
+      "sha256": "89404e2a55e570f321e9057bae8c20d7b72da2706981fe507972f7562599955b"
+    },
+    {
+      "path": "after-desktop/04-admin-taxonomy-1440.png",
+      "sha256": "016c810e00183384e7b72a5db9bbaf10cabb844d2afec0378cbb50f82fa00351"
+    },
+    {
+      "path": "after-desktop/04-admin-taxonomy-360.png",
+      "sha256": "cd02e4289c21a4ac5f70ad12ac4627172c340a645b8a2f9098590a1962991d52"
+    },
+    {
+      "path": "after-desktop/05-wizard-general-1440.png",
+      "sha256": "d1520f0b2ea8b3bb43c6b718788be8f58b7631ea67b9b7fad3293d6f27b59cb5"
+    },
+    {
+      "path": "after-desktop/06-wizard-ingredients-360.png",
+      "sha256": "5e33200074daaf9753480af264909792f96de4a53a9592d064aa9f74af5e2d60"
+    },
+    {
+      "path": "after-desktop/09-wizard-review-1440.png",
+      "sha256": "f0527e4108db0aa6f038311180b7864b323d4c054bb03de2770d29f8914a21df"
+    },
+    {
+      "path": "after-desktop/09-wizard-review-360.png",
+      "sha256": "37e88bce8e3c5f0ab91ddfa62e93b4384dbb3710b82cf93d41fb3bb56e604903"
+    },
+    {
+      "path": "after-desktop/12-pending-360.png",
+      "sha256": "377cd4dbbca7f4ee5c69864c8b4c9363d08ff6da1203a65ae01ea1b69a5f2933"
+    },
+    {
+      "path": "after-desktop/13-admin-detail-1440.png",
+      "sha256": "57ce6acc23ede66f560007b119b968ed01613bf7c706e68bdf7bb944828d09c4"
+    },
+    {
+      "path": "after-desktop/13-admin-detail-360.png",
+      "sha256": "3fb6671e5c7797fcf093ee8ddeb347c7d0f00bb861335a02a7ecab701580b7f5"
+    },
+    {
+      "path": "after-desktop/14-guest-search-1024.png",
+      "sha256": "08a3c10708de12dac6fd992879eb18a5b86282b5ec9dc770e775db9dfd5b4174"
+    },
+    {
+      "path": "after-desktop/15-detail-guest-1024.png",
+      "sha256": "5d736f848f03f0d97c53df7acc068a96df3daf59a91254209fa66e7854db8541"
+    },
+    {
+      "path": "after-desktop/15-detail-guest-360.png",
+      "sha256": "0bfeca761a79977b9e5619778d98c27bb4eff9eae32c213df480a49c115835d3"
+    },
+    {
+      "path": "after-desktop/16-collection-dialog-360.png",
+      "sha256": "bef1b1a14443428b27d7bd7ba162b25ecc7b4f6f53aba336e8d812a4e09996e6"
+    },
+    {
+      "path": "after-desktop/18-unsave-dialog-360.png",
+      "sha256": "221d000d5f9f5ad2f9fb1eb6c03ebefaf24bd23957389db7f942655d4ab25741"
+    },
+    {
+      "path": "after-desktop/20-planner-1440.png",
+      "sha256": "16a94ea373e0d17411f67502c5a30e48313520b3b6973fb14616badd18205945"
+    },
+    {
+      "path": "after-desktop/20-planner-360.png",
+      "sha256": "e59ce966bfd8d77ec7aa23a286b23b5216d660c71424db7aac6036cdef808cfb"
+    },
+    {
+      "path": "after-desktop/22-shopping-360.png",
+      "sha256": "56c079736500be57b14e62840605c3249f2375f7193f845566ad1a02bf1005ff"
+    },
+    {
+      "path": "after-desktop/24b-cooking-expired-360.png",
+      "sha256": "2b9cd449e4980bd85692e8425d504d0c3c40ca70009d881758328c7f18242c25"
+    },
+    {
+      "path": "after-desktop/25-review-form-360.png",
+      "sha256": "dfab233306a86d8b6a760c27fbe1477ab64aa25482aaa414a196e3139c8d72bf"
+    },
+    {
+      "path": "after-desktop/26-posted-review-1440.png",
+      "sha256": "26219e729a47b08bfda28fabd4a5645233927408fc66212734faa9b5f20d1eb1"
+    },
+    {
+      "path": "after-mobile/01-home-360.png",
+      "sha256": "692934d4568c9eaa6267db75e8ef06752aa37ace4f234fb330c2ba398a5514a9"
+    },
+    {
+      "path": "after-mobile/02-register-empty-360.png",
+      "sha256": "c97bd204b275e40b7b62d76a4574da0d80b0f74f8e356348a51b43a7ecc2e5c2"
+    },
+    {
+      "path": "after-mobile/03-profile-360.png",
+      "sha256": "cd048f9065f504d3a121b703e21f69c62f692c709e0fd8ee545b2e2efc73e630"
+    },
+    {
+      "path": "after-mobile/04-admin-taxonomy-360.png",
+      "sha256": "0037cdf3059a5ece8e781d7b3e50ba695d2fb62d20e6db12e090bfa5de46783e"
+    },
+    {
+      "path": "after-mobile/05-wizard-general-360.png",
+      "sha256": "7d856ab7a5557f470fb98d8c27e1e124227105c48885a74b82b22d5694685a44"
+    },
+    {
+      "path": "after-mobile/06-wizard-ingredients-360.png",
+      "sha256": "e6d27438b6afb369e2c2648e02aeb102e3a3dbd0f4e0ff89b5d7f3cd1c1a881b"
+    },
+    {
+      "path": "after-mobile/07-wizard-equipment-360.png",
+      "sha256": "d414015915da1637108a89d451855b64ab13148b78989ba80246c5ca6693d27b"
+    },
+    {
+      "path": "after-mobile/08-wizard-steps-360.png",
+      "sha256": "8f037c7c8cd5ddbbb9c8c000e6fee12be8759580c886b63dda41c669369df1db"
+    },
+    {
+      "path": "after-mobile/09-wizard-review-360.png",
+      "sha256": "cd366933920fe398e20acf637b2a8e79f13fbd5cf220012f0beed13fe03f02b8"
+    },
+    {
+      "path": "after-mobile/10-offline-360.png",
+      "sha256": "591dbcd9e3c5fe1b94f699cd95f0a95bc7af7f9c96f39fb46082723205b7abb5"
+    },
+    {
+      "path": "after-mobile/11-submit-dialog-360.png",
+      "sha256": "69df1a37a617af63b632b749e9ec71c84c38f83f5da98db76fd9a3e8127b3966"
+    },
+    {
+      "path": "after-mobile/12-pending-360.png",
+      "sha256": "4e4493ca6d786879cf0da1c22dbef3a2680e78c69281b7e97052ad478795122f"
+    },
+    {
+      "path": "after-mobile/13-admin-detail-360.png",
+      "sha256": "a76dbbf0a3ccd4644b0a602210e2edec266292712d3aa3bcc50b7e553012167f"
+    },
+    {
+      "path": "after-mobile/14-guest-search-360.png",
+      "sha256": "85c535e3ec188393c0a2c53b27baf1b04236835181ad592db6051d74302f79fb"
+    },
+    {
+      "path": "after-mobile/15-detail-guest-360.png",
+      "sha256": "63c251ed1f28d9bdf1583b4878e244a977f2870e9856c62feef1a29383b1b796"
+    },
+    {
+      "path": "after-mobile/16-collection-dialog-360.png",
+      "sha256": "4bccc3f2366374bd638d5735cfb073ee4f16992b15bc1db564567d026bab16f4"
+    },
+    {
+      "path": "after-mobile/17-collections-360.png",
+      "sha256": "38c125030fa1c5954d65f62f786cd0ba90c3f150e3ec2122cec3226b9cf8c5a8"
+    },
+    {
+      "path": "after-mobile/18-unsave-dialog-360.png",
+      "sha256": "d23ef72f77d20067f5738994ae2b4be9f9fdbf8c22ef74eb542873f9c44dbf90"
+    },
+    {
+      "path": "after-mobile/19-plan-dialog-360.png",
+      "sha256": "3479918f7c4f68b5ef61e41005f753395f8289214830502b886cfeab850cf1a4"
+    },
+    {
+      "path": "after-mobile/20-planner-360.png",
+      "sha256": "eda22d82cbd89d8ee50052174ec76cac00e4ac4cb652cde0a07a63cf5a7a75a7"
+    },
+    {
+      "path": "after-mobile/21-import-dialog-360.png",
+      "sha256": "94a83fc726c4b2d841e239690c127a745bf73f394e5cd859515b2f123b5539cc"
+    },
+    {
+      "path": "after-mobile/22-shopping-360.png",
+      "sha256": "680b753d63d559eb70cc4dad1b0e722a39e4ad08c6ac5f3fcc5c0baddb714510"
+    },
+    {
+      "path": "after-mobile/22b-shopping-reload-360.png",
+      "sha256": "87284b1b739565f089c77fe9f8e9b3e1104b0a3f27310290b9ce073be9d1ddfd"
+    },
+    {
+      "path": "after-mobile/23-cooking-step1-360.png",
+      "sha256": "c8a399d0a0707906c9e3673532ca40e78111daee2374f00aac2f9a8b3e5290c1"
+    },
+    {
+      "path": "after-mobile/24-cooking-timer-360.png",
+      "sha256": "8b6dbba5fe9aab46f3587d82eb0ebc09dd747e8d2c7be37c80a36e7eae1fe253"
+    },
+    {
+      "path": "after-mobile/24b-cooking-expired-360.png",
+      "sha256": "d8806702c1b00109cbb9e586f3a4a5c7cc2270539b7726965e8d60c04026c3f5"
+    },
+    {
+      "path": "after-mobile/25-review-form-360.png",
+      "sha256": "c8854910ff235b8013ea0e5b9bb89f125b73d674a6d9f94d300fa3af31cec93d"
+    },
+    {
+      "path": "after-mobile/26-posted-review-360.png",
+      "sha256": "aad0c5ad9865967e4a5dae4afa26ae8b92013f29fb1813349a6f4dc8f2badebc"
+    },
+    {
+      "path": "after-table-mobile/01-home-360.png",
+      "sha256": "d1f95c604bd0aa62c029d012a78dfefb5d390fd7cfa201af02c7add49dfb1229"
+    },
+    {
+      "path": "after-table-mobile/02-register-empty-360.png",
+      "sha256": "c97bd204b275e40b7b62d76a4574da0d80b0f74f8e356348a51b43a7ecc2e5c2"
+    },
+    {
+      "path": "after-table-mobile/03-profile-360.png",
+      "sha256": "58d526f106757e1ea77683a4088cf9432c4933a5ecabe7420dccc72911661a33"
+    },
+    {
+      "path": "after-table-mobile/04-admin-taxonomy-360.png",
+      "sha256": "e277ea46428d6bbc222cd893741f9dd4eda37008983cc40d9b02b8ba7c4f7dfb"
+    },
+    {
+      "path": "after-table-mobile/05-wizard-general-360.png",
+      "sha256": "88f925817cc139ca520c8ae22060611c7968d2eacff8729fc1b15505c6a085ef"
+    },
+    {
+      "path": "after-table-mobile/06-wizard-ingredients-360.png",
+      "sha256": "fb8ff14a436e0c2359da5241ad80767cd29334aa31959838e27ea83a91f5ecab"
+    },
+    {
+      "path": "after-table-mobile/07-wizard-equipment-360.png",
+      "sha256": "763b038b9ce52551b427be6ab5a2c45553b91636a0bb6f773c9578f01533a438"
+    },
+    {
+      "path": "after-table-mobile/08-wizard-steps-360.png",
+      "sha256": "c3315faaffdde3d3ea245093f67bdb4a470c1dfb0086d97fa4bf65d37065d246"
+    },
+    {
+      "path": "after-table-mobile/09-wizard-review-360.png",
+      "sha256": "cb6f549017e643194a3b96ebaa6e5e8d26d9dbfb7d09a94b9392d134f4e25a29"
+    },
+    {
+      "path": "after-table-mobile/10-offline-360.png",
+      "sha256": "47ea3be5ed0bc48711c19ac651fb6b9b5f7de06e3577abfe2c7b7892a7d082fc"
+    },
+    {
+      "path": "after-table-mobile/11-submit-dialog-360.png",
+      "sha256": "50c7d0dd1a81b2249ce99dd4f8ba705e767c3958c54baf2c673c974cd757518f"
+    },
+    {
+      "path": "after-table-mobile/12-pending-360.png",
+      "sha256": "06e5455f5242f0172dc88aa9a534cadcb9bc0628e950c1c1b86ec492c04afcec"
+    },
+    {
+      "path": "after-table-mobile/13-admin-detail-360.png",
+      "sha256": "4e4d1fd61431b5d24b3455af6fae1e9630e8ea3f0797de32d407e0b22c25a0bf"
+    },
+    {
+      "path": "after-table-mobile/14-guest-search-360.png",
+      "sha256": "7b584569c5daca430dc683816f9141220e6bad1ff769635b98be5a757dd7fc89"
+    },
+    {
+      "path": "after-table-mobile/15-detail-guest-360.png",
+      "sha256": "7c71a2477ef429117bd3297e4afc0ec6216803c1a0b7b47216f1ad7842d331ac"
+    },
+    {
+      "path": "after-table-mobile/16-collection-dialog-360.png",
+      "sha256": "9e6c7c7a0ec2766ead8c0d79b3fd3d2041231caa5f00c8cc9ab2fc57ef2a4b99"
+    },
+    {
+      "path": "after-table-mobile/17-collections-360.png",
+      "sha256": "38c125030fa1c5954d65f62f786cd0ba90c3f150e3ec2122cec3226b9cf8c5a8"
+    },
+    {
+      "path": "after-table-mobile/18-unsave-dialog-360.png",
+      "sha256": "66c0fa9384a270cd7dde5e2468a68c800e3620c669564dfd2a11be47070c07c7"
+    },
+    {
+      "path": "after-table-mobile/19-plan-dialog-360.png",
+      "sha256": "dc511a90fb7d2279c81549ba5b4a5ab0cad46615306490ab0f6b317f426ced6f"
+    },
+    {
+      "path": "after-table-mobile/20-planner-360.png",
+      "sha256": "3ab8b5babdae2b889f61e07953ffb80fa21036a831e30548431a7cc8ddef5835"
+    },
+    {
+      "path": "after-table-mobile/21-import-dialog-360.png",
+      "sha256": "5aab82690a04f570e7986760bf2f47940efea1fd3487ae24d015a8d936505c7b"
+    },
+    {
+      "path": "after-table-mobile/22-shopping-360.png",
+      "sha256": "f36ef40968ce1dc8134ddad366c52be9215d06e333b2955b6e9306bc8df80d95"
+    },
+    {
+      "path": "after-table-mobile/22b-shopping-reload-360.png",
+      "sha256": "0e89524873b19d35d893394d64ea227a991e0737414b1542344799ce9a228406"
+    },
+    {
+      "path": "after-table-mobile/23-cooking-step1-360.png",
+      "sha256": "c8a399d0a0707906c9e3673532ca40e78111daee2374f00aac2f9a8b3e5290c1"
+    },
+    {
+      "path": "after-table-mobile/24-cooking-timer-360.png",
+      "sha256": "8b6dbba5fe9aab46f3587d82eb0ebc09dd747e8d2c7be37c80a36e7eae1fe253"
+    },
+    {
+      "path": "after-table-mobile/24b-cooking-expired-360.png",
+      "sha256": "c00ed952c63fc50fb47d4516aa175fa7337873b49153a181b417ed85dfd11936"
+    },
+    {
+      "path": "after-table-mobile/25-review-form-360.png",
+      "sha256": "c8854910ff235b8013ea0e5b9bb89f125b73d674a6d9f94d300fa3af31cec93d"
+    },
+    {
+      "path": "after-table-mobile/26-posted-review-360.png",
+      "sha256": "aad0c5ad9865967e4a5dae4afa26ae8b92013f29fb1813349a6f4dc8f2badebc"
+    },
+    {
+      "path": "baseline-02/03-profile-1024.png",
+      "sha256": "d01c6b6e016cb190f9c6d51d49c41175a165c3e7c595ee6ca738a6df8b21a219"
+    },
+    {
+      "path": "baseline-02/04-admin-taxonomy-360.png",
+      "sha256": "b05807aa5f4d02cb69a6a64ce7b917abf3f5ed8202905b9c37a9856ff31422bc"
+    },
+    {
+      "path": "baseline-02/13-admin-detail-360.png",
+      "sha256": "25904283612044548c0ecea0c2dc237c2644c2305127550fcbde04f26bb2ca51"
+    },
+    {
+      "path": "baseline-02/15-detail-guest-1024.png",
+      "sha256": "e52862f878c1f82f45f8b59ca6e17825c9c7b092a7424445947da39fb2561bd8"
+    },
+    {
+      "path": "baseline-02/16-collection-dialog-360.png",
+      "sha256": "48473a711e29dcc8b4aff182ab90ade664ba23256e0d40352ec3dff13a6833f2"
+    },
+    {
+      "path": "baseline-02/19-plan-dialog-360.png",
+      "sha256": "23f289524b37d33e50a8ed47ebccec06d98ab0cc160565f446329a4775e6b9ae"
+    },
+    {
+      "path": "baseline-05-continuation/22b-shopping-reload-360.png",
+      "sha256": "7f9159047a21b1cd1be0090d0da4c1ca1e9a236ed6b41c3b00972dcbad610cca"
+    },
+    {
+      "path": "baseline-05-continuation/24b-cooking-expired-360.png",
+      "sha256": "a629ea2518a8e46d4ea2e8c73761b5c314d38384fb8d7d6555fa214839a36990"
+    },
+    {
+      "path": "baseline-05-continuation/25-review-form-360.png",
+      "sha256": "12ab334213d52ce483e0becdf77077a3148d5a19bc9b128a33158eeb7316ed9f"
+    },
+    {
+      "path": "layout-probe/admin-header-1201.png",
+      "sha256": "ad78de929a2daadc8303e492628fdc00f63c83214e354e423ba1a74db1f506d0"
+    },
+    {
+      "path": "layout-probe/admin-header-1440.png",
+      "sha256": "cf74542ed6f32edacb5d5e64ee9a4217667180fb4123a7e87b6812a0aa7075f0"
+    },
+    {
+      "path": "layout-probe/admin-header-901.png",
+      "sha256": "9f8fea4dca69b30e7fd208833e7571c082012864da33e7e3a976501195ee14a8"
+    },
+    {
+      "path": "layout-probe/admin-mobile-keyboard-navigation.png",
+      "sha256": "3df8c070b927ca5effb1891730c6424a446f34c9abd6cfc6bbca1edc26527d64"
+    },
+    {
+      "path": "layout-probe-table-fix/admin-header-1201.png",
+      "sha256": "53de911fe5ac34d6f8a0f47a4b734605cb9b00bcbcf65eb07df39f1c0fd7628b"
+    },
+    {
+      "path": "layout-probe-table-fix/admin-header-1440.png",
+      "sha256": "a6d5afcb4f648c7bf93db2f18c2b9a0808208af7b3c9de17d5c2a86889faad33"
+    },
+    {
+      "path": "layout-probe-table-fix/admin-header-901.png",
+      "sha256": "6a0b326a637ed76f1126d366436460cc067cf65b1eaef06ea7dea9698a20de8a"
+    },
+    {
+      "path": "layout-probe-table-fix/admin-mobile-keyboard-navigation.png",
+      "sha256": "59a1ee1985c79d4d1a3b72aa4d11e8211bbee729f7da979197dfcbd143430f9b"
+    },
+    {
+      "path": "layout-probe-table-fix/admin-taxonomy-1440.png",
+      "sha256": "2835da53f6c6dd32f76fb586ad7efbd090859851b8939a5237e424cd4104ad5d"
+    },
+    {
+      "path": "layout-probe-table-fix/admin-taxonomy-360.png",
+      "sha256": "5be6d7ecc9f82ff67d58b15660583311f0c81a531afd5cbe355b8d548c253db9"
+    },
+    {
+      "path": "layout-probe-table-fix/admin-taxonomy-actions-360.png",
+      "sha256": "15e263ea7df25723334ae809dcc932fe2e3bd079f3c73b57257343a0fc400d04"
+    }
+  ],
+  "retainedCount": 98,
+  "rawScreenshotCount": 320,
+  "archive": "Private local audit run directory / raw-evidence; originals retained, outside Git",
+  "note": "results.json inventories all captures; only selected image files are included in the repo. No prior PR or user SU2 screenshot was removed."
+}

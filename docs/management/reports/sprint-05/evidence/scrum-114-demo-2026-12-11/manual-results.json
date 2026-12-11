@@ -1,0 +1,105 @@
+{
+  "scope": "Supplementary manual demo, separate from Standup 02 meeting",
+  "workDate": "2026-12-11",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "sourceSha": "2497a01d0739e9940b9733c7273e7e913a637184",
+  "operator": "Lê Quốc Hưng (user confirmations), with step-by-step Codex guidance",
+  "observer": "No additional observer confirmed",
+  "setupStart": "2026-12-11T21:56:02+07:00",
+  "manualStart": "Not separately recorded; do not equate setup start with manual test start",
+  "manualEnd": "Not supplied; no end-time.txt present",
+  "browser": "Desktop Chrome shown in user screenshots; exact version/viewport not supplied",
+  "AI": "mock; no live-provider execution claimed",
+  "recipeId": 1,
+  "summaries": {
+    "Pass_reported_scope": 9,
+    "Partial_setup": 1,
+    "reportedApplicationFail": 0,
+    "extension090": "Not run",
+    "importantNote": "Not a formal RC result or an independently verified all-green API result. Review Pass is based on Hưng confirmation; public API readback discrepancy remains separately documented."
+  },
+  "results": [
+    {
+      "id": "SU2-SM01",
+      "status": "Pass",
+      "actual": "Hưng reports setup completed; web and Mailpit opened. Stored setup metadata identifies source and images, with app/DB healthy at capture. A separate manual health-URL click was not reported.",
+      "basis": "User report; separate source/API corroboration only where stated"
+    },
+    {
+      "id": "SU2-SM02",
+      "status": "Partial",
+      "actual": "Author registration, delivered email, verification and sign-in explicitly confirmed. Cook registration/verification/identity not separately confirmed; awaiting reconciliation of the reported review.",
+      "basis": "User report; separate source/API corroboration only where stated"
+    },
+    {
+      "id": "SU2-SM03",
+      "status": "Pass",
+      "actual": "Recipe 1: general info/cover survived F5; two ingredients and two steps saved; final 10-second timer survived F5. The initial 600-second fixture value was corrected, not treated as an application Fail.",
+      "basis": "User report; separate source/API corroboration only where stated"
+    },
+    {
+      "id": "SU2-SM04",
+      "status": "Pass",
+      "actual": "Offline edits remained; after reconnect save succeeded and the edit remained after F5. Published screenshot and API show the actual text suffix “thử offline”. Recovery-choice/conflict branches not separately reported.",
+      "basis": "User report; separate source/API corroboration only where stated"
+    },
+    {
+      "id": "SU2-SM05",
+      "status": "Pass",
+      "actual": "Confirmed submit dialog, PENDING and read-only behavior; later publication does not erase this reported state.",
+      "basis": "User report; separate source/API corroboration only where stated"
+    },
+    {
+      "id": "SU2-SM06",
+      "status": "Pass",
+      "actual": "Admin saw the cover, approved/published; Author saw Published. Published state/10-second step also corroborated by screenshot and later public API.",
+      "basis": "User report; separate source/API corroboration only where stated"
+    },
+    {
+      "id": "SU2-SM07",
+      "status": "Pass",
+      "actual": "Guest found the recipe by search, opened public detail and saw complete image/content.",
+      "basis": "User report; separate source/API corroboration only where stated"
+    },
+    {
+      "id": "SU2-SM08",
+      "status": "Pass",
+      "actual": "Bookmark and named collection saved and survived F5; unsave removed recipe from both after F5, public detail remained accessible. Exact confirmation-dialog text/count not separately confirmed.",
+      "basis": "User report; separate source/API corroboration only where stated"
+    },
+    {
+      "id": "SU2-SM09",
+      "status": "Pass",
+      "actual": "Planner 4 servings; import yielded Rau cải 400 g and Muối 1 g; data and checklist tick survived F5.",
+      "basis": "User report; separate source/API corroboration only where stated"
+    },
+    {
+      "id": "SU2-SM10",
+      "status": "Pass (user-confirmed scope)",
+      "actual": "Hưng confirms both cooking steps, timer 10 seconds expiration with sound, the completion screen for 2 steps, and a 4-star review persisting after F5 in another session. That session identity/URL/comment were not supplied. Codex did not observe it; separate public API readback 01 shows no reviews and remains an unresolved source difference, not a confirmed application defect.",
+      "basis": "User report; separate source/API corroboration only where stated"
+    }
+  ],
+  "screenshots": [
+    "author-profile.png",
+    "timer600-before-input-correction.png",
+    "published-readonly-timer10.png"
+  ],
+  "pending": [
+    "Exact review-session URL/reviewer/comment if later needed to reconcile public-readback-01.json",
+    "Cook registration/verification setup not separately enumerated in the confirmations",
+    "Actual manual run start/end and exact browser version if recoverable",
+    "Individual meeting blockers and historical detailed freeze policy/effective hour",
+    "Assigned Duy review"
+  ],
+  "limitations": [
+    "No inference of meeting-time execution",
+    "No formal 50-case completion, live 031/090 acceptance, RC/tag/upgrade or whole-project acceptance",
+    "No API/browser write, rerun, Jira Bug, transition, commit, push or PR performed by Codex while recording results"
+  ],
+  "additionalConfirmation": {
+    "cookingCompletion": "Hưng explicitly confirms clicking Hoàn thành nấu ăn and seeing completion of 2 steps.",
+    "review": "Hưng reconfirms the 4-star review exists in another session; that session URL/reviewer/comment were not supplied. Record as user-confirmed, not as a Codex-observed public review.",
+    "originalReadback": "public-readback-01.json is retained unchanged; no further session access or functional retest performed."
+  }
+}

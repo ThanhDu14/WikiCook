@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ApiError } from '@/shared/api/client';
 import { shoppingListApi } from '../services/shoppingListApi';
 import {
@@ -30,9 +30,19 @@ function describe(error: unknown): string {
   return 'Không kết nối được máy chủ. Vui lòng thử lại.';
 }
 
+/** Update only this flag: concurrent item writes must not replace a newer whole-list snapshot. */
+function withChecked(list: ShoppingList, clientUuid: string, checked: boolean): ShoppingList {
+  const aisleGroups = list.aisleGroups.map(group => ({ ...group, items: group.items.map(item =>
+    item.clientUuid === clientUuid ? { ...item, isChecked: checked } : item,
+  ) }));
+  return { ...list, aisleGroups, checkedItems: aisleGroups.flatMap(group => group.items).filter(item => item.isChecked && !item.isCleared).length };
+}
+
 /** Active 040 list state for US1 (lifecycle, custom items) and US2 (recipe import). */
 export function useShoppingList() {
   const [list, setList] = useState<ShoppingList | null>(null);
+  const pendingRef = useRef(new Set<string>());
+  const [pendingChecked, setPendingChecked] = useState<ReadonlySet<string>>(new Set());
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -79,6 +89,28 @@ export function useShoppingList() {
       throw e;
     }
   }, []);
+
+  const setChecked = useCallback(async (clientUuid: string, checked: boolean) => {
+    const previous = list?.aisleGroups.flatMap(group => group.items).find(item => item.clientUuid === clientUuid);
+    if (!list || !previous || pendingRef.current.has(clientUuid)) return;
+    const listId = list.id;
+    pendingRef.current.add(clientUuid);
+    setPendingChecked(new Set(pendingRef.current));
+    const update = (value: boolean) => setList(current => current?.id === listId ? withChecked(current, clientUuid, value) : current);
+    update(checked);
+    setError(null);
+    try {
+      const saved = await shoppingListApi.setChecked(clientUuid, checked);
+      update(saved.isChecked);
+    } catch (e) {
+      update(previous.isChecked);
+      setError(`Chưa lưu được trạng thái đã mua. ${describe(e)}`);
+      throw e;
+    } finally {
+      pendingRef.current.delete(clientUuid);
+      setPendingChecked(new Set(pendingRef.current));
+    }
+  }, [list]);
 
   const rename = useCallback((title: string) => mutate(() => shoppingListApi.rename(title)), [mutate]);
 
@@ -131,5 +163,5 @@ export function useShoppingList() {
     [mutate],
   );
 
-  return { list, loading, error, reload, rename, addItem, deleteItem, archive, restore, importRecipe, importMealPlan };
+  return { list, loading, error, pendingChecked, setChecked, reload, rename, addItem, deleteItem, archive, restore, importRecipe, importMealPlan };
 }

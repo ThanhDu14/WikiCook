@@ -3,7 +3,7 @@
 
 - **Course** CS300 / CSC13002 — Introduction to Software Engineering
 - **Assignment** PA5-2026, Group 05
-- **Version** 0.9-draft — Dated SCRUM-92 reconciliation follow-up; actual Standup 02 and final closeout pending
+- **Version** 0.13-draft — Actual Standup 02, separate manual demo and Codex browser audit; shopping tick repair verified locally, assigned review and remaining confirmations pending
 - **Snapshot** Repository reconciliation on 03/12/2026 (ICT), with review corrections and Jira read-back on 04/12/2026; the planning snapshot in §1.2 remains dated 01/12/2026. Standup 01 minutes were drafted on 04/12/2026 from Hưng’s confirmation of the 03/12 meeting; later source evidence is dated separately. Standup 02 preparation was added on 05/12/2026 and does not assert future meeting results
 
 - **Current reconciliation follow-up (09/12/2026):** See §3.6 and the [dated evidence report](scrum-92-reconciliation-2026-12-09.md). Earlier snapshots and meeting records remain historical.
@@ -22,6 +22,10 @@
 | 07/12/2026 | 0.7-draft | Refreshed the Standup 02 preparation snapshot after #123/#126/#128/#127/#145 merges; retained actual-meeting blanks and listed open integration/review gates. | [SCRUM-114](https://wikicook.atlassian.net/browse/SCRUM-114), PR #141 |
 | 08/12/2026 | 0.8-draft | Refreshed Standup 02 preparation after #135/#136 merged; corrected Q22/mirror follow-up and AI-log section ownership after review. Actual meeting fields remain blank. | [SCRUM-114](https://wikicook.atlassian.net/browse/SCRUM-114), PR #141 |
 | 09/12/2026 | 0.9-draft | Added a main/Jira/PR reconciliation follow-up with file hashes, owner handoff and explicit remaining gates; retained earlier snapshots, all child workflows and unconfirmed meeting fields. | [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92) |
+| 11/12/2026 | 0.10-draft | Recorded actual Standup 02 (11/12, 19:15–21:30 ICT, Google Meet, 5/5 present), confirmed member updates and unchanged estimated targets. Recorded the freeze decision with unknown effective hour and kept detailed scope as a current proposal. Retained old preparation; added a separate, unexecuted verification guide. | [SCRUM-114](https://wikicook.atlassian.net/browse/SCRUM-114) |
+| 11/12/2026 | 0.11-draft | Recorded Hưng’s supplementary manual demo on main 2497a01 after the meeting, with source/startup metadata, screenshots, outcomes and limits. Preserved the initial timer fixture, later API observation and additional user confirmation of cooking completion/review in another session. No meeting-time demo, RC acceptance or Jira completion inferred. | [SCRUM-114](https://wikicook.atlassian.net/browse/SCRUM-114) |
+| 11/12/2026 | 0.12-draft | Added a separately operated Codex browser audit on an isolated baseline/modified build, with UI screenshots and bounded header/Admin fixes. Recorded the reproduced shopping-checkbox reload failure without rewriting Hưng’s manual results or asserting meeting-time demo/RC acceptance. | SCRUM-94 / SCRUM-114 |
+| 11/12/2026 | 0.13-draft | Added the separately executed online shopping tick persistence repair/retest, preserving earlier Fail evidence and manual reports. Server-backed check/uncheck, reload/new-session readback and failure rollback verified; full offline sync/RC and assigned review remain pending. | SCRUM-94 / SCRUM-114; 040 follow-up |
 
 ## 1. Sprint 05 Overview and Jira Backlog
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -265,7 +269,67 @@ Hưng confirms that existing task owners and Jira target dates were retained. He
 - Verify implementation claims against repository/Jira evidence available at the actual meeting time. Record later changes with their own dates; do not backfill them as meeting statements.
 - Codex drafted these English minutes from SCRUM-114 and the PA5 assignment on 04/12/2026. It did not observe the meeting. Logistics and attendance are attributed to Hưng’s confirmation; source reconstruction does not certify spoken statements, test results or reviewer approval. See [Hưng's AI log](../../../ai_log/ai_log_hung.md).
 
-### 2.3. Meeting 3 — Standup 02 (`SCRUM-114`) — PLANNED
+### 2.3. Meeting 3 — Standup 02 (`SCRUM-114`) — Actual Record, Review Pending
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex drafting/source-check assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+**Meeting:** 11 December 2026, **19:15–21:30 ICT (UTC+7)**, Google Meet. The earlier **08/12, 22:00** slot was a plan, not the actual meeting. Hưng confirmed the actual date, evening time, attendance, roles and updates through the follow-up interview recorded on 11/12. This meeting is Standup 02, not the separate Sprint Review/Retrospective record under SCRUM-115.
+
+| Logistics | Confirmed record |
+| --- | --- |
+| Attendance | Hưng, Duy, Hiển, Dự and Chung; all five present throughout, no late arrivals or early departures. |
+| Facilitation | Collective discussion; no fixed facilitator. |
+| Notes | Each member took notes for their own part; Hưng consolidates the minutes. |
+| Actual progress / next steps | Reconstructed from timestamped GitHub/Jira evidence and then explicitly confirmed by Hưng for all five members. Source delivery and meeting statements remain distinct. |
+| Individual blockers | **Awaiting confirmation for all five members.** Pending reviews/provider setup are visible dependencies, not automatically statements that a member reported being blocked. |
+| Demo or tests executed during the meeting | **Not confirmed.** Hưng requested guidance for a separate verification run; this is not evidence that a demo/test ran during the meeting. No meeting-time build/SHA, Pass/Fail count or acceptance is asserted. |
+
+#### Confirmed Member Updates and Next Work
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex drafting/source-check assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+| Member | Completed / progress reported | Next work confirmed by Hưng | Blocker stated in the meeting |
+| --- | --- | --- | --- |
+| Hưng | Wizard implementation and its retest, T021/T030 and reconciliation had merged; case 04 of UC-031-01 had new evidence. Before 19:15, #146/#165/#170 and #171–#173 were open. #174 was created at 19:38 **during** the meeting; it was not already open at the start. | Address review feedback, close remaining scoped criteria and verify the integrated build. Cases 02/14 need the authorized live-provider setup before live execution. | Awaiting confirmation. |
+| Duy | Backend 060 (#129) and Admin UI integration (#132) had merged. Jira SCRUM-93/96 still showed To Do; merged code does not mean those issue DoDs were closed. | Review the frontend 060 follow-ups, clarify the T030 checkpoint policy with the team/PO, support integrated acceptance and reconcile Jira status with evidence. | Awaiting confirmation. |
+| Hiển | Bookmarks 080 (#134), 010/011 changes (#135/#136) and account-deletion data handling (#163) had merged; architecture/C4/schema #162 remained open. | Align architecture/schema with main, complete #162 review and confirm SCRUM-124 reconciliation. | Awaiting confirmation. |
+| Dự | Recipe Detail/import #119 had merged; nutrition 090 #143 and the 070 test-case PR #144 remained open. | Address 090 feedback, complete Compose/RC and integration evidence, synchronize 030/031 mirrors, re-review #146 and review #170. | Awaiting confirmation. |
+| Chung | Test Plan #158 had merged; the follow-up corrections in #170 awaited Dự. Cooking Mode cases #159 and backend-070 reconciliation #160 still had Request changes. | Address feedback/conflicts in #159/#160, consolidate test/Bug Bash results from evidence and review management PR #165. | Awaiting confirmation. |
+
+#### Confirmed Decisions and Scheduling
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex drafting/source-check assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+| Decision ID | What Hưng confirms was agreed/reported | Limits of the record |
+| --- | --- | --- |
+| S5-SU2-D01 | The group agreed to Code Freeze. | Effective hour is not remembered. Do **not** infer 19:15, 21:30 or the earlier planned 08/12 deadline. Detailed permitted work/exceptions have not been confirmed as meeting decisions. |
+| S5-SU2-D02 | Keep existing owners and estimated Jira/PA5 targets; changes require group agreement. No new deadlines were agreed in this meeting. | Estimates are not converted to new meeting commitments. No assignee, Due Date or start date is changed by these minutes. |
+| S5-SU2-D03 | Members updated progress and reminded one another to complete AI logs and testing; full acceptance was not declared. | No complete five-member AI-log audit, aggregate core-case Pass/Fail total, completed 090 verification or final RC acceptance is established. |
+
+**Post-meeting proposal, not a confirmed historical decision:** preserve the agreed feature scope; continue bug fixes, review/conflict resolution, testing, Spec Kit/AI-log updates, documentation and packaging. Finishing other planned-but-incomplete implementation requires an explicitly recorded exception with owner and acceptance criteria. Hưng chose to retain this as a **current proposal**; it must not be presented as the detailed policy agreed in the meeting.
+
+#### Confirmed Follow-up Actions
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex drafting/source-check assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+All targets below retain existing estimates; **no new meeting deadline** is supplied. These consolidate the member next steps confirmed above, rather than creating new Jira scope.
+
+| Action ID | Existing work to continue | Owner | References / handoff | Status |
+| --- | --- | --- | --- | --- |
+| S5-SU2-A01 | Address editor/test review feedback, close remaining acceptance criteria and organize integrated verification. | Hưng | SCRUM-94/103/92; #146, #165, #170–#174, respecting #174's 19:38 creation time. | Open; linked PRs are not automatically approved/merged. |
+| S5-SU2-A02 | Review frontend follow-ups, clarify T030 storage policy and support integration/status reconciliation. | Duy | SCRUM-93/96; #171–#174; earlier #168 code approval did not settle the policy wording. | Open. |
+| S5-SU2-A03 | Update architecture/schema and complete reconciliation confirmation. | Hiển | SCRUM-110/124; #162. | Open. |
+| S5-SU2-A04 | Address nutrition review, prepare RC/integration evidence, align 030/031 mirrors and review assigned evidence. | Dự | SCRUM-97/98/101/126; #143/#144/#146/#170. | Open. |
+| S5-SU2-A05 | Correct test/reconciliation PRs, consolidate measured results and review management documentation. | Chung | SCRUM-106/108/128; #159/#160/#165. | Open. |
+
+#### Verification Follow-up and Remaining Confirmation
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex drafting/source-check assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+- The [supplementary verification guide](scrum-114-demo-follow-up-guide.md) was initially a preparation-only document. Hưng subsequently performed the guided manual run and supplied results; see the [11/12 demo result report](scrum-114-demo-results-2026-12-11.md) and [current ledger](evidence/scrum-114-demo-2026-12-11/manual-results.json). The helper setup started at **21:56:02 ICT**, after the meeting. Exact manual start/end were not separately supplied. The guide’s blank template remains reusable; it is not itself execution evidence.
+- Reported outcomes cover Author registration/verification, draft persistence/offline sync, submit/approve/publication, guest search/detail, bookmark/collection save and unsave, planner import scaling (4 servings → 400 g Rau cải / 1 g Muối), checklist persistence and Cooking Mode with 10-second audible timer/completion. Hưng also confirms a 4-star review persisted after F5 in another session. Codex’s later public readback returned 0 reviews; both sources and the unconfirmed Cook setup/session identity are retained separately in the result report. Do not present this as an independently reproduced all-green API/RC run or as evidence of a demo during the meeting.
+- A later [independent browser audit](../../../test/scrum-94-ui-audit-2026-12-11.md) was operated by Codex on a separate isolated stack, with real API flows and screenshots before/after local header/Admin layout fixes. Desktop and mobile runs reproduced a **shopping checkbox state loss after reload**. This is additional evidence; the earlier reported manual Pass remains a historical statement, and full RC acceptance remains open. UI fixes are local/unreviewed, not on main.
+- The later [shopping tick repair and retest](../../../test/shopping-checked-persistence-2026-12-11.md) verifies acknowledged online check/uncheck survives F5 and a new session; negative save failures roll back and are reported. Original Fail records remain unchanged. This is a separate Codex-operated post-meeting test, not full offline-sync acceptance or evidence of a demo during Standup 02.
+- Pending: individual blockers, exact Code Freeze effective hour, historical detailed freeze policy/exceptions and whether any demo/test actually ran during the meeting. Missing facts remain unconfirmed; no further TA answer or official date is invented.
+- Duy's review is still required. SCRUM-114 stays In Progress; these local edits do not close the Jira issue or assert SCRUM-115 Review/Retro, Code Freeze acceptance scope, final RC readiness or independent testing by Hưng.
+- Historical preparation follows unchanged in content. Its planned dates, TBC fields and then-current PR statuses are snapshots, superseded by this actual record where Hưng has confirmed facts.
+
+### Historical Standup 02 Preparation — 05–08/12/2026 (formerly §2.3)
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 Planned for **08/12/2026, 22:00 ICT**. Prepared on 05/12 and refreshed on 08/12 against `main @ c213853` and current GitHub evidence; Jira read-back remains dated 07/12. **The meeting has not been recorded as held.** Everything below is an agenda, checklist or blank record. Recheck live sources at the meeting; the preparation snapshot is not its outcome. Standup 01 remains in §2.2; SCRUM-114 requires this actual record and Duy’s review before completion.
