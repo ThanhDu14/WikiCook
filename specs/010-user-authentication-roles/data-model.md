@@ -76,7 +76,8 @@ Thiếu các khai báo này thì ứng dụng không khởi động được.
 |---|---|---|---|---|
 | `id` | `BIGINT` identity | PK | `Long id` | |
 | `user_id` | `BIGINT` | NOT NULL, FK → `users` `CASCADE` | `Long userId` | |
-| `purpose` | `VARCHAR(20)` | NOT NULL, `CHECK IN ('EMAIL_VERIFICATION','PASSWORD_RESET','ACCOUNT_CLOSURE')` 🆕 | `@Enumerated(STRING) TokenPurpose purpose` | FR-005, FR-015, R16 |
+| `purpose` | `VARCHAR(20)` | NOT NULL, `CHECK IN ('EMAIL_VERIFICATION','PASSWORD_RESET','ACCOUNT_CLOSURE','REAUTH_EMAIL')` 🆕 (`REAUTH_EMAIL`: `V105`, SCRUM-100, Duy đã duyệt 2026-12-05) | `@Enumerated(STRING) TokenPurpose purpose` | FR-005, FR-015, R16, FR-022b |
+| `session_id` 🆕 | `BIGINT` | NULL, FK → `user_sessions` `CASCADE`; chỉ có với `REAUTH_EMAIL`: phiên đã xin link, và là phiên được đóng dấu `reauthenticated_at` khi xác nhận (`V105`) | `Long sessionId` | FR-022b |
 | `token_hash` | `CHAR(64)` | NOT NULL, UK; SHA-256 | `String tokenHash` | FR-005, FR-015 |
 | `expires_at` | `TIMESTAMPTZ` | NOT NULL; 24 giờ, 30 phút, 10 phút | `Instant expiresAt` | |
 | `used_at` | `TIMESTAMPTZ` | NULL; đã dùng hoặc bị token mới thay | `Instant usedAt` | FR-015 |
@@ -168,7 +169,7 @@ Index `(user_id, created_at DESC)`.
 |---|---|---|---|---|
 | `id` | `BIGINT` identity | PK | `Long id` | |
 | `email_hash` | `CHAR(64)` | NOT NULL | `String emailHash` | FR-017 |
-| `purpose` | `VARCHAR(20)` | NOT NULL, `CHECK IN ('EMAIL_VERIFICATION','PASSWORD_RESET')` | `@Enumerated(STRING) TokenPurpose purpose` | FR-017 |
+| `purpose` | `VARCHAR(20)` | NOT NULL, `CHECK IN ('EMAIL_VERIFICATION','PASSWORD_RESET','REAUTH_EMAIL')` (`REAUTH_EMAIL` thêm ở `V105`) | `@Enumerated(STRING) TokenPurpose purpose` | FR-017, FR-022b |
 | `created_at` | `TIMESTAMPTZ` | NOT NULL | `Instant createdAt` | |
 
 Index `(email_hash, purpose, created_at DESC)`. Không có `user_id`, vì phải đếm cả email chưa đăng ký.

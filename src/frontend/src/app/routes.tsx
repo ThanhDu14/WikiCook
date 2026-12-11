@@ -7,6 +7,7 @@ import { ForgotPasswordPage } from '@/features/auth/pages/ForgotPasswordPage';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { RegisterPage } from '@/features/auth/pages/RegisterPage';
 import { ResetPasswordPage } from '@/features/auth/pages/ResetPasswordPage';
+import { ReauthConfirmPage } from '@/features/auth/pages/ReauthConfirmPage';
 import { VerifyEmailPage } from '@/features/auth/pages/VerifyEmailPage';
 import { RedirectIfAuthenticated, RequireAuth, RequireRole } from '@/features/auth/guards';
 import { AdminLayout } from '@/features/admin/components/AdminLayout';
@@ -25,6 +26,7 @@ import { MealPlannerPage } from '@/features/meal-planner/pages/MealPlannerPage';
 import { HomePage } from '@/features/search/pages/HomePage';
 import { SearchResultsPage } from '@/features/search/pages/SearchResultsPage';
 import { ShoppingHistoryPage } from '@/features/shopping-list/ShoppingHistoryPage';
+import { ShoppingListImportRedirect } from '@/features/shopping-list/ShoppingListImportRedirect';
 import { ShoppingListPage } from '@/features/shopping-list/ShoppingListPage';
 import { CookingPage } from '@/features/cooking-mode/pages/CookingPage';
 import { DietaryProfilePage } from '@/features/profile/pages/DietaryProfilePage';
@@ -33,8 +35,12 @@ import { DeleteAccountPage } from '@/features/profile/pages/DeleteAccountPage';
 import { EditProfilePage } from '@/features/profile/pages/EditProfilePage';
 import { GoodbyePage } from '@/features/profile/pages/GoodbyePage';
 import { MyAccountPage } from '@/features/profile/pages/MyAccountPage';
+import { RecipeDetailPage } from '@/features/recipe-detail/pages/RecipeDetailPage';
+import { CollectionDetailPage } from '@/features/collections/pages/CollectionDetailPage';
+import { CollectionsPage } from '@/features/collections/pages/CollectionsPage';
+import { RecipeWizardPage } from '@/features/recipe-editor/RecipeWizardPage';
+import { MyRecipesPage } from '@/features/recipe-editor/MyRecipesPage';
 import { SecurityPage } from '@/features/profile/pages/SecurityPage';
-import { RecipeReviewsPage } from '@/features/reviews/RecipeReviewsPage';
 import { PublicProfilePage } from '@/features/profile/pages/PublicProfilePage';
 import { AppLayout } from './AppLayout';
 import { NotFoundPage } from './NotFoundPage';
@@ -96,6 +102,8 @@ export const routes: RouteObject[] = [
   { path: 'auth/callback', element: <AuthCallbackPage /> },
   { path: 'check-email', element: <CheckEmailPage /> },
   { path: 'verify-email', element: <VerifyEmailPage /> },
+  // 010 FR-022b: the link of the e-mail re-authentication of a Google-only account; public, it may be opened in another browser.
+  { path: 'reauth/confirm', element: <ReauthConfirmPage /> },
   { path: 'account-status', element: <AccountStatusPage /> },
   // 011 US4: a banned user closes the account with the closure token of the link (no session), and everyone lands on /goodbye.
   { path: 'account-closure', element: <AccountClosurePage /> },
@@ -106,8 +114,8 @@ export const routes: RouteObject[] = [
       { index: true, element: <HomePage /> },
       { path: 'search', element: <SearchResultsPage /> },
       { path: 'access-denied', element: <AccessDeniedPage /> },
-      // Reviews & Cooksnap (070, W-RV01): public to read; writing asks a guest to sign in.
-      { path: 'recipes/:id', element: <RecipeReviewsPage /> },
+      // Recipe detail (060), which mounts the reviews & Cooksnap (070), add-to-plan and shopping blocks.
+      { path: 'recipes/:id', element: <RecipeDetailPage /> },
       // The public page of a person (011 FR-005): a guest may open it, so it is outside the member routes.
       { path: 'profiles/:id', element: <PublicProfilePage /> },
       // Member pages: a guest is sent to /login?redirect=; an expired session keeps the page (SessionExpiredDialog).
@@ -115,9 +123,15 @@ export const routes: RouteObject[] = [
         element: <RequireAuth />,
         children: [
           { path: 'meal-planner', element: <MealPlannerPage /> },
+          // Saved recipes and collections (080): "Đã lưu" is /saved/:id like any collection.
+          { path: 'saved', element: <CollectionsPage /> },
+          { path: 'saved/:id', element: <CollectionDetailPage /> },
           { path: 'profile', element: <MyAccountPage /> },
           { path: 'profile/edit', element: <EditProfilePage /> },
           { path: 'profile/dietary', element: <DietaryProfilePage /> },
+          { path: 'me/recipes', element: <MyRecipesPage /> },
+          { path: 'recipes/new', element: <RecipeWizardPage /> },
+          { path: 'recipes/:id/edit', element: <RecipeWizardPage /> },
           { path: 'profile/security', element: <SecurityPage /> },
           { path: 'profile/delete', element: <DeleteAccountPage /> },
         ],
@@ -131,10 +145,10 @@ export const routes: RouteObject[] = [
           { path: 'shopping-list/history', element: <ShoppingHistoryPage /> },
         ],
       },
-      // The import of a week (030 "Đi chợ", 031 "Lưu thực đơn") is D's page, not built yet (040 T041/T044/T045 in PA4):
-      // until then it opens the shopping list instead of the not-found page.
-      { path: 'shopping-list/import', element: <Navigate to="/shopping-list" replace /> },
+      // The import of a week (030 "Đi chợ", 031 "Lưu thực đơn"): the list opens its import dialog for ?weekStart=.
+      { path: 'shopping-list/import', element: <ShoppingListImportRedirect /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },
 ];
+

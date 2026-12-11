@@ -1,0 +1,204 @@
+{
+  "sourceSha": "4fc9622464831208b423b7f9aecd594978723aa3",
+  "run": "d40cba",
+  "exitCode": 0,
+  "passed": 39,
+  "total": 39,
+  "results": [
+    {
+      "caseId": "R01",
+      "name": "Anonymous -> moderation queue",
+      "status": "PASS"
+    },
+    {
+      "caseId": "R02",
+      "name": "Admin promotes Moderator (010)",
+      "status": "PASS"
+    },
+    {
+      "caseId": "R03",
+      "name": "Member -> moderation queue",
+      "status": "PASS"
+    },
+    {
+      "caseId": "R04",
+      "name": "Member -> /admin/reports",
+      "status": "PASS"
+    },
+    {
+      "caseId": "R05",
+      "name": "Member -> /admin/dashboard",
+      "status": "PASS"
+    },
+    {
+      "caseId": "R06",
+      "name": "Member -> /admin/users",
+      "status": "PASS"
+    },
+    {
+      "caseId": "R07",
+      "name": "Member -> /admin/ingredient-proposals",
+      "status": "PASS"
+    },
+    {
+      "caseId": "R08",
+      "name": "Member -> /admin/taxonomies/categories",
+      "status": "PASS"
+    },
+    {
+      "caseId": "F01",
+      "name": "060 submit x3 -> PENDING",
+      "status": "PASS"
+    },
+    {
+      "caseId": "F02",
+      "name": "Moderator queue lists 060 submissions",
+      "status": "PASS"
+    },
+    {
+      "caseId": "F03",
+      "name": "Moderator opens 060 submission detail (status, id, steps, ingredients, cover)",
+      "status": "PASS"
+    },
+    {
+      "caseId": "F04",
+      "name": "Cover URL from detail loads an image",
+      "status": "PASS"
+    },
+    {
+      "caseId": "F05",
+      "name": "Public detail of PENDING recipe hidden",
+      "status": "PASS"
+    },
+    {
+      "caseId": "F06",
+      "name": "Moderator approves -> 200",
+      "status": "PASS"
+    },
+    {
+      "caseId": "F07",
+      "name": "Stale approve -> 409",
+      "status": "PASS"
+    },
+    {
+      "caseId": "F08",
+      "name": "Public detail after approve",
+      "status": "PASS"
+    },
+    {
+      "caseId": "F09",
+      "name": "Search finds approved recipe (020)",
+      "status": "PASS"
+    },
+    {
+      "caseId": "F10",
+      "name": "My Recipes shows PUBLISHED",
+      "status": "PASS"
+    },
+    {
+      "caseId": "F11",
+      "name": "Moderator rejects -> 200",
+      "status": "PASS"
+    },
+    {
+      "caseId": "F12",
+      "name": "My Recipes shows REJECTED + reason",
+      "status": "PASS"
+    },
+    {
+      "caseId": "F13",
+      "name": "Moderator requests revision -> 200",
+      "status": "PASS"
+    },
+    {
+      "caseId": "F14",
+      "name": "Author draft is REVISION_REQUESTED",
+      "status": "PASS"
+    },
+    {
+      "caseId": "F15",
+      "name": "Author resubmits (060 FR-023) -> 200",
+      "status": "PASS"
+    },
+    {
+      "caseId": "F16",
+      "name": "Resubmitted recipe back in queue",
+      "status": "PASS"
+    },
+    {
+      "caseId": "R09",
+      "name": "Moderator approves own recipe -> 403",
+      "status": "PASS"
+    },
+    {
+      "caseId": "P01",
+      "name": "Member reports published recipe -> 201",
+      "status": "PASS"
+    },
+    {
+      "caseId": "P02",
+      "name": "Moderator sees the report in queue",
+      "status": "PASS"
+    },
+    {
+      "caseId": "P03",
+      "name": "Moderator opens report dossier",
+      "status": "PASS"
+    },
+    {
+      "caseId": "P04",
+      "name": "Moderator dismisses report -> 200, re-read DISMISSED",
+      "status": "PASS"
+    },
+    {
+      "caseId": "I01",
+      "name": "060 proposed ingredient appears in AD11 queue",
+      "status": "PASS"
+    },
+    {
+      "caseId": "I02",
+      "name": "Moderator approves proposed ingredient",
+      "status": "PASS"
+    },
+    {
+      "caseId": "R10",
+      "name": "Moderator -> dashboard",
+      "status": "PASS"
+    },
+    {
+      "caseId": "R11",
+      "name": "Moderator -> permanent ban",
+      "status": "PASS"
+    },
+    {
+      "caseId": "R12",
+      "name": "Moderator -> taxonomy (Administrator only)",
+      "status": "PASS"
+    },
+    {
+      "caseId": "R13",
+      "name": "Moderator -> featured (Administrator only)",
+      "status": "PASS"
+    },
+    {
+      "caseId": "R14",
+      "name": "Moderator -> audit logs",
+      "status": "PASS"
+    },
+    {
+      "caseId": "R15",
+      "name": "Admin -> audit logs",
+      "status": "PASS"
+    },
+    {
+      "caseId": "F17",
+      "name": "Admin pins approved recipe as featured",
+      "status": "PASS"
+    },
+    {
+      "caseId": "F18",
+      "name": "Homepage featured shows pinned recipe (020)",
+      "status": "PASS"
+    }
+  ]
+}

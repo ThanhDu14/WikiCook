@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "source": "read-only Jira JQL; issue rows and comment counts, not a workflow transition",
+  "queries": [
+    {
+      "jql": "project = SCRUM AND key in (SCRUM-92, SCRUM-118, SCRUM-119, SCRUM-120, SCRUM-121, SCRUM-122, SCRUM-123, SCRUM-124, SCRUM-125, SCRUM-126, SCRUM-127, SCRUM-128) ORDER BY key ASC",
+      "isLast": true
+    },
+    {
+      "jql": "project = SCRUM AND key in (SCRUM-93, SCRUM-94, SCRUM-95, SCRUM-96, SCRUM-97, SCRUM-98, SCRUM-99, SCRUM-100, SCRUM-101, SCRUM-103, SCRUM-110, SCRUM-113) ORDER BY key ASC",
+      "isLast": true
+    }
+  ],
+  "issues": [
+    {
+      "key": "SCRUM-92",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-92",
+      "summary": "[Management] Reconcile Off-Jira Work & Spec Kit Artifacts with the Code",
+      "status": "In Progress",
+      "assignee": "24_0184 Lê Quốc Hưng",
+      "dueDate": "2026-12-05",
+      "updated": "2026-12-07T11:54+0700",
+      "commentCount": 1
+    },
+    {
+      "key": "SCRUM-118",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-118",
+      "summary": "[Retroactive] Implement 020 Recipe Search and Home UI",
+      "status": "Done",
+      "assignee": "Duy Nguyễn",
+      "dueDate": "2026-12-03",
+      "updated": "2026-12-03T22:51+0700",
+      "commentCount": 0
+    },
+    {
+      "key": "SCRUM-119",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-119",
+      "summary": "[Retroactive] Implement 030 Manual Weekly Meal Planner",
+      "status": "Done",
+      "assignee": "Thành Dự Nguyễn",
+      "dueDate": "2026-12-03",
+      "updated": "2026-12-03T22:52+0700",
+      "commentCount": 0
+    },
+    {
+      "key": "SCRUM-120",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-120",
+      "summary": "[Retroactive] Implement 031 AI Weekly Planner and wikicook-ai Foundation",
+      "status": "Done",
+      "assignee": "Thành Dự Nguyễn",
+      "dueDate": "2026-12-03",
+      "updated": "2026-12-03T22:52+0700",
+      "commentCount": 0
+    },
+    {
+      "key": "SCRUM-121",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-121",
+      "summary": "[Retroactive] Implement 050 Independent Cooking Mode Frontend",
+      "status": "Done",
+      "assignee": "24_0184 Lê Quốc Hưng",
+      "dueDate": "2026-12-03",
+      "updated": "2026-12-03T22:52+0700",
+      "commentCount": 0
+    },
+    {
+      "key": "SCRUM-122",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-122",
+      "summary": "[Retroactive] Add 040 Local Optimistic Checklist Toggle and Progress",
+      "status": "Done",
+      "assignee": "24_0184 Lê Quốc Hưng",
+      "dueDate": "2026-12-03",
+      "updated": "2026-12-03T22:52+0700",
+      "commentCount": 0
+    },
+    {
+      "key": "SCRUM-123",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-123",
+      "summary": "[Retroactive] Deliver Shared Frontend UX Improvements in PR #102",
+      "status": "Done",
+      "assignee": "Duy Nguyễn",
+      "dueDate": "2026-12-03",
+      "updated": "2026-12-03T22:52+0700",
+      "commentCount": 0
+    },
+    {
+      "key": "SCRUM-124",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-124",
+      "summary": "[Spec Kit reconciliation] 010/011 Auth and Profile",
+      "status": "To Do",
+      "assignee": "MaiHien350",
+      "dueDate": "2026-12-05",
+      "parent": "SCRUM-92",
+      "updated": "2026-12-03T22:52+0700",
+      "reviewerAsDeclaredInDescription": "Nguyễn Đức Duy (DucDuyNguyen15-IT)",
+      "commentCount": 0
+    },
+    {
+      "key": "SCRUM-125",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-125",
+      "summary": "[Spec Kit reconciliation] 020 and Frontend 040/070",
+      "status": "To Do",
+      "assignee": "Duy Nguyễn",
+      "dueDate": "2026-12-05",
+      "parent": "SCRUM-92",
+      "updated": "2026-12-03T22:52+0700",
+      "reviewerAsDeclaredInDescription": "Mai Văn Hiển (MaiHien3507), with parent coordination by Hưng",
+      "commentCount": 0
+    },
+    {
+      "key": "SCRUM-126",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-126",
+      "summary": "[Spec Kit reconciliation] 030/031 Meal Planners and AI",
+      "status": "To Do",
+      "assignee": "Thành Dự Nguyễn",
+      "dueDate": "2026-12-05",
+      "parent": "SCRUM-92",
+      "updated": "2026-12-03T22:52+0700",
+      "reviewerAsDeclaredInDescription": "Nguyễn Đức Duy (DucDuyNguyen15-IT)",
+      "commentCount": 0
+    },
+    {
+      "key": "SCRUM-127",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-127",
+      "summary": "[Spec Kit reconciliation] Backend 040 and 050 Cooking Mode",
+      "status": "Done",
+      "assignee": "24_0184 Lê Quốc Hưng",
+      "dueDate": "2026-12-05",
+      "parent": "SCRUM-92",
+      "updated": "2026-12-07T11:54+0700",
+      "reviewerAsDeclaredInDescription": "Nguyễn Đức Duy (DucDuyNguyen15-IT)",
+      "commentCount": 0
+    },
+    {
+      "key": "SCRUM-128",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-128",
+      "summary": "[Spec Kit reconciliation] Backend 070 Reviews and Cooksnaps",
+      "status": "To Do",
+      "assignee": "Công Chung Trần Nguyễn",
+      "dueDate": "2026-12-05",
+      "parent": "SCRUM-92",
+      "updated": "2026-12-03T22:52+0700",
+      "reviewerAsDeclaredInDescription": "Nguyễn Đức Duy (DucDuyNguyen15-IT)",
+      "commentCount": 0
+    },
+    {
+      "key": "SCRUM-93",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-93",
+      "summary": "[Implementation] Spec Kit Refresh & Backend: 060 Recipe Wizard, Drafts & Submit (US1, US2)",
+      "status": "To Do",
+      "assignee": "Duy Nguyễn",
+      "dueDate": "2026-12-07"
+    },
+    {
+      "key": "SCRUM-94",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-94",
+      "summary": "[Implementation] Frontend: 060 Recipe Wizard, Draft Autosave & My Recipes",
+      "status": "In Review",
+      "assignee": "24_0184 Lê Quốc Hưng",
+      "dueDate": "2026-12-08"
+    },
+    {
+      "key": "SCRUM-95",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-95",
+      "summary": "[Integration] Review and Integrate PR #123: Moderation, Publish & Reports",
+      "status": "In Review",
+      "assignee": "Công Chung Trần Nguyễn",
+      "dueDate": "2026-12-07"
+    },
+    {
+      "key": "SCRUM-96",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-96",
+      "summary": "[Integration] Validate Admin UI and Connect Recipe Contribution",
+      "status": "To Do",
+      "assignee": "Duy Nguyễn",
+      "dueDate": "2026-12-08"
+    },
+    {
+      "key": "SCRUM-97",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-97",
+      "summary": "[Implementation] Spec Kit and Backend for 090 Nutrition and Allergens",
+      "status": "In Review",
+      "assignee": "Thành Dự Nguyễn",
+      "dueDate": "2026-12-07"
+    },
+    {
+      "key": "SCRUM-98",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-98",
+      "summary": "[Implementation] Frontend: 090 Nutrition Panel, Allergen Warnings & Diet Labels",
+      "status": "To Do",
+      "assignee": "Thành Dự Nguyễn",
+      "dueDate": "2026-12-08"
+    },
+    {
+      "key": "SCRUM-99",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-99",
+      "summary": "[Implementation] Spec Kit & Full-Stack: 080 Bookmarks & Custom Collections",
+      "status": "In Review",
+      "assignee": "MaiHien350",
+      "dueDate": "2026-12-08"
+    },
+    {
+      "key": "SCRUM-100",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-100",
+      "summary": "[Implementation] Close 010/011 Gaps: Re-auth, Password Change/Set, Account Deletion & CSP",
+      "status": "Done",
+      "assignee": "MaiHien350",
+      "dueDate": "2026-12-06"
+    },
+    {
+      "key": "SCRUM-101",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-101",
+      "summary": "[DevOps] Integrate Recipe Detail and Shopping Import, Verify Compose & Tag RCs",
+      "status": "To Do",
+      "assignee": "Thành Dự Nguyễn",
+      "dueDate": "2026-12-10"
+    },
+    {
+      "key": "SCRUM-103",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-103",
+      "summary": "[Testing] Test Cases & Execution: UC-031-01 AI Weekly Meal Plan (AI)",
+      "status": "In Review",
+      "assignee": "24_0184 Lê Quốc Hưng",
+      "dueDate": "2026-12-11"
+    },
+    {
+      "key": "SCRUM-110",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-110",
+      "summary": "[Architecture] Lead Contract Freeze; Finalize Architecture, C4, Deployment & Schema to Final Code",
+      "status": "In Progress",
+      "assignee": "MaiHien350",
+      "dueDate": "2026-12-11"
+    },
+    {
+      "key": "SCRUM-113",
+      "url": "https://wikicook.atlassian.net/browse/SCRUM-113",
+      "summary": "[Compliance] Compile Final AI Usage Report & 5-Member AI Log Check",
+      "status": "To Do",
+      "assignee": "Duy Nguyễn",
+      "dueDate": "2026-12-12"
+    }
+  ],
+  "mutationsPerformed": []
+}

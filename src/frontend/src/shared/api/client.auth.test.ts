@@ -31,6 +31,26 @@ afterEach(() => {
 });
 
 describe('api client bearer and /auth/* headers (spec 010 FR-010, R12)', () => {
+  it('sends the bearer on the e-mail re-authentication request, but not on its public confirmation (spec 010 FR-022b)', async () => {
+    setAccessToken('jwt-1');
+    const seen: Record<string, string | null> = {};
+    server.use(
+      http.post('/api/v1/auth/reauth/email-link', ({ request }) => {
+        seen.request = request.headers.get('authorization');
+        return new HttpResponse(null, { status: 202 });
+      }),
+      http.post('/api/v1/auth/reauth/email-link/confirm', ({ request }) => {
+        seen.confirm = request.headers.get('authorization');
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+
+    await api.post('/auth/reauth/email-link', {});
+    await api.post('/auth/reauth/email-link/confirm', { token: 't' });
+
+    expect(seen).toEqual({ request: 'Bearer jwt-1', confirm: null });
+  });
+
   it('sends the bearer on /auth/me but on no public /auth/* route, and the CSRF header on all of them', async () => {
     setAccessToken('jwt-1');
     const seen: Record<string, { authorization: string | null; client: string | null }> = {};

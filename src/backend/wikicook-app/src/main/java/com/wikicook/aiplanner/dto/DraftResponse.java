@@ -12,6 +12,7 @@ import java.util.UUID;
  * @param notice      {@code null} for an AI draft
  * @param chooseSlots requested slots left for the user ("Chọn món")
  * @param remaining   counted generations left in the rolling hour, after this one
+ * @param alternatives ranked swaps per filled or "Chọn món" meal (FR-039); empty when they could not be built
  */
 public record DraftResponse(
         UUID requestId,
@@ -22,5 +23,6 @@ public record DraftResponse(
         List<SlotKey> chooseSlots,
         int removedPicks,
         int remaining,
-        Instant nextAvailableAt) {
+        Instant nextAvailableAt,
+        List<SlotAlternatives> alternatives) {
 }

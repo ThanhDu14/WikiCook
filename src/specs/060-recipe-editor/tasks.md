@@ -1,0 +1,214 @@
+---
+description: "Task list for 060 Recipe Editor, F-06 basic (Sprint 4 week 7)"
+---
+
+# Tasks: Recipe Creation Wizard (week 7) & Recipe Detail Page
+
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: _(pending)_ | Edited by: _(pending)_*
+
+**Input**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md),
+[contracts/openapi.yaml](contracts/openapi.yaml), [contracts/integration.md](contracts/integration.md), [quickstart.md](quickstart.md)
+
+**Tests**: Required (constitution II); test task first in every group.
+
+**Scope**: week 7 only (research.md "Week 7 scope"). Week 9 tasks are added to this file later.
+
+**Owners** (Jira keys pending):
+
+- **[BE]** = Claude Code — migrations, seed, `com.wikicook.recipe`, compose volume. Branch `feat/060-recipe-backend`.
+- **[FE]** = Gemini (Antigravity) — `src/frontend/src/features/recipe-editor/`, `src/frontend/src/features/recipe-detail/`,
+  `src/frontend/src/mocks/handlers/recipe.ts`. Branch `feat/060-recipe-frontend`. Works on MSW mocks from the
+  contract `examples`; uses the browser mock mode created by 020 T002.
+
+> **09/12 branch follow-up:** T021 is now on main through PR #166. See the dated T030 follow-up at the end for this branch; earlier reconciliation/handoff tables and the T021 pre-merge note remain historical snapshots. T030 implementation evidence does not close its assigned-review or final release gates.
+
+## Reconciliation snapshot (08/12/2026)
+
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507), PR #154 review 08/12/2026 | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
+Baseline is `main @ 1608215`. A task is checked only when its source file and its test exist on main. Backend 060 came with PR #129 (drafts, submit that needs a verified email and returns 403 `EMAIL_NOT_VERIFIED`, `PENDING` status, resubmit from `REVISION_REQUESTED`, withdraw, cover upload, `GET /api/v1/recipes/{id}`). PR #128 added the wizard, draft autosave/recovery and My Recipes. PR #147 recorded the acceptance run on merged main (`docs/test/scrum-94-review-response.md`). Earlier ticks (T020, T022–T026, T028, T031, T032, T034) were checked again and kept.
+
+| Tasks | Evidence and remaining work |
+| --- | --- |
+| T001, T002, T006–T014 | Newly checked. `com.wikicook.recipe` has `controller/domain/dto/repository/service/storage`. `V205__recipe_client_draft_id.sql` and `R__seed_recipe_taxonomy.sql` are tested by `RecipeSchemaMigrationIT`. Entities and repositories are tested by `RecipeRepositoryIT`, plus `RecipeFixtures`. These classes have their own tests: `QuantityParser`, `VideoLinkParser`, `RecipeValidator`, `RecipeExceptionHandler` and `EditorOptionsController` (`EditorOptionsControllerIT`). T002 differs from the plan: the media volume is mounted at `/var/lib/wikicook/media`. |
+| T015–T019 | Newly checked. Each task's classes and tests exist: `IngredientSuggestIT`, `ProposedIngredientServiceTest`, `RecipeDraftControllerIT`, `ImageTypeSnifferTest` + `CoverUploadIT` (413/415/replace/cache) and `RecipeLifecycleServiceTest` (submit, 422, idempotent, transitions, draft/submit limits, resubmit from `REVISION_REQUESTED`). `unverifiedAuthorSavesButCannotSubmit` covers the email gate. |
+| T029, T033, T035, T036 | Newly checked. `RecipeDraftControllerIT` has `staleVersionConflict`, `sameContentStaleVersionIsOk`, `lastWizardStepRestored` and `cannotEditPending`. `RecipeLifecycleServiceTest` covers withdraw. `RecipeDetailControllerIT` and `MyRecipesControllerIT` cover the detail and My Recipes endpoints. |
+| T040 | Newly checked. There is no `CoverUpload.tsx` (actual: `recipe-editor/api.ts` uses `api.upload()`). Real-API e2e passed on main-only backends on 05/12 and 07/12. |
+| T003–T005, T021, T027, T030 | Open. These are partial: the MSW surface has no detail mock, there are no `recipe-detail` types and no `strings.vi.ts`, there is no `draftDocument.ts` round-trip test, `RecipeReview.tsx` does not reuse reader components yet, and the local-newer/server recovery comparison is not yet accepted. |
+| T037, T038, T041 | Open. There is no public Recipe Detail page on main. It is in open PR #119, and `/recipes/:id` currently shows 070 reviews. |
+| T039 | Checked after review of #154. `wikicook-app/pom.xml` has a PACKAGE rule for `com.wikicook.recipe.service` with LINE and BRANCH ≥ 0.70 (`1df1cd2`, 09/11/2026). |
+| T042 | Open. The clean-database quickstart run is still owed for the RC. |
+
+Not in this week-7 task list and not built on main: editing a published recipe (revision), archive/restore/delete, step photos (`StepInput` has no image field, and the detail DTO only reads step images), and the full detail page with its blocks from other features. These need week-9 tasks.
+
+Counts after this pass: 10 → 32 checked and 32 → 10 open (42 tasks).
+
+## Format: `[ID] [P?] [Story] [Owner] Description`
+
+---
+
+## Phase 1: Setup
+
+- [x] T001 [BE] Create package skeleton `com.wikicook.recipe` (`controller`, `domain`, `dto`, `repository`, `service`, `storage`) in `src/backend/wikicook-app/src/main/java/com/wikicook/recipe/`
+- [x] T002 [BE] Add volume `media` mounted at `/data/media` and env `WIKICOOK_MEDIA_DIR=/data/media` to the `app` service in `src/backend/docker-compose.yml`; property `wikicook.media.dir` (default `${java.io.tmpdir}/wikicook-media`) in `src/backend/wikicook-app/src/main/resources/application.yml`; `spring.servlet.multipart.max-file-size=5MB`, `max-request-size=6MB` *(actual: the compose volume is mounted at `/var/lib/wikicook/media` with `WIKICOOK_MEDIA_DIR=/var/lib/wikicook/media`, shared with 011 avatars; `wikicook.media.dir` and the 5MB/6MB multipart limits are in `application.yml`.)*
+- [ ] T003 [P] [FE] Create MSW handlers for every path of `specs/060-recipe-editor/contracts/openapi.yaml` in `src/frontend/src/mocks/handlers/recipe.ts` (in-memory draft store keyed by id; `PUT …/draft` with an old `version` → 409 `VERSION_CONFLICT` with `current`; submit with issues → 422 `INCOMPLETE`; `GET /recipes/101` → the `RecipeDetail` example; `GET /recipes/999` → 404); register them in `src/frontend/src/mocks/handlers/index.ts` *(Open: `src/frontend/src/mocks/handlers/recipe.ts` + `recipe-fixtures.ts` cover the editor/My Recipes paths and are used by tests, but `GET /recipes/{id}` detail is not mocked and there is no `handlers/index.ts` registration.)*
+- [ ] T004 [P] [FE] Create TypeScript types for `RecipeDraft`, `RecipeDraftInput`, `IngredientRow`, `StepInput`, `Issue`, `EditorOptions`, `IngredientSuggestion`, `RecipeDetail`, `MyRecipeCard` in `src/frontend/src/features/recipe-editor/types.ts` and `src/frontend/src/features/recipe-detail/types.ts` *(Open: editor types live in `recipe-editor/model.ts` (actual); `RecipeDetail` types and `features/recipe-detail/` do not exist on main, see PR #119.)*
+- [ ] T005 [P] [FE] Create string stores (step names "Thông tin chung", "Nguyên liệu", "Dụng cụ", "Các bước", "Video", "Xem lại"; "Lưu nháp", "Tiếp", "Quay lại", "Gửi duyệt", "Đã lưu lúc {hh:mm}", "Đang lưu…", "Ngoại tuyến — đã lưu trên máy này", "Mới — chờ duyệt", one message per `Issue.code`) in `src/frontend/src/features/recipe-editor/strings.vi.ts` and `src/frontend/src/features/recipe-detail/strings.vi.ts` *(Open: no `strings.vi.ts`; Vietnamese strings are inline in the components.)*
+
+---
+
+## Phase 2: Foundational
+
+- [x] T006 [BE] Write `RecipeSchemaMigrationIT`: `V205` adds `recipes.client_draft_id` with unique `(author_id, client_draft_id)`; `R__seed_recipe_taxonomy` creates `METHOD`, `EQUIPMENT`, `TAG` rows and the cuisines of data-model §1, and running it twice changes nothing, in `src/backend/wikicook-app/src/test/java/com/wikicook/recipe/repository/RecipeSchemaMigrationIT.java`
+- [x] T007 [BE] Create `V205__recipe_client_draft_id.sql` and `R__seed_recipe_taxonomy.sql` (all inserts `ON CONFLICT DO NOTHING`) in `src/backend/wikicook-db/src/main/resources/db/migration/`
+- [x] T008 [BE] Create JPA entities and enums of data-model §2 (`Recipe` with `@Version version`, `totalTimeMinutes` `insertable = false, updatable = false`, no mapping of `search_vector`; children by `recipeId`) and Spring Data repositories in `src/backend/wikicook-app/src/main/java/com/wikicook/recipe/domain/` and `…/recipe/repository/`
+- [x] T009 [P] [BE] Write `RecipeFixtures` (lookups, ingredients, a PUBLISHED imported recipe with `source_name`, a DRAFT of user 1) in `src/backend/wikicook-app/src/test/java/com/wikicook/recipe/support/RecipeFixtures.java`
+- [x] T010 [P] [BE] Write `QuantityParserTest` ("1/2" → 0.5, "0,5" → 0.5, "0.5", "1 1/2" → 1.5, "2" → 2; "0", "-1", "abc", "1/0" → invalid; empty → null, valid only when the unit has `requires_quantity = false`), then implement `src/backend/wikicook-app/src/main/java/com/wikicook/recipe/service/QuantityParser.java`
+- [x] T011 [P] [BE] Write `VideoLinkParserTest` (accepts `youtube.com/watch?v=`, `m.youtube.com`, `youtu.be/`, `youtube.com/shorts/`, `tiktok.com/@user/video/<digits>`; returns normalized URL + platform; refuses vimeo, facebook, `javascript:`, http-only lookalike hosts), then implement `src/backend/wikicook-app/src/main/java/com/wikicook/recipe/service/VideoLinkParser.java`
+- [x] T012 [BE] Write `RecipeValidatorTest` — save level: lengths (title ≤ 100, description ≤ 500, note ≤ 100, step content ≤ 1000, group ≤ 60), ranges (times 0..1440, servings 1..50, timer 10..86400), ≤ 50 ingredients, ≤ 30 steps, ≤ 10 tags, ids must exist with the right `tags.kind` and be active, exactly one of `ingredientId`/`proposedName`; submit level: title 5..100, cover, cuisine, category, ≥ 1 method, difficulty, prep and cook time, total > 0, servings, ≥ 1 ingredient with unit and valid quantity, ≥ 1 step with content; `DUPLICATE_INGREDIENT` (same ingredient twice in one group) is a warning; each issue has the wizard `step` that fixes it — then implement `src/backend/wikicook-app/src/main/java/com/wikicook/recipe/service/RecipeValidator.java`
+- [x] T013 [BE] Implement `RecipeExceptionHandler` (ProblemDetail with `code`: `NOT_FOUND`, `VALIDATION_ERROR` + `issues`, `VERSION_CONFLICT` + `current`, `NOT_EDITABLE`, `INVALID_TRANSITION`, `INCOMPLETE` + `issues`, `DRAFT_LIMIT`, `SUBMIT_LIMIT` + `retryAt`, `FILE_TOO_LARGE`, `UNSUPPORTED_MEDIA_TYPE`; never a stack trace) scoped to `com.wikicook.recipe` controllers, in `src/backend/wikicook-app/src/main/java/com/wikicook/recipe/controller/RecipeExceptionHandler.java`
+- [x] T014 [P] [BE] Write `EditorOptionsControllerIT`, then implement `LookupQueryRepository` and `GET /api/v1/recipes/editor/options` (active rows, `position, name` order, units with `requiresQuantity`)
+
+---
+
+## Phase 3: User Story 1 — Wizard and submit (P1) 🎯 MVP
+
+**Independent test**: quickstart §3 checks 1, 2, 4–8; UI walkthrough steps 1–5.
+
+- [x] T015 [US1] [BE] Write `IngredientSuggestIT` (`hanh la` → "Hành lá" first; prefix matches before trigram matches; at most 10; other users' PROPOSED rows hidden, own PROPOSED rows shown with `proposed = true`), then implement `IngredientCatalogRepository.suggest` and `IngredientSuggestController` (`GET /api/v1/ingredients/suggest`)
+- [x] T016 [US1] [BE] Write `ProposedIngredientServiceTest` (name matching an APPROVED ingredient after `f_unaccent(lower(trim()))` → that ingredient; author's existing PROPOSED row reused; else new row `status = 'PROPOSED'`, `kind = 'OTHER'`, `proposed_by = author`), then implement `src/backend/wikicook-app/src/main/java/com/wikicook/recipe/service/ProposedIngredientService.java`
+- [x] T017 [US1] [BE] Write `RecipeDraftControllerIT`: `createTwiceSameId` (201 then 200, same id); `saveIncompleteDraft` (200, `issues` non-empty); `keepsGroupsAndOrder`; `getDraftReturnsIssues`; `otherUserGets404` — then implement `RecipeDraftService` (create, load, save replacing children in one transaction, positions from array order, quantity parsed into `quantity` + `amount_text`) and `RecipeDraftController` (`POST /api/v1/recipes`, `GET`/`PUT /api/v1/recipes/{id}/draft`), DTOs in `…/recipe/dto/`
+- [x] T018 [US1] [BE] Write `ImageTypeSnifferTest` (JPEG `FF D8 FF`, PNG `89 50 4E 47 0D 0A 1A 0A`, WebP `RIFF????WEBP`; a text file named `.jpg` refused) and `CoverUploadIT` (> 5 MB → 413, wrong type → 415, valid → 200 and one `COVER` row with `storage_key`, replacing deletes the old file), then implement `storage/ImageTypeSniffer`, `storage/MediaStorage`, `storage/LocalMediaStorage`, `service/CoverImageService`, `POST /api/v1/recipes/{id}/cover` and `MediaController` (`GET /api/v1/media/{storageKey}`, key pattern `^[0-9a-f-]{36}\.(jpg|png|webp)$`, `Cache-Control: public, max-age=31536000, immutable`)
+- [x] T019 [US1] [BE] Write `RecipeLifecycleServiceTest`: `submitCompleteMovesToPending` (sets `submitted_at`, history row `DRAFT → PENDING` with `actor_id`); `submitIncompleteReturnsIssues` (422); `submitTwice` (second call 200, no second history row); `refusesOtherTransitions` (409 `INVALID_TRANSITION`); `draftLimit` (21st draft → 409); `submitLimit` (11th in 24 h → 429 with `retryAt`) — then implement `RecipeLifecycleService` and `POST /api/v1/recipes/{id}/submit`
+- [x] T020 [P] [US1] [FE] Validate quantity and YouTube/TikTok links in `recipe-editor/model.ts`. `__tests__/model.test.ts` covers fractions, decimal commas, unit-dependent quantities, accepted links, lookalikes, unsafe schemes, and the two canonical embed URLs.
+- [x] T021 [P] [US1] [FE] Write `draftDocument.test.ts` first (empty document; move row up/down; move row to a group; reorder groups; positions are array order; convert between `RecipeDraft` and `RecipeDraftInput`), then implement `src/frontend/src/features/recipe-editor/lib/draftDocument.ts` *(09/12/2026: implemented/tested on branch `test/SCRUM-94-draft-document`, based on main `4fc9622`; 19 document tests plus a preview-order regression. Actual API input type is `DraftInput` in `model.ts`. Assigned review/merge pending; this tick describes this branch, not a main or Jira completion claim.)*
+- [x] T022 [US1] [FE] Implement the six-step wizard in `recipe-editor/RecipeWizardPage.tsx`. Use a UUID for creation, replace the URL with `/recipes/:id/edit` after saving, show field-level validation when moving forward, and allow backward navigation through the progress bar. Verified against the mock API.
+- [x] T023 [US1] [FE] General fields/options and 100/500-character counters in `WizardFields.tsx`; cover MIME/5 MB validation, retained-file retry for network/5xx and discarded rejected files for 413/415. Evidence: `WizardFields.test.tsx`, `RecipeWizardPage.test.tsx`, `useRecipeDraft.test.ts` and the live API journey. The originally planned per-component files were consolidated; this status records verified behavior, not a rewritten test-first history.
+- [x] T024 [US1] [FE] Implement ingredient search, explicit proposals with a pending badge, editable groups and group/row reordering in `recipe-editor/WizardFields.tsx`. Keep duplicate warnings non-blocking. `RecipeWizardPage.test.tsx` verifies accent-insensitive suggestions, proposals, grouping, quantities and order.
+- [x] T025 [P] [US1] [FE] Equipment multi-select and ordered/deletable cooking steps in `WizardFields.tsx`, 1000-character counter, 1–30 step limit and minute/second timer bounded to 10 s–24 h. Evidence: `WizardFields.test.tsx`, `RecipeWizardPage.test.tsx`, contract validation and browser flows. Step photos remain a separate contract/implementation gap.
+- [x] T026 [P] [US1] [FE] Implement video validation and sandboxed, playback-only YouTube/TikTok embeds in `recipe-editor/WizardFields.tsx`. `RecipeWizardPage.test.tsx` and `model.test.ts` cover valid and invalid links and the iframe attributes.
+- [ ] T027 [US1] [FE] Write `StepReview.test.tsx` first (preview rendered as readers see it, reusing `recipe-detail` components; every `issues[]` entry is a link that opens its `step`; "Gửi duyệt" opens a confirm dialog; on 200 shows confirmation and the wizard becomes read-only; 422 shows the returned issues; a double click sends one request), then implement `components/StepReview.tsx` following `RE07-Review` *(Open: actual review step is `recipe-editor/RecipeReview.tsx`, tested in `RecipeWizardPage.test.tsx`; it cannot reuse `recipe-detail` reader components until the detail page lands.)*
+- [x] T028 [US1] [FE] Register protected routes `/recipes/new`, `/recipes/:id/edit` and `/me/recipes` in `src/frontend/src/app/routes.tsx`. Link the header and both account entry points to 060 in mock, dev and production builds.
+
+**Checkpoint**: create → fill → submit works on mocks (FE) and through Swagger (BE).
+
+---
+
+## Phase 4: User Story 2 — Never lose work (P1)
+
+**Independent test**: quickstart §3 check 3; UI walkthrough steps 6–7.
+
+- [x] T029 [US2] [BE] Extend `RecipeDraftControllerIT` with `staleVersionConflict` (409 `VERSION_CONFLICT` with `current`), `sameContentStaleVersionIsOk` (200, research R3), `lastWizardStepRestored`
+- [ ] T030 [US2] [FE] Write `useDraft.test.ts` and `useAutosave.test.ts` first (save on "Lưu nháp", on step change, after 30 s of unsaved changes; indicator "Đang lưu…" → "Đã lưu lúc hh:mm"; network error → copy in `localStorage` `wk.recipeDraft.{id}`, indicator "Ngoại tuyến — đã lưu trên máy này", retry on the `online` event, copy removed after success; a local copy newer than the server copy is offered on reopen), then implement `hooks/useDraft.ts`, `hooks/useAutosave.ts`, `lib/localDraftStore.ts`, `components/SaveIndicator.tsx` *(Open: actual `useRecipeDraft.ts` + `recovery.ts` with `useRecipeDraft.test.ts`; the local-newer vs server comparison on reopen and expired-session e2e with SCRUM-93 are not yet accepted.)* **09/12 T030 follow-up:** recovery/session implementation and the real-API browser checks are complete on `feature/SCRUM-94-draft-recovery-t030`; assigned acceptance/merge and the original removal-vs-clean-checkpoint wording remain open. See the dated follow-up/report below.
+- [x] T031 [P] [US2] [FE] Reuse the auth `useUnsavedChangesBlocker` and `UnsavedChangesDialog` in the editor. `RecipeWizardPage.test.tsx` checks both the browser unload warning and the router guard before and after save.
+- [x] T032 [P] [US2] [FE] Show both titles and update times after a 409 `VERSION_CONFLICT`. Keeping local edits retries with the server version. Choosing the server copy restores it. Both branches are covered in `RecipeWizardPage.test.tsx`.
+
+---
+
+## Phase 5: User Story 3 (week 7 part) — Withdraw, no editing while pending
+
+- [x] T033 [US3] [BE] Extend `RecipeLifecycleServiceTest` with `withdraw` (PENDING → DRAFT, history row, idempotent when already DRAFT) and `RecipeDraftControllerIT.cannotEditPending` (409 `NOT_EDITABLE`), then implement `POST /api/v1/recipes/{id}/withdraw`
+- [x] T034 [US3] [FE] PENDING is read-only with "Rút lại để sửa" on the editor and card. `api.withdraw()` returns DRAFT and re-enables editing; contract/component tests and `e2e/recipe-editor-live.spec.ts` verify it against backend #129 + #123.
+
+---
+
+## Phase 6: Recipe detail page (supports 020, 030, 040, 050, 070, 080, 090)
+
+**Independent test**: quickstart §3 checks 10, 12; UI walkthrough step 8.
+
+- [x] T035 [BE] Write `RecipeDetailControllerIT`: `publishedForGuest` (no header → 200, `isOwner = false`, `source` present for imported recipes); `draftHiddenFromOthers` (404, same body as a missing id); `draftVisibleToAuthor`; `groupsIngredients` (ungrouped first as `name = null`, then groups in first-appearance order); `ratingNullWithoutReviews` — then implement `RecipeDetailService`, `RecipeDetailDto`, `RecipeDetailController` (`GET /api/v1/recipes/{id}`; viewer through `SearchViewerPort` of 020 so guests are allowed)
+- [x] T036 [BE] Write `MyRecipesControllerIT` (only the caller's recipes; `updated_at DESC`; 20 per page; `counts` has every status key, 0 when empty; `lastMessage` = latest history message), then implement `MyRecipesService` and `GET /api/v1/me/recipes`
+- [x] T037 [FE] Write `RecipeDetailPage.test.tsx` first (loading / error with "Thử lại" / 404 "Công thức này không còn tồn tại" / data; header with cover, title, times, difficulty, servings, rating or "Chưa có đánh giá"; ingredient groups; steps with timer chips; video embed; `SourceCredit` "Nguồn: angingon.com" linking `source.url` with `rel="noopener noreferrer"`; all user text rendered as text), then implement `src/frontend/src/features/recipe-detail/pages/RecipeDetailPage.tsx` and its components following `NU01-Detail.dc.html` (mobile) and `W-NU01-Detail.dc.html` (desktop)
+- [x] T038 [FE] Add `BlockSlot` placeholders on the detail page for blocks owned by others (nutrition 090, reviews 070, save 080, add-to-plan 030, shopping list 040 — mount the existing `RecipeIngredientsPanel` from `features/shopping-list`, cooking mode 050) with a short comment naming the owner; register route `/recipes/:id`
+  - Note (2026-11-24): 070 reviews, 030 add-to-plan, 040 ingredients panel and the 050 "Bắt đầu nấu" link are mounted; 080 save and 090 nutrition slots render nothing until those blocks exist.
+  - Note (2026-12-09, PR #119 review): the 080 slot now mounts `RecipeSaveControl` for published recipes (save/unsave, collections, guest sign-in return) and the `RecipeReviewsPage` stop-gap is deleted. The page ignores a response for a recipe the user already left. T037's reader renders each ingredient group under its heading with row notes, and the equipment. `RecipeReviewsPage` is no longer routed. 060 also provides `JdbcRecipeImportAdapter` (the real 040 `RecipeDetailPort`), so the seed adapter backs off.
+
+---
+
+## Phase 7: Polish & Integration
+
+- [x] T039 [P] [BE] Add JaCoCo ≥ 70 % line and branch for `com.wikicook.recipe.service` in `src/backend/wikicook-app/pom.xml` *(Done in `1df1cd2`, 09/11/2026: PACKAGE rule with LINE and BRANCH minimum 0.70, comment "060 T039".)*
+- [x] T040 [FE] After `[BE]` is merged: replace the direct `fetch` with hard-coded `X-User-Id: 1` in `components/CoverUpload.tsx` by `api.upload()` from `shared/api/client.ts` (added with 020 T015 / ACT-01, sends `X-Dev-User-Id` and `Authorization`); then run quickstart §4 with `VITE_API_MOCK` unset; report contract mismatches instead of changing the contract *(actual: there is no `CoverUpload.tsx`; `recipe-editor/api.ts` uploads through `api.upload()` from `shared/api/client.ts`. Real-API runs `e2e/recipe-editor-main.spec.ts` and `e2e/recipe-editor-live.spec.ts` are recorded in `docs/test/scrum-94-review-response.md` (05/12 and 07/12).)*
+- [ ] T041 [P] [FE] Responsive (360 px) and keyboard pass over the wizard and the detail page; `npm run lint` clean *(Open: 360 px/keyboard e2e covers the wizard and My Recipes only; the detail page is not built.)*
+- [ ] T042 [BE] Run quickstart §1–§3 on a clean database and record results in the PR description *(Open: needs a clean-database quickstart run on the release candidate.)*
+
+---
+
+## PA5 frontend handoff (SCRUM-94)
+
+The checked FE tasks above are complete for the mock-backed implementation. The notes below
+record progress on the remaining work.
+
+| Tasks | Verified work and remaining acceptance criteria |
+| --- | --- |
+| T003–T005 | Wizard and My Recipes use the contract types in `model.ts` and dedicated MSW test handlers plus the Vite browser mock. The full 060 mock surface, public Recipe Detail, and centralized Vietnamese strings remain open. |
+| T021, T023, T025 | Tests cover ordered payloads, group edits, cover type/size rejection, reordered steps, accessible live counters (100/500/1000/100 characters), minute/second timer entry, and retrying the retained cover after an upload failure. Dedicated round-trip unit tests remain open. Step photos require a contract extension because `StepInput` currently has no image field. Implementation is consolidated in `WizardFields.tsx` and tested in `WizardFields.test.tsx` / `RecipeWizardPage.test.tsx`, rather than the originally planned per-step files. |
+| T027 | Review shows recipe metadata, grouped ingredients with notes, step timers, video preview and validation links. Tests verify cancel/confirm, a single submit, the read-only `PENDING` state, and a returned 422. Shared reader components depend on the public Recipe Detail implementation. |
+| T030 | Manual save, step-change save, 30-second autosave, and account-scoped recovery are wired. `useRecipeDraft.test.ts` checks the 29/30-second boundary, latest edits, stopping clean/unmounted timers, keeping changes without authentication and retrying after authentication returns. `RecipeWizardPage.test.tsx` covers offline reopen/reconnect and the unsynced badge. Hook/component evidence is complemented by a real API draft/moderation journey; end-to-end expired-session verification with SCRUM-93 remains open. The implementation uses `useRecipeDraft.ts` / `recovery.ts`, retains a clean account-scoped checkpoint after draft synchronization and clears private recovery on terminal/lifecycle events and logout, and still needs the complete local-newer/server comparison acceptance before T030 is closed. |
+| T034, T037–T038, T040–T041 | `e2e/recipe-editor.spec.ts` traverses all six wizard steps using the keyboard, checks confirmation focus containment (Tab/Shift+Tab), Escape/restore focus and submit to read-only PENDING. It checks all wizard steps and My Recipes at 360 px against a per-test mock. Withdrawal and an opt-in real API journey now pass against #129 + #123; see `docs/test/scrum-94-review-response.md`. Public Recipe Detail and its integrations/device checks, backend merge coordination and final RC acceptance remain open. The confirmed submit status is `PENDING`; the old Jira wording `PENDING_REVIEW` is obsolete. |
+
+### Independent frontend follow-up — 03/12/2026
+
+- Local `npx vitest run src/features/auth/__tests__/AuthProvider.test.tsx src/features/recipe-editor`: 5 files / 58 tests passed (46 editor tests plus 12 auth tests).
+- `npx playwright test e2e/recipe-editor.spec.ts --workers=1`: desktop keyboard and 360 px phone journeys passed with per-test fake APIs. The local run reused installed Chromium 156 through a temporary launch configuration; no backend was exercised.
+- Production build passed; full ESLint had zero errors and the two existing Cooking Mode Fast Refresh warnings. ESLint on changed frontend files also passed.
+- The broad `npm test` run had 963/964 passing tests; one existing AuthProvider online-recovery expectation failed, then the entire AuthProvider suite passed on the focused rerun above. CI/full-suite stability remains a release gate.
+- No backend contract change or RC acceptance is claimed by these results.
+
+## Dependencies & Execution Order
+
+- 020 Phase 2 (T015 ACT-01, T002 mock mode, T013 `SearchViewerPort`) comes before this file's FE / detail tasks.
+- BE: T001–T014 → US1 (T015–T019) → US2 (T029) → US3 (T033) → detail (T035–T036) → polish.
+- FE: T003–T005 → T020–T021 (pure functions) → T022 → T023–T027 in parallel → T028 → US2 → US3 → detail → T040 after merge.
+- Shared files: `src/frontend/src/app/routes.tsx` (020 T027, 060 T028, T038) — FE adds routes in one commit per feature to avoid conflicts; `[FE]` never edits `shared/api/client.ts`.
+
+## Parallel Example
+
+```text
+[BE] T006–T014                 ‖ [FE] T003–T005, T020, T021
+[BE] T015–T019 (US1 API)       ‖ [FE] T022–T028 (wizard on mocks)
+[BE] T029, T033, T035–T036     ‖ [FE] T030–T032, T034, T037–T038
+```
+
+## Implementation Strategy
+
+1. MVP = US1: create → fill six steps → submit (T001–T028).
+2. US2 data safety (T029–T032) — required before the demo.
+3. Detail page (T035–T038) — needed by the CN 15/11 flow "tìm món → xem chi tiết → tạo shopping list".
+4. Withdraw (T033–T034), then polish.
+
+### PR #128 requested changes — 04/12/2026
+
+See `docs/test/scrum-94-review-response.md` for the response matrix, backend source SHAs, tests and live-run instructions. Contract codes/field paths, strict mock save validation, domain errors, paused autosave, cover rejection cleanup, remote status refresh, UUID repair, all six tabs, withdraw, privacy cleanup and shared UI primitives have been addressed. RE08/RE09 show real moderation notes; rejected text can be copied to a fresh draft. Remaining unchecked criteria are not claimed complete by this response.
+
+## SCRUM-94 T021 follow-up — 09/12/2026
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending this change | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+Baseline: main `4fc9622464831208b423b7f9aecd594978723aa3`. Implementation branch: `test/SCRUM-94-draft-document`; no dependency on pending evidence PR #164 or management PR #165. This records source/unit/component/browser-mock verification, not a new real-API run, final RC acceptance or Jira transition.
+
+| Criterion | Implementation and verification |
+| --- | --- |
+| Empty document / mutable independence | `lib/draftDocument.ts` owns `emptyDraft`, `fromRecipeDraft` and `draftInput`; dedicated tests exercise blank/incomplete data and independent copies of nested arrays/objects. |
+| Move row / group / cooking step | Shared `moveRow`, `moveIngredientToGroup`, `moveIngredientGroup` and `ingredientGroups` are used by `WizardFields.tsx`. Tests cover up/down/boundary moves, named/unnamed groups, normalized group names, interleaved groups, stable client keys and preserved quantity/note/timer fields without source mutation. |
+| API document round-trip | Actual types remain `RecipeDraft` and `DraftInput` (`model.ts`); no OpenAPI change. Tests serialize through JSON, rebuild an editable document from a response and project it back to the same editable fields/order (allowing the returned version). Server/display/client-only metadata is excluded from the outgoing row/envelope payload; labels remain available for UI rendering. Array order is the position contract. |
+| Runtime consumers | `useRecipeDraft.ts` uses the document conversions at the server boundary; existing `model.ts` exports remain compatible. `RecipeReview.tsx` now honors first-appearance group order, including unnamed groups after named ones, instead of sorting unnamed groups first. |
+| Test-first evidence | First run: new module import was unresolved before implementation; preview regression failed with Muối before Gừng instead of the selected Gừng/Muối order. After implementation: all 8 recipe-editor suites pass, 102/102 tests (19 new document tests + 1 new preview regression). Existing inline/component behavior is also exercised by the editor suites. |
+
+
+Validation from `src/frontend`: `npx vitest run src/features/recipe-editor --maxWorkers=2` passed 8 files / 102 tests; `npm run build` passed TypeScript and Vite (20.92 s Vite build, existing large-chunk warning); `npm run lint` returned 0 errors / 2 existing CookingRuntimeProvider warnings. Existing Playwright `e2e/recipe-editor.spec.ts` passed 2/2 desktop/360 px checks in 22.2 s using per-test fake HTTP, not a real API or physical phone. A temporary isolated-port Vite/Playwright config was used because dependencies were linked from the existing cache; its corrected filesystem allowlist served the linked fonts. The first browser run also passed 2/2 but reported font-allowlist warnings; the final rerun is the browser result used here. No complete frontend/backend suite or RC acceptance is claimed.
+
+T021 is implemented on this branch only, awaiting Duy's review/merge. T003–T005, T027, T030, T037–T038, T041–T042 and all unrelated backend/reader/device/live/RC criteria remain unchanged and open as recorded. In particular, T030 local-newer/server comparison and expired-session acceptance are not closed by these conversion tests. No student-independent verification is inferred from Codex tool execution.
+
+## SCRUM-94 T030 follow-up — 09/12/2026
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+Baseline: main `6146583` (T021/#166 already merged). [Dated evidence](../../docs/test/scrum-94-t030-2026-12-09.md) and the source/image manifest identify this uncommitted branch; the old tables above retain their date and do not describe the new run.
+
+| Criterion / actual source | New evidence | Acceptance boundary |
+| --- | --- | --- |
+| Reopen dirty checkpoint; compare local/server; block writes until choice — `useRecipeDraft.ts`, `RecipeWizardPage.tsx` | 16 new `draftRecovery.test.ts` cases: local/server choice, older/equal/unknown clocks, GET failure/retry after edits, reconnect, clean copy, terminal/404 handling, another 409, in-flight edits and a server ID at the new-draft URL. | No silent PUT or timestamp-based discard. Local choice uses the compared version; a later remote edit still requires 409 resolution. |
+| Full shared expiry/client/login return | 4 `RecipeRecovery.test.tsx` HTTP/component cases, including real AuthProvider/shared-client 401 + failed refresh and return from LoginPage. | HTTP is simulated in these four cases; they are not backend execution evidence. |
+| Real UI/API recovery and session return | 6/6 Playwright checks (three journeys × desktop/360 px) on production nginx + unchanged main backend/PostgreSQL; server version and clean/dirty state asserted. `UnsavedChangesDialog` stacks above the expiry prompt so navigation confirmation is reachable. | Server session was deliberately revoked, not aged for the full TTL. 360 px is emulation. Synthetic users, no live provider, no final RC/device acceptance. |
+| Regression/build | 13 Vitest files / 161 tests passed; production Docker frontend TypeScript/Vite build passed; lint 0 errors / 4 existing warnings. | Targeted frontend checks; no new backend/full-suite/coverage or p95 claim. |
+
+T030 stays **open for Duy's review/merge and storage wording clarification**, despite completed branch code/tests. Successful sync retains the existing clean account-scoped checkpoint; only dirty state is cleared, not the whole copy described in the original task sentence. Pending local covers are discarded on choosing server; existing terminal/logout/account-switch privacy cleanup is preserved. The final RC quickstart remains T042; other FE/backend/reader criteria are unchanged. No Jira status or due date changed.

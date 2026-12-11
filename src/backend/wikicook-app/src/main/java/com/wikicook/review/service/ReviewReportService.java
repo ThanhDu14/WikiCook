@@ -15,7 +15,6 @@ import com.wikicook.review.repository.ReportRepository;
 import com.wikicook.review.repository.ReviewRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -34,31 +33,22 @@ public class ReviewReportService {
     private final ReviewRepository reviewRepository;
     private final CooksnapRepository cooksnapRepository;
     private final JdbcTemplate jdbcTemplate;
+    private final StorageService storageService;
     private final AuditWriter auditWriter;
 
     public ReviewReportService(
             ReportRepository reportRepository,
             ReviewRepository reviewRepository,
             CooksnapRepository cooksnapRepository,
-            JdbcTemplate jdbcTemplate
-    ) {
-        this(reportRepository, reviewRepository, cooksnapRepository, jdbcTemplate,
-                (action, actorId, targetType, targetId, details) -> {
-                });
-    }
-
-    @Autowired
-    public ReviewReportService(
-            ReportRepository reportRepository,
-            ReviewRepository reviewRepository,
-            CooksnapRepository cooksnapRepository,
             JdbcTemplate jdbcTemplate,
+            StorageService storageService,
             AuditWriter auditWriter
     ) {
         this.reportRepository = reportRepository;
         this.reviewRepository = reviewRepository;
         this.cooksnapRepository = cooksnapRepository;
         this.jdbcTemplate = jdbcTemplate;
+        this.storageService = storageService;
         this.auditWriter = auditWriter;
     }
 
@@ -96,6 +86,7 @@ public class ReviewReportService {
         if (openCount >= 10 && review.getStatus() == ReviewStatus.VISIBLE) {
             lockRecipe(review.getRecipeId());
             review.hide();
+            review.getCooksnaps().forEach(cs -> storageService.registerPostCommitHide(cs.getStorageKey()));
             reviewRepository.saveAndFlush(review);
             reviewRepository.updateRecipeRatingStats(review.getRecipeId());
             auditWriter.write("CONTENT_AUTO_QUARANTINED", null, "REVIEW", reviewId, Map.of("reportCount", openCount));
@@ -139,6 +130,7 @@ public class ReviewReportService {
         if (openCount >= 10 && cooksnap.getStatus() == ReviewStatus.VISIBLE) {
             cooksnap.hide();
             cooksnapRepository.saveAndFlush(cooksnap);
+            storageService.registerPostCommitHide(cooksnap.getStorageKey());
             auditWriter.write("CONTENT_AUTO_QUARANTINED", null, "COOKSNAP", cooksnapId,
                     Map.of("reportCount", openCount));
             log.info("Cooksnap {} auto-quarantined due to {} open reports", cooksnapId, openCount);

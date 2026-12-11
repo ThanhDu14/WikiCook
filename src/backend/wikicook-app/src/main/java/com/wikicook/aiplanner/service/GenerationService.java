@@ -1,6 +1,7 @@
 package com.wikicook.aiplanner.service;
 
 import com.wikicook.ai.AiUnavailableException;
+import com.wikicook.ai.config.AiMode;
 import com.wikicook.ai.config.AiProperties;
 import com.wikicook.ai.llm.CancellationToken;
 import com.wikicook.ai.llm.LlmClient;
@@ -12,6 +13,7 @@ import com.wikicook.ai.quota.AiTrigger;
 import com.wikicook.ai.quota.Reservation;
 import com.wikicook.ai.quota.UserAllowance;
 import com.wikicook.aiplanner.controller.BackupUnavailableException;
+import com.wikicook.aiplanner.controller.GenerationCancelledException;
 import com.wikicook.aiplanner.controller.NoEmptySlotException;
 import com.wikicook.aiplanner.controller.NotEnoughRecipesException;
 import com.wikicook.aiplanner.controller.PastWeekException;
@@ -25,6 +27,7 @@ import com.wikicook.aiplanner.dto.DraftNotice;
 import com.wikicook.aiplanner.dto.DraftResponse;
 import com.wikicook.aiplanner.dto.GenerateRequest;
 import com.wikicook.aiplanner.dto.GenerationConstraints;
+import com.wikicook.aiplanner.dto.SlotAlternatives;
 import com.wikicook.aiplanner.repository.EligibleRecipeQuery;
 import com.wikicook.aiplanner.repository.RecipeCardQuery;
 import com.wikicook.aiplanner.service.DraftValidator.Retry;
@@ -45,6 +48,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -70,15 +74,18 @@ public class GenerationService {
     private final DraftValidator validator;
     private final BackupPlanner backupPlanner;
     private final RecipeCardQuery cards;
+    private final DraftAlternativesBuilder alternatives;
     private final AiQuotaService quota;
     private final InFlightGenerations inFlight;
     private final Duration budget;
+    /** {@code wikicook.ai.mode=offline}: no provider at all, every draft is a backup one (US6, SC-002a) */
+    private final boolean offline;
     private final Clock clock;
 
     public GenerationService(GenerationOptionsService options, EligibleRecipeQuery eligibleQuery,
                              CandidateService candidateService, PromptBuilder promptBuilder, LlmClient llm,
                              DraftValidator validator, BackupPlanner backupPlanner, RecipeCardQuery cards,
-                             AiQuotaService quota, InFlightGenerations inFlight, AiProperties aiProperties,
+                             DraftAlternativesBuilder alternatives, AiQuotaService quota, InFlightGenerations inFlight, AiProperties aiProperties,
                              Clock clock) {
         this.options = options;
         this.eligibleQuery = eligibleQuery;
@@ -88,15 +95,19 @@ public class GenerationService {
         this.validator = validator;
         this.backupPlanner = backupPlanner;
         this.cards = cards;
+        this.alternatives = alternatives;
         this.quota = quota;
         this.inFlight = inFlight;
         this.budget = aiProperties.llm().timeout();
+        this.offline = aiProperties.mode() == AiMode.OFFLINE;
         this.clock = clock;
     }
 
     /** Picks per slot and how they were made; {@code calledLlm} is set as soon as the provider is asked. */
     private static final class Attempt {
         Map<SlotKey, Long> picks = Map.of();
+        /** every recipe of each meal allowed by the hard rules, the pool of the swaps (FR-039) */
+        Map<Meal, List<Long>> eligible = Map.of();
         List<SlotKey> chooseSlots = List.of();
         int removedPicks;
         DraftMode mode;
@@ -125,11 +136,20 @@ public class GenerationService {
             }
             GenerationConstraints constraints = request.constraints();
             Reservation reservation = quota.reserve(AiFeature.MEAL_PLANNER, AiTrigger.USER, userId, null, weekStart,
-                    slots.size(), constraints);
+                    slots.size(), constraints, request.requestId());
             Attempt attempt = new Attempt();
             try {
                 run(slots, constraints, avoid(userId, weekStart, request), seed(request), reservation.llmAllowed(),
                         started.plus(budget), running.token(), attempt);
+                if (running.token().isCancelled()) {
+                    throw new GenerationCancelledException();
+                }
+            } catch (GenerationCancelledException e) {
+                quota.finish(reservation.requestRowId(), AiOutcome.CANCELLED, attempt.calledLlm, null, "USER_CANCELLED");
+                running.finished(reservation.requestRowId(), AiOutcome.CANCELLED);
+                log.info("Generation of {} slots cancelled by the user after {} LLM calls", slots.size(),
+                        attempt.llmCalls);
+                throw e;
             } catch (NotEnoughRecipesException e) {
                 quota.finish(reservation.requestRowId(), AiOutcome.NOT_ENOUGH, false, null, null);
                 running.finished(reservation.requestRowId(), AiOutcome.NOT_ENOUGH);
@@ -142,13 +162,29 @@ public class GenerationService {
             quota.finish(reservation.requestRowId(), attempt.outcome, attempt.calledLlm,
                     attempt.mode == DraftMode.AI ? attempt.removedPicks : null, attempt.reason);
             running.finished(reservation.requestRowId(), attempt.outcome);
-            DraftResponse draft = response(request, weekStart, constraints, attempt, quota.userAllowance(userId));
+            DraftResponse draft = response(userId, request, weekStart, constraints, attempt,
+                    quota.userAllowance(userId));
             log.info("Generation of {} slots: mode={} outcome={} items={} chooseSlots={} removedPicks={} llmCalls={}"
                             + " in {} ms", slots.size(), attempt.mode, attempt.outcome, draft.items().size(),
                     draft.chooseSlots().size(), attempt.removedPicks, attempt.llmCalls,
                     Duration.between(started, clock.instant()).toMillis());
             return draft;
         }
+    }
+
+    /**
+     * {@code DELETE …/generations/{requestId}} (US6, T082, research R9): stops the user's running generation of
+     * {@code requestId}, or gives back once the AI draft it made when that draft was never confirmed and finished
+     * less than ten minutes ago (the client lost the answer). Anything else changes nothing.
+     */
+    public void cancel(long userId, UUID requestId) {
+        if (inFlight.cancelRunning(userId, requestId)) {
+            return;
+        }
+        inFlight.takeRefundable(userId, requestId).ifPresent(row -> {
+            quota.finish(row, AiOutcome.CANCELLED, true, null, "CLIENT_LOST");
+            log.info("AI draft generation given back: the client never got it");
+        });
     }
 
     private void run(List<SlotKey> slots, GenerationConstraints constraints, Set<Long> avoid, long seed,
@@ -158,8 +194,15 @@ public class GenerationService {
         Map<Meal, List<Long>> eligible = eligibleQuery.eligibleByMeal(slotsPerMeal.keySet(),
                 constraints.restrictions(), constraints.maxCookTimeMinutes());
         checkEnough(slotsPerMeal, eligible, constraints);
+        attempt.eligible = eligible;
         Map<Meal, List<Candidate>> candidates = candidateService.candidates(
                 RepeatAvoider.apply(eligible, slotsPerMeal, avoid), slotsPerMeal, constraints);
+        if (offline) {
+            // not "called": the daily cap counts provider calls, and offline there are none
+            backup(slots, candidates, constraints, seed, DraftNotice.AUTO_NO_AI, AiOutcome.AUTO_DRAFT, "OFFLINE",
+                    attempt);
+            return;
+        }
         if (!llmAllowed) {
             backup(slots, candidates, constraints, seed, DraftNotice.AI_DAILY_CAP, AiOutcome.QUOTA_CAP, null,
                     attempt);
@@ -189,6 +232,9 @@ public class GenerationService {
             backup(slots, candidates, constraints, seed, DraftNotice.AUTO_NO_AI, AiOutcome.AUTO_DRAFT, "RETRY_FAILED",
                     attempt);
         } catch (AiUnavailableException e) {
+            if (token.isCancelled()) {
+                throw new GenerationCancelledException();
+            }
             boolean timedOut = !clock.instant().isBefore(deadline);
             backup(slots, candidates, constraints, seed, DraftNotice.AUTO_NO_AI,
                     timedOut ? AiOutcome.TIMEOUT : AiOutcome.AUTO_DRAFT, timedOut ? "TIMEOUT" : "LLM_UNAVAILABLE",
@@ -199,6 +245,9 @@ public class GenerationService {
     private ValidationResult ask(LlmRequest request, List<SlotKey> slots, Map<Meal, List<Candidate>> candidates,
                                  GenerationConstraints constraints, Instant deadline, CancellationToken token,
                                  Attempt attempt) {
+        if (token.isCancelled()) {
+            throw new GenerationCancelledException();
+        }
         Duration left = remaining(deadline);
         if (left.isZero()) {
             throw new AiUnavailableException("Generation budget spent");
@@ -258,8 +307,8 @@ public class GenerationService {
         }
     }
 
-    private DraftResponse response(GenerateRequest request, LocalDate weekStart, GenerationConstraints constraints,
-                                   Attempt attempt, UserAllowance allowance) {
+    private DraftResponse response(long userId, GenerateRequest request, LocalDate weekStart,
+                                   GenerationConstraints constraints, Attempt attempt, UserAllowance allowance) {
         Map<Long, RecipeCard> byId = cards.cards(attempt.picks.values());
         ItemSource source = attempt.mode == DraftMode.AI ? ItemSource.AI : ItemSource.AUTO;
         List<DraftItemDto> items = new ArrayList<>();
@@ -273,8 +322,24 @@ public class GenerationService {
             items.add(new DraftItemDto(slot.day(), slot.meal(), recipeId, card.title(), card.coverImageUrl(),
                     card.totalTimeMinutes(), constraints.servings(), source, card.dietType()));
         });
+        Map<SlotKey, Long> shownPicks = new java.util.LinkedHashMap<>(attempt.picks);
+        shownPicks.keySet().removeAll(chooseSlots);
         return new DraftResponse(request.requestId(), weekStart, attempt.mode, attempt.notice, List.copyOf(items),
-                List.copyOf(chooseSlots), attempt.removedPicks, allowance.remaining(), allowance.nextAvailableAt());
+                List.copyOf(chooseSlots), attempt.removedPicks, allowance.remaining(), allowance.nextAvailableAt(),
+                alternatives(userId, weekStart, constraints, shownPicks, List.copyOf(chooseSlots), attempt));
+    }
+
+    /** The swaps of each meal (FR-039); a draft without them is still a draft, so a failure only logs. */
+    private List<SlotAlternatives> alternatives(long userId, LocalDate weekStart, GenerationConstraints constraints,
+                                                Map<SlotKey, Long> picks, List<SlotKey> chooseSlots,
+                                                Attempt attempt) {
+        try {
+            return alternatives.build(userId, picks, chooseSlots, attempt.eligible,
+                    options.plannedItems(userId, weekStart), constraints.preferredCuisineIds());
+        } catch (RuntimeException e) {
+            log.warn("Draft alternatives could not be built: {}", e.toString());
+            return List.of();
+        }
     }
 
     private Duration remaining(Instant deadline) {

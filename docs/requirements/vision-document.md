@@ -4,8 +4,8 @@
 **Project Name:** WikiCook — Intelligent Culinary & Meal Planning Ecosystem  
 **Team:** Group 05  
 **Template:** Adapted from the RUP Vision template for small projects (`rup_vision_sp.docx`)  
-**Document Version:** 2.0 (Second Edition — Project Assignment 3, Part B)  
-**Date:** November 6, 2026  
+**Document Version:** 3.0 (Final Edition — aligned with the final product, Project Assignment 5, `SCRUM-109`)  
+**Date:** December 8, 2026 (Second Edition: November 6, 2026)  
 
 ---
 
@@ -22,6 +22,7 @@
 | **Section 7** | Non-Functional Requirements | **Mai Văn Hiển (MaiHien3507)** | **Nguyễn Thành Dự (ThanhDu14)** | **Lê Quốc Hưng (LqHung06)** | `SCRUM-36` |
 | **Section 8** | Traceability to the Use-Case Model | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Trần Nguyễn Công Chung (itzchugnn)** | **Lê Quốc Hưng (LqHung06)** | `SCRUM-60` |
 | **Second Edition** | Revisions to Sections 1, 3, 5 and 6 (see Revision History `v2.0`) | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Trần Nguyễn Công Chung (itzchugnn)** | **Lê Quốc Hưng (LqHung06)** | `SCRUM-60` |
+| **Final Edition** | Final-product status in Sections 1.2, 3.3, 4.1, 5, 6, 7.7 and 8 (see Revision History `v3.0`) | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Trần Nguyễn Công Chung (itzchugnn)**, pending | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | `SCRUM-109` |
 
 ### Revision History
 
@@ -37,6 +38,7 @@
 | **24/10/2026** | `v1.1` | PA2 submission fixes: corrected group number to Group 05 and updated the document header. | Nguyễn Thành Dự (`ThanhDu14`) |
 | **29/10/2026** | `v2.0-draft` | Second Edition draft (`SCRUM-60`): aligned with the Use-Case Model (`SCRUM-49`) and Use-Case Specifications (`SCRUM-50` – `54`); added Section 8 with bidirectional traceability between user needs, features and the 64 use cases; marked pantry matching as a planned increment (§1.2, §3.4, §3.5.4, §5.2, §6.2); corrected specification names in §5.11 and removed the non-existent `101-admin-analytics`; completed the references and definitions (§1.3, §1.4); added the development and deployment environment (§3.3). | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 | **06/11/2026** | `v2.0` | Second Edition final (`SCRUM-60`): aligned NFR-REL-10 and the `Build v0.5` row of §7.11 with the revised Project Plan (`SCRUM-59`): `db`, `app` and `web` containers healthy with no Redis, and `Build v0.5` on 05/11/2026 (Moodle deadline 00:00, 08/11/2026). No TA feedback on PA2 was received as of 06/11/2026 (`SCRUM-47`), so every change in this edition comes from an internal consistency audit against the Use-Case Model, the Use-Case Specifications and the revised Project Plan; see `Changes.md`, Section B. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
+| **08/12/2026** | `v3.0` | Final Edition (`SCRUM-109`): aligned with the final product on `main` at `d580fbb` (08/12/2026). Added Section 5.12 (release status of each feature) and a *Final release* note under the features and workflows that the product delivers only in part; §1.2 states what the final release contains; §3.3, §4.1 and NFR-COM-06 drop Redis, which the product does not use, and name Google Gemini and the local media volume; §5.11, §8.1 – §8.3 now list the 68 use cases of Use-Case Model `v3.0` (adds `UC-010-05`, `UC-011-06`, `UC-070-07`, `UC-070-08`; closes model issue 7). Features `080` (PR #134) and `090` (PR #143) are recorded as in progress, not delivered. No feature added or removed. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 
 ---
 
@@ -56,6 +58,7 @@ The purpose of this Vision Document is to collect, analyze and define the high-l
 This document covers **WikiCook**, a responsive web application (Single-Page Application, usable from a 360 px mobile screen up to a desktop monitor) that helps home cooks decide what to cook, plan their week, shop for groceries, cook step by step and share recipes with a community. The product is developed by Group 05 over five Scrum Sprints (PA1–PA5) of the Fall 2026–2027 semester.
 
 - **In scope:** the ten core features described in Section 5 — user authentication and dietary profile, smart recipe discovery, AI weekly meal planner, smart shopping list, hands-free cooking mode, community recipe contribution, Cooksnaps and reviews, custom collections, nutrition and allergen analysis, and admin content moderation. Pantry matching (Section 5.2) is part of the product vision but is scheduled as a later increment; it is not part of the current release of specification `020`.
+- **Final release *(v3.0)*:** the product on `main` at the end of Sprint 05 delivers features 5.1, 5.3 and 5.10 completely, and 5.2, 5.4, 5.5, 5.6 and 5.7 in part; features 5.8 (custom collections) and 5.9 (nutrition and allergens) are in open pull requests and are not part of the delivered product. Section 5.12 lists what each feature delivers and what is left.
 - **Out of scope:** native iOS/Android store applications, online grocery ordering and payment, smart-kitchen (IoT) device integration, AI-generated recipes (the AI only plans with recipes that already exist in WikiCook), and medical or clinical dietary advice.
 
 ### 1.3. Definitions, Acronyms and Abbreviations
@@ -163,7 +166,7 @@ Stakeholders are people or organisations who influence or are affected by the pr
 - **Authoring and moderation:** recipe creators and moderators mostly work on a desktop or laptop where long forms, photo uploads and review queues are comfortable, but authoring must remain usable on mobile.
 - **Platforms:** modern browsers — Chrome/Edge 100+, Firefox 100+, Safari 15+ on Windows, macOS, Linux, Android and iOS — from 360 px wide screens up to 4K desktops. An internet connection is required for search, synchronisation and AI features.
 - **Other applications:** users share shopping lists through messaging apps such as Zalo or Messenger, and recipe creators link cooking videos from YouTube or TikTok.
-- **Development and deployment environment:** the team develops and demonstrates WikiCook on its own laptops (Windows, macOS, Linux) with no hosting budget. The whole stack runs locally from one Docker Compose file at the repository root: PostgreSQL 16 with `pgvector` (with Flyway migrations) is available from Sprint 3, the Spring Boot 3 / Java 21 backend and the React 18 + Vite frontend are added to the same Compose stack in Sprint 3 (`SCRUM-48`, `SCRUM-66`), and Redis 7 follows as described in the Software Architecture Document. Secrets such as database passwords and the LLM API key live in a git-ignored `.env` file; only `.env.example` is committed. The demo runs on a primary and a backup laptop with the Mock LLM available when the external AI service is unreachable (see Section 7.2 and the Project Plan).
+- **Development and deployment environment:** the team develops and demonstrates WikiCook on its own laptops (Windows, macOS, Linux) with no hosting budget. The whole stack runs locally from one Docker Compose file at the repository root: PostgreSQL 16 with `pgvector` (with Flyway migrations) is available from Sprint 3, the Spring Boot 3 / Java 21 backend and the React 18 + Vite frontend are added to the same Compose stack in Sprint 3 (`SCRUM-48`, `SCRUM-66`), and Redis 7 follows as described in the Software Architecture Document. *(v3.0: the final product runs without Redis; the Compose stack is `db` (PostgreSQL 16 + `pgvector`), `app`, `web`, a `media` volume for uploaded photos and Mailpit for e-mail in development.)* Secrets such as database passwords and the LLM API key live in a git-ignored `.env` file; only `.env.example` is committed. The demo runs on a primary and a backup laptop with the Mock LLM available when the external AI service is unreachable (see Section 7.2 and the Project Plan).
 
 ### 3.4. Summary of Key Stakeholder or User Needs
 
@@ -225,7 +228,7 @@ Users also rely on general recipe blogs and YouTube videos (rich content but ad-
 
 ### 4.1. Product Perspective
 
-WikiCook is a new, self-contained product; it is not a component of a larger system. It is built as a layered client–server web application: a React single-page application in the browser, a stateless Spring Boot REST API, a PostgreSQL 16 database with the `pgvector` extension for recipe embeddings, and Redis for caching and rate limiting (see the Software Architecture Document). The diagram below shows WikiCook's users and the external systems it interacts with.
+WikiCook is a new, self-contained product; it is not a component of a larger system. It is built as a layered client–server web application: a React single-page application in the browser, a stateless Spring Boot REST API, a PostgreSQL 16 database with the `pgvector` extension for recipe embeddings, and a local media volume for uploaded photos (see the Software Architecture Document). *(v3.0: the final product does not use Redis; rate limits are kept by the backend and the database.)* The diagram below shows WikiCook's users and the external systems it interacts with.
 
 ```mermaid
 flowchart LR
@@ -237,20 +240,20 @@ flowchart LR
         SPA["Web Client<br/>React SPA, 360 px to 4K"]
         API["REST API<br/>Spring Boot 3.x"]
         DB[("PostgreSQL 16<br/>+ pgvector")]
-        Cache[("Redis<br/>cache and rate limits")]
+        Media[("Media volume<br/>uploaded photos")]
         SPA <--> API
         API <--> DB
-        API <--> Cache
+        API <--> Media
     end
 
     Cook --> SPA
     Creator --> SPA
     Admin --> SPA
 
-    API -- "meal planning, nutrition estimates" --> LLM["LLM API"]
-    API -- "recipe and query embeddings" --> EMB["Embedding API"]
+    API -- "meal planning, nutrition estimates" --> LLM["LLM API<br/>(Google Gemini)"]
+    API -- "recipe and query embeddings" --> EMB["Embedding API<br/>(Gemini embedding)"]
     API -- "sign-in with Google" --> OAUTH["Google OAuth 2.0"]
-    API -- "verification and reset emails" --> MAIL["Email Delivery Service"]
+    API -- "verification, reset and re-authentication emails" --> MAIL["Email Delivery Service"]
     SPA -- "embedded cooking videos" --> VIDEO["YouTube / TikTok"]
     SPA -- "wake lock, speech recognition" --> BROWSER["Browser Platform APIs"]
 ```
@@ -264,10 +267,10 @@ flowchart LR
 | **ASM-03** | Assumption | Moderators keep the ingredient–allergen links accurate; these links, not LLM output, are the source of truth for allergen filtering. | Allergen filtering and badges become unreliable, which is a safety risk for dietary-restricted users. |
 | **ASM-04** | Assumption | Free-tier LLM and embedding quotas are sufficient when the AI planner is limited to 5 generations per user per hour and results are cached. | AI features must be throttled further or temporarily disabled, falling back to the manual planner. |
 | **ASM-05** | Assumption | Screen Wake Lock and speech recognition are available in the main target browsers but may be missing on some devices. | Cooking Mode falls back to touch and keyboard navigation and shows a hint to keep the screen on. |
-| **DEP-01** | Dependency | LLM API (e.g., Gemini or OpenAI) for meal-plan arrangement and nutrition estimation. | Without it, AI planning and nutrition estimates are unavailable; all non-AI features keep working. |
+| **DEP-01** | Dependency | LLM API (Google Gemini in the final product) for meal-plan arrangement and nutrition estimation. | Without it, AI planning and nutrition estimates are unavailable; all non-AI features keep working. |
 | **DEP-02** | Dependency | Embedding API and PostgreSQL `pgvector` for RAG retrieval of candidate recipes. | Without it, the AI planner cannot retrieve candidates and is disabled. |
 | **DEP-03** | Dependency | Google OAuth 2.0 for "Sign in with Google". | Users sign in with email and password only. |
-| **DEP-04** | Dependency | An email delivery service for verification and password-reset emails. | New accounts cannot be verified and therefore cannot publish recipes (spec 010 FR-006). |
+| **DEP-04** | Dependency | An email delivery service for verification, password-reset and account e-mails, including the one-time re-authentication link of Google-only accounts. | New accounts cannot be verified and therefore cannot publish recipes (spec 010 FR-006). |
 | **DEP-05** | Dependency | Feature order: roles and dietary profile (specs 010/011) precede all personalised features; structured ingredients from the recipe wizard (spec 060) precede the shopping list, nutrition analysis and AI planner. | Downstream features cannot be built or tested on real data. |
 | **DEP-06** | Dependency | Project constraints from the Project Plan: zero budget, five team members and a 14-week semester. | Scope must be re-prioritised; lower-priority features move to a later release. |
 
@@ -282,56 +285,93 @@ This section describes the ten core features of WikiCook at the level of capabil
 
 WikiCook lets visitors register with an email and password or sign in with Google, verifies their email address, and assigns every account exactly one role — Member, Contributor, Moderator or Administrator — that determines what it may do on the platform. After signing in, each user can record a dietary profile listing allergens, excluded ingredients, diet type, preferred cuisines, maximum cooking time and household size. This profile is not a passive settings page: search hides recipes that conflict with it, the meal planner treats it as a hard constraint, and the household size becomes the default number of servings throughout the product. The feature is needed because the PA1 survey found that neither MyFridgeFood nor Ăn Gì Ngon stores any dietary or allergen information, so users must re-check every recipe by hand and remain exposed to accidental allergens. Every signed-in user benefits, but dietary-restricted cooks and families cooking for several people gain the most in safety and saved time.
 
+*Final release (v3.0):* delivered completely (specs `010`, `011`): registration with e-mail verification, sign-in with e-mail or Google, password reset, sign-out, roles, public and dietary profiles, password change and set, account deletion and closure. A Google-only account confirms sensitive actions with a one-time e-mail link. Diet types are None, Vegetarian, Vegan and Pescatarian.
+
 ### 5.2. Smart Recipe Discovery & Filters
 
 Smart Recipe Discovery combines full-text keyword search, which ignores Vietnamese diacritics and letter case so that "pho bo" finds "Phở bò", with combinable filters for total time, cuisine, difficulty, cooking method, category and calories per serving. One-tap presets such as "Under 30 minutes" or "Vegetarian" sit on the homepage, and every query, filter and page number is kept in the URL so that results can be shared, reloaded or revisited with the Back button. A pantry-matching mode will extend the same engine in a later increment: the user selects the ingredients already in the fridge, and WikiCook ranks recipes by how many of their ingredients are covered and shows what is still missing. It is kept in the Use-Case Model as `UC-020-05` but is not part of the current release of specification `020`. The feature answers the daily question "What can I cook today?", which the PA1 proposal estimates costs 15 to 30 minutes, and replaces MyFridgeFood's cluttered checkbox wall with a fast, modern interface. Guests and busy home cooks use it as their entry point to the product, while dietary-restricted members also have conflicting recipes hidden automatically.
+
+*Final release (v3.0):* keyword search, filters, hiding of conflicting recipes, sorting, paging, shareable URLs and the homepage presets and featured recipes are delivered (`UC-020-01` – `04`). The calories filter is not offered while `090` provides no estimates, the full Recipe Detail page is in the open PR #119 (on `main`, `/recipes/:id` shows the reviews only), and pantry matching is not built.
 
 ### 5.3. AI Weekly Meal Planner
 
 The AI Weekly Meal Planner fills the empty slots of a 7-day by 3-meal calendar with WikiCook recipes arranged by a large language model. It first retrieves candidate recipes from a vector index of published recipes (Retrieval-Augmented Generation), then asks the model to arrange them while treating allergens, excluded ingredients, diet type and maximum cooking time as hard rules and variety and ingredient reuse as soft goals. Every AI pick is validated against the database before the user sees the draft, so the model can never invent a dish or slip an allergen into the plan, and the user can swap, move or remove any dish before confirming. The feature exists because deciding up to 21 meals a week is the most tiring part of home cooking, and Ăn Gì Ngon's AI menu generator suggests dishes without enforcing dietary rules or connecting them to a structured shopping list. Busy home cooks and working parents are the primary beneficiaries, and the manual planner remains fully usable whenever the AI service is unavailable.
 
+*Final release (v3.0):* delivered (specs `030`, `031`): manual planner, AI draft with validation of every pick, backup draft without AI, cancel, single-slot suggestions and embedding sync. Only allergens and excluded ingredients are always hard rules; diet type and maximum cooking time are preferences that the user may confirm as hard rules for one generation (spec `011` clarification). Dishes are moved with a "Move to" menu. Sending a week to the shopping list stops at the hand-off: the import page is in PR #119.
+
 ### 5.4. Smart Shopping List
 
-The Smart Shopping List turns a confirmed meal plan, a single recipe or ad-hoc items into one consolidated grocery checklist. It scales every quantity to the chosen number of servings, merges duplicate ingredients across dishes, converts compatible units such as grams and kilograms, and groups items by supermarket aisle such as Produce, Meat & Seafood, Dairy & Eggs, and Pantry & Spices. In the store the list can be used with one hand and keeps working offline, so checked items are not lost in a basement supermarket with no signal, and it can be copied into a messaging app in one tap. This removes the manual copying, mental arithmetic and forgotten ingredients identified in the PA1 survey, where MyFridgeFood offers no list at all and Ăn Gì Ngon's list is not grouped by aisle. Home cooks doing the weekly grocery run benefit directly, as do the family members to whom they delegate the shopping.
+The Smart Shopping List turns a confirmed meal plan, a single recipe or ad-hoc items into one consolidated grocery checklist. It scales every quantity to the chosen number of servings, merges duplicate ingredients across dishes, converts compatible units such as grams and kilograms, and lays the list out dish by dish, with ingredients shared by several dishes listed once at the top, so the cook sees at a glance what each planned dish still lacks; every item also keeps its supermarket aisle (Produce, Meat & Seafood, Dairy & Eggs, Pantry & Spices). In the store the list can be used with one hand and keeps working offline, so checked items are not lost in a basement supermarket with no signal, and it can be copied into a messaging app in one tap. This removes the manual copying, mental arithmetic and forgotten ingredients identified in the PA1 survey, where MyFridgeFood offers no list at all and Ăn Gì Ngon's list is not grouped by aisle. Home cooks doing the weekly grocery run benefit directly, as do the family members to whom they delegate the shopping.
+
+*Final release (v3.0):* delivered in part (spec `040`): the active list with custom items, renaming, archive, history and restore, and ticking items. Import of one recipe with scaling, merging, unit conversion and provenance exists in the API but no page opens it yet; import from a meal plan is in PR #119. Aisle grouping, offline use and copy or print are not built.
 
 ### 5.5. Hands-free Cooking Mode & Timers
 
 Hands-free Cooking Mode presents a recipe as a full-screen, high-contrast sequence of large step cards that can be read from across the kitchen counter. The cook moves between steps with oversized touch targets, the keyboard or optional Vietnamese voice commands, and the screen is kept awake for the whole session. Steps that mention a duration offer a one-tap timer, and several countdown timers can run in parallel with audible and visual alarms — for example, simmering a broth for 15 minutes while sautéing garlic for 2 minutes. The feature is needed because both surveyed competitors show recipes only as static pages that must be scrolled with wet or greasy hands, which leads to smudged devices, lost places in the recipe and burned food. Every cook at the stove benefits, especially beginners following an unfamiliar recipe and busy parents preparing several dishes at once.
 
+*Final release (v3.0):* delivered as a frontend feature (spec `050`), open to Guests: step cards, concurrent timers, voice commands where the browser supports them, wake lock and session recovery. Recipes are read from a bundled seed of the catalogue instead of the recipe API, and the mode is opened from a meal-plan slot until the Recipe Detail page (PR #119) is merged.
+
 ### 5.6. Community Recipe Contribution
 
 Community Recipe Contribution gives signed-in members with a verified email a six-step wizard to publish their own recipes: general information, structured ingredients with quantities and units, equipment, steps with optional photos and timers, an optional YouTube or TikTok link, and a final preview. Drafts are saved automatically so no input is lost, and each submission follows a clear lifecycle — Draft, Pending, Published, Rejected or Revision Requested, and Archived — that the author can track on a "My Recipes" page. Because every ingredient is stored as structured data rather than free text, contributed recipes can be scaled, merged into shopping lists, analysed for nutrition and used by the AI planner. The feature grows the catalogue through the community, the model MyFridgeFood proved effective, while avoiding Ăn Gì Ngon's one-way editorial approach that gives home chefs no voice. Recipe creators are the direct users, and every other user benefits from a larger and more diverse catalogue.
+
+*Final release (v3.0):* delivered in part (spec `060`): the six-step wizard, automatic drafts with recovery on the device, submission (only with a verified e-mail; the recipe stays Pending until a moderator decides), withdrawal, resubmission after a revision request, ingredient proposals and the "My Recipes" page. Step photos, editing a published recipe, archiving, restoring, deleting and copying a rejected recipe are not built.
 
 ### 5.7. Social Cooksnaps & Reviews
 
 Social Cooksnaps & Reviews let members rate a recipe from one to five stars, write a comment, share practical modifications such as an ingredient substitution, and upload a photo of the dish they actually cooked, called a Cooksnap. Ratings feed the recipe's average score, and a recipe needs at least three ratings before it can lead the "Top rated" ranking, so a single enthusiastic review cannot push it to the top. Cooksnaps give prospective cooks visual proof of how a recipe turns out in a real home kitchen rather than in a styled photograph. The PA1 survey showed that MyFridgeFood offers only stars and text comments and Ăn Gì Ngon has no community feedback at all, leaving users with no way to judge a recipe's reliability before cooking it. Home cooks gain trust and practical tips, while recipe creators receive the recognition and feedback that motivate them to keep publishing.
 
+*Final release (v3.0):* delivered (spec `070`): ratings, reviews with substitution tips, up to three Cooksnaps, editing and deleting, sorting and filtering, "helpful" votes, reports with automatic hiding after 10 reports, and the rating summary. The review prompt at the end of Cooking Mode is not built.
+
 ### 5.8. Custom Recipe Collections
 
 Custom Recipe Collections let members save any published recipe with one tap and organise their saved recipes into named personal cookbooks such as "Quick 15-Minute Dinners" or "Tet Holiday Specials". A recipe can belong to several collections, and collections can be renamed, reordered or deleted without affecting the recipes themselves. Saved recipes stay connected to the rest of the product: a dish can be added to the meal plan or opened in Cooking Mode directly from a collection, and saved recipes act as preference signals for the AI planner. Both surveyed apps offer only a single flat bookmark list, which becomes unusable once a user has saved dozens of dishes. Regular home cooks who return to a familiar repertoire benefit most, as do dietary-restricted users who keep a vetted list of recipes they know are safe.
+
+*Final release (v3.0):* **in progress** — the feature is in the open PR #134 and is not part of the delivered product.
 
 ### 5.9. Nutrition & Allergen Analyzer
 
 The Nutrition & Allergen Analyzer estimates calories, protein, carbohydrates and fat per serving for every published recipe by sending its structured ingredient list to a large language model, and displays the result with a clear disclaimer that the figures are AI-generated estimates for reference only. It also shows allergen warning badges, but these badges are derived from the moderator-curated links between catalogue ingredients and allergens rather than from the model, so safety-critical information remains verifiable. The calorie estimates power the calorie filter in search and give users a basis for balancing their weekly plan. Neither MyFridgeFood nor Ăn Gì Ngon provides any nutritional or allergen information, which forces health-conscious users to calculate macros manually or rely on unverified sources. Fitness enthusiasts, people managing diet-related conditions and parents cooking for children with allergies are the main beneficiaries.
 
+*Final release (v3.0):* **in progress** — estimation, validation, the nutrition block and allergen badges (US1 – US4) are in the open PR #143 and are not part of the delivered product; the administrator review of estimates is not built.
+
 ### 5.10. Admin Content Moderation
 
 Admin Content Moderation provides a back-office dashboard where moderators review every submitted recipe and approve it, reject it with a reason, or request revisions with notes before it reaches the public catalogue. Administrators also manage the shared taxonomies — categories, cuisines, tags, ingredients and their allergen links — handle reports about abusive reviews or Cooksnaps, and suspend or ban accounts that break community guidelines. A summary panel shows pending submissions, active users and popular recipes so that the team can see where attention is needed. The feature is necessary because open contribution without moderation, as observed on MyFridgeFood, lets spam, plagiarism and unsafe content reach users, and because the allergen data that protects users must be curated by people. Moderators and administrators use it directly, and every end user benefits from a clean, trustworthy catalogue.
+
+*Final release (v3.0):* delivered (spec `100`): moderation queue with bulk actions and revisions, a separate queue for proposed ingredients (approve, merge, reject), reports about reviews and Cooksnaps (the API also takes reports about recipes and users), suspensions, bans and roles, taxonomies, featured recipes, dashboard and audit log. The nutrition page of the back office waits for `090`.
 
 ### 5.11. Feature Traceability
 
 | # | Feature | User Needs (3.4) | PA1 Module | Specification(s) | Use Cases (Section 8) |
 | :---: | :--- | :--- | :---: | :--- | :--- |
-| 5.1 | User Authentication & Dietary Profile | N4 | 3.1 | `010-user-authentication-roles`, `011-user-profile-dietary` | `UC-010-01` – `04`, `UC-011-01` – `05` |
+| 5.1 | User Authentication & Dietary Profile | N4 | 3.1 | `010-user-authentication-roles`, `011-user-profile-dietary` | `UC-010-01` – `05`, `UC-011-01` – `06` |
 | 5.2 | Smart Recipe Discovery & Filters | N1, N4 | 3.2 | `020-recipe-search-filter` (pantry matching in a later increment) | `UC-020-01` – `06` |
 | 5.3 | AI Weekly Meal Planner | N2, N4 | 3.3, Section 4 | `030-meal-planner`, `031-ai-weekly-meal-planner` | `UC-030-01` – `05`, `UC-031-01` – `06` |
 | 5.4 | Smart Shopping List | N2 | 3.4 | `040-shopping-list` | `UC-040-01` – `05` |
 | 5.5 | Hands-free Cooking Mode & Timers | N3 | 3.5 | `050-cooking-mode` | `UC-050-01` – `05` |
 | 5.6 | Community Recipe Contribution | N5 | 3.6 | `060-recipe-editor` | `UC-060-01` – `07` |
-| 5.7 | Social Cooksnaps & Reviews | N5, N6 | 3.7 | `070-review-cooksnap` | `UC-070-01` – `06` |
+| 5.7 | Social Cooksnaps & Reviews | N5, N6 | 3.7 | `070-review-cooksnap` | `UC-070-01` – `08` |
 | 5.8 | Custom Recipe Collections | N7 | 3.8 | `080-bookmark-collection` | `UC-080-01` – `04` |
 | 5.9 | Nutrition & Allergen Analyzer | N4 | 3.9 | `090-nutrition-analysis` | `UC-090-01` – `05` |
 | 5.10 | Admin Content Moderation | N8 | 3.10 | `100-admin-moderation` (analytics and the audit trail are its User Story 6) | `UC-100-01` – `06` |
+
+### 5.12. Final Release Status *(v3.0)*
+
+Status of each feature in the final product on `main` (`d580fbb`, 08/12/2026). "Delivered" means the use cases run end to end; the status of each use case is in the Use-Case Model `v3.0`, Section 5, and the Use-Case Specifications `v3.0`, Section 0.
+
+| # | Feature | Release status | Use cases on `main` | Not delivered |
+| :---: | :--- | :--- | :---: | :--- |
+| 5.1 | User Authentication & Dietary Profile | Delivered | 11 of 11 | — |
+| 5.2 | Smart Recipe Discovery & Filters | Delivered in part | 4 of 6 (+1 partial) | Full Recipe Detail page (PR #119); pantry matching |
+| 5.3 | AI Weekly Meal Planner | Delivered | 9 of 11 (+2 partial) | "Add to plan" from the detail page and the shopping-list import page wait for PR #119 |
+| 5.4 | Smart Shopping List | Delivered in part | 1 of 5 (+2 partial) | Page entry for recipe import, meal-plan import (PR #119); aisle grouping; offline sync; copy and print |
+| 5.5 | Hands-free Cooking Mode & Timers | Delivered (frontend) | 4 of 5 (+1 partial) | Reading recipes from the recipe API; start from the detail page (PR #119) |
+| 5.6 | Community Recipe Contribution | Delivered in part | 3 of 7 (+2 partial) | Step photos; edit published recipe; archive, restore, delete; copy rejected recipe |
+| 5.7 | Social Cooksnaps & Reviews | Delivered | 7 of 8 | Post-cooking review prompt |
+| 5.8 | Custom Recipe Collections | In progress (PR #134) | 0 of 4 | Whole feature |
+| 5.9 | Nutrition & Allergen Analyzer | In progress (PR #143) | 0 of 5 | Whole feature; administrator review of estimates not built |
+| 5.10 | Admin Content Moderation | Delivered | 6 of 6 | Nutrition back-office page (waits for 5.9) |
 
 ---
 
@@ -395,6 +435,8 @@ flowchart TD
 | 10 | Member | Swaps, moves or removes dishes with the normal planner tools, regenerates, or confirms the draft. | 5.3 | `UC-031-02` |
 | 11–13 | System | The confirmed plan is saved and its ingredients are scaled, merged and grouped by supermarket aisle into the Smart Shopping List. | 5.4 | `UC-030-05`, `UC-040-02`, `UC-040-03` |
 
+*Final release (v3.0):* steps 1–11 run on the final product. Steps 12–13 do not: the planner hands the week over (`UC-030-05`, partial), but the meal-plan import into the shopping list is in PR #119 and aisle grouping is not built (Section 5.12).
+
 ### 6.2. Workflow 2 — Pantry Search & Hands-free Cooking
 
 ```mermaid
@@ -446,6 +488,8 @@ flowchart TD
 | 11–13 | Cook, System | The cook optionally posts a Cooksnap with a rating and tip (sign-in required); it appears on the recipe, and other users can report it to moderators. | 5.7, 5.10 | `UC-070-06`, `UC-070-01`, `UC-070-02`, `UC-070-05`, `UC-100-02` |
 
 *Note (Second Edition):* steps 1–3 describe pantry matching, which is a planned increment (Section 5.2). Until it is specified, the same journey starts with a keyword search and filters (`UC-020-01`, `UC-020-02`), and the rest of the workflow is unchanged.
+
+*Final release (v3.0):* on the final product, step 4 shows only the reviews of the recipe (full detail page in PR #119, nutrition and allergen badges in PR #143), Cooking Mode (steps 5–10) is opened from a meal-plan slot, and step 11 has no prompt at the end of cooking (`UC-070-06` not built); the cook posts a review with Cooksnaps from the recipe's review page instead (`UC-070-01`, `UC-070-02`).
 
 ---
 
@@ -555,7 +599,7 @@ WikiCook runs on free-tier and local infrastructure (Plan CON-03) and depends on
 | **NFR-COM-03** | The layout adapts to the screen. | Every screen usable with 0 horizontal page scroll and 0 overlapping controls from 360 px to 3840 px width. | Playwright screenshots at 360, 768, 1280 and 3840 px. | Constitution V; Proposal 2.2; Vision 3.3 |
 | **NFR-COM-04** | Missing browser features degrade gracefully. | 0 crashes when Screen Wake Lock, vibration or speech recognition is unavailable; 100% of these cases show the fallback notice or visual alternative. | Tests with each API stubbed as absent. | Spec 050 FR-004, NFR-005 |
 | **NFR-COM-05** | Offline features have enough local storage. | Offline shopping list needs ≥ 1.0 MB of IndexedDB; cooking-mode sessions need ≥ 50 KB of local storage; 0 data loss at these quotas. | Tests with the browser storage quota limited to these values. | Spec 040 Assumptions; Spec 050 Assumptions |
-| **NFR-COM-06** | The platform runs locally in containers. | PostgreSQL 16, Redis 7, backend and frontend start from one Docker Compose file on Windows, macOS and Linux. | Run of the Compose file on each operating system. | Constitution (technical constraints); Plan 4.4.6 |
+| **NFR-COM-06** | The platform runs locally in containers. | PostgreSQL 16, backend and frontend start from one Docker Compose file on Windows, macOS and Linux. *(v3.0: Redis 7 removed; the product does not use it.)* | Run of the Compose file on each operating system. | Constitution (technical constraints); Plan 4.4.6 |
 
 ### 7.8. Maintainability
 
@@ -632,34 +676,35 @@ This section links the user needs (Section 3.4) and features (Section 5) of this
 | **N3.** Follow a recipe with busy, messy hands | 5.5 | `UC-050-01` – `UC-050-05` |
 | **N4.** Stay safe from allergens and within a diet | 5.1, 5.2, 5.3, 5.9 | `UC-011-01` Set Up Dietary Profile, `UC-011-05` Apply Dietary Hard Rules, `UC-020-03` Hide Recipes Conflicting with Dietary Profile, `UC-031-01` Generate AI Weekly Meal Plan, `UC-031-03` Validate AI Recipe Picks, `UC-090-01` – `UC-090-05` (nutrition and allergens) |
 | **N5.** Share own recipes and receive feedback | 5.6, 5.7 | `UC-060-01` – `UC-060-07` (recipe contribution), `UC-070-01` Rate & Review Recipe, `UC-070-02` Upload Cooksnap Photos, `UC-070-04` Browse, Sort & Filter Reviews |
-| **N6.** Trust a recipe before cooking it | 5.7 | `UC-070-01` – `UC-070-06` |
+| **N6.** Trust a recipe before cooking it | 5.7 | `UC-070-01` – `UC-070-08` |
 | **N7.** Find favourite recipes again | 5.8 | `UC-080-01` – `UC-080-04` |
 | **N8.** Keep the catalogue clean and safe *(admin)* | 5.10 | `UC-100-01` – `UC-100-06`; supported by `UC-070-05` Report Review or Cooksnap and `UC-090-05` Review, Recalculate & Hide Estimates |
 
-**Account enablers.** `UC-010-01` – `UC-010-04` (register, sign in, reset password, sign in with Google) and `UC-011-02` – `UC-011-04` (public profile, password, account deletion) do not answer a single need on their own; they give every Member-level use case its actor and protect the personal data behind N2, N4, N5 and N7 (Section 7.10).
+**Account enablers.** `UC-010-01` – `UC-010-05` (register, sign in, reset password, sign in with Google, sign out) and `UC-011-02` – `UC-011-04`, `UC-011-06` (public profile, password, account deletion, viewing a public profile) do not answer a single need on their own; they give every Member-level use case its actor and protect the personal data behind N2, N4, N5 and N7 (Section 7.10).
 
 ### 8.2. Feature Coverage
 
 | Feature | Use Cases | Count | Primary Actors | Specification · UC Spec Owner (Jira) |
 | :--- | :--- | :---: | :--- | :--- |
-| 5.1 User Authentication & Dietary Profile | `UC-010-01` – `04`, `UC-011-01` – `05` | 9 | Guest, Member | `010`, `011` · Mai Văn Hiển (`SCRUM-50`) |
+| 5.1 User Authentication & Dietary Profile | `UC-010-01` – `05`, `UC-011-01` – `06` | 11 | Guest, Member | `010`, `011` · Mai Văn Hiển (`SCRUM-50`); `UC-010-05`, `UC-011-06` Nguyễn Đức Duy (`SCRUM-71`) |
 | 5.2 Smart Recipe Discovery & Filters | `UC-020-01` – `06` | 6 | Guest, Member | `020` · Nguyễn Đức Duy (`SCRUM-51`) |
 | 5.3 AI Weekly Meal Planner | `UC-030-01` – `05`, `UC-031-01` – `06` | 11 | Member | `030`, `031` · Nguyễn Thành Dự (`SCRUM-52`) |
 | 5.4 Smart Shopping List | `UC-040-01` – `05` | 5 | Member | `040` · Lê Quốc Hưng (`SCRUM-53`) |
 | 5.5 Hands-free Cooking Mode & Timers | `UC-050-01` – `05` | 5 | Guest | `050` · Lê Quốc Hưng (`SCRUM-53`) |
 | 5.6 Community Recipe Contribution | `UC-060-01` – `07` | 7 | Member | `060` · Nguyễn Đức Duy (`SCRUM-51`) |
-| 5.7 Social Cooksnaps & Reviews | `UC-070-01` – `06` | 6 | Guest, Member | `070` · Trần Nguyễn Công Chung (`SCRUM-54`) |
+| 5.7 Social Cooksnaps & Reviews | `UC-070-01` – `08` | 8 | Guest, Member | `070` · Trần Nguyễn Công Chung (`SCRUM-54`); `UC-070-07`, `UC-070-08` Nguyễn Đức Duy (`SCRUM-71`) |
 | 5.8 Custom Recipe Collections | `UC-080-01` – `04` | 4 | Member | `080` · Mai Văn Hiển (`SCRUM-50`) |
 | 5.9 Nutrition & Allergen Analyzer | `UC-090-01` – `05` | 5 | Guest, Administrator | `090` · Nguyễn Thành Dự (`SCRUM-52`) |
 | 5.10 Admin Content Moderation | `UC-100-01` – `06` | 6 | Moderator, Administrator | `100` · Trần Nguyễn Công Chung (`SCRUM-54`) |
-| **Total** | | **64** | | |
+| **Total** | | **68** | | |
 
 ### 8.3. Backward Trace and Consistency Check
 
-- **Every use case traces back.** All 64 use cases of the Use-Case Model catalogue belong to exactly one feature of Section 5 (table 8.2), and each feature serves at least one need (table 5.11). No use case exists without a feature, and no feature exists without a use case.
+- **Every use case traces back.** All 68 use cases of the Use-Case Model catalogue belong to exactly one feature of Section 5 (table 8.2), and each feature serves at least one need (table 5.11). No use case exists without a feature, and no feature exists without a use case.
 - **Every need is realized.** Needs N1–N8 each have at least one realizing use case (table 8.1).
 - **Planned increments.** One use case, `UC-020-05` (pantry matching), is described in this document but not yet specified; it is written at the Brief level and shown as a planned increment in Sections 1.2, 3.4, 3.5.4, 5.2 and 6.2.
 - **Workflows.** Every step of the two workflows in Section 6 names the use cases it exercises.
+- **Final release (v3.0).** The four use cases added in Use-Case Model `v2.0` (`UC-010-05`, `UC-011-06`, `UC-070-07`, `UC-070-08`) are now traced in tables 5.11, 8.1 and 8.2. The trace is kept for all 68 use cases, including the 15 that the final product does not deliver yet (8 in open pull requests, 7 not built); their status is in Section 5.12 and in Use-Case Model `v3.0`, Section 5, so that a need is never shown as met by a use case that is not on `main`.
 - **Corrections made in the Second Edition.** The non-existent specification `101-admin-analytics` was removed from Section 5.11 because analytics and the audit trail are User Story 6 of `100-admin-moderation` (`UC-100-06`); the short specification names in Section 5.11 were replaced with the folder names under `specs/`.
 
 ### 8.4. Change Control

@@ -84,6 +84,13 @@ public interface MealPlanWriteFacade {
     Set<Long> plannedRecipeIds(long userId, LocalDate weekStart);
 
     /**
+     * Mọi món có công thức của tuần kèm ngày và bữa, theo ngày, bữa, thứ tự trong bữa; công thức xếp
+     * hai lần thì có hai dòng (031 FR-034, FR-035: món cùng ngày / ngày liền kề, ngày dùng chung
+     * nguyên liệu). Thêm 2026-11-10.
+     */
+    List<PlannedItem> plannedItems(long userId, LocalDate weekStart);
+
+    /**
      * Lưu nhiều món một lần trong một transaction (031 FR-018, FR-019). Các món cùng (day, meal)
      * giữ thứ tự trong danh sách làm thứ tự trong bữa; mỗi bữa tối đa 4 món (món thứ 5 trở đi bị
      * bỏ). Bỏ qua cả nhóm món của một bữa nếu bữa đó đã có món (đếm vào skippedOccupied), và món có
@@ -92,6 +99,7 @@ public interface MealPlanWriteFacade {
     BatchSaveResult saveDraft(long userId, LocalDate weekStart, List<DraftItem> items);
 }
 public record SlotKey(DayOfWeek day, Meal meal) {}
+public record PlannedItem(DayOfWeek day, Meal meal, long recipeId) {}
 public record DraftItem(DayOfWeek day, Meal meal, long recipeId, Integer servings, ItemSource source) {}
 public record BatchSaveResult(int saved, int skippedOccupied, int skippedUnavailable) {}
 ```
@@ -104,6 +112,6 @@ mọi thao tác của 030 áp dụng y hệt (FR-030).
 | Điểm | Hướng | Mô tả |
 |---|---|---|
 | Nút "Tạo bằng AI" (FR-022) | 030 → 031 | Registry `aiPlannerEntry`: 031 đăng ký `AiGenerateButton({ weekStart })`. Nút tự gọi `GET …/options` để bật, tắt kèm gợi ý, hoặc ẩn, rồi mở dialog ràng buộc của 031. 030 đặt nút vào `EmptyWeekState` khi tuần rỗng, và vào `WeekHeader` khi tuần đã có món (031 FR-001); khi 031 chưa có thì nút ẩn (FR-031). |
-| "Gợi ý cho bạn" (FR-007c) | 030 ← 031 | `RecipePicker` nhận prop `suggestionsSlot` (render prop) để 031 chèn danh sách gợi ý; không có thì không hiện. |
+| "Gợi ý cho bạn" (FR-007c) | 030 ← 031 | `RecipePicker` nhận prop `suggestionsSlot` (render prop `({ pick, busy })`) để 031 chèn danh sách gợi ý; chỉ render khi ô tìm kiếm trống (031 FR-037); `pick(recipe, 'AI')` đi qua `onPick(recipe, source)` như kết quả của picker. Trang lấy slot qua `aiPlannerSuggestionsSlot(...)`, 031 đăng ký bằng `registerAiPlannerSuggestions`; không có thì không hiện. |
 | Draft của 031 | 030 ← 031 | `WeekGrid` nhận `draftItems` và `onDraftChange` để hiển thị/sửa bản nháp trên cùng lịch (031 FR-017). |
 | Nút "Thêm vào meal plan" (FR-008) | 060 → 030 | Trang chi tiết công thức nhúng `<AddToPlanButton recipeId>` của 030. |

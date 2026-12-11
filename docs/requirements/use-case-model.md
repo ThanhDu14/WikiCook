@@ -4,9 +4,9 @@
 **Project Name:** WikiCook — Intelligent Culinary & Meal Planning Ecosystem  
 **Team:** Group 05  
 **Document Title:** Use-Case Model (Mermaid) covering the 10 product features of Vision Document §5  
-**Sprint Cycle:** Sprint 04 (Project Assignment 4 — Part A, revised use-case documents); first edition Sprint 03 (Project Assignment 3 — Part C)  
-**Document Version:** 2.0.2 (Second Edition — PA4 self-audit revision, `SCRUM-70`; status updates of open issue 6, `SCRUM-84`)  
-**Date:** November 13, 2026 (status updates: November 19 and 20, 2026)
+**Sprint Cycle:** Sprint 05 (Project Assignment 5 — final product documents, `SCRUM-109`); second edition Sprint 04 (PA4 Part A); first edition Sprint 03 (PA3 Part C)  
+**Document Version:** 3.0 (Final Edition — aligned with the final product on `main`, `SCRUM-109`)  
+**Date:** December 8, 2026 (Second Edition: November 13, 2026; status updates November 19 and 20, 2026)
 
 ---
 
@@ -21,10 +21,12 @@
 | **Section 5** | Use-Case Catalogue & Traceability | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Mai Văn Hiển (MaiHien3507)** | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | `SCRUM-49`, `SCRUM-70` |
 | **Section 6** | Coverage Check & Open Issues | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Mai Văn Hiển (MaiHien3507)** | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | `SCRUM-49`, `SCRUM-70` |
 
+*Version 3.0 (`SCRUM-109`, Final Edition):* Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT). It adds the implementation status of every use case on `main` (Sections 1.2, 3, 4 and 5), the status-aware diagram notation (Section 1.3) and the corrections listed in the Revision History row `v3.0`. No use-case ID is added, removed or renumbered.
+
 *Version 2.0 (`SCRUM-70`):* besides the six section headers, the parts revised in this version carry their own attribution line: Revision History, 1.2, 1.4, 1.5, 2.1, 2.2, 4.1, 4.3, 4.7, 4.10, 4.11, 6.1 and 6.2. Sections 4.2, 4.4 – 4.6, 4.8 and 4.9 are unchanged from `v0.2`.
 
 ### Revision History
-*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT); Lê Quốc Hưng (LqHung06), rows `v2.0.1` and `v2.0.2`*
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507); Trần Nguyễn Công Chung (itzchugnn), row `v3.0`, pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT); Lê Quốc Hưng (LqHung06), rows `v2.0.1` and `v2.0.2`*
 
 | Date | Version | Description | Author |
 | :---: | :---: | :--- | :--- |
@@ -33,6 +35,7 @@
 | **13/11/2026** | `v2.0` | Second Edition, PA4 Part A (`SCRUM-70`). No TA feedback on PA3 was received, so this is a self-audit against the Spec Kit artifacts of `010`, `011` and `070` on `main` (the two PA4 Part E groups F-01 and F-07), the other specifications, Vision `v2.0` and Use-Case Specifications `v1.4`. Four use cases added with the next free IDs (`UC-010-05` Sign Out, `UC-011-06` View Public Profile, `UC-070-07` Mark Review as Helpful, `UC-070-08` Update Recipe Rating Summary); no existing ID renumbered. Actors and relations corrected: Email Service on `UC-010-02` (lockout notice), Google OAuth on `UC-011-03` and `UC-011-04` (re-authentication), Moderator on `UC-100-03` and `UC-100-06`, `UC-011-05` also included by `UC-030-01` and `UC-031-05`, `UC-070-02` also extends `UC-070-03`, the post-cooking prompt `UC-070-06` is now extended by `UC-070-01` / `UC-070-03` instead of including `UC-070-01`, verified-email rule limited to reviews and Cooksnaps. Catalogue (68 use cases), coverage, sources and open issues updated. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 | **19/11/2026** | `v2.0.1` | Status update of open issue 6 only (Section 6.2): resolved by Use-Case Specifications `v2.0` (`SCRUM-71`, 18/11/2026), except that `UC-100-02` in the specification still describes the rating recalculation itself. No use case, actor, relation or diagram changed (`SCRUM-84`). | Lê Quốc Hưng (`LqHung06`) |
 | **20/11/2026** | `v2.0.2` | Status update of open issue 6 only (Section 6.2): fully resolved, because `UC-100-02` in the specification (Section 13) now includes `UC-070-08` instead of describing the rating recalculation itself (`SCRUM-71`, PR #109). No use case, actor, relation or diagram changed (`SCRUM-84`). | Lê Quốc Hưng (`LqHung06`) |
+| **08/12/2026** | `v3.0` | Final Edition (`SCRUM-109`): aligned with the final product on `main` at `d580fbb` (08/12/2026). **Added:** an implementation-status column in the catalogue (Section 5) and a status legend (Section 1.2); diagrams mark use cases that are partial, in progress in an open pull request, or not built (Section 1.3). **Corrected:** a Google-only account now re-authenticates with a one-time e-mail link, so `UC-011-03` and `UC-011-04` are associated with the Email Service instead of Google OAuth (`010` FR-022b, PR #139); proposed ingredients are decided in their own moderation queue (approve, merge, reject); recipe and user reports exist in the API. **Status recorded, not claimed done:** `080` (PR #134) and `090` (PR #143) are open pull requests; the full Recipe Detail page and the meal-plan import into the shopping list are in PR #119. Open issues 4, 7 and 9 resolved; issue 10 added. No use case added, removed or renumbered. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 
 ---
 
@@ -48,6 +51,17 @@ This document is the Use-Case Model of WikiCook. It shows who interacts with the
 
 The model covers all ten features of [Vision Document](vision-document.md) §5 and the twelve feature specifications in `specs/` (`010`, `011`, `020`, `030`, `031`, `040`, `050`, `060`, `070`, `080`, `090`, `100`). It describes the **complete** behaviour of each specification, not only the slice implemented in one sprint. The feature codes used in the Sprint reports map one-to-one to Vision §5: `F-01` = §5.1, …, `F-10` = §5.10. In PA4 (Sprint 04), Part E implements two groups end to end: **F-01** (specs `010` and `011`, Section 4.1) and **F-07** (spec `070`, Section 4.7); all other features stay in the model with their full scope even though they are not implemented in this sprint.
 
+**Final product status (`v3.0`).** The model still describes the complete behaviour of every specification, because the Use-Case Specifications and the Spec Kit artifacts refer to all 68 IDs. What the final product on `main` (`d580fbb`, 08/12/2026) actually delivers is recorded per use case in the **Status** column of Section 5, with these values:
+
+| Status | Meaning |
+| :--- | :--- |
+| **Implemented** | The flow of the use case works end to end on `main` (backend and frontend). |
+| **Partial** | Part of the flow is on `main`; the missing part is named in the catalogue. |
+| **In progress** | The code is in an open pull request that is not merged into `main` (`#134` for `080`, `#143` for `090`, `#119` for the full Recipe Detail page and the meal-plan import into the shopping list). |
+| **Not built** | No code on `main` and no open pull request; the use case stays in the model as a planned increment. |
+
+Totals on `main`: 45 Implemented, 8 Partial, 8 In progress, 7 Not built (68 use cases).
+
 ### 1.3. Notation
 
 Mermaid has no native UML use-case diagram, so the diagrams use `flowchart LR` with the following conventions:
@@ -62,6 +76,10 @@ Mermaid has no native UML use-case diagram, so the diagrams use `flowchart LR` w
 | `«include»` | Dashed arrow from the base use case to the included use case |
 | `«extend»` | Dashed arrow from the extending use case to the base use case |
 | Generalization | Thick arrow from the child actor to the parent actor |
+| *(v3.0)* Use case **Partial** on `main` | Stadium node with an orange dashed border (class `partial`) |
+| *(v3.0)* Use case **In progress** in an open PR or **Not built** | Stadium node with a grey dotted border and grey text (class `notbuilt`) |
+
+Use cases without one of these two classes are **Implemented**. The classes are applied to the use cases inside each feature boundary (and to every node of Section 4.11); a use case of another feature drawn outside the boundary keeps the dashed `external` style. The exact status of each use case is in Section 5.
 
 ### 1.4. Use-Case Identifiers
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -78,6 +96,7 @@ Every use case has the ID `UC-<spec>-<NN>`, where `<spec>` is the three-digit sp
 - [Use-Case Specifications](use-case-specification.md) v1.4 — all use cases of `010` – `100` (`SCRUM-50` – `SCRUM-54`).
 - [Sprint 03 Report](../management/reports/sprint-03/sprint-03-report.md) — Meeting 1, Decision 3 (the model must cover all ten features).
 - [Sprint 04 Report](../management/reports/sprint-04/sprint-04-report.md) — §1.1 (Part E groups F-01 and F-07), §1.2 (`SCRUM-69` – `SCRUM-71`).
+- *(v3.0)* The final product on `main` at `d580fbb` (08/12/2026): backend controllers under `src/backend/wikicook-app/src/main/java/com/wikicook/`, frontend routes in `src/frontend/src/app/routes.tsx`, and the `tasks.md` of every Spec Kit folder. Open pull requests #119, #134 and #143 were read only to name the work that is still in progress.
 
 ---
 
@@ -95,8 +114,8 @@ Every use case has the ID `UC-<spec>-<NN>`, where `<spec>` is the three-digit sp
 | **Moderator** | Primary, person | Reviews submitted recipes and proposed ingredients, processes reports about recipes, reviews, Cooksnaps and users (hide, restore, dismiss), suspends active Member or Contributor accounts for at most 30 days, and views the dashboard metrics. Cannot act on another Moderator or an Administrator. | `010` FR-022, FR-022a, permission matrix; `100` US1 – US3, RBAC matrix |
 | **Administrator** | Primary, person | Has every Moderator capability and also bans accounts, lifts suspensions and bans, changes roles, manages taxonomies, featured recipes and nutrition estimates, and reads the audit trail. Actions on another Administrator need re-authentication; the last active Administrator can never be removed. | `010` FR-022 – FR-023; `100` US3 – US6; `090` US7 |
 | **LLM Service** | Secondary, external system | Large language model and embedding API used to arrange AI meal plans, estimate nutrition and embed recipes for retrieval. | `031`, `090` |
-| **Google OAuth** | Secondary, external system | Identity provider for "Sign in with Google" and for the re-authentication of Google-only accounts (setting a first password, deleting the account). | `010` US5, FR-018, FR-022b; `011` FR-029, FR-031 |
-| **Email Service** | Secondary, external system | Sends verification, password-reset and sign-in lockout emails, and the account-status emails (suspension, ban, end of a suspension, lifted ban). | `010` FR-005, FR-012, FR-014, FR-024a; `100` US3 |
+| **Google OAuth** | Secondary, external system | Identity provider for "Sign in with Google". *(v3.0)* It no longer re-authenticates Google-only accounts: Google returned no `auth_time`, so that re-authentication uses a one-time e-mail link (see Email Service). | `010` US5, FR-018, FR-019 |
+| **Email Service** | Secondary, external system | Sends verification, password-reset and sign-in lockout emails, the account-status emails (suspension, ban, end of a suspension, lifted ban) and, *(v3.0)*, the one-time re-authentication link of a Google-only account (valid 10 minutes, usable once, tied to the session that asked for it) before it sets a first password or deletes the account. | `010` FR-005, FR-012, FR-014, FR-022b, FR-024a; `011` FR-029, FR-031; `100` US3 |
 
 ### 2.2. Actor Generalization
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -180,10 +199,14 @@ flowchart LR
     classDef pkg fill:#fff7e6,stroke:#c98a1b,color:#3d2a00
     class GUEST,MEMBER,MOD,ADMIN actor
     class LLM,GOOGLE,EMAIL system
-    class F51,F52,F53,F54,F55,F56,F57,F58,F59,F510 pkg
+    class F51,F52,F53,F54,F55,F56,F57,F510 pkg
+    classDef notbuilt fill:#f5f5f5,stroke:#9e9e9e,stroke-dasharray:2 2,color:#757575
+    class F58,F59 notbuilt
 ```
 
 Contributor is omitted from the overview because it has no use case of its own; it inherits every Member use case (Section 2.2).
+
+*(v3.0)* `F-08` (`080`, PR #134) and `F-09` (`090`, PR #143) are drawn grey because their code is in open pull requests and not on `main`. The other eight packages are on `main`; the ones with partial or missing use cases (`F-02`, `F-03`, `F-04`, `F-05`, `F-06`, `F-07`) are marked use case by use case in Section 4.
 
 ---
 
@@ -233,8 +256,8 @@ flowchart LR
     UC010_02 --- EMAIL
     UC010_03 --- EMAIL
     UC010_04 --- GOOGLE
-    UC011_03 --- GOOGLE
-    UC011_04 --- GOOGLE
+    UC011_03 --- EMAIL
+    UC011_04 --- EMAIL
 
     UC010_04 -. "«extend»" .-> UC010_01
     UC011_01 -. "«include»" .-> UC011_05
@@ -260,7 +283,7 @@ flowchart LR
 - `UC-011-05` is the single definition of hard rules (allergens, excluded ingredients), preferences and default servings (`011` US5, FR-020 – FR-026). Besides `UC-011-01`, it is included by search (`UC-020-03`), the meal-plan recipe picker (`UC-030-01`), the AI planner (`UC-031-01`) and the single-slot suggestions (`UC-031-05`); see Sections 4.2 and 4.3.
 - `UC-011-02` edits display name (1 – 50 characters), bio (up to 300 characters) and avatar (JPEG, PNG or WebP up to 5 MB) (`011` FR-001 – FR-004).
 - `UC-011-06` View Public Profile *(new in v2.0)* lets anyone, including a Guest, see a user's display name, avatar, bio and published recipes, never the email or the dietary profile; the profile of a banned user answers like one that does not exist (`011` US2 AS6, FR-005; `GET /profiles/{id}`). In `v1.4` of the specifications it is Step 10 and `AF 2.6` of `UC-011-02`; it is separate now because its primary actor is a Guest.
-- `UC-011-03` and `UC-011-04` are now associated with **Google OAuth**: a Google-only account re-authenticates with Google before setting a first password or deleting the account (`011` FR-029, FR-031; `010` FR-022b). Wrong passwords on both share one counter that never locks signing in (`011` FR-030).
+- *(v3.0)* `UC-011-03` and `UC-011-04` are associated with the **Email Service**: a Google-only account re-authenticates with a one-time link sent to its e-mail address (valid 10 minutes, usable once, tied to the session that asked) before setting a first password or deleting the account (`011` FR-029, FR-031; `010` FR-022b; `POST /api/v1/auth/reauth/email-link`, `…/confirm`; PR #139). Version `2.0` associated them with Google OAuth; the Google variant `intent=reauth` was dropped because Google returned no `auth_time` (spec `010` clarification of 2026-12-05). Wrong passwords on both share one counter that never locks signing in (`011` FR-030).
 - `UC-011-04` refuses a temporarily suspended account and the last active Administrator; a banned account may delete itself through the closure link of `UC-010-02`, and its email hash goes on the block list (`011` FR-037 – FR-037b; `010` FR-026). Reviews stay anonymous and rating totals do not change (`011` FR-035), so it does not include `UC-070-08`.
 
 ### 4.2. Feature 5.2 — Smart Recipe Discovery & Filters (`020`)
@@ -296,12 +319,17 @@ flowchart LR
     classDef external fill:#ffffff,stroke:#888888,stroke-dasharray:5 5,color:#444444
     class GUEST,MEMBER actor
     class UC011_05 external
+    classDef partial fill:#fff7e6,stroke:#d97706,stroke-width:2px,stroke-dasharray:6 3,color:#3d2a00
+    classDef notbuilt fill:#f5f5f5,stroke:#9e9e9e,stroke-dasharray:2 2,color:#757575
+    class UC020_06 partial
+    class UC020_05 notbuilt
 ```
 
 - Filters, sorting and paging extend the keyword search; homepage quick presets ("Under 30 minutes", "Vegetarian") are a shortcut into `UC-020-02` (`020` FR-001).
 - `UC-020-03` extends the search only when a signed-in Member has a dietary profile, so it is associated with Member and not with Guest (`020` US3).
 - `UC-020-05` comes from Vision §5.2 (pantry matching), which spec `020` currently lists as out of scope; see Section 6.2, issue 1.
-- `UC-020-06` is the shared Recipe Detail page that many other features extend; see Section 4.11.
+- `UC-020-06` is the shared Recipe Detail page that many other features extend; see Section 4.11. *(v3.0)* **Partial** on `main`: `GET /api/v1/recipes/{id}` returns the full recipe, but the route `/recipes/:id` shows only the reviews block of `070`; the full page with its blocks is in PR #119.
+- *(v3.0)* `UC-020-05` is **Not built**: pantry matching stays a planned increment.
 
 ### 4.3. Feature 5.3 — Weekly Meal Planner, Manual and AI (`030`, `031`)
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -349,6 +377,8 @@ flowchart LR
     class MEMBER actor
     class LLM system
     class UC011_05,UC040_02 external
+    classDef partial fill:#fff7e6,stroke:#d97706,stroke-width:2px,stroke-dasharray:6 3,color:#3d2a00
+    class UC030_05 partial
 ```
 
 - `UC-030-02` (Add Recipe to Plan from Detail Page) belongs to this feature but is drawn in Section 4.11 because it extends `UC-020-06`.
@@ -357,6 +387,7 @@ flowchart LR
 - `UC-031-05` extends manual slot filling with recommendations for the selected meal (`031` US7).
 - *(v2.0)* `UC-030-01` and `UC-031-05` now also include `UC-011-05`, as their specifications already state: the recipe picker labels and lists last the recipes that break a hard rule, and the slot suggestions remove them (`011` FR-020; Use-Case Specifications `UC-030-01` supporting use cases, `UC-031-05` Step 2).
 - `UC-031-06` (Sync Recipe Embeddings, `031` US8) is triggered by moderation and is drawn in Section 4.10.
+- *(v3.0)* On `main`, `UC-030-01`, `UC-030-03`, `UC-030-04` and `UC-031-01` – `UC-031-06` are implemented, including the backup draft without AI and the cancel of a running generation (PR #145). `UC-030-05` is **Partial**: `GET /api/v1/meal-plans/{weekStart}/shopping-handoff` and the "Đi chợ" button exist, but the shopping-list import page is not on `main` (the route `/shopping-list/import` opens the shopping list; meal-plan import is in PR #119). Dishes are moved with a "Move to" menu, not by drag-and-drop.
 
 ### 4.4. Feature 5.4 — Smart Shopping List (`040`)
 
@@ -389,11 +420,16 @@ flowchart LR
     classDef external fill:#ffffff,stroke:#888888,stroke-dasharray:5 5,color:#444444
     class MEMBER actor
     class UC030_05,UC020_06 external
+    classDef partial fill:#fff7e6,stroke:#d97706,stroke-width:2px,stroke-dasharray:6 3,color:#3d2a00
+    classDef notbuilt fill:#f5f5f5,stroke:#9e9e9e,stroke-dasharray:2 2,color:#757575
+    class UC040_02,UC040_03 partial
+    class UC040_04,UC040_05 notbuilt
 ```
 
 - Use-case IDs and names are unchanged from `use-case-specification.md` (`SCRUM-53`).
 - `UC-040-02` is reached in two ways: from the "Add to shopping list" button on the Recipe Detail page (extends `UC-020-06`, task T048) and from a confirmed meal plan (included by `UC-030-05`).
 - `UC-040-04` extends the in-store checklist when the connection is lost (`040` US4).
+- *(v3.0)* On `main`: `UC-040-01` is implemented (custom items, title, archive, history and restore). `UC-040-02` is **Partial**: import from one recipe with scaling, merging, unit conversion and provenance works in the API (`POST /api/v1/shopping-lists/active/import/recipe`, `GET …/items/{clientUuid}/provenance`) and its panel exists in the frontend, but no page on `main` opens that panel until the Recipe Detail page lands; import from a meal plan is not on `main` (both in PR #119). `UC-040-03` is **Partial**: items can be ticked on the checklist, but aisle reclassification, clearing purchased items and undo are not built. `UC-040-04` (offline sync) and `UC-040-05` (copy, print) are **Not built** (`040` tasks.md, reconciliation of 03/12/2026).
 
 ### 4.5. Feature 5.5 — Hands-free Cooking Mode & Timers (`050`)
 
@@ -426,11 +462,14 @@ flowchart LR
     classDef external fill:#ffffff,stroke:#888888,stroke-dasharray:5 5,color:#444444
     class GUEST actor
     class UC020_06,UC070_06 external
+    classDef partial fill:#fff7e6,stroke:#d97706,stroke-width:2px,stroke-dasharray:6 3,color:#3d2a00
+    class UC050_01 partial
 ```
 
 - The primary actor is Guest, as in `UC-050-01` of `use-case-specification.md`: anyone who can read a published recipe can cook it. Signed-in actors inherit the use case.
 - Timers (step with a duration) and voice commands are optional behaviour inside step navigation, so they extend `UC-050-02`.
 - When the cook finishes the last step, `UC-070-06` extends the session with the review prompt (`070` US6).
+- *(v3.0)* Cooking Mode is a frontend feature on `main` (route `/cooking/:recipeId`, open to Guests, which resolves open issue 4): step navigation, concurrent timers, voice commands, wake lock and session recovery work. `UC-050-01` is **Partial** because recipes are read from a bundled seed of the catalogue instead of `GET /api/v1/recipes/{id}`, and Cooking Mode is started from a meal-plan slot, not from the Recipe Detail page (PR #119). The review prompt `UC-070-06` is not built.
 
 ### 4.6. Feature 5.6 — Community Recipe Contribution (`060`)
 
@@ -466,13 +505,18 @@ flowchart LR
     classDef external fill:#ffffff,stroke:#888888,stroke-dasharray:5 5,color:#444444
     class MEMBER actor
     class UC100_01 external
+    classDef partial fill:#fff7e6,stroke:#d97706,stroke-width:2px,stroke-dasharray:6 3,color:#3d2a00
+    classDef notbuilt fill:#f5f5f5,stroke:#9e9e9e,stroke-dasharray:2 2,color:#757575
+    class UC060_03,UC060_04 partial
+    class UC060_05,UC060_06 notbuilt
     UC100_01 ~~~ UC060_03
 ```
 
 - Submitting requires a verified email (`060` FR-001, `010` FR-006); an unverified Member can only save drafts. This is a precondition of `UC-060-01`, not a separate actor.
 - The wizard always includes draft saving and auto-save (`060` US2); revising a recipe after "Revision Requested" and editing a published recipe (a revision, `060` FR-027) reopen the wizard and also include it.
-- `UC-060-07` extends the ingredient step when the ingredient is not in the shared catalogue; the Moderator approves it together with the recipe in `UC-100-01` (`060` clarification Q3).
+- `UC-060-07` extends the ingredient step when the ingredient is not in the shared catalogue; the Moderator decides it in `UC-100-01` (`060` clarification Q3). *(v3.0)* On `main` the decision is made in a separate "Nguyên liệu đề xuất" queue (`/admin/ingredient-proposals`): approve, merge into an existing ingredient, or reject with a reason; a rejection returns the pending recipes that use it to the author as "Cần sửa".
 - Revising, editing a published recipe and archiving/restoring/deleting are actions offered on the "My Recipes" page, so they extend `UC-060-04`. The decision that triggers `UC-060-03` comes from `UC-100-01` (shown unconnected because it is a state change, not a use-case relationship).
+- *(v3.0)* On `main` (PR #128, #129): the wizard, drafts with local recovery, submission (`DRAFT → PENDING`; an unverified e-mail gets `403 EMAIL_NOT_VERIFIED`), withdrawal (`PENDING → DRAFT`), resubmission from `REVISION_REQUESTED` and ingredient proposals are implemented. A submitted recipe stays `PENDING` until a Moderator decides. `UC-060-03` and `UC-060-04` are **Partial**: copying a rejected recipe to a new draft and deleting, archiving or restoring a recipe are not built. `UC-060-05` (author edits a published recipe) and `UC-060-06` are **Not built**; the moderation of a pending revision exists on the Moderator side only.
 
 ### 4.7. Feature 5.7 (F-07) — Social Cooksnaps & Reviews (`070`)
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -518,6 +562,8 @@ flowchart LR
     classDef external fill:#ffffff,stroke:#888888,stroke-dasharray:5 5,color:#444444
     class GUEST,MEMBER actor
     class UC050_02,UC100_02 external
+    classDef notbuilt fill:#f5f5f5,stroke:#9e9e9e,stroke-dasharray:2 2,color:#757575
+    class UC070_06 notbuilt
 ```
 
 - **Access.** Guests read every visible review and open Cooksnap photos at full size in the lightbox; "Write a review", "Hữu ích" and "Report" ask a Guest to sign in (`070` FR-017, FR-023, US4 AS5). Writing a review and posting Cooksnaps publish content, so they also need a verified email (`010` FR-006, permission matrix). Marking a review as helpful and reporting need only a signed-in Member (`070` FR-015, FR-022). *(v2.0 correction: version `0.2` also required a verified email for reporting, which no specification states.)*
@@ -529,6 +575,7 @@ flowchart LR
 - **`UC-070-08` Update Recipe Rating Summary** *(new in v2.0, included use case)* recalculates the recipe's average rating (1 decimal) and review count from its visible reviews without changing the recipe version (`070` FR-009, FR-024, NFR-003, Edge Case 1). It is included wherever the set of visible ratings changes: a new review (`UC-070-01`), a changed rating or a deletion (`UC-070-03`), the automatic hiding (`UC-070-05`) and a Moderator hiding or restoring a review (`UC-100-02`; `100` US2 AS6). Inside `UC-070-03`, `UC-070-05` and `UC-100-02` it runs only in the flow where the visible ratings change. The rule that a recipe needs at least 3 reviews to lead the "Top rated" ranking (`070` FR-025) uses this summary and is not a separate use case.
 - **`UC-070-06`.** When a signed-in cook finishes the last step in Cooking Mode, the prompt extends the cooking session (`070` US6, FR-018). Writing the review is optional ("Để sau" dismisses the prompt and creates nothing), and a cook who already reviewed the recipe gets the edit form, so *in v2.0* `UC-070-01` and `UC-070-03` extend `UC-070-06`; version `0.2` drew an unconditional «include» of `UC-070-01` (`070` US6 AS3 – AS4).
 - Moderators and Administrators hide, restore or delete reviews and Cooksnaps only through `UC-100-02` (`070` RBAC matrix).
+- *(v3.0)* All use cases of this feature except `UC-070-06` are implemented on `main`. `UC-070-06` is **Not built**: Cooking Mode has no end-of-session review prompt yet. Besides reviews and Cooksnaps, the API also accepts reports about a recipe and about a user (`POST /api/v1/recipes/{recipeId}/reports`, `POST /api/v1/users/{userId}/reports`), handled in `UC-100-02`; no screen sends them yet, so no use case is added.
 
 ### 4.8. Feature 5.8 — Custom Recipe Collections (`080`)
 
@@ -558,8 +605,11 @@ flowchart LR
     classDef external fill:#ffffff,stroke:#888888,stroke-dasharray:5 5,color:#444444
     class MEMBER actor
     class UC020_06 external
+    classDef notbuilt fill:#f5f5f5,stroke:#9e9e9e,stroke-dasharray:2 2,color:#757575
+    class UC080_01,UC080_02,UC080_03,UC080_04 notbuilt
 ```
 
+- *(v3.0)* **In progress:** the whole feature is in the open PR #134 (SCRUM-99) and is not on `main`.
 - Saving is a one-tap action on the Recipe Detail page; the "Save to collection" dialog that follows it is `UC-080-02` (`080` US1, US2).
 - A new collection can be created directly from that dialog, so `UC-080-03` also extends `UC-080-02`.
 - Recipes taken down after being saved (`080` US5) are an alternative flow of `UC-080-04`.
@@ -598,7 +648,11 @@ flowchart LR
     class GUEST,ADMIN actor
     class LLM system
     class UC100_01 external
+    classDef notbuilt fill:#f5f5f5,stroke:#9e9e9e,stroke-dasharray:2 2,color:#757575
+    class UC090_01,UC090_02,UC090_03,UC090_04,UC090_05 notbuilt
 ```
+
+- *(v3.0)* **In progress:** `UC-090-01` – `UC-090-04` (US1 – US4) are in the open PR #143 (SCRUM-97) and are not on `main`. `UC-090-05` is **Not built**: `/admin/nutrition` on `main` is an empty slot, and PR #143 leaves US7 (and US5 – US6) to a later pull request.
 
 - Estimation runs once when a recipe or an approved revision is published, without blocking publication (`090` US2, US5), so it is included by the moderation use case.
 - Every LLM answer is checked for plausibility before it is stored; implausible output is discarded (`090` US3).
@@ -655,7 +709,8 @@ flowchart LR
 - *(v2.0)* `UC-100-03` and `UC-100-06` are now associated with **Moderator** with limited rights, as in `100` RBAC matrix, `010` FR-022 and Use-Case Specifications `v1.4`: in `UC-100-03` a Moderator can view the user list and suspend an active Member or Contributor for at most 30 days; banning, lifting a suspension or ban and changing roles stay with the Administrator. In `UC-100-06` a Moderator sees the dashboard metrics; the audit log is for Administrators only. Version `0.2` associated both use cases with Administrator only.
 - When a Moderator hides or restores a reported review (including one hidden automatically after 10 reports), `UC-100-02` includes `UC-070-08` to keep the recipe's rating summary correct (`100` US2 AS6, `070` FR-009).
 - When a recipe is approved, `UC-100-01` includes the nutrition estimate and the embedding update, so the AI planner can suggest the new recipe (`031` US8). When a report leads to taking a recipe down, `UC-031-06` extends `UC-100-02` to remove it from the AI index.
-- Proposed ingredients from `UC-060-07` are approved or rejected inside `UC-100-01`.
+- Proposed ingredients from `UC-060-07` are approved or rejected inside `UC-100-01`; *(v3.0)* on `main` this happens in the separate ingredient-proposal queue (approve, merge, reject).
+- *(v3.0)* All six use cases are implemented on `main` (PR #123, admin pages under `/admin`), including bulk moderation and the audit log. The «include» of `UC-090-02` is not active until `090` is merged; `UC-031-06` listens to the publish, revision-approved and archive events and a reconcile job catches up missed ones.
 - `UC-100-03` covers role changes, suspension and banning, including the rules of `010` FR-022a and FR-023 (role hierarchy, last active Administrator, re-authentication before acting on another Administrator); the account status itself is owned by spec `010`, which sends the suspension, ban, end-of-suspension and lifted-ban emails through the Email Service (`010` FR-024a). A role change sends no email; the user sees a notice at the next sign-in or request (`UC-010-02`).
 
 ### 4.11. Cross-Feature Diagram — Recipe Detail Page (`UC-020-06`)
@@ -696,7 +751,13 @@ flowchart LR
 
     classDef actor fill:#e8f1fb,stroke:#2f6db5,color:#0b2545
     class GUEST,MEMBER actor
+    classDef partial fill:#fff7e6,stroke:#d97706,stroke-width:2px,stroke-dasharray:6 3,color:#3d2a00
+    classDef notbuilt fill:#f5f5f5,stroke:#9e9e9e,stroke-dasharray:2 2,color:#757575
+    class UC020_06,UC030_02,UC040_02,UC050_01 partial
+    class UC090_01,UC090_04,UC080_01 notbuilt
 ```
+
+*(v3.0)* On `main` the route `/recipes/:id` shows only the reviews block (`UC-070-04`, `UC-070-01` and the review-card use cases), which are implemented. The full page with header, ingredients, steps and the slots for the other blocks is in PR #119; until it is merged, "Add to meal plan" and the shopping-list import panel exist as components that no page mounts, and Cooking Mode is started from a meal-plan slot. Nutrition (PR #143) and Save (PR #134) are in open pull requests.
 
 | Page block / button | Use case | Visible to | Owner |
 | :--- | :--- | :--- | :--- |
@@ -717,78 +778,80 @@ When a Guest presses a Member-only button, the page asks them to sign in (screen
 
 This table is the official list of use-case IDs. Every row must have a specification in `use-case-specification.md` written by the owner in the last column; every specification there must use an ID from this table. Rows marked *(new v2.0)* were added in this version; their specifications are written under `SCRUM-71` (see 6.2, issue 6).
 
-| UC ID | Use Case Name | Primary Actor | Vision §5 | Spec · User Story | UC Spec Owner (Jira) |
-| :--- | :--- | :--- | :---: | :--- | :--- |
-| `UC-010-01` | Register Account & Verify Email | Guest | 5.1 | `010` US2 | Mai Văn Hiển (`SCRUM-50`) |
-| `UC-010-02` | Sign In with Email & Password | Guest | 5.1 | `010` US1 | Mai Văn Hiển (`SCRUM-50`) |
-| `UC-010-03` | Reset Forgotten Password | Guest | 5.1 | `010` US4 | Mai Văn Hiển (`SCRUM-50`) |
-| `UC-010-04` | Sign In with Google | Guest | 5.1 | `010` US5 | Mai Văn Hiển (`SCRUM-50`) |
-| `UC-010-05` | Sign Out *(new v2.0)* | Member | 5.1 | `010` US1 AS4, FR-010 | Nguyễn Đức Duy (`SCRUM-71`) |
-| `UC-011-01` | Set Up Dietary Profile | Member | 5.1 | `011` US1 | Mai Văn Hiển (`SCRUM-50`) |
-| `UC-011-02` | Edit Public Profile & Avatar | Member | 5.1 | `011` US2 | Mai Văn Hiển (`SCRUM-50`) |
-| `UC-011-03` | Change or Set Password | Member | 5.1 | `011` US3 | Mai Văn Hiển (`SCRUM-50`) |
-| `UC-011-04` | Delete Account | Member | 5.1 | `011` US4 | Mai Văn Hiển (`SCRUM-50`) |
-| `UC-011-05` | Apply Dietary Hard Rules *(included)* | — | 5.1 | `011` US5 | Mai Văn Hiển (`SCRUM-50`) |
-| `UC-011-06` | View Public Profile *(new v2.0)* | Guest | 5.1 | `011` US2 AS6, FR-005 | Nguyễn Đức Duy (`SCRUM-71`) |
-| `UC-020-01` | Search Recipes by Keyword | Guest | 5.2 | `020` US1 | Nguyễn Đức Duy (`SCRUM-51`) |
-| `UC-020-02` | Filter Search Results | Guest | 5.2 | `020` US2; `090` US6 | Nguyễn Đức Duy (`SCRUM-51`) |
-| `UC-020-03` | Hide Recipes Conflicting with Dietary Profile | Member | 5.2 | `020` US3 | Nguyễn Đức Duy (`SCRUM-51`) |
-| `UC-020-04` | Sort, Paginate & Share Results | Guest | 5.2 | `020` US4 | Nguyễn Đức Duy (`SCRUM-51`) |
-| `UC-020-05` | Find Recipes by Pantry Ingredients | Guest | 5.2 | Vision §5.2 only *(see 6.2, issue 1)* | Nguyễn Đức Duy (`SCRUM-51`) |
-| `UC-020-06` | View Recipe Details | Guest | 5.2 | Shared page (`SCRUM-51`); `030` US2, `040` T048 | Nguyễn Đức Duy (`SCRUM-51`) |
-| `UC-030-01` | Fill Meal Plan Slots | Member | 5.3 | `030` US1, US6, US7; `090` US6 | Nguyễn Thành Dự (`SCRUM-52`) |
-| `UC-030-02` | Add Recipe to Plan from Detail Page | Member | 5.3 | `030` US2 | Nguyễn Thành Dự (`SCRUM-52`) |
-| `UC-030-03` | Rearrange, Replace & Remove Planned Dishes | Member | 5.3 | `030` US3 | Nguyễn Thành Dự (`SCRUM-52`) |
-| `UC-030-04` | Navigate Weeks & Start an Empty Week | Member | 5.3 | `030` US4 | Nguyễn Thành Dự (`SCRUM-52`) |
-| `UC-030-05` | Send Week to Shopping List | Member | 5.3 | `030` US5 | Nguyễn Thành Dự (`SCRUM-52`) |
-| `UC-031-01` | Generate AI Weekly Meal Plan | Member | 5.3 | `031` US1, US4, US5 | Nguyễn Thành Dự (`SCRUM-52`) |
-| `UC-031-02` | Review, Adjust & Confirm AI Draft | Member | 5.3 | `031` US2 | Nguyễn Thành Dự (`SCRUM-52`) |
-| `UC-031-03` | Validate AI Recipe Picks *(included)* | — | 5.3 | `031` US3 | Nguyễn Thành Dự (`SCRUM-52`) |
-| `UC-031-04` | Generate Backup Draft without AI | Member | 5.3 | `031` US6 | Nguyễn Thành Dự (`SCRUM-52`) |
-| `UC-031-05` | Suggest Recipes for One Slot | Member | 5.3 | `031` US7 | Nguyễn Thành Dự (`SCRUM-52`) |
-| `UC-031-06` | Sync Recipe Embeddings *(included / extending)* | — | 5.3 | `031` US8 | Nguyễn Thành Dự (`SCRUM-52`) |
-| `UC-040-01` | Manage Active Shopping List & Custom Items | Member | 5.4 | `040` US1 | Lê Quốc Hưng (`SCRUM-53`) |
-| `UC-040-02` | Import Ingredients from Recipe or Meal Plan with Scaling & Unit Conversion | Member | 5.4 | `040` US2 | Lê Quốc Hưng (`SCRUM-53`) |
-| `UC-040-03` | In-Store Supermarket Checklist & Aisle Organization | Member | 5.4 | `040` US3 | Lê Quốc Hưng (`SCRUM-53`) |
-| `UC-040-04` | Offline Shopping Mode & Background Synchronization | Member | 5.4 | `040` US4 | Lê Quốc Hưng (`SCRUM-53`) |
-| `UC-040-05` | Export, Plaintext Copy & Print Shopping List | Member | 5.4 | `040` US5 | Lê Quốc Hưng (`SCRUM-53`) |
-| `UC-050-01` | Launch Full-Screen Cooking Mode & Keep Display Awake | Guest | 5.5 | `050` US1 | Lê Quốc Hưng (`SCRUM-53`) |
-| `UC-050-02` | Step-by-Step Cooking Navigation & Ingredient View | Guest | 5.5 | `050` US2 | Lê Quốc Hưng (`SCRUM-53`) |
-| `UC-050-03` | Manage Concurrent Kitchen Timers & Alarms | Guest | 5.5 | `050` US3 | Lê Quốc Hưng (`SCRUM-53`) |
-| `UC-050-04` | Hands-Free Voice-Assisted Cooking Navigation | Guest | 5.5 | `050` US4 | Lê Quốc Hưng (`SCRUM-53`) |
-| `UC-050-05` | Session Recovery & Interruption Protection | Guest | 5.5 | `050` US5 | Lê Quốc Hưng (`SCRUM-53`) |
-| `UC-060-01` | Create Recipe with Wizard & Submit for Review | Member | 5.6 | `060` US1 | Nguyễn Đức Duy (`SCRUM-51`) |
-| `UC-060-02` | Save & Resume Draft | Member | 5.6 | `060` US2 | Nguyễn Đức Duy (`SCRUM-51`) |
-| `UC-060-03` | Revise Recipe after Moderator Decision | Member | 5.6 | `060` US3 | Nguyễn Đức Duy (`SCRUM-51`) |
-| `UC-060-04` | Manage My Recipes | Member | 5.6 | `060` US4 | Nguyễn Đức Duy (`SCRUM-51`) |
-| `UC-060-05` | Edit Published Recipe | Member | 5.6 | `060` US5 | Nguyễn Đức Duy (`SCRUM-51`) |
-| `UC-060-06` | Archive, Restore or Delete Recipe | Member | 5.6 | `060` US6 | Nguyễn Đức Duy (`SCRUM-51`) |
-| `UC-060-07` | Propose New Ingredient | Member | 5.6 | `060` US1 scenario 4, FR-006, FR-007, clarification Q3 | Nguyễn Đức Duy (`SCRUM-51`) |
-| `UC-070-01` | Rate & Review Recipe | Member | 5.7 | `070` US1 | Trần Nguyễn Công Chung (`SCRUM-54`) |
-| `UC-070-02` | Upload Cooksnap Photos | Member | 5.7 | `070` US2 | Trần Nguyễn Công Chung (`SCRUM-54`) |
-| `UC-070-03` | Edit or Delete Own Review | Member | 5.7 | `070` US3 | Trần Nguyễn Công Chung (`SCRUM-54`) |
-| `UC-070-04` | Browse, Sort & Filter Reviews | Guest | 5.7 | `070` US4 | Trần Nguyễn Công Chung (`SCRUM-54`) |
-| `UC-070-05` | Report Review or Cooksnap | Member | 5.7 | `070` US5 | Trần Nguyễn Công Chung (`SCRUM-54`) |
-| `UC-070-06` | Respond to Post-Cooking Review Prompt | Member | 5.7 | `070` US6 | Trần Nguyễn Công Chung (`SCRUM-54`) |
-| `UC-070-07` | Mark Review as Helpful *(new v2.0)* | Member | 5.7 | `070` US4 AS6, FR-022 | Nguyễn Đức Duy (`SCRUM-71`) |
-| `UC-070-08` | Update Recipe Rating Summary *(included; new v2.0)* | — | 5.7 | `070` FR-009, FR-024, FR-025; US1 AS3, US3 AS3 – AS4, US5 AS6 | Nguyễn Đức Duy (`SCRUM-71`) |
-| `UC-080-01` | Save Recipe with One Tap | Member | 5.8 | `080` US1 | Mai Văn Hiển (`SCRUM-50`) |
-| `UC-080-02` | Add Recipe to Collections | Member | 5.8 | `080` US2 | Mai Văn Hiển (`SCRUM-50`) |
-| `UC-080-03` | Create, Rename & Delete Collection | Member | 5.8 | `080` US3 | Mai Văn Hiển (`SCRUM-50`) |
-| `UC-080-04` | Browse Saved Recipes & Collections | Member | 5.8 | `080` US4, US5 | Mai Văn Hiển (`SCRUM-50`) |
-| `UC-090-01` | View Nutrition per Serving | Guest | 5.9 | `090` US1 | Nguyễn Thành Dự (`SCRUM-52`) |
-| `UC-090-02` | Estimate Nutrition on Publication or Change *(included)* | — | 5.9 | `090` US2, US5 | Nguyễn Thành Dự (`SCRUM-52`) |
-| `UC-090-03` | Validate AI Nutrition Estimate *(included)* | — | 5.9 | `090` US3 | Nguyễn Thành Dự (`SCRUM-52`) |
-| `UC-090-04` | View Allergen Warnings & AI Diet Labels | Guest | 5.9 | `090` US4 | Nguyễn Thành Dự (`SCRUM-52`) |
-| `UC-090-05` | Review, Recalculate & Hide Estimates | Administrator | 5.9 | `090` US7 | Nguyễn Thành Dự (`SCRUM-52`) |
-| `UC-100-01` | Moderate Recipe Submission | Moderator | 5.10 | `100` US1 | Trần Nguyễn Công Chung (`SCRUM-54`) |
-| `UC-100-02` | Process Content Reports | Moderator | 5.10 | `100` US2 | Trần Nguyễn Công Chung (`SCRUM-54`) |
-| `UC-100-03` | Manage User Accounts & Roles | Moderator *(suspend only)*; Administrator | 5.10 | `100` US3; `010` US3, FR-022 | Trần Nguyễn Công Chung (`SCRUM-54`) |
-| `UC-100-04` | Manage Categories & Taxonomies | Administrator | 5.10 | `100` US4 | Trần Nguyễn Công Chung (`SCRUM-54`) |
-| `UC-100-05` | Curate Featured Recipes | Administrator | 5.10 | `100` US5 | Trần Nguyễn Công Chung (`SCRUM-54`) |
-| `UC-100-06` | View Dashboard & Audit Trail | Moderator *(dashboard only)*; Administrator | 5.10 | `100` US6, RBAC matrix | Trần Nguyễn Công Chung (`SCRUM-54`) |
+| UC ID | Use Case Name | Primary Actor | Vision §5 | Spec · User Story | UC Spec Owner (Jira) | Status on `main` *(v3.0)* |
+| :--- | :--- | :--- | :---: | :--- | :--- | :--- |
+| `UC-010-01` | Register Account & Verify Email | Guest | 5.1 | `010` US2 | Mai Văn Hiển (`SCRUM-50`) | Implemented |
+| `UC-010-02` | Sign In with Email & Password | Guest | 5.1 | `010` US1 | Mai Văn Hiển (`SCRUM-50`) | Implemented |
+| `UC-010-03` | Reset Forgotten Password | Guest | 5.1 | `010` US4 | Mai Văn Hiển (`SCRUM-50`) | Implemented |
+| `UC-010-04` | Sign In with Google | Guest | 5.1 | `010` US5 | Mai Văn Hiển (`SCRUM-50`) | Implemented |
+| `UC-010-05` | Sign Out *(new v2.0)* | Member | 5.1 | `010` US1 AS4, FR-010 | Nguyễn Đức Duy (`SCRUM-71`) | Implemented |
+| `UC-011-01` | Set Up Dietary Profile | Member | 5.1 | `011` US1 | Mai Văn Hiển (`SCRUM-50`) | Implemented |
+| `UC-011-02` | Edit Public Profile & Avatar | Member | 5.1 | `011` US2 | Mai Văn Hiển (`SCRUM-50`) | Implemented |
+| `UC-011-03` | Change or Set Password | Member | 5.1 | `011` US3 | Mai Văn Hiển (`SCRUM-50`) | Implemented |
+| `UC-011-04` | Delete Account | Member | 5.1 | `011` US4 | Mai Văn Hiển (`SCRUM-50`) | Implemented |
+| `UC-011-05` | Apply Dietary Hard Rules *(included)* | — | 5.1 | `011` US5 | Mai Văn Hiển (`SCRUM-50`) | Implemented |
+| `UC-011-06` | View Public Profile *(new v2.0)* | Guest | 5.1 | `011` US2 AS6, FR-005 | Nguyễn Đức Duy (`SCRUM-71`) | Implemented |
+| `UC-020-01` | Search Recipes by Keyword | Guest | 5.2 | `020` US1 | Nguyễn Đức Duy (`SCRUM-51`) | Implemented |
+| `UC-020-02` | Filter Search Results | Guest | 5.2 | `020` US2; `090` US6 | Nguyễn Đức Duy (`SCRUM-51`) | Implemented |
+| `UC-020-03` | Hide Recipes Conflicting with Dietary Profile | Member | 5.2 | `020` US3 | Nguyễn Đức Duy (`SCRUM-51`) | Implemented |
+| `UC-020-04` | Sort, Paginate & Share Results | Guest | 5.2 | `020` US4 | Nguyễn Đức Duy (`SCRUM-51`) | Implemented |
+| `UC-020-05` | Find Recipes by Pantry Ingredients | Guest | 5.2 | Vision §5.2 only *(see 6.2, issue 1)* | Nguyễn Đức Duy (`SCRUM-51`) | Not built (planned increment) |
+| `UC-020-06` | View Recipe Details | Guest | 5.2 | Shared page (`SCRUM-51`); `030` US2, `040` T048 | Nguyễn Đức Duy (`SCRUM-51`) | Partial — API on `main`; page shows reviews only (PR #119) |
+| `UC-030-01` | Fill Meal Plan Slots | Member | 5.3 | `030` US1, US6, US7; `090` US6 | Nguyễn Thành Dự (`SCRUM-52`) | Implemented |
+| `UC-030-02` | Add Recipe to Plan from Detail Page | Member | 5.3 | `030` US2 | Nguyễn Thành Dự (`SCRUM-52`) | Partial — button component not mounted (PR #119) |
+| `UC-030-03` | Rearrange, Replace & Remove Planned Dishes | Member | 5.3 | `030` US3 | Nguyễn Thành Dự (`SCRUM-52`) | Implemented |
+| `UC-030-04` | Navigate Weeks & Start an Empty Week | Member | 5.3 | `030` US4 | Nguyễn Thành Dự (`SCRUM-52`) | Implemented |
+| `UC-030-05` | Send Week to Shopping List | Member | 5.3 | `030` US5 | Nguyễn Thành Dự (`SCRUM-52`) | Partial — handoff API and button; import page in PR #119 |
+| `UC-031-01` | Generate AI Weekly Meal Plan | Member | 5.3 | `031` US1, US4, US5 | Nguyễn Thành Dự (`SCRUM-52`) | Implemented |
+| `UC-031-02` | Review, Adjust & Confirm AI Draft | Member | 5.3 | `031` US2 | Nguyễn Thành Dự (`SCRUM-52`) | Implemented |
+| `UC-031-03` | Validate AI Recipe Picks *(included)* | — | 5.3 | `031` US3 | Nguyễn Thành Dự (`SCRUM-52`) | Implemented |
+| `UC-031-04` | Generate Backup Draft without AI | Member | 5.3 | `031` US6 | Nguyễn Thành Dự (`SCRUM-52`) | Implemented |
+| `UC-031-05` | Suggest Recipes for One Slot | Member | 5.3 | `031` US7 | Nguyễn Thành Dự (`SCRUM-52`) | Implemented |
+| `UC-031-06` | Sync Recipe Embeddings *(included / extending)* | — | 5.3 | `031` US8 | Nguyễn Thành Dự (`SCRUM-52`) | Implemented |
+| `UC-040-01` | Manage Active Shopping List & Custom Items | Member | 5.4 | `040` US1 | Lê Quốc Hưng (`SCRUM-53`) | Implemented |
+| `UC-040-02` | Import Ingredients from Recipe or Meal Plan with Scaling & Unit Conversion | Member | 5.4 | `040` US2 | Lê Quốc Hưng (`SCRUM-53`) | Partial — recipe import in API, no page entry; meal-plan import in PR #119 |
+| `UC-040-03` | In-Store Supermarket Checklist & Aisle Organization | Member | 5.4 | `040` US3 | Lê Quốc Hưng (`SCRUM-53`) | Partial — tick items only; aisles, clear, undo not built |
+| `UC-040-04` | Offline Shopping Mode & Background Synchronization | Member | 5.4 | `040` US4 | Lê Quốc Hưng (`SCRUM-53`) | Not built |
+| `UC-040-05` | Export, Plaintext Copy & Print Shopping List | Member | 5.4 | `040` US5 | Lê Quốc Hưng (`SCRUM-53`) | Not built |
+| `UC-050-01` | Launch Full-Screen Cooking Mode & Keep Display Awake | Guest | 5.5 | `050` US1 | Lê Quốc Hưng (`SCRUM-53`) | Partial — recipes from a bundled seed, started from a meal-plan slot (PR #119) |
+| `UC-050-02` | Step-by-Step Cooking Navigation & Ingredient View | Guest | 5.5 | `050` US2 | Lê Quốc Hưng (`SCRUM-53`) | Implemented |
+| `UC-050-03` | Manage Concurrent Kitchen Timers & Alarms | Guest | 5.5 | `050` US3 | Lê Quốc Hưng (`SCRUM-53`) | Implemented |
+| `UC-050-04` | Hands-Free Voice-Assisted Cooking Navigation | Guest | 5.5 | `050` US4 | Lê Quốc Hưng (`SCRUM-53`) | Implemented |
+| `UC-050-05` | Session Recovery & Interruption Protection | Guest | 5.5 | `050` US5 | Lê Quốc Hưng (`SCRUM-53`) | Implemented |
+| `UC-060-01` | Create Recipe with Wizard & Submit for Review | Member | 5.6 | `060` US1 | Nguyễn Đức Duy (`SCRUM-51`) | Implemented |
+| `UC-060-02` | Save & Resume Draft | Member | 5.6 | `060` US2 | Nguyễn Đức Duy (`SCRUM-51`) | Implemented |
+| `UC-060-03` | Revise Recipe after Moderator Decision | Member | 5.6 | `060` US3 | Nguyễn Đức Duy (`SCRUM-51`) | Partial — resubmit, withdraw; copy/delete not built |
+| `UC-060-04` | Manage My Recipes | Member | 5.6 | `060` US4 | Nguyễn Đức Duy (`SCRUM-51`) | Partial — tabs, resume, withdraw; delete/archive/restore not built |
+| `UC-060-05` | Edit Published Recipe | Member | 5.6 | `060` US5 | Nguyễn Đức Duy (`SCRUM-51`) | Not built |
+| `UC-060-06` | Archive, Restore or Delete Recipe | Member | 5.6 | `060` US6 | Nguyễn Đức Duy (`SCRUM-51`) | Not built |
+| `UC-060-07` | Propose New Ingredient | Member | 5.6 | `060` US1 scenario 4, FR-006, FR-007, clarification Q3 | Nguyễn Đức Duy (`SCRUM-51`) | Implemented |
+| `UC-070-01` | Rate & Review Recipe | Member | 5.7 | `070` US1 | Trần Nguyễn Công Chung (`SCRUM-54`) | Implemented |
+| `UC-070-02` | Upload Cooksnap Photos | Member | 5.7 | `070` US2 | Trần Nguyễn Công Chung (`SCRUM-54`) | Implemented |
+| `UC-070-03` | Edit or Delete Own Review | Member | 5.7 | `070` US3 | Trần Nguyễn Công Chung (`SCRUM-54`) | Implemented |
+| `UC-070-04` | Browse, Sort & Filter Reviews | Guest | 5.7 | `070` US4 | Trần Nguyễn Công Chung (`SCRUM-54`) | Implemented |
+| `UC-070-05` | Report Review or Cooksnap | Member | 5.7 | `070` US5 | Trần Nguyễn Công Chung (`SCRUM-54`) | Implemented |
+| `UC-070-06` | Respond to Post-Cooking Review Prompt | Member | 5.7 | `070` US6 | Trần Nguyễn Công Chung (`SCRUM-54`) | Not built |
+| `UC-070-07` | Mark Review as Helpful *(new v2.0)* | Member | 5.7 | `070` US4 AS6, FR-022 | Nguyễn Đức Duy (`SCRUM-71`) | Implemented |
+| `UC-070-08` | Update Recipe Rating Summary *(included; new v2.0)* | — | 5.7 | `070` FR-009, FR-024, FR-025; US1 AS3, US3 AS3 – AS4, US5 AS6 | Nguyễn Đức Duy (`SCRUM-71`) | Implemented |
+| `UC-080-01` | Save Recipe with One Tap | Member | 5.8 | `080` US1 | Mai Văn Hiển (`SCRUM-50`) | In progress (PR #134) |
+| `UC-080-02` | Add Recipe to Collections | Member | 5.8 | `080` US2 | Mai Văn Hiển (`SCRUM-50`) | In progress (PR #134) |
+| `UC-080-03` | Create, Rename & Delete Collection | Member | 5.8 | `080` US3 | Mai Văn Hiển (`SCRUM-50`) | In progress (PR #134) |
+| `UC-080-04` | Browse Saved Recipes & Collections | Member | 5.8 | `080` US4, US5 | Mai Văn Hiển (`SCRUM-50`) | In progress (PR #134) |
+| `UC-090-01` | View Nutrition per Serving | Guest | 5.9 | `090` US1 | Nguyễn Thành Dự (`SCRUM-52`) | In progress (PR #143) |
+| `UC-090-02` | Estimate Nutrition on Publication or Change *(included)* | — | 5.9 | `090` US2, US5 | Nguyễn Thành Dự (`SCRUM-52`) | In progress (PR #143) |
+| `UC-090-03` | Validate AI Nutrition Estimate *(included)* | — | 5.9 | `090` US3 | Nguyễn Thành Dự (`SCRUM-52`) | In progress (PR #143) |
+| `UC-090-04` | View Allergen Warnings & AI Diet Labels | Guest | 5.9 | `090` US4 | Nguyễn Thành Dự (`SCRUM-52`) | In progress (PR #143) |
+| `UC-090-05` | Review, Recalculate & Hide Estimates | Administrator | 5.9 | `090` US7 | Nguyễn Thành Dự (`SCRUM-52`) | Not built |
+| `UC-100-01` | Moderate Recipe Submission | Moderator | 5.10 | `100` US1 | Trần Nguyễn Công Chung (`SCRUM-54`) | Implemented |
+| `UC-100-02` | Process Content Reports | Moderator | 5.10 | `100` US2 | Trần Nguyễn Công Chung (`SCRUM-54`) | Implemented |
+| `UC-100-03` | Manage User Accounts & Roles | Moderator *(suspend only)*; Administrator | 5.10 | `100` US3; `010` US3, FR-022 | Trần Nguyễn Công Chung (`SCRUM-54`) | Implemented |
+| `UC-100-04` | Manage Categories & Taxonomies | Administrator | 5.10 | `100` US4 | Trần Nguyễn Công Chung (`SCRUM-54`) | Implemented |
+| `UC-100-05` | Curate Featured Recipes | Administrator | 5.10 | `100` US5 | Trần Nguyễn Công Chung (`SCRUM-54`) | Implemented |
+| `UC-100-06` | View Dashboard & Audit Trail | Moderator *(dashboard only)*; Administrator | 5.10 | `100` US6, RBAC matrix | Trần Nguyễn Công Chung (`SCRUM-54`) | Implemented |
 
-**Totals:** 68 use cases (64 in `v0.2` plus 4 new in `v2.0`) — Mai Văn Hiển 13, Nguyễn Đức Duy 17 (13 + the 4 new use cases under `SCRUM-71`), Nguyễn Thành Dự 16, Lê Quốc Hưng 10, Trần Nguyễn Công Chung 12. Feature split: `010` 5, `011` 6, `020` 6, `030` 5, `031` 6, `040` 5, `050` 5, `060` 7, `070` 8, `080` 4, `090` 5, `100` 6. Use cases marked *(included)* have no primary actor because they only run inside another use case; their specification is written at the Brief level with a "Trigger" instead of a primary actor and linked from the base use cases.
+**Totals:** 68 use cases (64 in `v0.2` plus 4 new in `v2.0`; none added in `v3.0`) — Mai Văn Hiển 13, Nguyễn Đức Duy 17 (13 + the 4 new use cases under `SCRUM-71`), Nguyễn Thành Dự 16, Lê Quốc Hưng 10, Trần Nguyễn Công Chung 12. Feature split: `010` 5, `011` 6, `020` 6, `030` 5, `031` 6, `040` 5, `050` 5, `060` 7, `070` 8, `080` 4, `090` 5, `100` 6. Use cases marked *(included)* have no primary actor because they only run inside another use case; their specification is written at the Brief level with a "Trigger" instead of a primary actor and linked from the base use cases.
+
+*(v3.0)* **Status on `main`** (08/12/2026, `d580fbb`; legend in Section 1.2): 45 Implemented, 8 Partial, 8 In progress, 7 Not built. By feature: `010`, `011`, `031`, `100` fully implemented; `020` 4 of 6; `030` 3 of 5; `040` 1 of 5; `050` 4 of 5; `060` 3 of 7; `070` 7 of 8; `080` and `090` in open pull requests (except `UC-090-05`, not built).
 
 ---
 
@@ -819,6 +882,8 @@ This table is the official list of use-case IDs. Every row must have a specifica
 | `090` | 7 | `UC-090-01` – `05`; US6 (calories for search and planner) inside `UC-020-02` and `UC-030-01` |
 | `100` | 6 | `UC-100-01` – `06` |
 
+**Implementation coverage *(v3.0)*.** The final product on `main` realizes 45 use cases completely and 8 partly; 8 are in open pull requests (`080` in PR #134, `UC-090-01` – `04` in PR #143) and 7 are not built (`UC-020-05`, `UC-040-04`, `UC-040-05`, `UC-060-05`, `UC-060-06`, `UC-070-06`, `UC-090-05`). The status of each use case is in Section 5; open issue 10 lists what is carried over.
+
 **Old internal user stories.** The Sprint 3 plan in `project-plan.md` listed only US-01 – US-07. The model keeps all of them and adds the three features they did not cover:
 
 | Old user story | Use cases |
@@ -835,16 +900,17 @@ This table is the official list of use-case IDs. Every row must have a specifica
 ### 6.2. Open Issues
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT); Lê Quốc Hưng (LqHung06), issue 6 status in `v2.0.1` and `v2.0.2`*
 
-Issues 1 – 5 were raised in `v0.1` for the freeze of 02/11/2026; their status is updated to 13/11/2026. Issues 6 – 9 come from the `v2.0` self-audit (`SCRUM-70`). They concern other documents or specifications and do not block this model. The status of issue 6 was updated on 19/11/2026 (`v2.0.1`), after the Use-Case Specifications `v2.0` were merged, and on 20/11/2026 (`v2.0.2`), after `UC-100-02` was aligned.
+Issues 1 – 5 were raised in `v0.1` for the freeze of 02/11/2026; their status is updated to 13/11/2026. Issues 6 – 9 come from the `v2.0` self-audit (`SCRUM-70`). They concern other documents or specifications and do not block this model. The status of issue 6 was updated on 19/11/2026 (`v2.0.1`), after the Use-Case Specifications `v2.0` were merged, and on 20/11/2026 (`v2.0.2`), after `UC-100-02` was aligned. *(v3.0, 08/12/2026)* Issues 4, 7 and 9 are resolved against the final product and issue 10 is added.
 
 | # | Issue | Proposal | Owner | Status (13/11) |
 | :---: | :--- | :--- | :--- | :--- |
 | 1 | Vision §5.2 promises pantry matching ("find recipes by the ingredients in my fridge", old US-02), but spec `020` lists it as out of scope, so `UC-020-05` has no functional requirements yet. | Keep `UC-020-05` in the model and write it at the Brief level, marked as a planned increment; state the same in Vision §5.2 during `SCRUM-60`. | Nguyễn Đức Duy (PO) | **Resolved** — `UC-020-05` written at Brief level in UC Spec v1.1; Vision §5.2 marks pantry matching as a planned increment (`SCRUM-60`, Vision v2.0). |
 | 2 | Vision §5.11 refers to a specification `101-admin-analytics` that does not exist; analytics and the audit trail are `100` US6. | Map 5.10 to `100` only (`UC-100-06`) and correct §5.11 in `SCRUM-60`. | Nguyễn Đức Duy | **Resolved** — Vision §5.11 maps 5.10 to `100-admin-moderation` only (`SCRUM-60`, Vision v2.0). |
 | 3 | `UC-020-06` View Recipe Details has no user story in `020` (detail content is out of scope there), although `SCRUM-51` assigns the page frame to Duy. | Specify it in `SCRUM-51` from the blocks agreed in Section 4.11; each block owner confirms their row of the table. | Nguyễn Đức Duy, all owners | **Resolved** — specified as `UC-020-06` with extension points `EP-1` – `EP-6` (UC Spec §6); owners confirm their rows (UC Spec `OQ-020-03`). |
-| 4 | `UC-050-01` uses Guest as primary actor (as in `SCRUM-53`); spec `050` should confirm that cooking mode needs no account. | Hưng confirms; if sign-in is required, change the association to Member. | Lê Quốc Hưng | **Open** — spec `050` still does not say whether an account is needed; tracked as `[OQ-050-01]` in the Use-Case Specifications. The model keeps Guest. |
+| 4 | `UC-050-01` uses Guest as primary actor (as in `SCRUM-53`); spec `050` should confirm that cooking mode needs no account. | Hưng confirms; if sign-in is required, change the association to Member. | Lê Quốc Hưng | **Resolved** *(v3.0, 08/12/2026)* — the final product opens Cooking Mode at `/cooking/:recipeId` without sign-in (outside `RequireAuth` in `routes.tsx`), so Guest is correct. |
 | 5 | Included use cases (`UC-011-05`, `UC-031-03`, `UC-031-06`, `UC-090-02`, `UC-090-03`) have no human primary actor. | Write them at the Brief level with "Trigger" instead of "Primary Actor"; the reviewer of each owner checks consistency. | Hiển, Dự | **Resolved** — Use-Case Specifications `v1.4` write all five with a Trigger instead of a primary actor. The new included use case `UC-070-08` follows the same rule (issue 6). |
 | 6 | The four use cases added in `v2.0` (`UC-010-05`, `UC-011-06`, `UC-070-07`, `UC-070-08`) have no specification yet. In Use-Case Specifications `v1.4` their behaviour sits inside other use cases: Sign Out is `AF 2.13` of `UC-010-02`, the public profile is Step 10 and `AF 2.6` of `UC-011-02`, the helpful vote is Step 6 of `UC-070-04`, and the rating recalculation is repeated in `UC-070-01`, `UC-070-03`, `UC-070-05` and `UC-100-02`. | Under `SCRUM-71`, add the four specifications (`UC-070-08` with a Trigger, as in issue 5) and replace the moved steps by references; also reflect the changed relations of Section 4 (`UC-070-06` extended by `UC-070-01` / `UC-070-03`, `UC-070-02` extending `UC-070-03`, `UC-011-05` included by `UC-030-01` and `UC-031-05`, Moderator on `UC-100-03` and `UC-100-06`). | Nguyễn Đức Duy (`SCRUM-71`) | **Resolved** (19/11/2026; last point 20/11/2026) — Use-Case Specifications `v2.0` (`SCRUM-71`, 18/11/2026) specify the four use cases (`UC-070-08` with a Trigger), replace the moved steps of `UC-010-02`, `UC-011-02`, `UC-070-04` and the recalculation of `UC-070-01`, `UC-070-03`, `UC-070-05` by references, and state the changed relations of Section 4. The last point, `UC-100-02` (specification Section 13), was aligned on 20/11/2026: it now includes `UC-070-08` (`SCRUM-71`, PR #109). |
-| 7 | Vision §8 (Traceability to the Use-Case Model) lists `UC-070-01` – `UC-070-06` and `UC-010` / `UC-011` use cases only up to `v0.2` of this model. | Add `UC-010-05`, `UC-011-06`, `UC-070-07` and `UC-070-08` to Vision §8 at its next revision. | Nguyễn Đức Duy (PO) | **Open** |
+| 7 | Vision §8 (Traceability to the Use-Case Model) lists `UC-070-01` – `UC-070-06` and `UC-010` / `UC-011` use cases only up to `v0.2` of this model. | Add `UC-010-05`, `UC-011-06`, `UC-070-07` and `UC-070-08` to Vision §8 at its next revision. | Nguyễn Đức Duy (PO) | **Resolved** *(v3.0, 08/12/2026)* — Vision `v3.0` (`SCRUM-109`) lists the 68 use cases in §5.11, §8.1 and §8.2. |
 | 8 | The specifications disagree on the Cooksnaps of a deleted account: `011` FR-031 lists Cooksnaps among the data that is deleted, while `070` Edge Case 5 keeps them visible with the author shown as "Người dùng đã xóa". Reviews and ratings are kept in both. | Clarify in `011` or `070` (`/speckit-clarify`). The model is not affected: `UC-011-04` does not change the rating summary either way, so it does not include `UC-070-08`. | Mai Văn Hiển, Trần Nguyễn Công Chung | **Open** |
-| 9 | `UC-070-02` extends `UC-070-01` and `UC-070-03` because every Cooksnap belongs to a review (`070` data-model, `cooksnaps.review_id`), but `cooksnaps.review_id` is marked in the `070` data model as a proposed addition not yet in `full-schema.md` §4.9. | Add the column to the full schema when `070` is implemented in Sprint 04 Part E. If it is dropped, revisit the two «extend» relations. | Trần Nguyễn Công Chung | **Open** |
+| 9 | `UC-070-02` extends `UC-070-01` and `UC-070-03` because every Cooksnap belongs to a review (`070` data-model, `cooksnaps.review_id`), but `cooksnaps.review_id` is marked in the `070` data model as a proposed addition not yet in `full-schema.md` §4.9. | Add the column to the full schema when `070` is implemented in Sprint 04 Part E. If it is dropped, revisit the two «extend» relations. | Trần Nguyễn Công Chung | **Resolved** *(v3.0, 08/12/2026)* — `cooksnaps.review_id` is `NOT NULL` with `ON DELETE CASCADE` in `V501__community.sql` and is listed in `full-schema.md`; the two «extend» relations stay. |
+| 10 | *(v3.0)* The final product does not realize every modelled use case: `080` and `UC-090-01` – `04` are in open pull requests (#134, #143); the full Recipe Detail page and the meal-plan import into the shopping list are in PR #119; `UC-020-05`, `UC-040-04`, `UC-040-05`, `UC-060-05`, `UC-060-06`, `UC-070-06` and `UC-090-05` are not built; `UC-020-06`, `UC-030-02`, `UC-030-05`, `UC-040-02`, `UC-040-03`, `UC-050-01`, `UC-060-03` and `UC-060-04` are partial. | Keep all 68 use cases in the model with their status (Section 5) instead of deleting them, so the specifications and Spec Kit stay traceable; update the status when the pull requests are merged or the work is dropped. | Nguyễn Đức Duy (PO), feature owners | **Open** |

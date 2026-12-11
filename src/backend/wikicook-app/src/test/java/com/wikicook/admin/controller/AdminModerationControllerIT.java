@@ -2,7 +2,9 @@ package com.wikicook.admin.controller;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -22,7 +24,9 @@ import com.wikicook.support.AuthTestSupport;
 import com.wikicook.support.AuthTestSupport.SignedIn;
 import java.sql.Timestamp;
 import java.time.Instant;
+import java.util.Base64;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
@@ -39,6 +43,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpServletResponse;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.MockMvc;
 
 @SpringBootTest
@@ -47,6 +52,8 @@ import org.springframework.test.web.servlet.MockMvc;
 class AdminModerationControllerIT extends AbstractPostgresIT {
 
     private static final String BASE_URL = "/api/v1/admin/moderation/recipes";
+    private static final byte[] ONE_BY_ONE_PNG = Base64.getDecoder().decode(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=");
 
     @Autowired
     private MockMvc mvc;
@@ -327,5 +334,92 @@ class AdminModerationControllerIT extends AbstractPostgresIT {
                         .content(json.writeValueAsString(validBatch)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.processedCount").value(2));
+    }
+
+    @Test
+    @DisplayName("SCRUM-129 / F04: AD02 and AD03 return /api/v1/media/<key> URLs for uploaded cover and step media that serve image/png")
+    void uploadedCoverAndStepMediaUrlsInAd02AndAd03LoadDirectly() throws Exception {
+        SignedIn author = support.signedIn(Role.CONTRIBUTOR, AccountStatus.ACTIVE, true);
+
+        String draftJson = mvc.perform(post("/api/v1/recipes")
+                        .header("Authorization", author.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of("clientDraftId", UUID.randomUUID().toString()))))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        long recipeId = json.readTree(draftJson).get("id").asLong();
+
+        MockMultipartFile pngFile = new MockMultipartFile("file", "cover.png", "image/png", ONE_BY_ONE_PNG);
+        String uploadJson = mvc.perform(multipart("/api/v1/recipes/{id}/cover", recipeId)
+                        .file(pngFile)
+                        .header("Authorization", author.bearer()))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        String uploadedCoverUrl = json.readTree(uploadJson).get("coverImageUrl").asText();
+
+        String storageKey = jdbc.queryForObject(
+                "SELECT storage_key FROM recipe_media WHERE recipe_id = ? AND role = 'COVER'",
+                String.class, recipeId);
+        assertThat(storageKey).isNotBlank().endsWith(".png");
+        String expectedMediaUrl = "/api/v1/media/" + storageKey;
+        assertThat(uploadedCoverUrl).isEqualTo(expectedMediaUrl);
+
+        jdbc.update("""
+                UPDATE recipes
+                   SET title = 'Phở cuốn thịt bò',
+                       description = 'Món khai vị thanh mát.',
+                       cuisine_id = ?,
+                       category_id = ?,
+                       difficulty = 'EASY',
+                       prep_time_minutes = 15,
+                       cook_time_minutes = 15,
+                       servings = 4,
+                       status = 'PENDING',
+                       submitted_at = now()
+                 WHERE id = ?
+                """, cuisineId, categoryId, recipeId);
+
+        long stepId = jdbc.queryForObject("""
+                INSERT INTO recipe_steps (recipe_id, position, title, content, timer_seconds)
+                VALUES (?, 1, 'Cuốn phở', 'Trải bánh phở và cuốn đều tay.', 60)
+                RETURNING id
+                """, Long.class, recipeId);
+
+        jdbc.update("""
+                INSERT INTO recipe_media (
+                    recipe_id, step_id, role, position, storage_key, content_type, size_bytes, uploaded_by
+                ) VALUES (?, ?, 'STEP', 0, ?, 'image/png', ?, ?)
+                """, recipeId, stepId, storageKey, ONE_BY_ONE_PNG.length, author.userId());
+
+        // AD02: moderation queue item coverImageUrl
+        String queueJson = mvc.perform(get(BASE_URL).header("Authorization", moderatorA.bearer()))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        JsonNode queueItems = json.readTree(queueJson).get("items");
+        assertThat(queueItems).hasSize(1);
+        assertThat(queueItems.get(0).get("id").asLong()).isEqualTo(recipeId);
+        String ad02CoverUrl = queueItems.get(0).get("coverImageUrl").asText();
+        assertThat(ad02CoverUrl).isEqualTo(expectedMediaUrl);
+
+        // AD03: moderation detail coverImageUrl and step imageUrls
+        String detailJson = mvc.perform(get(BASE_URL + "/" + recipeId).header("Authorization", moderatorA.bearer()))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        JsonNode detail = json.readTree(detailJson);
+        String coverImageUrl = detail.get("coverImageUrl").asText();
+        String stepImageUrl = detail.get("steps").get(0).get("imageUrls").get(0).asText();
+        assertThat(coverImageUrl).isEqualTo(expectedMediaUrl);
+        assertThat(stepImageUrl).isEqualTo(expectedMediaUrl);
+
+        // Direct GET on returned URLs serves the uploaded PNG bytes (200 image/png)
+        mvc.perform(get(coverImageUrl))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType("image/png"))
+                .andExpect(content().bytes(ONE_BY_ONE_PNG));
+
+        mvc.perform(get(stepImageUrl))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType("image/png"))
+                .andExpect(content().bytes(ONE_BY_ONE_PNG));
     }
 }

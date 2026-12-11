@@ -8,6 +8,8 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.Optional;
+import java.util.UUID;
 import org.springframework.transaction.support.TransactionTemplate;
 
 /**
@@ -41,13 +43,20 @@ public class AiQuotaService {
      */
     public Reservation reserve(AiFeature feature, AiTrigger trigger, Long userId, Long recipeId,
                                LocalDate weekStart, Integer requestedSlots, Object constraints) {
+        return reserve(feature, trigger, userId, recipeId, weekStart, requestedSlots, constraints, null);
+    }
+
+    /** As above, keeping the client's {@code requestId} so {@link #constraintsOf} finds the row later (031 FR-040). */
+    public Reservation reserve(AiFeature feature, AiTrigger trigger, Long userId, Long recipeId,
+                               LocalDate weekStart, Integer requestedSlots, Object constraints, UUID requestId) {
         String constraintsJson = toJson(constraints);
         return transaction.execute(status -> {
             repository.lockFeature(feature);
             Instant now = clock.instant();
             boolean allowed = repository.countCalledLlmSince(feature, startOfDay(now)) < cap(feature);
             long id = repository.insert(new AiRequest(null, feature, userId, recipeId, null, trigger,
-                    AiOutcome.FAILED, allowed, false, weekStart, requestedSlots, null, constraintsJson, null, now));
+                    AiOutcome.FAILED, allowed, false, weekStart, requestedSlots, null, constraintsJson, null, now),
+                    requestId);
             return new Reservation(id, allowed);
         });
     }
@@ -61,6 +70,11 @@ public class AiQuotaService {
     /** Whether {@code feature} still has room in today's cap; reads only, the place is taken by {@link #reserve}. */
     public boolean dailyCapAvailable(AiFeature feature) {
         return repository.countCalledLlmSince(feature, startOfDay(clock.instant())) < cap(feature);
+    }
+
+    /** JSON constraints of the user's generation {@code requestId}; empty for another user's or an unknown id. */
+    public Optional<String> constraintsOf(long userId, UUID requestId) {
+        return repository.mealPlannerConstraints(userId, requestId);
     }
 
     public UserAllowance userAllowance(long userId) {
