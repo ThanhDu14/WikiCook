@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-07",
+  "source": "209e376",
+  "project": "wikicook-s103-07",
+  "commands": [
+    "up",
+    "setup base",
+    "down"
+  ],
+  "healthyBackend": true,
+  "syntheticAccountVerified": true,
+  "guardedFixtureApplied": true,
+  "publicPrivateCredentialMatches": 0,
+  "remainingProjectContainers": 0,
+  "remainingProjectVolumes": 0,
+  "privateRunDirectoryRemoved": true,
+  "scope": "Packaged environment helper reproduction; not additional acceptance case executions"
+}

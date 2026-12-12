@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-07",
+  "source": "209e376",
+  "week": "2026-12-14",
+  "execution": "Chromium browser-assisted; real frontend/API/database; local deterministic provider stub; not live AI or final RC",
+  "results": [
+    {
+      "id": "TC-UC-031-01-11",
+      "status": "Invalid run",
+      "actual": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+      "originalHarnessOutcome": "Fail",
+      "reason": "The harness clicked the non-interactive recipe title instead of its Ch\u1ecdn button. Corrected to click the button and await the POST response; attempt-06 passed."
+    }
+  ]
+}
