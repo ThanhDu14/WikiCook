@@ -1,0 +1,10 @@
+{
+  "project": "wikicook-s94-retest-20261209",
+  "composeDownExitCode": 0,
+  "remainingProjectContainers": 0,
+  "remainingProjectVolumes": 0,
+  "sharedProjectTargeted": false,
+  "privateCredentials": "Removed with private run directory after public-artifact secret scan",
+  "images": "local images kept as cache; runtime secrets were not build arguments",
+  "privateRunDirectoryExists": false
+}

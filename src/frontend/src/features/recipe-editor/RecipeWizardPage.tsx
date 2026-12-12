@@ -16,7 +16,8 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
   owner: string; recipeId?: number; draftKey: string; emailVerified: boolean; authenticated: boolean;
 }) {
   const navigate = useNavigate();
-  const { draft, options, save, edit, selectCover, saving, offline, error, storageError, conflict, resolveConflict, cover, coverUploadFailed, paused, locked, refresh, withdraw } =
+  const { draft, options, save, edit, selectCover, saving, offline, error, storageError, conflict, resolveConflict, cover, coverUploadFailed, paused, locked, refresh, withdraw,
+    recovering, recovery, resolveRecovery, retryRecovery } =
     useRecipeDraft(owner, recipeId, draftKey, authenticated);
   const [validateStep, setValidateStep] = useState<number>();
   const [linkedIssue, setLinkedIssue] = useState<Issue>();
@@ -67,7 +68,7 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
   const allIssues = [...localIssues.filter(local => !draft.issues.some(server => server.field === local.field && codeIsWarning(local.code) === codeIsWarning(server.code))), ...draft.issues];
   const errors = allIssues.filter(issue => !codeIsWarning(issue.code));
   const warnings = allIssues.filter(issue => codeIsWarning(issue.code));
-  const submitDisabled = saving || offline || !authenticated || !emailVerified || Boolean(conflict) || errors.length > 0;
+  const submitDisabled = saving || recovering || offline || !authenticated || !emailVerified || Boolean(conflict) || errors.length > 0;
   const errorAt = (name: string) => (validateStep === step || paused)
     ? errors.find(issue => issue.field === name || issue.field.startsWith(name + '[')) ?? (linkedIssue?.field === name ? linkedIssue : undefined)
     : undefined;
@@ -85,7 +86,8 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
     if (issue && !codeIsWarning(issue.code)) setLinkedIssue(issue);
     void save();
   };
-  const saveStatus = saving ? 'Đang lưu…' : storageError ? 'Không lưu được trên máy này' : offline
+  const saveStatus = recovering ? 'Chờ đối chiếu bản nháp · thay đổi được giữ trên máy này'
+    : saving ? 'Đang lưu…' : storageError ? 'Không lưu được trên máy này' : offline
     ? 'Ngoại tuyến · thay đổi được giữ trên máy này'
     : draft.dirty ? 'Đã lưu trên máy · chờ đồng bộ'
       : draft.savedAt ? `Đã lưu lúc ${new Date(draft.savedAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}` : 'Bản nháp mới';
@@ -111,6 +113,8 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
         <section className="wx-panel re-panel" aria-labelledby="recipe-step-title">
           <h2 className="wk-h2" id="recipe-step-title" ref={sectionTitle} tabIndex={-1}>{stepNames[step - 1]}</h2>
           {error && <p className="wk-banner wk-banner--danger" role="alert">{error}</p>}
+          {recovering && !recovery && error && <button type="button" className="wk-btn wk-btn--secondary"
+            disabled={offline || !authenticated} onClick={retryRecovery}>Thử đối chiếu lại</button>}
           {coverUploadFailed && draft.coverPending && <div className="wk-banner wk-banner--info">
             <p>Ảnh bìa vẫn được giữ trên máy này. Bạn có thể tải lại mà không cần chọn lại ảnh.</p>
             <button type="button" className="wk-btn wk-btn--secondary" disabled={saving || offline || !authenticated || Boolean(conflict)}
@@ -130,7 +134,7 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
           </div>}
           <footer className="re-actions">
             {step > 1 && <button type="button" className="wk-btn wk-btn--secondary" disabled={saving} onClick={() => jump(step - 1)}>Quay lại</button>}
-            <button type="button" className="wk-btn wk-btn--secondary" disabled={saving || Boolean(conflict)} onClick={() => void save()}>Lưu nháp</button>
+            <button type="button" className="wk-btn wk-btn--secondary" disabled={saving || recovering || Boolean(conflict)} onClick={() => void save()}>Lưu nháp</button>
             {step < 6
               ? <button type="button" className="wk-btn wk-btn--primary" disabled={saving} onClick={() => jump(step + 1, true)}>Tiếp</button>
               : <button type="button" className="wk-btn wk-btn--primary"
@@ -138,6 +142,17 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
           </footer>
         </section>
       </div>
+      {recovery && <WizardDialog title="Khôi phục bản nháp">
+        <p>Có thay đổi chưa đồng bộ trên máy này. So sánh và chọn bản muốn giữ trước khi tiếp tục lưu.</p>
+        <div className="re-grid">
+          <DraftVersion label="Máy chủ" title={recovery.general.title} timestamp={recovery.updatedAt} />
+          <DraftVersion label="Máy này" title={document.general.title} timestamp={draft.editedAt} />
+        </div>
+        <div className="wk-dialog__actions">
+          <button type="button" className="wk-btn wk-btn--secondary" onClick={() => resolveRecovery(false)}>Dùng bản trên máy chủ</button>
+          <button type="button" className="wk-btn wk-btn--primary" onClick={() => resolveRecovery(true)}>Khôi phục bản trên máy này</button>
+        </div>
+      </WizardDialog>}
       {conflict && <WizardDialog title="Xung đột bản nháp">
         <p>Bản nháp đã thay đổi trên thiết bị khác. Chọn phiên bản bạn muốn giữ.</p>
         <div className="re-grid">

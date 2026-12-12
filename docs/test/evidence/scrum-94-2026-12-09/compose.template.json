@@ -1,0 +1,88 @@
+{
+  "name": "wikicook-s94-retest-20261209",
+  "services": {
+    "db": {
+      "image": "pgvector/pgvector:pg16",
+      "environment": {
+        "POSTGRES_DB": "wikicook",
+        "POSTGRES_USER": "wikicook",
+        "POSTGRES_PASSWORD": "${S94_DATABASE_PASSWORD:?set a private disposable test value}",
+        "TZ": "Asia/Ho_Chi_Minh"
+      },
+      "volumes": [
+        "pgdata:/var/lib/postgresql/data"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -U wikicook -d wikicook"
+        ],
+        "interval": "3s",
+        "timeout": "3s",
+        "retries": 20
+      },
+      "mem_limit": "384m"
+    },
+    "mailpit": {
+      "image": "axllent/mailpit",
+      "ports": [
+        "127.0.0.1:18094:8025"
+      ],
+      "mem_limit": "128m"
+    },
+    "app": {
+      "image": "wikicook-s94-retest-app:4fc9622",
+      "environment": {
+        "DB_URL": "jdbc:postgresql://db:5432/wikicook",
+        "DB_USER": "wikicook",
+        "DB_PASSWORD": "${S94_DATABASE_PASSWORD:?set a private disposable test value}",
+        "WIKICOOK_AI_MODE": "mock",
+        "WIKICOOK_AI_EMBEDDING_RECONCILE_ON_STARTUP": "false",
+        "WIKICOOK_DEV_STUBS_ENABLED": "false",
+        "WIKICOOK_JWT_SECRET": "${S94_JWT_SECRET:?set a private disposable test value}",
+        "WIKICOOK_EMAIL_HASH_KEY": "${S94_EMAIL_HASH_KEY:?set a private disposable test value}",
+        "WIKICOOK_PUBLIC_BASE_URL": "http://127.0.0.1:13094",
+        "WIKICOOK_AUTH_COOKIE_SECURE": "false",
+        "MAIL_HOST": "mailpit",
+        "MAIL_PORT": "1025",
+        "WIKICOOK_MAIL_FROM": "no-reply@pa5-fixture.invalid",
+        "WIKICOOK_MEDIA_DIR": "/var/lib/wikicook/media",
+        "WIKICOOK_REVIEW_STORAGE_ROOTPATH": "/var/lib/wikicook/media/cooksnaps",
+        "WIKICOOK_BOOTSTRAP_ADMIN_EMAIL": "${S94_ADMIN_EMAIL:?set a private disposable test value}",
+        "WIKICOOK_BOOTSTRAP_ADMIN_PASSWORD": "${S94_ADMIN_PASSWORD:?set a private disposable test value}",
+        "TZ": "Asia/Ho_Chi_Minh"
+      },
+      "volumes": [
+        "media:/var/lib/wikicook/media"
+      ],
+      "ports": [
+        "127.0.0.1:18084:8080"
+      ],
+      "depends_on": {
+        "db": {
+          "condition": "service_healthy"
+        },
+        "mailpit": {
+          "condition": "service_started"
+        }
+      },
+      "mem_limit": "1024m"
+    },
+    "web": {
+      "image": "wikicook-s94-retest-web:4fc9622",
+      "ports": [
+        "127.0.0.1:13094:80"
+      ],
+      "depends_on": {
+        "app": {
+          "condition": "service_healthy"
+        }
+      },
+      "mem_limit": "128m"
+    }
+  },
+  "volumes": {
+    "pgdata": {},
+    "media": {}
+  }
+}

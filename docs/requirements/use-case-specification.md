@@ -358,24 +358,17 @@ Allows a cook to import ingredient sets into their active shopping list from an 
 - **Primary Actor:** **Busy Home Cook** (Member, holding device in one hand in supermarket).
 
 #### 3. Description
-Provides the primary in-store shopping experience. Items are grouped under standard supermarket department headers. The actor checks off items with oversized touch targets, sees items cross out and move to a collapsed "Đã mua" (Purchased) section within 50ms, inspects a live progress meter, soft-clears purchased items with a 5-second undo toast, and reassigns items to different aisles with optional permanent preference persistence.
+Provides the primary in-store shopping experience. Items are grouped by dish (spec 040 Q14, revised 2026-12-09): a "Dùng chung nhiều món" section, one section per dish, then "Món tự thêm". The actor checks off items with oversized touch targets, sees items cross out in place within 50ms (a dish bought in full moves to the end), inspects a live progress meter, soft-clears purchased items with a 5-second undo toast, and reassigns items to different aisles with optional permanent preference persistence.
 
 #### 4. Preconditions
 - The active shopping list contains at least one item.
 - The user is in the shopping list view.
 
 #### 5. Basic Flow
-1. **View Aisle Groupings:** The actor views the active list. Items are organized under standardized aisle category headers:
-   - "Rau củ quả" (Produce)
-   - "Thịt & Hải sản" (Meat & Seafood)
-   - "Trứng & Sữa" (Dairy & Eggs)
-   - "Gia vị & Đồ khô" (Pantry & Spices)
-   - "Thực phẩm đông lạnh" (Frozen)
-   - "Đồ dùng khác" (General / Household)
-   Each header displays an icon and an unpurchased item badge count.
+1. **View Dish Groupings:** The actor views the active list, grouped by dish (spec 040 Q14): "Dùng chung nhiều món" (ingredients of 3+ dishes, listed once with their total), one section per dish with its cover photo, "×N" when planned N times and its own share of each ingredient, then "Món tự thêm". Each section shows its unpurchased count ("còn 3/5", "Đã đủ"); 6 sections per page. Each item keeps its aisle, shown in the item details.
 2. **Check Off Item:** As the actor places an item (e.g., "Cà chua, 500g") into their supermarket cart, they tap the checkbox (dimension $\ge 48 \times 48$px).
-3. **Optimistic Visual Update:** In $< 50$ms, the system updates the checkbox to checked, strikes through the text, decrements the category badge count, and updates the top sticky progress bar (e.g., *"Đã mua 5/12 món (42%)"*).
-4. **Relocate to Purchased Section:** The item smoothly animates and relocates into a collapsed `"Đã mua"` subsection at the bottom of the category.
+3. **Optimistic Visual Update:** In $< 50$ms, the system updates the checkbox to checked, strikes through the text, decrements the section count, and updates the top sticky progress bar (e.g., *"Đã mua 5/12 món (42%)"*).
+4. **Finish a Dish:** The item stays in place, struck through; once every item of a section is checked, the section shows "Đã đủ" and moves to the end of the list.
 5. **Soft-Clear Purchased Items:** After checking several items, the actor taps "Xóa các món đã mua" (Clear Purchased Items) at the bottom of the list.
 6. **Execute Soft-Clear:** The system sets `isCleared = true` on all checked items, instantly hides them from the active checklist view, and displays a 5-second transient undo snackbar: *"Đã xóa 5 món đã mua. [Hoàn tác]"*.
 7. **Complete Shopping Trip:** The actor proceeds through all aisles until the progress bar reaches 100% (*"Đã mua 12/12 món (100%)"*).
@@ -541,16 +534,16 @@ Allows a user to export the active shopping list into clean, structured plain te
 #### 5. Basic Flow
 1. **Open Share Menu:** In the shopping list view, the actor taps the "Chia sẻ" (Share) action button.
 2. **Select Copy Plaintext:** The actor selects "Sao chép danh sách" (Copy List).
-3. **Format Text:** The system reads the active list, filters unpurchased items (or all items, depending on user settings), groups items under aisle headers with appropriate icons, and generates a structured text string:
+3. **Format Text:** The system reads the active list, filters unpurchased items (or all items, depending on user settings), groups items by dish as on screen (spec 040 Q14), and generates a structured text string:
    ```text
-   🛒 DANH SÁCH MUA SẮM WIKICOOK (28/10/2026)
+   Danh sách tuần 14/12
 
-   🥬 RAU CỦ QUẢ
-   [ ] Cà chua: 500 g
-   [ ] Hành lá: 2 nhánh
+   Dùng chung nhiều món
+   [ ] Hành lá — 3 nhánh
 
-   🥩 THỊT & HẢI SẢN
-   [ ] Thịt bò: 1 kg
+   Bò kho ×2
+   [ ] Thịt bò — 1 kg
+   [x] Cà rốt — 2 củ
    ```
 4. **Copy to Clipboard:** The system writes the string to the system clipboard via `navigator.clipboard.writeText()` and displays a confirmation toast: *"Đã sao chép danh sách vào clipboard"*.
 5. **Share via Messaging:** The actor switches to Zalo/SMS and pastes the text to send to their family member.

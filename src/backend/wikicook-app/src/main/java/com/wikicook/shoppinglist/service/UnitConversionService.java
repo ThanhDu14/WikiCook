@@ -78,6 +78,11 @@ public class UnitConversionService {
         return new ConvertedQuantity(formatDecimal(quantity), rawUnit);
     }
 
+    /** A countable unit (quả, củ, ...): its quantity is rounded up to a whole number. */
+    public boolean isDiscreteUnit(String unit) {
+        return unit != null && DISCRETE_UNITS.contains(unit.trim().toLowerCase(Locale.ROOT));
+    }
+
     public boolean areUnitsCompatible(String unitA, String unitB) {
         if (unitA == null || unitB == null) {
             return false;
