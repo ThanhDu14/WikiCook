@@ -1,0 +1,7 @@
+Running 1 test using 1 worker
+
+  ✓  1 [desktop] › e2e-stack/ai-planner-case04.spec.ts:12:1 › TC-UC-031-01-04: past days, elapsed meal and previous week are excluded (4.6s)
+
+  1 passed (6.1s)
+(node:142054) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
