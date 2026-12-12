@@ -69,6 +69,8 @@ Grocery shopping preparation in modern households is frequently plagued by manua
   $\rightarrow$ **A**: Reassigning an aisle updates the item on the active shopping list immediately. In the reassignment modal, the system provides an optional checkbox *"Ghi nhớ quầy này cho các lần mua sau"* (Persist for future grocery trips). When enabled, this preference is saved to the user's account (`UserAislePreference`), overriding the system default aisle category whenever that canonical ingredient is imported in future lists.
 - **Q13: What happens to item completion states (`isChecked`, `isCleared`) when an archived shopping list is restored as active from history?**  
   $\rightarrow$ **A**: Restoring an archived list prompts the user to archive the existing active list and automatically resets all items to unpurchased status (`isChecked = false`, `isCleared = false`). Ingredient names, scaled quantities, units, and custom aisle assignments are fully preserved, presenting an immediate, fresh checklist ready for a new grocery trip.
+- **Q14: How is the active list laid out: by supermarket aisle or by dish?** *(decided 2026-12-09, PR #119)*  
+  $\rightarrow$ **A**: By dish. Home cooks plan the week dish by dish, and a list read dish by dish shows at once what a dish still lacks. The active list shows a **"Dùng chung nhiều món"** section first (an ingredient needed by 3 dishes or more, listed once with its total), then **one section per dish** in order of first appearance, with its cover photo and "×N" when it is planned N times, then **"Món tự thêm"** for items the user typed in. An ingredient of two dishes is split between them, each showing its own share, rounded up for countable units and in g/kg or ml/l like the backend; when no share can be worked out (amounts in different units, or a quantity the user edited) it is listed once, with its total, under "Dùng chung". A dish whose every ingredient is shared keeps its section, showing its share of them. Every item is still stored with its aisle (`aisleCategoryId`): the aisle is used for custom items, aisle reassignment (FR-011) and the read-only archived history, which stays grouped by aisle. The active list shows **6 sections per page**; sections bought in full move to the end. This supersedes the aisle layout of US3, FR-010, FR-015 and FR-023 for the active list.
 
 ---
 
@@ -113,27 +115,22 @@ As a **cook preparing several meals**, I want ingredients across recipes to auto
 
 ---
 
-### User Story 3 - Supermarket Aisle Categorization & In-Store Checklist (Priority: P1 - Core MVP)
+### User Story 3 - Dish-Grouped In-Store Checklist (Priority: P1 - Core MVP)
 
-As a **shopper walking through supermarket aisles**, I want my shopping list automatically organized by supermarket department with large, responsive checkboxes, so that I can efficiently check off items with one hand as I fill my shopping cart.
+*Layout revised 2026-12-09 (Q14): the active list is grouped by dish; items keep their aisle for custom items, reassignment and archived history.*
+
+As a **shopper at the market**, I want my shopping list organized dish by dish, with large, responsive checkboxes, so that I can see what each planned dish still lacks and check off items with one hand as I fill my cart.
 
 **Why this priority**: Essential physical ergonomics. Prevents users from backtracking through supermarket aisles and ensures effortless single-handed mobile operation.
 
-**Independent Test**: Open a list with 15 mixed items. Verify items are automatically sorted into 6 aisle categories. Tap 5 checkboxes with one hand; verify items smoothly cross out, increment the progress meter, and move to the "Purchased" section within 50ms.
+**Independent Test**: Import a week of 4 dishes (15 items, one of them used by 3 dishes). Verify the list shows "Dùng chung nhiều món" with that item, then one section per dish, then "Món tự thêm". Tap 5 checkboxes with one hand; verify items cross out and the progress meter increments within 50ms, and a dish bought in full moves to the end.
 
 **Acceptance Scenarios**:
 
-1. **Given** a shopping list containing ingredients across various food groups, **When** the list is displayed, **Then** items are grouped under standardized aisle headers:
-   - "Rau củ quả" (Produce)
-   - "Thịt & Hải sản" (Meat & Seafood)
-   - "Trứng & Sữa" (Dairy & Eggs)
-   - "Gia vị & Đồ khô" (Pantry & Spices)
-   - "Thực phẩm đông lạnh" (Frozen)
-   - "Đồ dùng khác" (General / Household)
-   Each section displays a distinct icon and badge count of unpurchased items.
-2. **Given** an unpurchased item, **When** the user taps the checkbox (minimum touch target $48 \times 48$ pixels), **Then** within 50ms the checkbox toggles to checked, item text receives a strikethrough styling, and the item relocates to a collapsed "Đã mua" (Purchased) subsection at the bottom of the category.
+1. **Given** a shopping list built from several dishes, **When** the list is displayed, **Then** items are grouped as in Q14: "Dùng chung nhiều món" (ingredients of 3+ dishes, or of 2 dishes whose shares cannot be split), one section per dish with its cover photo, "×N" and its own share of each ingredient, then "Món tự thêm". Each section shows the count of unpurchased items ("còn 3/5", "Đã đủ"), 6 sections per page.
+2. **Given** an unpurchased item, **When** the user taps the checkbox (minimum touch target $48 \times 48$ pixels), **Then** within 50ms the checkbox toggles to checked and the item text receives a strikethrough styling in place; a section whose items are all bought moves to the end of the list.
 3. **Given** items are checked or unchecked, **When** the checklist state changes, **Then** a sticky progress bar at the top of the viewport updates in real time (e.g., "Đã mua 12/18 món (67%)").
-4. **Given** items in the "Đã mua" section, **When** the user accidentally checks an item, **Then** tapping the checked box immediately returns the item to its active aisle category with normal font styling.
+4. **Given** a checked item, **When** the user taps its checkbox again, **Then** the item immediately returns to normal font styling and its section moves back among the unfinished ones.
 5. **Given** several checked items in the "Đã mua" subsection, **When** the user taps "Xóa các món đã mua", **Then** the items are soft-cleared from active view, an undo snackbar appears for 5 seconds allowing restoration, an expandable toggle "Xem các món đã dọn dẹp" appears at the bottom of the list, and all soft-cleared items remain preserved when the list is archived to history.
 6. **Given** an ingredient assigned to an aisle, **When** the user drags or selects "Chuyển quầy", **Then** the item moves to the selected aisle immediately, and if the user checks "Ghi nhớ quầy này cho các lần mua sau", the system persists this preference for all future recipe imports for their account.
 
@@ -163,20 +160,23 @@ As a **home cook who shares household chores**, I want to export my shopping lis
 
 **Why this priority**: Critical for collaboration in multi-person households where one person plans the menu and another person does the physical grocery shopping.
 
-**Independent Test**: From an active 15-item list, tap "Sao chép văn bản". Paste into a text editor; verify items are neatly structured with aisle headers and checkable brackets `[ ]`. Trigger print preview (Ctrl+P); verify layout reformats into a clean 2-column paper checklist without web headers.
+**Independent Test**: From an active 15-item list, tap "Sao chép văn bản". Paste into a text editor; verify items are neatly structured with dish headers (as on screen, Q14) and checkable brackets `[ ]`. Trigger print preview (Ctrl+P); verify layout reformats into a clean 2-column paper checklist without web headers.
 
 **Acceptance Scenarios**:
 
-1. **Given** an active shopping list with items, **When** the user taps "Sao chép danh sách", **Then** the system formats the items into structured markdown/plaintext grouped by aisle and copies it to the system clipboard, accompanied by a toast notification "Đã sao chép danh sách vào clipboard".
+1. **Given** an active shopping list with items, **When** the user taps "Sao chép danh sách", **Then** the system formats the items into structured plaintext grouped by dish, as on screen (Q14), and copies it to the system clipboard, accompanied by a toast notification "Đã sao chép danh sách vào clipboard".
    ```text
-   🛒 DANH SÁCH MUA SẮM WIKICOOK (16/10/2026)
-   
-   🥬 RAU CỦ QUẢ
-   [ ] Cà chua: 500 g
-   [ ] Hành lá: 2 nhánh
-   
-   🥩 THỊT & HẢI SẢN
-   [ ] Thịt bò: 1 kg
+   Danh sách tuần 14/12
+
+   Dùng chung nhiều món
+   [ ] Hành lá — 3 nhánh
+
+   Bò kho ×2
+   [ ] Thịt bò — 1 kg
+   [x] Cà rốt — 2 củ
+
+   Món tự thêm
+   [ ] Nước mắm — 1 chai
    ```
 2. **Given** the user triggers the browser print command (via browser menu or "In danh sách" button), **When** print media styles are applied, **Then** web navigation headers, buttons, footers, and floating controls are hidden, typography shifts to high-contrast monochrome, and items render in an ink-saving 2-column checklist layout.
 
@@ -207,12 +207,12 @@ As a **home cook who shares household chores**, I want to export my shopping lis
 - **FR-007**: System MUST automatically apply bidirectional unit conversions for metric quantities: converting values $\ge 1000\text{g} \to \text{kg}$ and $\ge 1000\text{ml} \to \text{l}$; and inversely converting fractional values $< 1\text{kg} \to \text{g}$ and $< 1\text{l} \to \text{ml}$.
 - **FR-008**: System MUST display incompatible measurement units (e.g., discrete count "quả" vs volume "ml", or culinary measures "thìa canh") as distinct sub-rows under the parent ingredient name rather than combining them into inaccurate sums.
 - **FR-009**: System MUST preserve and display item provenance, detailing the specific contribution amounts and recipe titles that compose each aggregated ingredient entry.
-- **FR-010**: System MUST render ingredients organized by standard supermarket aisle categories: Produce, Meat & Seafood, Dairy & Eggs, Pantry & Spices, Frozen, and General.
+- **FR-010**: System MUST render the active list grouped by dish (Q14): a "Dùng chung nhiều món" section for ingredients of 3+ dishes (or of 2 dishes whose shares cannot be split), one section per dish with its share of each ingredient, then "Món tự thêm"; 6 sections per page. Every item is listed once with its total except under a dish made only of shared ingredients. Items keep a standard aisle category (Produce, Meat & Seafood, Dairy & Eggs, Pantry & Spices, Frozen, General), shown in the item details and used to group the archived history.
 - **FR-011**: System MUST allow users to manually reassign any item to a different aisle category, with an optional toggle to persist the reassignment as a permanent user account preference for future recipe imports.
 - **FR-012**: System MUST allow users to add custom items with freeform name, optional quantity, optional unit, and selected aisle category.
 - **FR-013**: System MUST provide an interactive checkbox for each item with a minimum touch area of $48 \times 48$ pixels.
 - **FR-014**: System MUST update the visual checkmark, strikethrough styling, and category progress counter in under 50 milliseconds upon user interaction (Optimistic UI).
-- **FR-015**: System MUST move checked items into a collapsible "Đã mua" (Purchased) section at the bottom of the list or category view.
+- **FR-015**: System MUST keep a checked item in place with strikethrough styling and MUST move a section whose items are all checked to the end of the list.
 - **FR-016**: System MUST automatically uncheck an item and return it to the active unpurchased category if additional quantities are merged from subsequent recipe additions.
 - **FR-017**: System MUST allow users to manually edit the quantity of any item, marking it as user-adjusted while preserving the underlying source recipe definitions.
 - **FR-018**: System MUST provide a "Xóa các món đã mua" action that executes a soft-clear (`isCleared = true`) hiding checked items from the active in-store view while providing a 5-second transient undo snackbar, maintaining an on-demand view toggle, and preserving all cleared items upon list archival.
@@ -220,7 +220,7 @@ As a **home cook who shares household chores**, I want to export my shopping lis
 - **FR-020**: System MUST decouple local offline shopping list interactions from server-side JWT expiration, preventing unexpected logout redirects during offline in-store use.
 - **FR-021**: System MUST automatically synchronize locally queued mutations with the backend within 3.0 seconds of restoring internet connectivity, resolving conflicts via per-item last-write-wins with checked-state precedence.
 - **FR-022**: System MUST transition an active list to `ARCHIVED` status upon user completion, storing it in read-only historical records; and MUST support restoring an archived list to active status with all item purchase states automatically reset (`isChecked = false`, `isCleared = false`) for immediate re-use.
-- **FR-023**: System MUST support formatting and copying the complete shopping list as structured plain text to the system clipboard.
+- **FR-023**: System MUST support formatting and copying the complete shopping list as structured plain text to the system clipboard, grouped by dish as on screen.
 - **FR-024**: System MUST provide a print stylesheet that suppresses web navigation elements and prints a high-contrast 2-column paper checklist.
 - **FR-025**: System MUST enforce an upper limit of 200 items per shopping list to protect client memory performance.
 

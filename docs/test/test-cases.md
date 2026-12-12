@@ -392,9 +392,9 @@ Fill one row per execution per build on the integrated release candidate. Record
      curl -sf "http://localhost:8080/api/v1/recipes/$RECIPE_A_ID"
      # Expected: HTTP 200, "status":"PUBLISHED", 4 ingredients across groups ("500" + unit "g" -> "500 g", "100 gr" -> "100 gr"),
      # steps[0].timerSeconds == 300, and imageUrls pointing to /api/v1/media/05000000-0000-4000-8000-00000000000{1,3,5}.png.
-     curl -sI "http://localhost:8080/api/v1/media/05000000-0000-4000-8000-000000000001.png"
-     curl -sI "http://localhost:8080/api/v1/media/05000000-0000-4000-8000-000000000003.png"
-     curl -sI "http://localhost:8080/api/v1/media/05000000-0000-4000-8000-000000000005.png"
+     curl -fsS -D - -o /dev/null "http://localhost:8080/api/v1/media/05000000-0000-4000-8000-000000000001.png"
+     curl -fsS -D - -o /dev/null "http://localhost:8080/api/v1/media/05000000-0000-4000-8000-000000000003.png"
+     curl -fsS -D - -o /dev/null "http://localhost:8080/api/v1/media/05000000-0000-4000-8000-000000000005.png"
      # Expected for each: HTTP/1.1 200 and Content-Type: image/png.
 
      curl -sf "http://localhost:8080/api/v1/recipes/$RECIPE_B_ID"

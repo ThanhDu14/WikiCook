@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-09",
+  "sourceSha": "4fc9622464831208b423b7f9aecd594978723aa3",
+  "stats": {
+    "startTime": "2026-12-09T03:34:57.355Z",
+    "duration": 106498.41399999999,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "title": "real API handoff: UI cover, pending list, Moderator images, publication and published list",
+      "file": "recipe-editor-handoff.spec.ts",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 36058,
+      "httpData": "real isolated API"
+    },
+    {
+      "title": "real API wizard and My Recipes fit 360 px @phone",
+      "file": "recipe-editor-handoff.spec.ts",
+      "project": "phone",
+      "status": "passed",
+      "durationMs": 8752,
+      "httpData": "real isolated API"
+    },
+    {
+      "title": "real API: invalid save \u2192 corrected draft \u2192 pending \u2192 withdraw \u2192 revision \u2192 rejected copy",
+      "file": "recipe-editor-live.spec.ts",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 21667,
+      "httpData": "real isolated API"
+    },
+    {
+      "title": "main backend: draft, verification gate, cover, recovery, My Recipes, submit and withdraw",
+      "file": "recipe-editor-main.spec.ts",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 9588,
+      "httpData": "real isolated API"
+    },
+    {
+      "title": "edits and submits through all six wizard steps using the keyboard",
+      "file": "recipe-editor.spec.ts",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 5935,
+      "httpData": "per-test fake API"
+    },
+    {
+      "title": "all wizard steps and My Recipes fit 360 px @phone",
+      "file": "recipe-editor.spec.ts",
+      "project": "phone",
+      "status": "passed",
+      "durationMs": 5737,
+      "httpData": "per-test fake API"
+    }
+  ],
+  "traceCaptured": false,
+  "scope": "4 real-API journeys plus 2 per-test fake-API journeys, through the production nginx frontend"
+}

@@ -1,0 +1,18 @@
+{
+  "hookRed": {
+    "newTestsFailed": 15,
+    "reason": "recovery decision interface/guard missing before implementation"
+  },
+  "retryAfterEditRed": {
+    "testsFailed": 1,
+    "reason": "editing cleared comparison error and removed retry path; fixed"
+  },
+  "initialBrowser": {
+    "failed": 2,
+    "interrupted": 1,
+    "notRun": 3,
+    "failedReason": "harness compared nanosecond PUT timestamps to PostgreSQL-rounded GET strings; fixed to compare authoritative GET instants",
+    "interruption": "Stopped to correct the harness; the expiry journey exposed an overlapped leave-confirmation under the expiry prompt. UnsavedChangesDialog stacking was fixed before the clean rerun."
+  },
+  "initialBuild": "RTL test used unsupported ByRoleOptions.exact; removed. Final Docker build passed."
+}
