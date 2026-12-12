@@ -99,6 +99,8 @@ Scoped query: `project = SCRUM AND key >= SCRUM-91 ORDER BY key ASC`; all 44 iss
 ### Current Review and Release Queue
 *Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
 
+> **Status as of 09/12/2026.** The queue and file availability below reflect `main` at `4fc9622`. By the branch sync at `ea2470a`, #163, #134, #166, #161, #151, #149 (AI usage report), #153, #119, #164, #168 and #169 had merged. By `2497a01`, `main` also included #167 and #158. The original PR statuses and counts below are retained for that earlier date.
+
 At this read-back there are **15 open PRs, none APPROVED**. #134/#146/#164 have successful CI and no conflict but still require approval. Six PRs are conflicting: #119, #143, #144, #158, #159, #160; #119 is Draft. No merge was performed in this update.
 
 | Owner / reviewer queue | PRs and disposition |

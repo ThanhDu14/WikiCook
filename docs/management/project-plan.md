@@ -28,6 +28,7 @@
 | **Section 4.4** | Software Build & Release Plan (v0.1 → v1.0 RC) | **Mai Văn Hiển (MaiHien3507)** | **Lê Quốc Hưng (LqHung06)** | **Lê Quốc Hưng (LqHung06)** | `SCRUM-45` |
 | **Section 5** | Project Monitoring, Control & Definition of Done | **Lê Quốc Hưng (LqHung06)** | **Nguyễn Thành Dự (ThanhDu14)** | **Lê Quốc Hưng (LqHung06)** | `SCRUM-28` |
 | **Appendices** | Jira Board Verification & Revision History | **Mai Văn Hiển & Trần Nguyễn Công Chung** | **Lê Quốc Hưng (LqHung06)** | **Lê Quốc Hưng (LqHung06)** | `SCRUM-29`, `SCRUM-42` |
+| **Section 6** | PA5 operating plan and closeout draft — 05/12/2026, refreshed 07/12/2026 | **Lê Quốc Hưng (LqHung06)** | **Trần Nguyễn Công Chung (itzchugnn), pending** | **Lê Quốc Hưng (LqHung06)** | `SCRUM-115` |
 | **Section 7** | PA5 current status and outstanding acceptance — 09/12/2026 | **Lê Quốc Hưng (LqHung06), with Codex assistance** | **Trần Nguyễn Công Chung (itzchugnn), pending** | **Lê Quốc Hưng (LqHung06)** | `SCRUM-115` |
 
 ### Revision History
@@ -738,6 +739,8 @@ No Jira task in Sprint 2 or subsequent sprints may be transitioned to the **DONE
 | **`v1.4`** | 24/10/2026 | Nguyễn Thành Dự (`ThanhDu14`) | Lê Quốc Hưng | Sprint 02 close-out: corrected group number to Group 05, synchronized statuses in Section 2.3, the Sprint 2 Gantt chart and Appendix A with the final Jira board, and translated Jira task titles into English. |
 | **`v2.0-draft`** | 04/11/2026 | Mai Văn Hiển (`MaiHien3507`) | Lê Quốc Hưng — approved 06/11/2026 (editor: Nguyễn Đức Duy) | PA3 draft revision (`SCRUM-59`): Sprint 3 moved to the real milestones (done by 05/11/2026, Moodle deadline 00:00 on 08/11/2026, replacing 13/11); `Build v0.5` scope, date and gate aligned with the repository; risks `RSK-S3-01`–`RSK-S3-03`; new Sec 4.3.4; per-subsection attribution lines. Based on a consistency audit because no TA feedback was available; see `Changes.md`, section A. |
 | **`v2.0`** | 06/11/2026 | Mai Văn Hiển (`MaiHien3507`) | Lê Quốc Hưng — approved 06/11/2026 (editor: Nguyễn Đức Duy) | PA3 final revision (`SCRUM-67`): cross-checked with Vision `v2.0`, the Use-Case Model (10 features, 64 use cases) and the Sprint 03 Report; `Build v0.5` scope, gate, integration roadmap and environments corrected against `main` (Flyway `V001`–`V303` and `V401`–`V403`, in-process Mock LLM, CI steps, JaCoCo rule, health endpoint); Sprint 3 timeline task IDs aligned with the Jira due dates; ASM-03 and Sec 1.2 record that no TA feedback was received; attribution lines added to every subsection revised in PA3. Finalised on 06/11, one day after the `SCRUM-67` due date; see `Changes.md`, section A. |
+| **`v2.1-draft`** | 05/12/2026 | Lê Quốc Hưng (`LqHung06`) | Trần Nguyễn Công Chung (pending) | Added the PA5 schedule, ten-group evidence matrix, RC plan and risks in Section 6. Final retrospective and acceptance remain pending. |
+| **`v2.2-draft`** | 09/12/2026 | Lê Quốc Hưng (`LqHung06`), with Codex assistance | Trần Nguyễn Công Chung (pending) | Added the Section 7 snapshot at `4fc9622` covering Jira, PRs, merged fixes, pending retests and risks. Preserved Sections 1–6 and meeting history. No 11/12 Review or Retrospective outcome or final RC/ZIP approval was recorded. |
 
 
 ## 6. PA5 Operating Plan and Closeout Draft (SCRUM-115)
@@ -818,7 +821,9 @@ This is an evidence matrix, not a percentage of completed features. A merged sli
 ## 7. PA5 Current Status and Outstanding Acceptance — 09/12/2026 (SCRUM-115)
 *Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending this update | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
 
-This **v2.2-draft** is the current progress reference and supersedes Section 6 only for current-state statements. Sections 1–6, the 05–07/12 snapshots, earlier approvals and planned dates remain historical records. This update is not a Sprint Review/Retrospective, a Code Freeze declaration or a final release approval. No meeting outcome for **11/12/2026** is recorded.
+> **Status as of 09/12/2026.** The queue and file availability below reflect `main` at `4fc9622`. By the branch sync at `ea2470a`, #163, #134, #166, #161, #151, #149 (AI usage report), #153, #119, #164, #168 and #169 had merged. By `2497a01`, `main` also included #167 and #158. The original PR statuses and counts below are retained for that earlier date.
+
+On 09/12/2026, **v2.2-draft** superseded Section 6 for progress reporting. Sections 1–6, the 05–07/12 snapshots, earlier approvals and planned dates remain historical records. This update is not a Sprint Review/Retrospective, a Code Freeze declaration or a final release approval. No meeting outcome for **11/12/2026** is recorded.
 
 ### 7.1. Snapshot, Sources and Evidence Boundaries
 *Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
