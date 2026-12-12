@@ -1,3 +1,4 @@
+import { IngredientGroups } from '@/features/recipe-detail/components/IngredientGroups';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useIngredientAggregation, type RecipeForImport } from '../hooks/useIngredientAggregation';
@@ -85,26 +86,13 @@ export function RecipeIngredientsPanel({ recipe, importRecipe = defaultImport }:
           </button>
         </span>
       </div>
-      {groups.map((group, groupIndex) => (
-        <div key={`${group.name ?? ''}-${groupIndex}`} className="sx-stack" style={{ gap: 4 }}>
-          {group.name && <h3 className="wk-small wk-muted">{group.name}</h3>}
-          <ul
-            aria-label={group.name ?? undefined}
-            style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 0 }}
-          >
-            {group.rows.map((row, rowIndex) => (
-              <li key={`${row.ingredientId}-${rowIndex}`}>
-                <label className="wk-check">
-                  <input type="checkbox" />
-                  {ingredientLine(row.name, row.quantity, row.unit)}
-                  {row.optional && <span className="wk-muted"> (tùy chọn)</span>}
-                </label>
-                {row.note && <p className="wk-small wk-muted" style={{ margin: '0 0 4px 32px' }}>{row.note}</p>}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      <IngredientGroups checkable groups={groups.map((group, groupIndex) => ({
+        key: `${group.name ?? ''}-${groupIndex}`, name: group.name,
+        rows: group.rows.map((row, rowIndex) => ({
+          key: `${row.ingredientId}-${rowIndex}`,
+          line: ingredientLine(row.name, row.quantity, row.unit), note: row.note, optional: row.optional,
+        })),
+      }))} />
       {hasOptional && (
         <p className="wk-small wk-muted">Nguyên liệu tùy chọn không được thêm vào danh sách đi chợ.</p>
       )}
