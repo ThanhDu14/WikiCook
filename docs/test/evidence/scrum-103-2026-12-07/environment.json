@@ -1,0 +1,14 @@
+{
+  "source": "209e376ba1ca951f9878c3f6ff36f99a9e1bec01",
+  "date": "2026-12-07",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "backendImage": "sha256:401795f287742fb5120b39e39bb9c63d3dd9c6527c702242edadc4dbe2013d16",
+  "project": "wikicook-s103-07",
+  "apiPort": 18080,
+  "frontendPort": 15175,
+  "mailpitPort": 18025,
+  "provider": "local Gemini-shaped stub at stub:9000; dummy credential; no external provider",
+  "frontend": "Matching main frontend served by Vite, not a production-nginx build",
+  "fixtures": "Synthetic accounts and catalogue; base and small use separate fresh disposable volumes",
+  "acceptance": "Early suitable-build execution; final RC and physical-device verification remain pending"
+}

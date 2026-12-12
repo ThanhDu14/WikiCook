@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-07",
+  "source": "209e376",
+  "week": "2026-12-14",
+  "execution": "Chromium browser-assisted; real frontend/API/database; local deterministic provider stub; not live AI or final RC",
+  "results": [
+    {
+      "id": "TC-UC-031-01-09",
+      "status": "Pass",
+      "actual": {
+        "http": 200,
+        "mode": "AI",
+        "notice": null,
+        "items": [
+          {
+            "recipeId": 1,
+            "day": "MONDAY",
+            "meal": "BREAKFAST"
+          }
+        ],
+        "chooseSlots": [
+          {
+            "day": "TUESDAY",
+            "meal": "BREAKFAST"
+          },
+          {
+            "day": "WEDNESDAY",
+            "meal": "BREAKFAST"
+          }
+        ],
+        "allowanceBefore": 5,
+        "allowanceAfter": 4,
+        "stub": {
+          "mode": "mixed",
+          "generateCalls": 1,
+          "embeddingCalls": 1,
+          "forbiddenId": 7,
+          "slotCount": 3,
+          "candidateCount": 3
+        }
+      }
+    }
+  ]
+}
