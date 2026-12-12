@@ -1,0 +1,478 @@
+{
+  "checks": [
+    {
+      "name": "guest home and real UI registration/verification",
+      "result": "Pass"
+    },
+    {
+      "name": "wizard UI fields, quantities, save and reload",
+      "result": "Pass"
+    },
+    {
+      "name": "offline edit and real reconnect persistence",
+      "result": "Pass"
+    },
+    {
+      "name": "submit, Admin image and actual publish",
+      "result": "Pass"
+    },
+    {
+      "name": "guest real search and public detail",
+      "result": "Pass"
+    },
+    {
+      "name": "bookmark, collection persistence, cascading unsave",
+      "result": "Pass"
+    },
+    {
+      "name": "shopping checked state survives reload",
+      "result": "Fail",
+      "message": "Reproduced: checked state is React memory only; no persistence request in ChecklistScreen.onToggle."
+    },
+    {
+      "name": "planner and real 4-serving ingredient import",
+      "result": "Pass"
+    },
+    {
+      "name": "Cooking Mode timer and actual review POST/public persistence",
+      "result": "Pass"
+    }
+  ],
+  "pictures": [
+    {
+      "name": "01-home",
+      "filename": "01-home-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "02-register-empty",
+      "filename": "02-register-empty-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "03-profile",
+      "filename": "03-profile-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "04-admin-taxonomy",
+      "filename": "04-admin-taxonomy-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": [
+        {
+          "tag": "BUTTON",
+          "cls": "wk-tab",
+          "text": "Nguyên liệu",
+          "x": 270,
+          "y": 301,
+          "width": 94,
+          "height": 48
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-btn wk-btn--ghost wk-btn--sm",
+          "text": "Sửa",
+          "x": 625.484375,
+          "y": 540,
+          "width": 63,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-btn wk-btn--secondary wk-btn--sm",
+          "text": "Vô hiệu hóa",
+          "x": 696.484375,
+          "y": 540,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-btn wk-btn--ghost wk-btn--sm",
+          "text": "Xóa",
+          "x": 824.484375,
+          "y": 540,
+          "width": 64,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-btn wk-btn--ghost wk-btn--sm",
+          "text": "Sửa",
+          "x": 625.484375,
+          "y": 625,
+          "width": 63,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-btn wk-btn--secondary wk-btn--sm",
+          "text": "Vô hiệu hóa",
+          "x": 696.484375,
+          "y": 625,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-btn wk-btn--ghost wk-btn--sm",
+          "text": "Xóa",
+          "x": 824.484375,
+          "y": 625,
+          "width": 64,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-btn wk-btn--ghost wk-btn--sm",
+          "text": "Sửa",
+          "x": 625.484375,
+          "y": 710,
+          "width": 63,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-btn wk-btn--secondary wk-btn--sm",
+          "text": "Vô hiệu hóa",
+          "x": 696.484375,
+          "y": 710,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-btn wk-btn--ghost wk-btn--sm",
+          "text": "Xóa",
+          "x": 824.484375,
+          "y": 710,
+          "width": 64,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-btn wk-btn--ghost wk-btn--sm",
+          "text": "Sửa",
+          "x": 625.484375,
+          "y": 795,
+          "width": 63,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-btn wk-btn--secondary wk-btn--sm",
+          "text": "Vô hiệu hóa",
+          "x": 696.484375,
+          "y": 795,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-btn wk-btn--ghost wk-btn--sm",
+          "text": "Xóa",
+          "x": 824.484375,
+          "y": 795,
+          "width": 64,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-btn wk-btn--ghost wk-btn--sm",
+          "text": "Sửa",
+          "x": 625.484375,
+          "y": 880,
+          "width": 63,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-btn wk-btn--secondary wk-btn--sm",
+          "text": "Vô hiệu hóa",
+          "x": 696.484375,
+          "y": 880,
+          "width": 120,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "05-wizard-general",
+      "filename": "05-wizard-general-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "06-wizard-ingredients",
+      "filename": "06-wizard-ingredients-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "07-wizard-equipment",
+      "filename": "07-wizard-equipment-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "08-wizard-steps",
+      "filename": "08-wizard-steps-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "09-wizard-review",
+      "filename": "09-wizard-review-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "10-offline",
+      "filename": "10-offline-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "11-submit-dialog",
+      "filename": "11-submit-dialog-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [
+        {
+          "x": 19.00384521484375,
+          "y": 270.00946044921875,
+          "width": 321.9923095703125,
+          "height": 259.99383544921875,
+          "scrollHeight": 260,
+          "clientHeight": 260
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "12-pending",
+      "filename": "12-pending-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "13-admin-detail",
+      "filename": "13-admin-detail-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "14-guest-search",
+      "filename": "14-guest-search-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "15-detail-guest",
+      "filename": "15-detail-guest-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "16-collection-dialog",
+      "filename": "16-collection-dialog-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [
+        {
+          "x": 24,
+          "y": 468,
+          "width": 312,
+          "height": 308,
+          "scrollHeight": 308,
+          "clientHeight": 308
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "17-collections",
+      "filename": "17-collections-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "18-unsave-dialog",
+      "filename": "18-unsave-dialog-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "19-plan-dialog",
+      "filename": "19-plan-dialog-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [
+        {
+          "x": 32,
+          "y": 98.5,
+          "width": 296,
+          "height": 603,
+          "scrollHeight": 603,
+          "clientHeight": 603
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "20-planner",
+      "filename": "20-planner-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "21-import-dialog",
+      "filename": "21-import-dialog-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [
+        {
+          "x": 32,
+          "y": 32,
+          "width": 296,
+          "height": 736,
+          "scrollHeight": 888,
+          "clientHeight": 736
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "22-shopping",
+      "filename": "22-shopping-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "22b-shopping-reload",
+      "filename": "22b-shopping-reload-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "23-cooking-step1",
+      "filename": "23-cooking-step1-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "24-cooking-timer",
+      "filename": "24-cooking-timer-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "24b-cooking-expired",
+      "filename": "24b-cooking-expired-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "25-review-form",
+      "filename": "25-review-form-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [
+        {
+          "x": 32,
+          "y": 32,
+          "width": 296,
+          "height": 736,
+          "scrollHeight": 855,
+          "clientHeight": 736
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "26-posted-review",
+      "filename": "26-posted-review-360.png",
+      "viewport": 360,
+      "document": 360,
+      "headerLinks": [],
+      "dialogs": [],
+      "overflowing": []
+    }
+  ],
+  "errors": [],
+  "recipeId": 5
+}

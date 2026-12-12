@@ -1,0 +1,56 @@
+
+ RUN  v3.2.7 /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-ui-audit/src/frontend
+
+stderr | src/app/App.test.tsx > app shell > has the header of the screens: logo, main links, search and account (W-MP01)
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • GET /api/v1/saved-recipes/status?recipeIds=101,102
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | src/app/App.test.tsx > app shell > the shopping list import of a week goes to the shopping list until D builds it
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • GET /api/v1/shopping-lists/active/import/meal-plan/preview?weekStart=2026-11-30
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | src/app/App.test.tsx > app shell > renders the active shopping list at /shopping-list
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • GET /api/v1/saved-recipes/status?recipeIds=101,102
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+ ✓ src/features/admin/__tests__/ModerationQueueAndDetail.test.tsx (3 tests) 631ms
+   ✓ ModerationQueuePage (AD02) > renders ModerationDetailPage with diff pane, validates revision note length, and handles 409 conflict  336ms
+stderr | src/app/App.test.tsx > app shell > navigates back to the home page from the not-found page
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • GET /api/v1/saved-recipes/status?recipeIds=101,102
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+ ✓ src/features/admin/__tests__/AdminTaxonomyAndFeatured.test.tsx (2 tests) 935ms
+   ✓ AdminTaxonomyPage (AD08) & AdminFeaturedPage (AD09) > switches 4 tabs, creates category, displays 422 TAXONOMY_IN_USE warning, and soft-deactivates  384ms
+   ✓ AdminTaxonomyPage (AD08) & AdminFeaturedPage (AD09) > curates featured recipes (AD09): searches candidates, pins, reorders atomically, and unpins  548ms
+stderr | src/app/App.test.tsx > app shell > renders the account pages for a signed-in member
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • GET /api/v1/me/dietary-profile
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+ ✓ src/app/App.test.tsx (15 tests) 1034ms
+ ✓ src/features/admin/__tests__/AdminLayoutAndGuards.test.tsx (4 tests) 263ms
+
+ Test Files  4 passed (4)
+      Tests  24 passed (24)
+   Start at  22:55:49
+   Duration  5.32s (transform 1.58s, setup 1.18s, collect 6.19s, tests 2.86s, environment 1.70s, prepare 737ms)
+

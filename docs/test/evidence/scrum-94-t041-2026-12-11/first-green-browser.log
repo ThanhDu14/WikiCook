@@ -1,0 +1,20 @@
+[WebServer] (node:26283) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:26350) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 1 worker
+
+(node:26429) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › e2e/recipe-detail.spec.ts:132:1 › keyboard reaches servings/checklist/save/import/plan controls and returns from dialogs (22.4s)
+  ✓  2 [desktop] › e2e/recipe-detail.spec.ts:177:1 › retry by keyboard moves focus to the recovered recipe heading (2.9s)
+(node:27525) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [phone] › e2e/recipe-detail.spec.ts:92:1 › normal detail, cover/step image and video fit 360 px @phone (2.9s)
+  ✓  4 [phone] › e2e/recipe-detail.spec.ts:105:1 › maximum-length unbroken recipe text wraps inside 360 px @phone (2.9s)
+  ✓  5 [phone] › e2e/recipe-detail.spec.ts:118:1 › long import dialog fits 360 px and traps/restores keyboard focus @phone (5.4s)
+  ✓  6 [phone] › e2e/recipe-detail.spec.ts:163:1 › loading has a named status and remains within 360 px @phone (3.2s)
+  ✓  7 [phone] › e2e/recipe-detail.spec.ts:191:1 › 404 fits 360 px and its home action works by keyboard @phone (3.9s)
+
+  7 passed (49.5s)

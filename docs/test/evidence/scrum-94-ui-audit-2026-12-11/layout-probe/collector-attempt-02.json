@@ -1,0 +1,114 @@
+{
+  "result": "Fail",
+  "message": "page.waitForURL: Timeout 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/recipes/new\" until \"load\"\n============================================================",
+  "measurements": [
+    {
+      "width": 901,
+      "scrollWidth": 901,
+      "links": [
+        {
+          "label": "Khám phá",
+          "x": 164.9375,
+          "right": 288.9375,
+          "height": 44
+        },
+        {
+          "label": "Thực đơn",
+          "x": 292.9375,
+          "right": 410.9375,
+          "height": 44
+        },
+        {
+          "label": "Đi chợ",
+          "x": 414.9375,
+          "right": 508.9375,
+          "height": 44
+        },
+        {
+          "label": "Đã lưu",
+          "x": 512.9375,
+          "right": 606.9375,
+          "height": 44
+        },
+        {
+          "label": "Quản trị",
+          "x": 610.9375,
+          "right": 716.9375,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "links": [
+        {
+          "label": "Khám phá",
+          "x": 164.9375,
+          "right": 288.9375,
+          "height": 44
+        },
+        {
+          "label": "Thực đơn",
+          "x": 292.9375,
+          "right": 410.9375,
+          "height": 44
+        },
+        {
+          "label": "Đi chợ",
+          "x": 414.9375,
+          "right": 508.9375,
+          "height": 44
+        },
+        {
+          "label": "Đã lưu",
+          "x": 512.9375,
+          "right": 606.9375,
+          "height": 44
+        },
+        {
+          "label": "Quản trị",
+          "x": 610.9375,
+          "right": 716.9375,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1100,
+      "scrollWidth": 1100,
+      "links": [
+        {
+          "label": "Khám phá",
+          "x": 164.9375,
+          "right": 288.9375,
+          "height": 44
+        },
+        {
+          "label": "Thực đơn",
+          "x": 292.9375,
+          "right": 410.9375,
+          "height": 44
+        },
+        {
+          "label": "Đi chợ",
+          "x": 414.9375,
+          "right": 508.9375,
+          "height": 44
+        },
+        {
+          "label": "Đã lưu",
+          "x": 512.9375,
+          "right": 606.9375,
+          "height": 44
+        },
+        {
+          "label": "Quản trị",
+          "x": 610.9375,
+          "right": 716.9375,
+          "height": 44
+        }
+      ]
+    }
+  ]
+}

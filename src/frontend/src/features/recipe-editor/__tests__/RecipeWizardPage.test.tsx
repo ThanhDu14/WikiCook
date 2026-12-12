@@ -8,6 +8,7 @@ import { RequireAuth } from '@/features/auth/guards';
 import { recipeEditorHandlers } from '@/mocks/handlers/recipe';
 import { server } from '@/test/server';
 import { recipeEditorApi } from '../api';
+import { nullableDraft } from './dtoFixtures';
 import { MyRecipesPage } from '../MyRecipesPage';
 import { RecipeWizardPage } from '../RecipeWizardPage';
 import { draftInput, emptyDraft, statusNames, type DraftInput, type RecipeDraft } from '../model';
@@ -74,6 +75,33 @@ describe('the 060 recipe editor preview', () => {
     server.use(http.post('/api/v1/auth/refresh', () => new HttpResponse(null, { status: 401 })));
     renderWithAuth(routes, '/recipes/new');
     expect(await screen.findByText('Sign-in page')).toBeInTheDocument();
+  });
+
+  it('reopens nullable backend draft fields as empty controls and saves null quantity unchanged', async () => {
+    const user = userEvent.setup();
+    const wire = nullableDraft();
+    const saves: DraftInput[] = [];
+    server.use(
+      http.get('/api/v1/recipes/44004/draft', () => HttpResponse.json(wire)),
+      http.put('/api/v1/recipes/44004/draft', async ({ request }) => {
+        const input = await request.json() as DraftInput;
+        saves.push(input);
+        return HttpResponse.json({ ...wire, ...input, version: input.version + 1 });
+      }),
+    );
+    renderWithAuth(routes, '/recipes/44004/edit');
+    expect(await screen.findByRole('textbox', { name: 'Lượng' })).toHaveValue('');
+    await user.type(screen.getByRole('textbox', { name: 'Ghi chú' }), 'Nêm sau');
+    await user.click(screen.getByRole('button', { name: 'Lưu nháp' }));
+    await waitFor(() => expect(saves).toHaveLength(1));
+    expect(saves[0].ingredients[0].quantityText).toBeNull();
+    expect(saves[0].general.title).toBeNull();
+    expect(saves[0].general.difficulty).toBeNull();
+    expect(saves[0].ingredients[0]).not.toHaveProperty('clientKey');
+    await waitFor(() => expect(screen.getByRole('button', { name: /Thông tin chung/ })).toBeEnabled());
+    await user.click(screen.getByRole('button', { name: /Thông tin chung/ }));
+    expect(await screen.findByRole('textbox', { name: 'Tên công thức' })).toHaveValue('');
+    expect(screen.getByRole('combobox', { name: 'Độ khó' })).toHaveValue('');
   });
 
   it('validates forward navigation and can save and reopen an incomplete draft', async () => {
@@ -292,7 +320,7 @@ describe('the 060 recipe editor preview', () => {
     }
     expect(screen.getByRole('heading', { name: 'Nước dùng' })).toBeInTheDocument();
     expect(screen.getByText(/Thái miếng/)).toBeInTheDocument();
-    expect(screen.getByText(/Hẹn giờ 900 giây/)).toBeInTheDocument();
+    expect(screen.getByText('⏱ 15 phút')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Xem trước video' }));
     expect(screen.getByTitle('Xem trước video công thức')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Gửi duyệt' }));

@@ -1,0 +1,27 @@
+
+ RUN  v3.2.7 /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-ui-audit/src/frontend
+
+ ✓ src/features/shopping-list/hooks/useShoppingList.test.ts (12 tests) 819ms
+ ✓ src/features/shopping-list/components/AddCustomItemDialog.test.tsx (9 tests) 841ms
+ ✓ src/features/shopping-list/components/ChecklistScreen.test.tsx (16 tests) 1602ms
+stderr | src/features/shopping-list/components/RecipeIngredientsPanel.test.tsx > RecipeIngredientsPanel (W-NU01 ingredients panel, T048) > shows the ingredients at the base servings with the shopping button
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/features/shopping-list/components/RecipeIngredientsPanel.test.tsx (6 tests) 699ms
+ ✓ src/features/shopping-list/components/PreImportBottomSheet.test.tsx (10 tests) 573ms
+ ✓ src/features/shopping-list/components/ImportMealPlanDialog.test.tsx (6 tests) 674ms
+ ✓ src/features/shopping-list/components/ItemProvenanceModal.test.tsx (6 tests) 199ms
+ ✓ src/features/shopping-list/components/ArchivedHistory.test.tsx (7 tests) 389ms
+ ✓ src/features/shopping-list/components/Overlay.test.tsx (3 tests) 153ms
+ ✓ src/features/shopping-list/services/shoppingListApi.test.ts (10 tests) 99ms
+ ✓ src/features/shopping-list/components/ChecklistPersistence.test.tsx (5 tests) 554ms
+ ✓ src/features/shopping-list/hooks/useIngredientAggregation.test.ts (10 tests) 33ms
+ ✓ src/features/shopping-list/services/byDish.test.ts (8 tests) 12ms
+ ✓ src/features/shopping-list/services/exportText.test.ts (2 tests) 7ms
+
+ Test Files  14 passed (14)
+      Tests  110 passed (110)
+   Start at  23:16:54
+   Duration  9.02s (transform 697ms, setup 4.98s, collect 1.94s, tests 6.65s, environment 6.93s, prepare 2.57s)
+

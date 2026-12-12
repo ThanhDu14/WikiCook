@@ -1,0 +1,84 @@
+{
+  "baseline": "2497a01d0739e9940b9733c7273e7e913a637184",
+  "branch": "fix/SCRUM-94-demo-ui-audit",
+  "uncommitted": true,
+  "operator": "Codex via tools; no student-independent rerun claimed",
+  "scope": "Online checked-state persistence and browser regression; US4 offline sync not implemented",
+  "aiProvider": "mock",
+  "project": "wikicook-ui-audit-5aa561",
+  "ports": {
+    "web": 13914,
+    "api": 18914,
+    "mailpit": 18924
+  },
+  "sourceFilesSha256": {
+    "src/backend/wikicook-app/src/main/java/com/wikicook/shoppinglist/controller/ShoppingListController.java": "411d7e8b4469fbd50229096fc14d999f2cef1cf271e18d377546a24d9cc91221",
+    "src/backend/wikicook-app/src/main/java/com/wikicook/shoppinglist/service/ShoppingListService.java": "c790bbd2ca5889c47df8ef1a8d7e41bb3f4f0a374917e3c9f438f7b52e943f46",
+    "src/frontend/src/app/AppLayout.tsx": "4e3b66aead06ad02e38d2e1518d82c08ae036bed52de0956f0dc846991cc0006",
+    "src/frontend/src/features/admin/components/AdminLayout.tsx": "043bfdc379e652ad868ca26eb32cc289fd9fb7760d5b798621349f728a2e8e8b",
+    "src/frontend/src/features/admin/pages/AdminTaxonomyPage.tsx": "72dbfd2cb03cd0691a78027387a72db749d4ca870b62be519d2f286beaefcb28",
+    "src/frontend/src/features/admin/pages/ModerationDetailPage.tsx": "22c35470e07545443e99f3e0cb7806289986f4b7cb5770e2cf062a6c7ff4f43f",
+    "src/frontend/src/features/shopping-list/components/ChecklistScreen.test.tsx": "6127e6c14ecc0147332531f18ade1b18d6fc05ccccd0b9522d1586c6fab41ac0",
+    "src/frontend/src/features/shopping-list/components/ChecklistScreen.tsx": "06ecca0f95a6952bf109ed82c76e7893e85e941ce6f9250acdc91580afb0ed2e",
+    "src/frontend/src/features/shopping-list/hooks/useShoppingList.ts": "2181a05891d57bed3bc7eab353658d0184d085da1fac477df1fd442e8a09e825",
+    "src/frontend/src/features/shopping-list/services/shoppingListApi.ts": "31e20dacd48d0ef5f878fb73d5d92350e10a0975006543e69d8295022e32ce9e",
+    "src/frontend/src/styles/wikicook-web.css": "f9ad532bb0d4bd92dfaaf1fb77af19298cef31f1808889261530ad110209f173",
+    "src/backend/wikicook-app/src/main/java/com/wikicook/shoppinglist/dto/UpdateItemCheckedRequest.java": "e589b97d2f00c7f692a31ac6c04b50a3490274d77a4d36b7651ec000ef1d30a1",
+    "src/frontend/src/features/shopping-list/components/ChecklistPersistence.test.tsx": "ae757e5865403a41afc455b6412eed430440914d790aee7695b0360b38dabc96"
+  },
+  "sourcePatchSha256": "918df65413cc4593b1352f8154f3f64f8a5abc3b26fa28fde9f224de0bb5524d",
+  "images": {
+    "app": "sha256:72b101305b2e9078f589dca32f7f171661e7af26c233fe5602187e12f7ea50f7",
+    "web": "sha256:6adea744c1454dacb16542f28c010909c8ff00923756005e42c8dfac4a75741c",
+    "db": "sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a",
+    "mailpit": "sha256:aef2aacc11f075ec0fb6874275ee4a421e688e11a96ebb296134d1735c7761ce"
+  },
+  "previousAuditEvidenceStillContainsFail": true,
+  "previousAuditScreenshotHashesIntact": true,
+  "testAndHarnessFilesSha256": {
+    "src/backend/wikicook-app/src/test/java/com/wikicook/shoppinglist/controller/ShoppingListControllerTest.java": "e45e3eca7f5ebbca3f6e337a1b83b21aa96999cf86a89f361f0659595faf52e1",
+    "src/backend/wikicook-app/src/test/java/com/wikicook/shoppinglist/service/ShoppingListCheckedServiceTest.java": "db2f31f1c8280bab71688078eb57c4f065ffe8cd8806174a6349298a2f6a2d2d",
+    "src/backend/wikicook-app/src/test/java/com/wikicook/shoppinglist/service/ShoppingListServiceTest.java": "6c8fe055570525656c049d42d70acf7cce164685d6343c239feb49d5978e0ca3",
+    "src/frontend/e2e-stack/demo-ui-audit.mjs": "73fd1e288540bf670e46d4225a07be9b94c8054c8011954f24c07deda323a63f",
+    "src/frontend/e2e-stack/shopping-checked-persistence.mjs": "560394f32358bac9aeca0c3758b9d4521181cfdcee69c026d36043830f1edc7b"
+  },
+  "backendTestSummary": [
+    {
+      "class": "controller.ShoppingListControllerTest",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "java": "21.0.12.1"
+    },
+    {
+      "class": "service.ShoppingListServiceTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "java": "21.0.12.1"
+    },
+    {
+      "class": "service.ShoppingListCheckedServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "java": "21.0.12.1"
+    }
+  ],
+  "browserResults": {
+    "journey-mobile": {
+      "checks": 12,
+      "allPass": true,
+      "pageErrors": []
+    },
+    "focused": {
+      "checks": 7,
+      "allPass": true,
+      "pageErrors": []
+    }
+  },
+  "mobileDialogBoundsReadback": {
+    "allWithinPngViewport": true,
+    "failures": []
+  }
+}

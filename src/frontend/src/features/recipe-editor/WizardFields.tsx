@@ -1,3 +1,4 @@
+import { VideoPlayer } from '@/features/recipe-detail/components/VideoPlayer';
 import { Children, cloneElement, isValidElement, useEffect, useId, useState, type ChangeEvent, type ReactNode } from 'react';
 import { recipeEditorApi } from './api';
 import { difficultyNames, issueMessage, videoPreview } from './model';
@@ -273,12 +274,7 @@ export function StepFields({ rows, change, errorAt }: { rows: Step[]; change: (r
 }
 
 export function VideoPreview({ src }: { src: string }) {
-  const [open, setOpen] = useState(false);
-  return open
-    ? <iframe title="Xem trước video công thức" className="re-video" src={src} loading="lazy"
-        sandbox="allow-scripts allow-same-origin allow-presentation" allow="encrypted-media; fullscreen; picture-in-picture"
-        referrerPolicy="strict-origin-when-cross-origin" />
-    : <button type="button" className="wk-btn wk-btn--secondary" onClick={() => setOpen(true)}>Xem trước video</button>;
+  return <VideoPlayer src={src} title="Xem trước video công thức" activateLabel="Xem trước video" />;
 }
 
 export function VideoFields({ url, change, issue }: { url: string; change: (url: string) => void; issue?: Issue }) {

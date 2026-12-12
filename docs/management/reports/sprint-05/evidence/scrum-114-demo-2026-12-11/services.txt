@@ -1,0 +1,5 @@
+NAME                              IMAGE                                    COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+wikicook-su2-d3826f42-app-1       wikicook-su2-d3826f42-app:2497a01d0739   "java -XX:MaxRAMPerc…"   app       23 seconds ago   Up 16 seconds (healthy)   127.0.0.1:18084->8080/tcp
+wikicook-su2-d3826f42-db-1        pgvector/pgvector:pg16                   "docker-entrypoint.s…"   db        23 seconds ago   Up 23 seconds (healthy)   5432/tcp
+wikicook-su2-d3826f42-mailpit-1   axllent/mailpit                          "/mailpit"               mailpit   23 seconds ago   Up 23 seconds (healthy)   1025/tcp, 1110/tcp, 127.0.0.1:18094->8025/tcp
+wikicook-su2-d3826f42-web-1       wikicook-su2-d3826f42-web:2497a01d0739   "/docker-entrypoint.…"   web       23 seconds ago   Up Less than a second     127.0.0.1:13094->80/tcp

@@ -1,0 +1,63 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/home/hungj2020/.local/share/apache-maven-3.9.9/lib/jansi-2.4.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/home/hungj2020/.local/share/apache-maven-3.9.9/lib/guava-33.2.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[ERROR] COMPILATION ERROR : 
+[ERROR] /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-ui-audit/src/backend/wikicook-app/src/test/java/com/wikicook/shoppinglist/service/ShoppingListCheckedServiceTest.java:[27,27] cannot find symbol
+  symbol:   method updateItemChecked(long,java.util.UUID,boolean)
+  location: variable service of type com.wikicook.shoppinglist.service.ShoppingListService
+[ERROR] /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-ui-audit/src/backend/wikicook-app/src/test/java/com/wikicook/shoppinglist/service/ShoppingListCheckedServiceTest.java:[28,27] cannot find symbol
+  symbol:   method updateItemChecked(long,java.util.UUID,boolean)
+  location: variable service of type com.wikicook.shoppinglist.service.ShoppingListService
+[ERROR] /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-ui-audit/src/backend/wikicook-app/src/test/java/com/wikicook/shoppinglist/service/ShoppingListCheckedServiceTest.java:[29,27] cannot find symbol
+  symbol:   method updateItemChecked(long,java.util.UUID,boolean)
+  location: variable service of type com.wikicook.shoppinglist.service.ShoppingListService
+[ERROR] /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-ui-audit/src/backend/wikicook-app/src/test/java/com/wikicook/shoppinglist/service/ShoppingListCheckedServiceTest.java:[35,41] cannot find symbol
+  symbol:   method updateItemChecked(long,java.util.UUID,boolean)
+  location: variable service of type com.wikicook.shoppinglist.service.ShoppingListService
+[ERROR] /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-ui-audit/src/backend/wikicook-app/src/test/java/com/wikicook/shoppinglist/service/ShoppingListCheckedServiceTest.java:[42,41] cannot find symbol
+  symbol:   method updateItemChecked(long,java.util.UUID,boolean)
+  location: variable service of type com.wikicook.shoppinglist.service.ShoppingListService
+[ERROR] /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-ui-audit/src/backend/wikicook-app/src/test/java/com/wikicook/shoppinglist/service/ShoppingListCheckedServiceTest.java:[44,41] cannot find symbol
+  symbol:   method updateItemChecked(long,java.util.UUID,boolean)
+  location: variable service of type com.wikicook.shoppinglist.service.ShoppingListService
+[ERROR] /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-ui-audit/src/backend/wikicook-app/src/test/java/com/wikicook/shoppinglist/service/ShoppingListCheckedServiceTest.java:[49,41] cannot find symbol
+  symbol:   method updateItemChecked(long,java.util.UUID,boolean)
+  location: variable service of type com.wikicook.shoppinglist.service.ShoppingListService
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:testCompile (default-testCompile) on project wikicook-app: Compilation failure: Compilation failure: 
+[ERROR] /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-ui-audit/src/backend/wikicook-app/src/test/java/com/wikicook/shoppinglist/service/ShoppingListCheckedServiceTest.java:[27,27] cannot find symbol
+[ERROR]   symbol:   method updateItemChecked(long,java.util.UUID,boolean)
+[ERROR]   location: variable service of type com.wikicook.shoppinglist.service.ShoppingListService
+[ERROR] /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-ui-audit/src/backend/wikicook-app/src/test/java/com/wikicook/shoppinglist/service/ShoppingListCheckedServiceTest.java:[28,27] cannot find symbol
+[ERROR]   symbol:   method updateItemChecked(long,java.util.UUID,boolean)
+[ERROR]   location: variable service of type com.wikicook.shoppinglist.service.ShoppingListService
+[ERROR] /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-ui-audit/src/backend/wikicook-app/src/test/java/com/wikicook/shoppinglist/service/ShoppingListCheckedServiceTest.java:[29,27] cannot find symbol
+[ERROR]   symbol:   method updateItemChecked(long,java.util.UUID,boolean)
+[ERROR]   location: variable service of type com.wikicook.shoppinglist.service.ShoppingListService
+[ERROR] /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-ui-audit/src/backend/wikicook-app/src/test/java/com/wikicook/shoppinglist/service/ShoppingListCheckedServiceTest.java:[35,41] cannot find symbol
+[ERROR]   symbol:   method updateItemChecked(long,java.util.UUID,boolean)
+[ERROR]   location: variable service of type com.wikicook.shoppinglist.service.ShoppingListService
+[ERROR] /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-ui-audit/src/backend/wikicook-app/src/test/java/com/wikicook/shoppinglist/service/ShoppingListCheckedServiceTest.java:[42,41] cannot find symbol
+[ERROR]   symbol:   method updateItemChecked(long,java.util.UUID,boolean)
+[ERROR]   location: variable service of type com.wikicook.shoppinglist.service.ShoppingListService
+[ERROR] /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-ui-audit/src/backend/wikicook-app/src/test/java/com/wikicook/shoppinglist/service/ShoppingListCheckedServiceTest.java:[44,41] cannot find symbol
+[ERROR]   symbol:   method updateItemChecked(long,java.util.UUID,boolean)
+[ERROR]   location: variable service of type com.wikicook.shoppinglist.service.ShoppingListService
+[ERROR] /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-ui-audit/src/backend/wikicook-app/src/test/java/com/wikicook/shoppinglist/service/ShoppingListCheckedServiceTest.java:[49,41] cannot find symbol
+[ERROR]   symbol:   method updateItemChecked(long,java.util.UUID,boolean)
+[ERROR]   location: variable service of type com.wikicook.shoppinglist.service.ShoppingListService
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :wikicook-app

@@ -1,0 +1,222 @@
+{
+  "workDate": "2026-12-11",
+  "baselineMain": "2497a01d0739e9940b9733c7273e7e913a637184",
+  "branch": "test/SCRUM-94-recipe-detail-accessibility-t041",
+  "sourceSetSha256": "2e62f6629f6049eff5a1669036f9c0dee5545d4fdb8e6473b2c6b62fe1a02c45",
+  "checks": {
+    "readerBrowser": {
+      "exitCode": 0,
+      "passed": 7,
+      "failed": 0,
+      "durationMs": 69181.572,
+      "mode": "Chromium desktop/360px emulation, local HTTP/image/player fixtures"
+    },
+    "wizardBrowser": {
+      "exitCode": 0,
+      "passed": 2,
+      "failed": 0,
+      "seconds": 24.9,
+      "mode": "per-test fake HTTP"
+    },
+    "vitest": {
+      "exitCode": 0,
+      "files": 4,
+      "passed": 39,
+      "failed": 0,
+      "newCases": 2,
+      "existingCasesStrengthened": 2
+    },
+    "fullLint": {
+      "exitCode": 0,
+      "errors": 0,
+      "existingWarningsInUnchangedFiles": 4
+    },
+    "changedLint": {
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    "build": {
+      "exitCode": 0,
+      "viteSeconds": 14.09,
+      "warnings": [
+        "Existing minified chunk larger than 500 kB"
+      ]
+    },
+    "layout": {
+      "configuredWidth": 360,
+      "baselineStressDocumentWidth": 10072,
+      "finalStressDocumentWidth": 360
+    },
+    "documentation": {
+      "mainAiEntriesPreserved": 87,
+      "totalEntriesAndBothIndexes": 92,
+      "historicalCDPreserved": true,
+      "mirrorsIdentical": true,
+      "whitespaceCommand": "git diff --cached --check -- . ':(glob,exclude)docs/test/evidence/scrum-94-t041-2026-12-11/**/*.log' ':(glob,exclude)docs/test/evidence/scrum-94-t041-2026-12-11/**/*--error-context.md'"
+    }
+  },
+  "attempts": [
+    {
+      "stage": "two interrupted full-page-capture attempts",
+      "fullSuiteOutcome": "not claimed",
+      "note": "Available partial log/layout/images retained; exact interruption cause unconfirmed"
+    },
+    {
+      "stage": "complete baseline",
+      "passed": 3,
+      "failed": 4,
+      "note": "Retry fixture was unstable under Strict Mode; other failures reproduced overflow/loading semantics"
+    },
+    {
+      "stage": "corrected retry fixture on baseline",
+      "passed": 0,
+      "failed": 1,
+      "note": "Failed specifically on recovered heading focus"
+    },
+    {
+      "stage": "initial component tests",
+      "passed": 16,
+      "failed": 4
+    },
+    {
+      "stage": "first production fix",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "stage": "visual spacing refinement",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "stage": "initial build",
+      "exitCode": 2,
+      "note": "TS2488 in browser collector NodeList spread; fixed with Array.from"
+    },
+    {
+      "stage": "final reader suite",
+      "passed": 7,
+      "failed": 0
+    }
+  ],
+  "imageIndex": {
+    "normal-360": "final/recipe-detail-normal-detai-85020--and-video-fit-360-px-phone-phone--normal-360.png",
+    "long-content-360": "final/recipe-detail-maximum-leng-6ffa1-t-wraps-inside-360-px-phone-phone--long-content-360.png",
+    "import-360": "final/recipe-detail-long-import--c286c-stores-keyboard-focus-phone-phone--import-360.png",
+    "loading-360": "final/recipe-detail-loading-has--38a38-remains-within-360-px-phone-phone--loading-360.png",
+    "retry-desktop": "final/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop--retry-desktop.png",
+    "404-360": "final/recipe-detail-404-fits-360-82a42-ion-works-by-keyboard-phone-phone--404-360.png"
+  },
+  "limits": [
+    "Not full frontend/backend suites",
+    "Not physical device/cross-browser/screen-reader/live media or RC acceptance",
+    "No independent Hung rerun or Duy approval confirmed",
+    "No commit/push/PR/Jira or external notification"
+  ],
+  "artifactsSha256": {
+    "baseline/browser-results.json": "c46444bcb31da6266028111fea201965590189bbbd9f2984df4ef863775f3708",
+    "baseline/recipe-detail-404-fits-360-82a42-ion-works-by-keyboard-phone-phone--404-360.json": "8036fb30405d30e29bfa40361c20c252fd7d7daaed928c5577de6f5f3dcbb847",
+    "baseline/recipe-detail-404-fits-360-82a42-ion-works-by-keyboard-phone-phone--404-360.png": "fd97341c60f6d266a01a8e2d4a20f73134d6683fa2e5a895196b088a55bafc57",
+    "baseline/recipe-detail-loading-has--38a38-remains-within-360-px-phone-phone--loading-360.json": "d1c2cd495c7451968053babe2f84a5fa598cc9ae9c7b71e34cb436133b5e7c78",
+    "baseline/recipe-detail-loading-has--38a38-remains-within-360-px-phone-phone--loading-360.png": "2a4e2274c3ccda988c663735ba2429f38e24e5fd009da5f48bd5c03247549e9d",
+    "baseline/recipe-detail-loading-has--38a38-remains-within-360-px-phone-phone--test-failed-1.png": "f67ba028fc75130a10c265a40aaa0cd08de7276b2be2968d80f005ae52168d45",
+    "baseline/recipe-detail-long-import--c286c-stores-keyboard-focus-phone-phone--import-360.json": "3212dd593dcc67a0e49390c56ff52406de517ba98e4833f74757ec0ae7af0de1",
+    "baseline/recipe-detail-long-import--c286c-stores-keyboard-focus-phone-phone--import-360.png": "3a70c856aaa0a9d342aed9a154323f777e9a43ae8c6bf93a2e8cfc4312d979ef",
+    "baseline/recipe-detail-long-import--c286c-stores-keyboard-focus-phone-phone--test-failed-1.png": "c41c23813ebc2cbd2afc22115978cf959f4cff820094a53229193828540575a0",
+    "baseline/recipe-detail-maximum-leng-6ffa1-t-wraps-inside-360-px-phone-phone--long-content-360.json": "8e00efdb686f3391f3f1036bf68dc68bbb82739afd18ad7bcd9c284bb5ead165",
+    "baseline/recipe-detail-maximum-leng-6ffa1-t-wraps-inside-360-px-phone-phone--long-content-360.png": "3cd1a022d9604d7b131a2578e0be18bff0b3333a30bc59942ddaeb6ebad05679",
+    "baseline/recipe-detail-maximum-leng-6ffa1-t-wraps-inside-360-px-phone-phone--test-failed-1.png": "3cd1a022d9604d7b131a2578e0be18bff0b3333a30bc59942ddaeb6ebad05679",
+    "baseline/recipe-detail-normal-detai-85020--and-video-fit-360-px-phone-phone--normal-360.json": "748b261d8667bd9b10061d7413f1f743e451b3585f4dc0bae948651b885191e4",
+    "baseline/recipe-detail-normal-detai-85020--and-video-fit-360-px-phone-phone--normal-360.png": "8916bb6018ef52bbe92b47dd29dfa21864a24b1556402cdb05914666fc4acb6d",
+    "baseline/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop--test-failed-1.png": "29d4dcc3789b3628e5785d2610005c1723aa5904543ed37b0d4d4d7c4484fdf8",
+    "baseline/test-results--.last-run.json": "d31376d48554441fa59ee9fae7a26aa2fea166bfc1d4f64f8ec77a3f3c91065f",
+    "baseline-browser.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "baseline-browser.log": "6e029d80571cabb6e18fedda90c2c470d94c92970ad521c8488cb21cdb76a4bc",
+    "build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "build.log": "51576855bb4b9b30020f434f5143847fcd15152d50882284fc682fdfce0b9e54",
+    "changed-lint.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "changed-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "final/browser-results.json": "53c18e68f4cd89c3e0db7afee40277631489a788e764f2fa7b22dc9d792ebb48",
+    "final/recipe-detail-404-fits-360-82a42-ion-works-by-keyboard-phone-phone--404-360.json": "8036fb30405d30e29bfa40361c20c252fd7d7daaed928c5577de6f5f3dcbb847",
+    "final/recipe-detail-404-fits-360-82a42-ion-works-by-keyboard-phone-phone--404-360.png": "fd97341c60f6d266a01a8e2d4a20f73134d6683fa2e5a895196b088a55bafc57",
+    "final/recipe-detail-loading-has--38a38-remains-within-360-px-phone-phone--loading-360.json": "d1c2cd495c7451968053babe2f84a5fa598cc9ae9c7b71e34cb436133b5e7c78",
+    "final/recipe-detail-loading-has--38a38-remains-within-360-px-phone-phone--loading-360.png": "ac4a9a3d3d8159fd934b7f30fac24d570b2ed62bc37ae222de5be22881829f51",
+    "final/recipe-detail-long-import--c286c-stores-keyboard-focus-phone-phone--import-360.json": "bb78be9d988ec63dcfb36d013b25d3961a4787a38b52ad9052638bca9c198417",
+    "final/recipe-detail-long-import--c286c-stores-keyboard-focus-phone-phone--import-360.png": "ff33c86c05fd1e3e458c742d38fb95d9525a6ee753a384064b6294077301e710",
+    "final/recipe-detail-maximum-leng-6ffa1-t-wraps-inside-360-px-phone-phone--long-content-360.json": "748b261d8667bd9b10061d7413f1f743e451b3585f4dc0bae948651b885191e4",
+    "final/recipe-detail-maximum-leng-6ffa1-t-wraps-inside-360-px-phone-phone--long-content-360.png": "a818f8510001c46da1565a2f76d538a9e0fdbe6e842554ee3897ff57da560731",
+    "final/recipe-detail-normal-detai-85020--and-video-fit-360-px-phone-phone--normal-360.json": "748b261d8667bd9b10061d7413f1f743e451b3585f4dc0bae948651b885191e4",
+    "final/recipe-detail-normal-detai-85020--and-video-fit-360-px-phone-phone--normal-360.png": "8916bb6018ef52bbe92b47dd29dfa21864a24b1556402cdb05914666fc4acb6d",
+    "final/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop--retry-desktop.json": "31376fd02fea401f20fbbacc9a484a1057b02ae4648e76e134fd9d76cce230b0",
+    "final/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop--retry-desktop.png": "d14a56e0e3a40b6cfe4dd339471dee93a28c38c9b121b17cfd228285b30682f5",
+    "final/test-results--.last-run.json": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+    "final-browser.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "final-browser.log": "98064f4e4e27ffc86231463f635a017cff833bd02fc6704d107f15643f8f0109",
+    "first-green/browser-results.json": "79e028976895f884d6bea7e8e8523468b0dae10852d39a9ba0bd1cddaf19e434",
+    "first-green/recipe-detail-404-fits-360-82a42-ion-works-by-keyboard-phone-phone--404-360.json": "8036fb30405d30e29bfa40361c20c252fd7d7daaed928c5577de6f5f3dcbb847",
+    "first-green/recipe-detail-404-fits-360-82a42-ion-works-by-keyboard-phone-phone--404-360.png": "fd97341c60f6d266a01a8e2d4a20f73134d6683fa2e5a895196b088a55bafc57",
+    "first-green/recipe-detail-loading-has--38a38-remains-within-360-px-phone-phone--loading-360.json": "d1c2cd495c7451968053babe2f84a5fa598cc9ae9c7b71e34cb436133b5e7c78",
+    "first-green/recipe-detail-loading-has--38a38-remains-within-360-px-phone-phone--loading-360.png": "b32d200efc15c3d33a574acbb59a7a51b4988d61562202c2e60d611403ffdbe2",
+    "first-green/recipe-detail-long-import--c286c-stores-keyboard-focus-phone-phone--import-360.json": "77618a945e41fdf895f77fa5af787c591ea95c506ce4e304774647478c27b411",
+    "first-green/recipe-detail-long-import--c286c-stores-keyboard-focus-phone-phone--import-360.png": "7074efe805cafdb7b6c6f86b7415c9a0ca7ab60188f9c1200b18ddc1bf011094",
+    "first-green/recipe-detail-maximum-leng-6ffa1-t-wraps-inside-360-px-phone-phone--long-content-360.json": "06c4454caf590e13f2d845bb4c67d7861a0b372dbc39c0e4e037bc1b57d9e1a3",
+    "first-green/recipe-detail-maximum-leng-6ffa1-t-wraps-inside-360-px-phone-phone--long-content-360.png": "a818f8510001c46da1565a2f76d538a9e0fdbe6e842554ee3897ff57da560731",
+    "first-green/recipe-detail-normal-detai-85020--and-video-fit-360-px-phone-phone--normal-360.json": "748b261d8667bd9b10061d7413f1f743e451b3585f4dc0bae948651b885191e4",
+    "first-green/recipe-detail-normal-detai-85020--and-video-fit-360-px-phone-phone--normal-360.png": "8916bb6018ef52bbe92b47dd29dfa21864a24b1556402cdb05914666fc4acb6d",
+    "first-green/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop--retry-desktop.json": "31376fd02fea401f20fbbacc9a484a1057b02ae4648e76e134fd9d76cce230b0",
+    "first-green/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop--retry-desktop.png": "d14a56e0e3a40b6cfe4dd339471dee93a28c38c9b121b17cfd228285b30682f5",
+    "first-green/test-results--.last-run.json": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+    "first-green-browser.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "first-green-browser.log": "8b5e5684a52c5581f4c665ad0117e8c89dad0405d3cb071b6152e49e0270f316",
+    "initial-build.exit": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+    "initial-build.log": "97214afa8d65de605b400e5fd90c170be743c4c82670091c5c12cb599eea1ddc",
+    "initial-unit.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "initial-unit.json": "eb12a722e2992e6db1689d3e645d37f44d94198505d6c1cd0f9cec5749659382",
+    "initial-unit.log": "06cf9294424f190b612cd13cfe5e5ac0ec77ea4bc8dcb2340fdb66af6a388bce",
+    "interrupted-baseline/attempt.json": "cc75967599eea69681d3b37b29e4238f445e3ad1464f1266960f2126d9adda82",
+    "interrupted-baseline/recipe-detail-maximum-leng-6ffa1-t-wraps-inside-360-px-phone-phone--long-content-360.json": "75dcb06ba94b1d781690538640f3ef2fb8df672d6e9b14263e496e8e16733c08",
+    "interrupted-baseline/recipe-detail-normal-detai-85020--and-video-fit-360-px-phone-phone--normal-360.json": "03c394b6d20b27d258ac7de3d994a87dfb86763edf15221da822b4bc3311c9d9",
+    "interrupted-baseline/recipe-detail-normal-detai-85020--and-video-fit-360-px-phone-phone--normal-360.png": "2e8d348afa57c49668695fe8355f5c21cfe30ded0dd77e21797a600b92f0f97d",
+    "interrupted-baseline/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop--error-context.md": "5943f74e2eb2b9fe730c4b688d35f5c7020154ab992cd027a67b4b589fa55d49",
+    "interrupted-initial/browser.log": "55240ccfcba4f717d921d0463324606e4bad6844e59e91c98a969fcbad4a9bec",
+    "lint.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "lint.log": "0bebaf06ba3ad15e920981f6b909b27148dc40a75cbd01b3c4a7276cc9aed3b6",
+    "retry-baseline/browser-results.json": "49963192627811851134d20f8fa357c508dac5ac334c1015fdb38466ea52442d",
+    "retry-baseline/retry-desktop.json": "31376fd02fea401f20fbbacc9a484a1057b02ae4648e76e134fd9d76cce230b0",
+    "retry-baseline/retry-desktop.png": "29d4dcc3789b3628e5785d2610005c1723aa5904543ed37b0d4d4d7c4484fdf8",
+    "retry-baseline/test-failed-1.png": "29d4dcc3789b3628e5785d2610005c1723aa5904543ed37b0d4d4d7c4484fdf8",
+    "retry-baseline.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "retry-baseline.log": "426bc83b86fdae203f00135c5647bfc4a01b53a37c3625507504f355fbce0da1",
+    "source-identity.json": "1b341257190e80d116d29c96fc600b8dd6e789119604794d373a963317afda78",
+    "visual-green/browser-results.json": "3bdce89d90dede095b3dc47ed9f595a7a895b630cd7c46f1a7c9dc38e51c2006",
+    "visual-green/recipe-detail-404-fits-360-82a42-ion-works-by-keyboard-phone-phone--404-360.json": "8036fb30405d30e29bfa40361c20c252fd7d7daaed928c5577de6f5f3dcbb847",
+    "visual-green/recipe-detail-404-fits-360-82a42-ion-works-by-keyboard-phone-phone--404-360.png": "fd97341c60f6d266a01a8e2d4a20f73134d6683fa2e5a895196b088a55bafc57",
+    "visual-green/recipe-detail-loading-has--38a38-remains-within-360-px-phone-phone--loading-360.json": "d1c2cd495c7451968053babe2f84a5fa598cc9ae9c7b71e34cb436133b5e7c78",
+    "visual-green/recipe-detail-loading-has--38a38-remains-within-360-px-phone-phone--loading-360.png": "0c02bd3b0451914145653948114a632d50dd5acb8b98b7bd7cd1185b84693eab",
+    "visual-green/recipe-detail-long-import--c286c-stores-keyboard-focus-phone-phone--import-360.json": "34c4b5c8b69efa8a04e142d4984a86951361502fc01c805e5176e7d9dafc080f",
+    "visual-green/recipe-detail-long-import--c286c-stores-keyboard-focus-phone-phone--import-360.png": "ff33c86c05fd1e3e458c742d38fb95d9525a6ee753a384064b6294077301e710",
+    "visual-green/recipe-detail-maximum-leng-6ffa1-t-wraps-inside-360-px-phone-phone--long-content-360.json": "748b261d8667bd9b10061d7413f1f743e451b3585f4dc0bae948651b885191e4",
+    "visual-green/recipe-detail-maximum-leng-6ffa1-t-wraps-inside-360-px-phone-phone--long-content-360.png": "a818f8510001c46da1565a2f76d538a9e0fdbe6e842554ee3897ff57da560731",
+    "visual-green/recipe-detail-normal-detai-85020--and-video-fit-360-px-phone-phone--normal-360.json": "748b261d8667bd9b10061d7413f1f743e451b3585f4dc0bae948651b885191e4",
+    "visual-green/recipe-detail-normal-detai-85020--and-video-fit-360-px-phone-phone--normal-360.png": "8916bb6018ef52bbe92b47dd29dfa21864a24b1556402cdb05914666fc4acb6d",
+    "visual-green/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop--retry-desktop.json": "31376fd02fea401f20fbbacc9a484a1057b02ae4648e76e134fd9d76cce230b0",
+    "visual-green/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop--retry-desktop.png": "d14a56e0e3a40b6cfe4dd339471dee93a28c38c9b121b17cfd228285b30682f5",
+    "visual-green/test-results--.last-run.json": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+    "visual-green-browser.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "visual-green-browser.log": "617ef63726a843295b39bec38c0b2cc461a7d810f974a1ed950da96d9acebc98",
+    "vitest.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "vitest.json": "d1a40cd95b96e583ddbef480f7dde9fb9f74f0cd3821a69e555292eb8aa9d488",
+    "vitest.log": "6bcece951674b3c0b1164851eaa5075b8807c43fc07e333ab8f642c53293e5ce",
+    "wizard-browser.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "wizard-browser.log": "6131f1f36fb83e542eb0194dd7575345b6b9c9d776963f0a78ed84beffc0a667"
+  },
+  "reportSha256": "385d941ae004e8ed7ec5c096b578e5f87e3a8ac07da11a2473a58cd0f455bf58",
+  "publicationRequest": {
+    "date": "2026-12-11",
+    "branch": "test/SCRUM-94-recipe-detail-accessibility-t041",
+    "base": "main",
+    "reviewer": "DucDuyNguyen15-IT",
+    "note": "Subsequent publication request; earlier boundaries describe verification stage; no new runtime execution"
+  }
+}
