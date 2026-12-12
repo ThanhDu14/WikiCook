@@ -135,6 +135,16 @@
 }
 
 /* 060 recipe detail (W-NU01) */
+.wx-detail{min-width:0;overflow-wrap:anywhere}
+.wx-detail .wx-hero>*,.wx-detail .wx-aside,.wx-detail .wx-panel,.wx-detail .wx-step__body{min-width:0}
+.wx-detail .wx-panel>.sx-between{flex-wrap:wrap}
+.wx-detail .wk-serving{flex-shrink:0}
+.wx-detail .wx-modal__head>.sx-stack{min-width:0}
+.wx-detail .wx-modal__head>.wk-icon-btn{flex-shrink:0}
+.wx-detail .wx-modal .sx-table{table-layout:fixed}
+.wx-detail .wx-modal .sx-table th:first-child,.wx-detail .wx-modal .sx-table td:first-child{width:60%}
+.wx-detail .wx-modal .wk-check{align-items:flex-start}
+@media (max-width:600px){.wx-detail .wx-modal .sx-table th,.wx-detail .wx-modal .sx-table td{padding-inline:var(--space-2)}}
 .wx-detail__cover{aspect-ratio:4/3;border-radius:var(--radius-lg);overflow:hidden}
 .wx-detail__cover img{display:block;width:100%;height:100%;object-fit:cover}
 .wx-detail__desc{white-space:pre-line}

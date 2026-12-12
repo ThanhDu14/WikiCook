@@ -1,0 +1,167 @@
+[WebServer] (node:19630) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:19643) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 1 worker
+
+(node:19806) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › e2e/recipe-detail.spec.ts:132:1 › keyboard reaches servings/checklist/save/import/plan controls and returns from dialogs (16.1s)
+  ✘  2 [desktop] › e2e/recipe-detail.spec.ts:177:1 › retry by keyboard moves focus to the recovered recipe heading (7.1s)
+(node:20723) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [phone] › e2e/recipe-detail.spec.ts:92:1 › normal detail, cover/step image and video fit 360 px @phone (2.9s)
+  ✘  4 [phone] › e2e/recipe-detail.spec.ts:105:1 › maximum-length unbroken recipe text wraps inside 360 px @phone (3.0s)
+(node:21092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  5 [phone] › e2e/recipe-detail.spec.ts:118:1 › long import dialog fits 360 px and traps/restores keyboard focus @phone (4.4s)
+(node:21330) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  6 [phone] › e2e/recipe-detail.spec.ts:163:1 › loading has a named status and remains within 360 px @phone (8.8s)
+(node:21797) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  7 [phone] › e2e/recipe-detail.spec.ts:190:1 › 404 fits 360 px and its home action works by keyboard @phone (3.5s)
+
+
+  1) [desktop] › e2e/recipe-detail.spec.ts:177:1 › retry by keyboard moves focus to the recovered recipe heading 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Thử lại', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Thử lại', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Thử lại', exact: true })
+
+
+      182 |   await page.goto('/recipes/101');
+      183 |   const retry = page.getByRole('button', { name: 'Thử lại', exact: true });
+    > 184 |   await expect(retry).toBeVisible(); await tabTo(page, retry); await page.keyboard.press('Enter');
+          |                       ^
+      185 |   const title = page.getByRole('heading', { name: 'Gà kho gừng', level: 1 });
+      186 |   await expect(title).toBeVisible(); await capture(page, info, 'retry-desktop');
+      187 |   await expect(title).toBeFocused();
+        at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts:184:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [phone] › e2e/recipe-detail.spec.ts:105:1 › maximum-length unbroken recipe text wraps inside 360 px @phone 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 360
+    Received:    10072
+
+      79 |
+      80 | async function noOverflow(page: Page) {
+    > 81 |   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+         |                                                                           ^
+      82 | }
+      83 |
+      84 | async function trap(page: Page, dialog: Locator) {
+        at noOverflow (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts:81:75)
+        at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts:110:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/recipe-detail-maximum-leng-6ffa1-t-wraps-inside-360-px-phone-phone/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/recipe-detail-maximum-leng-6ffa1-t-wraps-inside-360-px-phone-phone/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/recipe-detail-maximum-leng-6ffa1-t-wraps-inside-360-px-phone-phone/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/recipe-detail-maximum-leng-6ffa1-t-wraps-inside-360-px-phone-phone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [phone] › e2e/recipe-detail.spec.ts:118:1 › long import dialog fits 360 px and traps/restores keyboard focus @phone 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0
+    Received:    -100
+
+      124 |   await expect(dialog).toBeVisible(); await capture(page, info, 'import-360');
+      125 |   const b = await dialog.boundingBox();
+    > 126 |   expect(b!.x).toBeGreaterThanOrEqual(0); expect(b!.x + b!.width).toBeLessThanOrEqual(360);
+          |                ^
+      127 |   expect(await dialog.evaluate(n => n.scrollWidth <= n.clientWidth + 1)).toBe(true);
+      128 |   await trap(page, dialog); await page.keyboard.press('Escape');
+      129 |   await expect(dialog).toHaveCount(0); await expect(opener).toBeFocused();
+        at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts:126:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/recipe-detail-long-import--c286c-stores-keyboard-focus-phone-phone/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/recipe-detail-long-import--c286c-stores-keyboard-focus-phone-phone/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/recipe-detail-long-import--c286c-stores-keyboard-focus-phone-phone/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/recipe-detail-long-import--c286c-stores-keyboard-focus-phone-phone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [phone] › e2e/recipe-detail.spec.ts:163:1 › loading has a named status and remains within 360 px @phone 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('status', { name: 'Đang tải công thức' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('status', { name: 'Đang tải công thức' }) with timeout 5000ms
+      - waiting for getByRole('status', { name: 'Đang tải công thức' })
+
+
+      170 |     await expect(page.getByTestId('detail-skeleton')).toBeVisible();
+      171 |     await capture(page, info, 'loading-360'); await noOverflow(page);
+    > 172 |     await expect(page.getByRole('status', { name: 'Đang tải công thức' })).toBeVisible();
+          |                                                                            ^
+      173 |   } finally { release(); }
+      174 |   await expect(page.getByRole('heading', { name: 'Gà kho gừng', level: 1 })).toBeVisible();
+      175 | });
+        at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts:172:76
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/recipe-detail-loading-has--38a38-remains-within-360-px-phone-phone/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/recipe-detail-loading-has--38a38-remains-within-360-px-phone-phone/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/recipe-detail-loading-has--38a38-remains-within-360-px-phone-phone/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/recipe-detail-loading-has--38a38-remains-within-360-px-phone-phone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [desktop] › e2e/recipe-detail.spec.ts:177:1 › retry by keyboard moves focus to the recovered recipe heading 
+    [phone] › e2e/recipe-detail.spec.ts:105:1 › maximum-length unbroken recipe text wraps inside 360 px @phone 
+    [phone] › e2e/recipe-detail.spec.ts:118:1 › long import dialog fits 360 px and traps/restores keyboard focus @phone 
+    [phone] › e2e/recipe-detail.spec.ts:163:1 › loading has a named status and remains within 360 px @phone 
+  3 passed (57.0s)

@@ -1,0 +1,66 @@
+{
+  "viewport": 1440,
+  "documentWidth": 10072,
+  "elements": [
+    {
+      "selector": "sx-stack wx-detail",
+      "role": null,
+      "left": 16,
+      "right": 344,
+      "clientWidth": 328,
+      "scrollWidth": 10056
+    },
+    {
+      "selector": "wx-hero",
+      "role": null,
+      "left": 16,
+      "right": 344,
+      "clientWidth": 328,
+      "scrollWidth": 6000
+    },
+    {
+      "selector": "wx-panel",
+      "role": null,
+      "left": 16,
+      "right": 344,
+      "clientWidth": 326,
+      "scrollWidth": 1158
+    },
+    {
+      "selector": "wx-modal",
+      "role": "dialog",
+      "left": 443.3091735839844,
+      "right": 996.6907653808594,
+      "clientWidth": 560,
+      "scrollWidth": 1266
+    },
+    {
+      "selector": "wx-panel",
+      "role": null,
+      "left": 16,
+      "right": 344,
+      "clientWidth": 326,
+      "scrollWidth": 1244
+    },
+    {
+      "selector": "wx-step__body",
+      "role": null,
+      "left": 72,
+      "right": 344,
+      "clientWidth": 272,
+      "scrollWidth": 10000
+    },
+    {
+      "selector": "wx-panel sx-stack",
+      "role": null,
+      "left": 16,
+      "right": 344,
+      "clientWidth": 326,
+      "scrollWidth": 326
+    }
+  ],
+  "configuredViewport": {
+    "width": 360,
+    "height": 800
+  }
+}

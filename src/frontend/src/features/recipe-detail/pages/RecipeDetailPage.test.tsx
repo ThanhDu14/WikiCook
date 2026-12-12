@@ -89,7 +89,9 @@ describe('RecipeDetailPage (060 T037, W-NU01)', () => {
     renderPage();
 
     expect(screen.getByTestId('detail-skeleton')).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: 'Đang tải công thức' })).toHaveAttribute('aria-busy', 'true');
     expect(await screen.findByRole('heading', { level: 1, name: 'Gà kho gừng' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Gà kho gừng' })).not.toHaveFocus();
     expect(screen.getByRole('img', { name: 'Gà kho gừng' })).toHaveAttribute('src', 'https://cdn.example.com/recipes/101.jpg');
     expect(screen.getByText('Món kho · Việt Nam')).toBeInTheDocument();
     expect(screen.getByText('25 phút')).toBeInTheDocument();
@@ -191,6 +193,32 @@ describe('RecipeDetailPage (060 T037, W-NU01)', () => {
     fail = false;
     await userEvent.click(retry);
     expect(await screen.findByRole('heading', { level: 1, name: 'Gà kho gừng' })).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1, name: 'Gà kho gừng' })).toHaveFocus());
+  });
+
+  it('returns retry focus to the new error heading if the request fails again', async () => {
+    const user = userEvent.setup();
+    server.use(http.get(DETAIL_URL, () => HttpResponse.json({ status: 500 }, { status: 500 })));
+    renderPage();
+    await user.click(await screen.findByRole('button', { name: 'Thử lại' }));
+    const heading = await screen.findByRole('heading', { name: 'Không tải được công thức' });
+    await waitFor(() => expect(heading).toHaveFocus());
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Thử lại' })).toHaveFocus();
+  });
+
+  it('places retry focus on the not-found heading if the recipe disappears', async () => {
+    let calls = 0;
+    server.use(http.get(DETAIL_URL, () => {
+      const status = ++calls === 1 ? 500 : 404;
+      return HttpResponse.json({ status }, { status });
+    }));
+    renderPage();
+    await userEvent.click(await screen.findByRole('button', { name: 'Thử lại' }));
+    const heading = await screen.findByRole('heading', { name: 'Công thức này không còn tồn tại' });
+    await waitFor(() => expect(heading).toHaveFocus());
+    await userEvent.tab();
+    expect(screen.getByRole('link', { name: 'Về Khám phá' })).toHaveFocus();
   });
   it('keeps the route\'s recipe when an older request resolves after a navigation', async () => {
     const pending = new Map<number, (recipe: RecipeDetail) => void>();
