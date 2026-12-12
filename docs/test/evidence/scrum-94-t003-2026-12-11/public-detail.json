@@ -1,0 +1,91 @@
+{
+  "id": 101,
+  "status": "PUBLISHED",
+  "title": "Gà kho gừng",
+  "description": "Món kho đậm đà cho ngày mưa",
+  "coverImageUrl": "https://cdn.example.com/recipes/101.jpg",
+  "cuisine": {
+    "id": 1,
+    "slug": "viet-nam",
+    "name": "Việt Nam"
+  },
+  "category": {
+    "id": 4,
+    "slug": "mon-kho",
+    "name": "Món kho"
+  },
+  "methods": [
+    {
+      "id": 15,
+      "slug": "kho",
+      "name": "Kho"
+    }
+  ],
+  "tags": [],
+  "equipment": [],
+  "difficulty": "EASY",
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 15,
+  "totalTimeMinutes": 25,
+  "servings": 3,
+  "ratingAvg": 4.7,
+  "reviewCount": 88,
+  "ingredientGroups": [
+    {
+      "name": null,
+      "items": [
+        {
+          "ingredientId": 12,
+          "name": "Thịt gà",
+          "quantity": 500,
+          "unit": {
+            "code": "g",
+            "name": "g"
+          },
+          "amountText": "500",
+          "note": "chặt miếng",
+          "optional": false
+        },
+        {
+          "ingredientId": 31,
+          "name": "Gừng",
+          "quantity": 1,
+          "unit": {
+            "code": "cu",
+            "name": "củ"
+          },
+          "amountText": "1",
+          "note": null,
+          "optional": false
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "position": 1,
+      "title": null,
+      "content": "Ướp gà với gừng và nước mắm 15 phút.",
+      "timerSeconds": 900,
+      "imageUrls": []
+    },
+    {
+      "position": 2,
+      "title": null,
+      "content": "Kho lửa nhỏ đến khi sệt.",
+      "timerSeconds": null,
+      "imageUrls": []
+    }
+  ],
+  "video": null,
+  "author": {
+    "id": 1,
+    "displayName": "WikiCook"
+  },
+  "source": {
+    "name": "angingon.com",
+    "url": "https://angingon.com/ga-kho-gung"
+  },
+  "publishedAt": "2026-11-08T10:00:00Z",
+  "isOwner": false
+}

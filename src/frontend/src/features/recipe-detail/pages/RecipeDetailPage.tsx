@@ -10,7 +10,9 @@ import { recipeDetailApi } from '../api';
 import { BlockSlot } from '../components/BlockSlot';
 import { SourceCredit } from '../components/SourceCredit';
 import { StepList } from '../components/StepList';
-import { DIFFICULTY, minutesLabel, ratingLabel, youtubeEmbedUrl } from '../lib/format';
+import { VideoPlayer } from '../components/VideoPlayer';
+import { videoEmbedUrl } from '../lib/video';
+import { DIFFICULTY, minutesLabel, ratingLabel } from '../lib/format';
 import type { RecipeDetail } from '../types';
 
 type State =
@@ -121,7 +123,7 @@ export function RecipeDetailPage() {
   const ingredients = recipe.ingredientGroups.flatMap((group) =>
     group.items.map((item) => ({ ...item, group: group.name })),
   );
-  const embed = recipe.video?.platform === 'YOUTUBE' ? youtubeEmbedUrl(recipe.video.url) : null;
+  const embed = recipe.video ? videoEmbedUrl(recipe.video.url.trim()) : null;
 
   return (
     // keyed by recipe: moving to another recipe starts its blocks (servings, reviews) afresh
@@ -249,13 +251,7 @@ export function RecipeDetailPage() {
                 Video
               </h2>
               <div className="wx-detail__video">
-                <iframe
-                  src={embed}
-                  title={`Video: ${recipe.title}`}
-                  loading="lazy"
-                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
+                <VideoPlayer src={embed} title={`Video: ${recipe.title}`} />
               </div>
             </section>
           )}

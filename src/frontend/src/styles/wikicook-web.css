@@ -166,3 +166,8 @@
 @media (max-width:900px){
   .wx-detail__split{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Shared recipe reader and wizard preview player. */
+.wx-video-player{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:var(--radius-md)}
+.wx-ingredient-group,.wx-ingredient-text,.wx-step__body{min-width:0;overflow-wrap:anywhere}
+.wx-ingredient-line{cursor:default}

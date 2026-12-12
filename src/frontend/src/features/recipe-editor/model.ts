@@ -1,3 +1,5 @@
+import { videoEmbedUrl as videoPreview } from '../recipe-detail/lib/video';
+
 export type RecipeStatus = 'DRAFT' | 'PENDING' | 'PUBLISHED' | 'REJECTED' | 'REVISION_REQUESTED' | 'ARCHIVED';
 export type Difficulty = 'EASY' | 'MEDIUM' | 'HARD';
 export type Option = { id: number; slug: string; name: string };
@@ -81,26 +83,10 @@ function ingredientNameKey(name?: string | null) {
   return name?.trim().toLocaleLowerCase('vi').normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd').replace(/\s+/g, ' ');
 }
 
-export function videoPreview(input: string): string | null {
-  try {
-    const url = new URL(input);
-    if (url.protocol !== 'https:' || url.username || url.password || url.port || /:\d+$/.test(input.trim().split('/')[2] ?? '') || input.length > 500) return null;
-    const host = url.hostname;
-    const path = decodeURIComponent(url.pathname);
-    const short = host === 'youtu.be' ? /^\/([\w-]{11})\/?$/.exec(path)?.[1] : null;
-    const youtube = ['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(host);
-    const id = short ?? (youtube && (['/watch', '/watch/'].includes(path)
-      ? url.search.slice(1).split('&').find(pair => pair.startsWith('v='))?.slice(2) : /^\/shorts\/([\w-]{11})\/?$/.exec(path)?.[1]));
-    if (id && /^[\w-]{11}$/.test(id)) return `https://www.youtube-nocookie.com/embed/${id}`;
-    const tiktok = ['tiktok.com', 'www.tiktok.com', 'm.tiktok.com'].includes(host)
-      && /^\/@[A-Za-z0-9._]{1,64}\/video\/(\d{1,25})\/?$/.exec(path)?.[1];
-    return tiktok ? `https://www.tiktok.com/embed/v2/${tiktok}` : null;
-  } catch {
-    return null;
-  }
-}
+export { videoEmbedUrl as videoPreview } from '../recipe-detail/lib/video';
 
-function positiveQuantity(input = '') {
+/** The existing validation rounding (three decimals), also used for the read-only preview. */
+export function parseQuantity(input = ''): number | null {
   const value = input.trim();
   const decimal = /^(\d{1,10})(?:[.,](\d{1,10}))?$/.exec(value);
   let rounded: bigint;
@@ -109,12 +95,12 @@ function positiveQuantity(input = '') {
     rounded = BigInt(decimal[1]) * 1000n + BigInt(digits.slice(0, 3)) + (digits[3] >= '5' ? 1n : 0n);
   } else {
     const fraction = /^(?:(\d{1,7})\s+)?(\d{1,7})\/(\d{1,7})$/.exec(value);
-    if (!fraction || BigInt(fraction[3]) === 0n) return false;
+    if (!fraction || BigInt(fraction[3]) === 0n) return null;
     const denominator = BigInt(fraction[3]);
     const part = (2n * BigInt(fraction[2]) * 1000000n + denominator) / (2n * denominator);
     rounded = (BigInt(fraction[1] ?? '0') * 1000000n + part + 500n) / 1000n;
   }
-  return rounded > 0n && rounded <= 9999999999n;
+  return rounded > 0n && rounded <= 9999999999n ? Number(rounded) / 1000 : null;
 }
 
 export function validateDraft(draft: DraftInput, cover: string | null | undefined, options: EditorOptions, level: 'save' | 'submit' = 'submit'): Issue[] {
@@ -174,7 +160,7 @@ export function validateDraft(draft: DraftInput, cover: string | null | undefine
     if (row.unitId == null) add(2, path + 'unitId', 'REQUIRED');
     else option(row.unitId, options.units, 2, path + 'unitId');
     const unit = options.units.find(unit => unit.id === row.unitId);
-    if (row.quantityText?.trim() && !positiveQuantity(row.quantityText)) add(2, path + 'quantityText', 'INVALID_QUANTITY');
+    if (row.quantityText?.trim() && parseQuantity(row.quantityText) == null) add(2, path + 'quantityText', 'INVALID_QUANTITY');
     else if (submit && unit?.requiresQuantity && !row.quantityText?.trim()) add(2, path + 'quantityText', 'REQUIRED');
   });
   tags(draft.equipmentIds, options.equipment, 3, 'equipmentIds');

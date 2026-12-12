@@ -1,5 +1,8 @@
 import { emptyDraft, statusNames, validDraftKey, validateDraft } from '../../features/recipe-editor/model';
 import type { DraftInput, EditorOptions, RecipeDraft, RecipeList, RecipeStatus } from '../../features/recipe-editor/model';
+import { draftDetail, recipeDetailExample } from './recipe-detail-fixtures';
+
+export type RecipeMockAccount = { owner: string; emailVerified: boolean };
 
 const options: EditorOptions = {
   cuisines: [{ id: 1, slug: 'viet-nam', name: 'Việt Nam' }, { id: 2, slug: 'nhat', name: 'Nhật Bản' }],
@@ -16,38 +19,57 @@ const normalize = (value: string) => value.toLowerCase().normalize('NFD').replac
 const problem = (status: number, code: string, extra: object = {}) =>
   new Response(JSON.stringify({ status, title: code, code, ...extra }), { status, headers: { 'Content-Type': 'application/problem+json' } });
 const isBlocking = (issue: { code: string }) => issue.code !== 'DUPLICATE_INGREDIENT';
-const MEDIA_PREFIX = '/media/mock-editor-';
-
 export function handlesRecipeMock(method: string, path: string) {
-  return path === '/recipes/editor/options' || path === '/me/recipes' || path === '/ingredients/suggest'
-    || (method === 'POST' && path === '/recipes') || /^\/recipes\/\d+\/(draft|cover|submit|withdraw)$/.test(path)
-    || path.startsWith(MEDIA_PREFIX);
+  return (method === 'GET' && ['/recipes/editor/options', '/me/recipes', '/ingredients/suggest'].includes(path))
+    || (method === 'GET' && /^\/recipes\/\d+$/.test(path))
+    || (method === 'GET' && /^\/media\/[^/]+$/.test(path))
+    || (method === 'POST' && path === '/recipes')
+    || (['GET', 'PUT'].includes(method) && /^\/recipes\/\d+\/draft$/.test(path))
+    || (method === 'POST' && /^\/recipes\/\d+\/(cover|submit|withdraw)$/.test(path));
 }
 
-export function createRecipeMock(initialDrafts: RecipeDraft[] = []) {
+/** Initial drafts belong to one owner. New accounts start empty; identity is a synthetic scenario key, not a token. */
+export function createRecipeMock(initialDrafts: RecipeDraft[] = [], initialOwner = 'recipe-test') {
   const catalogue = initialCatalogue.map(row => ({ ...row }));
   const submissions = new Map<string, number[]>();
-  const authors = new Map<string, Map<number, RecipeDraft>>();
+  const authors = new Map<string, Map<number, RecipeDraft>>([
+    [initialOwner, new Map(initialDrafts.map(draft => [draft.id, structuredClone(draft)]))],
+  ]);
+  const authorIds = new Map<string, number>();
   const created = new Map<string, number>();
   const media = new Map<string, Blob>();
-  let nextId = 1;
+  // 101 is the public contract example. Generated drafts must never overwrite it or a seeded ID.
+  let nextId = Math.max(102, ...initialDrafts.map(draft => draft.id + 1));
 
   function draftsFor(owner: string) {
     let drafts = authors.get(owner);
     if (!drafts) {
-      drafts = new Map(initialDrafts.map(draft => [draft.id, structuredClone(draft)]));
-      nextId = Math.max(nextId, ...initialDrafts.map(draft => draft.id + 1));
+      drafts = new Map();
       authors.set(owner, drafts);
     }
     return drafts;
   }
 
-  return async function respond(request: Request, account: { owner: string; emailVerified: boolean } | null) {
+  return async function respond(request: Request, account: RecipeMockAccount | null) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/^\/api\/v1/, '');
-    if (path.startsWith(MEDIA_PREFIX)) {
+    if (request.method === 'GET' && /^\/media\/[^/]+$/.test(path)) {
       const file = media.get(path);
-      return file ? new Response(file, { headers: { 'Content-Type': file.type } }) : problem(404, 'NOT_FOUND');
+      return file ? new Response(file, { headers: { 'Content-Type': file.type, 'Cache-Control': 'public, max-age=31536000, immutable' } }) : problem(404, 'NOT_FOUND');
+    }
+    const detailMatch = request.method === 'GET' && /^\/recipes\/(\d+)$/.exec(path);
+    if (detailMatch) {
+      const id = Number(detailMatch[1]);
+      for (const [owner, drafts] of authors) {
+        const draft = drafts.get(id);
+        if (!draft) continue;
+        const isOwner = account?.owner === owner;
+        if (draft.status !== 'PUBLISHED' && !isOwner) return problem(404, 'NOT_FOUND');
+        if (!authorIds.has(owner)) authorIds.set(owner, authorIds.size + 2);
+        const authorId = authorIds.get(owner)!;
+        return Response.json(draftDetail(draft, options, catalogue, { id: authorId, displayName: `Mock author ${authorId}` }, isOwner));
+      }
+      return id === 101 ? Response.json(recipeDetailExample()) : problem(404, 'NOT_FOUND');
     }
     if (!account) return problem(401, 'UNAUTHENTICATED');
     const drafts = draftsFor(account.owner);
@@ -114,7 +136,8 @@ export function createRecipeMock(initialDrafts: RecipeDraft[] = []) {
       const file = (await request.formData()).get('file');
       if (!(file instanceof Blob) || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) return problem(415, 'UNSUPPORTED_MEDIA_TYPE');
       if (file.size > 5 * 1024 * 1024) return problem(413, 'FILE_TOO_LARGE');
-      const key = `${MEDIA_PREFIX}${crypto.randomUUID()}`;
+      const extension = file.type === 'image/jpeg' ? 'jpg' : file.type === 'image/png' ? 'png' : 'webp';
+      const key = `/media/${crypto.randomUUID()}.${extension}`;
       media.set(key, file);
       const coverImageUrl = '/api/v1' + key;
       save(draft, draft.status, coverImageUrl, false);

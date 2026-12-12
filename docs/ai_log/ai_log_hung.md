@@ -4118,7 +4118,7 @@ Nhánh `feature/SCRUM-94-review-preview-t027` tạo riêng từ main `2497a01d07
 
 ### Kết quả, bàn giao và giới hạn
 
-- [Báo cáo T027 ngày 11/12](https://github.com/ThanhDu14/WikiCook/blob/03105e3b84d1bcf6ef50f08920bffec85c426ca4/docs/test/scrum-94-t027-2026-12-11.md) ghi baseline, source identity, kiểm thử ban đầu/final, ảnh và phạm vi mô phỏng. Kết quả mới giữ riêng, không sửa báo cáo/ảnh/bằng chứng cũ của SCRUM-94 hoặc SCRUM-103.
+- [Báo cáo T027 ngày 11/12](../test/scrum-94-t027-2026-12-11.md) ghi baseline, source identity, kiểm thử ban đầu/final, ảnh và phạm vi mô phỏng. Kết quả mới giữ riêng, không sửa báo cáo/ảnh/bằng chứng cũ của SCRUM-94 hoặc SCRUM-103.
 - T027 được ghi theo phần hiện thực/kiểm thử trên nhánh này; review của Duy, merge, kiểm thử bản RC và các tiêu chí khác của SCRUM-94 vẫn riêng biệt. Chưa có yêu cầu commit/push/tạo PR ở lượt này; không đổi Jira, gửi tin nhắn hoặc chứng nhận SCRUM-94 Done. Ghi chú bàn giao component cho Hiển nằm trong báo cáo, chưa gửi ngoài repo.
 
 ### Bàn giao Git theo yêu cầu tiếp theo — 11/12/2026
@@ -4147,7 +4147,7 @@ Nhánh `test/SCRUM-94-recipe-detail-mock-t003` tạo riêng từ main `2497a01d0
 
 ### Kết quả và giới hạn
 
-- [Báo cáo T003 ngày 11/12](https://github.com/ThanhDu14/WikiCook/blob/01160fd83297049695fd4c9bcf2c7dae6a836341/docs/test/scrum-94-t003-2026-12-11.md) giữ riêng lần test ban đầu, lượt browser thiếu dữ liệu phương pháp nấu (422 REQUIRED), dữ liệu đã sửa và kết quả cuối. Không đổi validation để làm ca pass, không sửa các bằng chứng lịch sử SCRUM-94/SCRUM-103.
+- [Báo cáo T003 ngày 11/12](../test/scrum-94-t003-2026-12-11.md) giữ riêng lần test ban đầu, lượt browser thiếu dữ liệu phương pháp nấu (422 REQUIRED), dữ liệu đã sửa và kết quả cuối. Không đổi validation để làm ca pass, không sửa các bằng chứng lịch sử SCRUM-94/SCRUM-103.
 - Mock danh tính dùng owner key và session giả của Vite, không xác thực JWT hay chứng minh backend đã an toàn. Ảnh có storage key là public như backend hiện có. Nullable fields của nháp chưa đủ dữ liệu và metadata giả được nêu rõ; không đóng T004 hoặc nhận các tiêu chí runtime khác là hoàn tất.
 - T003 chỉ được ghi hoàn tất phần implementation/verification trên nhánh khi kiểm tra đạt. Duy review/merge, T027/#171, T005/T030-policy/T041/T042 và RC acceptance vẫn riêng. Chưa có yêu cầu commit/push/tạo PR trong lượt này; không đổi Jira, tự approve/merge hay gửi tin riêng cho thành viên khác.
 
