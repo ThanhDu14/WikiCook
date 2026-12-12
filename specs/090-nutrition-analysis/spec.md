@@ -1,6 +1,6 @@
 # Feature Specification: Nutrition & Allergen Analysis
 
-**Feature Branch**: `feature/SCRUM-xx-nutrition-analysis` *(TODO: assign Jira key)*
+**Feature Branch**: `feature/SCRUM-97-nutrition-analysis` (SCRUM-97 backend, SCRUM-98 frontend)
 
 **Created**: 2026-10-18
 
