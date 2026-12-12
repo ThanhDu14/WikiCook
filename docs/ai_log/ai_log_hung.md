@@ -4084,7 +4084,7 @@ Yêu cầu này tiếp nối review ngày 11/12; không thay ngày hoặc kết 
 
 - Thực thi hướng dẫn đã sửa: trích thư viện image/biên dịch Clock, tạo Compose, khởi động stack, gọi nguyên helper đã sửa để đăng ký/xác minh/nạp fixture/lưu credentials; cả Compose và credentials có mode 0600. Cài dependencies theo lockfile và chạy lệnh Playwright được công bố: 1 test Pass, 4.6 giây test / 6.1 giây tổng, không workaround. Ứng dụng vẫn là image lịch sử main 4fc9622, Clock cố định 09/12/2026 11:00 ICT; ngày chạy thực tế là 11/12. Không dùng provider thật, không chứng nhận main/RC hiện tại hay cả 14 ca.
 - 40 artifact lịch sử của 07/12 và 09/12 cùng toàn bộ `test-cases.md` giữ nguyên hash so với b21acc7. Ledger 07/12 giữ nguyên nội dung chạy/bảng; báo cáo dịch giữ tám dòng Pass, mọi inline code kỹ thuật và link artifact. Giữ riêng 11 Pass / 3 Blocked trên 209e376 và Pass ca 04 trên 4fc9622, không cộng chéo build hoặc sửa các lần lỗi harness cũ. AI-001–087 và phần C/D không đổi; 088 được thêm ở cuối và hai chỉ mục.
-- [Báo cáo sửa review ngày 11/12](https://github.com/ThanhDu14/WikiCook/blob/341ec84b9f49714032da2829fb18968cbbcd48f6/docs/test/scrum-103-review-fixes-2026-12-11.md) liên kết artifact mới, manifest bảo toàn và cleanup. Scan exact-value không thấy email/password/DB password/JWT secret/HMAC key đã sinh trong artifact mới. Container/volume/runtime chứa secrets riêng đã xóa, không đổi stack dùng chung. Không chạy lại toàn bộ unit/integration hoặc thực hiện live privacy/RC acceptance; ca 02/14 còn chờ cấu hình/quota được phép dùng.
+- [Báo cáo sửa review ngày 11/12](../test/scrum-103-review-fixes-2026-12-11.md) liên kết artifact mới, manifest bảo toàn và cleanup. Scan exact-value không thấy email/password/DB password/JWT secret/HMAC key đã sinh trong artifact mới. Container/volume/runtime chứa secrets riêng đã xóa, không đổi stack dùng chung. Không chạy lại toàn bộ unit/integration hoặc thực hiện live privacy/RC acceptance; ca 02/14 còn chờ cấu hình/quota được phép dùng.
 - Yêu cầu cho phép commit/push lên PR #146 và yêu cầu ThanhDu14 review lại. Đọc lại head/review request sau bàn giao; approval trên b21acc7 không tự chứng minh reviewer đã đọc bản sửa mới. Không tự approve, merge hoặc đóng Jira.
 
 <a id="ai-089"></a>
@@ -4269,6 +4269,73 @@ Nhánh local có sẵn `docs/SCRUM-114-standup-minutes` được fast-forward t�
 - [Báo cáo kết quả bổ sung](../management/reports/sprint-05/scrum-114-demo-results-2026-12-11.md) và ledger phân biệt kết quả thủ công với quan sát API sau đó, giữ assessment ban đầu trước xác nhận thêm. Biên bản lên v0.11-draft, giữ nguyên quyết định/thông tin họp và phần chuẩn bị lịch sử. Hướng dẫn gốc vẫn là mẫu cho lượt mới, có link kết quả đã báo.
 - Các câu “chưa chạy/chưa có kết quả” ở phần chuẩn bị phía trên là snapshot trước khi Hưng báo kết quả, không mô tả trạng thái cuối của lượt này. Thời gian truy cập AI, model và app version vẫn chưa xác nhận. Codex không build/start/stop container, thao tác browser ghi, chạy lại test chức năng, đổi Jira, commit/push hoặc mở PR trong đợt ghi kết quả này. Duy review và nghiệm thu cuối vẫn riêng.
 
+<a id="ai-095"></a>
+
+## Mục 95 — SCRUM-94/SCRUM-114: tự chạy demo Web, đánh giá ảnh và sửa bố cục (11/12/2026)
+
+Bổ sung ngày 11/12/2026. Nhánh `fix/SCRUM-94-demo-ui-audit` tạo riêng từ main `2497a01`. Mục 001–087 từ main và 088–094 từ bản nháp local `scrum-114` được giữ nguyên; các mục nhánh chưa merge vẫn là lịch sử tương ứng, không phải bằng chứng code đã có trên main. Bản nháp biên bản/hướng dẫn/kết quả thủ công và evidence được sao chép để giữ các link nội bộ; worktree nguồn không bị sửa. Hash nguồn bản sao nằm trong run-identity.json. Kết quả mới sau đây không ghi đè lời xác nhận demo trước của Hưng.
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex desktop trên Linux; Git, Docker Compose, Node 22, Playwright Chromium headless, Python, Vitest, ESLint và TypeScript/Vite qua công cụ. Model cụ thể và phiên bản ứng dụng của phiên này chưa được Hưng xác nhận; không lấy khai báo model của phiên cũ áp sang. |
+| 2. Thời gian truy cập (ngày và giờ) | Ngày công việc và bổ sung 11/12/2026, UTC+7; giờ truy cập AI chưa xác nhận. Timestamp artifact là dấu thời gian kiểm thử, không dùng làm giờ bắt đầu/kết thúc truy cập AI hoặc giờ họp. |
+| 3. Prompt / yêu cầu đầu vào | Nguyên văn: “Tôi làm chỉ là 1 phần thôi, bạn hãy tự làm lại theo quy trình tự chụp ảnh Web test và đánh giá, giao diện vẫn có 1 số phần bị lệch và tôi thấy chưa ổn  (hãy chụp màn hỉnh và tự nhận ra chỗ lệch cần thì chỉnh sửa nhé)”. Phạm vi là kiểm thử thực tế, đánh giá ảnh và sửa bố cục cần thiết; yêu cầu chưa mở PR vẫn giữ hiệu lực. |
+| 4. Mục đích sử dụng AI | Có lượt kiểm chứng do Codex trực tiếp thực thi và minh chứng trước/sau, phân biệt với lượt Hưng tự thao tác có AI hướng dẫn; tìm và sửa lỗi responsive tái hiện được trên repo hiện tại. |
+| 5. Nội dung do AI tạo/sửa | Codex tạo worktree/stack riêng, browser collectors, synthetic accounts/recipe, chạy luồng bằng real API và Mailpit; chụp desktop/tablet/mobile; đọc ảnh, đo tràn ngang/khung dialog và sửa header tablet, sidebar Admin mobile, grid chi tiết kiểm duyệt; xem lại ảnh phát hiện bảng danh mục còn ép chữ, bổ sung cột đủ rộng và vùng cuộn bằng bàn phím. Tự chạy lại hai journey desktop/360 px, probe 7 breakpoint/bàn phím và test/lint/build; ghi báo cáo, Spec Kit và biên bản bổ sung. 4 suite/24 Vitest pass; lint 0 errors/4 warning cũ; build pass. Shopping tick mất sau F5 được tái hiện và giữ Fail. Không tuyên bố AI đã nghe âm thanh hoặc nghiệm thu thiết bị thật. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng nhận thấy giao diện chưa ổn, yêu cầu Codex tự chạy/chụp/đánh giá/sửa. Thao tác browser, chỉnh code/file và chạy lệnh ở lượt này do Codex thực hiện. Chưa có xác nhận Hưng tự chạy lại hoặc nghiệm thu bản sửa; không chuyển kết quả công cụ thành kiểm thử độc lập của Hưng. Lượt thủ công đã báo trong AI-094 giữ nguồn và phạm vi riêng. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn của Hưng, không đính kèm ảnh/lịch sử hội thoại AI và không coi AI log là bằng chứng mọi kết quả đã được xác minh độc lập. Theo yêu cầu mới, có ảnh **giao diện Web được kiểm thử**, JSON checks/geometry, patch/source/image hashes và log lệnh ở báo cáo; đây là artifact thực thi, khác với ảnh chứng minh truy cập AI. Chỉ giữ dữ liệu tổng hợp, không công bố password/cookie/JWT/verification token/private.env. |
+
+### Kết quả và giới hạn
+
+- [Báo cáo độc lập](../test/scrum-94-ui-audit-2026-12-11.md) giữ ảnh trước/sau, từng check và retry do sai selector/URL trong collector; không biến lỗi harness thành Bug sản phẩm hoặc che lỗi tick thực tế.
+- 84 ảnh viewport của lượt desktop và 28 ảnh của lượt thao tác 360 px; sau sửa bảng danh mục chạy lại 28 ảnh mobile và probe cuộn/bàn phím, không tràn ngang hoặc pageerror ở các màn sau sửa. Probe bổ sung xác nhận 7 breakpoint và đường dẫn writer qua Enter; các ảnh đại diện được giữ trong repo, raw originals ở private local archive.
+- Danh sách đi chợ tick chỉ nằm trong React state; F5 mất ở cả baseline và hai lượt cuối. Chưa sửa contract/sync 040, chưa tạo Jira Bug hoặc đóng tiêu chí này. Audio/Wake Lock thiết bị thật, cross-browser, live 031, 090 và RC còn riêng; không ghi toàn bộ DoD đạt.
+- Stack demo cũ và recipe của Hưng giữ nguyên. Preview riêng đang chạy ở loopback 13914. Không commit, push, mở PR, merge, chuyển trạng thái Jira hay gửi tin cho reviewer. Bản UI patch và tài liệu vẫn chờ Hưng/assigned reviewer xem xét.
+
+<a id="ai-096"></a>
+
+## Mục 96 — 040: sửa tick nguyên liệu đi chợ mất sau F5, kiểm thử Web và cập nhật báo cáo (11/12/2026)
+
+Bổ sung ngày 11/12/2026, tiếp tục trên nhánh local `fix/SCRUM-94-demo-ui-audit`. AI-001–095 và các JSON/ảnh Fail của lượt trước được giữ nguyên; kết quả mới là lượt sửa/retest riêng, không chuyển kết quả cũ thành Pass hoặc ghi demo diễn ra trong cuộc họp.
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex desktop trên Linux; Git/Python, Node 22, Vitest/ESLint/TypeScript/Vite, Playwright Chromium headless và Docker Compose qua công cụ. Backend test chạy trước bằng JBR Java 25, sau đó xác nhận lại bằng Maven/Java 21.0.12.1 trong container; app Web thực tế chạy Java 21. Model AI và phiên bản ứng dụng của phiên này chưa được Hưng xác nhận, không tự suy từ phiên cũ. |
+| 2. Thời gian truy cập (ngày và giờ) | Ngày công việc và bổ sung 11/12/2026, UTC+7. Giờ truy cập AI chưa được Hưng xác nhận; không lấy giờ log test hoặc mốc Docker làm giờ dùng AI hay giờ họp. |
+| 3. Prompt / yêu cầu đầu vào | Nguyên văn: “Bạn hãy sửa tiếp lỗi tick nguyên liệu đi chợ bị mất sau F5, kiểm thử lại trên Web và cập nhật báo cáo cùng AI log nhé, chưa mở PR.” |
+| 4. Mục đích sử dụng AI | Sửa lỗi thật đã được tái hiện trong AI-095: đưa check/uncheck vào dữ liệu server, có kiểm tra quyền sở hữu và xử lý lưu lỗi; tự chạy lại browser/DB và ghi bằng chứng mới mà vẫn bảo toàn lịch sử. |
+| 5. Nội dung do AI tạo/sửa | Codex đọc spec/contract 040 và code, viết bốn frontend regression đỏ và backend service regression trước hiện thực; thêm checked-state PATCH/DTO/service dùng cột is_checked sẵn có, nối frontend optimistic save/per-item pending/rollback. Thêm kiểm tra concurrent-item rollback, auth/validation/owner/archive và cập nhật Spec Kit mirror. Tự chạy 14 file/110 frontend tests, 3 class/33 backend tests trên Java 21, lint/build và Docker frontend/backend; chạy lại journey mobile bằng API thật, bảy focused browser checks desktop/360 px, fault-injected 500 và mạng offline, đọc SQL xác nhận. Soạn báo cáo mới và Sprint Report 0.13-draft. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu sửa, retest và giữ chưa mở PR. Việc viết/sửa code, thao tác công cụ/browser, chạy lệnh và tổng hợp báo cáo ở phiên này do Codex thực hiện. Chưa có xác nhận Hưng tự chạy lại hoặc nghiệm thu bản sửa; không coi các test tự động/ảnh/SQL là phần kiểm chứng độc lập của Hưng. Lượt Hưng demo trước đây vẫn theo AI-094. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn trước của Hưng, không đính kèm ảnh/lịch sử hội thoại AI. Có ảnh Web được kiểm thử, raw JSON, log red/green, source/patch/image hashes và SQL readback trong báo cáo mới; đây là artifact thực thi theo yêu cầu chụp Web, không phải ảnh chứng minh truy cập AI. Chỉ dùng tài khoản/dữ liệu tổng hợp; không lưu JWT, cookie, password, verification token hay private.env vào evidence. |
+
+### Kết quả và giới hạn
+
+- [Báo cáo sửa và retest](../test/shopping-checked-persistence-2026-12-11.md): tick và bỏ tick sau PATCH 200 giữ qua F5; login mới đọc cùng server state; 500 có kiểm soát và mất mạng hoàn tác đúng, thử lại online lưu thành công; account khác 404, guest 401, null boolean 400; archive giữ trạng thái và chặn PATCH tiếp. SQL xác nhận is_checked=true ở dòng fixture đã archive.
+- Journey mobile ghi 12 check Pass; focused browser ghi bảy check Pass, không pageerror; ảnh được xem trực tiếp để đối chiếu tick/progress/error. Toàn bộ 98 screenshot hash của audit cũ khớp, JSON vẫn giữ Fail. Các bước live provider/090/audio/Wake Lock/RC không được suy từ lượt này.
+- Có một lượt container test Java 21 dừng để chỉnh đường dẫn Maven cache trước khi chạy lại thành công; không tính lượt dừng đó là test pass hoặc Bug sản phẩm. Bốn red frontend tests và backend compilation failure trước hiện thực có log riêng; red/green không bị ghi đè.
+- Phạm vi sửa là online check/uncheck sau server acknowledgement, không phải durable offline queue, offline reload, batch sync hoặc multi-device conflict policy. US3/US4 và RC chưa được tự đóng. Review của Duy, xác nhận họp còn thiếu và các task/PR đang chờ vẫn riêng.
+- Không commit, push, tạo PR, merge, cập nhật Jira hoặc nhắn reviewer. Preview riêng được cập nhật; stack SU2 và kết quả người dùng đã báo được giữ nguyên.
+
+<a id="ai-097"></a>
+
+## Mục 97 — SCRUM-94: đóng gói bản sửa giao diện và tick đi chợ để bàn giao review (11/12/2026)
+
+Bản ghi được soạn tại bước chuẩn bị commit. Các câu “uncommitted/chưa push/chưa PR” trong báo cáo và AI-095/096 là snapshot lúc thực thi; trạng thái bàn giao tiếp theo theo lịch sử Git và PR của nhánh, không ghi ngược thành kết quả test hay approval. Không dùng giờ commit/push làm giờ truy cập AI.
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex desktop trên Linux; Git, GitHub CLI và Python qua công cụ. Model AI và phiên bản ứng dụng của phiên này chưa được Hưng xác nhận; không lấy model phiên cũ áp sang. |
+| 2. Thời gian truy cập (ngày và giờ) | Ngày công việc/bổ sung 11/12/2026, UTC+7; giờ truy cập AI chưa xác nhận. |
+| 3. Prompt / yêu cầu đầu vào | Nguyên văn: “Bạn hãy commit và push các thay đổi sửa giao diện và lỗi tick đi chợ lên nhánh hiện tại, tạo PR vào main và gán Duy làm reviewer giúp tôi nhé.” |
+| 4. Mục đích sử dụng AI | Đóng gói bản sửa và bằng chứng đã có vào nhánh hiện tại, tạo PR vào main và yêu cầu đúng reviewer theo ủy quyền mới của Hưng. |
+| 5. Nội dung do AI tạo/sửa | Codex rà soát status/diff, fetch origin và xác nhận HEAD cùng main 2497a01, kiểm tra báo cáo/hash/mirror/lịch sử Fail và danh tính reviewer DucDuyNguyen15-IT; chuẩn bị commit message và mô tả PR gồm scope giao diện, online checked-state persistence, kết quả 110 frontend/33 backend/12 journey/7 focused checks và giới hạn offline/RC. Bản ghi này chỉ xác nhận các bước chuẩn bị đã diễn ra trước commit; kết quả commit/push/PR được kiểm tra qua Git/GitHub khi bàn giao. Không chạy lại runtime hoặc coi kiểm tra đóng gói là lượt test chức năng mới. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng cho phép commit/push/tạo PR và chỉ định Duy review. Các thao tác Git/GitHub, kiểm tra file và soạn mô tả ở lượt này do Codex thực hiện; chưa có xác nhận Hưng tự chạy lại hay nghiệm thu bản sửa. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn của Hưng, không đính kèm ảnh/lịch sử hội thoại AI. Bằng chứng bổ trợ là diff, commit/branch/PR cùng báo cáo Web và artifact AI-095/096 đã có. Không xuất token GitHub, mật khẩu, cookie/JWT hoặc private.env vào repo; ảnh Web là artifact kiểm thử riêng. |
+
+- Commit dự kiến: `fix(SCRUM-94): improve demo layouts and persist shopping checks`; nhánh `fix/SCRUM-94-demo-ui-audit`, base `main`, reviewer dự kiến `DucDuyNguyen15-IT` (Duy).
+- Trước đóng gói không có PR trùng head này; không có conflict với main tại lúc fetch. Giữ các bản báo cáo/biên bản và ledger thủ công đã xác nhận như nguồn riêng; không suy chúng chứng minh demo trong họp hoặc tự đóng SCRUM-114.
+- Chỉ ủy quyền bàn giao review; không merge PR, không chuyển trạng thái Jira hoặc coi yêu cầu review là approval. Các gate offline đầy đủ/thiết bị/live/RC vẫn riêng.
+
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 
 Bảng này được chép từ main 1608215; các thời gian/model/diễn giải trong bảng chưa được xác minh lại. Dùng chỉ mục B để điều hướng; không suy thời gian truy cập AI từ các commit. Bảng không phải tuyên bố các dữ kiện đã được Hưng xác nhận.
@@ -4391,70 +4458,3 @@ Các giới hạn đã chốt, không tự suy thêm:
 
 - AI-032–038: AI thao tác công cụ, sửa file và chạy lệnh; Hưng nêu yêu cầu, đọc kết quả và quyết định cho đăng review hoặc merge. Không ghi các số liệu test hoặc thao tác CLI là do Hưng tự thực hiện.
 - AI-034/036/038: dữ kiện họp PA4 được Hưng cung cấp hoặc xác nhận từ cuộc họp/ghi chép thực tế; AI giúp tổng hợp và diễn đạt. Bản nháp trước cuộc họp không tự được đổi thành biên bản đã xảy ra.
-
-<a id="ai-095"></a>
-
-## Mục 95 — SCRUM-94/SCRUM-114: tự chạy demo Web, đánh giá ảnh và sửa bố cục (11/12/2026)
-
-Bổ sung ngày 11/12/2026. Nhánh `fix/SCRUM-94-demo-ui-audit` tạo riêng từ main `2497a01`. Mục 001–087 từ main và 088–094 từ bản nháp local `scrum-114` được giữ nguyên; các mục nhánh chưa merge vẫn là lịch sử tương ứng, không phải bằng chứng code đã có trên main. Bản nháp biên bản/hướng dẫn/kết quả thủ công và evidence được sao chép để giữ các link nội bộ; worktree nguồn không bị sửa. Hash nguồn bản sao nằm trong run-identity.json. Kết quả mới sau đây không ghi đè lời xác nhận demo trước của Hưng.
-
-| Trường bắt buộc | Khai báo và trạng thái xác minh |
-| --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex desktop trên Linux; Git, Docker Compose, Node 22, Playwright Chromium headless, Python, Vitest, ESLint và TypeScript/Vite qua công cụ. Model cụ thể và phiên bản ứng dụng của phiên này chưa được Hưng xác nhận; không lấy khai báo model của phiên cũ áp sang. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày công việc và bổ sung 11/12/2026, UTC+7; giờ truy cập AI chưa xác nhận. Timestamp artifact là dấu thời gian kiểm thử, không dùng làm giờ bắt đầu/kết thúc truy cập AI hoặc giờ họp. |
-| 3. Prompt / yêu cầu đầu vào | Nguyên văn: “Tôi làm chỉ là 1 phần thôi, bạn hãy tự làm lại theo quy trình tự chụp ảnh Web test và đánh giá, giao diện vẫn có 1 số phần bị lệch và tôi thấy chưa ổn  (hãy chụp màn hỉnh và tự nhận ra chỗ lệch cần thì chỉnh sửa nhé)”. Phạm vi là kiểm thử thực tế, đánh giá ảnh và sửa bố cục cần thiết; yêu cầu chưa mở PR vẫn giữ hiệu lực. |
-| 4. Mục đích sử dụng AI | Có lượt kiểm chứng do Codex trực tiếp thực thi và minh chứng trước/sau, phân biệt với lượt Hưng tự thao tác có AI hướng dẫn; tìm và sửa lỗi responsive tái hiện được trên repo hiện tại. |
-| 5. Nội dung do AI tạo/sửa | Codex tạo worktree/stack riêng, browser collectors, synthetic accounts/recipe, chạy luồng bằng real API và Mailpit; chụp desktop/tablet/mobile; đọc ảnh, đo tràn ngang/khung dialog và sửa header tablet, sidebar Admin mobile, grid chi tiết kiểm duyệt; xem lại ảnh phát hiện bảng danh mục còn ép chữ, bổ sung cột đủ rộng và vùng cuộn bằng bàn phím. Tự chạy lại hai journey desktop/360 px, probe 7 breakpoint/bàn phím và test/lint/build; ghi báo cáo, Spec Kit và biên bản bổ sung. 4 suite/24 Vitest pass; lint 0 errors/4 warning cũ; build pass. Shopping tick mất sau F5 được tái hiện và giữ Fail. Không tuyên bố AI đã nghe âm thanh hoặc nghiệm thu thiết bị thật. |
-| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng nhận thấy giao diện chưa ổn, yêu cầu Codex tự chạy/chụp/đánh giá/sửa. Thao tác browser, chỉnh code/file và chạy lệnh ở lượt này do Codex thực hiện. Chưa có xác nhận Hưng tự chạy lại hoặc nghiệm thu bản sửa; không chuyển kết quả công cụ thành kiểm thử độc lập của Hưng. Lượt thủ công đã báo trong AI-094 giữ nguồn và phạm vi riêng. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn của Hưng, không đính kèm ảnh/lịch sử hội thoại AI và không coi AI log là bằng chứng mọi kết quả đã được xác minh độc lập. Theo yêu cầu mới, có ảnh **giao diện Web được kiểm thử**, JSON checks/geometry, patch/source/image hashes và log lệnh ở báo cáo; đây là artifact thực thi, khác với ảnh chứng minh truy cập AI. Chỉ giữ dữ liệu tổng hợp, không công bố password/cookie/JWT/verification token/private.env. |
-
-### Kết quả và giới hạn
-
-- [Báo cáo độc lập](../test/scrum-94-ui-audit-2026-12-11.md) giữ ảnh trước/sau, từng check và retry do sai selector/URL trong collector; không biến lỗi harness thành Bug sản phẩm hoặc che lỗi tick thực tế.
-- 84 ảnh viewport của lượt desktop và 28 ảnh của lượt thao tác 360 px; sau sửa bảng danh mục chạy lại 28 ảnh mobile và probe cuộn/bàn phím, không tràn ngang hoặc pageerror ở các màn sau sửa. Probe bổ sung xác nhận 7 breakpoint và đường dẫn writer qua Enter; các ảnh đại diện được giữ trong repo, raw originals ở private local archive.
-- Danh sách đi chợ tick chỉ nằm trong React state; F5 mất ở cả baseline và hai lượt cuối. Chưa sửa contract/sync 040, chưa tạo Jira Bug hoặc đóng tiêu chí này. Audio/Wake Lock thiết bị thật, cross-browser, live 031, 090 và RC còn riêng; không ghi toàn bộ DoD đạt.
-- Stack demo cũ và recipe của Hưng giữ nguyên. Preview riêng đang chạy ở loopback 13914. Không commit, push, mở PR, merge, chuyển trạng thái Jira hay gửi tin cho reviewer. Bản UI patch và tài liệu vẫn chờ Hưng/assigned reviewer xem xét.
-
-<a id="ai-096"></a>
-
-## Mục 96 — 040: sửa tick nguyên liệu đi chợ mất sau F5, kiểm thử Web và cập nhật báo cáo (11/12/2026)
-
-Bổ sung ngày 11/12/2026, tiếp tục trên nhánh local `fix/SCRUM-94-demo-ui-audit`. AI-001–095 và các JSON/ảnh Fail của lượt trước được giữ nguyên; kết quả mới là lượt sửa/retest riêng, không chuyển kết quả cũ thành Pass hoặc ghi demo diễn ra trong cuộc họp.
-
-| Trường bắt buộc | Khai báo và trạng thái xác minh |
-| --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex desktop trên Linux; Git/Python, Node 22, Vitest/ESLint/TypeScript/Vite, Playwright Chromium headless và Docker Compose qua công cụ. Backend test chạy trước bằng JBR Java 25, sau đó xác nhận lại bằng Maven/Java 21.0.12.1 trong container; app Web thực tế chạy Java 21. Model AI và phiên bản ứng dụng của phiên này chưa được Hưng xác nhận, không tự suy từ phiên cũ. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày công việc và bổ sung 11/12/2026, UTC+7. Giờ truy cập AI chưa được Hưng xác nhận; không lấy giờ log test hoặc mốc Docker làm giờ dùng AI hay giờ họp. |
-| 3. Prompt / yêu cầu đầu vào | Nguyên văn: “Bạn hãy sửa tiếp lỗi tick nguyên liệu đi chợ bị mất sau F5, kiểm thử lại trên Web và cập nhật báo cáo cùng AI log nhé, chưa mở PR.” |
-| 4. Mục đích sử dụng AI | Sửa lỗi thật đã được tái hiện trong AI-095: đưa check/uncheck vào dữ liệu server, có kiểm tra quyền sở hữu và xử lý lưu lỗi; tự chạy lại browser/DB và ghi bằng chứng mới mà vẫn bảo toàn lịch sử. |
-| 5. Nội dung do AI tạo/sửa | Codex đọc spec/contract 040 và code, viết bốn frontend regression đỏ và backend service regression trước hiện thực; thêm checked-state PATCH/DTO/service dùng cột is_checked sẵn có, nối frontend optimistic save/per-item pending/rollback. Thêm kiểm tra concurrent-item rollback, auth/validation/owner/archive và cập nhật Spec Kit mirror. Tự chạy 14 file/110 frontend tests, 3 class/33 backend tests trên Java 21, lint/build và Docker frontend/backend; chạy lại journey mobile bằng API thật, bảy focused browser checks desktop/360 px, fault-injected 500 và mạng offline, đọc SQL xác nhận. Soạn báo cáo mới và Sprint Report 0.13-draft. |
-| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu sửa, retest và giữ chưa mở PR. Việc viết/sửa code, thao tác công cụ/browser, chạy lệnh và tổng hợp báo cáo ở phiên này do Codex thực hiện. Chưa có xác nhận Hưng tự chạy lại hoặc nghiệm thu bản sửa; không coi các test tự động/ảnh/SQL là phần kiểm chứng độc lập của Hưng. Lượt Hưng demo trước đây vẫn theo AI-094. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn trước của Hưng, không đính kèm ảnh/lịch sử hội thoại AI. Có ảnh Web được kiểm thử, raw JSON, log red/green, source/patch/image hashes và SQL readback trong báo cáo mới; đây là artifact thực thi theo yêu cầu chụp Web, không phải ảnh chứng minh truy cập AI. Chỉ dùng tài khoản/dữ liệu tổng hợp; không lưu JWT, cookie, password, verification token hay private.env vào evidence. |
-
-### Kết quả và giới hạn
-
-- [Báo cáo sửa và retest](../test/shopping-checked-persistence-2026-12-11.md): tick và bỏ tick sau PATCH 200 giữ qua F5; login mới đọc cùng server state; 500 có kiểm soát và mất mạng hoàn tác đúng, thử lại online lưu thành công; account khác 404, guest 401, null boolean 400; archive giữ trạng thái và chặn PATCH tiếp. SQL xác nhận is_checked=true ở dòng fixture đã archive.
-- Journey mobile ghi 12 check Pass; focused browser ghi bảy check Pass, không pageerror; ảnh được xem trực tiếp để đối chiếu tick/progress/error. Toàn bộ 98 screenshot hash của audit cũ khớp, JSON vẫn giữ Fail. Các bước live provider/090/audio/Wake Lock/RC không được suy từ lượt này.
-- Có một lượt container test Java 21 dừng để chỉnh đường dẫn Maven cache trước khi chạy lại thành công; không tính lượt dừng đó là test pass hoặc Bug sản phẩm. Bốn red frontend tests và backend compilation failure trước hiện thực có log riêng; red/green không bị ghi đè.
-- Phạm vi sửa là online check/uncheck sau server acknowledgement, không phải durable offline queue, offline reload, batch sync hoặc multi-device conflict policy. US3/US4 và RC chưa được tự đóng. Review của Duy, xác nhận họp còn thiếu và các task/PR đang chờ vẫn riêng.
-- Không commit, push, tạo PR, merge, cập nhật Jira hoặc nhắn reviewer. Preview riêng được cập nhật; stack SU2 và kết quả người dùng đã báo được giữ nguyên.
-
-<a id="ai-097"></a>
-
-## Mục 97 — SCRUM-94: đóng gói bản sửa giao diện và tick đi chợ để bàn giao review (11/12/2026)
-
-Bản ghi được soạn tại bước chuẩn bị commit. Các câu “uncommitted/chưa push/chưa PR” trong báo cáo và AI-095/096 là snapshot lúc thực thi; trạng thái bàn giao tiếp theo theo lịch sử Git và PR của nhánh, không ghi ngược thành kết quả test hay approval. Không dùng giờ commit/push làm giờ truy cập AI.
-
-| Trường bắt buộc | Khai báo và trạng thái xác minh |
-| --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex desktop trên Linux; Git, GitHub CLI và Python qua công cụ. Model AI và phiên bản ứng dụng của phiên này chưa được Hưng xác nhận; không lấy model phiên cũ áp sang. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày công việc/bổ sung 11/12/2026, UTC+7; giờ truy cập AI chưa xác nhận. |
-| 3. Prompt / yêu cầu đầu vào | Nguyên văn: “Bạn hãy commit và push các thay đổi sửa giao diện và lỗi tick đi chợ lên nhánh hiện tại, tạo PR vào main và gán Duy làm reviewer giúp tôi nhé.” |
-| 4. Mục đích sử dụng AI | Đóng gói bản sửa và bằng chứng đã có vào nhánh hiện tại, tạo PR vào main và yêu cầu đúng reviewer theo ủy quyền mới của Hưng. |
-| 5. Nội dung do AI tạo/sửa | Codex rà soát status/diff, fetch origin và xác nhận HEAD cùng main 2497a01, kiểm tra báo cáo/hash/mirror/lịch sử Fail và danh tính reviewer DucDuyNguyen15-IT; chuẩn bị commit message và mô tả PR gồm scope giao diện, online checked-state persistence, kết quả 110 frontend/33 backend/12 journey/7 focused checks và giới hạn offline/RC. Bản ghi này chỉ xác nhận các bước chuẩn bị đã diễn ra trước commit; kết quả commit/push/PR được kiểm tra qua Git/GitHub khi bàn giao. Không chạy lại runtime hoặc coi kiểm tra đóng gói là lượt test chức năng mới. |
-| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng cho phép commit/push/tạo PR và chỉ định Duy review. Các thao tác Git/GitHub, kiểm tra file và soạn mô tả ở lượt này do Codex thực hiện; chưa có xác nhận Hưng tự chạy lại hay nghiệm thu bản sửa. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn của Hưng, không đính kèm ảnh/lịch sử hội thoại AI. Bằng chứng bổ trợ là diff, commit/branch/PR cùng báo cáo Web và artifact AI-095/096 đã có. Không xuất token GitHub, mật khẩu, cookie/JWT hoặc private.env vào repo; ảnh Web là artifact kiểm thử riêng. |
-
-- Commit dự kiến: `fix(SCRUM-94): improve demo layouts and persist shopping checks`; nhánh `fix/SCRUM-94-demo-ui-audit`, base `main`, reviewer dự kiến `DucDuyNguyen15-IT` (Duy).
-- Trước đóng gói không có PR trùng head này; không có conflict với main tại lúc fetch. Giữ các bản báo cáo/biên bản và ledger thủ công đã xác nhận như nguồn riêng; không suy chúng chứng minh demo trong họp hoặc tự đóng SCRUM-114.
-- Chỉ ủy quyền bàn giao review; không merge PR, không chuyển trạng thái Jira hoặc coi yêu cầu review là approval. Các gate offline đầy đủ/thiết bị/live/RC vẫn riêng.
