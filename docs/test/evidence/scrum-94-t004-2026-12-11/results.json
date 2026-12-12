@@ -1,0 +1,101 @@
+{
+  "task": "SCRUM-94/T004",
+  "work_date": "2026-12-11",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "baseline": "2497a01d0739e9940b9733c7273e7e913a637184",
+  "branch": "fix/SCRUM-94-recipe-dto-types-t004",
+  "source_identity": "source-identity.json",
+  "verification_actor": "Codex; no independent student execution confirmed",
+  "AI_access_hour": "not confirmed",
+  "final": {
+    "vitest": {
+      "files": 12,
+      "passed": 150,
+      "failed": 0,
+      "duration_seconds": 7.82,
+      "log": "18-vitest-delivery.log"
+    },
+    "build": {
+      "result": "passed",
+      "command": "npm run build",
+      "log": "14-build-final.log",
+      "known_warning": "chunk >500 kB"
+    },
+    "lint": {
+      "errors": 0,
+      "existing_warnings": 4,
+      "log": "15-lint-final.log",
+      "targeted_followup": "17-lint-changed.log (0 findings)"
+    },
+    "browser": {
+      "passed": 6,
+      "failed": 0,
+      "duration_seconds": 8.2,
+      "log": "16-browser-final.log",
+      "results": "browser-results.json",
+      "real_backend": false,
+      "real_device": false
+    }
+  },
+  "initial_and_intermediate": {
+    "reader_red": {
+      "passed": 18,
+      "failed": 5,
+      "log": "01-red-detail.log"
+    },
+    "types_initial": [
+      "03-types-initial.log",
+      "05-types.log"
+    ],
+    "test_harness_failure": {
+      "passed": 147,
+      "failed": 2,
+      "log": "04-vitest.log"
+    },
+    "first_browser_fixture_failure": {
+      "passed": 0,
+      "failed": 6,
+      "results": "browser-initial-fixture-results.json"
+    },
+    "later_test_option_type_error": "13-types-final.log",
+    "preserved_all_prior_files": true
+  },
+  "pending": [
+    "Duy review",
+    "merge",
+    "real-backend/RC acceptance",
+    "unrelated Spec Kit tasks"
+  ],
+  "report_sha256": "327c206d10d8791878785d10f1e1b15972c79b2e82a13049608f5a21546dc573",
+  "artifact_sha256": {
+    "01-red-detail.log": "4adfa834ee984e0a32e93c54a0491177eddff3e8c488e4077acdd4236e0c5ae9",
+    "02-green-detail.log": "2d73b7330928e82e47febd734afc1de2f8bdf7324da706d0cc11c3fcd58f5c48",
+    "03-types-initial.log": "0b6e8065ba5687044f2104c1e90e4ed6ffc5f3fc8cc00f4854e0f432f2c4d00f",
+    "04-vitest.log": "f86b6fdcd2c7a6cd8c21ad715dc838b9dd9fbb45e81445c9afadac3bf51fe2ac",
+    "05-types.log": "95e40b83f4834db185aa2b3f4815b85050999dc7449c966ebdc5a210abf6d7ea",
+    "06-vitest.log": "4cb774a0c2fff30c4d1e427e209b4ff32324e701c7674f951e72dbecb68c5808",
+    "07-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "08-browser.log": "42c25f9acb73ec03b81893de87f1da4ef3a50702cd07d289ad8c7928cc90823c",
+    "09-build.log": "3035ec65e1a238484f98bbbb5553e23b4153487f71cc9bb7e76cbbb73552920b",
+    "10-lint.log": "8fd2d7d29487f07cfdbbb0868439d48375c77a9a1a2bfd4346e8283d428b8a1b",
+    "11-browser-final.log": "97668d0cac648fc384587f7659eee2a0c5cd98cc27c45936fb238dc74ffe417f",
+    "12-vitest-final.log": "9133269b321a09428fa4a7bd7a54590a5078e10a00433ce4ce27cdd22555ebb9",
+    "13-types-final.log": "a13fa4093bedaeba804d189deea147abee5e7c371fdde6a3741df52f6455272a",
+    "14-build-final.log": "7f05bbf8392e8326ed1f3c1c130216f92d8b185fbfa2c772a50910732642e219",
+    "15-lint-final.log": "8fd2d7d29487f07cfdbbb0868439d48375c77a9a1a2bfd4346e8283d428b8a1b",
+    "16-browser-final.log": "e61f5528f9471f5a07634490771a2e7f000f94f17c4b9541577527de26afedd4",
+    "17-lint-changed.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "18-vitest-delivery.log": "3627fd2f3a9cabd9a4fcf9d268b741cb07fbefe71128d729d228ca59fd663459",
+    "360px-named-draft.png": "57bde8535e4f5c8ab8687fd0e7a9fceea3270d9b9ee77a2aa337b0f6b6559ab3",
+    "360px-published.png": "0449483b1f54399b887be363ceab1f5439d3d74ba7030bcaf1a34b5825521690",
+    "360px-untitled-draft.png": "084eea4dcb307f8b7a84047f685c64d268b8a1493c299a9c35a94145e372a469",
+    "browser-first-green-results.json": "69619312ae8fe875d2ae2ec6347de8a62239e96da9a6ee68b11648f31ab7489e",
+    "browser-initial-fixture-results.json": "1fafec0d2feca1881b95a56a39a2660feb4a8ae8e10e0a8ac8c62602f77d7d2a",
+    "browser-results.json": "1349e43bc352a9351063160e4fbcb2e7a4afdec0559cf903412fde6d9f573fe1",
+    "delivery-checks.json": "5ceed96101163a51ccfe8ab0d141c3e1e9f4947d1205c4fea9b293b8ddbf21e3",
+    "desktop-named-draft.png": "5f4074d716fe78024110b19515b5913212a4f39ad373dd69ebe1a549696e6d25",
+    "desktop-published.png": "92bd71f97840ad4183f945c23a16c51a0c37b30507956a5f878a120737eb1bf2",
+    "desktop-untitled-draft.png": "8263f9791b87e6f2a01be773baf49aee83acb78c64fbe223af73cf2e1eac9d3e",
+    "source-identity.json": "b6b001d5c4d222c07b5771915b34c4628159daf333c96f82f9a8207a6e40fdf9"
+  }
+}

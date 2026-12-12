@@ -1,0 +1,12 @@
+{
+  "status": 422,
+  "title": "INCOMPLETE",
+  "code": "INCOMPLETE",
+  "issues": [
+    {
+      "step": 1,
+      "field": "general.methodIds",
+      "code": "REQUIRED"
+    }
+  ]
+}

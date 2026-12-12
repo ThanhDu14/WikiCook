@@ -4128,7 +4128,7 @@ Nhánh `feature/SCRUM-94-review-preview-t027` tạo riêng từ main `2497a01d07
 
 ### Kết quả, bàn giao và giới hạn
 
-- [Báo cáo T027 ngày 11/12](https://github.com/ThanhDu14/WikiCook/blob/03105e3b84d1bcf6ef50f08920bffec85c426ca4/docs/test/scrum-94-t027-2026-12-11.md) ghi baseline, source identity, kiểm thử ban đầu/final, ảnh và phạm vi mô phỏng. Kết quả mới giữ riêng, không sửa báo cáo/ảnh/bằng chứng cũ của SCRUM-94 hoặc SCRUM-103.
+- [Báo cáo T027 ngày 11/12](../test/scrum-94-t027-2026-12-11.md) ghi baseline, source identity, kiểm thử ban đầu/final, ảnh và phạm vi mô phỏng. Kết quả mới giữ riêng, không sửa báo cáo/ảnh/bằng chứng cũ của SCRUM-94 hoặc SCRUM-103.
 - T027 được ghi theo phần hiện thực/kiểm thử trên nhánh này; review của Duy, merge, kiểm thử bản RC và các tiêu chí khác của SCRUM-94 vẫn riêng biệt. Chưa có yêu cầu commit/push/tạo PR ở lượt này; không đổi Jira, gửi tin nhắn hoặc chứng nhận SCRUM-94 Done. Ghi chú bàn giao component cho Hiển nằm trong báo cáo, chưa gửi ngoài repo.
 
 ### Bàn giao Git theo yêu cầu tiếp theo — 11/12/2026
@@ -4157,7 +4157,7 @@ Nhánh `test/SCRUM-94-recipe-detail-mock-t003` tạo riêng từ main `2497a01d0
 
 ### Kết quả và giới hạn
 
-- [Báo cáo T003 ngày 11/12](https://github.com/ThanhDu14/WikiCook/blob/01160fd83297049695fd4c9bcf2c7dae6a836341/docs/test/scrum-94-t003-2026-12-11.md) giữ riêng lần test ban đầu, lượt browser thiếu dữ liệu phương pháp nấu (422 REQUIRED), dữ liệu đã sửa và kết quả cuối. Không đổi validation để làm ca pass, không sửa các bằng chứng lịch sử SCRUM-94/SCRUM-103.
+- [Báo cáo T003 ngày 11/12](../test/scrum-94-t003-2026-12-11.md) giữ riêng lần test ban đầu, lượt browser thiếu dữ liệu phương pháp nấu (422 REQUIRED), dữ liệu đã sửa và kết quả cuối. Không đổi validation để làm ca pass, không sửa các bằng chứng lịch sử SCRUM-94/SCRUM-103.
 - Mock danh tính dùng owner key và session giả của Vite, không xác thực JWT hay chứng minh backend đã an toàn. Ảnh có storage key là public như backend hiện có. Nullable fields của nháp chưa đủ dữ liệu và metadata giả được nêu rõ; không đóng T004 hoặc nhận các tiêu chí runtime khác là hoàn tất.
 - T003 chỉ được ghi hoàn tất phần implementation/verification trên nhánh khi kiểm tra đạt. Duy review/merge, T027/#171, T005/T030-policy/T041/T042 và RC acceptance vẫn riêng. Chưa có yêu cầu commit/push/tạo PR trong lượt này; không đổi Jira, tự approve/merge hay gửi tin riêng cho thành viên khác.
 
@@ -4186,7 +4186,7 @@ Nhánh `test/SCRUM-94-recipe-detail-accessibility-t041` tạo riêng từ main `
 
 ### Kết quả và giới hạn
 
-- [Báo cáo T041 ngày 11/12](https://github.com/ThanhDu14/WikiCook/blob/5578e388d1e809b523e25377f3e980fca7111f5e/docs/test/scrum-94-t041-2026-12-11.md) phân biệt lần bị ngắt, baseline trước sửa, lỗi tái hiện, bản sửa và kết quả cuối. Không đổi các bằng chứng SCRUM-94/SCRUM-103 trước đó hoặc ghi lượt bị ngắt là đã chạy đủ bộ.
+- [Báo cáo T041 ngày 11/12](../test/scrum-94-t041-2026-12-11.md) phân biệt lần bị ngắt, baseline trước sửa, lỗi tái hiện, bản sửa và kết quả cuối. Không đổi các bằng chứng SCRUM-94/SCRUM-103 trước đó hoặc ghi lượt bị ngắt là đã chạy đủ bộ.
 - Dữ liệu HTTP/ảnh/player trong browser là fixture cục bộ; 360 px là Chromium emulation, không phải máy thật, screen-reader audit hay kiểm thử provider/media/RC. Không suy khả năng thực thi backend/API từ phản hồi mô phỏng.
 - T041 chỉ được ghi theo implementation/verification trên nhánh; Duy review/merge và RC acceptance vẫn riêng. T004/T005, T027/#171, T003/#172, T030 policy và T042 không được tự đóng bởi lượt này. Chưa có yêu cầu commit/push/tạo PR; không đổi Jira, tự approve/merge hay gửi tin riêng cho thành viên khác.
 
@@ -4217,7 +4217,7 @@ Nhánh riêng `fix/SCRUM-94-recipe-dto-types-t004` từ main `2497a01d0739e9940b
 
 ### Kết quả và giới hạn
 
-- [Báo cáo T004 ngày 11/12](https://github.com/ThanhDu14/WikiCook/blob/f09e0c484799dba7dd7f1dd27a77462822d40269/docs/test/scrum-94-t004-2026-12-11.md) phân biệt baseline 5 ca fail, các lỗi collector/type/fixture trung gian và kết quả cuối: 12 file / 150 ca Vitest, 6 ca Chromium desktop/360 px, production type-check/build và lint. Không sửa/xóa bằng chứng SCRUM-94/SCRUM-103 cũ.
+- [Báo cáo T004 ngày 11/12](../test/scrum-94-t004-2026-12-11.md) phân biệt baseline 5 ca fail, các lỗi collector/type/fixture trung gian và kết quả cuối: 12 file / 150 ca Vitest, 6 ca Chromium desktop/360 px, production type-check/build và lint. Không sửa/xóa bằng chứng SCRUM-94/SCRUM-103 cũ.
 - API types dùng enum PENDING theo Java/contract; không giữ alias PENDING_REVIEW. Fallback tên/độ khó chỉ ở lớp trình bày; null vẫn còn trong DTO/payload, không tự gán EASY. Quantity null và optional input null được mô tả theo hành vi Java có sẵn. Không đổi backend runtime hay quy tắc quyền đọc.
 - Browser dùng HTTP fixture, 360 px là emulation; chưa chứng minh backend/RC, thiết bị thật, provider hoặc toàn bộ frontend suite. Việc dùng fixture tổng hợp không xác nhận một công thức PUBLISHED đã vượt validation backend.
 - T004 được tick theo implementation/verification trên nhánh; Duy review/merge, RC acceptance, T005 và các đầu việc khác vẫn riêng. Chưa có yêu cầu commit/push/PR trong lượt này; không đổi Jira, approve/merge hay gửi tin cho thành viên khác.

@@ -1,0 +1,19 @@
+src/features/recipe-detail/pages/RecipeDetailPage.test.tsx(342,70): error TS2322: Type 'string' is not assignable to type 'RecipeStatus | undefined'.
+src/features/recipe-editor/__tests__/draftRecovery.test.ts(30,80): error TS2322: Type 'Promise<{ version: number; lastWizardStep: number; general: GeneralInput; ingredients: IngredientRowInput[]; equipmentIds: number[]; steps: StepInput[]; ... 6 more ...; lastMessage?: string | ... 1 more ... | undefined; }>' is not assignable to type 'Promise<RecipeDraft>'.
+  Type '{ version: number; lastWizardStep: number; general: GeneralInput; ingredients: IngredientRowInput[]; equipmentIds: number[]; ... 7 more ...; lastMessage?: string | null; }' is not assignable to type 'RecipeDraft'.
+    Type '{ version: number; lastWizardStep: number; general: GeneralInput; ingredients: IngredientRowInput[]; equipmentIds: number[]; ... 7 more ...; lastMessage?: string | null; }' is not assignable to type '{ ingredients: Ingredient[]; steps: Step[]; video?: { url: string; } | null | undefined; }'.
+      Types of property 'video' are incompatible.
+        Type '{ url?: string | null | undefined; } | null | undefined' is not assignable to type '{ url: string; } | null | undefined'.
+          Type '{ url?: string | null | undefined; }' is not assignable to type '{ url: string; }'.
+            Types of property 'url' are incompatible.
+              Type 'string | null | undefined' is not assignable to type 'string'.
+                Type 'undefined' is not assignable to type 'string'.
+src/features/recipe-editor/__tests__/useRecipeDraft.test.ts(26,80): error TS2322: Type 'Promise<{ version: number; lastWizardStep: number; general: GeneralInput; ingredients: IngredientRowInput[]; equipmentIds: number[]; steps: StepInput[]; ... 6 more ...; lastMessage?: string | ... 1 more ... | undefined; }>' is not assignable to type 'Promise<RecipeDraft>'.
+  Type '{ version: number; lastWizardStep: number; general: GeneralInput; ingredients: IngredientRowInput[]; equipmentIds: number[]; ... 7 more ...; lastMessage?: string | null; }' is not assignable to type 'RecipeDraft'.
+    Type '{ version: number; lastWizardStep: number; general: GeneralInput; ingredients: IngredientRowInput[]; equipmentIds: number[]; ... 7 more ...; lastMessage?: string | null; }' is not assignable to type '{ ingredients: Ingredient[]; steps: Step[]; video?: { url: string; } | null | undefined; }'.
+      Types of property 'video' are incompatible.
+        Type '{ url?: string | null | undefined; } | null | undefined' is not assignable to type '{ url: string; } | null | undefined'.
+          Type '{ url?: string | null | undefined; }' is not assignable to type '{ url: string; }'.
+            Types of property 'url' are incompatible.
+              Type 'string | null | undefined' is not assignable to type 'string'.
+                Type 'undefined' is not assignable to type 'string'.

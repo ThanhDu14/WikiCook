@@ -1,0 +1,58 @@
+{
+  "viewport": 1440,
+  "documentWidth": 1440,
+  "elements": [
+    {
+      "selector": "sx-stack wx-detail",
+      "role": null,
+      "left": 120,
+      "right": 1320,
+      "clientWidth": 1200,
+      "scrollWidth": 1200
+    },
+    {
+      "selector": "wx-hero",
+      "role": null,
+      "left": 120,
+      "right": 1320,
+      "clientWidth": 1200,
+      "scrollWidth": 1200
+    },
+    {
+      "selector": "wx-panel",
+      "role": null,
+      "left": 120,
+      "right": 480,
+      "clientWidth": 358,
+      "scrollWidth": 358
+    },
+    {
+      "selector": "wx-panel",
+      "role": null,
+      "left": 120,
+      "right": 480,
+      "clientWidth": 358,
+      "scrollWidth": 358
+    },
+    {
+      "selector": "wx-step__body",
+      "role": null,
+      "left": 584,
+      "right": 1320,
+      "clientWidth": 736,
+      "scrollWidth": 736
+    },
+    {
+      "selector": "wx-panel sx-stack",
+      "role": null,
+      "left": 120,
+      "right": 400,
+      "clientWidth": 278,
+      "scrollWidth": 278
+    }
+  ],
+  "configuredViewport": {
+    "width": 1440,
+    "height": 1000
+  }
+}

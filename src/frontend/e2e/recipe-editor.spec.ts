@@ -60,7 +60,7 @@ async function next(page: Page, heading: string) {
   await expect(page.getByRole('heading', { name: heading, exact: true })).toBeFocused();
 }
 
-test('edits and submits through all six wizard steps using the keyboard', async ({ page }) => {
+test('edits and submits through all six wizard steps using the keyboard', async ({ page }, testInfo) => {
   await openEditor(page);
   await tabTo(page, page.getByLabel('Tên công thức'));
   await page.keyboard.press('ControlOrMeta+A');
@@ -76,7 +76,10 @@ test('edits and submits through all six wizard steps using the keyboard', async 
   await page.keyboard.type('45');
   await next(page, 'Video');
   await next(page, 'Xem lại');
-  await expect(page.getByText('Hẹn giờ 165 giây', { exact: false })).toBeVisible();
+  await expect(page.getByText('⏱ 2 phút 45 giây', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Thêm vào danh sách đi chợ' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Thêm khẩu phần' })).toHaveCount(0);
+  await page.screenshot({ path: testInfo.outputPath('review-desktop.png'), fullPage: true });
   const submit = page.getByRole('button', { name: 'Gửi duyệt', exact: true });
   await activate(page, submit);
   const dialog = page.getByRole('dialog', { name: 'Xác nhận gửi duyệt' });

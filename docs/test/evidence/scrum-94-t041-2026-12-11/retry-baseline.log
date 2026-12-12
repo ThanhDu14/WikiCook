@@ -1,0 +1,53 @@
+[WebServer] (node:24450) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:24523) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:24613) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop] › e2e/recipe-detail.spec.ts:177:1 › retry by keyboard moves focus to the recovered recipe heading (14.4s)
+
+
+  1) [desktop] › e2e/recipe-detail.spec.ts:177:1 › retry by keyboard moves focus to the recovered recipe heading 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('heading', { name: 'Gà kho gừng', level: 1 })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('heading', { name: 'Gà kho gừng', level: 1 }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Gà kho gừng', level: 1 })
+        14 × locator resolved to <h1 class="wk-display">Gà kho gừng</h1>
+           - unexpected value "inactive"
+
+
+      186 |   const title = page.getByRole('heading', { name: 'Gà kho gừng', level: 1 });
+      187 |   await expect(title).toBeVisible(); await capture(page, info, 'retry-desktop');
+    > 188 |   await expect(title).toBeFocused();
+          |                       ^
+      189 | });
+      190 |
+      191 | test('404 fits 360 px and its home action works by keyboard @phone', async ({ page }, info) => {
+        at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts:188:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop] › e2e/recipe-detail.spec.ts:177:1 › retry by keyboard moves focus to the recovered recipe heading 

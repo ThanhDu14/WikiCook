@@ -1,0 +1,19 @@
+[WebServer] (node:120411) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:120424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:120443) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › e2e/recipe-dto.spec.ts:7:3 › T004 displays untitled-draft without inventing missing fields (2.9s)
+  ✓  2 [desktop] › e2e/recipe-dto.spec.ts:7:3 › T004 displays named-draft without inventing missing fields (749ms)
+  ✓  3 [desktop] › e2e/recipe-dto.spec.ts:7:3 › T004 displays published without inventing missing fields (743ms)
+(node:120775) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [360px] › e2e/recipe-dto.spec.ts:7:3 › T004 displays untitled-draft without inventing missing fields (767ms)
+  ✓  5 [360px] › e2e/recipe-dto.spec.ts:7:3 › T004 displays named-draft without inventing missing fields (666ms)
+  ✓  6 [360px] › e2e/recipe-dto.spec.ts:7:3 › T004 displays published without inventing missing fields (622ms)
+
+  6 passed (8.2s)

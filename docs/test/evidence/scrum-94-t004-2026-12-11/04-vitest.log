@@ -1,0 +1,415 @@
+
+ RUN  v3.2.7 /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend
+
+ ✓ src/features/recipe-editor/__tests__/useRecipeDraft.test.ts (14 tests) 544ms
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage (060 T037, W-NU01) > shows a skeleton while loading, then the header with cover, title, times, difficulty, servings and rating
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage (060 T037, W-NU01) > uses presentation labels for a draft title null and null difficulty
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage (060 T037, W-NU01) > uses presentation labels for a draft title "" and null difficulty
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage (060 T037, W-NU01) > uses presentation labels for a draft title "   " and null difficulty
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage (060 T037, W-NU01) > labels a missing cover on an untitled draft
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage (060 T037, W-NU01) > keeps a named draft title when only difficulty is null
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage (060 T037, W-NU01) > hides "Bắt đầu nấu" on the author's own draft, since Cooking Mode opens only published recipes
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage (060 T037, W-NU01) > says "Chưa có đánh giá" when nobody rated the recipe
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage (060 T037, W-NU01) > lists the ingredients with their amounts and the steps with timer chips and photos
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage (060 T037, W-NU01) > embeds the YouTube video and credits the source with a safe link
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage (060 T037, W-NU01) > credits the source as plain text, never a link, when its url is "javascript:alert(document.cookie)"
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage (060 T037, W-NU01) > credits the source as plain text, never a link, when its url is " JavaScript:alert(1)"
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage (060 T037, W-NU01) > credits the source as plain text, never a link, when its url is "data:text/html,<script>alert(1)</script>"
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage (060 T037, W-NU01) > credits the source as plain text, never a link, when its url is "not a url"
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+ ✓ src/features/recipe-editor/__tests__/draftRecovery.test.ts (16 tests) 1100ms
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage (060 T037, W-NU01) > renders user text as text, never as HTML
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage (060 T037, W-NU01) > offers "Thử lại" after a failure and loads on retry
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage (060 T037, W-NU01) > keeps the route's recipe when an older request resolves after a navigation
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage (060 T037, W-NU01) > shows every ingredient group under its heading, with row notes and the equipment
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage (060 T037, W-NU01) > shows optional ingredients but leaves them out of the import, so the count matches what is added
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage save block (080 on the real route) > saves and unsaves a published recipe and opens "Lưu vào bộ sưu tập"
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[insertBefore] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:556:48)
+    at HTMLDivElement.[insertBefore] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1118:63)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage save block (080 on the real route) > sends a guest to sign-in and saves once when they come back
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[insertBefore] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:556:48)
+    at HTMLDivElement.[insertBefore] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1118:63)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage save block (080 on the real route) > sends a guest to sign-in and saves once when they come back
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[insertBefore] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:556:48)
+    at HTMLDivElement.[insertBefore] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1118:63)
+
+stderr | src/features/recipe-detail/pages/RecipeDetailPage.test.tsx > RecipeDetailPage save block (080 on the real route) > offers no save on a draft
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/SW_cdP6LVi0". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[insertBefore] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:556:48)
+    at HTMLDivElement.[insertBefore] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1118:63)
+
+ ✓ src/features/recipe-detail/pages/RecipeDetailPage.test.tsx (23 tests) 926ms
+ ✓ src/features/recipe-editor/__tests__/draftDocument.test.ts (19 tests) 10ms
+stderr | src/features/recipe-editor/__tests__/RecipeWizardPage.test.tsx > the 060 recipe editor preview > rejects other video links and previews only allowed YouTube and TikTok embeds
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+    at HTMLDivElement.appendChild (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:314:48)
+    at appendChild (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:11059:18)
+    at insertOrAppendPlacementNode (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:23941:7)
+    at commitPlacement (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:23883:9)
+    at commitReconciliationEffects (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:24630:7)
+
+stderr | src/features/recipe-editor/__tests__/RecipeWizardPage.test.tsx > the 060 recipe editor preview > rejects other video links and previews only allowed YouTube and TikTok embeds
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.tiktok.com/embed/v2/1234567". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+    at HTMLDivElement.appendChild (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:314:48)
+    at appendChild (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:11059:18)
+    at insertOrAppendPlacementNode (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:23941:7)
+    at commitPlacement (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:23883:9)
+    at commitReconciliationEffects (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:24630:7)
+
+stderr | src/features/recipe-editor/__tests__/RecipeWizardPage.test.tsx > the 060 recipe editor preview > previews recipe data and submits to PENDING only after confirmation
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+    at HTMLElement.appendChild (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:314:48)
+    at appendChild (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:11059:18)
+    at insertOrAppendPlacementNode (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:23941:7)
+    at commitPlacement (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:23883:9)
+    at commitReconciliationEffects (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:24630:7)
+
+ ✓ src/features/recipe-editor/__tests__/contract.test.ts (18 tests) 72ms
+ ✓ src/features/recipe-editor/__tests__/RecipeWizardPage.test.tsx (24 tests) 3139ms
+   ✓ the 060 recipe editor preview > keeps suggestions attached to the right row and marks a new proposal  846ms
+ ✓ src/features/recipe-editor/__tests__/RecipeRecovery.test.tsx (4 tests) 993ms
+   ✓ T030 recovery choices and the actual shared expiry/sign-in flow (MSW HTTP) > compares titles/times and applies only the explicitly chosen version (local=true)  344ms
+   ✓ T030 recovery choices and the actual shared expiry/sign-in flow (MSW HTTP) > keeps text through PUT 401 + failed refresh, the expiry dialog, login redirect and explicit recovery  490ms
+ ❯ src/features/recipe-editor/__tests__/types.test.ts (4 tests | 2 failed) 49ms
+   × 060 T004 wire types and nullable draft DTOs > shares exact enums with the current backend and rejects the obsolete status at compile time 9ms
+     → expected [ 'DRAFT', 'PENDING', …(8) ] to deeply equal [ 'DRAFT', 'PENDING', …(4) ]
+   ✓ 060 T004 wire types and nullable draft DTOs > reads nullable private detail and draft responses without filling missing business values 21ms
+   ✓ 060 T004 wire types and nullable draft DTOs > round-trips null quantities and general fields, stripping only client/server metadata on save 8ms
+   × 060 T004 wire types and nullable draft DTOs > keeps null fields incomplete for validation and accepts an empty qualitative quantity 5ms
+     → Cannot read properties of undefined (reading 'some')
+ ✓ src/features/recipe-editor/__tests__/model.test.ts (21 tests) 13ms
+ ✓ src/features/recipe-editor/__tests__/privacy.test.tsx (2 tests) 73ms
+ ✓ src/features/recipe-editor/__tests__/WizardFields.test.tsx (3 tests) 473ms
+   ✓ wizard text limits and timer input > shows live counters and enforces title/description input limits with accessible descriptions  425ms
+ ✓ src/features/recipe-editor/__tests__/RecipeReview.test.tsx (1 test) 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/recipe-editor/__tests__/types.test.ts > 060 T004 wire types and nullable draft DTOs > shares exact enums with the current backend and rejects the obsolete status at compile time
+AssertionError: expected [ 'DRAFT', 'PENDING', …(8) ] to deeply equal [ 'DRAFT', 'PENDING', …(4) ]
+
+- Expected
++ Received
+
+@@ -3,6 +3,10 @@
+    "PENDING",
+    "PUBLISHED",
+    "REJECTED",
+    "REVISION_REQUESTED",
+    "ARCHIVED",
++   "FR",
++   "AS",
++   "DRAFT",
++   "REVISION_REQUESTED",
+  ]
+
+ ❯ src/features/recipe-editor/__tests__/types.test.ts:25:38
+     23| describe('060 T004 wire types and nullable draft DTOs', () => {
+     24|   it('shares exact enums with the current backend and rejects the obso…
+     25|     expect(javaEnum('RecipeStatus')).toEqual(statuses);
+       |                                      ^
+     26|     expect(javaEnum('Difficulty')).toEqual(difficulties);
+     27|     expect(javaEnum('VideoPlatform')).toEqual(platforms);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/features/recipe-editor/__tests__/types.test.ts > 060 T004 wire types and nullable draft DTOs > keeps null fields incomplete for validation and accepts an empty qualitative quantity
+TypeError: Cannot read properties of undefined (reading 'some')
+ ❯ option src/features/recipe-editor/model.ts:93:22
+     91|   const option = (id: number | null | undefined, values: { id: number …
+     92|     if (id == null) required(false, step, field);
+     93|     else if (!values.some(value => value.id === id)) add(step, field, …
+       |                      ^
+     94|   };
+     95|   const tags = (ids: number[], values: Option[], step: number, field: …
+ ❯ src/features/recipe-editor/model.ts:134:10
+ ❯ validateDraft src/features/recipe-editor/model.ts:116:15
+ ❯ src/features/recipe-editor/__tests__/types.test.ts:74:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  2 failed | 147 passed (149)
+   Start at  18:57:59
+   Duration  7.85s (transform 1.77s, setup 3.26s, collect 5.05s, tests 7.42s, environment 3.41s, prepare 1.27s)
+
