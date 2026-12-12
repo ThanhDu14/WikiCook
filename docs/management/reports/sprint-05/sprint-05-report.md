@@ -3,7 +3,7 @@
 
 - **Course** CS300 / CSC13002 — Introduction to Software Engineering
 - **Assignment** PA5-2026, Group 05
-- **Version** 0.9-draft — Dated SCRUM-92 reconciliation follow-up; actual Standup 02 and final closeout pending
+- **Version** 0.9-draft — Standup 02 preparation, the Contract Freeze record (§4) and the dated SCRUM-92 reconciliation follow-up (§3.6); actual Standup 02 and final closeout pending
 - **Snapshot** Repository reconciliation on 03/12/2026 (ICT), with review corrections and Jira read-back on 04/12/2026; the planning snapshot in §1.2 remains dated 01/12/2026. Standup 01 minutes were drafted on 04/12/2026 from Hưng’s confirmation of the 03/12 meeting; later source evidence is dated separately. Standup 02 preparation was added on 05/12/2026 and does not assert future meeting results
 
 - **Current reconciliation follow-up (09/12/2026):** See §3.6 and the [dated evidence report](scrum-92-reconciliation-2026-12-09.md). Earlier snapshots and meeting records remain historical.
@@ -22,6 +22,7 @@
 | 07/12/2026 | 0.7-draft | Refreshed the Standup 02 preparation snapshot after #123/#126/#128/#127/#145 merges; retained actual-meeting blanks and listed open integration/review gates. | [SCRUM-114](https://wikicook.atlassian.net/browse/SCRUM-114), PR #141 |
 | 08/12/2026 | 0.8-draft | Refreshed Standup 02 preparation after #135/#136 merged; corrected Q22/mirror follow-up and AI-log section ownership after review. Actual meeting fields remain blank. | [SCRUM-114](https://wikicook.atlassian.net/browse/SCRUM-114), PR #141 |
 | 09/12/2026 | 0.9-draft | Added a main/Jira/PR reconciliation follow-up with file hashes, owner handoff and explicit remaining gates; retained earlier snapshots, all child workflows and unconfirmed meeting fields. | [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92) |
+| 09/12/2026 | 0.9-draft | Added §4, the Contract Freeze record: contract inventory, package and attach-position check and publication handoff verified against `main @ 4fc9622`. Items without evidence are marked `TBC`; no Gate 1 meeting, time or approval is asserted. | [SCRUM-110](https://wikicook.atlassian.net/browse/SCRUM-110) |
 
 ## 1. Sprint 05 Overview and Jira Backlog
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -420,3 +421,70 @@ This section supplements §3.1–3.5 using **main @ `6146583`**, the current Jir
 | Retroactive records / open evidence | SCRUM-118–123 remain Done. #146/#164/#165/#167/#168 are still open at observation; their results/drafts are branch evidence. | Keep existing ticket provenance and pending assigned reviews. #159 has a new revision awaiting a separate review. |
 
 This follow-up did not change Jira, another owner's artifacts/checkboxes, deadlines or meeting facts, and did not execute runtime tests. SCRUM-92 is not declared complete. Duy's review and the four owners' remaining reconciliation are still required.
+
+## 4. Contract Freeze Record (Gate 1) — `SCRUM-110`
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Lê Quốc Hưng (LqHung06) owns this report; section added for `SCRUM-110`*
+
+### 4.1. What This Record Is and Is Not
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: —*
+
+Meeting 1 (§2.1) planned a Contract Freeze for **02/12 22:00 ICT**, led by Hiển, covering the editor, collections, nutrition, recipe detail and import contracts and the publication handoff. The repository holds **no minutes, attendance or sign-off of that gate**: §2.2 records only the 03/12 agreements D03 to D06 and states that "the full Contract Freeze gate is not recorded as passed". This section therefore does **not** record a gate result. It records what can be shown from the repository at `main @ 4fc9622` (09/12/2026): the state of each contract, whether the agreed packages and attach positions exist, and the publication handoff. Everything that needs a human statement is marked `TBC` and listed in §4.6 for Hưng and Dự to confirm or fill in.
+
+### 4.2. Contract Inventory
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: —*
+
+Times are the commit times (ICT, +07:00). "After the gate" means later than 02/12/2026 22:00.
+
+| Spec | Contract file | Version | Operations | Last change on `main` | After the gate? | Implementation on `main` |
+| --- | --- | --- | --- | --- | --- | --- |
+| 060 Recipe editor | `specs/060-recipe-editor/contracts/openapi.yaml` | 1.0.0 | 11 (10 paths) | `c5b146d`, 04/12/2026 08:33, "run the 060 endpoints behind the spec 010 security" | Yes | Yes (PR #129). The 11 controller mappings of `com.wikicook.recipe.controller` match the 11 operations one to one. |
+| 080 Bookmarks and collections | None on `main`. Draft on branch `feature/SCRUM-99-bookmark-collection` (13 `operationId`s, commit `f70f404`, 05/12/2026) | `TBC` | `TBC` | — | — | No (PR #134 open). No `collection` package. |
+| 090 Nutrition and allergens | `specs/090-nutrition-analysis/contracts/openapi.yaml` | 0.1.0 | 7 (7 paths) | `da96106`, 22/10/2026 | No | No (PR #143 open). No `nutrition` package; the table `recipe_nutrition` exists (`V303`). |
+| 100 Admin and moderation | `specs/100-admin-moderation/contracts/openapi.yaml` | 1.0.0 | 36 paths | `2a133fc`, 08/12/2026 19:06, "clarify atomic rollback semantics for bulk moderation" | Yes | Yes (PR #123, fixes in PR #157). Package `com.wikicook.admin`. |
+| Recipe detail (060) and shopping import (040) | The detail endpoint `GET /recipes/{id}` is in the 060 contract. Shopping import is in `specs/040-shopping-list/contracts/openapi.yaml` (1.0.0, 12 paths, last change 28/10/2026) | 1.0.0 | — | — | No | Endpoint: yes (`RecipeDetailController`). The detail **page**, shopping import and S3 media are in draft PR #119 and are **not on `main`**. |
+
+Mirror check (`src/specs` against `specs`, as `src/README.md` requires): the contract files of 040, 060, 070, 090 and 100 are identical in both places. The 030 and 031 contracts differ (`openapi.yaml` and `integration.md`); they are outside this gate and are reported to their owners. `specs/080-bookmark-collection` has no `contracts/` folder on `main` in either place.
+
+### 4.3. Packages and Attach Positions
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: —*
+
+| Item to confirm (Planning §2.1) | Evidence on `main @ 4fc9622` | Result |
+| --- | --- | --- |
+| Backend package `recipe` | `src/backend/wikicook-app/src/main/java/com/wikicook/recipe/` (65 files, 7 controllers, lifecycle, validator, media) | Confirmed |
+| Backend package `admin` | `.../com/wikicook/admin/` (69 files) | Confirmed |
+| Backend package `collection` | Absent; PR #134 open | `TBC` until merged |
+| Backend package `nutrition` | Absent; PR #143 open | `TBC` until merged |
+| Frontend attach: recipe editor | `src/frontend/src/features/recipe-editor/`, routes `/me/recipes`, `/recipes/new`, `/recipes/:id/edit` | Confirmed |
+| Frontend attach: admin | `features/admin/`, routes `/admin/*` | Confirmed |
+| Frontend attach: nutrition | Slot `features/admin/lib/adminSlotRegistry.ts` and the empty page `/admin/nutrition`; the meal planner reads `DayNutritionPort`, which is an empty stand-in | Slot exists; real attach `TBC` (PR #143) |
+| Frontend attach: collections | No `features/collection`; the meal planner reads `CollectionRecipePort`, an empty stand-in | `TBC` (PR #134) |
+| Frontend attach: recipe detail page | `/recipes/:id` still opens the reviews page; cooking mode already reads `GET /api/v1/recipes/{id}` | `TBC` (PR #119) |
+
+### 4.4. Publication Handoff (the PR #123 Contract)
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: —*
+
+Checked in the code, not only in the plan:
+
+1. A member submits a recipe with `POST /api/v1/recipes/{id}/submit`; the status becomes `PENDING` (`RecipeLifecycleService.submit`). The technical value is **`PENDING`** as decided in D06; `PENDING_REVIEW` appears nowhere in the Java, SQL or TypeScript sources.
+2. A moderator approves with `POST /api/v1/admin/moderation/recipes/{id}/approve`. `RecipeModerationService.approveRecipe` sets `PUBLISHED`, writes `recipe_status_history` and `audit_logs`, calls `RecipeSearchIndexFacade.reindex` (which runs `f_recipe_search_vector`, `V204`) in the same transaction, then publishes `RecipePublishedEvent` (`RecipeRevisionApprovedEvent` for an approved revision).
+3. After commit, `aiplanner.embedding.RecipeEmbeddingEventListener` creates or refreshes the recipe embedding, asynchronously; an archived recipe loses its embedding (`RecipeArchivedEvent`). `recipe` itself publishes no event.
+4. Search and detail read the published recipe (`GET /api/v1/recipes/search`, `GET /api/v1/recipes/{id}`).
+
+Not verifiable on `main`: decision D05 (process nutrition after the publication transaction commits and never fail the publication) has no code to check, because spec 090 is not merged. It stays an agreed principle until PR #143 is reviewed against it.
+
+### 4.5. Decisions With Evidence
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: —*
+
+Already recorded in §2.2 (03/12/2026 meeting, confirmed by Hưng on 04/12/2026) and consistent with the code: D03 (060 drafts for active signed-in accounts; submit needs a verified e-mail: `@VerifiedEmailRequired` on submit), D04 (080 scope: save and manage private collections), D05 (090 non-blocking), D06 (`PENDING` as the technical status, in `V202` `CHECK` and `RecipeStatus`). Action S5-SU1-A03 (Hiển: complete the 080 contract before connecting dependent parts, update C4) is closed for C4 by `architecture.md` v1.0 (`SCRUM-110`) and still open for 080.
+
+### 4.6. Open Items (`TBC`)
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: —*
+
+| # | Item | Needed from |
+| --- | --- | --- |
+| 1 | Whether the 02/12 22:00 Gate 1 took place: date, time, attendees, result. No evidence in the repository. | Hưng, Hiển |
+| 2 | Reviewer approval of the OpenAPI files of 060, 080 and 090. Only the 03/12 agreements D03 to D06 are recorded. | Hưng, Dự, Duy |
+| 3 | Whether the post-gate changes of the 060 contract (04/12) and the 100 contract (08/12) were agreed. Both are described by their commits as clarifications; no approval is recorded. | Duy, Chung |
+| 4 | The 080 contract: it exists only on a branch (PR #134). Version, operations and package name `collection` to be confirmed at merge. | Hiển |
+| 5 | The 090 contract is still version 0.1.0 and unchanged since 22/10/2026; PR #143 may carry a newer one that this record did not review. | Dự |
+| 6 | The recipe detail page and shopping import (PR #119, draft): contract owner and merge plan. | Dự |
