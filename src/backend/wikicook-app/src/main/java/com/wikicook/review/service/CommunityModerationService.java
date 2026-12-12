@@ -73,6 +73,8 @@ public class CommunityModerationService implements CommunityModerationFacade {
         long recipeId = review.getRecipeId();
         lockRecipeRow(recipeId);
         review.hide();
+        // the hidden photos leave the CDN paths once the transaction commits
+        review.getCooksnaps().forEach(cs -> storageService.registerPostCommitHide(cs.getStorageKey()));
         reviewRepository.saveAndFlush(review);
         reviewRepository.updateRecipeRatingStats(recipeId);
     }
@@ -85,6 +87,7 @@ public class CommunityModerationService implements CommunityModerationFacade {
         long recipeId = review.getRecipeId();
         lockRecipeRow(recipeId);
         review.restore();
+        review.getCooksnaps().forEach(cs -> storageService.registerPostCommitRestore(cs.getStorageKey()));
         reviewRepository.saveAndFlush(review);
         reviewRepository.updateRecipeRatingStats(recipeId);
     }
@@ -111,6 +114,7 @@ public class CommunityModerationService implements CommunityModerationFacade {
                 .orElseThrow(() -> new ReviewNotFoundException("Không tìm thấy ảnh Cooksnap"));
         cooksnap.hide();
         cooksnapRepository.saveAndFlush(cooksnap);
+        storageService.registerPostCommitHide(cooksnap.getStorageKey());
     }
 
     @Override
@@ -120,6 +124,7 @@ public class CommunityModerationService implements CommunityModerationFacade {
                 .orElseThrow(() -> new ReviewNotFoundException("Không tìm thấy ảnh Cooksnap"));
         cooksnap.restore();
         cooksnapRepository.saveAndFlush(cooksnap);
+        storageService.registerPostCommitRestore(cooksnap.getStorageKey());
     }
 
     @Override

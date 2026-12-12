@@ -23,7 +23,8 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 17 | 2026-11-28 – 2026-11-29 | Thiết lập hồ sơ Spec Kit hoàn chỉnh cho Feature `100-admin-moderation`, đối soát hợp đồng liên module và bảo toàn bất biến `010 NFR-009` (`AuditLogIT`) | `specs/100-admin-moderation/`, `src/specs/100-admin-moderation/` |
 | 18 | 2026-11-29 | Hiện thực TDD Full-stack Feature `100-admin-moderation` (`V503`, Backend `US1`–`US6` + `AD11`, Frontend `AD01`–`AD11`), gỡ lỗi CI/Vitest/ESLint React Compiler và cập nhật kiến trúc C4 | `src/backend/`, `src/frontend/src/features/admin/`, `docs/analysis-and-design/architecture.md` |
 | 19 | 2026-12-08 | Sửa lỗi prefix URL ảnh quản trị (`SCRUM-129` / F04 / I-01), xử lý review kỹ thuật PR #123 (`SCRUM-95`), làm rõ mô tả bulk all-or-nothing, ghi nhận quyết định kiến trúc & đồng bộ Spec Kit `100` | `com.wikicook.{admin,review}`, `src/frontend/src/features/admin/`, `specs/100-admin-moderation/` |
-| 20 | 2026-12-08 | Đối soát Spec Kit Backend Feature `070-review-cooksnap` (`SCRUM-128` thuộc `SCRUM-92`), đồng bộ zero-diff sang `src/specs/070-review-cooksnap/` và kiểm tra tính đầy đủ nhật ký AI các phiên `070` | `specs/070-review-cooksnap/`, `src/specs/070-review-cooksnap/`, `docs/ai_log/ai_log_chung.md` |
+| 20 | 2026-12-08 | Nâng cấp Test Plan bản PA5 (`SCRUM-102`): 5 mục bắt buộc PA5, mẫu `TC-<UC>-<NN>`/`BUG-<NNN>`, bảng tái sử dụng PA2 Auth (`TC-001`–`TC-011`) và Cross-Feature Smoke Checklist cho Bug Bash (`09/12`) | `docs/test/test-plan.md` |
+| 21 | 2026-12-08 – 2026-12-12 | Đối soát Spec Kit Backend Feature `070-review-cooksnap` (`SCRUM-128` thuộc `SCRUM-92`), cập nhật re-baseline sau `PR #119` (`47/16`, `V504`, `WIKICOOK_MEDIA_STORAGE`), đồng bộ zero-diff sang `src/specs/070-review-cooksnap/` và xử lý review PR `#160` | `specs/070-review-cooksnap/`, `src/specs/070-review-cooksnap/`, `docs/ai_log/ai_log_chung.md` |
 
 ---
 
@@ -1105,42 +1106,44 @@ Prompt 4 (PR #123 Review #1 & #4 — Ghi nhận quyết định trong research.m
 
 ---
 
-## Mục 20: Đối soát Spec Kit Backend `070-review-cooksnap` và đồng bộ mirror `src/specs/` (`SCRUM-128` / `SCRUM-92`)
+## Mục 20: Nâng cấp PA5 Master Test Plan, chuẩn hóa mẫu Test Case/Bug và xây dựng Cross-Feature Smoke Checklist (`SCRUM-102`)
 
 ### 20.1. Thông tin phiên làm việc (Session Metadata)
 
 | Trường | Nội dung |
 |---|---|
-| **Mục** | **Mục 20** \| **Ngày thực hiện:** 2026-12-08 (19:50 – 20:08 ngày 08/12) |
+| **Mục** | **Mục 20** \| **Ngày thực hiện:** 2026-12-08 (19:15 – 19:35 ngày 08/12) |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead, Compliance Auditor & Member E |
-| **Nhiệm vụ / Scope** | [SCRUM-128](https://wikicook.atlassian.net/browse/SCRUM-128) (Subtask dưới `SCRUM-92`) — Reconcile Spec Kit for Backend `070-review-cooksnap`, synchronize `src/specs/070-review-cooksnap/` mirror, and audit prior `070` AI log coverage |
-| **Tài liệu & Mã nguồn liên quan** | `specs/070-review-cooksnap/{spec.md,tasks.md}`, `src/specs/070-review-cooksnap/`, `src/backend/wikicook-app/src/main/java/com/wikicook/review/` (`45` tệp), `src/backend/wikicook-app/src/test/java/com/wikicook/review/` (`15` tệp), `src/backend/docker-compose.yml`, `docs/test/scrum-79-spec-kit-test-report.md`, `docs/management/reports/sprint-05/sprint-05-report.md` (§3.3–§3.4) |
-| **Công cụ AI & Model** | Google Antigravity, Git CLI (`git ls-files`, `git log`, `git diff --no-index`) |
-| **Mục đích làm việc** | Đối chiếu toàn bộ trạng thái Backend trong `specs/070-review-cooksnap/spec.md` và `tasks.md` với mã nguồn thực tế trên `main @ 1608215` cùng các PR đã merge (`#93`, `#108`, `#118`, `#120`, `#123`); bảo toàn nguyên vẹn phần đối soát FE của Duy (`SCRUM-125`, PR `#131`); đánh dấu trung thực `T070` và `T071` kèm dẫn chứng, giữ mở `T066`–`T069` chờ RC; đồng bộ `zero-diff` sang `src/specs/070-review-cooksnap/` và rà soát lịch sử AI log cho toàn bộ các phiên BE `070`. |
-| **Nhánh Git** | `docs/SCRUM-128-reconcile-070-be` |
-| **Minh chứng (Evidence)** | Commit đối soát `797cfd1`, `e910777` và commit đồng bộ gương `src/specs/070-review-cooksnap/`; kết quả `git diff --no-index specs/070-review-cooksnap src/specs/070-review-cooksnap` = `0` khác biệt; tổng số task kiểm đếm tự động `76 checked / 4 open` (`80` tổng); rà soát `docs/ai_log/ai_log_chung.md` xác nhận mọi phiên BE `070` do Chung thực hiện (`Mục 3, 4, 9, 13, 14, 15, 18`) đều đã được ghi nhận đúng ngày (PR `#118`/`#120` do thành viên khác thực hiện nên không phát sinh mục bổ sung muộn). |
+| **Nhiệm vụ / Scope** | [SCRUM-102](https://wikicook.atlassian.net/browse/SCRUM-102) — `[Testing]` Author PA5 Test Plan & Smoke Checklist (Objectives, Scope, Environment, Schedule, Entry/Exit) |
+| **Tài liệu & Mã nguồn liên quan** | `docs/test/test-plan.md`, `docs/test/test-cases.md`, `docs/management/reports/sprint-05/sprint-05-report.md`, `docker-compose.yml`, `src/backend/docker-compose.yml`, `src/backend/.env.example`, `src/frontend/playwright.config.ts`, `src/frontend/src/app/routes.tsx`, `specs/{011,030,040,060,080,090,100}-*/spec.md` |
+| **Công cụ AI & Model** | Google Antigravity, PowerShell verification script |
+| **Mục đích làm việc** | Nâng cấp `docs/test/test-plan.md` từ bản PA2 (`08/10/2026`) lên bản PA5 (`v2.0`, 100% tiếng Anh) đáp ứng đủ 5 mục bắt buộc của đề bài PA5-2026 (Phần A), bổ sung mẫu chuẩn `TC-<UC>-<NN>`/`BUG-<NNN>`, bảng đối chiếu tái sử dụng `TC-001`–`TC-011` (PA2 Auth) với Section 5 (`UC-010-01`) và bộ Cross-Feature Smoke Checklist cho `011`, `030`, `040`, `060`, `080`, `090`, `100` cùng 3 luồng liên module phục vụ Bug Bash (`09/12/2026`). |
+| **Nhánh Git** | `docs/SCRUM-102-pa5-test-plan` |
+| **Minh chứng (Evidence)** | Tệp `docs/test/test-plan.md` (`v2.0`), kiểm toán tự động 100% heading có dòng 3-tier attribution (`0` thiếu sót) và 0 ký tự tiếng Việt ngoài tên riêng thành viên; chờ review bởi `@ThanhDu14`. |
 
 #### Dòng tóm tắt theo mẫu AI Usage Notes
-**Google Antigravity**, truy cập ngày 08/12/2026; prompt: đối chiếu trực tiếp mã nguồn `com.wikicook.review` (`45` tệp chính, `15` tệp test), các PR đã merge (`#93`, `#108`, `#118`, `#120`, `#123`) và `docs/test/scrum-79-spec-kit-test-report.md` để cập nhật trạng thái `spec.md`, bổ sung ghi chú đối soát PA5 Backend (`SCRUM-128`) trong `tasks.md` mà không ghi đè phần FE (`SCRUM-125` / PR `#131`), đánh dấu trung thực `T070` và `T071` (`76/80` hoàn thành, giữ mở `T066`–`T069`), đồng bộ `zero-diff` sang `src/specs/070-review-cooksnap/` và kiểm tra tính đầy đủ nhật ký AI; AI hỗ trợ đối chiếu, biên soạn và chạy kiểm tra `zero-diff`; sinh viên kiểm duyệt tên annotation `@VerifiedEmailRequired`, xác minh từng commit SHA, đếm lại số task và kiểm tra các phiên `070` cũ trong `ai_log_chung.md` trước khi gửi PR cho `@DucDuyNguyen15-IT`.
+**Google Antigravity**, truy cập ngày 08/12/2026; prompt: đối chiếu 100% các nguồn SSoT (`sprint-05-report.md`, `test-cases.md`, `docker-compose.yml`, `src/backend/docker-compose.yml`, `.env.example`, `playwright.config.ts`, `routes.tsx` và các `specs/*/spec.md`) để viết bản PA5 cho `docs/test/test-plan.md` bằng 100% tiếng Anh với đầy đủ Metadata/Revision History, dòng 3-tier attribution dưới mọi heading, 5 mục bắt buộc PA5, Section 6 (mẫu `TC-<UC>-<NN>`/`BUG-<NNN>` + đối chiếu tái sử dụng PA2 `TC-001`–`TC-011`) và Section 7 (32 ca Cross-Feature Smoke Checklist cho Bug Bash); AI biên soạn nội dung và bảng đối chiếu; sinh viên kiểm chứng độc lập từng tên service, port Docker Compose, biến môi trường `WIKICOOK_AI_MODE`, route frontend thực tế, lịch trình Sprint 5 và chạy kiểm toán tự động 3-tier attribution cùng chuẩn tiếng Anh trước khi mở PR cho `@ThanhDu14`.
 
 ---
 
 ### 20.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
 
 ```text
-Prompt 1 (Chặng 4A — Đối soát specs/070-review-cooksnap/ theo mã nguồn BE thực tế):
-"Đọc sprint-05-report.md (§3.3–§3.4), specs/070-review-cooksnap/{spec.md,tasks.md}, danh sách tệp thật trong com.wikicook.review (main + test), lịch sử git PR #118, #120, #123 và docs/test/scrum-79-spec-kit-test-report.md. Chỉ đánh dấu [x] các task có bằng chứng xác thực trong repo, giữ [ ] với lý do rõ ràng cho các task chờ RC (T066–T069), cập nhật Status và mục PA5 Backend Reconciliation Note (SCRUM-128) mà không ghi đè phần FE của Duy (SCRUM-125)."
+Prompt 1 (Phần 2A — Nâng cấp 5 mục bắt buộc PA5 trên docs/test/test-plan.md):
+"100% bằng tiếng Anh, 100% căn cứ tài liệu SSoT, tuyệt đối không bịa số liệu/port/tài khoản không có trong repo. Đọc .local/wikicook-pa5-team-assignment.md, .local/pa5-guide.md, docs/management/reports/sprint-05/sprint-05-report.md, docs/test/test-plan.md, docker-compose.yml và src/backend/docker-compose.yml. Cập nhật docs/test/test-plan.md với bảng DOCUMENT METADATA & RESPONSIBILITY MATRIX, Revision History (giữ dòng PA2 08/10/2026 + thêm dòng PA5 08/12/2026), đặt dòng 3-tier attribution (Performed by Chung | Reviewed by Dự, pending | Edited by Chung) dưới mọi heading (##, ###), và viết đủ 5 mục bắt buộc PA5: Objectives & Scope, Features to be Tested, Environment & Tools, Schedule & Responsibilities, Entry & Exit Criteria."
 
-Prompt 2 (Chặng 4B — Đồng bộ mirror src/specs/070-review-cooksnap/, kiểm tra AI log & xuất mô tả PR):
-"Đứng trên nhánh docs/SCRUM-128-reconcile-070-be: đánh dấu [x] cho T070 sau khi đồng bộ 100% specs/070-review-cooksnap/ sang src/specs/070-review-cooksnap/, chạy git diff --no-index xác nhận 0 khác biệt, kiểm tra các phiên BE 070 cũ trong docs/ai_log/ai_log_chung.md (bổ sung phiên SCRUM-128 ngày 2026-12-08 đủ 7 mục), và xuất tiêu đề cùng mô tả PR cho @DucDuyNguyen15-IT kèm đủ 4 trường bắt buộc của §3.4."
+Prompt 2 (Phần 2B — Bổ sung Section 6 Templates/PA2 Reuse, Section 7 Smoke Checklist & AI Log):
+"Đọc test-plan.md, test-cases.md (Section 2 TC-001..TC-011 và Section 4–5), routes.tsx và tiêu đề/User Stories trong specs/{011,030,040,060,080,090,100}-*. Nối thêm vào docs/test/test-plan.md:
+- Section 6 — Standard Templates & PA2 Reuse: mẫu TC-<UC>-<NN> khớp 100% docs/test/test-cases.md, mẫu BUG-<NNN> gắn key Jira thực, và bảng đối chiếu tái sử dụng TC-001..TC-011 với Section 5 (UC-010-01).
+- Section 7 — Cross-Feature Smoke Checklist: 3–5 ca smoke cụ thể, chạy ngay trên Bug Bash (09/12) cho từng phần bổ sung 011, 030, 040, 060, 080, 090, 100 và các kết nối liên module chính (060 -> 100 -> 020 -> detail; 011 -> 090 -> 080 -> 031 -> 040; 050 -> 070 -> 100).
+Bổ sung phiên SCRUM-102 (2026-12-08) vào docs/ai_log/ai_log_chung.md."
 ```
 
 ---
 
 ### 20.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
-- Bản cập nhật dòng `Status` và mục `PA5 Backend Reconciliation Note (SCRUM-128)` trong `specs/070-review-cooksnap/spec.md`.
-- Bảng đối chiếu `PA5 reconciliation snapshot — backend (SCRUM-128, 2026-12-08)` cùng chú thích xác minh cho `T066`–`T071` trong `specs/070-review-cooksnap/tasks.md`.
-- Bản đồng bộ `src/specs/070-review-cooksnap/{spec.md,tasks.md}` và mục nhật ký AI `Mục 20` này.
+- Toàn bộ bản nâng cấp `v2.0` của `docs/test/test-plan.md` gồm Metadata & Revision History, 5 mục bắt buộc PA5 (Sections 1–5), Section 6 (mẫu `TC-<UC>-<NN>`, Execution Log, `BUG-<NNN>` và bảng đối chiếu tái sử dụng `TC-001`–`TC-011`), và Section 7 (32 ca Cross-Feature Smoke Checklist cho 7 nhóm bổ sung và 3 luồng liên module).
+- Mục nhật ký AI này (`Mục 20`) ghi nhận phiên `SCRUM-102`.
 
 ---
 
@@ -1148,7 +1151,61 @@ Prompt 2 (Chặng 4B — Đồng bộ mirror src/specs/070-review-cooksnap/, ki�
 
 | Hạng mục kiểm soát | Quyết định của sinh viên | Phân tích lý do kỹ thuật & Đối chiếu nguồn SSoT |
 |---|---|---|
+| **Chính xác hóa cấu hình môi trường & cổng Docker** | **Đối chiếu trực tiếp** `docker-compose.yml`, `src/backend/docker-compose.yml`, `.env.example`, `playwright.config.ts` | Bảo đảm ghi đúng tên service/port thật (`web` `3000:80`, `app` `8080:8080`, `db` `5432:5432`, `mailpit` `1025`/`8025`, `migrate` profile `tools`, Playwright `5175` & `1440×1000`/`360×800`), không bịa tài khoản cứng (dùng `WIKICOOK_BOOTSTRAP_ADMIN_*` + tài khoản tổng hợp qua Mailpit) và ghi rõ 3 chế độ `WIKICOOK_AI_MODE` (`mock`/`offline`/`live`). |
+| **Đối chiếu PA2 `TC-001`–`TC-011` với mã nguồn thực tế** | **Hiệu chỉnh** sai lệch từ bản thảo PA2 sang mã nguồn hiện hành | Chỉ rõ `TC-011` (3 email / 15 phút) hiện được cài đặt bằng `EmailRequestLimiter` lưu trong PostgreSQL thay vì Redis như giả định PA2; tách rõ phạm vi `UC-010-01` vs. các ca `UC-010-02`/`03`/`04`/`05` đã phủ bởi CI tự động và smoke `100`. |
+| **Căn cứ route & trạng thái thực cho 32 ca Smoke** | **Kiểm tra chéo** `routes.tsx`, `specs/*/spec.md` và quyết định Standup 01 | Dùng đúng trạng thái kỹ thuật `PENDING` (`S5-SU1-D06`), đúng đường dẫn thực (`/profile/dietary`, `/recipes/new`, `/me/recipes`, `/admin/moderation/:id`, `/cooking/:recipeId`) và ghi nhận đúng phạm vi kiểm thử Bug Bash (`09/12/2026`). |
+| **Kiểm toán hình thức tài liệu PA5** | **Chạy kiểm tra tự động** toàn bộ heading và bộ ký tự | Xác nhận 100% heading (`##`, `###`) có dòng 3-tier attribution ngay bên dưới (`0` thiếu sót) và 100% nội dung tiếng Anh (chỉ giữ dấu tiếng Việt cho tên riêng 5 thành viên). |
+
+---
+
+## Mục 21: Đối soát Spec Kit Backend `070-review-cooksnap` và đồng bộ mirror `src/specs/` (`SCRUM-128` / `SCRUM-92`)
+
+### 21.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 21** \| **Ngày thực hiện:** 2026-12-08 & 2026-12-12 |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead, Compliance Auditor & Member E |
+| **Nhiệm vụ / Scope** | [SCRUM-128](https://wikicook.atlassian.net/browse/SCRUM-128) (Subtask dưới `SCRUM-92`) — Reconcile Spec Kit for Backend `070-review-cooksnap`, synchronize `src/specs/070-review-cooksnap/` mirror, and re-baseline after `PR #119` (`S3/CloudFront media`) |
+| **Tài liệu & Mã nguồn liên quan** | `specs/070-review-cooksnap/{spec.md,tasks.md}`, `src/specs/070-review-cooksnap/`, `src/backend/wikicook-app/src/main/java/com/wikicook/review/` (`47` tệp qua `9` package trên `main @ 2497a01`), `src/backend/wikicook-app/src/test/java/com/wikicook/review/` (`16` tệp: `10 *Test` + `6 *IT`), `src/backend/wikicook-db/src/main/resources/db/migration/{V501__community.sql,V504__cooksnap_files_pending.sql}`, `src/backend/docker-compose.yml`, `docs/analysis-and-design/{architecture.md,media-storage-s3.md}`, `docs/test/scrum-79-spec-kit-test-report.md`, `docs/management/reports/sprint-05/sprint-05-report.md` (§3.3–§3.4) |
+| **Công cụ AI & Model** | Google Antigravity (Gemini), Git CLI (`git ls-files`, `git log`, `git diff --no-index`) |
+| **Mục đích làm việc** | Đối chiếu toàn bộ trạng thái Backend trong `specs/070-review-cooksnap/spec.md` và `tasks.md` với mã nguồn thực tế trên `main @ 2497a01` (cập nhật từ snapshot `1608215` sau khi `PR #119` đổi lưu trữ Cooksnap sang `MediaStorage`/`S3` + `V504`); giữ `#118`/`#120` làm lịch sử cấu hình cũ và bảo toàn nguyên vẹn phần đối soát FE của Duy (`SCRUM-125`, PR `#131`); đánh dấu trung thực `T070` và `T071` kèm dẫn chứng, giữ mở `T066`–`T069` chờ RC; đồng bộ `zero-diff` sang `src/specs/070-review-cooksnap/`, giải quyết conflict `ai_log_chung.md` (giữ `Mục 20` của `SCRUM-102`) và rà soát lịch sử AI log cho toàn bộ các phiên BE `070`. |
+| **Nhánh Git** | `docs/SCRUM-128-reconcile-070-be` |
+| **Minh chứng (Evidence)** | Commit đối soát `797cfd1`, `e910777`, đồng bộ mirror `2a22274` và bản cập nhật re-baseline `main @ 2497a01` sau `PR #119` (`47` file chính / `16` file test, `V504__cooksnap_files_pending.sql`, `WIKICOOK_MEDIA_STORAGE`); `git diff --no-index specs/070-review-cooksnap src/specs/070-review-cooksnap` = `0` khác biệt; tổng số task `76 checked / 4 open` (`80` tổng); mọi phiên BE `070` do Chung thực hiện (`Mục 3, 4, 9, 13, 14, 15, 18`) đều đã được ghi nhận đúng ngày (PR `#118`/`#120`/`#119` do thành viên khác thực hiện nên không phát sinh mục bổ sung muộn). |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini)**, truy cập ngày 08/12/2026 và 12/12/2026; prompt: đối chiếu trực tiếp mã nguồn `com.wikicook.review` (`45` tệp chính / `15` tệp test tại `1608215` và `47` tệp chính / `16` tệp test tại `2497a01` sau `PR #119`), các PR đã merge (`#93`, `#108`, `#118`, `#120`, `#119`, `#123`) và `docs/test/scrum-79-spec-kit-test-report.md` để cập nhật trạng thái `spec.md`, bổ sung ghi chú đối soát PA5 Backend (`SCRUM-128`) trong `tasks.md` mà không ghi đè phần FE (`SCRUM-125` / PR `#131`), đánh dấu trung thực `T070` và `T071` (`76/80` hoàn thành, giữ mở `T066`–`T069`), đồng bộ `zero-diff` sang `src/specs/070-review-cooksnap/` và xử lý conflict `Mục 20` → `Mục 21` khi hợp nhất `main`; AI hỗ trợ đối chiếu, biên soạn và đồng bộ mirror; sinh viên kiểm duyệt tên annotation `@VerifiedEmailRequired`, xác minh từng commit SHA của `PR #119`, đếm lại `47/16` tệp, kiểm tra `zero-diff` và đối soát các phiên `070` cũ trong `ai_log_chung.md` trước khi gửi lại PR `#160` cho `@DucDuyNguyen15-IT`.
+
+---
+
+### 21.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (Chặng 4A — Đối soát specs/070-review-cooksnap/ theo mã nguồn BE thực tế):
+"Đọc sprint-05-report.md (§3.3–§3.4), specs/070-review-cooksnap/{spec.md,tasks.md}, danh sách tệp thật trong com.wikicook.review (main + test), lịch sử git PR #118, #120, #123 và docs/test/scrum-79-spec-kit-test-report.md. Chỉ đánh dấu [x] các task có bằng chứng xác thực trong repo, giữ [ ] với lý do rõ ràng cho các task chờ RC (T066–T069), cập nhật Status và mục PA5 Backend Reconciliation Note (SCRUM-128) mà không ghi đè phần FE của Duy (SCRUM-125)."
+
+Prompt 2 (Chặng 4B — Đồng bộ mirror src/specs/070-review-cooksnap/, kiểm tra AI log & xuất mô tả PR):
+"Đứng trên nhánh docs/SCRUM-128-reconcile-070-be: đánh dấu [x] cho T070 sau khi đồng bộ 100% specs/070-review-cooksnap/ sang src/specs/070-review-cooksnap/, chạy git diff --no-index xác nhận 0 khác biệt, kiểm tra các phiên BE 070 cũ trong docs/ai_log/ai_log_chung.md (bổ sung phiên SCRUM-128 ngày 2026-12-08 đủ 7 mục), và xuất tiêu đề cùng mô tả PR cho @DucDuyNguyen15-IT kèm đủ 4 trường bắt buộc của §3.4."
+
+Prompt 3 (2026-12-12 — Xử lý review #6274562284 của @DucDuyNguyen15-IT sau PR #119 & đồng bộ origin/main @ 2497a01):
+"Đọc trực tiếp diff PR #119 (27cb699 / 5a264a7, 5ed1bd8, 504249f, 03c30df), V504__cooksnap_files_pending.sql, MediaStorageCooksnapService.java, docker-compose.yml và docs/analysis-and-design/media-storage-s3.md trên origin/main @ 2497a01. Cập nhật specs/070-review-cooksnap/{spec.md,tasks.md}: giữ #118/#120 làm lịch sử cấu hình cũ, bổ sung PR #119 làm thiết kế lưu trữ Cooksnap hiện hành (WIKICOOK_MEDIA_STORAGE, V504, CooksnapFileSyncJob), cập nhật số tệp thành 47 main / 16 test (9 packages) và ghi nhận T004/T020 đã được thay thế trên main; đồng bộ sang src/specs/070-review-cooksnap/; giải quyết conflict docs/ai_log/ai_log_chung.md bằng cách giữ Mục 20 (SCRUM-102) từ main, chuyển SCRUM-128 sang Mục 21 và bổ sung rõ tên model AI."
+```
+
+---
+
+### 21.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- Bản cập nhật dòng `Status` và mục `PA5 Backend Reconciliation Note (SCRUM-128)` (bao gồm re-baseline sau `PR #119`) trong `specs/070-review-cooksnap/spec.md`.
+- Bảng đối chiếu `PA5 reconciliation snapshot — backend` (`47/16` tệp, `V504`, `PR #119`, ghi chú lịch sử `#118`/`#120`/`T004`/`T020` và chú thích xác minh `T066`–`T071`) trong `specs/070-review-cooksnap/tasks.md`.
+- Bản đồng bộ `src/specs/070-review-cooksnap/{spec.md,tasks.md}` và mục nhật ký AI `Mục 21` này.
+
+---
+
+### 21.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+
+| Hạng mục kiểm soát | Quyết định của sinh viên | Phân tích lý do kỹ thuật & Đối chiếu nguồn SSoT |
+|---|---|---|
 | **Hiệu chỉnh tên annotation bảo mật (`G-010-01`)** | **Sửa** `@RequireVerifiedEmail` → `@VerifiedEmailRequired` | Kiểm chứng trực tiếp trong `src/backend/wikicook-app/src/main/java/com/wikicook/common/security/VerifiedEmailRequired.java` và ghi chú `G-010-01` của Duy (`PR #130`), sửa ngay ở commit `e910777` trước khi đồng bộ mirror. |
 | **Trung thực trạng thái task QA (`T066`–`T071`)** | **Chỉ tick `[x]`** cho `T070` & `T071`; **Giữ mở `[ ]`** `T066`–`T069` | `T071` có bằng chứng báo cáo & video YouTube được `@LqHung06` ký duyệt `21/11/2026` (`PR #108`), `T070` đạt `zero-diff` qua `git diff --no-index`; còn benchmark 50 VU (`T066`), kiểm tra `exiftool` thủ công (`T067`), kiểm tra mobile `375×667px` (`T068`) và walkthrough UI tự đánh giá trên trang chi tiết thật (`T069`) chưa có log chạy trên RC nên giữ mở trung thực (`76 checked / 4 open`). |
-| **Kiểm toán các phiên BE `070` trong AI log** | **Xác nhận đủ**, không tạo mục bổ sung muộn giả | Kiểm tra mục lục `docs/ai_log/ai_log_chung.md`: các phiên Spec Kit & hiện thực/kiểm thử BE `070` của Chung đã ghi đủ tại `Mục 3, 4, 9, 13, 14, 15, 18`; PR `#118` do `DucDuyNguyen15-IT` thực hiện và PR `#120` do `ThanhDu14` thực hiện (`LqHung06` merge). |
+| **Re-baseline sau `PR #119` & đồng bộ `main @ 2497a01`** | **Giữ `#118`/`#120` làm lịch sử**, bổ sung **`PR #119` + `47/16` tệp**, đánh số **`Mục 21`** và ghi rõ model | Xác nhận trực tiếp `WIKICOOK_REVIEW_STORAGE_ROOTPATH` và `LocalStorageServiceImpl.java` đã bị gỡ khỏi `main`, thay bằng `MediaStorageCooksnapService`, `CooksnapFilesPendingRepository`, `CooksnapFileSyncJob`, `CooksnapFileSyncJobIT` và `V504__cooksnap_files_pending.sql`; giữ nguyên `Mục 20` (`SCRUM-102`) từ `main`, chuyển `SCRUM-128` sang `Mục 21` và bổ sung tên model `Google Antigravity (Gemini)`. |
+| **Kiểm toán các phiên BE `070` trong AI log** | **Xác nhận đủ**, không tạo mục bổ sung muộn giả | Kiểm tra mục lục `docs/ai_log/ai_log_chung.md`: các phiên Spec Kit & hiện thực/kiểm thử BE `070` của Chung đã ghi đủ tại `Mục 3, 4, 9, 13, 14, 15, 18`; PR `#118`, `#120`, `#119` do thành viên khác thực hiện. |
 | **Kiểm chứng đồng bộ mirror `src/specs/`** | **Xác minh 0 khác biệt** giữa `specs/` và `src/specs/` | Chạy `git diff --no-index specs/070-review-cooksnap src/specs/070-review-cooksnap` trả về exit code `0` (không có sai lệch nội dung nào). |

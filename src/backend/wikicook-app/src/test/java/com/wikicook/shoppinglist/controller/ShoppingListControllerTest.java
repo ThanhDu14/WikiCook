@@ -76,7 +76,8 @@ class ShoppingListControllerTest {
                 0,
                 0,
                 0,
-                Collections.emptyList()
+                Collections.emptyList(),
+                java.util.Map.of()
         );
     }
 
@@ -233,7 +234,7 @@ class ShoppingListControllerTest {
     @DisplayName("POST /api/v1/shopping-lists/import/recipe imports recipe ingredients")
     void importRecipeIngredients_returns200() throws Exception {
         ShoppingListResponse response = createSampleResponse(1L, "Active List", "ACTIVE");
-        when(shoppingListService.importRecipeIngredients(eq(userId), any())).thenReturn(response);
+        when(shoppingListService.importRecipeIngredients(eq(userId), any(), any())).thenReturn(response);
 
         ImportRecipeRequest request = new ImportRecipeRequest(1L, new BigDecimal("4"), null);
 

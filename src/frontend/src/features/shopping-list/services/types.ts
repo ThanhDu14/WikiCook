@@ -41,6 +41,8 @@ export interface ShoppingList {
   checkedItems: number;
   clearedItems: number;
   aisleGroups: AisleGroup[];
+  /** Recipe id → cover photo URL, for the recipes of the list that have one. */
+  recipeCovers?: Record<string, string>;
 }
 
 export interface CreateCustomItemRequest {
@@ -49,6 +51,30 @@ export interface CreateCustomItemRequest {
   quantity?: number;
   unitName?: string;
   aisleCategoryId?: number;
+}
+
+/** Body of POST /shopping-lists/active/import/meal-plan (US2 FR-004); the week is its Monday (yyyy-MM-dd). */
+export interface ImportMealPlanRequest {
+  weekStart: string;
+  mode: 'MERGE' | 'ARCHIVE_AND_NEW';
+  /** Ingredients deselected in the review, left out of every dish of the week. */
+  excludedIngredientIds?: number[];
+  /** Servings changed in the review, per dish of the plan. */
+  servingOverrides?: { mealPlanItemId: number; targetServings: number }[];
+}
+
+/** GET /shopping-lists/import/meal-plan/preview: what the weekly import would use, unscaled (Q10). */
+export interface MealPlanImportPreview {
+  weekStart: string;
+  skippedUnavailable: number;
+  dishes: {
+    mealPlanItemId: number;
+    recipeId: number;
+    recipeTitle: string;
+    baseServings: number;
+    servings: number;
+    ingredients: { ingredientId: number; name: string; quantity: number | null; unit: string | null }[];
+  }[];
 }
 
 export interface ImportRecipeRequest {

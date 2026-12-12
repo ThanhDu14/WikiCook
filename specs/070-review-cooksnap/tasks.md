@@ -54,22 +54,24 @@ Open item (backend, owner Chung, not frontend): the review and Cooksnap endpoint
 
 ---
 
-## PA5 reconciliation snapshot — backend (SCRUM-128, 2026-12-08)
+## PA5 reconciliation snapshot — backend (SCRUM-128, 2026-12-08; refreshed 2026-12-12)
 
 *Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
 
-Baseline is `main @ 1608215`. Audited directly against `src/backend/wikicook-app/src/main/java/com/wikicook/review/` (45 Java files across 8 packages: `api`, `config`, `controller`, `domain`, `dto`, `exception`, `repository`, `service`), `src/backend/wikicook-app/src/test/java/com/wikicook/review/` (15 test files: 10 `*Test` + 5 `*IT`), `src/backend/wikicook-db/src/main/resources/db/migration/V501__community.sql`, `src/backend/wikicook-app/pom.xml`, `src/backend/docker-compose.yml`, `docs/analysis-and-design/architecture.md`, `docs/test/scrum-79-spec-kit-test-report.md`, and `README.md`.
+Baseline is `main @ 2497a01` (refreshed 2026-12-12 after `PR #119`; original `SCRUM-128` snapshot was audited at `main @ 1608215` on 2026-12-08). Audited directly against `src/backend/wikicook-app/src/main/java/com/wikicook/review/` (**47 Java files across 9 packages**: `api`, `config`, `controller`, `domain`, `dto`, `exception`, `job`, `repository`, `service`), `src/backend/wikicook-app/src/test/java/com/wikicook/review/` (**16 test files**: `10 *Test` + `6 *IT`), `src/backend/wikicook-db/src/main/resources/db/migration/{V501__community.sql,V504__cooksnap_files_pending.sql}`, `src/backend/wikicook-app/pom.xml`, `src/backend/docker-compose.yml`, `docs/analysis-and-design/architecture.md`, `docs/analysis-and-design/media-storage-s3.md`, `docs/test/scrum-79-spec-kit-test-report.md`, and `README.md`.
 
 Verified merged backend & delivery PRs:
-- **PR `#93`** (`355bfcb`, `SCRUM-77`): Core `070` backend implementation and Testcontainers integration suites.
+- **PR `#93`** (`355bfcb`, `SCRUM-77`): Core `070` backend implementation (`45` main / `15` test files at `1608215`, prior to `#119`) and Testcontainers integration suites.
 - **PR `#108`** (`64b23bf`, `SCRUM-79`): Verification report (`docs/test/scrum-79-spec-kit-test-report.md`) and E2E YouTube demo (`https://www.youtube.com/watch?v=PS3sbgVm_jI`, approved by `@LqHung06` on 2026-11-21).
-- **PR `#118`** (`3e99613`, `fix/070-cooksnap-media-volume`): Added `WIKICOOK_REVIEW_STORAGE_ROOTPATH=/var/lib/wikicook/media/cooksnaps` in `src/backend/docker-compose.yml` (lines 63–64) so Cooksnap uploads persist on the shared `media` Docker volume.
-- **PR `#120`** (`f1e881e`, `chore/SCRUM-89-compose-seed`): Updated `docs/analysis-and-design/architecture.md` (§4.3–4.4, §7.5) documenting Cooksnap persistence on the `media` volume while deferring the compose env var to PR `#118`.
+- **PR `#118`** (`3e99613`, `fix/070-cooksnap-media-volume`, **historical pre-`#119` config**): Previously set `WIKICOOK_REVIEW_STORAGE_ROOTPATH=/var/lib/wikicook/media/cooksnaps` in `src/backend/docker-compose.yml` so Cooksnap uploads persisted on the shared `media` Docker volume (later replaced by `PR #119`).
+- **PR `#120`** (`f1e881e`, `chore/SCRUM-89-compose-seed`, **historical pre-`#119` docs**): Documented local `media` volume persistence in `docs/analysis-and-design/architecture.md` (§4.3–4.4, §7.5) prior to `PR #119`.
+- **PR `#119`** (`27cb699` — `5a264a7`, `5ed1bd8`, `504249f`, `03c30df`, `feat/media-s3-cloudfront`, **current storage design**): Replaced `WIKICOOK_REVIEW_STORAGE_ROOTPATH` and `LocalStorageServiceImpl.java` with shared `com.wikicook.common.media.MediaStorage` (`WIKICOOK_MEDIA_STORAGE=local|s3`, `WIKICOOK_MEDIA_DIR=/var/lib/wikicook/media`, `WIKICOOK_MEDIA_PUBLIC_BASE_URL` in `src/backend/docker-compose.yml:62–66`, setup in `docs/analysis-and-design/media-storage-s3.md`) via `MediaStorageCooksnapService`; added `V504__cooksnap_files_pending.sql`, `CooksnapFilesPendingRepository`, `CooksnapFileSyncJob` (+ `CooksnapFileSyncJobIT`), lock-free S3/ETag serving in `CooksnapMediaService`/`CooksnapMediaController`, and serialized `HIDE`/`RESTORE` file moves.
 - **PR `#123`** (`5af78f0`, `feature/100-admin-moderation`): Delivered `070`↔`100` moderation integration inside `com.wikicook.review` (`api/CommunityModerationFacade.java`, `service/CommunityModerationService.java`, `CommunityModerationServiceTest.java`, plus extended `ReviewReportController`/`ReviewReportService` with recipe/user reporting and `CONTENT_AUTO_QUARANTINED` audit logging via `AuditWriter`).
 
 | Tasks / Scope | Evidence and remaining work |
 | --- | --- |
-| `T001`–`T002`, `T004`–`T048`, `T072`–`T078`, `T080` (55 core BE tasks) | Confirmed checked. All entities, repositories, DTOs (including `ReportReason`), exceptions (including `SelfHelpfulVoteForbiddenException`), controllers (including `ReviewCurrentUserId`), services, `V501__community.sql`, `Recipe.java` read-only `rating_avg`/`review_count`, and 15 test suites (10 unit + 5 IT) exist on `main @ 1608215`. Note for `T004`/`T020`: `ReviewStorageProperties.java` keeps local default `uploads/cooksnaps/`, overridden in Docker Compose (`src/backend/docker-compose.yml:64`) to `/var/lib/wikicook/media/cooksnaps` by PR `#118` and documented in `docs/analysis-and-design/architecture.md` by PR `#120`. |
+| `T001`–`T002`, `T004`–`T048`, `T072`–`T078`, `T080` (55 core BE tasks) | Confirmed checked. Entities, repositories, DTOs (`ReportReason`), exceptions (`SelfHelpfulVoteForbiddenException`), controllers (`ReviewCurrentUserId`), services, `V501__community.sql`, `Recipe.java` read-only `rating_avg`/`review_count`, and `16` test suites (`10` unit + `6` IT) exist on `main @ 2497a01`. Historical note for `T004`/`T020`: `ReviewStorageProperties.uploadRootPath` (previously overridden by PR `#118`/`#120` via `WIKICOOK_REVIEW_STORAGE_ROOTPATH`) and `LocalStorageServiceImpl.java` were superseded on `main` by `PR #119`'s shared `MediaStorage` and `MediaStorageCooksnapService`. |
+| PR `#119` (S3 / CloudFront Cooksnap storage & retry sync) | Confirmed merged (`27cb699`, `5a264a7`, `5ed1bd8`, `504249f`, `03c30df`). Replaced `LocalStorageServiceImpl.java` (`-1`) with `service/MediaStorageCooksnapService.java`, `repository/CooksnapFilesPendingRepository.java`, `job/CooksnapFileSyncJob.java` (`+3`, bringing `com.wikicook.review` main to `47` files), `V504__cooksnap_files_pending.sql`, and `job/CooksnapFileSyncJobIT.java` (`+1`, bringing tests to `16` files). `ReviewStorageProperties.java` retains `maxSizeBytes` and `allowedMimeTypes`. |
 | PR `#123` (`100` moderation integration) | Confirmed merged (`5af78f0`). `CommunityModerationFacade` + `CommunityModerationService` implement `hideReview`/`restoreReview`/`deleteReviewByModeration` and `hideCooksnap`/`restoreCooksnap`/`deleteCooksnapByModeration` with `FOR UPDATE` locking, stats recalculation without bumping `recipes.version`, and post-commit file cleanup; `ReviewReportService` emits `CONTENT_AUTO_QUARANTINED` via `AuditWriter` and supports recipe/user reports. |
 | `T064` | Confirmed checked. Verified in `docs/test/scrum-79-spec-kit-test-report.md` (PR `#108`): `654/654` BE unit tests (`mvn test`), `1,410` tests (`mvn verify`), JaCoCo `com.wikicook.review.service` line coverage `76.08%` unit / `77.16%` IT ($\ge 70\%$). |
 | `T071` | **Checked (`[x]`)** in this reconciliation pass. Terminal execution logs and QA sign-off are archived in `docs/test/scrum-79-spec-kit-test-report.md` (PR `#108`, commit `64b23bf`, approved by `@LqHung06` on 2026-11-21) and the 1080p YouTube demo is published and linked in `README.md` (`https://www.youtube.com/watch?v=PS3sbgVm_jI`). |
@@ -78,13 +80,13 @@ Verified merged backend & delivery PRs:
 
 Counts: **76 checked / 4 open** (`80` tasks total; changed from `74/6` by checking `T070` and `T071` with verified evidence).
 
-Open backend follow-up (`G-010-01`): Confirmed directly in `ReviewController.java` and `ReviewReportController.java` on `main @ 1608215` that `@VerifiedEmailRequired` is not yet enforced on mutating review/vote/report endpoints (tracked alongside `010`/`SCRUM-107` RC verification).
+Open backend follow-up (`G-010-01`): Confirmed directly in `ReviewController.java` and `ReviewReportController.java` on `main @ 2497a01` that `@VerifiedEmailRequired` is not yet enforced on mutating review/vote/report endpoints (tracked alongside `010`/`SCRUM-107` RC verification).
 
 ---
 
 ## Path Conventions
 
-- **Backend Source**: `src/backend/wikicook-app/src/main/java/com/wikicook/review/`
+- **Backend Source**: `src/backend/wikicook-app/src/main/java/com/wikicook/review/` *(plus shared media store `com.wikicook.common.media.MediaStorage` after PR `#119`)*
 - **Backend Tests**: `src/backend/wikicook-app/src/test/java/com/wikicook/review/`
 - **Flyway Migrations**: `src/backend/wikicook-db/src/main/resources/db/migration/`
 - **Frontend Source**: `src/frontend/src/features/reviews/`
