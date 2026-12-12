@@ -1,0 +1,448 @@
+{
+  "config": {
+    "argv": [
+      "/home/hungj2020/.nvm/versions/node/v22.23.4/bin/node",
+      "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/node_modules/.bin/playwright",
+      "test",
+      "--config=playwright.recipe-detail.config.ts"
+    ],
+    "configFile": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/playwright.recipe-detail.config.ts",
+    "rootDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e",
+        "testIgnore": [
+          "/(csp|stack-account).spec.ts/"
+        ],
+        "testMatch": [
+          "recipe-detail.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "phone",
+        "name": "phone",
+        "testDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e",
+        "testIgnore": [
+          "/(csp|stack-account).spec.ts/"
+        ],
+        "testMatch": [
+          "recipe-detail.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "desktop",
+        "testDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e",
+        "snapshotDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e",
+        "testIgnore": {},
+        "testMatch": "recipe-detail.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5194",
+          "locale": "vi-VN",
+          "timezoneId": "Asia/Ho_Chi_Minh",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "launchOptions": {
+            "slowMo": 0
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "desktop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "phone",
+        "testDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e",
+        "snapshotDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e",
+        "testIgnore": {},
+        "testMatch": "recipe-detail.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5194",
+          "locale": "vi-VN",
+          "timezoneId": "Asia/Ho_Chi_Minh",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "launchOptions": {
+            "slowMo": 0
+          },
+          "userAgent": "Mozilla/5.0 (Linux; Android 11; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Mobile Safari/537.36",
+          "viewport": {
+            "width": 360,
+            "height": 800
+          },
+          "screen": {
+            "width": 393,
+            "height": 851
+          },
+          "deviceScaleFactor": 2.75,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "phone"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/recipe-detail-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --host 127.0.0.1 --port 5194 --strictPort",
+      "url": "http://127.0.0.1:5194",
+      "reuseExistingServer": false,
+      "timeout": 60000,
+      "env": {
+        "VITE_API_PROXY_TARGET": "http://127.0.0.1:9"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "recipe-detail.spec.ts",
+      "file": "recipe-detail.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "keyboard reaches servings/checklist/save/import/plan controls and returns from dialogs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 26715,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T11:20:38.470Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d856dc1aedf8b14ad73c-115ecd1f2697683ae03c",
+          "file": "recipe-detail.spec.ts",
+          "line": 132,
+          "column": 1
+        },
+        {
+          "title": "retry by keyboard moves focus to the recovered recipe heading",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4560,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T11:21:05.771Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d856dc1aedf8b14ad73c-61408dc6c23d7fa21c08",
+          "file": "recipe-detail.spec.ts",
+          "line": 177,
+          "column": 1
+        },
+        {
+          "title": "normal detail, cover/step image and video fit 360 px @phone",
+          "ok": true,
+          "tags": [
+            "phone"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4847,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T11:21:11.752Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d856dc1aedf8b14ad73c-a2237211bc6001d5e2d5",
+          "file": "recipe-detail.spec.ts",
+          "line": 92,
+          "column": 1
+        },
+        {
+          "title": "maximum-length unbroken recipe text wraps inside 360 px @phone",
+          "ok": true,
+          "tags": [
+            "phone"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4438,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T11:21:16.878Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d856dc1aedf8b14ad73c-edb61dfc306c85af8ba0",
+          "file": "recipe-detail.spec.ts",
+          "line": 105,
+          "column": 1
+        },
+        {
+          "title": "long import dialog fits 360 px and traps/restores keyboard focus @phone",
+          "ok": true,
+          "tags": [
+            "phone"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7454,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T11:21:21.343Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d856dc1aedf8b14ad73c-f54fbd510384296fba96",
+          "file": "recipe-detail.spec.ts",
+          "line": 118,
+          "column": 1
+        },
+        {
+          "title": "loading has a named status and remains within 360 px @phone",
+          "ok": true,
+          "tags": [
+            "phone"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4573,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T11:21:28.836Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d856dc1aedf8b14ad73c-80383ec0718affef2a87",
+          "file": "recipe-detail.spec.ts",
+          "line": 163,
+          "column": 1
+        },
+        {
+          "title": "404 fits 360 px and its home action works by keyboard @phone",
+          "ok": true,
+          "tags": [
+            "phone"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4799,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T11:21:33.447Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d856dc1aedf8b14ad73c-0c7868e776f7ffbbdb18",
+          "file": "recipe-detail.spec.ts",
+          "line": 191,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-11T11:20:33.977Z",
+    "duration": 64516.88799999999,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

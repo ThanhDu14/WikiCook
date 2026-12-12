@@ -1,0 +1,5 @@
+
+> wikicook-frontend@0.1.0 build
+> tsc -b && vite build
+
+e2e/recipe-detail.spec.ts(71,19): error TS2488: Type 'NodeListOf<HTMLElement>' must have a '[Symbol.iterator]()' method that returns an iterator.

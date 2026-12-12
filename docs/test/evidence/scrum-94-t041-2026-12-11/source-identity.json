@@ -1,0 +1,15 @@
+{
+  "baselineMain": "2497a01d0739e9940b9733c7273e7e913a637184",
+  "branch": "test/SCRUM-94-recipe-detail-accessibility-t041",
+  "state": "uncommitted worktree; baseline alone does not identify verified source",
+  "sourceFilesSha256": {
+    "src/frontend/e2e/recipe-detail.spec.ts": "fb20a78c70153dac5e98e45937d8a34af65af8bfcf059c4ac61310756acca7f6",
+    "src/frontend/playwright.recipe-detail.config.ts": "7e10507534eb1e2637b9b72fc32aab93b48be64bb45422b5f2142646a45242d1",
+    "src/frontend/src/features/recipe-detail/pages/RecipeDetailPage.test.tsx": "3b5c6483d9184a08761ca1c7ef027b85c40f1a5c983c7069c8b6e323508459ce",
+    "src/frontend/src/features/recipe-detail/pages/RecipeDetailPage.tsx": "be01345b43b1cac75af33478c7b34d7c9f99bba63b8b330203fd5cbf77088942",
+    "src/frontend/src/styles/wikicook-web.css": "38b0ba3c3542487d6d12d4a04da7d59189494d92adb9527694e21de6cac8d7b3"
+  },
+  "sourceSetSha256": "2e62f6629f6049eff5a1669036f9c0dee5545d4fdb8e6473b2c6b62fe1a02c45",
+  "timingNote": "Final reader browser/build and changed-file lint use these final files. Unit/wizard runs preceded only the final scoped modal spacing and equivalent NodeList-to-Array.from browser collector cleanup; their production TS/wizard sources are unchanged.",
+  "scope": "Only production RecipeDetailPage and scoped detail CSS changed; controlled HTTP/media/player fixtures, not live backend/RC/physical-device or screen-reader acceptance"
+}

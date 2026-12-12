@@ -1,0 +1,13 @@
+{
+  "recipeId": 102,
+  "authorDraft": 200,
+  "authorPending": 200,
+  "guestDetail": 404,
+  "guestDraft": 401,
+  "otherDetail": 404,
+  "otherDraft": 404,
+  "otherMyRecipes": [],
+  "publicDetail": 200,
+  "knownMediaKeyIsPublic": true,
+  "privateAndMissingProblemsEqual": true
+}
