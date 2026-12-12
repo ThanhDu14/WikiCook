@@ -58,7 +58,7 @@ export function draftDetail(draft: RecipeDraft & { publishedAt?: string | null }
     const unit = options.units.find(unit => unit.id === row.unitId);
     const items = byGroup.get(name) ?? [];
     items.push({ ingredientId: row.ingredientId, name: catalogue.find(item => item.id === row.ingredientId)?.name ?? row.ingredientName ?? '',
-      quantity: quantity(row.quantityText), unit: { code: unit?.code ?? '', name: unit?.name ?? '' },
+      quantity: quantity(row.quantityText ?? ''), unit: { code: unit?.code ?? '', name: unit?.name ?? '' },
       amountText: row.quantityText ?? null, note: row.note ?? null, optional: row.optional ?? false });
     byGroup.set(name, items);
   }

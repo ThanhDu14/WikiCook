@@ -109,6 +109,7 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-090](#ai-090) | Codex desktop, Linux; model và phiên bản ứng dụng phiên này chưa xác nhận | 11/12/2026: ngày công việc/bổ sung; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-090; nhật ký tự khai, không chat export | Hưng yêu cầu T027 trên nhánh riêng; Codex đọc nguồn, triển khai component dùng chung, kiểm thử và cập nhật Spec Kit | Chưa có xác nhận Hưng tự sửa hoặc chạy lại; không áp xác nhận phiên cũ |
 | [AI-091](#ai-091) | Codex desktop, Linux; model và phiên bản ứng dụng phiên này chưa xác nhận | 11/12/2026: ngày công việc/bổ sung; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-091; nhật ký tự khai, không chat export | Hưng yêu cầu T003 độc lập từ main; Codex đọc contract/backend, viết mock/tests, chạy công cụ và cập nhật tài liệu | Chưa có xác nhận Hưng tự sửa/chạy lại; không áp xác nhận phiên cũ |
 | [AI-092](#ai-092) | Codex desktop, Linux; model và phiên bản ứng dụng phiên này chưa xác nhận | 11/12/2026: ngày công việc/bổ sung; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-092; nhật ký tự khai, không chat export | Hưng yêu cầu T041 từ main; Codex đọc nguồn, kiểm thử Recipe Detail ở 360 px/bàn phím, sửa lỗi tái hiện và cập nhật tài liệu | Chưa có xác nhận Hưng tự sửa/chạy lại; không áp xác nhận phiên cũ |
+| [AI-093](#ai-093) | Codex desktop, Linux; model và phiên bản ứng dụng phiên này chưa xác nhận | 11/12/2026: ngày công việc/bổ sung; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-093; nhật ký tự khai, không chat export | Hưng yêu cầu T004; Codex đọc DTO, sửa types/UI và chạy kiểm thử; chưa xác nhận Hưng tự sửa/chạy lại | Chờ bổ sung model, app version, giờ hoặc phạm vi tự kiểm chứng nếu có |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -210,6 +211,7 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-090](#ai-090) | SCRUM-94/T027: dùng chung nội dung Xem lại và Recipe Detail | 11/12/2026; giờ truy cập AI chưa xác nhận | Nhánh feature/SCRUM-94-review-preview-t027; baseline main 2497a01; báo cáo T027 |
 | [AI-091](#ai-091) | SCRUM-94/T003: mock Recipe Detail, media và kiểm thử quyền truy cập | 11/12/2026; giờ truy cập AI chưa xác nhận | Nhánh test/SCRUM-94-recipe-detail-mock-t003; baseline main 2497a01; báo cáo T003 |
 | [AI-092](#ai-092) | SCRUM-94/T041: Recipe Detail 360 px và kiểm thử bàn phím | 11/12/2026; giờ truy cập AI chưa xác nhận | Nhánh test/SCRUM-94-recipe-detail-accessibility-t041; baseline main 2497a01; báo cáo T041 |
+| [AI-093](#ai-093) | SCRUM-94/T004: đồng bộ DTO/types và bản nháp null | 11/12/2026; giờ truy cập AI chưa xác nhận | Main 2497a01; báo cáo T004, TypeScript/Vitest/Chromium bằng fixture, chưa RC/review |
 
 ---
 
@@ -4188,6 +4190,36 @@ Nhánh `test/SCRUM-94-recipe-detail-accessibility-t041` tạo riêng từ main `
 - Hưng cho phép commit/push nhánh `test/SCRUM-94-recipe-detail-accessibility-t041`, tạo PR vào `main` và yêu cầu `DucDuyNguyen15-IT` (Duy) review. Các câu chưa xuất bản ở trên giữ mốc lúc triển khai; review request không chứng minh approval/merge hoặc SCRUM-94 Done.
 - Codex đối chiếu main, diff/staging, năm source hashes, toàn bộ artifact/report hashes, JSON kết quả, AI-001–087/C/D, 92 mục/hai chỉ mục và hai mirror Spec Kit trước commit. Giữ nguyên 7/7 reader browser, 2/2 wizard browser, 39/39 Vitest cùng các lần lỗi/bị ngắt; không chạy lại runtime khi nguồn đã xác minh không đổi và không gán thành Hưng tự chạy hay RC acceptance. Whitespace check loại raw `*.log` và snapshot `*--error-context.md` do Playwright sinh để giữ byte output gốc, vẫn kiểm tra source/docs/JSON của bản sửa.
 - Commit dự kiến: `fix(SCRUM-94): improve recipe detail mobile layout and keyboard focus`. Sau push/tạo PR, đọc lại head/base/reviewer trên GitHub. Không force-push, tự approve/merge, đổi Jira hoặc gửi tin riêng cho thành viên khác.
+
+<a id="ai-093"></a>
+
+## Mục 93 — SCRUM-94/T004: đồng bộ types với DTO và xử lý nháp null (11/12/2026)
+
+Nhánh riêng `fix/SCRUM-94-recipe-dto-types-t004` từ main `2497a01d0739e9940b9733c7273e7e913a637184`. AI-001–087 và C/D từ main giữ nguyên. AI-088–092 kế thừa riêng nội dung log/chỉ mục từ [#173 tại 5578e38](https://github.com/ThanhDu14/WikiCook/blob/5578e388d1e809b523e25377f3e980fca7111f5e/docs/ai_log/ai_log_hung.md) để duy trì ID liên tục; chỉ ghim link báo cáo AI-092 tới SHA nguồn. Không nhập code/báo cáo thực thi chưa merge của các nhánh khác. Các trạng thái pending/publication trong mục cũ giữ nghĩa tại lúc ghi.
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex desktop trong workspace Linux; Git, Python, Node.js 22.23.4, TypeScript, Vitest, Playwright/Chromium, ESLint và Vite để đọc/sửa/kiểm thử repo. Model cụ thể và phiên bản ứng dụng phiên này chưa được Hưng xác nhận; không lấy thông tin phiên cũ áp sang. |
+| 2. Thời gian truy cập (ngày và giờ) | Ngày công việc và bổ sung: 11/12/2026 (UTC+7); giờ truy cập AI chưa xác nhận. Timestamp/thời lượng lệnh và clock cố định của FakeAuthApi là thông tin thực thi, không phải giờ Hưng truy cập AI hay bằng chứng họp. |
+| 3. Prompt đã sử dụng | Nguyên văn: “Bạn hãy bắt đầu SCRUM-94/T004 theo đề xuất nhé, tạo nhánh riêng từ main, đồng bộ types với DTO backend, xử lý title/difficulty null của bản nháp, bổ sung kiểm thử và cập nhật Spec Kit cùng AI log giúp tôi.” |
+| 4. Mục đích sử dụng | Hoàn thiện phần T004 độc lập: thống nhất types API theo DTO/backend hiện tại, hiển thị bản nháp thiếu tên/độ khó đúng nghĩa và giữ dữ liệu null khi đọc/sửa/lưu. |
+| 5. Nội dung do AI tạo/sửa | Codex tạo worktree/nhánh, đối chiếu Java DTO/services và OpenAPI, ghi kế hoạch rồi thêm regression test trước sửa UI. Tạo types dùng chung và alias tương thích, sửa nullable detail rendering, bổ sung kiểm thử enum/backend, đọc/lưu DTO và control bản nháp. Sửa các lỗi type/fixture của lượt kiểm tra, giữ log thất bại ban đầu và chạy lại; cập nhật contract/plan/tasks canonical và mirror, báo cáo cùng source/evidence hashes. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng giao yêu cầu và phạm vi. Chưa có xác nhận Hưng tự sửa code, chạy test/build, xem giao diện hay nghiệm thu độc lập trong lượt này. Đọc nguồn, viết/sửa file, chạy lệnh, xem ảnh giao diện và tổng hợp kết quả do Codex thực hiện. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn của Hưng: dùng AI log làm bản kê khai, không đính kèm ảnh/hội thoại AI. Prompt hiện tại nguyên văn. Log/JSON, source hash và screenshot ứng dụng dùng dữ liệu tổng hợp chỉ là minh chứng thực thi bổ trợ, không phải chat export hoặc chứng nhận Hưng tự kiểm thử. |
+
+### Kết quả và giới hạn
+
+- [Báo cáo T004 ngày 11/12](../test/scrum-94-t004-2026-12-11.md) phân biệt baseline 5 ca fail, các lỗi collector/type/fixture trung gian và kết quả cuối: 12 file / 150 ca Vitest, 6 ca Chromium desktop/360 px, production type-check/build và lint. Không sửa/xóa bằng chứng SCRUM-94/SCRUM-103 cũ.
+- API types dùng enum PENDING theo Java/contract; không giữ alias PENDING_REVIEW. Fallback tên/độ khó chỉ ở lớp trình bày; null vẫn còn trong DTO/payload, không tự gán EASY. Quantity null và optional input null được mô tả theo hành vi Java có sẵn. Không đổi backend runtime hay quy tắc quyền đọc.
+- Browser dùng HTTP fixture, 360 px là emulation; chưa chứng minh backend/RC, thiết bị thật, provider hoặc toàn bộ frontend suite. Việc dùng fixture tổng hợp không xác nhận một công thức PUBLISHED đã vượt validation backend.
+- T004 được tick theo implementation/verification trên nhánh; Duy review/merge, RC acceptance, T005 và các đầu việc khác vẫn riêng. Chưa có yêu cầu commit/push/PR trong lượt này; không đổi Jira, approve/merge hay gửi tin cho thành viên khác.
+
+### Bàn giao Git T004 theo yêu cầu tiếp theo — 11/12/2026
+
+- Prompt nguyên văn: “Bạn hãy commit và push các thay đổi SCRUM-94/T004 lên nhánh hiện tại, tạo PR vào main và gán Duy làm reviewer giúp tôi nhé.” Đây là bước bàn giao tiếp nối AI-093, không đếm thành phiên triển khai/kiểm thử mới.
+- Hưng cho phép commit/push nhánh `fix/SCRUM-94-recipe-dto-types-t004`, tạo PR vào `main` và yêu cầu `DucDuyNguyen15-IT` (Duy) review. Không suy approval, merge hoặc SCRUM-94 Done từ việc xuất bản.
+- Codex đối chiếu main, phạm vi thay đổi và toàn bộ hash nguồn/minh chứng đã lưu. Code frontend khớp nguyên vẹn với bản đã pass 150 ca Vitest, 6 ca Chromium dùng fixture, production build và lint; không ghi là chạy lại các bộ này trong bước bàn giao. Các snapshot `source-identity.json`, `results.json` và báo cáo giữ nguyên trạng thái trước xuất bản. Chỉ bổ sung đoạn bàn giao vào log và tệp `publication-checks.json`, không ghi đè bằng chứng cũ.
+- Model/phiên bản ứng dụng, giờ truy cập AI và phần Hưng tự kiểm thử trong bước bàn giao vẫn chưa được xác nhận. Các kiểm tra Git/hash và thao tác xuất bản do Codex thực hiện theo yêu cầu; trạng thái review/merge/RC còn riêng.
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 

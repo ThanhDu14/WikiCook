@@ -1,0 +1,51 @@
+{
+  "baseline": "2497a01d0739e9940b9733c7273e7e913a637184",
+  "branch": "fix/SCRUM-94-recipe-dto-types-t004",
+  "state": "uncommitted implementation; no publication performed",
+  "sha256_frontend_changes": {
+    "src/frontend/e2e/recipe-dto.spec.ts": "2a97022b51eefd9b70de2cc7d72aaf569a56edcb82db86a33291be8c4c960946",
+    "src/frontend/playwright.recipe-dto.config.ts": "8d64b7e521302e668d33035fbd5c485ebea3be60d7297f83114850644fd0fb99",
+    "src/frontend/src/features/recipe-detail/lib/format.ts": "9a1f2391dfffaeeb5e3ed89c61cb593b7cb6557820d0debbf9391510d34680b5",
+    "src/frontend/src/features/recipe-detail/pages/RecipeDetailPage.test.tsx": "15592cff214fa1ab4c95ca782a1241dcaa27489419d62d4051815cdf851df82a",
+    "src/frontend/src/features/recipe-detail/pages/RecipeDetailPage.tsx": "bf5c258639cb5dd3321cb105ac6ec032859df3a2e836d60b15b355196e40810b",
+    "src/frontend/src/features/recipe-detail/types.ts": "60156705e8956696638dc0c631148ab87591b1431512f71ffb63cc0fb6513651",
+    "src/frontend/src/features/recipe-editor/__tests__/RecipeWizardPage.test.tsx": "d843c3b29d0570d05e0e340da70b955e71ca5950dfd28af57de3e75e30781150",
+    "src/frontend/src/features/recipe-editor/__tests__/draftRecovery.test.ts": "fc1797ceb535ef48d459545c4dbc1dde050507448b5ecc4040199028012a3c5d",
+    "src/frontend/src/features/recipe-editor/__tests__/dtoFixtures.ts": "4839cf168c85664ee4c15a38d6d5605cfb8e44fe5b47c98a27e490c191127599",
+    "src/frontend/src/features/recipe-editor/__tests__/types.test.ts": "d416ee7a0eb59fd6d9030125043cef627d36ed505f202c729347f3d87cfd9448",
+    "src/frontend/src/features/recipe-editor/__tests__/useRecipeDraft.test.ts": "1c16de75115da0d6cf12e1f35ddbe45786c8130db05905a9e428ab0e13498546",
+    "src/frontend/src/features/recipe-editor/api.ts": "86dc280f3003c7c89bb2fd0be03c9c74b88ecfada6ea60e2c133223655f2fe13",
+    "src/frontend/src/features/recipe-editor/model.ts": "36c66cb019e6b1dc52a3663a89ad20d25ea37b1bb6835c4bfc780d588884711e",
+    "src/frontend/src/features/recipe-editor/types.ts": "58e11938c446eb53a989204aa05e81b8482afd4b1cc8566946794d4275b6ad0c"
+  },
+  "sha256_backend_reference_files_unchanged": {
+    "src/backend/wikicook-app/src/main/java/com/wikicook/recipe/dto/CreateDraftRequest.java": "7399f228b3ffee11533beb34d89861f82cc0a50262ada7938ead788bdb61e994",
+    "src/backend/wikicook-app/src/main/java/com/wikicook/recipe/dto/EditorOptionsDto.java": "56374a711bdf4f7979a19c1439c2e6f4db2a389715ef480acc6a035dd0ad1e97",
+    "src/backend/wikicook-app/src/main/java/com/wikicook/recipe/dto/IngredientSuggestionDto.java": "1a1b972544b056a7e17c8038662d073bfeb62c69bf14fb445bfe7f2b2a5649c7",
+    "src/backend/wikicook-app/src/main/java/com/wikicook/recipe/dto/IssueDto.java": "2c599dc96e23795976aacaf596d4478f8fca7eeb27a0b0d68575ce853e453894",
+    "src/backend/wikicook-app/src/main/java/com/wikicook/recipe/dto/MyRecipesPageDto.java": "d684617fa6e035371dbd10e375493ebff43e2ddfbe865172525a5675227479eb",
+    "src/backend/wikicook-app/src/main/java/com/wikicook/recipe/dto/RecipeDetailDto.java": "797129c1018f54013b990aafe3ee658266fa6f49a5691bf16b37fdee3b94b551",
+    "src/backend/wikicook-app/src/main/java/com/wikicook/recipe/dto/RecipeDraftDto.java": "d6c7e2dd5f8c9ba301c6f0f1456021af4b8f7bb16b76415419d62122abe2de8b",
+    "src/backend/wikicook-app/src/main/java/com/wikicook/recipe/dto/RecipeDraftInput.java": "d46843df3529477b397bf0666dc98dbe18c1df80582a70e07ff22023b017a2a4",
+    "src/backend/wikicook-app/src/main/java/com/wikicook/recipe/dto/SubmitRequest.java": "25f4d9054b5342435a6c0757af096ed32e5c9bfc1de3fa3b920ed5c27f765d08",
+    "src/backend/wikicook-app/src/main/java/com/wikicook/recipe/dto/package-info.java": "ec8f5a647e75cc68e07fb996b6d074519b8a6a8cde39f07a83f46871a59c25f5",
+    "src/backend/wikicook-app/src/main/java/com/wikicook/recipe/domain/RecipeStatus.java": "6b95e2ddc09691356f76396243f80adf1316eb67edfcf91c1d03b0bded4dcade",
+    "src/backend/wikicook-app/src/main/java/com/wikicook/recipe/domain/Difficulty.java": "13991589e7e8c2d05293c65cc08ec3709f1cb92e15f62060620adb93362b9de5",
+    "src/backend/wikicook-app/src/main/java/com/wikicook/recipe/domain/VideoPlatform.java": "2d140f2bc6d56c1d11109f09b4ee5cd304b97146aead178d1a9b2b2f664e5cf9",
+    "src/backend/wikicook-app/src/main/java/com/wikicook/recipe/service/RecipeDocuments.java": "96a1d6a5e732adf1467554a452b5ec45cba77bae38a8da7f54885d945bcb53eb",
+    "src/backend/wikicook-app/src/main/java/com/wikicook/recipe/service/RecipeDraftService.java": "2c57dd123af79a5cba434ad668dd49143107937a67f22fedf67cac73288d02b1",
+    "src/backend/wikicook-app/src/main/java/com/wikicook/recipe/service/RecipeDetailService.java": "edc314de4bd0255a6ac2caf2841d9b08c9dd71fb7856e590f11501fa1434d8af"
+  },
+  "sha256_docs": {
+    "docs/ai_log/ai_log_hung.md": "7b8bc74d3c214c3e483c03d9857d2ac5942d1dd9c05134e852cb3c8c3d0fe50f",
+    "specs/060-recipe-editor/contracts/openapi.yaml": "1362b3d17a6c424b2e955b7eee34c77fab3201983071e0b33f912a7f1e0b2ee1",
+    "specs/060-recipe-editor/plan.md": "f0f4686cb020a37062d6cbd75ba5a88dd156dcb5dd33bc5c65a097e17877a1e9",
+    "specs/060-recipe-editor/tasks.md": "93ac306afcda7907228a18192d80e92ff5538f46efa993a34320f1e4d4a2cdb4",
+    "src/specs/060-recipe-editor/contracts/openapi.yaml": "1362b3d17a6c424b2e955b7eee34c77fab3201983071e0b33f912a7f1e0b2ee1",
+    "src/specs/060-recipe-editor/plan.md": "f0f4686cb020a37062d6cbd75ba5a88dd156dcb5dd33bc5c65a097e17877a1e9",
+    "src/specs/060-recipe-editor/tasks.md": "93ac306afcda7907228a18192d80e92ff5538f46efa993a34320f1e4d4a2cdb4"
+  },
+  "node": "22.23.4",
+  "browser": "Playwright Chromium, emulated desktop and 360px",
+  "provider": "none; isolated HTTP fixtures only"
+}

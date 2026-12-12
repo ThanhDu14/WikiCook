@@ -10,14 +10,14 @@ export function reviewIngredientGroups(draft: DraftInput, options: EditorOptions
     key: group.key, name: group.name || null,
     rows: group.rows.map((row, index) => {
       const unit = options.units.find(option => option.id === row.unitId);
-      const quantity = unit?.requiresQuantity === false ? null : parseQuantity(row.quantityText);
+      const quantity = unit?.requiresQuantity === false ? null : parseQuantity(row.quantityText ?? '');
       const scaled = scaleQuantity(quantity, unit?.name ?? null, 1);
       const name = row.ingredientName ?? row.proposedName ?? '';
       const amount = unit?.requiresQuantity === false ? '' : row.quantityText?.trim();
       const line = quantity == null
         ? [name, amount, unit?.name].filter(Boolean).join(' ')
         : `${formatQuantity(scaled.quantity, scaled.unit)} ${name}`;
-      return { key: row.clientKey ?? `${group.key}-${index}`, line, note: row.note, optional: row.optional };
+      return { key: row.clientKey ?? `${group.key}-${index}`, line, note: row.note, optional: row.optional ?? false };
     }),
   }));
 }
