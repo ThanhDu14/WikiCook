@@ -188,6 +188,16 @@ Baseline: main `6146583` (includes T021/#166). Planned on branch `feature/SCRUM-
 
 Implementation evidence: [T030 verification report](../../docs/test/scrum-94-t030-2026-12-09.md). The final branch passed 13 Vitest files / 161 tests and 6 real-API browser checks on desktop/360 px; production Docker build and lint passed (4 existing warnings). The shared leave-confirmation layer was raised above the expiry prompt after the real-browser check exposed blocked navigation. Existing clean checkpoint retention is preserved and explicitly distinguished from the original T030 removal wording; Duy's review/merge and clarification remain pending. This is not final RC/device/TTL-duration acceptance.
 
+## SCRUM-94 T027 implementation follow-up — 11/12/2026
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending this change | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+The branch `feature/SCRUM-94-review-preview-t027` starts from main `2497a01` after #119 removed the public-reader dependency. This is a dated implementation note, not a rewrite of the original planned filenames/owners or a claim that the original wizard was developed test-first. Eight new StepReview cases were run before this refactor (five failed, three passed); the final suite adds further edge/regression cases. See the [T027 report](../../docs/test/scrum-94-t027-2026-12-11.md) for all results and limitations.
+
+- Reuse the reader's `StepList`; extract `IngredientGroups` from `RecipeIngredientsPanel` so public quantities/serving selection/import remain owned by 040, while the wizard has display-only groups. Draft adaptation maps labels/options without inventing recipe/catalog IDs or mutating the document. Positive amount parsing retains the existing three-decimal validation rounding; display applies the reader's scale/format rules at base servings.
+- Share a single strict HTTPS YouTube/TikTok parser and sandboxed `VideoPlayer`. Preserve explicit activation in wizard previews and lazy rendering on the public reader. Changing to another preview source resets activation. Text is rendered through React text nodes.
+- Preserve the wizard's existing all-issue navigation, confirmation/cancellation, one-request double-click guard, read-only `PENDING`, 422 and unverified-email gate. New StepReview checks compare actual preview and public-detail content; existing wizard/detail/shopping-panel suites guard integrations. Keyboard submission and 360 px wizard/My Recipes journeys use isolated mocked HTTP, not a real backend or accepted RC.
+- Share no public reader actions with the editable preview: no shopping import, bookmark, rating, meal plan or cooking side effects. No backend/contract/schema/dependency/auth/storage-policy change. Review/merge, physical devices, live playback and final RC remain separate acceptance gates; T003/T005/T030/T041/T042 are not closed here.
+
 ## SCRUM-94 T003 implementation plan — 11/12/2026
 *Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending this change | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
 

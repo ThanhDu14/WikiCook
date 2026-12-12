@@ -4116,7 +4116,7 @@ Nhánh `feature/SCRUM-94-review-preview-t027` tạo riêng từ main `2497a01d07
 
 ### Kết quả, bàn giao và giới hạn
 
-- [Báo cáo T027 ngày 11/12](https://github.com/ThanhDu14/WikiCook/blob/03105e3b84d1bcf6ef50f08920bffec85c426ca4/docs/test/scrum-94-t027-2026-12-11.md) ghi baseline, source identity, kiểm thử ban đầu/final, ảnh và phạm vi mô phỏng. Kết quả mới giữ riêng, không sửa báo cáo/ảnh/bằng chứng cũ của SCRUM-94 hoặc SCRUM-103.
+- [Báo cáo T027 ngày 11/12](../test/scrum-94-t027-2026-12-11.md) ghi baseline, source identity, kiểm thử ban đầu/final, ảnh và phạm vi mô phỏng. Kết quả mới giữ riêng, không sửa báo cáo/ảnh/bằng chứng cũ của SCRUM-94 hoặc SCRUM-103.
 - T027 được ghi theo phần hiện thực/kiểm thử trên nhánh này; review của Duy, merge, kiểm thử bản RC và các tiêu chí khác của SCRUM-94 vẫn riêng biệt. Chưa có yêu cầu commit/push/tạo PR ở lượt này; không đổi Jira, gửi tin nhắn hoặc chứng nhận SCRUM-94 Done. Ghi chú bàn giao component cho Hiển nằm trong báo cáo, chưa gửi ngoài repo.
 
 ### Bàn giao Git theo yêu cầu tiếp theo — 11/12/2026
