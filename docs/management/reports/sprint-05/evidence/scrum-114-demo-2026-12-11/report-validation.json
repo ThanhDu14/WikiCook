@@ -1,0 +1,14 @@
+{
+  "baseline": "2497a01d0739e9940b9733c7273e7e913a637184",
+  "branch": "docs/SCRUM-114-standup-minutes",
+  "reportVersion": "0.11-draft",
+  "unrelated_report_sections_and_old_preparation_preserved": true,
+  "AI_001_087_indices_bodies_and_C_D_preserved": true,
+  "inherited_AI_088_093_preserved_except_pinned_report_href": true,
+  "AI_094_updated_with_user_manual_results": true,
+  "links_tables_attribution_JSON": "passed",
+  "result_labels": "9 reported-scope Pass, 1 setup Partial; review API observation differs and is retained",
+  "credentials_and_verification_token_images": "not copied",
+  "runtime_test_by_Codex": "none; only two public read-only GETs",
+  "commit_push_PR_Jira_changes": "none"
+}

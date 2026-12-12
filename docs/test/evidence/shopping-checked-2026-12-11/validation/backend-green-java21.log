@@ -1,0 +1,25 @@
+Can not write to /m2/copy_reference_file.log. Wrong volume permissions? Carrying on ...
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+16:19:02.336 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.wikicook.shoppinglist.controller.ShoppingListControllerTest]: ShoppingListControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:19:02.817 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.wikicook.WikiCookApplication for test class com.wikicook.shoppinglist.controller.ShoppingListControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-11T16:19:03.924Z  INFO 70 --- [wikicook] [           main] c.w.s.c.ShoppingListControllerTest       : Starting ShoppingListControllerTest using Java 21.0.12.1 with PID 70 (started by ubuntu in /workspace/wikicook-app)
+2026-12-11T16:19:03.926Z  INFO 70 --- [wikicook] [           main] c.w.s.c.ShoppingListControllerTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T16:19:06.915Z  INFO 70 --- [wikicook] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-11T16:19:06.916Z  INFO 70 --- [wikicook] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-11T16:19:06.918Z  INFO 70 --- [wikicook] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-11T16:19:06.960Z  INFO 70 --- [wikicook] [           main] c.w.s.c.ShoppingListControllerTest       : Started ShoppingListControllerTest in 3.938 seconds (process running for 9.498)

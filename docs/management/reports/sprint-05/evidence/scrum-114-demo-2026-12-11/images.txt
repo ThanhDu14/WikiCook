@@ -1,0 +1,5 @@
+CONTAINER                         REPOSITORY                  TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+wikicook-su2-d3826f42-app-1       wikicook-su2-d3826f42-app   2497a01d0739        linux/amd64         42290a6811dd        153MB               24 seconds ago
+wikicook-su2-d3826f42-db-1        pgvector/pgvector           pg16                linux/amd64         7b822b0aac60        159MB               6 weeks ago
+wikicook-su2-d3826f42-mailpit-1   axllent/mailpit             latest              linux/amd64         aef2aacc11f0        15MB                3 weeks ago
+wikicook-su2-d3826f42-web-1       wikicook-su2-d3826f42-web   2497a01d0739        linux/amd64         67644a83d8e0        21.7MB              51 seconds ago

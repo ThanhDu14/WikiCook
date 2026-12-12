@@ -171,3 +171,51 @@
 .wx-video-player{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:var(--radius-md)}
 .wx-ingredient-group,.wx-ingredient-text,.wx-step__body{min-width:0;overflow-wrap:anywhere}
 .wx-ingredient-line{cursor:default}
+
+/* Real-web audit 11/12: keep tablet navigation readable instead of shrinking its labels/search. */
+.wx-nav__in>.wk-logo,.wx-nav__end,.wx-nav__links{flex-shrink:0}
+.wx-nav__links .wk-navlink,.wx-nav__write{white-space:nowrap}
+.wx-nav__links .wk-icon,.wx-nav__end .wk-icon{flex-shrink:0}
+@media (min-width:901px) and (max-width:1200px){
+  .wx-nav__in{gap:var(--space-3)}
+  .wx-nav__links .wk-navlink{padding-inline:var(--space-2)}
+  .wx-nav__search{display:none}
+  .wx-nav__end{margin-left:auto}
+}
+@media (min-width:901px) and (max-width:1100px){
+  .wx-nav__write{width:44px;padding-inline:0}
+  .wx-nav__write-label{display:none}
+}
+/* The placeholder search must have room for text when it is shown. */
+@media (min-width:1201px){
+  .wx-nav__in{gap:var(--space-3)}
+  .wx-nav__search{min-width:160px}
+  .wx-nav__links .wk-navlink{padding-inline:var(--space-2)}
+}
+
+/* Admin uses a compact, horizontally scrollable navigation on phones/tablets. */
+.admin-layout .sx-main>*,.admin-recipe-grid>*{min-width:0}
+.admin-layout .sx-main{overflow-wrap:anywhere}
+.admin-recipe-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+.admin-layout .sx-main .sx-row>div{min-width:0}
+.admin-layout .sx-main .wk-icon-btn{flex-shrink:0}
+@media (max-width:900px){
+  .admin-layout .sx-desk{flex-direction:column}
+  .admin-layout .sx-side{flex-basis:auto;min-width:0;padding:var(--space-3);border-right:0;border-bottom:1px solid var(--color-border)}
+  .admin-layout .sx-side>.wk-logo{padding:0!important}
+  .admin-layout .sx-side>.wk-eyebrow{padding:0!important}
+  .admin-layout .sx-side .wx-side{flex-direction:row;overflow-x:auto;min-width:0;padding-block:var(--space-1)}
+  .admin-layout .sx-side .wk-navlink{flex-shrink:0;white-space:nowrap}
+  .admin-layout__account{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);padding-top:var(--space-2)!important}
+  .admin-layout__account .wk-rule{display:none}
+  .admin-layout__account p{overflow-wrap:anywhere;padding:0!important}
+  .admin-layout .sx-main{padding:var(--space-4)}
+  .admin-layout .sx-main h1{font:var(--text-h2)}
+  .admin-recipe-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Keep taxonomy columns readable; scroll the table rather than splitting headers into letters. */
+.admin-taxonomy-table-scroll{min-width:0;overflow-x:auto}
+.admin-taxonomy-table-scroll .sx-table{min-width:760px;overflow-wrap:normal}
+.admin-taxonomy-table-scroll .sx-table th{white-space:nowrap}
+.admin-taxonomy-table-scroll .sx-table td:first-child{min-width:180px;overflow-wrap:anywhere}

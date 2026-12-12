@@ -75,6 +75,7 @@ describe('ChecklistScreen (SL-01 / SL-02)', () => {
 
   it('ticking an ingredient in one dish ticks it in every dish', async () => {
     const user = setup();
+    server.use(http.patch(`${BASE}/active/items/:uuid`, () => HttpResponse.json({ ...beef, isChecked: true })));
 
     const boKho = await screen.findByRole('region', { name: 'Bò kho' });
     await user.click(within(boKho).getByRole('checkbox', { name: 'Thịt bò' }));

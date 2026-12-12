@@ -1,0 +1,9 @@
+{
+  "localReportLinks": true,
+  "missing": [],
+  "AIIds001to095Contiguous": true,
+  "specMirrorsMatch": true,
+  "sourceHashesMatch": true,
+  "sourcePatchMatches": true,
+  "manualLedgerPreserved": true
+}

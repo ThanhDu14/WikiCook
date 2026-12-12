@@ -1,0 +1,21 @@
+{
+  "scope": "Evidence and document hashes at local result-report preparation, before any publication",
+  "sha256": {
+    "docs/ai_log/ai_log_hung.md": "9c4f580eaee3f47d7424909bbd991a1a0a0494f8b30ff64d8ea804077b18f9bf",
+    "docs/management/reports/sprint-05/evidence/scrum-114-demo-2026-12-11/author-profile.png": "d169cfdcee476e6d5431712599c2ac64a30377acd0f824f03b535b6f87aa8421",
+    "docs/management/reports/sprint-05/evidence/scrum-114-demo-2026-12-11/images.txt": "8d9311c28fe3dfaf99a1c7615dd671a1fe3a5f4158bd6fbd6a17a7bbe691d2f3",
+    "docs/management/reports/sprint-05/evidence/scrum-114-demo-2026-12-11/manual-results-before-additional-confirmation.json": "8324bc470c64259a76ca7d22bcb0faa653181c9b42804b5a21cbcf3edd43e6ff",
+    "docs/management/reports/sprint-05/evidence/scrum-114-demo-2026-12-11/manual-results.json": "af60f1d88bfb66027666ea59632458f6510ec8f2ba203c467da32257681169a8",
+    "docs/management/reports/sprint-05/evidence/scrum-114-demo-2026-12-11/public-readback-01.json": "9bfcdb524542745c790b45f4941cfc442a9896cfc4424b80dae22c5c1324bfa5",
+    "docs/management/reports/sprint-05/evidence/scrum-114-demo-2026-12-11/published-readonly-timer10.png": "ec205a0047bacefa44567fc8e169e78d2b0a6e0ae94d9e645b6c5b9141a024f2",
+    "docs/management/reports/sprint-05/evidence/scrum-114-demo-2026-12-11/report-validation.json": "c036c8e025baa0758d31587a3328f3f85cd46367345831e2d1a97629aebb2b90",
+    "docs/management/reports/sprint-05/evidence/scrum-114-demo-2026-12-11/run-metadata.json": "696f49d2ed72ea6b6665c59f2105109fe1e978a61c6a8b03d17ba0c8a3ae2d1b",
+    "docs/management/reports/sprint-05/evidence/scrum-114-demo-2026-12-11/services.txt": "84cfa056f7e4a8fb2c2d81e46fbecf8f5850050532ae04c8824946258320919b",
+    "docs/management/reports/sprint-05/evidence/scrum-114-demo-2026-12-11/source-sha.txt": "daca4a05f2769bb97e78267dafe6606f44bc3bd74a70807da6cb16a5a4f00c88",
+    "docs/management/reports/sprint-05/evidence/scrum-114-demo-2026-12-11/start-time.txt": "d87e65d30c120e0c1ca26891fbee89cdf2ed165c617625d0f65c36059bbaf0c8",
+    "docs/management/reports/sprint-05/evidence/scrum-114-demo-2026-12-11/timer600-before-input-correction.png": "8455cb78601927b784e3ab236981acbde28cc5dbb413b524bb1ef74929c5faf1",
+    "docs/management/reports/sprint-05/scrum-114-demo-follow-up-guide.md": "901b913c94f6bc39999176d6a01dd7c7a53966580ddea134b50307a9d0f9f496",
+    "docs/management/reports/sprint-05/scrum-114-demo-results-2026-12-11.md": "f3a70d9e4ba9072116c49a23a11dad67e847f76bac288ecec20c009e23ff49f3",
+    "docs/management/reports/sprint-05/sprint-05-report.md": "8c2ca24f2ffcd3a71720e61c77f07590a54d93917206080b1ff9631fb841c912"
+  }
+}

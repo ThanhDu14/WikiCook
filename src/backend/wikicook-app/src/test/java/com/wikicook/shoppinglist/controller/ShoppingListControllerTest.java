@@ -257,4 +257,45 @@ class ShoppingListControllerTest {
                 .andExpect(jsonPath("$[0].recipeTitleSnapshot").value("Bò kho"))
                 .andExpect(jsonPath("$[0].contributedQuantity").value(600));
     }
+    @Test
+    void checkedStatePatchAcceptsBothPathsAndUsesCurrentUser() throws Exception {
+        java.util.UUID uuid = java.util.UUID.randomUUID();
+        var dto = new ShoppingListItemDto(uuid, null, "Salt", null, null, null, null, 6L,
+                true, false, false, 0, java.util.List.of());
+        when(shoppingListService.updateItemChecked(userId, uuid, true)).thenReturn(dto);
+        for (String prefix : java.util.List.of("/items/", "/active/items/")) {
+            mockMvc.perform(patch("/api/v1/shopping-lists" + prefix + uuid)
+                    .contentType(MediaType.APPLICATION_JSON).content("{\"isChecked\":true}"))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$.isChecked").value(true));
+        }
+        verify(shoppingListService, org.mockito.Mockito.times(2)).updateItemChecked(userId, uuid, true);
+    }
+
+    @Test
+    void checkedStatePatchRequiresAnExplicitNonNullBoolean() throws Exception {
+        for (String body : java.util.List.of("{}", "{\"isChecked\":null}", "{\"isChecked\":\"invalid\"}")) {
+            mockMvc.perform(patch("/api/v1/shopping-lists/active/items/" + java.util.UUID.randomUUID())
+                    .contentType(MediaType.APPLICATION_JSON).content(body)).andExpect(status().isBadRequest());
+        }
+        verify(shoppingListService, never()).updateItemChecked(any(), any(), org.mockito.ArgumentMatchers.anyBoolean());
+    }
+
+    @Test
+    void checkedStatePatchDoesNotExposeAnotherUsersItem() throws Exception {
+        java.util.UUID uuid = java.util.UUID.randomUUID();
+        when(shoppingListService.updateItemChecked(userId, uuid, true))
+                .thenThrow(new ShoppingListNotFoundException("Shopping list item not found"));
+        mockMvc.perform(patch("/api/v1/shopping-lists/active/items/" + uuid)
+                .contentType(MediaType.APPLICATION_JSON).content("{\"isChecked\":true}"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void checkedStatePatchRequiresSignIn() throws Exception {
+        when(currentUser.id()).thenThrow(new UnauthenticatedException());
+        mockMvc.perform(patch("/api/v1/shopping-lists/active/items/" + java.util.UUID.randomUUID())
+                .contentType(MediaType.APPLICATION_JSON).content("{\"isChecked\":true}"))
+                .andExpect(status().isUnauthorized());
+    }
+
 }

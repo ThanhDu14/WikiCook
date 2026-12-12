@@ -268,3 +268,9 @@ Baseline main `2497a01d0739e9940b9733c7273e7e913a637184`; branch `fix/SCRUM-94-r
 - Verification: 12 Vitest files / 150 tests passed; 6 isolated HTTP-fixture Chromium cases passed across desktop and 360 px; production TypeScript/build and lint are recorded in [the T004 report](../../docs/test/scrum-94-t004-2026-12-11.md). The 5 initial regression failures, intermediate collector/type errors and the initial incorrect review fixture are retained separately.
 
 T004 is checked for branch implementation/verification only. Duy's assigned review/merge and real-backend/RC acceptance remain pending. This does not close T005, T027/#171, T003/#172, T041/#173, the T030 checkpoint-policy clarification or T042. No prior evidence, member subtask or Jira state is overwritten/closed by this follow-up. No independent test execution by Hưng is inferred from Codex's commands.
+
+## Supplementary real-web audit — 11/12/2026 (SCRUM-94 / SCRUM-114)
+
+On `fix/SCRUM-94-demo-ui-audit`, based on main `2497a01`, Codex independently ran the real Compose/API journey on desktop and 360 px, with viewport screenshots and geometric assertions. Header wrapping/search compression at tablet widths and mobile Admin sidebar/moderation-grid overflow were repaired and verified locally. See `docs/test/scrum-94-ui-audit-2026-12-11.md` for source/image identity, before/after screenshots, exact check results and remaining gates.
+
+The shopping-list checkbox fails persistence after reload in both final runs; it remains an open 040 integration defect. Headless audio/physical-device acceptance, pending #173/#174 and final RC gates are not closed. Historical task status above is retained as its original snapshot; no extra implementation task, new PR, Jira completion or all-green DoD claim is introduced. Changes await assigned review. AI usage is declared in AI-095, with Hưng's earlier guided manual run kept separate.
