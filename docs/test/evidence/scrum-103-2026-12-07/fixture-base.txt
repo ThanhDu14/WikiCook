@@ -1,0 +1,33 @@
+BEGIN
+SELECT 1
+CREATE TABLE
+DO
+ user_id | variant | week_start
+---------+---------+------------
+       1 | base    | 2026-12-14
+(1 row)
+
+        alias         | recipe_id |                  expected_role
+----------------------+-----------+-------------------------------------------------
+ negative-archived    |        12 | must be excluded
+ negative-excluded    |         8 | must be excluded
+ negative-meat        |         9 | must be excluded
+ negative-peanut      |         7 | must be excluded
+ negative-snack       |        13 | must be excluded
+ negative-time        |        10 | must be excluded
+ negative-unpublished |        11 | must be excluded
+ safe-breakfast-1     |         1 | eligible subject to selected meal/small variant
+ safe-breakfast-2     |         2 | eligible subject to selected meal/small variant
+ safe-breakfast-3     |         3 | eligible subject to selected meal/small variant
+ safe-lunch-1         |         4 | eligible subject to selected meal/small variant
+ safe-lunch-2         |         5 | eligible subject to selected meal/small variant
+ safe-lunch-3         |         6 | eligible subject to selected meal/small variant
+(13 rows)
+
+ safe_breakfast_count
+----------------------
+                    3
+(1 row)
+
+COMMIT
+Synthetic fixture applied. Retain the manifest; destroy the disposable volume after the run.
