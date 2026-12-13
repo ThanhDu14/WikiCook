@@ -28,6 +28,8 @@ Every PDF sits next to its `.md` file: README, Changes, `src/README.md`, `src/co
 - evidence and fixture folders;
 - Spec Kit artifacts (`specs/`, `src/specs/`).
 
+Compose run, smoke and media retest of the same `main`: [`docs/test/scrum-101-rc-compose-2026-12-13.md`](../../../test/scrum-101-rc-compose-2026-12-13.md) (SCRUM-101).
+
 ## Open items before the final ZIP
 
 - [ ] Merge the open PRs that belong in PA5, including #143 (090 nutrition) and #144 (UC-070-01 tests). Then tag the RC and rebuild from that tag.
