@@ -35,7 +35,7 @@
 
 ## Not done here (owners)
 
-- [ ] Tag the release candidate. Repo tags so far: only `v0.8.0-beta.1`, so the planned `rc.1` of 09/12 was never created. Tag after the PA5 PRs (#143, #144, #160, #162, #165, #170) are merged, then rebuild the package (SCRUM-117). — Dự, after the team agrees.
+- [ ] Tag the release candidate. Repo tags so far: only `v0.8.0-beta.1`, so the planned `rc.1` of 09/12 was never created. Tag after the PA5 PRs (#143, #144, #160, #162, #165; #170 merged on 13/12) are merged, then rebuild the package (SCRUM-117). — Dự, after the team agrees.
 - [ ] A run on a second machine that follows only `README.md`. — Chung (QA Audit) or Hiển.
 - [ ] Manual UI pass of the three demo flows on the RC. — demo owners (`scrum-111-demo-script.md`).
 - [ ] AI and nutrition with `WIKICOOK_AI_MODE=live`. Needs the team key; this run used `mock`.
