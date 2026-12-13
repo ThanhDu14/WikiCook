@@ -4,7 +4,7 @@
 
 **Created**: 2026-10-08
 
-**Status**: Draft
+**Status**: Implemented on main (PR #64 and follow-ups; reconciled 13/12/2026 under SCRUM-126, 119/3 tasks). RC acceptance pending: quickstart Q1–Q19 (T107), traceability (T108), screen-reader pass (T104)
 
 **Input**: User description: "Người dùng đã đăng nhập lập thực đơn tuần thủ công trên trang Meal
 Planner. Lịch hiển thị 7 ngày (thứ Hai → Chủ nhật) × 3 bữa (sáng, trưa, tối); mỗi ô chứa một công

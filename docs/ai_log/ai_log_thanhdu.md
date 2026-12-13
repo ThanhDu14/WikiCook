@@ -2931,3 +2931,413 @@ cập nhật ai log nữa nha. rồi push lên lại
 - `mvn verify` toàn bộ backend qua, đạt ngưỡng JaCoCo. Frontend 941/941 test, eslint 0 lỗi.
 - Test trên Chrome: `/recipes/224` hiện đủ ảnh bìa, 10 nguyên liệu, 5 bước có ảnh, phần đánh giá; `/recipes/999999999` báo "Công thức này không còn tồn tại". Phát hiện bảng "Thêm vào danh sách đi chợ" bị kẹt trong cột nguyên liệu và bị header che, đã sửa CSS rồi kiểm tra lại.
 - Sinh viên cần làm: review PR #119; lỗi lọc "Món chay" (`diet=VEGETARIAN` trả về mọi món) chưa sửa.
+
+## Ghi chú đối chiếu AI log (SCRUM-126, 13/12/2026)
+
+Đã đối chiếu log này với lịch sử phiên Claude Code của máy mình từ 24/11 đến 13/12. Có 10 phiên chưa được ghi, nên được bổ sung dưới đây thành Mục 35–44, đánh dấu *ghi muộn* và giữ ngày giờ gốc của phiên. Mục 45 ghi phiên hôm nay.
+- Mục 34 (090, phiên `ec9f9f1d` và phần 090 của `dec79425`) nằm trên nhánh của PR #143, chưa vào `main`.
+- Phiên `665eb5c8` (09/12) chỉ kéo dài 3 giây, không có prompt, nên không ghi.
+
+Nội dung các mục ghi muộn lấy từ prompt, commit, lệnh `gh` và câu trả lời cuối của từng phiên. Mục nào không có kết quả kiểm chứng trong lịch sử phiên thì ghi rõ là không có.
+
+## Mục 35: PR #119 lệch PA4, sửa compose cho ảnh Cooksnap (`SCRUM-89`) – ghi muộn
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-11-24, 18:44 – 19:31 (UTC+7) |
+| Người thực hiện | Nguyễn Thành Dự |
+| Jira liên quan | SCRUM-89, SCRUM-83 |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.331, model Claude Opus 5.5 (`claude-opus-5-5`), terminal Ubuntu Linux |
+| Nhánh / PR | PR #120 (compose và `architecture.md`), bình luận trên PR #118 |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `af69595b-116e-4ab5-b810-9139c2b8cbbb` |
+
+### Prompt đã dùng
+
+```
+Task jira của Dự con gì, PR 119 của tôi bạn Hưng bảo là bị lệch với PA4 gì đó .
+Cách A để khỏi bị trừ điểm , Làm 2 scrum kia cho mình nha
+zip lại chưa
+```
+
+### Nội dung do AI tạo
+
+- Commit `fix(compose): store Cooksnap photos on the media volume (SCRUM-89)` và `docs(architecture): Cooksnap photos on the media volume (SCRUM-89, SCRUM-83)`. Sau đó trả phần đường dẫn gốc của Cooksnap cho PR #118 (`chore(compose): leave the Cooksnap root path to PR #118`).
+- Một bản zip PA4 nháp (88 MB), có ghi rõ là chưa được nộp.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định |
+|---|---|
+| Cách xử lý PR #119 lệch PA4 | Chọn "cách A" trong các cách AI đưa ra |
+| Merge PR khi chưa có review | Không tự merge; chờ nhóm review #117, #118, #120 |
+
+### Cách sinh viên kiểm chứng
+
+Không có kết quả chạy test nào được ghi trong lịch sử phiên.
+
+## Mục 36: Hoàn tất `SCRUM-89` và đóng gói PA4 dưới 20 MB – ghi muộn
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-11-25, 09:18 – 10:23 (UTC+7) |
+| Người thực hiện | Nguyễn Thành Dự |
+| Jira liên quan | SCRUM-89, SCRUM-90 |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.331, model Claude Opus 5.5, terminal Ubuntu Linux |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `090c29fd-6ece-4f6b-ba2b-9c1aa9cf98b8` |
+
+### Prompt đã dùng
+
+```
+sao hưng kêu tôi còn Scrum 89
+đẩy cho tôi xong jira đi
+Vậy xong hết task jira chưa, nếu xong thì đóng gói zip cho mình đi
+PR119 k nộp. nên đóng gói từ main đi
+maximun của tôi là 20mb thôi zip lại có nhỏ hơn k
+```
+
+### Nội dung do AI tạo
+
+`PA4-Group05.zip`, đóng gói từ tag `v0.8.0-beta.1` (19,07 MB).
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định |
+|---|---|
+| Nguồn đóng gói | Đóng gói từ `main`, không đưa PR #119 vào |
+| Dung lượng | Tối đa 20 MB |
+
+### Cách sinh viên kiểm chứng
+
+Kiểm tra zip bằng `unzip -t` (không lỗi) và kiểm tra dung lượng.
+
+## Mục 37: Bổ sung AI log Sprint 4 và gỡ conflict của 031 – ghi muộn
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-11-25, 12:54 – 13:06 (UTC+7) |
+| Người thực hiện | Nguyễn Thành Dự |
+| Jira liên quan | SCRUM-82, SCRUM-83, SCRUM-85, SCRUM-89 |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.332, model Claude Opus 5.5, terminal Ubuntu Linux |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `935cc274-726a-4aaa-a402-59f9da765442` |
+
+### Prompt đã dùng
+
+```
+Tôi còn task nào trên jira k
+Task Scrum82 83 gì đó đã PR chưa
+còn AI_Log gì đó kìa
+cập nhật vô đi
+sao nó kêu tôi thiếu scrum 89 hoài z
+rồi rồi, cái nào ch PR thì PR lên hết đi
+```
+
+### Nội dung do AI tạo
+
+- Gộp các mục AI log 17–30 của Sprint 4 (viết từ 21/11, commit `680776e` chỉ có ở máy local) vào `ai_log_thanhdu.md` và đánh số lại (commit `3217f02`).
+- Giải thích rằng SCRUM-89 đã xong, chỉ báo cáo Sprint 04 trên `main` chưa cập nhật.
+- Gỡ 2 conflict của 031.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định |
+|---|---|
+| Phần chưa có PR | Mở PR cho tất cả |
+
+### Cách sinh viên kiểm chứng
+
+Theo lịch sử phiên, test backend và frontend được chạy trước khi push. Kết quả cụ thể không được ghi lại.
+
+## Mục 38: Tách AI log khỏi PR #119 – ghi muộn
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-11-25, 13:08 – 13:13 (UTC+7) |
+| Người thực hiện | Nguyễn Thành Dự |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.332, model Claude Opus 5.5, terminal Ubuntu Linux |
+| Nhánh / PR | `docs/ai-log-sprint4`, PR #121; force-push `feat/media-s3-cloudfront` về `5fd8987` |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `d59bc4f1-be04-421a-adfc-0f18592f9308` |
+
+### Prompt đã dùng
+
+```
+Tách cái Ai log ra khỏi cái PR119
+```
+
+### Nội dung do AI tạo
+
+- PR #121: chỉ chứa 2 commit AI log.
+- PR #119: còn 4 commit code (S3 media, shopping list, homepage, recipe detail).
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+Yêu cầu tách do sinh viên đưa ra. Các file untracked trên máy được giữ nguyên.
+
+### Cách sinh viên kiểm chứng
+
+Sau khi push, kiểm tra PR #119 không còn file nào trong `docs/ai_log`.
+
+## Mục 39: Báo cáo PA4 bằng tiếng Anh và đóng gói lại (`SCRUM-90`) – ghi muộn
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-11-26, 19:33 – 19:54 (UTC+7) |
+| Người thực hiện | Nguyễn Thành Dự |
+| Jira liên quan | SCRUM-90 |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.332, model Claude Opus 5.5, terminal Ubuntu Linux |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `f40f4b77-b615-4bdc-8dcd-4cd6ca7d4dce` |
+
+### Prompt đã dùng
+
+```
+pull main mới nhất về và viết lại báo cáo cho đủ rồi gộp thành PA4-Group05 Dựa vào PA4-2026.pdf nha
+Đủ chưa
+sao k đóng gói trong thư mục build trong này
+```
+
+### Nội dung do AI tạo
+
+- Commit `docs(pa4): English test report, architecture re-check on da8ed04 and packaging notes (SCRUM-90)`.
+- Zip `build/PA4-Group05.zip` (2.100 file), tạo bằng `tools/pa4-package/package-pa4.sh`.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định |
+|---|---|
+| Nơi để gói nộp | Thư mục `build/` (đã git-ignore), như PA2 và PA3 |
+
+### Cách sinh viên kiểm chứng
+
+Đối chiếu nội dung báo cáo với đề `PA4-2026.pdf` (prompt "Đủ chưa").
+
+## Mục 40: Báo conflict cho nhóm, 031 US6/US7, test case UC-070-01, review PR #127 – ghi muộn
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-12-05, 19:36 – 2026-12-06, 17:43 (UTC+7) |
+| Người thực hiện | Nguyễn Thành Dự |
+| Spec / Jira liên quan | 031 (SCRUM-126), 070 (SCRUM-107), 090 (SCRUM-97/98, ghi ở Mục 34), SCRUM-103 (review) |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.337, model Claude Opus 5.5, terminal Ubuntu Linux |
+| Nhánh / PR | PR #145 (031), PR #144 (070), approve PR #127 |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `dec79425-4328-4ebe-a903-3fb618289124` |
+
+### Prompt đã dùng (trích)
+
+```
+check xem các PR nào dang bị conflict và báo lại các thành viên để sửa
+chỉ báo trên này để tôi gửi lại cho mng
+3 cái spec mà tôi nhận đã xong chưa
+làm hết jira đi rồi hãy code tiếp
+oke review cho anh luôn, approve luôn, tôi sắp deadline dự án rồi nên lẹ lẹ rồi test sản phẩm nhé
+Tiếp tục hoàn thiện code ở các spec tôi chưa code xong đi
+```
+
+### Nội dung do AI tạo
+
+- Tin nhắn báo conflict để sinh viên tự gửi cho nhóm.
+- 031: đưa nhánh local `feat/031-us6-us7` (US6 offline và huỷ, US7 gợi ý và đổi món) lên PR #145; commit `test(031): move the US6/US7 ITs to HeaderCurrentUser after merging main (SCRUM-126)`. PR #145 được merge ngày 07/12.
+- SCRUM-107: Section 8 của `docs/test/test-cases.md` (20 test case UC-070-01, 8 gap), PR #144.
+- Review và approve PR #127 (SCRUM-103): đối chiếu mã lỗi, câu chữ UI và mốc timeout 60 s với code trên `main`.
+- Test sản phẩm qua API: phát hiện lỗi 500 khi thêm nguyên liệu của một công thức thật vào danh sách đi chợ.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định |
+|---|---|
+| Báo conflict | Chỉ soạn tin trong chat, sinh viên tự gửi; không bình luận trên GitHub |
+| Thứ tự việc | Làm Jira trước, code sau |
+| Review PR #127 | Sinh viên yêu cầu review và approve |
+
+### Cách sinh viên kiểm chứng
+
+- Theo lịch sử phiên: backend 090 xanh toàn bộ, frontend xanh.
+- Test 031 chạy lại sau khi merge `main`.
+- Giao diện chưa được kiểm vì extension Chrome chưa kết nối.
+
+## Mục 41: Gỡ conflict, merge 6 PR của nhóm, test hành trình người dùng trên Chrome – ghi muộn
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-12-09, 14:34 – 16:30 (UTC+7) |
+| Người thực hiện | Nguyễn Thành Dự |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.340, model Claude Opus 5.5, extension Claude in Chrome, terminal Ubuntu Linux |
+| Nhánh / PR | Approve và merge #134, #166, #161, #151, #149, #153 |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `c2817d34-2356-4cc5-9a4d-2c6652256583` |
+
+### Prompt đã dùng
+
+```
+check PR của tôi bị conflict gì và resolve nó đi
+hãy check các pr khác và merge cho tôi nhé , được thì approve luôn và merge cho tôi
+bật app lên ở chrome và test các tính năng theo các follow từ đầu đã đưa ra trong proposal
+ủa, cái embedding của mình bao nhiêu data ở trỏng vậy
+```
+
+### Nội dung do AI tạo
+
+- Gỡ conflict PR của mình.
+- Approve và merge 6 PR:
+  - #134 của Hiển, 080: chạy 31 test backend của collection và 1.121 test frontend, soát quyền sở hữu và SQL injection;
+  - #166 của Hưng: chạy 1.107 test frontend;
+  - #161, #151, #149, #153 (tài liệu): chỉ đọc lướt.
+- Danh sách PR còn conflict, kèm tin nhắn để sinh viên gửi nhóm.
+- Dựng stack riêng `wikicook-e2e` và chạy 9 luồng của mục 5.2 proposal trên Chrome; phát hiện 2 lỗi thật.
+- Đếm embedding: DB chính có 5.815 embedding `gemini-embedding-001`, phủ 100% công thức đã xuất bản.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định |
+|---|---|
+| Approve và merge PR của người khác | Sinh viên yêu cầu ("được thì approve luôn và merge") |
+| Những PR bị bỏ qua | Không merge PR còn conflict hoặc PR của chính mình |
+
+### Cách sinh viên kiểm chứng
+
+Số test ghi ở trên. Riêng 4 PR tài liệu chỉ được đọc lướt, không có test.
+
+## Mục 42: Sửa 4 lỗi HIGH trong review PR #119 – ghi muộn
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-12-09, 17:36 – 18:38 (UTC+7) |
+| Người thực hiện | Nguyễn Thành Dự |
+| Spec liên quan | 040, 060, 070 |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.340, model Claude Opus 5.5, terminal Ubuntu Linux |
+| Nhánh / PR | `feat/media-s3-cloudfront`, PR #119 |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `46e02e62-d4d9-4ba5-b87b-bc41db2836d8` |
+
+### Prompt đã dùng
+
+```
+xem cai PR119 cua toi ra sao r
+oke fix did
+dong y
+tiep tiep
+```
+
+### Nội dung do AI tạo
+
+- `25fa331`: nút "Bắt đầu nấu" chỉ hiện trên công thức PUBLISHED.
+- `5ed1bd8`: cột `cooksnaps.files_pending` (V504) và job `CooksnapFileSyncJob` thử lại việc chuyển file khi S3 lỗi.
+- `504249f`: không giữ kết nối DB trong lúc đọc S3; thêm timeout cho S3 client.
+- Shopping list: làm tròn đơn vị đếm được. Cập nhật spec 040: nhóm danh sách theo món.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+Sinh viên đồng ý với từng bản sửa do AI đề xuất ("dong y", "co").
+
+### Cách sinh viên kiểm chứng
+
+Sau khi push: PR `MERGEABLE`, CI `verify` đang chạy. Lịch sử phiên không ghi kết quả CI.
+
+## Mục 43: Xử lý change request của PR #119 – ghi muộn
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-12-09, 20:15 – 21:18 (UTC+7) |
+| Người thực hiện | Nguyễn Thành Dự |
+| Spec liên quan | 020, 040, 060, 070 |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.340, model Claude Opus 5.5, terminal Ubuntu Linux |
+| Nhánh / PR | `feat/media-s3-cloudfront`, PR #119 |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `e80d817f-7a64-4c44-8d6e-5ee351744c7c` |
+
+### Prompt đã dùng
+
+```
+check request change cuar PR 119
+suwar nhe
+push lên PR luôn nhéoke thôi
+PR chưa
+```
+
+### Nội dung do AI tạo
+
+- 040: xem trước nguyên liệu của tuần trước khi nhập từ thực đơn; chống nhập trùng bằng `Idempotency-Key`; phục vụ ảnh bìa theo đường dẫn media.
+- 020: lấy danh mục trang chủ từ danh sách đã quản lý.
+- 060: giữ khối Lưu của 080 trên trang công thức.
+- 070: xếp tuần tự việc chuyển file Cooksnap với quyết định ẩn/khôi phục mới hơn.
+- Tài liệu 040/060 và đồng bộ mirror spec.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+Sinh viên đồng ý sửa theo change request và push lên PR.
+
+### Cách sinh viên kiểm chứng
+
+- Ở máy local: backend và frontend đều pass.
+- CI: lúc kết thúc phiên vẫn đang chạy.
+- PR vẫn ở trạng thái `CHANGES_REQUESTED` cho tới khi LqHung06 review lại.
+
+## Mục 44: Gỡ conflict PR #143 và PR #144 trên GitHub – ghi muộn
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-12-11, 08:50 – 09:00 (UTC+7) |
+| Người thực hiện | Nguyễn Thành Dự |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.345, model Claude Opus 5.5, terminal Ubuntu Linux |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `f4655365-e997-4d39-9af9-759228583384` |
+
+### Prompt đã dùng
+
+```
+resolve conflict tren github cua toi
+co
+oke nhe
+```
+
+### Nội dung do AI tạo
+
+Gỡ conflict của hai PR đang mở và push lên. Ở #143, conflict nằm trong `routes.tsx`; giữ cả hai thay đổi. Sau khi push, cả hai PR đều `MERGEABLE`.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+Không có quyết định riêng nào ngoài yêu cầu gỡ conflict.
+
+### Cách sinh viên kiểm chứng
+
+Chỉ kiểm tra là code biên dịch được; không chạy test (AI đã nói rõ điều này trong phiên).
+
+## Mục 45: Hoàn thiện 090, thử đóng gói PA5, dựng bản RC và đối soát 030/031 (`SCRUM-97/98`, `SCRUM-117`, `SCRUM-101`, `SCRUM-126`)
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-12-13, từ 09:51 (UTC+7) |
+| Người thực hiện | Nguyễn Thành Dự |
+| Spec / Jira liên quan | 090 (SCRUM-97/98), 070 (SCRUM-107), SCRUM-117, SCRUM-101, 030/031 (SCRUM-126) |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.346, model Claude Opus 5.5, MCP Atlassian (Jira), terminal Ubuntu Linux |
+| Nhánh / PR | `feature/SCRUM-97-nutrition-analysis` (PR #143), `docs/SCRUM-107-review-tests` (PR #144), `docs/SCRUM-117-pa5-package`, `docs/SCRUM-126-030-031-reconciliation` |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `c58bbf76-351e-4739-af20-1cd217915a25` |
+
+### Prompt đã dùng
+
+```
+Dự án của tôi code tới đâu r
+coi thử PR nào của tôi bị conflict
+vậy thì sửa lại cho tôi đi
+oke chạy luôn nhá , hôm nay hoàn thành luôn nutrition này nhé
+tôi còn task jira nào
+Uh làm đi
+báo cáo tình hình. tôi mới merge 1 vài code
+SCRUM 101 với SCRUM 126 luôn đi
+```
+
+### Nội dung do AI tạo
+
+- Gỡ conflict PR #144 ở `test-cases.md`.
+- 090: chỉ đưa việc chạy AI vào hàng đợi sau khi commit; nhúng các khối vào trang chi tiết (T088); lọc calo trong tìm kiếm (T089); job giữ dữ liệu 30 ngày; các IT về quyền riêng tư, hợp đồng API và "không gọi AI khi đọc"; tài liệu bảo mật và truy vết.
+- SCRUM-117: script `tools/release/package-pa5.sh` và bản thử gói PA5; README phần chạy app, tài khoản demo và reset dữ liệu.
+- SCRUM-101: dựng stack Compose từ `main @ 2249b29` trên cổng riêng.
+- SCRUM-126: ghi quyết định cho từng task 030/031, so sánh OpenAPI, đồng bộ mirror, cập nhật trạng thái spec, thêm §3.7 vào báo cáo Sprint 05, và các mục ghi muộn 35–44 ở trên.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định |
+|---|---|
+| Báo cho nhóm | Chỉ soạn tin trong chat, sinh viên tự gửi |
+| Giá trị kcal tham chiếu (090 T072) | Không để AI tự điền; phải lấy từ Bảng thành phần thực phẩm Việt Nam |
+| Gói PA5 chính thức | Đóng lại từ tag RC sau khi các PR còn mở được merge, và Chung làm QA Audit |
+
+### Cách sinh viên kiểm chứng
+
+- 090: `mvn -B verify` BUILD SUCCESS (wikicook-app 1.075 unit + 1.028 IT, đạt JaCoCo); frontend 1.304/1.304, sau khi merge `main` mới là 1.324/1.324; `tsc` và eslint sạch.
+- PA5: 64/64 tài liệu xuất PDF, zip 33 MB.
+- SCRUM-126: `compare.mjs` trên stack RC cho kết quả "no difference" (030 9/9, 031 5/5). Các quyết định khác dựa trên việc đọc source và test, không phải kết quả RC.
