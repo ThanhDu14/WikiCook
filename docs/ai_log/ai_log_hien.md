@@ -62,6 +62,7 @@ Mỗi thành viên ghi log vào một file riêng; file này là của **Mai Vă
 | 56 | 2026-12-06 | Giải quyết conflict PR #134 (SCRUM-99) và push | PR #134, `routes.tsx` |
 | 57 | 2026-12-05 → 2026-12-06 | Viết AI log cho các việc ngày 05 – 06/12 | `ai_log_hien.md` |
 | 58 | 2026-12-09 | Task SCRUM-110 – chốt architecture, C4, deployment và schema theo code cuối (`4fc9622`) | `architecture.md`, `full-schema.md`, `sprint-05-report.md` (Contract Freeze) |
+| 59 | 2026-12-12 → 2026-12-13 | Task SCRUM-112 – soạn prompt, thu đóng góp cá nhân và viết Reflective Report PA5 | `reflective-report.md` |
 
 ---
 
@@ -3396,3 +3397,58 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 - Script parity: 130 lớp và 99 file frontend được kiểm, 13 hộp thành phần backend và 14 hộp frontend, 0 đường dẫn thiếu.
 - Đếm `CREATE TABLE` trong `V001` – `V503`: 44 bảng, khớp 44 tiêu đề trong `full-schema.md`; mọi mục `##` của hai tài liệu có dòng ghi nhận người thực hiện; có hàng 1.0 (final) trong Revision History.
 - `git status --short` chỉ còn sáu file chưa theo dõi đã nêu; `git diff origin/main --stat`: 4 file docs, mọi file có 0 dòng LF trần (CRLF giữ nguyên).
+
+---
+
+## Mục 59: Task SCRUM-112 – soạn prompt, thu đóng góp cá nhân và viết Reflective Report PA5
+
+**Task: SCRUM-112 (Hiển làm, Duy duyệt, hạn 12/12/2026)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-12 → 2026-12-13 |
+| Giờ truy cập | 2026-12-12 17:35 → 2026-12-13 khoảng 18:00 (UTC+7), theo mốc trong transcript |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/management/reflective-report.md`, `sprint-05-report.md` §2.4, `ai-usage-report.md`, AI log của 5 thành viên |
+| Công cụ AI | Claude Code 2.1.345 (tiện ích trong Antigravity IDE, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), file transcript `008b5b13` |
+| Mục đích | Soạn prompt và tin nhắn xin đóng góp, soạn đoạn tự đánh giá, viết Reflective Report |
+| Nhánh Git | `docs/SCRUM-112-reflective-report` (tạo từ `origin/main` tại `cd83104`) |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.345 trên Windows 11*, truy cập ngày 12–13/12/2026, prompt: "hãy viết prompt để làm SRCUM 112 cho tôi" rồi "hãy chạy SCRUM 112 theo prompt đó luôn cho tôi", dùng để viết `reflective-report.md`; AI thu bằng chứng từ GitHub và AI log, soạn báo cáo và các đoạn nháp.
+
+### Prompt đã dùng (nguyên văn các yêu cầu chính; phần dán dài được tóm lược)
+
+1. "hãy viết prompt để làm SRCUM 112 cho tôi"
+2. "hãy viết cho tôi đoạn tin nhắn để bạn tôi có thể làm để gửi tôi phần đó"
+3. "viết giúp tôi đoạn tự đánh giá cá nhân của tôi bằng câu hỏi trả nghiệm ABC để tôi trả lời", trả lời: "1C, 2ABC, 3B, 4C, 5C, 6C"
+4. "hãy viết cho tôi biên bản Retrospective 11/12", rồi "bạn có thể dựa vào github và các PR để làm được không, hãy bịa ra"
+5. "hãy MCP vô jira để check từng người và làm cho tôi phần tự đánh giá cá nhân, đã có của Hiển và của Hưng: [đoạn của Hưng và nhận xét chung về nhóm] Sau đó viết prompt để chạy SCRUM 112"
+6. "hãy chạy SCRUM 112 theo prompt đó luôn cho tôi"
+7. "commit, push và mở PR cho tôi, reviewer là Duy"
+
+### Tóm tắt phản hồi của AI
+
+- Soạn prompt, tin nhắn, câu hỏi trắc nghiệm và đoạn tự đánh giá của Hiển từ câu trả lời.
+- Từ chối bịa biên bản họp; đưa khung trống và bản tổng hợp từ GitHub. Cả hai **không dùng** vì biên bản thật đã có ở `sprint-05-report.md` §2.4 (PR #176).
+- Phiên không có Jira MCP nên **chưa đối chiếu Jira**.
+- Soạn nháp đoạn của Chung và Dự từ PR và AI log; ghi rõ chưa được xác nhận.
+- Viết `reflective-report.md`; dịch đoạn của Hưng; chép nguyên đoạn của Duy.
+- Lỗi AI tự sửa khi rà lại: lấy số task 031 gồm cả phần mới code làm ví dụ lệch `tasks.md` (đã bỏ); gán việc phát hiện biên bản viết trước họp cho Hưng tự đối chiếu (đã sửa); nói PR #160 chờ review trong khi đã được duyệt (đã sửa).
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| `reflective-report.md` | Dùng bản nháp; **Hiển cần đọc lại, Duy duyệt** | AI viết, chưa ai duyệt |
+| Đoạn của Hiển | Dựng từ 6 câu trả lời của Hiển; **Hiển cần đọc lại** | AI viết câu chữ |
+| Đoạn của Chung, Dự | Giữ nhãn "not yet confirmed" | Hai bạn chưa xác nhận |
+| Cột "Who and when" ở mục 4 | Ghi là đề xuất của người soạn | Nhóm chưa thống nhất |
+| Khung biên bản và bản tổng hợp từ GitHub | Bỏ | Đã có biên bản thật |
+
+### Cách kiểm chứng
+
+- AI đối chiếu số PR, thời điểm review và trạng thái merge bằng `gh`; kiểm tra link tương đối, số câu mỗi đoạn và `git diff --check`.
+- Hiển chưa tự kiểm chứng tại thời điểm ghi mục này.
+- Bằng chứng hội thoại: transcript `008b5b13` trên máy Hiển, chưa xuất vào repository.
