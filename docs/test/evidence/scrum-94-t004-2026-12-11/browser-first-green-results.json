@@ -1,0 +1,387 @@
+{
+  "config": {
+    "argv": [
+      "/home/hungj2020/.nvm/versions/node/v22.23.4/bin/node",
+      "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/.bin/playwright",
+      "test",
+      "--config",
+      "playwright.recipe-dto.config.ts"
+    ],
+    "configFile": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/playwright.recipe-dto.config.ts",
+    "rootDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/test-results/recipe-dto",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "recipe-dto.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/test-results/recipe-dto",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "360px",
+        "name": "360px",
+        "testDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "recipe-dto.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/test-results/recipe-dto",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "desktop",
+        "testDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e",
+        "snapshotDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": "recipe-dto.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5195",
+          "locale": "vi-VN",
+          "timezoneId": "Asia/Ho_Chi_Minh",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "desktop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/test-results/recipe-dto",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "360px",
+        "testDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e",
+        "snapshotDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": "recipe-dto.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5195",
+          "locale": "vi-VN",
+          "timezoneId": "Asia/Ho_Chi_Minh",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 360,
+            "height": 800
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "360px"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../../docs/test/evidence/scrum-94-t004-2026-12-11/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --host 127.0.0.1 --port 5195 --strictPort",
+      "url": "http://127.0.0.1:5195",
+      "reuseExistingServer": false
+    }
+  },
+  "suites": [
+    {
+      "title": "recipe-dto.spec.ts",
+      "file": "recipe-dto.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T004 displays untitled-draft without inventing missing fields",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4786,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T12:00:57.343Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "102eb55f3bc789171699-f7dee1fe3ef2a295361f",
+          "file": "recipe-dto.spec.ts",
+          "line": 7,
+          "column": 3
+        },
+        {
+          "title": "T004 displays named-draft without inventing missing fields",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1469,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T12:01:02.260Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "102eb55f3bc789171699-2a7eb3692fec3edb35a7",
+          "file": "recipe-dto.spec.ts",
+          "line": 7,
+          "column": 3
+        },
+        {
+          "title": "T004 displays published without inventing missing fields",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1511,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T12:01:03.759Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "102eb55f3bc789171699-cbe869002b1666d658e1",
+          "file": "recipe-dto.spec.ts",
+          "line": 7,
+          "column": 3
+        },
+        {
+          "title": "T004 displays untitled-draft without inventing missing fields",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "360px",
+              "projectName": "360px",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1619,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T12:01:05.923Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "102eb55f3bc789171699-e2358f27e0da6475c30e",
+          "file": "recipe-dto.spec.ts",
+          "line": 7,
+          "column": 3
+        },
+        {
+          "title": "T004 displays named-draft without inventing missing fields",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "360px",
+              "projectName": "360px",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1782,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T12:01:07.680Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "102eb55f3bc789171699-f7ea51f735651abee34c",
+          "file": "recipe-dto.spec.ts",
+          "line": 7,
+          "column": 3
+        },
+        {
+          "title": "T004 displays published without inventing missing fields",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "360px",
+              "projectName": "360px",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1061,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T12:01:09.497Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "102eb55f3bc789171699-9abcb425090e1ecd61b4",
+          "file": "recipe-dto.spec.ts",
+          "line": 7,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-11T12:00:56.019Z",
+    "duration": 14628.405,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

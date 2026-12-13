@@ -1,0 +1,28 @@
+
+Running 1 test using 1 worker
+
+(node:139473) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop] › src/frontend/e2e-stack/ai-planner-case04.spec.ts:12:1 › TC-UC-031-01-04: past days, elapsed meal and previous week are excluded (1.9s)
+
+
+  1) [desktop] › src/frontend/e2e-stack/ai-planner-case04.spec.ts:12:1 › TC-UC-031-01-04: past days, elapsed meal and previous week are excluded
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "2026-12-09T04:00:00Z"
+    Received: "2026-12-09T04:00:00.000Z"
+
+      51 |
+      52 |   await page.goto('/meal-planner');
+    > 53 |   expect(await page.evaluate(() => new Date().toISOString())).toBe(instant);
+         |                                                               ^
+      54 |   await page.getByRole('button', { name: 'Tạo bằng AI', exact: true }).click();
+      55 |   const dialog = page.getByRole('dialog', { name: 'Tạo thực đơn bằng AI' });
+      56 |   await expect(dialog).toBeVisible();
+        at <WORKTREE>/src/frontend/e2e-stack/ai-planner-case04.spec.ts:53:63
+
+    Error Context: ../../../../../../../../..<PRIVATE_RUNTIME>/browser-results-02/ai-planner-case04-TC-UC-03-ab389--previous-week-are-excluded-desktop/error-context.md
+
+  1 failed
+    [desktop] › src/frontend/e2e-stack/ai-planner-case04.spec.ts:12:1 › TC-UC-031-01-04: past days, elapsed meal and previous week are excluded

@@ -1,0 +1,23 @@
+[
+  {
+    "class": "controller.ShoppingListControllerTest",
+    "tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "java": "21.0.12.1"
+  },
+  {
+    "class": "service.ShoppingListServiceTest",
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "java": "21.0.12.1"
+  },
+  {
+    "class": "service.ShoppingListCheckedServiceTest",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "java": "21.0.12.1"
+  }
+]

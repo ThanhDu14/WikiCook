@@ -1,0 +1,214 @@
+[
+  {
+    "path": "database-readback.json",
+    "sha256": "9753133f54d59f3c2ca96e6f55ec10f92ab9c9f0228d53d96fa721812cd89d5c"
+  },
+  {
+    "path": "focused/01-unchecked-desktop.png",
+    "sha256": "30ca9345d6a858dd1ca83680b8d7db9e4fe972e06c06564ecdb6e121618f3253"
+  },
+  {
+    "path": "focused/02-checked-reloaded-desktop.png",
+    "sha256": "a9581b26b0cb310136e2ba3cdb1062b52f99e27eb5ce18b56b084ce8213bbd2d"
+  },
+  {
+    "path": "focused/03-checked-new-session-mobile.png",
+    "sha256": "0fe810fc44b051baee9ebac6d55a36a113468e11485bb5c01b2d8f430b6b8c16"
+  },
+  {
+    "path": "focused/04-unchecked-reloaded-mobile.png",
+    "sha256": "60e67400b1bc467994c45335a4231f3f4cb504531aef939b39c955081bb49ac3"
+  },
+  {
+    "path": "focused/05-controlled-error-rollback.png",
+    "sha256": "5fcb0b76797b5bbe6fa8cf9a426fc167cc72701ca7746f036dfe62f1bf1b2052"
+  },
+  {
+    "path": "focused/06-retry-persisted.png",
+    "sha256": "801f5aa856bb321091bdbbb31b8834f31c2e2a6d346d38a113b1514455c74e16"
+  },
+  {
+    "path": "focused/07-offline-not-silently-saved.png",
+    "sha256": "b78f71071a47a061a1fd575066ab262b35b5c37dffb90ec5470ae9cce716e014"
+  },
+  {
+    "path": "focused/progress.json",
+    "sha256": "f3abfff3764b58114e1775d4f0f10cd938f9feec726dfed88c9ec2e8196da3d7"
+  },
+  {
+    "path": "focused/results.json",
+    "sha256": "7d3fc50763843106791a73b6ba0d616c2c460d7e883f9e1e2f8bbdf8dd4b6f0f"
+  },
+  {
+    "path": "journey-mobile/01-home-360.png",
+    "sha256": "fcdc65b1fc202314ae5f2a09293feee6d9e1a3570d673ec3e2bf54a747742d26"
+  },
+  {
+    "path": "journey-mobile/02-register-empty-360.png",
+    "sha256": "c97bd204b275e40b7b62d76a4574da0d80b0f74f8e356348a51b43a7ecc2e5c2"
+  },
+  {
+    "path": "journey-mobile/03-profile-360.png",
+    "sha256": "c971d7b5e77a2b563db886af7658fe9614851ed6a4b3e832385841d24569268d"
+  },
+  {
+    "path": "journey-mobile/04-admin-taxonomy-360.png",
+    "sha256": "e277ea46428d6bbc222cd893741f9dd4eda37008983cc40d9b02b8ba7c4f7dfb"
+  },
+  {
+    "path": "journey-mobile/05-wizard-general-360.png",
+    "sha256": "79996ea60269c1717c26db28a9065fadc1394e163394e48ab08777b098544230"
+  },
+  {
+    "path": "journey-mobile/06-wizard-ingredients-360.png",
+    "sha256": "852ed2da128f5018138ef395b214df26bdbc637f9ed5a31a68b4a61fd7eb92e8"
+  },
+  {
+    "path": "journey-mobile/07-wizard-equipment-360.png",
+    "sha256": "424f16563d79a1efbf32f822587b0c4c7b2f74af1c12bfa2e307341bb17e1a22"
+  },
+  {
+    "path": "journey-mobile/08-wizard-steps-360.png",
+    "sha256": "55bd4c420f96d9a6c702062576cc5b9badd6422aaa669e33c75dba6d08e00a41"
+  },
+  {
+    "path": "journey-mobile/09-wizard-review-360.png",
+    "sha256": "1ec6c8fc96e312dadf1e9b4115a658b51945e5db70165127319961ae28daef8d"
+  },
+  {
+    "path": "journey-mobile/10-offline-360.png",
+    "sha256": "33f292586939ee6e16a965d0a523f7104ab08f2f7eeb783c608cabaf0ebd07e5"
+  },
+  {
+    "path": "journey-mobile/11-submit-dialog-360.png",
+    "sha256": "9a22d16734aeccc9cf5b32a388b20ac25b8d929096d0c9f3396b0c5b39a5400c"
+  },
+  {
+    "path": "journey-mobile/12-pending-360.png",
+    "sha256": "450a96de11585a70fa4388a55d053eca15913da0a8c679123a2662dc25dc554d"
+  },
+  {
+    "path": "journey-mobile/13-admin-detail-360.png",
+    "sha256": "be053ca6d41df9f884e08f458b178a57d55493599be5c41c1eaf787ac7a9d2c2"
+  },
+  {
+    "path": "journey-mobile/14-guest-search-360.png",
+    "sha256": "581d269a344f3b26a70d7ab631ec305ecf81b627cedb3c5a2a67e80964389a71"
+  },
+  {
+    "path": "journey-mobile/15-detail-guest-360.png",
+    "sha256": "10179ca20cec242cefb5595f869f3bf9cf3ff2b0ff456cfdf9eaf5b45920f3a8"
+  },
+  {
+    "path": "journey-mobile/16-collection-dialog-360.png",
+    "sha256": "2aa0bfda1b8f072e1edc19cf073310a4144409e4b049d1f818fed3a1b77d0a77"
+  },
+  {
+    "path": "journey-mobile/17-collections-360.png",
+    "sha256": "38c125030fa1c5954d65f62f786cd0ba90c3f150e3ec2122cec3226b9cf8c5a8"
+  },
+  {
+    "path": "journey-mobile/18-unsave-dialog-360.png",
+    "sha256": "4e0249df2cb2328810d8a5fa440300f53ecafb96005ef8573fb1bc23e2a28ca6"
+  },
+  {
+    "path": "journey-mobile/19-plan-dialog-360.png",
+    "sha256": "dc511a90fb7d2279c81549ba5b4a5ab0cad46615306490ab0f6b317f426ced6f"
+  },
+  {
+    "path": "journey-mobile/20-planner-360.png",
+    "sha256": "b1babba2455e8d99e707aaa452f09b76c5b7abc2c6c18d7d5838fbe9697e40e6"
+  },
+  {
+    "path": "journey-mobile/21-import-dialog-360.png",
+    "sha256": "b79565774486d6b80f92935099ac8524dfbbde2d2811e426003d0c6897ab9fe9"
+  },
+  {
+    "path": "journey-mobile/22-shopping-360.png",
+    "sha256": "095e22a9aef384201a93e5bb9e7ea8a356da0dbee92270d112acc3280aa336de"
+  },
+  {
+    "path": "journey-mobile/22b-shopping-reload-360.png",
+    "sha256": "801f5aa856bb321091bdbbb31b8834f31c2e2a6d346d38a113b1514455c74e16"
+  },
+  {
+    "path": "journey-mobile/23-cooking-step1-360.png",
+    "sha256": "c8a399d0a0707906c9e3673532ca40e78111daee2374f00aac2f9a8b3e5290c1"
+  },
+  {
+    "path": "journey-mobile/24-cooking-timer-360.png",
+    "sha256": "8b6dbba5fe9aab46f3587d82eb0ebc09dd747e8d2c7be37c80a36e7eae1fe253"
+  },
+  {
+    "path": "journey-mobile/24b-cooking-expired-360.png",
+    "sha256": "2d28810b933b69473a8e64d55e921e966c15f4ad326a6e9a67ef8423ed754e15"
+  },
+  {
+    "path": "journey-mobile/25-review-form-360.png",
+    "sha256": "c8854910ff235b8013ea0e5b9bb89f125b73d674a6d9f94d300fa3af31cec93d"
+  },
+  {
+    "path": "journey-mobile/26-posted-review-360.png",
+    "sha256": "ce6166301314b50b4e92c23bacd45993bac52d4ee3569ac717c786235406017d"
+  },
+  {
+    "path": "journey-mobile/progress.json",
+    "sha256": "16ae32b873cd0234fc97c57c8b234878b039deb05cea23c1cf566f2627cb4053"
+  },
+  {
+    "path": "journey-mobile/results.json",
+    "sha256": "28a9c5a8ef88f506083174184eebd9f974f0ac6b9e6cc6ccbd8021f07326eb89"
+  },
+  {
+    "path": "report-validation.json",
+    "sha256": "75fa0cef946ae07aa7abd5e82eed940b8fadc4466bf8da9b2592dcf35c240e17"
+  },
+  {
+    "path": "run-identity.json",
+    "sha256": "06bdf1129b9a204ab723a8d64e2fb4e17c28a651f32333d6f5d24efe515811b5"
+  },
+  {
+    "path": "source.patch",
+    "sha256": "918df65413cc4593b1352f8154f3f64f8a5abc3b26fa28fde9f224de0bb5524d"
+  },
+  {
+    "path": "validation/backend-green-java21.log",
+    "sha256": "1ffd793764e6928e5578d5bd7ea413acaf28633fe48c218fd1a09a7d799e0eca"
+  },
+  {
+    "path": "validation/backend-green-java25.log",
+    "sha256": "d94a66e77f11f4ae2ffa11ff8337c298045177f6e811dc6db6136eac29941190"
+  },
+  {
+    "path": "validation/backend-red.log",
+    "sha256": "7d809d87dd5e8f7c5b050c7eacde48345873b7df3f3709edc43e91f46d598b04"
+  },
+  {
+    "path": "validation/backend-test-summary.json",
+    "sha256": "6ebf42b6c2a34432abab8075820ae95a6301d46c265e9815867576ca35f2e103"
+  },
+  {
+    "path": "validation/build.log",
+    "sha256": "9fbc8b1b5787a35b7b80a0a1d8151f86b23bda1a5343318c6c1384a49e373e68"
+  },
+  {
+    "path": "validation/frontend-green.log",
+    "sha256": "958e92b1bfc1c7ff0f1109b683483831f4b724248d01aa8edb13d0bc7653461a"
+  },
+  {
+    "path": "validation/frontend-red.log",
+    "sha256": "a3a57058378a094ca3c11cba7e6a1c773b3bc6a23e3f01ac5e379798d1503d3a"
+  },
+  {
+    "path": "validation/lint.log",
+    "sha256": "336e76f19a0633c370534eadc1289a54b7d1f56ef6082bc42e3fda62311beed2"
+  },
+  {
+    "path": "validation/web-focused.log",
+    "sha256": "d6c38c729f3ba29ec5bed565164e62bdd92b5c5747fc3e5c06ebc13a4f1c49bc"
+  },
+  {
+    "path": "validation/web-journey.log",
+    "sha256": "ee8fba56b505f01f05203e63627bae5db3310680b571a859c9b0177e9cb227cb"
+  }
+]

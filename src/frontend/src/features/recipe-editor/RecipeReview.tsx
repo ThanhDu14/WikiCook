@@ -1,5 +1,8 @@
-import { VideoPreview } from './WizardFields';
-import { difficultyNames, ingredientGroups, issueMessage, stepNames, videoPreview } from './model';
+import { IngredientGroups } from '@/features/recipe-detail/components/IngredientGroups';
+import { StepList } from '@/features/recipe-detail/components/StepList';
+import { VideoPlayer } from '@/features/recipe-detail/components/VideoPlayer';
+import { reviewIngredientGroups } from './lib/reviewContent';
+import { difficultyNames, issueMessage, stepNames, videoPreview } from './model';
 import type { DraftInput, EditorOptions, Issue, Option } from './model';
 
 const optionName = (options: Option[], id?: number | null) => options.find(option => option.id === id)?.name;
@@ -9,7 +12,7 @@ export function RecipeReview({ draft, options, cover, issues = [], jump }: {
   draft: DraftInput; options: EditorOptions; cover?: string | null; issues?: Issue[]; jump?: (issue: Issue) => void;
 }) {
   const { general } = draft;
-  const groups = ingredientGroups(draft.ingredients);
+  const groups = reviewIngredientGroups(draft, options);
   const video = draft.video?.url && videoPreview(draft.video.url.trim());
   const details = [
     ['Ẩm thực', optionName(options.cuisines, general.cuisineId)],
@@ -32,31 +35,20 @@ export function RecipeReview({ draft, options, cover, issues = [], jump }: {
     </dl>
     <div className="re-grid">
       <div>
-        <h4>Nguyên liệu</h4>
-        {groups.map(group => <div key={group.key}>
-          {group.name && <h5>{group.name}</h5>}
-          <ul className="re-review-list">
-            {group.rows.map(ingredient => <li key={ingredient.clientKey}>
-              {[ingredient.quantityText, options.units.find(unit => unit.id === ingredient.unitId)?.name, ingredient.ingredientName ?? ingredient.proposedName].filter(Boolean).join(' ')}
-              {ingredient.optional && ' (tùy chọn)'}
-              {ingredient.note && <small className="wk-muted"> · {ingredient.note}</small>}
-            </li>)}
-          </ul>
-        </div>)}
+        <h3 className="wk-h3">Nguyên liệu</h3>
+        <IngredientGroups groups={groups} headingLevel={4} />
       </div>
       <div>
-        <h4>Các bước</h4>
-        <ol className="re-review-list">
-          {draft.steps.map(step => <li key={step.clientKey}>
-            {step.content}
-            {step.timerSeconds != null && <small className="wk-muted"> · Hẹn giờ {step.timerSeconds} giây</small>}
-          </li>)}
-        </ol>
+        <h3 className="wk-h3">Các bước</h3>
+        <StepList steps={draft.steps.map((step, index) => ({
+          position: index + 1, title: null, content: step.content ?? null,
+          timerSeconds: step.timerSeconds ?? null, imageUrls: [],
+        }))} />
       </div>
     </div>
     {video && <section className="re-stack" aria-label="Video công thức">
-      <h4>Video</h4>
-      <VideoPreview key={video} src={video} />
+      <h3 className="wk-h3">Video</h3>
+      <VideoPlayer src={video} title="Xem trước video công thức" activateLabel="Xem trước video" />
     </section>}
     {jump && issues.length > 0 && <section className="wk-banner wk-banner--info" aria-label="Thông tin cần kiểm tra">
       <h4>Kiểm tra trước khi gửi</h4>

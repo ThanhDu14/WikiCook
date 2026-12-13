@@ -1,0 +1,66 @@
+{
+  "base": "2497a01d0739e9940b9733c7273e7e913a637184",
+  "branch": "fix/SCRUM-94-demo-ui-audit",
+  "sourceStatus": "uncommitted frontend patch over baseline; backend unchanged",
+  "patchSha256": "6b3d76455dadd2dfccfeb138539f74b1e98daf2929a519a08fa8b35d52bd2067",
+  "files": {
+    "src/frontend/src/app/AppLayout.tsx": "4e3b66aead06ad02e38d2e1518d82c08ae036bed52de0956f0dc846991cc0006",
+    "src/frontend/src/features/admin/components/AdminLayout.tsx": "043bfdc379e652ad868ca26eb32cc289fd9fb7760d5b798621349f728a2e8e8b",
+    "src/frontend/src/features/admin/pages/ModerationDetailPage.tsx": "22c35470e07545443e99f3e0cb7806289986f4b7cb5770e2cf062a6c7ff4f43f",
+    "src/frontend/src/styles/wikicook-web.css": "f9ad532bb0d4bd92dfaaf1fb77af19298cef31f1808889261530ad110209f173",
+    "src/frontend/src/features/admin/pages/AdminTaxonomyPage.tsx": "72dbfd2cb03cd0691a78027387a72db749d4ca870b62be519d2f286beaefcb28"
+  },
+  "project": "wikicook-ui-audit-5aa561",
+  "ports": {
+    "web": 13914,
+    "api": 18914,
+    "mailpit": 18924
+  },
+  "ai": "mock",
+  "operator": "Codex via Playwright Chromium; synthetic accounts and isolated volumes",
+  "images": {
+    "web": "sha256:57aab392e505d4252e91e14ef0c58f02273cd6bdaa5d026bba01ec7344797566",
+    "app": "sha256:42290a6811dd3a5153fff98ac40d2aa2ff905ccf9c0b64faf3e7c17e8794569d",
+    "db": "sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a",
+    "mailpit": "sha256:aef2aacc11f075ec0fb6874275ee4a421e688e11a96ebb296134d1735c7761ce"
+  },
+  "baselineWebImage": "sha256:d157b9c960c5d7aa2e078470b253d8c7fa17af9b88bd14a20c6b664626328674",
+  "geometryReadback": [
+    {
+      "phase": "after-desktop",
+      "viewportScreenshots": 84,
+      "dialogRectanglesWithinPngViewport": true,
+      "failures": [],
+      "pageErrors": []
+    },
+    {
+      "phase": "after-mobile",
+      "viewportScreenshots": 28,
+      "dialogRectanglesWithinPngViewport": true,
+      "failures": [],
+      "pageErrors": []
+    },
+    {
+      "phase": "after-table-mobile",
+      "viewportScreenshots": 28,
+      "dialogRectanglesWithinPngViewport": true,
+      "failures": [],
+      "pageErrors": []
+    }
+  ],
+  "historyImports": {
+    "source": "local scrum-114 draft snapshot; source worktree not edited",
+    "files": {
+      "docs/ai_log/ai_log_hung.md": "9c4f580eaee3f47d7424909bbd991a1a0a0494f8b30ff64d8ea804077b18f9bf",
+      "docs/management/reports/sprint-05/sprint-05-report.md": "8c2ca24f2ffcd3a71720e61c77f07590a54d93917206080b1ff9631fb841c912"
+    }
+  },
+  "fullJourneyWebImageBeforeTableFix": "sha256:785e34959e2f987ed6ee833167e214f838dac690f3156bcb142ea4557ed872be",
+  "fullJourneyPatchSha256BeforeTableFix": "efe4bfb2d6fcd0ac06cee606ffdad46ee36148dfe5fff7a1c7ada3c551cef9e5",
+  "servedVsFinalLocalProductionBuild": {
+    "comparedFiles": 22,
+    "differences": [],
+    "explanation": "A justified ESLint comment was added after the container build; byte comparison verifies its served frontend matches the final source production output."
+  },
+  "fullJourneyBuildNote": "after-desktop and after-mobile ran ui-fix-01; after-table-mobile and layout-probe-table-fix ran ui-fix-02. Current hashes identify final correction, not an assertion all earlier screenshots used it."
+}

@@ -1,0 +1,18 @@
+{
+  "viewport": 360,
+  "documentWidth": 360,
+  "elements": [
+    {
+      "selector": "wx-hero",
+      "role": null,
+      "left": 16,
+      "right": 344,
+      "clientWidth": 328,
+      "scrollWidth": 328
+    }
+  ],
+  "configuredViewport": {
+    "width": 360,
+    "height": 800
+  }
+}

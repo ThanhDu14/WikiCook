@@ -1,0 +1,48 @@
+{
+  "provenance": "Codex read-only GET during report preparation, after the user reported the manual run. It is a later state observation, not a replay of the UI test. Exact request timestamp was not recorded.",
+  "baseURL": "http://127.0.0.1:13094",
+  "requests": [
+    {
+      "path": "/api/v1/recipes/1",
+      "httpStatus": 200,
+      "observed": {
+        "id": 1,
+        "status": "PUBLISHED",
+        "title": "Canh rau kiểm chứng SU2",
+        "description": "Công thức dùng để kiểm chứng lưu nháp, gửi duyệt và xuất bản, thử offline",
+        "servings": 2,
+        "totalTimeMinutes": 20,
+        "reviewCount": 0,
+        "ratingAvg": null,
+        "author": {
+          "id": 2,
+          "displayName": "Tác giả Demo SU2"
+        },
+        "stepTimers": [
+          null,
+          10
+        ]
+      }
+    },
+    {
+      "path": "/api/v1/recipes/1/reviews?page=0&size=10",
+      "httpStatus": 200,
+      "observed": {
+        "totalElements": 0,
+        "items": [],
+        "ratingSummary": {
+          "averageRating": 0.0,
+          "totalReviews": 0,
+          "ratingDistribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          }
+        }
+      }
+    }
+  ],
+  "reviewDiscrepancy": "User reports a 4-star review persisted after F5; this readback returns no public review. Reconcile URL/reviewer/comment before accepting the review sub-check. Do not infer an application defect or dismiss the user report."
+}

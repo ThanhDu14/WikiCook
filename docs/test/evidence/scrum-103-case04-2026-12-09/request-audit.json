@@ -1,0 +1,10 @@
+[
+  {
+    "request_id": "4f20f360-6132-4434-b0aa-816574fd3caf",
+    "feature": "MEAL_PLANNER",
+    "outcome": "AUTO_DRAFT",
+    "called_llm": true,
+    "counted": false,
+    "created_at": "2026-12-09T11:00:00+07:00"
+  }
+]

@@ -1,0 +1,110 @@
+{
+  "workDate": "2026-12-11",
+  "baselineMain": "2497a01d0739e9940b9733c7273e7e913a637184",
+  "branch": "feature/SCRUM-94-review-preview-t027",
+  "sourceSetSha256": "eb35e28382f1e29caa15faf9c1306178cdbf3ddad5dcb648d336e24309c11c0b",
+  "performedBy": "Codex at Hung request; no independent student rerun confirmed",
+  "checks": {
+    "vitest": {
+      "exitCode": 0,
+      "files": 13,
+      "total": 161,
+      "passed": 161,
+      "failed": 0,
+      "pending": 0,
+      "newStepReviewCases": 15,
+      "mode": "happy-dom/MSW; maxWorkers=1"
+    },
+    "browser": {
+      "exitCode": 0,
+      "passed": 2,
+      "failed": 0,
+      "duration": "1.4m",
+      "mode": "Chromium desktop and 360px emulation; per-test fake HTTP"
+    },
+    "fullLint": {
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 4,
+      "warningsInUnchangedFiles": true
+    },
+    "finalChangedFeatureLint": {
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    "productionBuild": {
+      "exitCode": 0,
+      "viteBuildSeconds": 12.71,
+      "warnings": [
+        "Existing minified chunk larger than 500kB"
+      ]
+    },
+    "documentation": {
+      "canonicalMirrorsIdentical": true,
+      "mainAiEntriesPreserved": 87,
+      "uniqueAiEntriesAndBothIndexes": 90,
+      "historicalCDPreserved": true,
+      "whitespaceCommand": "git -c core.whitespace=-blank-at-eof diff --cached --check",
+      "rawLogBytesPreserved": true
+    }
+  },
+  "attempts": [
+    {
+      "stage": "initial tests before refactor",
+      "passed": 3,
+      "failed": 5
+    },
+    {
+      "stage": "intermediate stale timer assertion",
+      "passed": 153,
+      "failed": 1
+    },
+    {
+      "stage": "concurrent tools, async draft-opening query failures; cause unproven",
+      "passed": 159,
+      "failed": 2
+    },
+    {
+      "stage": "first single-worker run",
+      "passed": 161,
+      "failed": 0,
+      "toolExitCode": 143
+    },
+    {
+      "stage": "final JSON single-worker run",
+      "passed": 161,
+      "failed": 0,
+      "shellExitCode": 0
+    }
+  ],
+  "limits": [
+    "Not full frontend/backend suites",
+    "No real backend/RC/physical device or external video playback acceptance",
+    "No independent Hung execution or Duy approval",
+    "No commit/push/PR/Jira changes"
+  ],
+  "artifactsSha256": {
+    "browser.log": "e31fbd19b20e67bcf52c0a75a4f3ba8333a74ba53a723086350bf3b03e687a25",
+    "build.log": "56816fa3afab50084b7f80e7d8db429dd3c3281af02f6433097ea5f5bf9c0eb6",
+    "initial-red.log": "85780ba6ac05e4d36a52cae0f5136d8b5ea78de99fe146c557e76bfb4b21b7b6",
+    "intermediate-timer-assertion.log": "dcb3a4c60f012dc7c646b2817151f82309732a816839ee202d2fa98a011a3f90",
+    "lint-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lint.log": "df2e300ff82d8c86749c2ba76eabdd72dcb191a9f447ae587362aefa106c1dff",
+    "parallel-attempt.log": "1dcf9a781994788f832b4d5e9ea244f3e8e3512a3adf586b033ef133446d4d40",
+    "review-desktop.png": "d21c4abed36a886f81193203b0a67acdba421336ab1dc4c1d3362eccc310c1e8",
+    "review-phone-360.png": "607d7eac36b90b31a3ebef33e7233770f31f3e6f4e0a81fa85c04e182b4b6cb6",
+    "serial-attempt.log": "6225a71c8d17b1989bf132941429dff2640f19d7194a3ad585fe11928351825e",
+    "source-identity.json": "48728b3f856a6d4abe923411b7de2c9690d45d381c9a47a2941356cc26b9deba",
+    "vitest.json": "f90596f3f253f5b1871ed538fdbdb96fc0145846d50118ceec5dc2fbde053314",
+    "vitest.log": "0ed96d09df8ead53bcab7406b153a7bcb39effe8c4c437a7fd7fd1b44021a682"
+  },
+  "reportSha256": "699aa057377fd360554857033e9e74b321261b62af98ccbaf45c00109b01010c",
+  "publicationRequest": {
+    "date": "2026-12-11",
+    "branch": "feature/SCRUM-94-review-preview-t027",
+    "base": "main",
+    "reviewer": "DucDuyNguyen15-IT",
+    "note": "Subsequent publication request; earlier limits describe the verification stage. No new runtime execution."
+  }
+}

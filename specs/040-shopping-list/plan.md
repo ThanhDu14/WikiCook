@@ -254,3 +254,7 @@ These scenarios are registered in `docs/test/test-cases.md` for manual acceptanc
 - **Expected Results**:
    - Headers, navigation, floating buttons, and footers are completely hidden.
    - Content is arranged in two clear black-on-white columns, with `[ ]` checkboxes ready for printing.
+
+## Purchased-state reload repair — 11/12/2026
+
+Scope authorized after the browser audit: connect explicit check/uncheck to the existing PATCH item contract, persist the existing `is_checked` database column, restrict writes to the caller's active/non-cleared items, and replace the memory-only UI with optimistic state plus per-item pending/rollback feedback. Regression tests are written before implementation; real-browser check/uncheck, reload/new-session readback and failed-save recovery must be rerun on the isolated stack. This increment does not implement the US4 offline mutation queue or close all US3/US4 tasks. Preserve all earlier Fail evidence and append new results.

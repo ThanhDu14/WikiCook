@@ -1,7 +1,7 @@
-# SCRUM-103 Execution Preparation — Awaiting Builder Review
+# SCRUM-103 Execution Preparation — historical 05/12 baseline
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Lê Quốc Hưng (LqHung06)*
 
-Date: 05/12/2026. Cases are in [section 4](test-cases.md#4-pa5-manual-cases-uc-031-01--generate-ai-weekly-meal-plan-scrum-103) on PR #127, still awaiting Dự. This preparation does not execute the 14 cases, mark them Pass, or claim RC acceptance.
+Historical preparation snapshot; superseded for current readiness by the dated follow-up below. Date: 05/12/2026. Cases are in [section 4](test-cases.md#4-pa5-manual-cases-uc-031-01--generate-ai-weekly-meal-plan-scrum-103) on PR #127, still awaiting Dự. This preparation does not execute the 14 cases, mark them Pass, or claim RC acceptance.
 
 ## Environment and Controlled Data
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -50,3 +50,20 @@ SQL/schema sanity checks are preparation evidence only. All manual-case executio
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Lê Quốc Hưng (LqHung06)*
 
 Validated both fixture variants against PostgreSQL on the isolated main bfd930f migration schema used for the main-only 060 smoke. The base manifest creates 13 recipes and reports three eligible synthetic breakfasts; the small variant reports two. Both checks rolled back, leaving zero PA5-S103 recipe rows. Missing acknowledgement, acknowledgement=NO, and missing fixture_user_id each exit nonzero (psql exit 3). This validates fixture/schema preparation only; no generation endpoint or manual acceptance case was executed. An initial guard used psql's quit argument, which did not reliably produce failure on this client; it was replaced by an explicit SQL exception under ON_ERROR_STOP and the negative checks were rerun successfully.
+
+
+## Execution follow-up — 07/12/2026
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Nguyễn Thành Dự (ThanhDu14), execution evidence pending | Edited by: Lê Quốc Hưng (LqHung06)*
+
+The 05/12 statements above retain their original dates and are not the current blockers. Dự approved the cases in PR #127 on 06/12; it merged on 07/12. Main `209e376` now includes #123 moderation and #145. A separate Compose stack with freshly built matching backend, synthetic Member/Admin and the reviewed catalogue was used for [early execution](scrum-103-execution-2026-12-07.md): **11 Pass, 3 Blocked**. The publication case used real submit/approve endpoints and observed the resulting embedding/candidate path; it is no longer blocked by #123.
+
+The HTTP transport points exclusively to a controlled local provider stub with dummy credentials. Error, 60-second timeout, malformed/mixed output and daily/hourly quota paths were exercised without changing production thresholds. Embeddings in this isolated stub run are deliberately synthetic; the original requirement to prepare representative provider embeddings still applies to live cases.
+
+- [x] Case suite approved by builder before execution.
+- [x] Record source/image, separate base/small fixture manifests, browser and actual results in §4.4.
+- [x] Preserve invalid harness attempts and their reasons separately from application failures.
+- [ ] Run live 02/14: Hưng will provide authorized configuration/quota later; keys must remain outside chat/evidence.
+- [ ] Satisfy case 04's after-Monday and elapsed/future-cutoff precondition.
+- [ ] Dự reviews execution evidence; execute/retest on the accepted RC; Jira Bugs for every valid application Fail.
+
+See the execution ledger for the observed cleanup outcome. No live AI accuracy, full NFR-002/003 compliance or final RC acceptance is claimed.

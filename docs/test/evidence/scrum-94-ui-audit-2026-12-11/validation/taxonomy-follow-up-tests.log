@@ -1,0 +1,11 @@
+
+ RUN  v3.2.7 /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-ui-audit/src/frontend
+
+ ✓ src/features/admin/__tests__/AdminTaxonomyAndFeatured.test.tsx (2 tests) 694ms
+   ✓ AdminTaxonomyPage (AD08) & AdminFeaturedPage (AD09) > curates featured recipes (AD09): searches candidates, pins, reorders atomically, and unpins  439ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  22:59:32
+   Duration  3.53s (transform 1.42s, setup 200ms, collect 1.97s, tests 694ms, environment 206ms, prepare 128ms)
+
