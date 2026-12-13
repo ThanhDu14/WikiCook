@@ -24,6 +24,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Primary;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.transaction.support.TransactionTemplate;
 
 /**
  * T062: an administrator's recalculation is the only way to ask the AI again (FR-006, FR-024). The figures on show
@@ -67,6 +68,9 @@ class AdminRecalculateFlowIT extends AbstractPostgresIT {
 
     @Autowired
     NutritionAdminService admin;
+
+    @Autowired
+    TransactionTemplate transaction;
 
     private NutritionSeed seed;
     private long actor;
@@ -147,6 +151,43 @@ class AdminRecalculateFlowIT extends AbstractPostgresIT {
         RecipeNutrition row = rows.findById(a).orElseThrow();
         assertThat(row.kcal()).isEqualTo(600);
         assertThat(row.hidden()).isTrue();
+    }
+
+    @Test
+    void theWorkIsQueuedOnlyAfterTheRecalculationCommitted() { // review of PR #143: fast worker vs commit
+        long a = seed.recipeA(); // no estimate yet: recalculate inserts the CALCULATING row
+        llm.thenReply(NEWER);
+        int callsBefore = llm.requests().size();
+
+        transaction.executeWithoutResult(status -> {
+            admin.recalculate(a, actor);
+            // Uncommitted: a worker must not be able to see the task, or it would update a row it cannot see yet.
+            assertThat(queue.isQueued(a)).isFalse();
+            assertThat(llm.requests()).hasSize(callsBefore);
+        });
+
+        await().atMost(WAIT).until(() -> rows.findById(a).map(RecipeNutrition::status)
+                .filter(NutritionStatus.AVAILABLE::equals).isPresent());
+        awaitDone(a);
+        assertThat(rows.findById(a).orElseThrow().kcal()).isEqualTo(600);
+        assertThat(attempts(a)).singleElement()
+                .satisfies(attempt -> assertThat(attempt.get("outcome")).isEqualTo("SUCCESS"));
+    }
+
+    @Test
+    void aRolledBackRecalculationQueuesNothing() {
+        long a = seed.recipeA();
+        int callsBefore = llm.requests().size();
+
+        transaction.executeWithoutResult(status -> {
+            admin.recalculate(a, actor);
+            status.setRollbackOnly();
+        });
+
+        assertThat(queue.isQueued(a)).isFalse();
+        assertThat(queue.contains(a, inputs.build(a).orElseThrow().fingerprint())).isFalse();
+        assertThat(rows.findById(a)).isEmpty();
+        assertThat(llm.requests()).hasSize(callsBefore);
     }
 
     @Test

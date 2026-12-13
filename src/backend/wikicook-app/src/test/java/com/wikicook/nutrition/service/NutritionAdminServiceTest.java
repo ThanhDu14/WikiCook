@@ -10,6 +10,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.wikicook.ai.quota.AiTrigger;
+import com.wikicook.nutrition.domain.FailureReason;
 import com.wikicook.nutrition.domain.RecipeNutrition;
 import com.wikicook.nutrition.repository.AdminEstimateQuery;
 import com.wikicook.nutrition.repository.RecipeNutritionRepository;
@@ -21,6 +22,9 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.Optional;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -36,11 +40,12 @@ class NutritionAdminServiceTest {
     private final RecipeNutritionRepository rows = mock(RecipeNutritionRepository.class);
     private final NutritionAudit audit = mock(NutritionAudit.class);
     private final NutritionQueue queue = new NutritionQueue(10);
+    private final PlatformTransactionManager transactions = mock(PlatformTransactionManager.class);
     private NutritionAdminService service;
 
     @BeforeEach
     void setUp() {
-        service = new NutritionAdminService(query, inputs, rows, queue, audit,
+        service = new NutritionAdminService(query, inputs, rows, queue, audit, transactions,
                 Clock.fixed(Instant.parse("2026-12-06T03:00:00Z"), ZoneOffset.UTC));
         EstimationInput input = mock(EstimationInput.class);
         when(input.fingerprint()).thenReturn(FP);
@@ -68,6 +73,34 @@ class NutritionAdminServiceTest {
         });
         verify(rows, never()).upsertCalculating(anyLong(), anyString()); // US7-2: the old figures stay
         verify(audit).recalcRequested(ADMIN, RECIPE);
+    }
+
+    @Test
+    void insideATransactionTheTaskIsQueuedOnlyAfterCommit() { // review of PR #143
+        when(rows.findById(RECIPE)).thenReturn(Optional.empty());
+        TransactionSynchronizationManager.initSynchronization();
+        try {
+            service.recalculate(RECIPE, ADMIN);
+            assertThat(queue.pending()).isEmpty();
+
+            TransactionSynchronizationManager.getSynchronizations().forEach(TransactionSynchronization::afterCommit);
+            assertThat(queue.pending()).singleElement()
+                    .satisfies(task -> assertThat(task.recipeId()).isEqualTo(RECIPE));
+        } finally {
+            TransactionSynchronizationManager.clearSynchronization();
+        }
+    }
+
+    @Test
+    void aFullQueueFailsTheEstimateWithQueueFull() {
+        NutritionQueue full = new NutritionQueue(0);
+        service = new NutritionAdminService(query, inputs, rows, full, audit, transactions,
+                Clock.fixed(Instant.parse("2026-12-06T03:00:00Z"), ZoneOffset.UTC));
+        when(rows.findById(RECIPE)).thenReturn(Optional.empty());
+
+        service.recalculate(RECIPE, ADMIN);
+
+        verify(rows).markFailedUnlessAvailable(RECIPE, FP, FailureReason.QUEUE_FULL);
     }
 
     @Test
