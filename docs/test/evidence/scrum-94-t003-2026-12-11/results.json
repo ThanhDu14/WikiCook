@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-11",
+  "baselineMain": "2497a01d0739e9940b9733c7273e7e913a637184",
+  "branch": "test/SCRUM-94-recipe-detail-mock-t003",
+  "sourceSetSha256": "747f504cdfc85c43ec2a7e4b4af6974d0dffc15331c4126153a75168823e7a37",
+  "state": "uncommitted branch verification; no independent Hung rerun or Duy acceptance confirmed",
+  "checks": {
+    "vitest": {
+      "exitCode": 0,
+      "files": 12,
+      "passed": 163,
+      "failed": 0,
+      "newDirectAndMswCases": 23,
+      "mode": "happy-dom/MSW; maxWorkers=1"
+    },
+    "viteMockBrowser": {
+      "exitCode": 0,
+      "passed": 2,
+      "failed": 0,
+      "durationMs": 23772.109,
+      "mode": "actual dedicated Vite --mode mock + Chromium/APIRequestContext; 060/auth not intercepted"
+    },
+    "wizardBrowserRegression": {
+      "exitCode": 0,
+      "passed": 2,
+      "failed": 0,
+      "seconds": 32.7,
+      "mode": "per-test fake HTTP; desktop keyboard and 360px emulation"
+    },
+    "lint": {
+      "exitCode": 0,
+      "errors": 0,
+      "existingWarningsInUnchangedFiles": 4
+    },
+    "productionBuild": {
+      "exitCode": 0,
+      "viteSeconds": 9.09,
+      "warnings": [
+        "Existing minified chunk larger than 500 kB"
+      ]
+    },
+    "contractExample": {
+      "entireActualViteResponseEqualsCanonicalExample": true,
+      "registeredPaths": 10,
+      "registeredOperations": 11
+    },
+    "documentation": {
+      "mainAiEntriesPreserved": 87,
+      "totalAiEntriesAndBothIndexes": 91,
+      "historicalCDPreserved": true,
+      "canonicalMirrorsIdentical": true,
+      "sevenSourceHashesVerified": true,
+      "rawOutputBytesRetained": true,
+      "whitespaceCommand": "git diff --cached --check -- . ':(exclude)docs/test/evidence/scrum-94-t003-2026-12-11/*.log'"
+    }
+  },
+  "attempts": [
+    {
+      "stage": "initial direct/MSW test-first",
+      "passed": 1,
+      "failed": 18
+    },
+    {
+      "stage": "first mock implementation",
+      "passed": 19,
+      "failed": 0
+    },
+    {
+      "stage": "first affected regression before four added edge cases",
+      "passed": 159,
+      "failed": 0
+    },
+    {
+      "stage": "initial Vite smoke",
+      "passed": 1,
+      "failed": 1,
+      "cause": "Submit fixture omitted required general.methodIds; 422 INCOMPLETE preserved. Health requests failed against deliberately closed proxy; now separately stubbed."
+    },
+    {
+      "stage": "final affected Vitest",
+      "passed": 163,
+      "failed": 0
+    },
+    {
+      "stage": "final Vite smoke",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "stage": "existing wizard regression",
+      "passed": 2,
+      "failed": 0
+    }
+  ],
+  "limits": [
+    "Mock owner/session semantics do not validate JWT/backend security",
+    "Not full frontend/backend suites or final RC",
+    "No real provider or physical-device acceptance",
+    "External sample images blocked; 070 and health badge are separate fixtures",
+    "No commit/push/PR/Jira change"
+  ],
+  "artifactsSha256": {
+    "access-checks.json": "2eedd90adb98f68bc2e7ca638cac1f995136948d72f53521def1ffbccea3988c",
+    "browser-results.json": "ea5a35287b30c3b36af10b3796e89bebaf22112f63fc1474a5b597e8747e574b",
+    "browser.log": "16a33f32d214ea569c7ff4d3f675b041881c94bd899c106674df31e3fcd9e074",
+    "build.log": "fda5f1bcff016e8b27e5e6af42fe4b117fea003fb597b6ea7a75dbfb902c01cc",
+    "first-green.json": "02e081b461746e5dfedd8d6bfcf9669ae1da4b95bbe55dc9454c1897e50e7075",
+    "initial-browser-results.json": "dad1d0db1b55f06d93278538c1c8f0b64f8acd34af4723184c9dfe9086cb27b2",
+    "initial-browser.log": "438b47d80ef73371fd0a1987472d71f7e391f6a1dc03bc1afd9141dd21c00b3a",
+    "initial-red.json": "a9632f55bac4873331af5b79ee7035255337e867e6aa60eff86faccfc33781d4",
+    "initial-red.log": "b30fdbe801248d377da83e59b29e21c0cb2ce30447bd95f6192a5eb39e49557d",
+    "initial-submit-problem.json": "a0b582154da4ecaf75acb345b76e4d66a24385148276c6026453898d38bb37c4",
+    "intermediate-vitest.json": "a0596ce34b5356ea615139492010e474a6a9b0a29f6d39fe2d41011d53515925",
+    "lint.log": "c1797b7ff0e533b877bb43acd1ead9d67bc8c9b767088f6dd3d5023ab6f5803a",
+    "public-detail-desktop.png": "9ffb48cd60ea712735fa3fb3f82f50c832ff1b88fb01bb876f2a58bdb347b79f",
+    "public-detail.json": "d26914e85135217602ef65f7f25888e6277e857113b904f9aad8fb9f015d4cb0",
+    "source-identity.json": "205574e012c656b27351da813ae7b0e096d143f274e5e2530b2f0397252ffda5",
+    "vitest.json": "cf2b6048505ca360b4b7982a208ec18f633dac34021524624db257d6dd1e850a",
+    "vitest.log": "92b16672782d8ed362e2b263fbd437e97d7fa799639b7a2f2141c2759c3bfcc8",
+    "wizard-regression.log": "32036bebbd9729467de3f8a4d93c6dee22b68f950e092186169a697116daf18a"
+  },
+  "reportSha256": "6a36a2f55fc806fc4e2e70b5c37fb4b02256c3653dffedc6000065688d96e442",
+  "publicationRequest": {
+    "date": "2026-12-11",
+    "branch": "test/SCRUM-94-recipe-detail-mock-t003",
+    "base": "main",
+    "reviewer": "DucDuyNguyen15-IT",
+    "note": "Subsequent publication request; verification-stage boundaries preserved; no new runtime execution."
+  }
+}

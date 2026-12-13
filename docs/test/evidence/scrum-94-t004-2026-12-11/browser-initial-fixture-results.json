@@ -1,0 +1,567 @@
+{
+  "config": {
+    "argv": [
+      "/home/hungj2020/.nvm/versions/node/v22.23.4/bin/node",
+      "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/node_modules/.bin/playwright",
+      "test",
+      "--config",
+      "playwright.recipe-dto.config.ts"
+    ],
+    "configFile": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/playwright.recipe-dto.config.ts",
+    "rootDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/test-results/recipe-dto",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "recipe-dto.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/test-results/recipe-dto",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "360px",
+        "name": "360px",
+        "testDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "recipe-dto.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/test-results/recipe-dto",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "desktop",
+        "testDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e",
+        "snapshotDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": "recipe-dto.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5195",
+          "locale": "vi-VN",
+          "timezoneId": "Asia/Ho_Chi_Minh",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "desktop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/test-results/recipe-dto",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "360px",
+        "testDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e",
+        "snapshotDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": "recipe-dto.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5195",
+          "locale": "vi-VN",
+          "timezoneId": "Asia/Ho_Chi_Minh",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 360,
+            "height": 800
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "360px"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../../docs/test/evidence/scrum-94-t004-2026-12-11/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --host 127.0.0.1 --port 5195 --strictPort",
+      "url": "http://127.0.0.1:5195",
+      "reuseExistingServer": false
+    }
+  },
+  "suites": [
+    {
+      "title": "recipe-dto.spec.ts",
+      "file": "recipe-dto.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T004 displays untitled-draft without inventing missing fields",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9562,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Chưa chọn độ khó', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Chưa chọn độ khó', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Chưa chọn độ khó', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Chưa chọn độ khó', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Chưa chọn độ khó', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Chưa chọn độ khó', { exact: true })\u001b[22m\n\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts:42:73",
+                    "location": {
+                      "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts",
+                      "column": 73,
+                      "line": 42
+                    },
+                    "snippet": "  40 |       await expect(page.getByText('Chưa chọn độ khó')).toHaveCount(0);\n  41 |     } else {\n> 42 |       await expect(page.getByText('Chưa chọn độ khó', { exact: true })).toBeVisible();\n     |                                                                         ^\n  43 |       await expect(page.getByText('Dễ', { exact: true })).toHaveCount(0);\n  44 |       await expect(page.getByRole('link', { name: 'Bắt đầu nấu' })).toHaveCount(0);\n  45 |       expect(detail.difficulty).toBeNull();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts",
+                        "column": 73,
+                        "line": 42
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Chưa chọn độ khó', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Chưa chọn độ khó', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Chưa chọn độ khó', { exact: true })\u001b[22m\n\n\n  40 |       await expect(page.getByText('Chưa chọn độ khó')).toHaveCount(0);\n  41 |     } else {\n> 42 |       await expect(page.getByText('Chưa chọn độ khó', { exact: true })).toBeVisible();\n     |                                                                         ^\n  43 |       await expect(page.getByText('Dễ', { exact: true })).toHaveCount(0);\n  44 |       await expect(page.getByRole('link', { name: 'Bắt đầu nấu' })).toHaveCount(0);\n  45 |       expect(detail.difficulty).toBeNull();\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts:42:73"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T11:59:44.220Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/test-results/recipe-dto/recipe-dto-T004-displays-u-c2a0a-ut-inventing-missing-fields-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts",
+                    "column": 73,
+                    "line": 42
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "102eb55f3bc789171699-f7dee1fe3ef2a295361f",
+          "file": "recipe-dto.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "T004 displays named-draft without inventing missing fields",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6003,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('img', { name: 'Ảnh Canh rau củ' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('img', { name: 'Ảnh Canh rau củ' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('img', { name: 'Ảnh Canh rau củ' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('img', { name: 'Ảnh Canh rau củ' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('img', { name: 'Ảnh Canh rau củ' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('img', { name: 'Ảnh Canh rau củ' })\u001b[22m\n\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts:34:67",
+                    "location": {
+                      "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts",
+                      "column": 67,
+                      "line": 34
+                    },
+                    "snippet": "  32 |     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();\n  33 |     await expect(page.getByRole('navigation', { name: 'Vị trí' }).getByText(title, { exact: true })).toBeVisible();\n> 34 |     await expect(page.getByRole('img', { name: `Ảnh ${title}` })).toBeVisible();\n     |                                                                   ^\n  35 |     if (variant === 'published') {\n  36 |       await expect(page.getByText('Vừa', { exact: true })).toBeVisible();\n  37 |       await expect(page.getByText('25 phút', { exact: true })).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts",
+                        "column": 67,
+                        "line": 34
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('img', { name: 'Ảnh Canh rau củ' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('img', { name: 'Ảnh Canh rau củ' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('img', { name: 'Ảnh Canh rau củ' })\u001b[22m\n\n\n  32 |     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();\n  33 |     await expect(page.getByRole('navigation', { name: 'Vị trí' }).getByText(title, { exact: true })).toBeVisible();\n> 34 |     await expect(page.getByRole('img', { name: `Ảnh ${title}` })).toBeVisible();\n     |                                                                   ^\n  35 |     if (variant === 'published') {\n  36 |       await expect(page.getByText('Vừa', { exact: true })).toBeVisible();\n  37 |       await expect(page.getByText('25 phút', { exact: true })).toBeVisible();\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts:34:67"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T11:59:54.472Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/test-results/recipe-dto/recipe-dto-T004-displays-n-70242-ut-inventing-missing-fields-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts",
+                    "column": 67,
+                    "line": 34
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "102eb55f3bc789171699-2a7eb3692fec3edb35a7",
+          "file": "recipe-dto.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "T004 displays published without inventing missing fields",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6082,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('navigation', { name: 'Vị trí' }).getByText('Canh rau củ', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('navigation', { name: 'Vị trí' }).getByText('Canh rau củ', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('navigation', { name: 'Vị trí' }).getByText('Canh rau củ', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('navigation', { name: 'Vị trí' }).getByText('Canh rau củ', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('navigation', { name: 'Vị trí' }).getByText('Canh rau củ', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('navigation', { name: 'Vị trí' }).getByText('Canh rau củ', { exact: true })\u001b[22m\n\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts:33:102",
+                    "location": {
+                      "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts",
+                      "column": 102,
+                      "line": 33
+                    },
+                    "snippet": "  31 |     const title = detail.title ?? 'Công thức chưa đặt tên';\n  32 |     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();\n> 33 |     await expect(page.getByRole('navigation', { name: 'Vị trí' }).getByText(title, { exact: true })).toBeVisible();\n     |                                                                                                      ^\n  34 |     await expect(page.getByRole('img', { name: `Ảnh ${title}` })).toBeVisible();\n  35 |     if (variant === 'published') {\n  36 |       await expect(page.getByText('Vừa', { exact: true })).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts",
+                        "column": 102,
+                        "line": 33
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('navigation', { name: 'Vị trí' }).getByText('Canh rau củ', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('navigation', { name: 'Vị trí' }).getByText('Canh rau củ', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('navigation', { name: 'Vị trí' }).getByText('Canh rau củ', { exact: true })\u001b[22m\n\n\n  31 |     const title = detail.title ?? 'Công thức chưa đặt tên';\n  32 |     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();\n> 33 |     await expect(page.getByRole('navigation', { name: 'Vị trí' }).getByText(title, { exact: true })).toBeVisible();\n     |                                                                                                      ^\n  34 |     await expect(page.getByRole('img', { name: `Ảnh ${title}` })).toBeVisible();\n  35 |     if (variant === 'published') {\n  36 |       await expect(page.getByText('Vừa', { exact: true })).toBeVisible();\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts:33:102"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T12:00:00.992Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/test-results/recipe-dto/recipe-dto-T004-displays-p-8fa97-ut-inventing-missing-fields-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts",
+                    "column": 102,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "102eb55f3bc789171699-cbe869002b1666d658e1",
+          "file": "recipe-dto.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "T004 displays untitled-draft without inventing missing fields",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "360px",
+              "projectName": "360px",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6208,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('img', { name: 'Ảnh Công thức chưa đặt tên' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('img', { name: 'Ảnh Công thức chưa đặt tên' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('img', { name: 'Ảnh Công thức chưa đặt tên' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('img', { name: 'Ảnh Công thức chưa đặt tên' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('img', { name: 'Ảnh Công thức chưa đặt tên' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('img', { name: 'Ảnh Công thức chưa đặt tên' })\u001b[22m\n\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts:34:67",
+                    "location": {
+                      "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts",
+                      "column": 67,
+                      "line": 34
+                    },
+                    "snippet": "  32 |     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();\n  33 |     await expect(page.getByRole('navigation', { name: 'Vị trí' }).getByText(title, { exact: true })).toBeVisible();\n> 34 |     await expect(page.getByRole('img', { name: `Ảnh ${title}` })).toBeVisible();\n     |                                                                   ^\n  35 |     if (variant === 'published') {\n  36 |       await expect(page.getByText('Vừa', { exact: true })).toBeVisible();\n  37 |       await expect(page.getByText('25 phút', { exact: true })).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts",
+                        "column": 67,
+                        "line": 34
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('img', { name: 'Ảnh Công thức chưa đặt tên' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('img', { name: 'Ảnh Công thức chưa đặt tên' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('img', { name: 'Ảnh Công thức chưa đặt tên' })\u001b[22m\n\n\n  32 |     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();\n  33 |     await expect(page.getByRole('navigation', { name: 'Vị trí' }).getByText(title, { exact: true })).toBeVisible();\n> 34 |     await expect(page.getByRole('img', { name: `Ảnh ${title}` })).toBeVisible();\n     |                                                                   ^\n  35 |     if (variant === 'published') {\n  36 |       await expect(page.getByText('Vừa', { exact: true })).toBeVisible();\n  37 |       await expect(page.getByText('25 phút', { exact: true })).toBeVisible();\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts:34:67"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T12:00:07.838Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/test-results/recipe-dto/recipe-dto-T004-displays-u-c2a0a-ut-inventing-missing-fields-360px/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts",
+                    "column": 67,
+                    "line": 34
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "102eb55f3bc789171699-e2358f27e0da6475c30e",
+          "file": "recipe-dto.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "T004 displays named-draft without inventing missing fields",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "360px",
+              "projectName": "360px",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6073,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('img', { name: 'Ảnh Canh rau củ' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('img', { name: 'Ảnh Canh rau củ' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('img', { name: 'Ảnh Canh rau củ' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('img', { name: 'Ảnh Canh rau củ' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('img', { name: 'Ảnh Canh rau củ' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('img', { name: 'Ảnh Canh rau củ' })\u001b[22m\n\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts:34:67",
+                    "location": {
+                      "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts",
+                      "column": 67,
+                      "line": 34
+                    },
+                    "snippet": "  32 |     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();\n  33 |     await expect(page.getByRole('navigation', { name: 'Vị trí' }).getByText(title, { exact: true })).toBeVisible();\n> 34 |     await expect(page.getByRole('img', { name: `Ảnh ${title}` })).toBeVisible();\n     |                                                                   ^\n  35 |     if (variant === 'published') {\n  36 |       await expect(page.getByText('Vừa', { exact: true })).toBeVisible();\n  37 |       await expect(page.getByText('25 phút', { exact: true })).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts",
+                        "column": 67,
+                        "line": 34
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('img', { name: 'Ảnh Canh rau củ' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('img', { name: 'Ảnh Canh rau củ' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('img', { name: 'Ảnh Canh rau củ' })\u001b[22m\n\n\n  32 |     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();\n  33 |     await expect(page.getByRole('navigation', { name: 'Vị trí' }).getByText(title, { exact: true })).toBeVisible();\n> 34 |     await expect(page.getByRole('img', { name: `Ảnh ${title}` })).toBeVisible();\n     |                                                                   ^\n  35 |     if (variant === 'published') {\n  36 |       await expect(page.getByText('Vừa', { exact: true })).toBeVisible();\n  37 |       await expect(page.getByText('25 phút', { exact: true })).toBeVisible();\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts:34:67"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T12:00:14.796Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/test-results/recipe-dto/recipe-dto-T004-displays-n-70242-ut-inventing-missing-fields-360px/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts",
+                    "column": 67,
+                    "line": 34
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "102eb55f3bc789171699-f7ea51f735651abee34c",
+          "file": "recipe-dto.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "T004 displays published without inventing missing fields",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "360px",
+              "projectName": "360px",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5534,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Canh rau củ', exact: true, level: 1 })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'Canh rau củ', exact: true, level: 1 }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Canh rau củ', exact: true, level: 1 })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Canh rau củ', exact: true, level: 1 })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'Canh rau củ', exact: true, level: 1 }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Canh rau củ', exact: true, level: 1 })\u001b[22m\n\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts:32:85",
+                    "location": {
+                      "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts",
+                      "column": 85,
+                      "line": 32
+                    },
+                    "snippet": "  30 |     await page.goto('/recipes/44004');\n  31 |     const title = detail.title ?? 'Công thức chưa đặt tên';\n> 32 |     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();\n     |                                                                                     ^\n  33 |     await expect(page.getByRole('navigation', { name: 'Vị trí' }).getByText(title, { exact: true })).toBeVisible();\n  34 |     await expect(page.getByRole('img', { name: `Ảnh ${title}` })).toBeVisible();\n  35 |     if (variant === 'published') {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts",
+                        "column": 85,
+                        "line": 32
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Canh rau củ', exact: true, level: 1 })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'Canh rau củ', exact: true, level: 1 }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Canh rau củ', exact: true, level: 1 })\u001b[22m\n\n\n  30 |     await page.goto('/recipes/44004');\n  31 |     const title = detail.title ?? 'Công thức chưa đặt tên';\n> 32 |     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();\n     |                                                                                     ^\n  33 |     await expect(page.getByRole('navigation', { name: 'Vị trí' }).getByText(title, { exact: true })).toBeVisible();\n  34 |     await expect(page.getByRole('img', { name: `Ảnh ${title}` })).toBeVisible();\n  35 |     if (variant === 'published') {\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts:32:85"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T12:00:21.399Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/test-results/recipe-dto/recipe-dto-T004-displays-p-8fa97-ut-inventing-missing-fields-360px/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts",
+                    "column": 85,
+                    "line": 32
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "102eb55f3bc789171699-9abcb425090e1ecd61b4",
+          "file": "recipe-dto.spec.ts",
+          "line": 6,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-11T11:59:42.286Z",
+    "duration": 44780.995,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 6,
+    "flaky": 0
+  }
+}

@@ -27,7 +27,7 @@ describe('T030 reopening a private unsynced draft', () => {
     vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(true);
     vi.spyOn(recipeEditorApi, 'options').mockResolvedValue({ cuisines: [], categories: [], methods: [], tags: [], equipment: [], units: [] });
     vi.spyOn(recipeEditorApi, 'get').mockResolvedValue(server);
-    vi.spyOn(recipeEditorApi, 'save').mockImplementation(async (_id, input) => ({ ...server, ...input, version: input.version + 1 }));
+    vi.spyOn(recipeEditorApi, 'save').mockImplementation(async (_id, input) => ({ ...server, ...input, video: input.video?.url ? { url: input.video.url } : null, version: input.version + 1 }));
     checkpoint(owner, local());
   });
   afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });

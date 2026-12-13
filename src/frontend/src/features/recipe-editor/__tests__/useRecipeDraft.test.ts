@@ -24,7 +24,7 @@ describe('recipe draft autosave and session recovery', () => {
     vi.spyOn(recipeEditorApi, 'options').mockResolvedValue({ cuisines: [], categories: [], methods: [], tags: [], equipment: [], units: [] });
     vi.spyOn(recipeEditorApi, 'get').mockResolvedValue(serverDraft);
     vi.spyOn(recipeEditorApi, 'save').mockImplementation(async (_id, input) => ({
-      ...serverDraft, ...input, version: input.version + 1,
+      ...serverDraft, ...input, video: input.video?.url ? { url: input.video.url } : null, version: input.version + 1,
     }));
     checkpoint(owner, { key, id: 42, status: 'DRAFT', document: emptyDraft(), dirty: false, issues: [] });
   });

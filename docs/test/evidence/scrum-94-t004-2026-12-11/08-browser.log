@@ -1,0 +1,184 @@
+[WebServer] (node:111713) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:111747) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:111834) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop] › e2e/recipe-dto.spec.ts:6:3 › T004 displays untitled-draft without inventing missing fields (9.6s)
+(node:112299) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 [desktop] › e2e/recipe-dto.spec.ts:6:3 › T004 displays named-draft without inventing missing fields (6.0s)
+(node:112618) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 [desktop] › e2e/recipe-dto.spec.ts:6:3 › T004 displays published without inventing missing fields (6.1s)
+(node:112930) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  4 [360px] › e2e/recipe-dto.spec.ts:6:3 › T004 displays untitled-draft without inventing missing fields (6.2s)
+(node:113305) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  5 [360px] › e2e/recipe-dto.spec.ts:6:3 › T004 displays named-draft without inventing missing fields (6.1s)
+(node:113642) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  6 [360px] › e2e/recipe-dto.spec.ts:6:3 › T004 displays published without inventing missing fields (5.5s)
+
+
+  1) [desktop] › e2e/recipe-dto.spec.ts:6:3 › T004 displays untitled-draft without inventing missing fields 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Chưa chọn độ khó', { exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Chưa chọn độ khó', { exact: true }) with timeout 5000ms
+      - waiting for getByText('Chưa chọn độ khó', { exact: true })
+
+
+      40 |       await expect(page.getByText('Chưa chọn độ khó')).toHaveCount(0);
+      41 |     } else {
+    > 42 |       await expect(page.getByText('Chưa chọn độ khó', { exact: true })).toBeVisible();
+         |                                                                         ^
+      43 |       await expect(page.getByText('Dễ', { exact: true })).toHaveCount(0);
+      44 |       await expect(page.getByRole('link', { name: 'Bắt đầu nấu' })).toHaveCount(0);
+      45 |       expect(detail.difficulty).toBeNull();
+        at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts:42:73
+
+    Error Context: test-results/recipe-dto/recipe-dto-T004-displays-u-c2a0a-ut-inventing-missing-fields-desktop/error-context.md
+
+  2) [desktop] › e2e/recipe-dto.spec.ts:6:3 › T004 displays named-draft without inventing missing fields 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('img', { name: 'Ảnh Canh rau củ' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('img', { name: 'Ảnh Canh rau củ' }) with timeout 5000ms
+      - waiting for getByRole('img', { name: 'Ảnh Canh rau củ' })
+
+
+      32 |     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
+      33 |     await expect(page.getByRole('navigation', { name: 'Vị trí' }).getByText(title, { exact: true })).toBeVisible();
+    > 34 |     await expect(page.getByRole('img', { name: `Ảnh ${title}` })).toBeVisible();
+         |                                                                   ^
+      35 |     if (variant === 'published') {
+      36 |       await expect(page.getByText('Vừa', { exact: true })).toBeVisible();
+      37 |       await expect(page.getByText('25 phút', { exact: true })).toBeVisible();
+        at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts:34:67
+
+    Error Context: test-results/recipe-dto/recipe-dto-T004-displays-n-70242-ut-inventing-missing-fields-desktop/error-context.md
+
+  3) [desktop] › e2e/recipe-dto.spec.ts:6:3 › T004 displays published without inventing missing fields 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: 'Vị trí' }).getByText('Canh rau củ', { exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('navigation', { name: 'Vị trí' }).getByText('Canh rau củ', { exact: true }) with timeout 5000ms
+      - waiting for getByRole('navigation', { name: 'Vị trí' }).getByText('Canh rau củ', { exact: true })
+
+
+      31 |     const title = detail.title ?? 'Công thức chưa đặt tên';
+      32 |     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
+    > 33 |     await expect(page.getByRole('navigation', { name: 'Vị trí' }).getByText(title, { exact: true })).toBeVisible();
+         |                                                                                                      ^
+      34 |     await expect(page.getByRole('img', { name: `Ảnh ${title}` })).toBeVisible();
+      35 |     if (variant === 'published') {
+      36 |       await expect(page.getByText('Vừa', { exact: true })).toBeVisible();
+        at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts:33:102
+
+    Error Context: test-results/recipe-dto/recipe-dto-T004-displays-p-8fa97-ut-inventing-missing-fields-desktop/error-context.md
+
+  4) [360px] › e2e/recipe-dto.spec.ts:6:3 › T004 displays untitled-draft without inventing missing fields 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('img', { name: 'Ảnh Công thức chưa đặt tên' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('img', { name: 'Ảnh Công thức chưa đặt tên' }) with timeout 5000ms
+      - waiting for getByRole('img', { name: 'Ảnh Công thức chưa đặt tên' })
+
+
+      32 |     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
+      33 |     await expect(page.getByRole('navigation', { name: 'Vị trí' }).getByText(title, { exact: true })).toBeVisible();
+    > 34 |     await expect(page.getByRole('img', { name: `Ảnh ${title}` })).toBeVisible();
+         |                                                                   ^
+      35 |     if (variant === 'published') {
+      36 |       await expect(page.getByText('Vừa', { exact: true })).toBeVisible();
+      37 |       await expect(page.getByText('25 phút', { exact: true })).toBeVisible();
+        at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts:34:67
+
+    Error Context: test-results/recipe-dto/recipe-dto-T004-displays-u-c2a0a-ut-inventing-missing-fields-360px/error-context.md
+
+  5) [360px] › e2e/recipe-dto.spec.ts:6:3 › T004 displays named-draft without inventing missing fields 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('img', { name: 'Ảnh Canh rau củ' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('img', { name: 'Ảnh Canh rau củ' }) with timeout 5000ms
+      - waiting for getByRole('img', { name: 'Ảnh Canh rau củ' })
+
+
+      32 |     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
+      33 |     await expect(page.getByRole('navigation', { name: 'Vị trí' }).getByText(title, { exact: true })).toBeVisible();
+    > 34 |     await expect(page.getByRole('img', { name: `Ảnh ${title}` })).toBeVisible();
+         |                                                                   ^
+      35 |     if (variant === 'published') {
+      36 |       await expect(page.getByText('Vừa', { exact: true })).toBeVisible();
+      37 |       await expect(page.getByText('25 phút', { exact: true })).toBeVisible();
+        at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts:34:67
+
+    Error Context: test-results/recipe-dto/recipe-dto-T004-displays-n-70242-ut-inventing-missing-fields-360px/error-context.md
+
+  6) [360px] › e2e/recipe-dto.spec.ts:6:3 › T004 displays published without inventing missing fields 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Canh rau củ', exact: true, level: 1 })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Canh rau củ', exact: true, level: 1 }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Canh rau củ', exact: true, level: 1 })
+
+
+      30 |     await page.goto('/recipes/44004');
+      31 |     const title = detail.title ?? 'Công thức chưa đặt tên';
+    > 32 |     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
+         |                                                                                     ^
+      33 |     await expect(page.getByRole('navigation', { name: 'Vị trí' }).getByText(title, { exact: true })).toBeVisible();
+      34 |     await expect(page.getByRole('img', { name: `Ảnh ${title}` })).toBeVisible();
+      35 |     if (variant === 'published') {
+        at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/e2e/recipe-dto.spec.ts:32:85
+
+    Error Context: test-results/recipe-dto/recipe-dto-T004-displays-p-8fa97-ut-inventing-missing-fields-360px/error-context.md
+
+  6 failed
+    [desktop] › e2e/recipe-dto.spec.ts:6:3 › T004 displays untitled-draft without inventing missing fields 
+    [desktop] › e2e/recipe-dto.spec.ts:6:3 › T004 displays named-draft without inventing missing fields 
+    [desktop] › e2e/recipe-dto.spec.ts:6:3 › T004 displays published without inventing missing fields 
+    [360px] › e2e/recipe-dto.spec.ts:6:3 › T004 displays untitled-draft without inventing missing fields 
+    [360px] › e2e/recipe-dto.spec.ts:6:3 › T004 displays named-draft without inventing missing fields 
+    [360px] › e2e/recipe-dto.spec.ts:6:3 › T004 displays published without inventing missing fields 

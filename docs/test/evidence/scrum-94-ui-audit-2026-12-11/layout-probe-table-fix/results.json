@@ -1,0 +1,271 @@
+{
+  "result": "Pass",
+  "measurements": [
+    {
+      "width": 901,
+      "scrollWidth": 901,
+      "links": [
+        {
+          "label": "Khám phá",
+          "x": 164.9375,
+          "right": 288.9375,
+          "height": 44
+        },
+        {
+          "label": "Thực đơn",
+          "x": 292.9375,
+          "right": 410.9375,
+          "height": 44
+        },
+        {
+          "label": "Đi chợ",
+          "x": 414.9375,
+          "right": 508.9375,
+          "height": 44
+        },
+        {
+          "label": "Đã lưu",
+          "x": 512.9375,
+          "right": 606.9375,
+          "height": 44
+        },
+        {
+          "label": "Quản trị",
+          "x": 610.9375,
+          "right": 716.9375,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "links": [
+        {
+          "label": "Khám phá",
+          "x": 164.9375,
+          "right": 288.9375,
+          "height": 44
+        },
+        {
+          "label": "Thực đơn",
+          "x": 292.9375,
+          "right": 410.9375,
+          "height": 44
+        },
+        {
+          "label": "Đi chợ",
+          "x": 414.9375,
+          "right": 508.9375,
+          "height": 44
+        },
+        {
+          "label": "Đã lưu",
+          "x": 512.9375,
+          "right": 606.9375,
+          "height": 44
+        },
+        {
+          "label": "Quản trị",
+          "x": 610.9375,
+          "right": 716.9375,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1100,
+      "scrollWidth": 1100,
+      "links": [
+        {
+          "label": "Khám phá",
+          "x": 164.9375,
+          "right": 288.9375,
+          "height": 44
+        },
+        {
+          "label": "Thực đơn",
+          "x": 292.9375,
+          "right": 410.9375,
+          "height": 44
+        },
+        {
+          "label": "Đi chợ",
+          "x": 414.9375,
+          "right": 508.9375,
+          "height": 44
+        },
+        {
+          "label": "Đã lưu",
+          "x": 512.9375,
+          "right": 606.9375,
+          "height": 44
+        },
+        {
+          "label": "Quản trị",
+          "x": 610.9375,
+          "right": 716.9375,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1101,
+      "scrollWidth": 1101,
+      "links": [
+        {
+          "label": "Khám phá",
+          "x": 164.9375,
+          "right": 288.9375,
+          "height": 44
+        },
+        {
+          "label": "Thực đơn",
+          "x": 292.9375,
+          "right": 410.9375,
+          "height": 44
+        },
+        {
+          "label": "Đi chợ",
+          "x": 414.9375,
+          "right": 508.9375,
+          "height": 44
+        },
+        {
+          "label": "Đã lưu",
+          "x": 512.9375,
+          "right": 606.9375,
+          "height": 44
+        },
+        {
+          "label": "Quản trị",
+          "x": 610.9375,
+          "right": 716.9375,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1200,
+      "scrollWidth": 1200,
+      "links": [
+        {
+          "label": "Khám phá",
+          "x": 164.9375,
+          "right": 288.9375,
+          "height": 44
+        },
+        {
+          "label": "Thực đơn",
+          "x": 292.9375,
+          "right": 410.9375,
+          "height": 44
+        },
+        {
+          "label": "Đi chợ",
+          "x": 414.9375,
+          "right": 508.9375,
+          "height": 44
+        },
+        {
+          "label": "Đã lưu",
+          "x": 512.9375,
+          "right": 606.9375,
+          "height": 44
+        },
+        {
+          "label": "Quản trị",
+          "x": 610.9375,
+          "right": 716.9375,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1201,
+      "scrollWidth": 1201,
+      "links": [
+        {
+          "label": "Khám phá",
+          "x": 164.9375,
+          "right": 288.9375,
+          "height": 44
+        },
+        {
+          "label": "Thực đơn",
+          "x": 292.9375,
+          "right": 410.9375,
+          "height": 44
+        },
+        {
+          "label": "Đi chợ",
+          "x": 414.9375,
+          "right": 508.9375,
+          "height": 44
+        },
+        {
+          "label": "Đã lưu",
+          "x": 512.9375,
+          "right": 606.9375,
+          "height": 44
+        },
+        {
+          "label": "Quản trị",
+          "x": 610.9375,
+          "right": 716.9375,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "links": [
+        {
+          "label": "Khám phá",
+          "x": 252.9375,
+          "right": 376.9375,
+          "height": 44
+        },
+        {
+          "label": "Thực đơn",
+          "x": 380.9375,
+          "right": 498.9375,
+          "height": 44
+        },
+        {
+          "label": "Đi chợ",
+          "x": 502.9375,
+          "right": 596.9375,
+          "height": 44
+        },
+        {
+          "label": "Đã lưu",
+          "x": 600.9375,
+          "right": 694.9375,
+          "height": 44
+        },
+        {
+          "label": "Quản trị",
+          "x": 698.9375,
+          "right": 804.9375,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "taxonomy 360px readable internal table scroll and keyboard",
+      "result": "Pass",
+      "geometry": {
+        "container": 328,
+        "table": 889,
+        "scrollLeft": 561
+      }
+    },
+    {
+      "name": "mobile admin last destination reachable by keyboard",
+      "result": "Pass",
+      "documentWidth": 360
+    }
+  ]
+}

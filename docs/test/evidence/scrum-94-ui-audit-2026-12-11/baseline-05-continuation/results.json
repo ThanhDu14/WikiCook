@@ -1,0 +1,347 @@
+{
+  "phase": "baseline-05-continuation",
+  "mobile": false,
+  "base": "2497a01",
+  "recipeId": 2,
+  "title": "Canh rau kiểm chứng giao diện mxj5rn0m",
+  "checks": [
+    {
+      "name": "shopping checked state survives reload",
+      "result": "Fail",
+      "message": "Reproduced: checked state is React memory only; no persistence request in ChecklistScreen.onToggle."
+    },
+    {
+      "name": "planner, 4-serving import and checklist persistence",
+      "result": "Pass"
+    },
+    {
+      "name": "Cooking Mode timer and actual review POST/public persistence",
+      "result": "Pass"
+    }
+  ],
+  "pictures": [
+    {
+      "name": "19-plan-dialog",
+      "filename": "19-plan-dialog-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [
+        {
+          "x": 440,
+          "y": 184.5,
+          "width": 560,
+          "height": 631,
+          "scrollHeight": 631,
+          "clientHeight": 631
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "19-plan-dialog",
+      "filename": "19-plan-dialog-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [
+        {
+          "x": 232,
+          "y": 134.5,
+          "width": 560,
+          "height": 631,
+          "scrollHeight": 631,
+          "clientHeight": 631
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "19-plan-dialog",
+      "filename": "19-plan-dialog-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [
+        {
+          "x": 32,
+          "y": 32,
+          "width": 296,
+          "height": 736,
+          "scrollHeight": 823,
+          "clientHeight": 736
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "20-planner",
+      "filename": "20-planner-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "20-planner",
+      "filename": "20-planner-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "20-planner",
+      "filename": "20-planner-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "21-import-dialog",
+      "filename": "21-import-dialog-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [
+        {
+          "x": 440.0296630859375,
+          "y": 32.07781982421875,
+          "width": 559.940673828125,
+          "height": 935.90087890625,
+          "scrollHeight": 940,
+          "clientHeight": 936
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "21-import-dialog",
+      "filename": "21-import-dialog-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [
+        {
+          "x": 232,
+          "y": 32,
+          "width": 560,
+          "height": 836,
+          "scrollHeight": 940,
+          "clientHeight": 836
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "21-import-dialog",
+      "filename": "21-import-dialog-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [
+        {
+          "x": 32,
+          "y": 32,
+          "width": 296,
+          "height": 766,
+          "scrollHeight": 1432,
+          "clientHeight": 766
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "22-shopping",
+      "filename": "22-shopping-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "22-shopping",
+      "filename": "22-shopping-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "22-shopping",
+      "filename": "22-shopping-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "22b-shopping-reload",
+      "filename": "22b-shopping-reload-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "22b-shopping-reload",
+      "filename": "22b-shopping-reload-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "22b-shopping-reload",
+      "filename": "22b-shopping-reload-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "23-cooking-step1",
+      "filename": "23-cooking-step1-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "23-cooking-step1",
+      "filename": "23-cooking-step1-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "23-cooking-step1",
+      "filename": "23-cooking-step1-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "24-cooking-timer",
+      "filename": "24-cooking-timer-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "24-cooking-timer",
+      "filename": "24-cooking-timer-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "24-cooking-timer",
+      "filename": "24-cooking-timer-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "24b-cooking-expired",
+      "filename": "24b-cooking-expired-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "24b-cooking-expired",
+      "filename": "24b-cooking-expired-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "24b-cooking-expired",
+      "filename": "24b-cooking-expired-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "25-review-form",
+      "filename": "25-review-form-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [
+        {
+          "x": 440,
+          "y": 112.5,
+          "width": 560,
+          "height": 775,
+          "scrollHeight": 775,
+          "clientHeight": 775
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "25-review-form",
+      "filename": "25-review-form-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [
+        {
+          "x": 232,
+          "y": 62.5,
+          "width": 560,
+          "height": 775,
+          "scrollHeight": 775,
+          "clientHeight": 775
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "25-review-form",
+      "filename": "25-review-form-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [
+        {
+          "x": 32,
+          "y": 32,
+          "width": 296,
+          "height": 736,
+          "scrollHeight": 855,
+          "clientHeight": 736
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "26-posted-review",
+      "filename": "26-posted-review-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "26-posted-review",
+      "filename": "26-posted-review-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "26-posted-review",
+      "filename": "26-posted-review-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [],
+      "overflowing": []
+    }
+  ],
+  "errors": [],
+  "audio": "Not measured in headless browser"
+}

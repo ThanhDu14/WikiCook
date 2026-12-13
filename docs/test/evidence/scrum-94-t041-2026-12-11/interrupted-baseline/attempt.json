@@ -1,0 +1,11 @@
+{
+  "state": "interrupted; no completed suite JSON/exit available",
+  "observedCompletedCasesFromToolOutput": {
+    "passed": 2,
+    "failed": 1
+  },
+  "remainingCases": "not claimed as completed",
+  "longContentMeasuredDocumentWidth": 10072,
+  "configuredCssWidth": 360,
+  "cause": "Runtime interruption during oversized full-page screenshot; exact cause not confirmed. Subsequent capture is viewport-bounded; layout assertions retained."
+}

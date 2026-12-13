@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { NotFoundPage } from '@/app/NotFoundPage';
 import { RecipeSaveControl } from '@/features/collections/components/RecipeSaveControl';
@@ -10,7 +10,9 @@ import { recipeDetailApi } from '../api';
 import { BlockSlot } from '../components/BlockSlot';
 import { SourceCredit } from '../components/SourceCredit';
 import { StepList } from '../components/StepList';
-import { DIFFICULTY, minutesLabel, ratingLabel, youtubeEmbedUrl } from '../lib/format';
+import { VideoPlayer } from '../components/VideoPlayer';
+import { videoEmbedUrl } from '../lib/video';
+import { DIFFICULTY, minutesLabel, ratingLabel } from '../lib/format';
 import type { RecipeDetail } from '../types';
 
 type State =
@@ -19,16 +21,16 @@ type State =
   | { kind: 'error' }
   | { kind: 'ready'; recipe: RecipeDetail };
 
-function Cover({ recipe }: { recipe: RecipeDetail }) {
+function Cover({ recipe, title }: { recipe: RecipeDetail; title: string }) {
   const [failed, setFailed] = useState(false);
   if (recipe.coverImageUrl && !failed) {
     return (
       <div className="wk-photo wx-detail__cover">
-        <img src={recipe.coverImageUrl} alt={recipe.title} onError={() => setFailed(true)} />
+        <img src={recipe.coverImageUrl} alt={title} onError={() => setFailed(true)} />
       </div>
     );
   }
-  return <div className="wk-photo wk-photo--warm wx-detail__cover" role="img" aria-label={`Ảnh ${recipe.title}`} />;
+  return <div className="wk-photo wk-photo--warm wx-detail__cover" role="img" aria-label={`Ảnh ${title}`} />;
 }
 
 /** `/recipes/:id`, W-NU01 (desktop) and NU01 (mobile): the recipe page of 060 with the blocks of the other specs. */
@@ -40,6 +42,15 @@ export function RecipeDetailPage() {
   const [loaded, setLoaded] = useState<{ recipeId: number; state: State } | null>(null);
   const [attempt, setAttempt] = useState(0);
   const state: State = loaded?.recipeId === recipeId ? loaded.state : { kind: 'loading' };
+  const heading = useRef<HTMLHeadingElement>(null);
+  const focusAfterRetry = useRef(false);
+
+  useEffect(() => {
+    if (focusAfterRetry.current && state.kind !== 'loading') {
+      heading.current?.focus();
+      focusAfterRetry.current = false;
+    }
+  }, [state.kind]);
 
   useEffect(() => {
     if (!valid) return undefined;
@@ -63,7 +74,7 @@ export function RecipeDetailPage() {
 
   if (state.kind === 'loading') {
     return (
-      <div className="sx-stack" style={{ gap: 24 }} aria-busy="true" data-testid="detail-skeleton">
+      <div className="sx-stack" style={{ gap: 24 }} role="status" aria-label="Đang tải công thức" aria-busy="true" data-testid="detail-skeleton">
         <div className="wk-skel" style={{ height: 20, width: 240 }} />
         <div className="wx-hero">
           <div className="wk-skel" style={{ aspectRatio: '4 / 3', borderRadius: 24 }} />
@@ -79,7 +90,7 @@ export function RecipeDetailPage() {
   if (state.kind === 'notFound') {
     return (
       <div className="wk-state">
-        <h1 className="wk-h2">Công thức này không còn tồn tại</h1>
+        <h1 ref={heading} tabIndex={-1} className="wk-h2">Công thức này không còn tồn tại</h1>
         <p>Có thể công thức đã bị gỡ hoặc đường dẫn không đúng.</p>
         <Link className="wk-btn wk-btn--secondary" to="/">
           Về Khám phá
@@ -91,11 +102,12 @@ export function RecipeDetailPage() {
   if (state.kind === 'error') {
     return (
       <div className="wk-state wk-state--error" role="alert">
-        <h1 className="wk-h3">Không tải được công thức</h1>
+        <h1 ref={heading} tabIndex={-1} className="wk-h3">Không tải được công thức</h1>
         <button
           type="button"
           className="wk-btn wk-btn--secondary"
           onClick={() => {
+            focusAfterRetry.current = true;
             setLoaded(null);
             setAttempt((n) => n + 1);
           }}
@@ -107,11 +119,13 @@ export function RecipeDetailPage() {
   }
 
   const { recipe } = state;
+  // Presentation only: incomplete drafts retain their null fields for editing/validation.
+  const title = recipe.title?.trim() ? recipe.title : 'Công thức chưa đặt tên';
   const eyebrow = [recipe.category?.name, recipe.cuisine?.name].filter(Boolean).join(' · ');
   const ingredients = recipe.ingredientGroups.flatMap((group) =>
     group.items.map((item) => ({ ...item, group: group.name })),
   );
-  const embed = recipe.video?.platform === 'YOUTUBE' ? youtubeEmbedUrl(recipe.video.url) : null;
+  const embed = recipe.video ? videoEmbedUrl(recipe.video.url.trim()) : null;
 
   return (
     // keyed by recipe: moving to another recipe starts its blocks (servings, reviews) afresh
@@ -119,17 +133,17 @@ export function RecipeDetailPage() {
       <nav className="wx-crumbs" aria-label="Vị trí">
         <Link to="/">Khám phá</Link>
         {recipe.category && <Link to={`/search?category=${recipe.category.slug}`}>{recipe.category.name}</Link>}
-        <span aria-current="page">{recipe.title}</span>
+        <span aria-current="page">{title}</span>
       </nav>
 
       <div className="wx-hero">
-        <Cover recipe={recipe} />
+        <Cover recipe={recipe} title={title} />
         <div className="sx-stack" style={{ gap: 16 }}>
           {eyebrow && <p className="wk-eyebrow">{eyebrow}</p>}
-          <h1 className="wk-display">{recipe.title}</h1>
+          <h1 ref={heading} tabIndex={-1} className="wk-display">{title}</h1>
           <div className="wk-meta">
             {recipe.totalTimeMinutes != null && <span>{minutesLabel(recipe.totalTimeMinutes)}</span>}
-            <span>{DIFFICULTY[recipe.difficulty] ?? recipe.difficulty}</span>
+            <span>{recipe.difficulty == null ? 'Chưa chọn độ khó' : DIFFICULTY[recipe.difficulty]}</span>
             {recipe.servings != null && <span>{`${recipe.servings} phần`}</span>}
             {recipe.ratingAvg != null ? (
               <span className="wk-rating">
@@ -168,7 +182,7 @@ export function RecipeDetailPage() {
                 <AddToPlanButton
                   recipe={{
                     recipeId: recipe.id,
-                    title: recipe.title,
+                    title,
                     coverImageUrl: recipe.coverImageUrl,
                     totalTimeMinutes: recipe.totalTimeMinutes,
                     servings: recipe.servings,
@@ -191,7 +205,7 @@ export function RecipeDetailPage() {
             <RecipeIngredientsPanel
               recipe={{
                 recipeId: recipe.id,
-                title: recipe.title,
+                title,
                 baseServings: recipe.servings ?? 1,
                 ingredients: ingredients.map((item) => ({
                   ingredientId: item.ingredientId,
@@ -239,13 +253,7 @@ export function RecipeDetailPage() {
                 Video
               </h2>
               <div className="wx-detail__video">
-                <iframe
-                  src={embed}
-                  title={`Video: ${recipe.title}`}
-                  loading="lazy"
-                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
+                <VideoPlayer src={embed} title={`Video: ${title}`} />
               </div>
             </section>
           )}
@@ -260,7 +268,7 @@ export function RecipeDetailPage() {
           <h2 id="reviews-heading" className="wk-h2">
             Đánh giá
           </h2>
-          <ReviewSection recipeId={recipe.id} recipeTitle={recipe.title} isRecipeAuthor={recipe.isOwner} />
+          <ReviewSection recipeId={recipe.id} recipeTitle={title} isRecipeAuthor={recipe.isOwner} />
         </section>
       </BlockSlot>
     </div>

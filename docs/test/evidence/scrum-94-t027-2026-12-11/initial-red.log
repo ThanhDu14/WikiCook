@@ -1,0 +1,1014 @@
+
+ RUN  v3.2.7 /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend
+
+stderr | src/features/recipe-editor/__tests__/StepReview.test.tsx > T027 review and reader content > uses the same protected video player in preview and reader for https://youtu.be/dQw4w9WgXcQ
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+    at HTMLElement.appendChild (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:314:48)
+    at appendChild (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:11059:18)
+    at insertOrAppendPlacementNode (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:23941:7)
+    at commitPlacement (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:23883:9)
+    at commitReconciliationEffects (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:24630:7)
+
+stderr | src/features/recipe-editor/__tests__/StepReview.test.tsx > T027 review and reader content > uses the same protected video player in preview and reader for https://youtu.be/dQw4w9WgXcQ
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+xxstderr | src/features/recipe-editor/__tests__/StepReview.test.tsx > T027 review and reader content > uses the same protected video player in preview and reader for https://www.tiktok.com/@wikicook/video/1234567
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.tiktok.com/embed/v2/1234567". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+    at HTMLElement.appendChild (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:314:48)
+    at appendChild (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:11059:18)
+    at insertOrAppendPlacementNode (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:23941:7)
+    at commitPlacement (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:23883:9)
+    at commitReconciliationEffects (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/react-dom/cjs/react-dom.development.js:24630:7)
+
+xx·stderr | src/features/recipe-editor/__tests__/StepReview.test.tsx > T027 review and reader content > omits an invalid video in both views: http://youtu.be/dQw4w9WgXcQ
+DOMException [NotSupportedError]: Failed to load iframe page "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ". Iframe page loading is disabled.
+    at HTMLIFrameElement.#loadPage (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:334:27)
+    at HTMLIFrameElement.[connectedToDocument] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:230:23)
+    at HTMLIFrameElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:801:53)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[connectedToNode] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:793:58)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:421:45)
+    at HTMLDivElement.[appendChild] (file:///home/hungj2020/Documents/User/hc%20tap/hk1-3/Software.../.worktrees/scrum-94-t027/src/frontend/node_modules/happy-dom/lib/nodes/element/Element.js:1102:62)
+
+·x·
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/recipe-editor/__tests__/StepReview.test.tsx > T027 review and reader content > shows metadata, cover and grouped reader amounts without mutating the editable document
+TestingLibraryElementError: Unable to find an accessible element with the role "list" and name "Nước dùng"
+
+Here are the accessible roles:
+
+  img:
+
+  Name "Ảnh bìa công thức":
+  [36m<img[39m
+    [33malt[39m=[32m"Ảnh bìa công thức"[39m
+    [33mclass[39m=[32m"re-review-cover"[39m
+    [33msrc[39m=[32m"blob:local-cover"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Canh rau":
+  [36m<h3[39m
+    [33mclass[39m=[32m"wk-h3"[39m
+  [36m/>[39m
+
+  Name "Nguyên liệu":
+  [36m<h4 />[39m
+
+  Name "Nước dùng":
+  [36m<h5 />[39m
+
+  Name "Trang trí":
+  [36m<h5 />[39m
+
+  Name "Các bước":
+  [36m<h4 />[39m
+
+  Name "Video":
+  [36m<h4 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"wk-muted"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"re-review-list"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"re-review-list"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<ol[39m
+    [33mclass[39m=[32m"re-review-list"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "Video công thức":
+  [36m<section[39m
+    [33maria-label[39m=[32m"Video công thức"[39m
+    [33mclass[39m=[32m"re-stack"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Xem trước video":
+  [36m<button[39m
+    [33mclass[39m=[32m"wk-btn wk-btn--secondary"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"re-stack"[39m
+    [36m>[39m
+      [36m<img[39m
+        [33malt[39m=[32m"Ảnh bìa công thức"[39m
+        [33mclass[39m=[32m"re-review-cover"[39m
+        [33msrc[39m=[32m"blob:local-cover"[39m
+      [36m/>[39m
+      [36m<div>[39m
+        [36m<h3[39m
+          [33mclass[39m=[32m"wk-h3"[39m
+        [36m>[39m
+          [0mCanh rau[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mCanh nóng.[0m
+        [36m</p>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"wk-muted"[39m
+        [36m>[39m
+          [0m2[0m
+          [0m khẩu phần · [0m
+          [0m20[0m
+          [0m phút[0m
+          [0m [0m
+          [0m([0m
+          [0m5[0m
+          [0m phút sơ chế, [0m
+          [0m15[0m
+          [0m phút nấu)[0m
+        [36m</p>[39m
+      [36m</div>[39m
+      [36m<dl[39m
+        [33mclass[39m=[32m"re-details"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<dt>[39m
+            [0mẨm thực[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0mViệt Nam[0m
+          [36m</dd>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<dt>[39m
+            [0mDanh mục[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0mMón canh[0m
+          [36m</dd>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<dt>[39m
+            [0mĐộ khó[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0mDễ[0m
+          [36m</dd>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<dt>[39m
+            [0mPhương pháp nấu[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0mLuộc[0m
+          [36m</dd>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<dt>[39m
+            [0mThẻ[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0mMón nhanh[0m
+          [36m</dd>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<dt>[39m
+            [0mDụng cụ[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0mNồi[0m
+          [36m</dd>[39m
+        [36m</div>[39m
+      [36m</dl>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"re-grid"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<h4>[39m
+            [0mNguyên liệu[0m
+          [36m</h4>[39m
+          [36m<div>[39m
+            [36m<h5>[39m
+              [0mNước dùng[0m
+            [36m</h5>[39m
+            [36m<ul[39m
+              [33mclass[39m=[32m"re-review-list"[39m
+            [36m>[39m
+              [36m<li>[39m
+                [0m1/2 g Rau[0m
+                [36m<small[39m
+                  [33mclass[39m=[32m"wk-muted"[39m
+                [36m>[39m
+                  [0m · [0m
+                  [0mThái nhỏ[0m
+                [36m</small>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [0m0,5 g Rau[0m
+              [36m</li>[39m
+            [36m</ul>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<h5>[39m
+              [0mTrang trí[0m
+            [36m</h5>[39m
+            [36m<ul[39m
+              [33mclass[39m=[32m"re-review-list"[39m
+            [36m>[39m
+              [36m<li>[39m
+                [0mvừa đủ Lá vườn[0m
+                [0m (tùy chọn)[0m
+              [36m</li>[39m
+            [36m</ul>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<h4>[39m
+            [0mCác bước[0m
+          [36m</h4>[39m
+          [36m<ol[39m
+            [33mclass[39m=[32m"re-review-list"[39m
+          [36m>[39m
+            [36m<li>[39m
+              [0mĐun nước.
+Cho rau vào.[0m
+              [36m<small[39m
+                [33mclass[39m=[32m"wk-muted"[39m
+              [36m>[39m
+                [0m · Hẹn giờ [0m
+                [0m900[0m
+                [0m giây[0m
+              [36m</small>[39m
+            [36m</li>[39m
+            [36m<li>[39m
+              [0m&lt;img src=x onerror=alert(1)&gt;[0m
+            [36m</li>[39m
+          [36m</ol>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"Video công thức"[39m
+        [33mclass[39m=[32m"re-stack"[39m
+      [36m>[39m
+        [36m<h4>[39m
+          [0mVideo[0m
+        [36m</h4>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"wk-btn wk-btn--secondary"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mXem trước video[0m
+        [36m</button>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/features/recipe-editor/__tests__/StepReview.test.tsx:87:27
+     85|     for (const label of ['Việt Nam', 'Món canh', 'Dễ', 'Luộc', 'Món nh…
+     86|     const groups = () => ['Nước dùng', 'Trang trí'].map(name => {
+     87|       const list = screen.getByRole('list', { name });
+       |                           ^
+     88|       return within(list).getAllByRole('listitem').map(item => item.te…
+     89|     });
+ ❯ groups src/features/recipe-editor/__tests__/StepReview.test.tsx:86:53
+ ❯ src/features/recipe-editor/__tests__/StepReview.test.tsx:90:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/features/recipe-editor/__tests__/StepReview.test.tsx > T027 review and reader content > uses the reader step order, timer chips and plain text rendering
+TestingLibraryElementError: Unable to find an element with the text: ⏱ 15 phút. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"re-stack"[39m
+    [36m>[39m
+      [36m<div>[39m
+        [36m<h3[39m
+          [33mclass[39m=[32m"wk-h3"[39m
+        [36m>[39m
+          [0mCanh rau[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mCanh nóng.[0m
+        [36m</p>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"wk-muted"[39m
+        [36m>[39m
+          [0m2[0m
+          [0m khẩu phần · [0m
+          [0m20[0m
+          [0m phút[0m
+          [0m [0m
+          [0m([0m
+          [0m5[0m
+          [0m phút sơ chế, [0m
+          [0m15[0m
+          [0m phút nấu)[0m
+        [36m</p>[39m
+      [36m</div>[39m
+      [36m<dl[39m
+        [33mclass[39m=[32m"re-details"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<dt>[39m
+            [0mẨm thực[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0mViệt Nam[0m
+          [36m</dd>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<dt>[39m
+            [0mDanh mục[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0mMón canh[0m
+          [36m</dd>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<dt>[39m
+            [0mĐộ khó[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0mDễ[0m
+          [36m</dd>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<dt>[39m
+            [0mPhương pháp nấu[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0mLuộc[0m
+          [36m</dd>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<dt>[39m
+            [0mThẻ[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0mMón nhanh[0m
+          [36m</dd>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<dt>[39m
+            [0mDụng cụ[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0mNồi[0m
+          [36m</dd>[39m
+        [36m</div>[39m
+      [36m</dl>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"re-grid"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<h4>[39m
+            [0mNguyên liệu[0m
+          [36m</h4>[39m
+          [36m<div>[39m
+            [36m<h5>[39m
+              [0mNước dùng[0m
+            [36m</h5>[39m
+            [36m<ul[39m
+              [33mclass[39m=[32m"re-review-list"[39m
+            [36m>[39m
+              [36m<li>[39m
+                [0m1/2 g Rau[0m
+                [36m<small[39m
+                  [33mclass[39m=[32m"wk-muted"[39m
+                [36m>[39m
+                  [0m · [0m
+                  [0mThái nhỏ[0m
+                [36m</small>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [0m0,5 g Rau[0m
+              [36m</li>[39m
+            [36m</ul>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<h5>[39m
+              [0mTrang trí[0m
+            [36m</h5>[39m
+            [36m<ul[39m
+              [33mclass[39m=[32m"re-review-list"[39m
+            [36m>[39m
+              [36m<li>[39m
+                [0mvừa đủ Lá vườn[0m
+                [0m (tùy chọn)[0m
+              [36m</li>[39m
+            [36m</ul>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<h4>[39m
+            [0mCác bước[0m
+          [36m</h4>[39m
+          [36m<ol[39m
+            [33mclass[39m=[32m"re-review-list"[39m
+          [36m>[39m
+            [36m<li>[39m
+              [0mĐun nước.
+Cho rau vào.[0m
+              [36m<small[39m
+                [33mclass[39m=[32m"wk-muted"[39m
+              [36m>[39m
+                [0m · Hẹn giờ [0m
+                [0m900[0m
+                [0m giây[0m
+              [36m</small>[39m
+            [36m</li>[39m
+            [36m<li>[39m
+              [0m&lt;img src=x onerror=alert(1)&gt;[0m
+            [36m</li>[39m
+          [36m</ol>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"Video công thức"[39m
+        [33mclass[39m=[32m"re-stack"[39m
+      [36m>[39m
+        [36m<h4>[39m
+          [0mVideo[0m
+        [36m</h4>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"wk-btn wk-btn--secondary"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mXem trước video[0m
+        [36m</button>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/features/recipe-editor/__tests__/StepReview.test.tsx:106:19
+    104|   it('uses the reader step order, timer chips and plain text rendering…
+    105|     const view = render(<RecipeReview draft={draft()} options={options…
+    106|     expect(screen.getByText('⏱ 15 phút')).toBeInTheDocument();
+       |                   ^
+    107|     const steps = screen.getByText('<img src=x onerror=alert(1)>').clo…
+    108|     const preview = steps.innerHTML;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/features/recipe-editor/__tests__/StepReview.test.tsx > T027 review and reader content > uses the same protected video player in preview and reader for https://youtu.be/dQw4w9WgXcQ
+Error: expect(element).toHaveAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation") // element.getAttribute("sandbox") === "allow-scripts allow-same-origin allow-presentation"
+
+Expected the element to have attribute:
+  sandbox="allow-scripts allow-same-origin allow-presentation"
+Received:
+  null
+ ❯ src/features/recipe-editor/__tests__/StepReview.test.tsx:133:23
+    131|     const published = await screen.findByTitle('Video: Canh rau');
+    132|     expect(published).toHaveAttribute('src', src);
+    133|     expect(published).toHaveAttribute('sandbox', sandbox);
+       |                       ^
+    134|     expect(published).toHaveAttribute('referrerpolicy', 'strict-origin…
+    135|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/features/recipe-editor/__tests__/StepReview.test.tsx > T027 review and reader content > uses the same protected video player in preview and reader for https://www.tiktok.com/@wikicook/video/1234567
+TestingLibraryElementError: Unable to find an element with the title: Video: Canh rau.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"sx-stack wx-detail"[39m
+      [33mstyle[39m=[32m"gap: 32px;"[39m
+    [36m>[39m
+      [36m<nav[39m
+        [33maria-label[39m=[32m"Vị trí"[39m
+        [33mclass[39m=[32m"wx-crumbs"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mhref[39m=[32m"/"[39m
+        [36m>[39m
+          [0mKhám phá[0m
+        [36m</a>[39m
+        [36m<a[39m
+          [33mhref[39m=[32m"/search?category=canh"[39m
+        [36m>[39m
+          [0mMón canh[0m
+        [36m</a>[39m
+        [36m<span[39m
+          [33maria-current[39m=[32m"page"[39m
+        [36m>[39m
+          [0mCanh rau[0m
+        [36m</span>[39m
+      [36m</nav>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-hero"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Ảnh Canh rau"[39m
+          [33mclass[39m=[32m"wk-photo wk-photo--warm wx-detail__cover"[39m
+          [33mrole[39m=[32m"img"[39m
+        [36m/>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-stack"[39m
+          [33mstyle[39m=[32m"gap: 16px;"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"wk-eyebrow"[39m
+          [36m>[39m
+            [0mMón canh · Việt Nam[0m
+          [36m</p>[39m
+          [36m<h1[39m
+            [33mclass[39m=[32m"wk-display"[39m
+          [36m>[39m
+            [0mCanh rau[0m
+          [36m</h1>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wk-meta"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0m20 phút[0m
+            [36m</span>[39m
+            [36m<span>[39m
+              [0mDễ[0m
+            [36m</span>[39m
+            [36m<span>[39m
+              [0m2 phần[0m
+            [36m</span>[39m
+            [36m<span>[39m
+              [0mChưa có đánh giá[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"wk-small wk-muted"[39m
+          [36m>[39m
+            [0mSơ chế 5 phút · Nấu 15 phút[0m
+          [36m</p>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"wk-byline"[39m
+          [36m>[39m
+            [0mHưng[0m
+          [36m</span>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"wk-muted wx-detail__desc"[39m
+          [36m>[39m
+            [0mCanh nóng.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"sx-row"[39m
+            [33mstyle[39m=[32m"flex-wrap: wrap;"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"wk-btn wk-btn--primary wk-btn--lg"[39m
+              [33mhref[39m=[32m"/cooking/101"[39m
+            [36m>[39m
+              [0mBắt đầu nấu[0m
+            [36m</a>[39m
+            [36m<div[39m
+              [33mdata-block-owner[39m=[32m"030"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"wk-btn wk-btn--primary"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"wk-icon"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M8 2v4"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 2v4"[39m
+                  [36m/>[39m
+                  [36m<rect[39m
+                    [33mheight[39m=[32m"18"[39m
+                    [33mrx[39m=[32m"2"[39m
+                    [33mwidth[39m=[32m"18"[39m
+                    [33mx[39m=[32m"3"[39m
+                    [33my[39m=[32m"4"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M3 10h18"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+                [0mThêm vào thực đơn[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mdata-block-owner[39m=[32m"080"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center gap-ds-3"[39m
+                [33mdata-testid[39m=[32m"recipe-save-control"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-pressed[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"wk-btn wk-btn--primary"[39m
+                  [33mstyle[39m=[32m"min-height: 44px;"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"wk-icon wk-icon--24"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [0mLưu công thức[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-split wx-split--left wx-detail__split"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"wx-aside sx-stack"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-block-owner[39m=[32m"040"[39m
+          [36m>[39m
+            [36m<section[39m
+              [33mclass[39m=[32m"wx-panel"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"sx-between"[39m
+              [36m>[39m
+                [36m<h2[39m
+                  [33mclass[39m=[32m"wk-h3"[39m
+                [36m>[39m
+                  [0mNguyên liệu[0m
+                [36m</h2>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-serving"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33maria-label[39m=[32m"Bớt khẩu phần"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"wk-icon"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M5 12h14"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</button>[39m
+                  [36m<output[39m
+             ...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"sx-stack wx-detail"[39m
+      [33mstyle[39m=[32m"gap: 32px;"[39m
+    [36m>[39m
+      [36m<nav[39m
+        [33maria-label[39m=[32m"Vị trí"[39m
+        [33mclass[39m=[32m"wx-crumbs"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mhref[39m=[32m"/"[39m
+        [36m>[39m
+          [0mKhám phá[0m
+        [36m</a>[39m
+        [36m<a[39m
+          [33mhref[39m=[32m"/search?category=canh"[39m
+        [36m>[39m
+          [0mMón canh[0m
+        [36m</a>[39m
+        [36m<span[39m
+          [33maria-current[39m=[32m"page"[39m
+        [36m>[39m
+          [0mCanh rau[0m
+        [36m</span>[39m
+      [36m</nav>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-hero"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Ảnh Canh rau"[39m
+          [33mclass[39m=[32m"wk-photo wk-photo--warm wx-detail__cover"[39m
+          [33mrole[39m=[32m"img"[39m
+        [36m/>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sx-stack"[39m
+          [33mstyle[39m=[32m"gap: 16px;"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"wk-eyebrow"[39m
+          [36m>[39m
+            [0mMón canh · Việt Nam[0m
+          [36m</p>[39m
+          [36m<h1[39m
+            [33mclass[39m=[32m"wk-display"[39m
+          [36m>[39m
+            [0mCanh rau[0m
+          [36m</h1>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"wk-meta"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0m20 phút[0m
+            [36m</span>[39m
+            [36m<span>[39m
+              [0mDễ[0m
+            [36m</span>[39m
+            [36m<span>[39m
+              [0m2 phần[0m
+            [36m</span>[39m
+            [36m<span>[39m
+              [0mChưa có đánh giá[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"wk-small wk-muted"[39m
+          [36m>[39m
+            [0mSơ chế 5 phút · Nấu 15 phút[0m
+          [36m</p>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"wk-byline"[39m
+          [36m>[39m
+            [0mHưng[0m
+          [36m</span>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"wk-muted wx-detail__desc"[39m
+          [36m>[39m
+            [0mCanh nóng.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"sx-row"[39m
+            [33mstyle[39m=[32m"flex-wrap: wrap;"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"wk-btn wk-btn--primary wk-btn--lg"[39m
+              [33mhref[39m=[32m"/cooking/101"[39m
+            [36m>[39m
+              [0mBắt đầu nấu[0m
+            [36m</a>[39m
+            [36m<div[39m
+              [33mdata-block-owner[39m=[32m"030"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"wk-btn wk-btn--primary"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"wk-icon"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M8 2v4"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 2v4"[39m
+                  [36m/>[39m
+                  [36m<rect[39m
+                    [33mheight[39m=[32m"18"[39m
+                    [33mrx[39m=[32m"2"[39m
+                    [33mwidth[39m=[32m"18"[39m
+                    [33mx[39m=[32m"3"[39m
+                    [33my[39m=[32m"4"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M3 10h18"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+                [0mThêm vào thực đơn[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mdata-block-owner[39m=[32m"080"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center gap-ds-3"[39m
+                [33mdata-testid[39m=[32m"recipe-save-control"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-pressed[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"wk-btn wk-btn--primary"[39m
+                  [33mstyle[39m=[32m"min-height: 44px;"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"wk-icon wk-icon--24"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [0mLưu công thức[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wx-split wx-split--left wx-detail__split"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"wx-aside sx-stack"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-block-owner[39m=[32m"040"[39m
+          [36m>[39m
+            [36m<section[39m
+              [33mclass[39m=[32m"wx-panel"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"sx-between"[39m
+              [36m>[39m
+                [36m<h2[39m
+                  [33mclass[39m=[32m"wk-h3"[39m
+                [36m>[39m
+                  [0mNguyên liệu[0m
+                [36m</h2>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"wk-serving"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33maria-label[39m=[32m"Bớt khẩu phần"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"wk-icon"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M5 12h14"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</button>[39m
+                  [36m<output[39m
+             ...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/recipe-editor/__tests__/StepReview.test.tsx:131:36
+    129|     view.unmount();
+    130|     renderReader(reader({ url }));
+    131|     const published = await screen.findByTitle('Video: Canh rau');
+       |                                    ^
+    132|     expect(published).toHaveAttribute('src', src);
+    133|     expect(published).toHaveAttribute('sandbox', sandbox);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/features/recipe-editor/__tests__/StepReview.test.tsx > T027 review and reader content > omits an invalid video in both views: http://youtu.be/dQw4w9WgXcQ
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <iframe
+  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+  allowfullscreen=""
+  loading="lazy"
+  src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"
+  title="Video: Canh rau"
+/> instead
+ ❯ src/features/recipe-editor/__tests__/StepReview.test.tsx:144:58
+    142|       renderReader(reader({ url }));
+    143|       await screen.findByRole('heading', { name: 'Canh rau', level: 1 …
+    144|       expect(screen.queryByTitle('Video: Canh rau')).not.toBeInTheDocu…
+       |                                                          ^
+    145|     },
+    146|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 3 passed (8)
+   Start at  17:12:17
+   Duration  5.75s (transform 1.11s, setup 585ms, collect 1.61s, tests 1.78s, environment 557ms, prepare 426ms)
+
