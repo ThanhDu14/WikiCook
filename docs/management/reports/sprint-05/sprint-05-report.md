@@ -27,6 +27,7 @@
 | 11/12/2026 | 0.12-draft | Added a separately operated Codex browser audit on an isolated baseline/modified build, with UI screenshots and bounded header/Admin fixes. Recorded the reproduced shopping-checkbox reload failure without rewriting Hưng’s manual results or asserting meeting-time demo/RC acceptance. | SCRUM-94 / SCRUM-114 |
 | 11/12/2026 | 0.13-draft | Added the separately executed online shopping tick persistence repair/retest, preserving earlier Fail evidence and manual reports. Server-backed check/uncheck, reload/new-session readback and failure rollback verified; full offline sync/RC and assigned review remain pending. | SCRUM-94 / SCRUM-114; 040 follow-up |
 | 13/12/2026 | 0.14-draft | Updated §2.3 from Hưng’s confirmations and added §2.4 covering the PA5 review, both retrospectives and follow-up responsibilities. Kept the later demo evidence separate. | SCRUM-114 / SCRUM-115 |
+| 13/12/2026 | 0.15-draft | Added §3.7: the SCRUM-126 result for 030/031 (task decisions with evidence, contract comparison on a Compose build of `main @ 2249b29`, mirrors synchronized, gaps and owners). | [SCRUM-126](https://wikicook.atlassian.net/browse/SCRUM-126) |
 
 ## 1. Sprint 05 Overview and Jira Backlog
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -541,3 +542,41 @@ This section supplements §3.1–3.5 using **main @ `6146583`**, the current Jir
 | Retroactive records / open evidence | SCRUM-118–123 remain Done. #146/#164/#165/#167/#168 are still open at observation; their results/drafts are branch evidence. | Keep existing ticket provenance and pending assigned reviews. #159 has a new revision awaiting a separate review. |
 
 This follow-up did not change Jira, another owner's artifacts/checkboxes, deadlines or meeting facts, and did not execute runtime tests. SCRUM-92 is not declared complete. Duy's review and the four owners' remaining reconciliation are still required.
+
+### 3.7. SCRUM-126 Result — 030/031 Meal Planners and AI (13/12/2026)
+*Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Nguyễn Thành Dự (ThanhDu14)*
+
+Source: **main @ `2249b29`**, the tests on that commit and the merged PRs #45, #62, #64, #65, #79 and #145 (031 US6/US7, 07/12; Jira [SCRUM-119](https://wikicook.atlassian.net/browse/SCRUM-119), [SCRUM-120](https://wikicook.atlassian.net/browse/SCRUM-120)). Each decision is written next to its task in `tasks.md` as "đối soát 13/12/2026, SCRUM-126". Earlier dated notes are kept.
+
+| Feature | Checked / open at baseline (03/12) | Checked / open now | Mirror files different |
+| --- | --- | --- | --- |
+| `030` | 115 / 5 | 119 / 3 | 0 (was 8) |
+| `031` | 85 / 37 | 109 / 13 | 0 (was 8) |
+
+Between 03/12 and today, the counts of `main` itself moved: 030 had 117 / 5 and 031 had 107 / 15 before this review. Ticked in this review, each with evidence:
+
+| Task | Evidence |
+| --- | --- |
+| 030 T024 | The `/api/**` rule in spec 010's `SecurityConfig`. `SecuredRoutesIT` R13 asserts 401 `UNAUTHENTICATED` on `/api/v1/meal-plans/{week}`. The controller uses `CurrentUserId`, a rename of the planned `CurrentUser.java`. |
+| 031 T100 | `tools/openapi-compare/compare.mjs` against `/v3/api-docs` of a Docker Compose build of `main @ 2249b29`: 031 has 5/5 operations and 030 has 9/9, with no difference and no extra route. |
+| 030 T109, 031 T104 | Both feature folders copied to `src/specs/` per `src/README.md` §5; `diff -r` is empty. |
+
+Still open, recorded with the reason and owner:
+- **Unblocked but not done.** 031 T085a: migrations V501/V502 now exist, but `JdbcTasteProfileQuery` is not a bean, so US7 runs with an empty taste profile.
+- **Partial.**
+  - T091: unit and reconcile-job tests only.
+  - T093: the archived-with-embedding case is untested.
+  - T095: the listener covers 3 of 4 events; `RecipesImportedEvent` does not exist, and `EmbeddingReconcileJob` covers imports.
+  - T101: quickstart partial.
+  - 030 T104: no real screen reader yet.
+- **Not run.**
+  - 030 T107 quickstart Q1–Q19 on the RC.
+  - 030 T108 and 031 T102 traceability.
+  - 031 T097 live evaluation (needs a key).
+  - 031 T098 security check.
+  - 031 T099 k6 script.
+- **Waiting on another PR.** 031 T103: `full-schema.md` still names `V302__ai.sql`; PR #162 (SCRUM-110) rewrites that section.
+- **Not started.** 031 T105–T107, the dish-role rework (FR-007a).
+
+Spec status lines now read "Implemented on main", followed by the open items. Only the contract comparison ran against a live build. Every other decision comes from reading source and tests, and is not an RC acceptance result.
+
