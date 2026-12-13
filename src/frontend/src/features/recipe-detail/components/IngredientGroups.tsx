@@ -1,3 +1,4 @@
+import { detailText } from '../strings.vi';
 export interface IngredientDisplayGroup {
   key: string;
   name: string | null;
@@ -15,7 +16,7 @@ export function IngredientGroups({ groups, checkable = false, headingLevel = 3 }
       <ul aria-label={group.name ?? undefined}
         style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 0 }}>
         {group.rows.map(row => {
-          const text = <span className="wx-ingredient-text">{row.line}{row.optional && <span className="wk-muted"> (tùy chọn)</span>}</span>;
+          const text = <span className="wx-ingredient-text">{row.line}{row.optional && <span className="wk-muted"> {detailText.optional}</span>}</span>;
           return <li key={row.key}>
             {checkable
               ? <label className="wk-check"><input type="checkbox" />{text}</label>

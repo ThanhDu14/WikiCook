@@ -114,6 +114,7 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-095](#ai-095) | Codex desktop, Linux; model và phiên bản ứng dụng chưa được Hưng xác nhận cho phiên này | 11/12/2026; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-095; ảnh Web là artifact kiểm thử, không phải ảnh/lịch sử truy cập AI | Codex tự thao tác browser, sửa code và chạy kiểm tra; Hưng yêu cầu đánh giá lại, chưa xác nhận tự chạy bản sửa | UI sửa local đã kiểm tra; tick đi chợ mất sau F5 còn Fail, chưa RC/peer review |
 | [AI-096](#ai-096) | Codex desktop, Linux; model/phiên bản ứng dụng chưa được Hưng xác nhận cho phiên này | 11/12/2026; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-096; screenshot Web và kết quả lệnh là artifact kiểm thử | Codex sửa frontend/backend, chạy test/Web và ghi báo cáo; Hưng yêu cầu sửa, chưa xác nhận tự chạy lại | Tick/bỏ tick online sau server ACK giữ qua F5; full offline sync/RC và review còn riêng |
 | [AI-097](#ai-097) | Codex desktop, Linux; model/phiên bản ứng dụng chưa được Hưng xác nhận cho phiên này | 11/12/2026; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-097; nhật ký tự khai, không đính kèm lịch sử chat AI | Codex rà soát/đóng gói Git và chuẩn bị PR theo ủy quyền; không có lượt Hưng tự chạy lại mới | Trạng thái đóng gói tham chiếu Git/PR; chưa peer approve hoặc RC acceptance |
+| [AI-098](#ai-098) | Codex desktop, Linux, model và phiên bản ứng dụng chưa xác nhận | 13/12/2026, giờ truy cập chưa xác nhận | Prompt nguyên văn ở AI-098, không đính kèm lịch sử chat | Hưng giao việc, Codex sửa mã và chạy kiểm thử | Đã kiểm tra cục bộ, chờ review và RC |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -220,6 +221,7 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-095](#ai-095) | SCRUM-94/SCRUM-114: tự chạy demo Web, chụp trước/sau và sửa header/Admin responsive | 11/12/2026; giờ truy cập AI chưa xác nhận | Nhánh fix/SCRUM-94-demo-ui-audit; baseline main 2497a01, patch/image hashes và browser evidence |
 | [AI-096](#ai-096) | 040: sửa tick nguyên liệu bị mất sau F5 và kiểm thử Web lại | 11/12/2026; giờ truy cập AI chưa xác nhận | Nhánh fix/SCRUM-94-demo-ui-audit; real PATCH/SQL/Web evidence, lịch sử Fail giữ nguyên |
 | [AI-097](#ai-097) | SCRUM-94: đóng gói bản sửa giao diện/tick và chuẩn bị gửi Duy review | 11/12/2026; giờ truy cập AI chưa xác nhận | Nhánh fix/SCRUM-94-demo-ui-audit; baseline main 2497a01, source/evidence của AI-095/096 |
+| [AI-098](#ai-098) | SCRUM-94/T005 — Chuẩn hóa tiếng Việt cho Recipe Editor và Recipe Detail | 13/12/2026, giờ truy cập chưa xác nhận | main d23df10, hai bộ chuỗi, Vitest và Spec Kit 060 |
 
 ---
 
@@ -4335,6 +4337,22 @@ Bản ghi được soạn tại bước chuẩn bị commit. Các câu “uncomm
 - Commit dự kiến: `fix(SCRUM-94): improve demo layouts and persist shopping checks`; nhánh `fix/SCRUM-94-demo-ui-audit`, base `main`, reviewer dự kiến `DucDuyNguyen15-IT` (Duy).
 - Trước đóng gói không có PR trùng head này; không có conflict với main tại lúc fetch. Giữ các bản báo cáo/biên bản và ledger thủ công đã xác nhận như nguồn riêng; không suy chúng chứng minh demo trong họp hoặc tự đóng SCRUM-114.
 - Chỉ ủy quyền bàn giao review; không merge PR, không chuyển trạng thái Jira hoặc coi yêu cầu review là approval. Các gate offline đầy đủ/thiết bị/live/RC vẫn riêng.
+
+<a id="ai-098"></a>
+
+## Mục 98 — SCRUM-94/T005 — Chuẩn hóa tiếng Việt trong trình soạn và trang chi tiết công thức (13/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex desktop trên Linux, Git, Node.js 22.23.4, Vitest, TypeScript, Vite và ESLint. Model và phiên bản ứng dụng chưa được Hưng xác nhận cho phiên này. |
+| 2. Thời gian truy cập (ngày và giờ) | 13/12/2026 (UTC+7), chưa xác nhận giờ truy cập AI. |
+| 3. Prompt / yêu cầu đầu vào | “Bạn hãy bắt đầu SCRUM-94/T005 theo đề xuất nhé, tạo nhánh riêng từ main, chuẩn hóa các chuỗi tiếng Việt của Recipe Editor và Recipe Detail, chạy kiểm thử và cập nhật Spec Kit cùng AI log giúp tôi.” |
+| 4. Mục đích sử dụng AI | Tập trung nội dung tiếng Việt của 060, giữ hướng dẫn theo từng trường và kiểm tra hồi quy. |
+| 5. Nội dung do AI tạo/sửa | Codex tạo nhánh từ main `d23df10`, trích xuất hai bộ chuỗi, chuyển các thành phần giao diện sang dùng chung, chỉnh câu báo ngoại tuyến theo quickstart, viết test và đồng bộ hai bản tasks.md. Codex đối chiếu đủ 11 mã lỗi giữa OpenAPI, Java, bảng thông báo và test. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng chọn phạm vi T005 và yêu cầu kiểm thử. Codex sửa mã, chạy lệnh và tổng hợp kết quả. Chưa có xác nhận Hưng tự chạy lại hoặc nghiệm thu. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn của Hưng, không đính kèm ảnh hay lịch sử chat. Có thể đối chiếu diff nhánh `refactor/SCRUM-94-vietnamese-strings-t005`, [test tiếng Việt](../../src/frontend/src/features/recipe-editor/__tests__/strings.vi.test.ts) và [Spec Kit 060](../../specs/060-recipe-editor/tasks.md). |
+
+Lượt build đầu báo TS2307 do đường dẫn import kiểu Difficulty sau khi tách file. Codex đã sửa và build lại thành công, Vite cảnh báo kích thước chunk. Vitest đạt 1272/1272 test trong 158 file, ESLint có 4 cảnh báo và 0 lỗi. Đây là kiểm tra frontend cục bộ, chưa chạy lại trên trình duyệt thật hoặc RC. T030 và T042 vẫn mở.
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 

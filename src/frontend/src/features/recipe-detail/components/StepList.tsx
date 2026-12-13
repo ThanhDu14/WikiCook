@@ -1,3 +1,4 @@
+import { detailText } from '../strings.vi';
 import { useState } from 'react';
 import { timerLabel } from '../lib/format';
 import type { RecipeStep } from '../types';
@@ -26,7 +27,7 @@ export function StepList({ steps }: { steps: RecipeStep[] }) {
             {step.imageUrls.length > 0 && (
               <div className="wx-step__photos">
                 {step.imageUrls.map((url, index) => (
-                  <StepImage key={url} url={url} alt={`Bước ${step.position} – ảnh ${index + 1}`} />
+                  <StepImage key={url} url={url} alt={detailText.stepPhoto(step.position, index + 1)} />
                 ))}
               </div>
             )}
