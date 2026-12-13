@@ -43,10 +43,6 @@ export const vi = {
     VEGAN: 'Thuần chay',
   } satisfies Record<DietLabel, string>,
 
-  /** Dev-only preview route `/dev/nutrition/:recipeId` (T043), until the 060 recipe page embeds the blocks. */
-  devPreviewTitle: (recipeId: number) => `Xem thử dinh dưỡng · công thức #${recipeId}`,
-  devPreviewInvalid: 'Mã công thức không hợp lệ',
-
   /** Planner and search totals (030, 020). */
   missingDishes: (n: number) => `${n} món chưa có số liệu`,
 

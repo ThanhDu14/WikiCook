@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { NotFoundPage } from '@/app/NotFoundPage';
 import { RecipeSaveControl } from '@/features/collections/components/RecipeSaveControl';
+import { AiDietLabels, AllergenArea, NutritionBlock } from '@/features/nutrition';
 import { AddToPlanButton } from '@/features/meal-planner/components/AddToPlanButton';
 import { ReviewSection } from '@/features/reviews/ReviewSection';
 import { RecipeIngredientsPanel } from '@/features/shopping-list/components/RecipeIngredientsPanel';
@@ -200,6 +201,10 @@ export function RecipeDetailPage() {
 
       <div className="wx-split wx-split--left wx-detail__split">
         <div className="wx-aside sx-stack">
+          {/* 090 allergens from the checked ingredient catalogue, never the AI (FR-017); first, as in W-NU02 */}
+          <BlockSlot owner="090">
+            {recipe.status === 'PUBLISHED' && <AllergenArea recipeId={recipe.id} />}
+          </BlockSlot>
           {/* 040 shopping list: servings selector + "Thêm vào danh sách đi chợ" */}
           <BlockSlot owner="040">
             <RecipeIngredientsPanel
@@ -231,8 +236,15 @@ export function RecipeDetailPage() {
               </ul>
             </section>
           )}
-          {/* 090 nutrition and allergens: not built yet */}
-          <BlockSlot owner="090" />
+          {/* 090 AI estimate per serving and AI diet labels; only a published recipe has an estimate (FR-001) */}
+          <BlockSlot owner="090">
+            {recipe.status === 'PUBLISHED' && (
+              <div className="sx-stack">
+                <NutritionBlock recipeId={recipe.id} />
+                <AiDietLabels recipeId={recipe.id} />
+              </div>
+            )}
+          </BlockSlot>
         </div>
 
         <div className="sx-stack" style={{ gap: 32, minWidth: 0 }}>

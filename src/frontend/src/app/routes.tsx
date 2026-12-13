@@ -24,7 +24,6 @@ import { ModerationQueuePage } from '@/features/admin/pages/ModerationQueuePage'
 import { ReportDetailPage } from '@/features/admin/pages/ReportDetailPage';
 import { ReportsQueuePage } from '@/features/admin/pages/ReportsQueuePage';
 import { MealPlannerPage } from '@/features/meal-planner/pages/MealPlannerPage';
-import { NutritionPreviewPage } from '@/features/nutrition/pages/NutritionPreviewPage';
 import { HomePage } from '@/features/search/pages/HomePage';
 import { SearchResultsPage } from '@/features/search/pages/SearchResultsPage';
 import { ShoppingHistoryPage } from '@/features/shopping-list/ShoppingHistoryPage';
@@ -154,9 +153,6 @@ export const routes: RouteObject[] = [
       },
       // The import of a week (030 "Đi chợ", 031 "Lưu thực đơn"): the list opens its import dialog for ?weekStart=.
       { path: 'shopping-list/import', element: <ShoppingListImportRedirect /> },
-      // 090 T043: preview of the nutrition and allergen blocks until the recipe page of 060 embeds them (T088).
-      // Dev builds only: not routed in production.
-      ...(import.meta.env.DEV ? [{ path: 'dev/nutrition/:recipeId', element: <NutritionPreviewPage /> }] : []),
       { path: '*', element: <NotFoundPage /> },
     ],
   },
