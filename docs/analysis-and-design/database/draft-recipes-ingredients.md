@@ -2,6 +2,8 @@
 
 *Soạn bởi: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Review: Lê Quốc Hưng (LqHung06) – phần `ingredients` dùng cho shopping list | Trạng thái: **bản nháp gửi nhóm trước T3 13/10***
 
+> **Đã lỗi thời (SCRUM-110, 09/12/2026):** đây là bản nháp thiết kế trước khi viết migration. Schema thật nằm ở [full-schema.md](full-schema.md), lập từ `V001`–`V503`; khi hai file khác nhau thì `full-schema.md` đúng. Một số khác biệt đã biết: `recipes.search_vector` được tính bằng hàm `f_recipe_search_vector` (`V204`), không do service tự ghép; các cột `recipes.client_draft_id` (`V205`), `recipes.view_count` và `ingredients.is_active` (`V503`) chưa có trong bản nháp này. File giữ lại để tra cứu lý do thiết kế, không dùng làm đặc tả.
+
 File này là bản nháp phần CSDL của B theo [mục 2 file phân công](../../management/w1-spec-design-assignment.md#2-phần-csdl-của-từng-người). Sau họp T4 14/10, nội dung đã chốt sẽ được chuyển vào `docs/analysis-and-design/database/README.md` (khung do A tạo) và file này sẽ bị xóa.
 
 Nguồn yêu cầu: [spec 020](../../../specs/020-recipe-search-filter/spec.md) (tìm kiếm, lọc) và [spec 060](../../../specs/060-recipe-editor/spec.md) (wizard, vòng đời công thức).
