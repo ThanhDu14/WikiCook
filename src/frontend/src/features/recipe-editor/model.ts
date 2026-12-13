@@ -1,6 +1,6 @@
 import { videoEmbedUrl as videoPreview } from '../recipe-detail/lib/video';
 import type {
-  Difficulty, EditorOptions, GeneralInput, IngredientRowInput, Issue, LookupOption as Option, MyRecipeCard,
+  EditorOptions, GeneralInput, IngredientRowInput, Issue, LookupOption as Option, MyRecipeCard,
   RecipeDraft as RecipeDraftDto, RecipeDraftInput, RecipeStatus, StepInput,
 } from './types';
 
@@ -22,17 +22,7 @@ export type RecipeDraft = DraftInput & Pick<RecipeDraftDto, 'id' | 'status' | 'i
 };
 export type RecipeCard = MyRecipeCard;
 
-export const difficultyNames: Record<Difficulty, string> = { EASY: 'Dễ', MEDIUM: 'Vừa', HARD: 'Khó' };
-
-export const stepNames = ['Thông tin chung', 'Nguyên liệu', 'Dụng cụ', 'Các bước', 'Video', 'Xem lại'];
-export const statusNames: Record<RecipeStatus, string> = {
-  DRAFT: 'Bản nháp',
-  PENDING: 'Chờ duyệt',
-  PUBLISHED: 'Đã xuất bản',
-  REJECTED: 'Từ chối',
-  REVISION_REQUESTED: 'Cần chỉnh sửa',
-  ARCHIVED: 'Đã lưu trữ',
-};
+export { difficultyNames, issueMessage, statusNames, stepNames } from './strings.vi';
 
 // Compatibility exports for existing editor consumers; document operations live together.
 export { emptyDraft, draftInput, withRowKeys, ingredientGroups } from './lib/draftDocument';
@@ -136,25 +126,3 @@ export function validateDraft(draft: DraftInput, cover: string | null | undefine
 export const validDraftKey = (value: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 export const statusClass = (status: RecipeStatus) => 'wk-badge wk-badge--status wk-badge--' +
   (status === 'REVISION_REQUESTED' ? 'revision' : status.toLowerCase());
-
-export function issueMessage({ field, code }: Issue) {
-  if (field === 'general.title' && ['REQUIRED', 'TOO_SHORT', 'TOO_LONG'].includes(code)) return 'Nhập tên công thức từ 5 đến 100 ký tự.';
-  if (code === 'OUT_OF_RANGE') {
-    if (field.endsWith('timerSeconds')) return 'Hẹn giờ từ 10 đến 86400 giây.';
-    if (field === 'general.servings') return 'Nhập từ 1 đến 50 khẩu phần.';
-    return 'Nhập số phút từ 0 đến 1440.';
-  }
-  if (code === 'REQUIRED' && field === 'ingredients') return 'Thêm ít nhất một nguyên liệu.';
-  if (code === 'REQUIRED' && field === 'steps') return 'Thêm ít nhất một bước nấu.';
-  const messages: Record<string, string> = {
-    REQUIRED: 'Bổ sung thông tin này.', TOO_SHORT: 'Nội dung chưa đủ dài.', TOO_LONG: 'Nội dung vượt giới hạn ký tự.',
-    TOO_MANY: 'Có quá nhiều lựa chọn hoặc mục nhập. Hãy giảm số lượng.',
-    TOTAL_TIME_ZERO: 'Tổng thời gian phải lớn hơn 0.',
-    INACTIVE_OPTION: 'Lựa chọn này đã ngừng sử dụng. Hãy chọn giá trị khác.',
-    UNKNOWN_OPTION: 'Lựa chọn này không còn tồn tại. Hãy chọn giá trị khác.',
-    INVALID_QUANTITY: 'Nhập lượng lớn hơn 0, ví dụ 1/2 hoặc 0,5.',
-    INVALID_VIDEO_URL: 'Dùng liên kết video HTTPS từ YouTube hoặc TikTok.',
-    DUPLICATE_INGREDIENT: 'Nguyên liệu này đã có trong nhóm. Bạn có thể giữ cả hai hoặc gộp lượng vào một dòng rồi xóa dòng còn lại.',
-  };
-  return messages[code] ?? 'Kiểm tra giá trị này.';
-}

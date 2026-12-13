@@ -128,7 +128,7 @@ describe('the 060 recipe editor preview', () => {
     const view = renderWithAuth(routes, path);
     const field = await screen.findByRole('textbox', { name: /Video YouTube/ });
     fireEvent.change(field, { target: { value: 'https://youtu.be/dQw4w9WgXcQ' } });
-    expect(screen.getByText('Ngoại tuyến · thay đổi được giữ trên máy này')).toBeInTheDocument();
+    expect(screen.getByText('Ngoại tuyến — đã lưu trên máy này')).toBeInTheDocument();
     view.unmount();
     const resumed = renderWithAuth(routes, path);
     expect(await screen.findByDisplayValue('https://youtu.be/dQw4w9WgXcQ')).toBeInTheDocument();
