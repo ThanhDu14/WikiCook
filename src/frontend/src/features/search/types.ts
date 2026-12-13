@@ -5,6 +5,9 @@
 
 export type TimeRange = 'LE15' | 'LE30' | 'LE60' | 'GT60';
 
+/** Calorie bands per serving from the AI estimate of 090 (US6-1); bounds included, 500 is in FROM_300_TO_500. */
+export type CalorieRange = 'UNDER_300' | 'FROM_300_TO_500' | 'FROM_500_TO_800' | 'OVER_800';
+
 export type Difficulty = 'EASY' | 'MEDIUM' | 'HARD';
 
 export type DietFilter = 'VEGETARIAN' | 'VEGAN' | 'PESCATARIAN';
@@ -33,6 +36,8 @@ export interface RecipeCard {
   reviewCount: number;
   cuisine?: string | null;
   conflicts: Conflict[];
+  /** AI estimate per serving (090) when shown; null or absent otherwise. Display only. */
+  kcal?: number | null;
 }
 
 export interface AppliedFilters {
@@ -42,6 +47,7 @@ export interface AppliedFilters {
   difficulties: Difficulty[];
   methods: TaxonomyOption[];
   diet?: DietFilter | null;
+  calories?: CalorieRange | null;
 }
 
 export interface DietaryNotice {
@@ -83,6 +89,7 @@ export interface SearchState {
   difficulty?: Difficulty[];
   method?: string[];
   diet?: DietFilter;
+  calories?: CalorieRange;
   sort?: SearchSort;
   page?: number;
   showHidden?: boolean;

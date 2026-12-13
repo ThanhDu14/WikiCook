@@ -26,13 +26,20 @@ wikicook.ai.nutrition:
 
 ## 2. Event nhận từ module công thức (060 – B, 100 – E)
 
-Cùng event 031 nghe (031 contracts/integration.md mục 2), publish trong transaction đổi trạng thái:
+Luồng duyệt phát event trong transaction đổi trạng thái. Luồng nhập bằng psql dùng một transaction chuyển tiếp sau khi nhập thành công.
 
 ```java
 public record RecipePublishedEvent(long recipeId) {}                     // duyệt lần đầu, khôi phục ARCHIVED
 public record RecipeRevisionApprovedEvent(long recipeId, boolean ingredientsOrServingsChanged) {}
 public record RecipesImportedEvent(List<Long> recipeIds) {}              // seed import dữ liệu cào
 ```
+
+Sau migration V506, `tools/angingon-scraper/import.sql` ghi ID của các món mới `PUBLISHED`
+vào `nutrition_import_outbox` trong cùng transaction nhập. Khi worker chạy, `NutritionImportRelay`
+kiểm tra mỗi 5 giây, nhận tối đa 50 ID và phát `RecipesImportedEvent` trong transaction Spring.
+Nếu ứng dụng dừng trước khi ghi kết quả khởi tạo, sau 5 phút ID có thể được nhận lại.
+Món không còn công khai hoặc đã có dòng `recipe_nutrition` (kể cả `FAILED`) được loại khỏi bảng chờ.
+Việc chạy lại cùng `source_url` không tạo yêu cầu mới.
 
 090 xử lý bằng `@TransactionalEventListener(phase = AFTER_COMMIT)`; listener chỉ tính fingerprint,
 ghi dòng `recipe_nutrition` (transaction mới, `REQUIRES_NEW`) và đưa việc vào `NutritionQueue` –

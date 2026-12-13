@@ -1,5 +1,7 @@
+import { VALID_CALORIE_RANGES } from '../lib/searchState';
 import { strings } from '../strings.vi';
 import type {
+  CalorieRange,
   Difficulty,
   DietFilter,
   SearchOptions,
@@ -50,6 +52,12 @@ export function FilterPanel({
     const nextDiet = selected.diet === diet ? undefined : diet;
     const next = { ...selected, diet: nextDiet };
     if (!nextDiet) delete next.diet;
+    onChange(next);
+  };
+
+  const handleToggleCalories = (calories: CalorieRange) => {
+    const next = { ...selected, calories: selected.calories === calories ? undefined : calories };
+    if (!next.calories) delete next.calories;
     onChange(next);
   };
 
@@ -217,6 +225,30 @@ export function FilterPanel({
           </div>
         </div>
       )}
+
+      {/* Calorie group (single choice): fixed bands of the AI estimate of 090, not an option of 020 */}
+      <div className="sx-stack" style={{ gap: '8px', paddingTop: '12px', borderTop: '1px solid var(--color-border)' }}>
+        <p className="wk-label" style={{ margin: 0 }}>
+          {strings.filters.calorieGroup}
+        </p>
+        <div className="wk-chips" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          {VALID_CALORIE_RANGES.map((band) => {
+            const active = selected.calories === band;
+            return (
+              <button
+                key={band}
+                className={`wk-chip ${active ? 'wk-chip--active' : ''}`}
+                type="button"
+                onClick={() => handleToggleCalories(band)}
+                style={{ minHeight: '44px', minWidth: '44px' }}
+                aria-pressed={active}
+              >
+                {strings.calorieRange[band]}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       {/* Diet group */}
       {options.diets && options.diets.length > 0 && (

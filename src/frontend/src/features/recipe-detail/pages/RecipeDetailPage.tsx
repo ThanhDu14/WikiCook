@@ -1,7 +1,9 @@
+import { detailText } from '../strings.vi';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { NotFoundPage } from '@/app/NotFoundPage';
 import { RecipeSaveControl } from '@/features/collections/components/RecipeSaveControl';
+import { AiDietLabels, AllergenArea, NutritionBlock } from '@/features/nutrition';
 import { AddToPlanButton } from '@/features/meal-planner/components/AddToPlanButton';
 import { ReviewSection } from '@/features/reviews/ReviewSection';
 import { RecipeIngredientsPanel } from '@/features/shopping-list/components/RecipeIngredientsPanel';
@@ -30,7 +32,7 @@ function Cover({ recipe, title }: { recipe: RecipeDetail; title: string }) {
       </div>
     );
   }
-  return <div className="wk-photo wk-photo--warm wx-detail__cover" role="img" aria-label={`Ảnh ${title}`} />;
+  return <div className="wk-photo wk-photo--warm wx-detail__cover" role="img" aria-label={detailText.photo(title)} />;
 }
 
 /** `/recipes/:id`, W-NU01 (desktop) and NU01 (mobile): the recipe page of 060 with the blocks of the other specs. */
@@ -74,7 +76,7 @@ export function RecipeDetailPage() {
 
   if (state.kind === 'loading') {
     return (
-      <div className="sx-stack" style={{ gap: 24 }} role="status" aria-label="Đang tải công thức" aria-busy="true" data-testid="detail-skeleton">
+      <div className="sx-stack" style={{ gap: 24 }} role="status" aria-label={detailText.loading} aria-busy="true" data-testid="detail-skeleton">
         <div className="wk-skel" style={{ height: 20, width: 240 }} />
         <div className="wx-hero">
           <div className="wk-skel" style={{ aspectRatio: '4 / 3', borderRadius: 24 }} />
@@ -90,10 +92,10 @@ export function RecipeDetailPage() {
   if (state.kind === 'notFound') {
     return (
       <div className="wk-state">
-        <h1 ref={heading} tabIndex={-1} className="wk-h2">Công thức này không còn tồn tại</h1>
-        <p>Có thể công thức đã bị gỡ hoặc đường dẫn không đúng.</p>
+        <h1 ref={heading} tabIndex={-1} className="wk-h2">{detailText.missing}</h1>
+        <p>{detailText.missingHint}</p>
         <Link className="wk-btn wk-btn--secondary" to="/">
-          Về Khám phá
+          {detailText.backToExplore}
         </Link>
       </div>
     );
@@ -102,7 +104,7 @@ export function RecipeDetailPage() {
   if (state.kind === 'error') {
     return (
       <div className="wk-state wk-state--error" role="alert">
-        <h1 ref={heading} tabIndex={-1} className="wk-h3">Không tải được công thức</h1>
+        <h1 ref={heading} tabIndex={-1} className="wk-h3">{detailText.loadError}</h1>
         <button
           type="button"
           className="wk-btn wk-btn--secondary"
@@ -112,7 +114,7 @@ export function RecipeDetailPage() {
             setAttempt((n) => n + 1);
           }}
         >
-          Thử lại
+          {detailText.retry}
         </button>
       </div>
     );
@@ -120,7 +122,7 @@ export function RecipeDetailPage() {
 
   const { recipe } = state;
   // Presentation only: incomplete drafts retain their null fields for editing/validation.
-  const title = recipe.title?.trim() ? recipe.title : 'Công thức chưa đặt tên';
+  const title = recipe.title?.trim() ? recipe.title : detailText.untitled;
   const eyebrow = [recipe.category?.name, recipe.cuisine?.name].filter(Boolean).join(' · ');
   const ingredients = recipe.ingredientGroups.flatMap((group) =>
     group.items.map((item) => ({ ...item, group: group.name })),
@@ -130,8 +132,8 @@ export function RecipeDetailPage() {
   return (
     // keyed by recipe: moving to another recipe starts its blocks (servings, reviews) afresh
     <div key={recipe.id} className="sx-stack wx-detail" style={{ gap: 32 }}>
-      <nav className="wx-crumbs" aria-label="Vị trí">
-        <Link to="/">Khám phá</Link>
+      <nav className="wx-crumbs" aria-label={detailText.breadcrumb}>
+        <Link to="/">{detailText.explore}</Link>
         {recipe.category && <Link to={`/search?category=${recipe.category.slug}`}>{recipe.category.name}</Link>}
         <span aria-current="page">{title}</span>
       </nav>
@@ -143,21 +145,21 @@ export function RecipeDetailPage() {
           <h1 ref={heading} tabIndex={-1} className="wk-display">{title}</h1>
           <div className="wk-meta">
             {recipe.totalTimeMinutes != null && <span>{minutesLabel(recipe.totalTimeMinutes)}</span>}
-            <span>{recipe.difficulty == null ? 'Chưa chọn độ khó' : DIFFICULTY[recipe.difficulty]}</span>
-            {recipe.servings != null && <span>{`${recipe.servings} phần`}</span>}
+            <span>{recipe.difficulty == null ? detailText.noDifficulty : DIFFICULTY[recipe.difficulty]}</span>
+            {recipe.servings != null && <span>{detailText.servings(recipe.servings)}</span>}
             {recipe.ratingAvg != null ? (
               <span className="wk-rating">
                 <strong>{ratingLabel(recipe.ratingAvg)}</strong> ({recipe.reviewCount})
               </span>
             ) : (
-              <span>Chưa có đánh giá</span>
+              <span>{detailText.noRatings}</span>
             )}
           </div>
           {(recipe.prepTimeMinutes != null || recipe.cookTimeMinutes != null) && (
             <p className="wk-small wk-muted">
               {[
-                recipe.prepTimeMinutes != null && `Sơ chế ${minutesLabel(recipe.prepTimeMinutes)}`,
-                recipe.cookTimeMinutes != null && `Nấu ${minutesLabel(recipe.cookTimeMinutes)}`,
+                recipe.prepTimeMinutes != null && detailText.prep(minutesLabel(recipe.prepTimeMinutes)),
+                recipe.cookTimeMinutes != null && detailText.cook(minutesLabel(recipe.cookTimeMinutes)),
               ]
                 .filter(Boolean)
                 .join(' · ')}
@@ -173,7 +175,7 @@ export function RecipeDetailPage() {
             {/* 050 cooking mode: it opens only published recipes, so a draft gets no dead link */}
             {recipe.status === 'PUBLISHED' && (
               <Link className="wk-btn wk-btn--primary wk-btn--lg" to={`/cooking/${recipe.id}`}>
-                Bắt đầu nấu
+                {detailText.startCooking}
               </Link>
             )}
             {/* 030 meal planner */}
@@ -200,6 +202,10 @@ export function RecipeDetailPage() {
 
       <div className="wx-split wx-split--left wx-detail__split">
         <div className="wx-aside sx-stack">
+          {/* 090 allergens from the checked ingredient catalogue, never the AI (FR-017); first, as in W-NU02 */}
+          <BlockSlot owner="090">
+            {recipe.status === 'PUBLISHED' && <AllergenArea recipeId={recipe.id} />}
+          </BlockSlot>
           {/* 040 shopping list: servings selector + "Thêm vào danh sách đi chợ" */}
           <BlockSlot owner="040">
             <RecipeIngredientsPanel
@@ -222,7 +228,7 @@ export function RecipeDetailPage() {
           {recipe.equipment.length > 0 && (
             <section className="wx-panel" aria-labelledby="equipment-heading">
               <h2 id="equipment-heading" className="wk-h3">
-                Dụng cụ
+                {detailText.equipment}
               </h2>
               <ul style={{ margin: 0, paddingLeft: 20 }}>
                 {recipe.equipment.map((item) => (
@@ -231,29 +237,36 @@ export function RecipeDetailPage() {
               </ul>
             </section>
           )}
-          {/* 090 nutrition and allergens: not built yet */}
-          <BlockSlot owner="090" />
+          {/* 090 AI estimate per serving and AI diet labels; only a published recipe has an estimate (FR-001) */}
+          <BlockSlot owner="090">
+            {recipe.status === 'PUBLISHED' && (
+              <div className="sx-stack">
+                <NutritionBlock recipeId={recipe.id} />
+                <AiDietLabels recipeId={recipe.id} />
+              </div>
+            )}
+          </BlockSlot>
         </div>
 
         <div className="sx-stack" style={{ gap: 32, minWidth: 0 }}>
           <section className="sx-stack" style={{ gap: 16 }} aria-labelledby="steps-heading">
             <h2 id="steps-heading" className="wk-h2">
-              Các bước
+              {detailText.steps}
             </h2>
             {recipe.steps.length > 0 ? (
               <StepList steps={recipe.steps} />
             ) : (
-              <p className="wk-muted">Công thức chưa có bước làm.</p>
+              <p className="wk-muted">{detailText.noSteps}</p>
             )}
           </section>
 
           {embed && (
             <section className="sx-stack" style={{ gap: 12 }} aria-labelledby="video-heading">
               <h2 id="video-heading" className="wk-h2">
-                Video
+                {detailText.video}
               </h2>
               <div className="wx-detail__video">
-                <VideoPlayer src={embed} title={`Video: ${title}`} />
+                <VideoPlayer src={embed} title={detailText.videoTitle(title)} />
               </div>
             </section>
           )}
@@ -266,7 +279,7 @@ export function RecipeDetailPage() {
       <BlockSlot owner="070">
         <section className="sx-stack" style={{ gap: 16 }} aria-labelledby="reviews-heading">
           <h2 id="reviews-heading" className="wk-h2">
-            Đánh giá
+            {detailText.reviews}
           </h2>
           <ReviewSection recipeId={recipe.id} recipeTitle={title} isRecipeAuthor={recipe.isOwner} />
         </section>

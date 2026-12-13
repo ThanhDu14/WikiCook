@@ -1,3 +1,4 @@
+import { editorText } from './strings.vi';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 
 export function WizardDialog({ title, children, onCancel }: {
@@ -41,7 +42,7 @@ export function WizardDialog({ title, children, onCancel }: {
 export function DraftVersion({ label, title, timestamp }: { label: string; title?: string | null; timestamp?: string }) {
   return <div className="wk-banner wk-banner--info">
     <h3>{label}</h3>
-    <p><strong>{title?.trim() || 'Công thức chưa đặt tên'}</strong></p>
-    {timestamp ? <time dateTime={timestamp}>{new Date(timestamp).toLocaleString('vi-VN')}</time> : <span>Chưa ghi nhận thời gian cập nhật</span>}
+    <p><strong>{title?.trim() || editorText.untitled}</strong></p>
+    {timestamp ? <time dateTime={timestamp}>{new Date(timestamp).toLocaleString('vi-VN')}</time> : <span>{editorText.unknownTime}</span>}
   </div>;
 }

@@ -14,6 +14,7 @@ import { AdminLayout } from '@/features/admin/components/AdminLayout';
 import { AdminAuditLogsPage } from '@/features/admin/pages/AdminAuditLogsPage';
 import { AdminDashboardPage } from '@/features/admin/pages/AdminDashboardPage';
 import { AdminFeaturedPage } from '@/features/admin/pages/AdminFeaturedPage';
+import { registerNutritionAdminPage } from '@/features/admin/lib/adminSlotRegistry';
 import { AdminNutritionSlotPage } from '@/features/admin/pages/AdminNutritionSlotPage';
 import { AdminTaxonomyPage } from '@/features/admin/pages/AdminTaxonomyPage';
 import { AdminUsersPage } from '@/features/admin/pages/AdminUsersPage';
@@ -42,10 +43,15 @@ import { RecipeWizardPage } from '@/features/recipe-editor/RecipeWizardPage';
 import { MyRecipesPage } from '@/features/recipe-editor/MyRecipesPage';
 import { SecurityPage } from '@/features/profile/pages/SecurityPage';
 import { PublicProfilePage } from '@/features/profile/pages/PublicProfilePage';
+import { NutritionAdminPage } from '@/features/nutrition/admin/NutritionAdminPage';
 import { AppLayout } from './AppLayout';
 import { NotFoundPage } from './NotFoundPage';
 
 // Opt in to v7 behaviour now so the later upgrade is a no-op.
+
+// Spec 090 fills the /admin/nutrition slot that spec 100 left in the admin area.
+registerNutritionAdminPage(NutritionAdminPage);
+
 export const routerFuture = {
   v7_relativeSplatPath: true,
   v7_fetcherPersist: true,
