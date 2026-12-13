@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-07",
+  "source": "209e376",
+  "week": "2026-12-14",
+  "execution": "Chromium browser-assisted; real frontend/API/database; local deterministic provider stub; not live AI or final RC",
+  "results": [
+    {
+      "id": "TC-UC-031-01-13",
+      "status": "Pass",
+      "actual": {
+        "newRecipeId": 14,
+        "submit": "PENDING",
+        "approval": "PUBLISHED via real Admin endpoint",
+        "embeddingEventObserved": true,
+        "maxMinutes10OnlyCandidate": true,
+        "unpublishedCounterpartExcluded": true,
+        "suppliedCandidateIds": [
+          14
+        ],
+        "generatedRecipeIds": [
+          14
+        ],
+        "publishedStatus": "PUBLISHED",
+        "sourceMode": "real API/database; local provider stub; catalogue meal flags configured as fixture before publication"
+      }
+    }
+  ]
+}

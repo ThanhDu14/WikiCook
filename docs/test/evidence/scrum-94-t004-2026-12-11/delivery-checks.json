@@ -1,0 +1,20 @@
+{
+  "baseline": "2497a01d0739e9940b9733c7273e7e913a637184",
+  "branch": "fix/SCRUM-94-recipe-dto-types-t004",
+  "AI_001_087_bodies_and_indices_preserved": true,
+  "AI_088_091_inherited_verbatim": true,
+  "AI_092_only_report_href_pinned": true,
+  "AI_093_new": true,
+  "AI_anchors": 93,
+  "AI_index_rows_per_id": 2,
+  "C_D_preserved": true,
+  "mirrors_byte_identical": [
+    "plan.md",
+    "tasks.md",
+    "contracts/openapi.yaml"
+  ],
+  "YAML_parse_and_targeted_nullability_checks": "passed",
+  "historical_reports_unchanged": true,
+  "diff_check": "passed",
+  "review_merge_RC": "pending"
+}

@@ -149,3 +149,7 @@ public interface DietaryProfilePort {
      - `MERGE`: Gộp thêm vào danh sách hiện tại.
      - `ARCHIVE_AND_NEW`: Lưu trữ danh sách cũ vào lịch sử và bắt đầu danh sách mới toanh.
   4. Bấm "Xác nhận tạo": Gọi `POST /api/v1/shopping-lists/import/meal-plan` với `excludedIngredientIds`, `servingOverrides` (chỉ các món đã đổi khẩu phần) và header `Idempotency-Key`. Khóa giữ nguyên khi thử lại đúng yêu cầu đó; đổi tuần, chế độ, lựa chọn hay khẩu phần thì sinh khóa mới.
+
+## Implementation note — checked-state repair (11/12/2026)
+
+The item PATCH checked-state subset is now implemented on `/api/v1/shopping-lists/items/{clientUuid}` and its `/active/items/{clientUuid}` alias: an explicit non-null `isChecked` boolean is required; response is `ShoppingListItemDto`. The caller comes from `CurrentUser`, with 404 for foreign/missing/archived/cleared items. This fixes persistence after successful online save and reload. Remaining fields of the design's `UpdateItemRequest`, clear/undo and batch/offline sync are still planned and are not implemented or validated by this increment. See `docs/test/shopping-checked-persistence-2026-12-11.md` for tests and limitations.

@@ -1,0 +1,25 @@
+{
+  "baselineMain": "2497a01d0739e9940b9733c7273e7e913a637184",
+  "branch": "feature/SCRUM-94-review-preview-t027",
+  "state": "uncommitted worktree; baseline SHA alone is not the tested implementation",
+  "sourceFilesSha256": {
+    "src/frontend/e2e/recipe-editor.spec.ts": "d7fed2176e2abfec7551715139dc7dfa5322a0aafdd28e8680de58200de8aa7a",
+    "src/frontend/src/features/recipe-detail/components/IngredientGroups.tsx": "522031d8043876adda8862223fe8f20c9aa4d9464092bcc6fbda6e503f69ba41",
+    "src/frontend/src/features/recipe-detail/components/VideoPlayer.tsx": "b3370c9def034ad618620131d0260fcaebe97b273bdcd746e01c4557e1ebd75d",
+    "src/frontend/src/features/recipe-detail/lib/format.ts": "19f8faef4e85ba943024cac3c7708b1b135ee968b69a7e99bcf520f5de92798e",
+    "src/frontend/src/features/recipe-detail/lib/video.ts": "0c07026a17913a460cfdc689c8bcd5af9f91cf0fabb990e2bf6144c9a9295d72",
+    "src/frontend/src/features/recipe-detail/pages/RecipeDetailPage.tsx": "d120a0d849f3ef1f7c33e071efbb967816a4faa0ce81040414b1d0a323339995",
+    "src/frontend/src/features/recipe-editor/RecipeReview.tsx": "698c62fc6501a81c5861add5d9852987abddc30aee6c082f9d6803658c08a5b3",
+    "src/frontend/src/features/recipe-editor/WizardFields.tsx": "300706c99661230a9e9e1768c9d0b9aca56db57da0ed7def4a6a2bc84ddb7bcf",
+    "src/frontend/src/features/recipe-editor/__tests__/RecipeWizardPage.test.tsx": "4c29c057f642a4a33dbf36060037feb783ccc252320493cf1ff200993b099ffc",
+    "src/frontend/src/features/recipe-editor/__tests__/StepReview.test.tsx": "f4211c375ac0033c45a2ee216fd80ba6331377f8cc2a27d89f992f6f10f57315",
+    "src/frontend/src/features/recipe-editor/lib/reviewContent.ts": "e81614a61bb780b933299adcd5780bf4226495116af7503ea88413dcf03d8b1a",
+    "src/frontend/src/features/recipe-editor/model.ts": "9647bb4980a02eb9a6268dfcc2c48776a5cb346b150165638bda3014e0a61b39",
+    "src/frontend/src/features/recipe-editor/recipe-editor.css": "ffd060bd1b8ebb75eb58ad60a2363e9b018b3070910593ad473903d526ecf2d3",
+    "src/frontend/src/features/shopping-list/components/RecipeIngredientsPanel.tsx": "37022308ee9e7e00b8d3602469322bea4ba9dd1b661b8a02dd42a7374d54a8b1",
+    "src/frontend/src/styles/wikicook-web.css": "c2ed7b516eeda4a8ce964894f8dc32198c2f6ed8cb58c258c6810ab3d7a4e62f"
+  },
+  "sourceSetSha256": "eb35e28382f1e29caa15faf9c1306178cdbf3ddad5dcb648d336e24309c11c0b",
+  "verificationScope": "Vitest happy-dom/MSW and Chromium per-test mocked HTTP; no live API/RC/physical device/provider playback acceptance",
+  "browserSourceNote": "Browser checks ran before removal of the unused .re-video CSS rule and addition of a parser return-type annotation/comment; these non-runtime cleanups are present in the final source hashes. Final Vitest and production build cover the final source."
+}

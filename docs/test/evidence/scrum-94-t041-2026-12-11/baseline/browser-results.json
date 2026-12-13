@@ -1,0 +1,608 @@
+{
+  "config": {
+    "argv": [
+      "/home/hungj2020/.nvm/versions/node/v22.23.4/bin/node",
+      "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/node_modules/.bin/playwright",
+      "test",
+      "--config=playwright.recipe-detail.config.ts"
+    ],
+    "configFile": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/playwright.recipe-detail.config.ts",
+    "rootDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e",
+        "testIgnore": [
+          "/(csp|stack-account).spec.ts/"
+        ],
+        "testMatch": [
+          "recipe-detail.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "phone",
+        "name": "phone",
+        "testDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e",
+        "testIgnore": [
+          "/(csp|stack-account).spec.ts/"
+        ],
+        "testMatch": [
+          "recipe-detail.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "desktop",
+        "testDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e",
+        "snapshotDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e",
+        "testIgnore": {},
+        "testMatch": "recipe-detail.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5194",
+          "locale": "vi-VN",
+          "timezoneId": "Asia/Ho_Chi_Minh",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "launchOptions": {
+            "slowMo": 0
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "desktop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "phone",
+        "testDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e",
+        "snapshotDir": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e",
+        "testIgnore": {},
+        "testMatch": "recipe-detail.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5194",
+          "locale": "vi-VN",
+          "timezoneId": "Asia/Ho_Chi_Minh",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "launchOptions": {
+            "slowMo": 0
+          },
+          "userAgent": "Mozilla/5.0 (Linux; Android 11; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Mobile Safari/537.36",
+          "viewport": {
+            "width": 360,
+            "height": 800
+          },
+          "screen": {
+            "width": 393,
+            "height": 851
+          },
+          "deviceScaleFactor": 2.75,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "phone"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/recipe-detail-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --host 127.0.0.1 --port 5194 --strictPort",
+      "url": "http://127.0.0.1:5194",
+      "reuseExistingServer": false,
+      "timeout": 60000,
+      "env": {
+        "VITE_API_PROXY_TARGET": "http://127.0.0.1:9"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "recipe-detail.spec.ts",
+      "file": "recipe-detail.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "keyboard reaches servings/checklist/save/import/plan controls and returns from dialogs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16095,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T11:15:36.012Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d856dc1aedf8b14ad73c-115ecd1f2697683ae03c",
+          "file": "recipe-detail.spec.ts",
+          "line": 132,
+          "column": 1
+        },
+        {
+          "title": "retry by keyboard moves focus to the recovered recipe heading",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7098,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Thử lại', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Thử lại', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Thử lại', exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Thử lại', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Thử lại', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Thử lại', exact: true })\u001b[22m\n\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts:184:23",
+                    "location": {
+                      "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts",
+                      "column": 23,
+                      "line": 184
+                    },
+                    "snippet": "  182 |   await page.goto('/recipes/101');\n  183 |   const retry = page.getByRole('button', { name: 'Thử lại', exact: true });\n> 184 |   await expect(retry).toBeVisible(); await tabTo(page, retry); await page.keyboard.press('Enter');\n      |                       ^\n  185 |   const title = page.getByRole('heading', { name: 'Gà kho gừng', level: 1 });\n  186 |   await expect(title).toBeVisible(); await capture(page, info, 'retry-desktop');\n  187 |   await expect(title).toBeFocused();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts",
+                        "column": 23,
+                        "line": 184
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Thử lại', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Thử lại', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Thử lại', exact: true })\u001b[22m\n\n\n  182 |   await page.goto('/recipes/101');\n  183 |   const retry = page.getByRole('button', { name: 'Thử lại', exact: true });\n> 184 |   await expect(retry).toBeVisible(); await tabTo(page, retry); await page.keyboard.press('Enter');\n      |                       ^\n  185 |   const title = page.getByRole('heading', { name: 'Gà kho gừng', level: 1 });\n  186 |   await expect(title).toBeVisible(); await capture(page, info, 'retry-desktop');\n  187 |   await expect(title).toBeFocused();\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts:184:23"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T11:15:52.826Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results/recipe-detail-retry-by-key-c04d7-he-recovered-recipe-heading-desktop/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts",
+                    "column": 23,
+                    "line": 184
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "d856dc1aedf8b14ad73c-61408dc6c23d7fa21c08",
+          "file": "recipe-detail.spec.ts",
+          "line": 177,
+          "column": 1
+        },
+        {
+          "title": "normal detail, cover/step image and video fit 360 px @phone",
+          "ok": true,
+          "tags": [
+            "phone"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2923,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T11:16:01.151Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d856dc1aedf8b14ad73c-a2237211bc6001d5e2d5",
+          "file": "recipe-detail.spec.ts",
+          "line": 92,
+          "column": 1
+        },
+        {
+          "title": "maximum-length unbroken recipe text wraps inside 360 px @phone",
+          "ok": false,
+          "tags": [
+            "phone"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3001,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m360\u001b[39m\nReceived:    \u001b[31m10072\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m360\u001b[39m\nReceived:    \u001b[31m10072\u001b[39m\n    at noOverflow (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts:81:75)\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts:110:3",
+                    "location": {
+                      "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts",
+                      "column": 75,
+                      "line": 81
+                    },
+                    "snippet": "  79 |\n  80 | async function noOverflow(page: Page) {\n> 81 |   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);\n     |                                                                           ^\n  82 | }\n  83 |\n  84 | async function trap(page: Page, dialog: Locator) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts",
+                        "column": 75,
+                        "line": 81
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m360\u001b[39m\nReceived:    \u001b[31m10072\u001b[39m\n\n  79 |\n  80 | async function noOverflow(page: Page) {\n> 81 |   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);\n     |                                                                           ^\n  82 | }\n  83 |\n  84 | async function trap(page: Page, dialog: Locator) {\n    at noOverflow (/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts:81:75)\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts:110:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T11:16:04.313Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results/recipe-detail-maximum-leng-6ffa1-t-wraps-inside-360-px-phone-phone/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results/recipe-detail-maximum-leng-6ffa1-t-wraps-inside-360-px-phone-phone/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results/recipe-detail-maximum-leng-6ffa1-t-wraps-inside-360-px-phone-phone/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts",
+                    "column": 75,
+                    "line": 81
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "d856dc1aedf8b14ad73c-edb61dfc306c85af8ba0",
+          "file": "recipe-detail.spec.ts",
+          "line": 105,
+          "column": 1
+        },
+        {
+          "title": "long import dialog fits 360 px and traps/restores keyboard focus @phone",
+          "ok": false,
+          "tags": [
+            "phone"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4410,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m-100\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m-100\u001b[39m\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts:126:16",
+                    "location": {
+                      "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts",
+                      "column": 16,
+                      "line": 126
+                    },
+                    "snippet": "  124 |   await expect(dialog).toBeVisible(); await capture(page, info, 'import-360');\n  125 |   const b = await dialog.boundingBox();\n> 126 |   expect(b!.x).toBeGreaterThanOrEqual(0); expect(b!.x + b!.width).toBeLessThanOrEqual(360);\n      |                ^\n  127 |   expect(await dialog.evaluate(n => n.scrollWidth <= n.clientWidth + 1)).toBe(true);\n  128 |   await trap(page, dialog); await page.keyboard.press('Escape');\n  129 |   await expect(dialog).toHaveCount(0); await expect(opener).toBeFocused();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts",
+                        "column": 16,
+                        "line": 126
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m-100\u001b[39m\n\n  124 |   await expect(dialog).toBeVisible(); await capture(page, info, 'import-360');\n  125 |   const b = await dialog.boundingBox();\n> 126 |   expect(b!.x).toBeGreaterThanOrEqual(0); expect(b!.x + b!.width).toBeLessThanOrEqual(360);\n      |                ^\n  127 |   expect(await dialog.evaluate(n => n.scrollWidth <= n.clientWidth + 1)).toBe(true);\n  128 |   await trap(page, dialog); await page.keyboard.press('Escape');\n  129 |   await expect(dialog).toHaveCount(0); await expect(opener).toBeFocused();\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts:126:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T11:16:08.458Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results/recipe-detail-long-import--c286c-stores-keyboard-focus-phone-phone/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results/recipe-detail-long-import--c286c-stores-keyboard-focus-phone-phone/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results/recipe-detail-long-import--c286c-stores-keyboard-focus-phone-phone/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts",
+                    "column": 16,
+                    "line": 126
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "d856dc1aedf8b14ad73c-f54fbd510384296fba96",
+          "file": "recipe-detail.spec.ts",
+          "line": 118,
+          "column": 1
+        },
+        {
+          "title": "loading has a named status and remains within 360 px @phone",
+          "ok": false,
+          "tags": [
+            "phone"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8809,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status', { name: 'Đang tải công thức' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('status', { name: 'Đang tải công thức' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status', { name: 'Đang tải công thức' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status', { name: 'Đang tải công thức' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('status', { name: 'Đang tải công thức' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status', { name: 'Đang tải công thức' })\u001b[22m\n\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts:172:76",
+                    "location": {
+                      "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts",
+                      "column": 76,
+                      "line": 172
+                    },
+                    "snippet": "  170 |     await expect(page.getByTestId('detail-skeleton')).toBeVisible();\n  171 |     await capture(page, info, 'loading-360'); await noOverflow(page);\n> 172 |     await expect(page.getByRole('status', { name: 'Đang tải công thức' })).toBeVisible();\n      |                                                                            ^\n  173 |   } finally { release(); }\n  174 |   await expect(page.getByRole('heading', { name: 'Gà kho gừng', level: 1 })).toBeVisible();\n  175 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts",
+                        "column": 76,
+                        "line": 172
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status', { name: 'Đang tải công thức' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('status', { name: 'Đang tải công thức' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status', { name: 'Đang tải công thức' })\u001b[22m\n\n\n  170 |     await expect(page.getByTestId('detail-skeleton')).toBeVisible();\n  171 |     await capture(page, info, 'loading-360'); await noOverflow(page);\n> 172 |     await expect(page.getByRole('status', { name: 'Đang tải công thức' })).toBeVisible();\n      |                                                                            ^\n  173 |   } finally { release(); }\n  174 |   await expect(page.getByRole('heading', { name: 'Gà kho gừng', level: 1 })).toBeVisible();\n  175 | });\n    at /home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts:172:76"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T11:16:14.355Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results/recipe-detail-loading-has--38a38-remains-within-360-px-phone-phone/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results/recipe-detail-loading-has--38a38-remains-within-360-px-phone-phone/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/test-results/recipe-detail-loading-has--38a38-remains-within-360-px-phone-phone/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t041/src/frontend/e2e/recipe-detail.spec.ts",
+                    "column": 76,
+                    "line": 172
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "d856dc1aedf8b14ad73c-80383ec0718affef2a87",
+          "file": "recipe-detail.spec.ts",
+          "line": 163,
+          "column": 1
+        },
+        {
+          "title": "404 fits 360 px and its home action works by keyboard @phone",
+          "ok": true,
+          "tags": [
+            "phone"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3512,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T11:16:24.656Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d856dc1aedf8b14ad73c-0c7868e776f7ffbbdb18",
+          "file": "recipe-detail.spec.ts",
+          "line": 190,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-11T11:15:31.550Z",
+    "duration": 56960.77,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

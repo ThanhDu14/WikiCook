@@ -8,6 +8,8 @@ import com.wikicook.shoppinglist.dto.ItemProvenanceDto;
 import com.wikicook.shoppinglist.dto.MealPlanImportPreviewDto;
 import com.wikicook.shoppinglist.dto.ShoppingListResponse;
 import com.wikicook.shoppinglist.dto.UpdateTitleRequest;
+import com.wikicook.shoppinglist.dto.UpdateItemCheckedRequest;
+import com.wikicook.shoppinglist.dto.ShoppingListItemDto;
 import com.wikicook.shoppinglist.service.ShoppingListService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -86,6 +88,13 @@ public class ShoppingListController {
     public ResponseEntity<ShoppingListResponse> createCustomItem(@Valid @RequestBody CreateCustomItemRequest request) {
         ShoppingListResponse response = shoppingListService.createCustomItem(currentUser.id(), request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    /** Checked-state subset of the item PATCH contract; other item edits remain separate. */
+    @PatchMapping({"/items/{clientUuid}", "/active/items/{clientUuid}"})
+    public ResponseEntity<ShoppingListItemDto> updateItemChecked(
+            @PathVariable UUID clientUuid, @Valid @RequestBody UpdateItemCheckedRequest request) {
+        return ResponseEntity.ok(shoppingListService.updateItemChecked(currentUser.id(), clientUuid, request.isChecked()));
     }
 
     @DeleteMapping({"/items/{clientUuid}", "/active/items/{clientUuid}"})

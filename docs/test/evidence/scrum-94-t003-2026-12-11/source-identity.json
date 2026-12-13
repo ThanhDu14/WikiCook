@@ -1,0 +1,17 @@
+{
+  "baselineMain": "2497a01d0739e9940b9733c7273e7e913a637184",
+  "branch": "test/SCRUM-94-recipe-detail-mock-t003",
+  "state": "uncommitted implementation/verification worktree; baseline SHA alone does not identify this mock implementation",
+  "sourceFilesSha256": {
+    "src/frontend/e2e/mock-recipe-detail.spec.ts": "410c8e7ffd237fe14fe673296be4e8e8054b6c7bb4fe4be2ff76063b3f6b7f19",
+    "src/frontend/playwright.recipe-mock.config.ts": "fa1993beb4fd1e576608c310c3f0a30023cdbd0a661045303dff985cf1199bc5",
+    "src/frontend/src/features/recipe-editor/__tests__/contract.test.ts": "36dbf2533a7f421bced74d4726c5990fab0fbeeccbcf1e1b9a2d63566cc262c5",
+    "src/frontend/src/mocks/handlers/__tests__/recipe-detail.test.ts": "4917d4c2adcd75d7e9f1321ae65cfcc4823b34bd85d8a9e4faac2065242e98e1",
+    "src/frontend/src/mocks/handlers/recipe-detail-fixtures.ts": "ed06877bf71963060c4c224a42a6cba4e155ca1dadbc237b990314e1b5d16f18",
+    "src/frontend/src/mocks/handlers/recipe-fixtures.ts": "2c93f5548add08690f331a8d7255317a7b03bccc30e06f193ea8debf5d3b730f",
+    "src/frontend/src/mocks/handlers/recipe.ts": "617f42108bbdb2ea79c9d20938688bbedccb8171b33f8f46950256decb5bafd8"
+  },
+  "sourceSetSha256": "747f504cdfc85c43ec2a7e4b4af6974d0dffc15331c4126153a75168823e7a37",
+  "scope": "mock factories/MSW/Vite routing and tests/config only; no backend/product UI/API contract change",
+  "sourceTimingNote": "Final Vitest, Vite mock smoke, wizard regression and build use this final source. Earlier attempts are retained separately."
+}

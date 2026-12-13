@@ -1,0 +1,28 @@
+{
+  "executionDate": "2026-12-11",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "preCorrectionPrHead": "b21acc7ebf95fc5b9b5756961facca32a575b2fe",
+  "applicationGitSha": "4fc9622464831208b423b7f9aecd594978723aa3",
+  "businessClock": "2026-12-09T04:00:00Z",
+  "provider": "built-in mock; no external provider",
+  "workflow": "README extraction/compile, Compose generation/startup, unmodified corrected prepare_member.py, published Playwright command",
+  "workaroundUsed": false,
+  "pythonVersion": "3.12.3",
+  "privateFileModes": {
+    "compose.json": "0o600",
+    "credentials.json": "0o600"
+  },
+  "browserResult": {
+    "passed": 1,
+    "failed": 0,
+    "testSeconds": 4.6,
+    "totalSeconds": 6.1
+  },
+  "imageIds": {
+    "app": "sha256:ee17c5c1eef9bcd23f041ed161e23dccbbd084692933c91c12dc8df406a93603",
+    "web": "sha256:7913c6e8b20ddba9206188574ff09da69074b753eaf47a6ca866fa567e8460c6"
+  },
+  "clockJarSha256": "95b3dba233b8b11f7f061c1bd50a9c096a8b6769463ec2045c4a8316a40ada9c",
+  "productionSourceChanged": false,
+  "scopeLimit": "Historical-baseline reproduction validation only; not all 14 cases, live-provider/privacy or final RC acceptance."
+}

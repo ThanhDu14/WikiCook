@@ -1,0 +1,168 @@
+{
+  "phase": "baseline-04-continuation",
+  "mobile": false,
+  "base": "2497a01",
+  "recipeId": 2,
+  "title": "Canh rau kiểm chứng giao diện mxj5rn0m",
+  "checks": [
+    {
+      "name": "stopped-at-failure",
+      "result": "Fail",
+      "message": "expect(locator).toBeChecked() failed\n\nLocator:  getByRole('checkbox').first()\nExpected: checked\nReceived: unchecked\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeChecked\" getByRole('checkbox').first() with timeout 5000ms\n  - waiting for getByRole('checkbox').first()\n    13 × locator resolved to <input type=\"checkbox\" aria-label=\"Rau cải audit mxj5rn0m\"/>\n       - unexpected value \"unchecked\"\n"
+    }
+  ],
+  "pictures": [
+    {
+      "name": "19-plan-dialog",
+      "filename": "19-plan-dialog-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [
+        {
+          "x": 440,
+          "y": 194.5,
+          "width": 560,
+          "height": 611,
+          "scrollHeight": 611,
+          "clientHeight": 611
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "19-plan-dialog",
+      "filename": "19-plan-dialog-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [
+        {
+          "x": 232,
+          "y": 144.5,
+          "width": 560,
+          "height": 611,
+          "scrollHeight": 611,
+          "clientHeight": 611
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "19-plan-dialog",
+      "filename": "19-plan-dialog-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [
+        {
+          "x": 32,
+          "y": 32,
+          "width": 296,
+          "height": 736,
+          "scrollHeight": 783,
+          "clientHeight": 736
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "20-planner",
+      "filename": "20-planner-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "20-planner",
+      "filename": "20-planner-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "20-planner",
+      "filename": "20-planner-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "21-import-dialog",
+      "filename": "21-import-dialog-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [
+        {
+          "x": 440,
+          "y": 58,
+          "width": 560,
+          "height": 884,
+          "scrollHeight": 884,
+          "clientHeight": 884
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "21-import-dialog",
+      "filename": "21-import-dialog-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [
+        {
+          "x": 232,
+          "y": 32,
+          "width": 560,
+          "height": 836,
+          "scrollHeight": 884,
+          "clientHeight": 836
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "21-import-dialog",
+      "filename": "21-import-dialog-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [
+        {
+          "x": 32,
+          "y": 32,
+          "width": 296,
+          "height": 790,
+          "scrollHeight": 1308,
+          "clientHeight": 790
+        }
+      ],
+      "overflowing": []
+    },
+    {
+      "name": "22-shopping",
+      "filename": "22-shopping-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "22-shopping",
+      "filename": "22-shopping-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "22-shopping",
+      "filename": "22-shopping-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [],
+      "overflowing": []
+    }
+  ],
+  "errors": [],
+  "audio": "Not measured in headless browser"
+}

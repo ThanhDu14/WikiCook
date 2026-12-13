@@ -399,3 +399,9 @@ Task: "T071 print-checklist.test.tsx" -> "T073 print-checklist.css" (US5 paralle
 - No tasks are combined; 1 task corresponds strictly to 1 file or 1 discrete verification action.
 - No Jira ticket numbers or branch renames are introduced.
 - Strict adherence to Constitution Principle II (Test-First) is enforced across all implementation phases.
+
+## Checked-state persistence follow-up — 11/12/2026
+
+The checkbox subset of T053/T056 now uses `PATCH /api/v1/shopping-lists/active/items/{clientUuid}` (alias `/items/{clientUuid}`), body `{ "isChecked": true | false }`, and a `ShoppingListItemDto` response. Only the authenticated owner's active/non-cleared item is writable; missing, other-owner, archived or cleared items return 404. Missing/null `isChecked` returns 400. This explicit assignment persists the existing column and supports idempotent check/uncheck retries. Frontend state updates optimistically, disables duplicate shared-item controls during the request, and restores the previous value with an error on failure.
+
+The broader item PATCH schema still describes planned quantity/aisle/clear edits; those are not implemented by this checked-state increment. US4 batch sync, offline queue and conflict resolution remain separate. Historical unchecked tasks above are retained; this increment does not complete T052–T060 or T061–T069. Regression tests and real-browser evidence are recorded in `docs/test/shopping-checked-persistence-2026-12-11.md`; earlier Fail records are unchanged. Assigned review and full RC acceptance remain pending.

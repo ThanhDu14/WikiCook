@@ -1,0 +1,342 @@
+{
+  "checks": [
+    {
+      "name": "guest home and real UI registration/verification",
+      "result": "Pass"
+    },
+    {
+      "name": "wizard UI fields, quantities, save and reload",
+      "result": "Pass"
+    },
+    {
+      "name": "offline edit and real reconnect persistence",
+      "result": "Pass"
+    }
+  ],
+  "pictures": [
+    {
+      "name": "01-home",
+      "filename": "01-home-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "01-home",
+      "filename": "01-home-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "01-home",
+      "filename": "01-home-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "02-register-empty",
+      "filename": "02-register-empty-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "02-register-empty",
+      "filename": "02-register-empty-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "02-register-empty",
+      "filename": "02-register-empty-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "03-profile",
+      "filename": "03-profile-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "03-profile",
+      "filename": "03-profile-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "03-profile",
+      "filename": "03-profile-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "04-admin-taxonomy",
+      "filename": "04-admin-taxonomy-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "04-admin-taxonomy",
+      "filename": "04-admin-taxonomy-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "04-admin-taxonomy",
+      "filename": "04-admin-taxonomy-360.png",
+      "viewport": 360,
+      "document": 455,
+      "dialogs": [],
+      "overflowing": [
+        {
+          "tag": "H1",
+          "cls": "",
+          "text": "Danh mục",
+          "x": 272,
+          "y": 32,
+          "width": 90.5625,
+          "height": 88
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-btn wk-btn--primary",
+          "text": "+ Tạo mới",
+          "x": 272,
+          "y": 132,
+          "width": 127,
+          "height": 48
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-tab",
+          "text": "Ẩm thực",
+          "x": 372,
+          "y": 192,
+          "width": 71,
+          "height": 48
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-tab",
+          "text": "Thẻ",
+          "x": 467,
+          "y": 192,
+          "width": 35,
+          "height": 48
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-tab",
+          "text": "Nguyên liệu",
+          "x": 526,
+          "y": 192,
+          "width": 94,
+          "height": 48
+        },
+        {
+          "tag": "SELECT",
+          "cls": "wk-select",
+          "text": "Tất cả trạng tháiĐang hoạt độngĐã vô hiệu hóa",
+          "x": 272,
+          "y": 309,
+          "width": 183,
+          "height": 48
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-btn wk-btn--ghost wk-btn--sm",
+          "text": "Sửa",
+          "x": 686.796875,
+          "y": 493,
+          "width": 63,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-btn wk-btn--secondary wk-btn--sm",
+          "text": "Vô hiệu hóa",
+          "x": 757.796875,
+          "y": 493,
+          "width": 120,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "wk-btn wk-btn--ghost wk-btn--sm",
+          "text": "Xóa",
+          "x": 885.796875,
+          "y": 493,
+          "width": 64,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "05-wizard-general",
+      "filename": "05-wizard-general-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "05-wizard-general",
+      "filename": "05-wizard-general-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "05-wizard-general",
+      "filename": "05-wizard-general-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "06-wizard-ingredients",
+      "filename": "06-wizard-ingredients-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "06-wizard-ingredients",
+      "filename": "06-wizard-ingredients-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "06-wizard-ingredients",
+      "filename": "06-wizard-ingredients-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "07-wizard-equipment",
+      "filename": "07-wizard-equipment-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "07-wizard-equipment",
+      "filename": "07-wizard-equipment-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "07-wizard-equipment",
+      "filename": "07-wizard-equipment-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "08-wizard-steps",
+      "filename": "08-wizard-steps-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "08-wizard-steps",
+      "filename": "08-wizard-steps-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "08-wizard-steps",
+      "filename": "08-wizard-steps-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "09-wizard-review",
+      "filename": "09-wizard-review-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "09-wizard-review",
+      "filename": "09-wizard-review-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "09-wizard-review",
+      "filename": "09-wizard-review-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "10-offline",
+      "filename": "10-offline-1440.png",
+      "viewport": 1440,
+      "document": 1440,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "10-offline",
+      "filename": "10-offline-1024.png",
+      "viewport": 1024,
+      "document": 1024,
+      "dialogs": [],
+      "overflowing": []
+    },
+    {
+      "name": "10-offline",
+      "filename": "10-offline-360.png",
+      "viewport": 360,
+      "document": 360,
+      "dialogs": [],
+      "overflowing": []
+    }
+  ],
+  "errors": [],
+  "recipeId": 1
+}

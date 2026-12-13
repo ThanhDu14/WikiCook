@@ -1,0 +1,9 @@
+{
+  "source": "read-only SQL in isolated audit DB after focused browser run",
+  "result": {
+    "clientUuid": "dc1ab249-90f5-4b02-95ff-0fcc4a68c53e",
+    "isChecked": true,
+    "listId": 5,
+    "status": "ARCHIVED"
+  }
+}

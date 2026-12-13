@@ -22,7 +22,6 @@
 .re-suggestions { display: grid; list-style: none; padding: 0; margin: var(--space-1) 0; border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
 .re-suggestions button { display: block; width: 100%; min-height: 36px; text-align: start; padding: var(--space-1) var(--space-3); }
 .re-suggestions button:hover { background: var(--color-primary-tint); }
-.re-video { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius-md); }
 .re-review-list { margin: var(--space-2) 0; padding-inline-start: var(--space-5); }
 .re-recipes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); list-style: none; padding: 0; margin: var(--space-4) 0; gap: var(--space-3); }
 .re-recipes li { min-width: 0; overflow-wrap: anywhere; }
