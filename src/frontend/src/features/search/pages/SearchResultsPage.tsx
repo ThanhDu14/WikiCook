@@ -46,6 +46,8 @@ export function SearchResultsPage() {
   const handleApplyFilters = (appliedFilters: SearchState) => {
     const next = updateSearchState(searchState, {
       ...appliedFilters,
+      // A cleared band is omitted by the panel. Override the previous URL value.
+      calories: appliedFilters.calories,
       q: searchState.q,
       showHidden: searchState.showHidden,
     });
