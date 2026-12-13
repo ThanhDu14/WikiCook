@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 
 import com.wikicook.mealplan.domain.DietType;
+import com.wikicook.search.domain.CalorieRange;
 import com.wikicook.search.domain.Difficulty;
 import com.wikicook.search.domain.SearchCriteria;
 import com.wikicook.search.domain.SearchSort;
@@ -94,6 +95,20 @@ class SearchCriteriaParserTest {
         assertThat(c.sort()).isEqualTo(SearchSort.RELEVANCE);
         assertThat(c.page()).isEqualTo(1);
         assertThat(c.showHidden()).isFalse();
+    }
+
+    @Test
+    void calorieBandIsParsedAndAnUnknownOneIsDropped() { // 090 US6-1, 020 FR-024
+        RawSearchParams base = raw();
+        RawSearchParams band = new RawSearchParams(null, null, List.of(), List.of(), List.of(), List.of(), null, null,
+                null, null, "from_300_to_500");
+        RawSearchParams unknown = new RawSearchParams(null, null, List.of(), List.of(), List.of(), List.of(), null,
+                null, null, null, "250_350");
+
+        assertThat(parser.parse(band).calories()).isEqualTo(CalorieRange.FROM_300_TO_500);
+        assertThat(parser.parse(unknown).calories()).isNull();
+        assertThat(parser.parse(base).calories()).isNull();
+        assertThat(parser.parse(band.withPage("2")).calories()).isEqualTo(CalorieRange.FROM_300_TO_500);
     }
 
     @Test

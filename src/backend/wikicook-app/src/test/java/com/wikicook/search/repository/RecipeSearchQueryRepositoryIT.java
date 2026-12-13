@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.wikicook.common.diet.DietRestrictions;
 import com.wikicook.mealplan.domain.DietType;
+import com.wikicook.search.domain.CalorieRange;
 import com.wikicook.search.domain.Difficulty;
 import com.wikicook.search.domain.Keyword;
 import com.wikicook.search.domain.SearchCriteria;
@@ -212,6 +213,61 @@ class RecipeSearchQueryRepositoryIT extends AbstractPostgresIT {
     private static SearchCriteria withTime(TimeRange time) {
         return new SearchCriteria(Keyword.of(null), time, List.of(), List.of(), Set.of(), List.of(), null,
                 SearchSort.NEWEST, 1, false);
+    }
+
+    /** 090 US6: a stored estimate of the recipe, as the nutrition worker writes it. */
+    private void estimate(long recipeId, int kcal, String status, boolean hidden) {
+        jdbc.update("INSERT INTO recipe_nutrition (recipe_id, status, input_fingerprint, kcal, protein_g, carbs_g, fat_g,"
+                + " is_hidden, hidden_reason) VALUES (?, ?, ?, ?, 10, 10, 10, ?, ?)", recipeId, status, "f".repeat(64),
+                kcal, hidden, hidden ? "Số liệu nghi sai" : null);
+    }
+
+    private static SearchCriteria withCalories(CalorieRange calories) {
+        return new SearchCriteria(Keyword.of(null), null, List.of(), List.of(), Set.of(), List.of(), null,
+                calories, SearchSort.NEWEST, 1, false);
+    }
+
+    @Test
+    void calorieRangeUsesTheShownEstimatePerServingAndDropsRecipesWithout() { // 090 US6-1, US6-2
+        long light = fx.recipe("Gỏi cuốn tôm").create();
+        long low = fx.recipe("Canh chua cá").create();
+        long mid = fx.recipe("Cơm gà").create();
+        long edge = fx.recipe("Bún bò").create();
+        long rich = fx.recipe("Bánh xèo").create();
+        long heavy = fx.recipe("Cơm tấm sườn bì chả").create();
+        long calculating = fx.recipe("Phở gà").create();
+        long hidden = fx.recipe("Bò kho").create();
+        long none = fx.recipe("Rau muống xào").create();
+        estimate(light, 180, "AVAILABLE", false);
+        estimate(low, 300, "AVAILABLE", false);
+        estimate(mid, 450, "AVAILABLE", false);
+        estimate(edge, 500, "AVAILABLE", false);
+        estimate(rich, 501, "AVAILABLE", false);
+        estimate(heavy, 950, "AVAILABLE", false);
+        estimate(calculating, 400, "CALCULATING", false);
+        estimate(hidden, 420, "AVAILABLE", true);
+
+        assertThat(ids(withCalories(CalorieRange.UNDER_300))).containsExactly(light);
+        assertThat(ids(withCalories(CalorieRange.FROM_300_TO_500))).containsExactlyInAnyOrder(low, mid, edge);
+        assertThat(ids(withCalories(CalorieRange.FROM_500_TO_800))).containsExactly(rich);
+        assertThat(ids(withCalories(CalorieRange.OVER_800))).containsExactly(heavy);
+        // Without a calorie filter, recipes with no shown estimate stay in the results (US6-2).
+        assertThat(ids(withCalories(null))).contains(calculating, hidden, none);
+    }
+
+    @Test
+    void cardsCarryTheShownKcalOnly() { // 090 T089: CalorieValue on the result card
+        long shown = fx.recipe("Cơm gà xối mỡ").create();
+        long hidden = fx.recipe("Bò kho bánh mì").create();
+        long none = fx.recipe("Rau luộc kho quẹt").create();
+        estimate(shown, 620, "AVAILABLE", false);
+        estimate(hidden, 420, "AVAILABLE", true);
+
+        Map<Long, Integer> kcal = new java.util.HashMap<>();
+        repository.page(browse(SearchSort.NEWEST), null, 0, 50).forEach(card -> kcal.put(card.id(), card.kcal()));
+
+        assertThat(kcal.get(shown)).isEqualTo(620);
+        assertThat(kcal).containsEntry(hidden, null).containsEntry(none, null);
     }
 
     @Test

@@ -78,9 +78,29 @@ function renderPage(path = '/recipes/101') {
   );
 }
 
+/** 090: what the nutrition and allergen blocks read. Tests override them with `server.use(...)`. */
+function nutritionHandlers(
+  nutrition: Record<string, unknown> = {
+    state: 'NO_DATA',
+    lowConfidence: false,
+    dietLabels: [],
+    excluded: { toTaste: [], optional: [] },
+  },
+  allergens: { code: string; name: string }[] = [],
+) {
+  return [
+    http.get('/api/v1/recipes/:id/nutrition', ({ params }) =>
+      HttpResponse.json({ recipeId: Number(params.id), ...nutrition }),
+    ),
+    http.get('/api/v1/recipes/:id/allergens', ({ params }) =>
+      HttpResponse.json({ recipeId: Number(params.id), allergens }),
+    ),
+  ];
+}
+
 beforeEach(() => {
   installMemoryStorage();
-  server.use(listHandler(emptyList()));
+  server.use(listHandler(emptyList()), ...nutritionHandlers());
 });
 
 describe('RecipeDetailPage (060 T037, W-NU01)', () => {
@@ -400,5 +420,56 @@ describe('RecipeDetailPage save block (080 on the real route)', () => {
     setupSaves(routes, '/recipes/1', { extra: [detail('DRAFT')] });
     expect(await screen.findByRole('heading', { level: 1, name: 'Gà kho gừng' })).toBeInTheDocument();
     expect(screen.queryByTestId('recipe-save-control')).toBeNull();
+  });
+
+});
+
+describe('RecipeDetailPage 090 nutrition and allergens (T088, W-NU02)', () => {
+  it('shows allergens from the catalogue, the AI estimate per serving and the AI diet labels apart', async () => {
+    server.use(
+      http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe())),
+      ...nutritionHandlers(
+        {
+          state: 'AVAILABLE',
+          lowConfidence: false,
+          servings: 3,
+          kcal: 320,
+          proteinG: 28,
+          carbsG: 18,
+          fatG: 14,
+          dietLabels: ['GLUTEN_FREE'],
+          excluded: { toTaste: [], optional: [] },
+        },
+        [{ code: 'FISH', name: 'Cá' }],
+      ),
+    );
+    renderPage();
+
+    const allergens = await screen.findByRole('region', { name: 'Chất gây dị ứng' });
+    expect(await within(allergens).findByText('Cá')).toBeInTheDocument();
+    const nutrition = screen.getByRole('region', { name: 'Dinh dưỡng' });
+    expect(await within(nutrition).findByText(/320/)).toBeInTheDocument();
+    expect(within(nutrition).getByText('Số liệu dinh dưỡng do AI ước tính, chỉ mang tính tham khảo')).toBeInTheDocument();
+    expect(await screen.findByText('Không gluten')).toBeInTheDocument();
+    // FR-017: the allergen warning never sits inside the AI block.
+    expect(nutrition.contains(allergens)).toBe(false);
+    expect(allergens.closest('[data-block-owner="090"]')).not.toBeNull();
+  });
+
+  it('says "Chưa có số liệu dinh dưỡng" while there is no estimate, and never blocks the recipe', async () => {
+    server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe())));
+    renderPage();
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Gà kho gừng' })).toBeInTheDocument();
+    expect(await screen.findByText('Chưa có số liệu dinh dưỡng')).toBeInTheDocument();
+  });
+
+  it('shows no nutrition or allergen block on a draft, which has no estimate', async () => {
+    server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe({ status: 'DRAFT', isOwner: true }))));
+    renderPage();
+
+    await screen.findByRole('heading', { level: 1 });
+    expect(screen.queryByRole('region', { name: 'Dinh dưỡng' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Chất gây dị ứng' })).not.toBeInTheDocument();
   });
 });

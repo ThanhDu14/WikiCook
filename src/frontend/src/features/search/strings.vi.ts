@@ -3,7 +3,7 @@
  * Principle V & NFR-003: Vietnamese is primary language, all strings centralized.
  */
 
-import type { Difficulty, DietFilter, SearchSort, TimeRange } from './types';
+import type { CalorieRange, Difficulty, DietFilter, SearchSort, TimeRange } from './types';
 
 export const strings = {
   home: {
@@ -65,6 +65,14 @@ export const strings = {
     GT60: 'Trên 60 phút',
   } as Record<TimeRange, string>,
 
+  /** 090 US6-1: bands of the AI estimate per serving. */
+  calorieRange: {
+    UNDER_300: 'Dưới 300 kcal',
+    FROM_300_TO_500: '300–500 kcal',
+    FROM_500_TO_800: '500–800 kcal',
+    OVER_800: 'Trên 800 kcal',
+  } as Record<CalorieRange, string>,
+
   diet: {
     VEGETARIAN: 'Món chay',
     VEGAN: 'Thuần chay',
@@ -86,6 +94,8 @@ export const strings = {
     categoryGroup: 'Phân loại',
     methodGroup: 'Cách chế biến',
     dietGroup: 'Chế độ ăn',
+    /** FR-016: the figures are an AI estimate; recipes without one are left out while a band is picked. */
+    calorieGroup: 'Calo mỗi phần · AI ước tính',
     reset: 'Đặt lại',
     applyButton: (count: number) => `Hiện ${count} kết quả`,
     removeChipAriaLabel: (label: string) => `Bỏ lọc ${label}`,

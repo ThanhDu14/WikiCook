@@ -4,6 +4,10 @@ Công cụ cào công thức món ăn từ angingon.com cho WikiCook. Dữ liệ
 
 Nhóm đã được angingon.com cho phép; hãy lưu email đồng ý của họ cùng bộ dữ liệu. Khi hiển thị công thức trên WikiCook phải ghi nguồn bằng `source_url`.
 
+Trước khi chạy `import.sh`, khởi động backend để Flyway áp dụng V506 trên CSDL đích.
+Sau khi nhập, worker dinh dưỡng sẽ xử lý các món mới đã xuất bản và có thể dùng quota AI
+nếu đã cấu hình provider. Kiểm tra [luồng xử lý 090](../../specs/090-nutrition-analysis/contracts/integration.md) trước khi nhập hàng loạt.
+
 ## Cài đặt
 
 ```bash
