@@ -84,7 +84,8 @@ describe('AllergenArea (090 US4, T045)', () => {
     );
 
     const allergens = await screen.findByRole('region', { name: text.allergenTitle });
-    expect(within(allergens).getByText('Sữa')).toBeInTheDocument();
+    // The region renders before the API answers: wait for the data-backed label (review of PR #143).
+    expect(await within(allergens).findByText('Sữa')).toBeInTheDocument();
     const block = container.querySelector('.wk-nutrition') as HTMLElement;
     expect(block).not.toBeNull();
     expect(block.contains(allergens)).toBe(false);
