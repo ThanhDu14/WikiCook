@@ -69,6 +69,12 @@ paths:
           in: query
           description: Show recipes hidden by the dietary profile, with conflict warnings (FR-020).
           schema: { type: boolean, default: false }
+        - name: calories
+          in: query
+          description: |
+            Calorie band per serving from the AI estimate of spec 090 (US6-1). Recipes without a shown estimate
+            (calculating, failed, hidden) are left out while a band is picked (US6-2). Unknown values are ignored.
+          schema: { $ref: '#/components/schemas/CalorieRange' }
         - name: X-Dev-User-Id
           in: header
           required: false
@@ -275,6 +281,14 @@ components:
           type: array
           description: Non-empty only for recipes shown through showHidden.
           items: { $ref: '#/components/schemas/Conflict' }
+        kcal:
+          type: integer
+          nullable: true
+          description: AI estimate per serving (spec 090) when shown; null otherwise. Display with "AI ước tính".
+    CalorieRange:
+      type: string
+      description: 'Bounds included: UNDER_300 ≤ 299, FROM_300_TO_500 300–500, FROM_500_TO_800 501–800, OVER_800 ≥ 801 kcal.'
+      enum: [UNDER_300, FROM_300_TO_500, FROM_500_TO_800, OVER_800]
     AppliedFilters:
       type: object
       required: [cuisines, categories, difficulties, methods]
@@ -285,6 +299,7 @@ components:
         difficulties: { type: array, items: { $ref: '#/components/schemas/Difficulty' } }
         methods: { type: array, items: { $ref: '#/components/schemas/TaxonomyOption' } }
         diet: { allOf: [{ $ref: '#/components/schemas/DietFilter' }], nullable: true }
+        calories: { allOf: [{ $ref: '#/components/schemas/CalorieRange' }], nullable: true }
     DietaryNotice:
       type: object
       required: [profileAvailable, applied, hiddenCount, showingHidden]
