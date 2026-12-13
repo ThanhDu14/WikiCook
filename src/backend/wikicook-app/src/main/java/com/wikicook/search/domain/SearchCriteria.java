@@ -10,6 +10,7 @@ import java.util.Set;
  *
  * @param time null = any time
  * @param diet null = no diet filter; never taken from the profile (FR-022)
+ * @param calories null = no calorie filter (090 US6-2)
  */
 public record SearchCriteria(
         Keyword keyword,
@@ -19,6 +20,7 @@ public record SearchCriteria(
         Set<Difficulty> difficulties,
         List<TaxonomyRef> methods,
         DietType diet,
+        CalorieRange calories,
         SearchSort sort,
         int page,
         boolean showHidden) {
@@ -32,8 +34,15 @@ public record SearchCriteria(
         methods = List.copyOf(methods);
     }
 
+    /** Without a calorie filter. */
+    public SearchCriteria(Keyword keyword, TimeRange time, List<TaxonomyRef> cuisines, List<TaxonomyRef> categories,
+                          Set<Difficulty> difficulties, List<TaxonomyRef> methods, DietType diet, SearchSort sort,
+                          int page, boolean showHidden) {
+        this(keyword, time, cuisines, categories, difficulties, methods, diet, null, sort, page, showHidden);
+    }
+
     public SearchCriteria withPage(int newPage) {
-        return new SearchCriteria(keyword, time, cuisines, categories, difficulties, methods, diet, sort, newPage,
-                showHidden);
+        return new SearchCriteria(keyword, time, cuisines, categories, difficulties, methods, diet, calories, sort,
+                newPage, showHidden);
     }
 }

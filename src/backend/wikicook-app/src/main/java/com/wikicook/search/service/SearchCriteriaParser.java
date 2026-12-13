@@ -1,6 +1,7 @@
 package com.wikicook.search.service;
 
 import com.wikicook.mealplan.domain.DietType;
+import com.wikicook.search.domain.CalorieRange;
 import com.wikicook.search.domain.Difficulty;
 import com.wikicook.search.domain.Keyword;
 import com.wikicook.search.domain.SearchCriteria;
@@ -54,6 +55,7 @@ public class SearchCriteriaParser {
                 difficulties,
                 resolve(raw.method(), options.activeMethods()),
                 diet,
+                enumValue(CalorieRange.class, raw.calories()).orElse(null),
                 sort,
                 page(raw.page()),
                 "true".equalsIgnoreCase(raw.showHidden()));

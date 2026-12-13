@@ -53,7 +53,7 @@ export function SearchResultsPage() {
   };
 
   const handleRemoveFilter = (key: keyof SearchState, value?: string) => {
-    if (key === 'time' || key === 'diet') {
+    if (key === 'time' || key === 'diet' || key === 'calories') {
       const next = updateSearchState(searchState, { [key]: undefined });
       setSearchParams(toSearchParams(next));
     } else if (key === 'cuisine' || key === 'category' || key === 'difficulty' || key === 'method') {
@@ -76,6 +76,7 @@ export function SearchResultsPage() {
         difficulty: undefined,
         method: undefined,
         diet: undefined,
+        calories: undefined,
       },
     );
     setSearchParams(toSearchParams(next));
