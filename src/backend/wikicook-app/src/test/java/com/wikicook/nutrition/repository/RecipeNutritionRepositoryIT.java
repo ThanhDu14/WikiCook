@@ -151,4 +151,18 @@ class RecipeNutritionRepositoryIT extends AbstractPostgresIT {
         assertThat(row.updatedAt()).isCloseTo(Instant.now(), org.assertj.core.api.Assertions.within(1,
                 ChronoUnit.MINUTES));
     }
+
+    @Test
+    void anUpsertMovesUpdatedAtAndKeepsCreatedAt() { // T091
+        repository.upsertCalculating(recipe, FP1);
+        jdbc.update("UPDATE recipe_nutrition SET created_at = now() - interval '2 hours',"
+                + " updated_at = now() - interval '1 hour' WHERE recipe_id = ?", recipe);
+        RecipeNutrition before = repository.findById(recipe).orElseThrow();
+
+        repository.upsertCalculating(recipe, FP2);
+        RecipeNutrition after = repository.findById(recipe).orElseThrow();
+
+        assertThat(after.createdAt()).isEqualTo(before.createdAt());
+        assertThat(after.updatedAt()).isAfter(before.updatedAt().plus(30, ChronoUnit.MINUTES));
+    }
 }
