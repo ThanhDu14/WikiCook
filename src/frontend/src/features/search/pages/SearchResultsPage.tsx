@@ -46,6 +46,8 @@ export function SearchResultsPage() {
   const handleApplyFilters = (appliedFilters: SearchState) => {
     const next = updateSearchState(searchState, {
       ...appliedFilters,
+      // A cleared band is omitted by the panel. Override the previous URL value.
+      calories: appliedFilters.calories,
       q: searchState.q,
       showHidden: searchState.showHidden,
     });
@@ -53,7 +55,7 @@ export function SearchResultsPage() {
   };
 
   const handleRemoveFilter = (key: keyof SearchState, value?: string) => {
-    if (key === 'time' || key === 'diet') {
+    if (key === 'time' || key === 'diet' || key === 'calories') {
       const next = updateSearchState(searchState, { [key]: undefined });
       setSearchParams(toSearchParams(next));
     } else if (key === 'cuisine' || key === 'category' || key === 'difficulty' || key === 'method') {
@@ -76,6 +78,7 @@ export function SearchResultsPage() {
         difficulty: undefined,
         method: undefined,
         diet: undefined,
+        calories: undefined,
       },
     );
     setSearchParams(toSearchParams(next));

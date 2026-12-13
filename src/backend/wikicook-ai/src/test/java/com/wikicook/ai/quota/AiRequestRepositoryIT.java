@@ -37,7 +37,7 @@ class AiRequestRepositoryIT extends AbstractPostgresIT {
     void deletesOnlyOldRowsOfTheFeature() {
         insert("MEAL_PLANNER", NOW.minus(Duration.ofDays(91)));
         insert("MEAL_PLANNER", NOW.minus(Duration.ofDays(89)));
-        insert("NUTRITION", NOW.minus(Duration.ofDays(200))); // 090 keeps its history
+        insert("NUTRITION", NOW.minus(Duration.ofDays(200))); // another feature: not this call's rows
 
         int deleted = repository.deleteOlderThan(AiFeature.MEAL_PLANNER, NOW.minus(Duration.ofDays(90)));
 

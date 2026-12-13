@@ -23,6 +23,14 @@ const mockState: SearchState = {
 };
 
 describe('ActiveFilterChips (T032, US2)', () => {
+  it('shows the calorie band as a removable chip (090 T089)', async () => {
+    const onRemove = vi.fn();
+    render(<ActiveFilterChips state={{ calories: 'UNDER_300' }} onRemove={onRemove} onClearAll={vi.fn()} />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Bỏ lọc Dưới 300 kcal' }));
+    expect(onRemove).toHaveBeenCalledWith('calories', undefined);
+  });
+
   it('renders nothing when no filters are active', () => {
     const { container } = render(
       <ActiveFilterChips

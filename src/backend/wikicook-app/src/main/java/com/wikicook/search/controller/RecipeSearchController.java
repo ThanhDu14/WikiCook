@@ -48,9 +48,10 @@ public class RecipeSearchController {
             @RequestParam(required = false) String diet,
             @RequestParam(required = false) String sort,
             @RequestParam(required = false) String page,
-            @RequestParam(required = false) String showHidden) {
+            @RequestParam(required = false) String showHidden,
+            @RequestParam(required = false) String calories) {
         RawSearchParams raw = new RawSearchParams(q, time, cuisine, category, difficulty, method, diet, sort, page,
-                showHidden);
+                showHidden, calories);
         return service.search(parser.parse(raw), viewer.currentUserId());
     }
 

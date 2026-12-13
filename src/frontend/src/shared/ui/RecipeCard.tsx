@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { CalorieValue } from '@/features/nutrition';
 import { strings } from '@/features/search/strings.vi';
 import type { RecipeCard as RecipeCardType } from '@/features/search/types';
 
@@ -109,6 +110,8 @@ export function RecipeCard({
           ) : (
             <span>{strings.recipeCard.noRating}</span>
           )}
+          {/* 090 T089: AI estimate per serving, with its short disclaimer (FR-016) */}
+          {recipe.kcal != null && <CalorieValue kcal={recipe.kcal} compact />}
         </div>
         {recipe.conflicts && recipe.conflicts.length > 0 && (
           <div className="wk-chips mt-ds-1">

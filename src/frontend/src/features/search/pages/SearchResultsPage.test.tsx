@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse, delay } from 'msw';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
@@ -34,6 +34,27 @@ describe('SearchResultsPage (T025, US1)', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+  });
+
+  it('clears the calorie band on a second click and preserves the query', async () => {
+    const user = userEvent.setup();
+    const { router } = renderSearchResults('/search?q=ga');
+    const band = { name: 'Dưới 300 kcal' };
+    await user.click(await screen.findByRole('button', { ...band, pressed: false }));
+    expect(router.state.location.search).toContain('calories=UNDER_300');
+    await user.click(await screen.findByRole('button', { ...band, pressed: true }));
+    expect(router.state.location.search).toBe('?q=ga');
+  });
+
+  it('clears a calorie band applied from the URL through the mobile sheet', async () => {
+    const user = userEvent.setup();
+    const { router } = renderSearchResults('/search?q=ga&calories=UNDER_300');
+    await screen.findByRole('button', { name: 'Dưới 300 kcal', pressed: true });
+    await user.click(screen.getByRole('button', { name: 'Bộ lọc' }));
+    const sheet = within(await screen.findByRole('dialog'));
+    await user.click(sheet.getByRole('button', { name: 'Dưới 300 kcal', pressed: true }));
+    await user.click(sheet.getByRole('button', { name: /Hiện .* kết quả/ }));
+    expect(router.state.location.search).toBe('?q=ga');
   });
 
   it('displays loading skeleton while fetching initial results', async () => {

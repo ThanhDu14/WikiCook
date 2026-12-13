@@ -77,6 +77,12 @@ wikicook:
       total: ${WIKICOOK_AI_DAILY_CAP_TOTAL:100}
       meal-planner-share: 0.7
       nutrition-share: 0.3
+    # Spec 090: one background worker estimates nutrition after approval (research R3). No new variable: the key is
+    # WIKICOOK_AI_API_KEY and the cap is daily-cap.nutrition-share above.
+    nutrition:
+      queue-capacity: 5000
+      min-interval: 4s
+      prompt-version: v1
   # Uploaded recipe images (060 research R7); docker-compose mounts the "media" volume here.
   media:
     dir: ${WIKICOOK_MEDIA_DIR:${java.io.tmpdir}/wikicook-media}

@@ -24,6 +24,19 @@ function renderCard(recipe: RecipeCardType, horizontal?: boolean) {
 }
 
 describe('RecipeCard (T016)', () => {
+  it('shows the AI calorie estimate per serving when there is one (090 T089, FR-016)', () => {
+    renderCard({ ...baseRecipe, kcal: 420 });
+
+    expect(screen.getByText('420 kcal')).toBeInTheDocument();
+    expect(screen.getByText('AI ước tính')).toBeInTheDocument();
+  });
+
+  it('shows no calorie figure without a shown estimate', () => {
+    renderCard({ ...baseRecipe, kcal: null });
+
+    expect(screen.queryByText(/kcal/)).not.toBeInTheDocument();
+  });
+
   it('links the title to the recipe reviews page (070 W-RV01)', () => {
     renderCard(baseRecipe);
 

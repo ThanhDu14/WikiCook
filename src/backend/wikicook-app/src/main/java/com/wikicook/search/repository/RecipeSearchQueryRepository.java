@@ -3,6 +3,8 @@ package com.wikicook.search.repository;
 import com.wikicook.common.diet.DietRestrictions;
 import com.wikicook.common.diet.DietRuleSql;
 import com.wikicook.mealplan.domain.DietType;
+import com.wikicook.nutrition.api.CalorieFilterSql;
+import com.wikicook.nutrition.api.NutritionVisibilitySql;
 import com.wikicook.search.domain.Difficulty;
 import com.wikicook.search.domain.SearchCriteria;
 import com.wikicook.search.domain.TaxonomyRef;
@@ -34,7 +36,9 @@ public class RecipeSearchQueryRepository {
     private static final String CARD_COLUMNS = """
             r.id, r.title, r.total_time_minutes, r.difficulty, r.rating_avg, r.review_count, cu.name AS cuisine,
             (SELECT coalesce(m.external_url, '/api/v1/media/' || m.storage_key)
-               FROM recipe_media m WHERE m.recipe_id = r.id AND m.role = 'COVER') AS cover_url""";
+               FROM recipe_media m WHERE m.recipe_id = r.id AND m.role = 'COVER') AS cover_url,
+            (SELECT n.kcal FROM recipe_nutrition n WHERE n.recipe_id = r.id"""
+            + " AND " + NutritionVisibilitySql.visible("r", "n") + ") AS kcal";
 
     private static final String NEWEST = "r.published_at DESC, r.id DESC";
 
@@ -149,6 +153,11 @@ public class RecipeSearchQueryRepository {
             conditions.add("EXISTS (SELECT 1 FROM recipe_tags rt WHERE rt.recipe_id = r.id AND rt.tag_id IN (:methodIds))");
             params.addValue("methodIds", ids(c.methods()));
         }
+        if (c.calories() != null) {
+            // 090 US6: only shown estimates; a recipe without one is left out while a band is picked.
+            conditions.add(CalorieFilterSql.clause("r"));
+            params.addValues(CalorieFilterSql.params(c.calories().minKcal(), c.calories().maxKcal()).getValues());
+        }
         if (c.diet() != null) {
             // Diet is a normal filter, never taken from the profile (FR-022); it only uses ingredients.kind.
             add(conditions, params, DietRuleSql.notViolating("r.id", new DietRestrictions(Set.of(), Set.of(), c.diet())));
@@ -191,6 +200,7 @@ public class RecipeSearchQueryRepository {
                 reviewCount == 0 ? null : rating,
                 reviewCount,
                 rs.getString("cuisine"),
-                List.of());
+                List.of(),
+                rs.getObject("kcal", Integer.class));
     }
 }

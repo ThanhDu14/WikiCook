@@ -110,7 +110,10 @@ public class AiRequestRepository {
                 params, Integer.class);
     }
 
-    /** Retention: meal planner rows are kept 90 days; nutrition rows stay as recipe history (090). */
+    /**
+     * Retention (T085): meal planner rows are kept 90 days (031 {@code EmbeddingReconcileJob}), nutrition rows 30 days
+     * ({@link AiRequestRetentionJob}, 090 NFR-009 / research R16).
+     */
     public int deleteOlderThan(AiFeature feature, Instant before) {
         MapSqlParameterSource params = new MapSqlParameterSource()
                 .addValue("feature", feature.name())

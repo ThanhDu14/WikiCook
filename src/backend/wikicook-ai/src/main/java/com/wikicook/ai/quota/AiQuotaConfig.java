@@ -18,6 +18,12 @@ public class AiQuotaConfig {
         return new AiRequestRepository(jdbc);
     }
 
+    /** 090 T071: nutrition attempts are kept 30 days. */
+    @Bean
+    AiRequestRetentionJob aiRequestRetentionJob(AiRequestRepository repository, ObjectProvider<Clock> clock) {
+        return new AiRequestRetentionJob(repository, clock.getIfAvailable(Clock::systemUTC));
+    }
+
     @Bean
     AiQuotaService aiQuotaService(AiRequestRepository repository, PlatformTransactionManager transactionManager,
                                   AiProperties properties, ObjectProvider<Clock> clock) {
