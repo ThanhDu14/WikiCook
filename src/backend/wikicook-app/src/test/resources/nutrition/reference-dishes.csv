@@ -1,0 +1,26 @@
+# T072 / SC-006: 20 common Vietnamese dishes for the accuracy evaluation (ReferenceAccuracyEvaluation).
+# Columns: name;servings;ingredients;reference_kcal_per_serving;source
+# ingredients = "name:grams" joined with "|" (raw weight before cooking, as in the prompt rules).
+# reference_kcal_per_serving MUST be computed from "Bảng thành phần thực phẩm Việt Nam" (Viện Dinh dưỡng) for exactly
+# these ingredients and weights, and `source` names the table edition and rows used. Rows left empty are skipped and
+# reported as "not evaluated"; SC-006 passes only with all 20 filled. (Owner C writes, D reviews.)
+Phở bò;4;Bánh phở:800|Thịt bò thăn:300|Hành lá:30|Hành tây:100|Giá đỗ:200;;
+Bún chả;4;Bún tươi:800|Thịt lợn nạc vai:400|Thịt lợn ba chỉ:200|Nước mắm:60|Đường:40|Rau sống:200;;
+Cơm tấm sườn;4;Gạo tẻ:400|Sườn lợn:600|Trứng gà:200|Nước mắm:40|Đường:20;;
+Canh chua cá lóc;4;Cá lóc:800|Cà chua:200|Dứa:150|Dọc mùng:100|Giá đỗ:100|Me:30;;
+Gỏi cuốn tôm thịt;4;Bánh tráng:120|Tôm:200|Thịt lợn ba chỉ:200|Bún tươi:200|Rau sống:150;;
+Bánh xèo;4;Bột gạo:300|Nước cốt dừa:200|Tôm:200|Thịt lợn ba chỉ:200|Giá đỗ:200|Dầu ăn:60;;
+Bún bò Huế;4;Bún tươi:800|Bắp bò:400|Giò heo:400|Sả:50|Dầu ăn:30;;
+Cá kho tộ;4;Cá basa:600|Nước mắm:60|Đường:40|Dầu ăn:20;;
+Thịt kho trứng;4;Thịt lợn ba chỉ:600|Trứng vịt:300|Nước dừa:500|Nước mắm:50|Đường:20;;
+Rau muống xào tỏi;4;Rau muống:500|Tỏi:30|Dầu ăn:30|Nước mắm:15;;
+Canh bí đỏ thịt bằm;4;Bí đỏ:500|Thịt lợn nạc:150|Hành lá:20;;
+Gà kho gừng;4;Thịt gà:800|Gừng:50|Nước mắm:50|Đường:20|Dầu ăn:20;;
+Đậu phụ sốt cà chua;4;Đậu phụ:600|Cà chua:300|Dầu ăn:40|Hành lá:20;;
+Mì Quảng gà;4;Mì Quảng:600|Thịt gà:400|Đậu phộng:50|Bánh tráng nướng:60|Dầu ăn:30;;
+Bò lúc lắc;4;Thịt bò thăn:600|Hành tây:150|Ớt chuông:150|Bơ:30|Dầu ăn:30;;
+Xôi gấc;4;Gạo nếp:500|Gấc:150|Đường:60|Nước cốt dừa:100;;
+Chè đậu xanh;4;Đậu xanh:200|Đường:120|Nước cốt dừa:200;;
+Cháo gà;4;Gạo tẻ:200|Thịt gà:400|Hành lá:20|Gừng:20;;
+Bánh mì thịt nguội;4;Bánh mì:400|Thịt nguội:200|Pa tê:100|Dưa góp:100|Bơ:40;;
+Lẩu thái hải sản;6;Tôm:400|Mực:400|Nghêu:500|Nấm:300|Rau muống:300|Bún tươi:600;;
