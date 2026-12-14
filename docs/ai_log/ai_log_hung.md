@@ -115,6 +115,7 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-096](#ai-096) | Codex desktop, Linux; model/phiên bản ứng dụng chưa được Hưng xác nhận cho phiên này | 11/12/2026; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-096; screenshot Web và kết quả lệnh là artifact kiểm thử | Codex sửa frontend/backend, chạy test/Web và ghi báo cáo; Hưng yêu cầu sửa, chưa xác nhận tự chạy lại | Tick/bỏ tick online sau server ACK giữ qua F5; full offline sync/RC và review còn riêng |
 | [AI-097](#ai-097) | Codex desktop, Linux; model/phiên bản ứng dụng chưa được Hưng xác nhận cho phiên này | 11/12/2026; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-097; nhật ký tự khai, không đính kèm lịch sử chat AI | Codex rà soát/đóng gói Git và chuẩn bị PR theo ủy quyền; không có lượt Hưng tự chạy lại mới | Trạng thái đóng gói tham chiếu Git/PR; chưa peer approve hoặc RC acceptance |
 | [AI-098](#ai-098) | Codex desktop, Linux, model và phiên bản ứng dụng chưa xác nhận | 13/12/2026, giờ truy cập chưa xác nhận | Prompt nguyên văn ở AI-098, không đính kèm lịch sử chat | Hưng giao việc, Codex sửa mã và chạy kiểm thử | Đã kiểm tra cục bộ, chờ review và RC |
+| [AI-101](#ai-101) | Google Antigravity CLI, Linux; phiên bản ứng dụng chưa xác nhận riêng | 14/12/2026, 13:34–13:42 (UTC+7) | Prompt bàn giao PA5 (Bước 5 & 6) ở AI-101; AI-099/AI-100 nằm trên PR #183 đang mở | Hưng giao rà soát SCRUM-92 và cập nhật tài liệu quản lý SCRUM-115; Antigravity đối chiếu GitHub/mirror/CI, cập nhật 3 tài liệu quản lý, kiểm tra link/PDF và mở PR | Đã kiểm tra link và diff cục bộ; chờ Chung review, ảnh Jira Sprint 5 và nghiệm thu RC |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -222,6 +223,7 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-096](#ai-096) | 040: sửa tick nguyên liệu bị mất sau F5 và kiểm thử Web lại | 11/12/2026; giờ truy cập AI chưa xác nhận | Nhánh fix/SCRUM-94-demo-ui-audit; real PATCH/SQL/Web evidence, lịch sử Fail giữ nguyên |
 | [AI-097](#ai-097) | SCRUM-94: đóng gói bản sửa giao diện/tick và chuẩn bị gửi Duy review | 11/12/2026; giờ truy cập AI chưa xác nhận | Nhánh fix/SCRUM-94-demo-ui-audit; baseline main 2497a01, source/evidence của AI-095/096 |
 | [AI-098](#ai-098) | SCRUM-94/T005 — Chuẩn hóa tiếng Việt cho Recipe Editor và Recipe Detail | 13/12/2026, giờ truy cập chưa xác nhận | main d23df10, hai bộ chuỗi, Vitest và Spec Kit 060 |
+| [AI-101](#ai-101) | SCRUM-115 / SCRUM-92 — Cập nhật Project Plan v2.3-draft, Sprint 05 Report 0.16-draft và management audit | 14/12/2026, 13:34–13:42 (UTC+7) | main 4ff7481, kiểm tra 12/12 mirror, CI/PR GitHub và nhánh docs/SCRUM-115-final-management-closeout (AI-099/100 ở PR #183) |
 
 ---
 
@@ -4353,6 +4355,23 @@ Bản ghi được soạn tại bước chuẩn bị commit. Các câu “uncomm
 | 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn của Hưng, không đính kèm ảnh hay lịch sử chat. Có thể đối chiếu diff nhánh `refactor/SCRUM-94-vietnamese-strings-t005`, [test tiếng Việt](../../src/frontend/src/features/recipe-editor/__tests__/strings.vi.test.ts) và [Spec Kit 060](../../specs/060-recipe-editor/tasks.md). |
 
 Lượt build đầu báo TS2307 do đường dẫn import kiểu Difficulty sau khi tách file. Codex đã sửa và build lại thành công, Vite cảnh báo kích thước chunk. Vitest đạt 1272/1272 test trong 158 file, ESLint có 4 cảnh báo và 0 lỗi. Đây là kiểm tra frontend cục bộ, chưa chạy lại trên trình duyệt thật hoặc RC. T030 và T042 vẫn mở.
+
+<a id="ai-101"></a>
+
+## Mục 101 — SCRUM-115 / SCRUM-92 — Cập nhật tài liệu quản lý cuối PA5 và đối soát Spec Kit trên `main @ 4ff7481` (14/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Google Antigravity CLI trên Linux, Git, GitHub CLI và Python. Phiên bản CLI/model chưa được Hưng xác nhận thủ công riêng. |
+| 2. Thời gian truy cập (ngày và giờ) | 14/12/2026, 13:34 – 13:42 (UTC+7). |
+| 3. Prompt / yêu cầu đầu vào | Bản bàn giao PA5 của Hưng (Bước 5 & 6): đối soát toàn bộ 12 nhóm Spec Kit và 5 subtask SCRUM-124–128 (SCRUM-92), phân tích conflict PR #160 cho Chung, cập nhật Project Plan (v2.3-draft), Sprint 05 Report (0.16-draft), `scrum-115-management-audit.md`, rà soát tài liệu PA1–PA4 và gộp vào một PR gán Chung review. *(Ghi chú đánh số: AI-099 và AI-100 đang nằm trong PR #183 mở song song nên mục này đánh số AI-101 để tránh trùng ID khi merge.)* |
+| 4. Mục đích sử dụng AI | Đồng bộ trạng thái quản lý PA5 sau khi 10/10 nhóm chức năng và PR #119–#181 đã merge lên `main @ 4ff7481`, đồng thời ghi nhận trung thực các cổng còn mở trước khi đóng gói. |
+| 5. Nội dung do AI tạo/sửa | Antigravity chạy script kiểm tra parity 12/12 cặp `specs/` ↔ `src/specs/`, kiểm tra CI/PR/tag GitHub và tài liệu PA1–PA4; bổ sung Section 8 (`v2.3-draft`) vào `docs/management/project-plan.md`, bổ sung §3.8 và §4.7 (`0.16-draft`) vào `docs/management/reports/sprint-05/sprint-05-report.md`, bổ sung mục theo dõi ngày 14/12 vào `scrum-115-management-audit.md`, và ghi AI-101 trong `docs/ai_log/ai_log_hung.md`. Toàn bộ lịch sử trước ngày 14/12 được giữ nguyên. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng trực tiếp bàn giao phạm vi, xác nhận dữ kiện cuộc họp 11/12 và ủy quyền mở PR tài liệu. Việc đối chiếu GitHub, soạn bản cập nhật và kiểm tra liên kết/PDF do Antigravity thực hiện. Không có xác nhận Hưng tự chạy lại kiểm thử hay chuyển trạng thái Jira trong phiên này (không có kết nối Atlassian MCP). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm toàn bộ lịch sử chat. Tham chiếu `main @ 4ff7481`, nhánh `docs/SCRUM-115-final-management-closeout`, [Project Plan](../management/project-plan.md#8-pa5-pre-rc-closeout-status--14122026-scrum-115), [Sprint 05 Report](../management/reports/sprint-05/sprint-05-report.md#38-dated-reconciliation-follow-up--14122026-scrum-92) và [Management Audit](../management/reports/sprint-05/scrum-115-management-audit.md#current-state-follow-up--14122026). |
+
+- Không tự tạo ảnh Jira Sprint 5 giả (`docs/assets/jira/sprint-05/` được ghi nhận là còn thiếu), không tự chuyển trạng thái Jira và không sửa nhánh PR #160 của Chung.
+- Ghi nhận rõ các cổng chặn thực tế: chưa có tag `v1.0.0-rc.N`, chưa chạy live AI (`SCRUM-103` ca 02/14), chưa chạy 3 buổi rehearsal (`SCRUM-111`), `docs/test/test-report.md` chưa lên `main`, và workflow CI frontend `49097496010` trên `ae989e48` có 1 lỗi timer ở `CheckEmailPage.test.tsx` (`1325/1326`).
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 

@@ -3,10 +3,10 @@
 
 - **Course** CS300 / CSC13002 — Introduction to Software Engineering
 - **Assignment** PA5-2026, Group 05
-- **Version** 0.14-draft — Standup 02, Sprint Review and Retrospective held in one session on 11/12/2026. Hưng confirmed the meeting details on 13/12/2026. Duy and Chung have yet to review this revision. This version also includes the SCRUM-110 Contract Freeze record (§4).
+- **Version** 0.16-draft — Updated on 14/12/2026 (`main @ 4ff7481`) with §3.8 (`SCRUM-92` reconciliation status, 12/12 mirror parity and PR #160 conflict guide) and §4.7 (post-merge contract/attach status). Retains the 11/12 Standup 02, Sprint Review and Retrospective record (§§2.3–2.4) and all earlier snapshots verbatim. Chung review for `SCRUM-115` and Duy review for `SCRUM-92` remain pending.
 - **Reading guide** — §1 and §2.1 retain the planning baseline. §2.2 records Standup 01. §2.3 and §2.4 cover the shared session on 11 December. The original Standup 02 preparation follows §2.4 for historical reference.
 
-- **Current reconciliation follow-up (09/12/2026):** See §3.6 and the [dated evidence report](scrum-92-reconciliation-2026-12-09.md). Earlier snapshots and meeting records remain historical.
+- **Current reconciliation follow-up (14/12/2026):** See [§3.8](#38-dated-reconciliation-follow-up--14122026-scrum-92) (`main @ 4ff7481`). Earlier snapshots (§3.1–§3.7) and the [09/12 evidence report](scrum-92-reconciliation-2026-12-09.md) remain historical.
 
 ## Document Responsibility and Revision History
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (SCRUM-114) and Trần Nguyễn Công Chung (SCRUM-115), pending for this revision | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -29,6 +29,7 @@
 | 11/12/2026 | 0.13-draft | Added the separately executed online shopping tick persistence repair/retest, preserving earlier Fail evidence and manual reports. Server-backed check/uncheck, reload/new-session readback and failure rollback verified; full offline sync/RC and assigned review remain pending. | SCRUM-94 / SCRUM-114; 040 follow-up |
 | 13/12/2026 | 0.14-draft | Updated §2.3 from Hưng’s confirmations and added §2.4 covering the PA5 review, both retrospectives and follow-up responsibilities. Kept the later demo evidence separate. | SCRUM-114 / SCRUM-115 |
 | 13/12/2026 | 0.15-draft | Added §3.7: the SCRUM-126 result for 030/031 (task decisions with evidence, contract comparison on a Compose build of `main @ 2249b29`, mirrors synchronized, gaps and owners). | [SCRUM-126](https://wikicook.atlassian.net/browse/SCRUM-126) |
+| 14/12/2026 | 0.16-draft | Added §3.8 (`SCRUM-92` reconciliation update on `main @ 4ff7481`: 12/12 mirror parity, 5-subtask readiness matrix and exact PR #160 conflict resolution steps) and §4.7 (post-merge contract/attach status). Synced version header; preserved §§1–4.6 verbatim. | [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) |
 
 ## 1. Sprint 05 Overview and Jira Backlog
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -581,6 +582,21 @@ Still open, recorded with the reason and owner:
 
 Spec status lines now read "Implemented on main", followed by the open items. Only the contract comparison ran against a live build. Every other decision comes from reading source and tests, and is not an RC acceptance result.
 
+### 3.8. Dated Reconciliation Follow-up — 14/12/2026 (`SCRUM-92`)
+*Performed by: Lê Quốc Hưng (LqHung06), with Antigravity assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Baseline: **`main @ 4ff7481`** (after PR #179 and PR #181 merged). Automated comparison across all 12 feature directories in `specs/` and `src/specs/` confirms **12/12 mirrors have 0 file differences** on `main` (resolving all 16 differences in `030`/`031` noted in §3.6). Earlier snapshots (§3.1–§3.7) are preserved unchanged. No other member's Jira subtask was transitioned in this update.
+
+| Subtask / Owner / Reviewer | Merged evidence on `main @ 4ff7481` | Spec & task counts on `main` | Readiness classification & concrete remaining action |
+| --- | --- | --- | --- |
+| [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124) — Hiển (`010`/`011`); reviewer Duy | #135, #136, #137, #138, #139, #163 merged; 0 mirror diffs | `010`: 163/213; `011`: 123/157 | **Missing documentation cleanup:** `specs/010-user-authentication-roles/spec.md` and `specs/011-user-profile-dietary/spec.md` still carry outdated pre-implementation `Status: In Review (2026-11-09/11; needs approval before implementation)`. Hiển refreshes both `Status` lines (and mirrors), confirms `011` retention `T098a`/`T098b` mapping and obtains Duy review before closing `SCRUM-124`. |
+| [SCRUM-125](https://wikicook.atlassian.net/browse/SCRUM-125) — Duy (`020`, FE `040`/`070`); reviewer Hiển | #131 merged; 0 mirror diffs across `020`/`040`/`070` | `020`: 39/44; `040`: 44/81; `070`: 74/80 | **Likely ready pending Jira/reviewer confirmation:** verify whether Hiển's #131 approval covers the full `SCRUM-125` DoD (including `020` open items and FE `040`/`070` attribution) before transitioning Jira from To Do to Done. |
+| [SCRUM-126](https://wikicook.atlassian.net/browse/SCRUM-126) — Dự (`030`/`031`); reviewer Duy | #145 and #179 merged; 0 mirror diffs (was 16); §3.7 recorded | `030`: 117/120; `031`: 109/122 | **Ready for reviewer sign-off:** code, mirrors, OpenAPI compare and late AI log records are merged in #179. Duy reviews/confirms `SCRUM-126` DoD to move Jira from In Review to Done. |
+| [SCRUM-127](https://wikicook.atlassian.net/browse/SCRUM-127) — Hưng (BE `040`, `050`); reviewer Duy | #125 merged with Duy approval | `040`: 44/81; `050`: 54/54 | **Done** (verified; do not reopen). |
+| [SCRUM-128](https://wikicook.atlassian.net/browse/SCRUM-128) — Chung (BE `070`); reviewer Duy | PR #160 **APPROVED** by Duy (`f58bfdb`), **CONFLICTING** on 1 file | `070`: 74/80 on `main` (76/80 on #160) | **Blocked only by 1-file merge conflict:** `docs/ai_log/ai_log_chung.md` (because #159 merged `Mục 21` onto `main`). **Action for Chung:** merge `origin/main` into `docs/SCRUM-128-reconcile-070-be`, keep #159's `Mục 21`, renumber `SCRUM-128` to **`Mục 22`** (heading, index/table reference, evidence note and PR description), verify `specs/070` ↔ `src/specs/070` diff is 0, push and merge #160, then confirm `SCRUM-128` Done with Duy. |
+
+Parent **`SCRUM-92`** remains **In Progress** until all five subtasks (`SCRUM-124`–`128`) satisfy their DoD and Duy accepts the parent handoff.
+
 ## 4. Contract Freeze Record (Gate 1) — `SCRUM-110`
 *Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Lê Quốc Hưng (LqHung06) owns this report; section added for `SCRUM-110`*
 
@@ -647,3 +663,11 @@ Already recorded in §2.2 (03/12/2026 meeting, confirmed by Hưng on 04/12/2026)
 | 4 | The 080 contract: it exists only on a branch (PR #134). Version, operations and package name `collection` to be confirmed at merge. | Hiển |
 | 5 | The 090 contract is still version 0.1.0 and unchanged since 22/10/2026; PR #143 may carry a newer one that this record did not review. | Dự |
 | 6 | The recipe detail page and shopping import (PR #119, draft): contract owner and merge plan. | Dự |
+
+### 4.7. Post-Merge Contract & Attach Status Note — 14/12/2026
+*Performed by: Lê Quốc Hưng (LqHung06), with Antigravity assistance | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) & Mai Văn Hiển (MaiHien3507) | Edited by: Lê Quốc Hưng (LqHung06)*
+
+Sections 4.1–4.6 above preserve Hiển's 09/12 audit against `main @ 4fc9622`. On **`main @ 4ff7481`** (14/12/2026):
+- **Merged onto `main`:** `080` Bookmarks & Collections (PR #134), `090` Nutrition & Allergens (PR #143, including `com.wikicook.nutrition`, `V506` scraper import outbox and frontend display blocks), `060` public Recipe Detail page + `040` Shopping Import + unified media storage (PR #119), `050` Cooking Mode API reader (PR #150), and `031`/`090` default Gemini model `gemini-3.5-flash-lite` (PR #181).
+- **Mirrors:** all 12 feature directories in `specs/` and `src/specs/` are byte-identical on `main @ 4ff7481` (including `030`, `031`, `080` and `090`).
+- **Still historical / open:** historical Gate 1 questions (items #1–#3 in §4.6 regarding whether a separate 02/12 22:00 Gate 1 call occurred or formal OpenAPI sign-off minutes exist) are not retroactively fabricated; they remain recorded as documented above.
