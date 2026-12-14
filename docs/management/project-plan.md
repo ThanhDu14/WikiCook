@@ -898,6 +898,8 @@ Keep the existing internal targets: rc.1/Bug Bash **09/12** (Bug Bash planned 20
 
 This section updates Section 7 using **`main @ 4ff7481`** (after PR #181 merged on 14/12/2026) and verified GitHub PR/CI/tag read-backs. Sections 1–7 retain their historical snapshots without alteration. Jira was not queried live in this CLI session; workflow states referenced below come from the latest verified handover snapshot and remain subject to owner/reviewer verification before any Jira transition.
 
+> **14/12 follow-up.** [#160](https://github.com/ThanhDu14/WikiCook/pull/160) merged at `4d97787`. This supersedes the #160 conflict and merge actions in the `4ff7481` snapshot below. The 070 count is now 76/80. See [Sprint 05 Report v0.17-draft, §3.8](reports/sprint-05/sprint-05-report.md#38-dated-reconciliation-follow-up--14122026-scrum-92) for the remaining Cooksnap discrepancy under [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124?focusedCommentId=10080).
+
 ### 8.1. Actual Sprint 5 Schedule and Ceremony Record
 *Performed by: Lê Quốc Hưng (LqHung06), with Antigravity assistance | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
 

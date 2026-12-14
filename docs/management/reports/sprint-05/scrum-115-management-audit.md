@@ -132,6 +132,8 @@ The earlier merge-only actions for #135/#136 and initial draft #140 are supersed
 ## Current-State Follow-up — 14/12/2026
 *Performed by: Lê Quốc Hưng (LqHung06), with Antigravity assistance | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06), with Antigravity assistance*
 
+> **14/12 follow-up.** [#160](https://github.com/ThanhDu14/WikiCook/pull/160) merged at `4d97787`. This supersedes the #160 conflict and merge actions in the `4ff7481` snapshot below. The 070 count is now 76/80. See [Sprint 05 Report v0.17-draft, §3.8](sprint-05-report.md#38-dated-reconciliation-follow-up--14122026-scrum-92) for the remaining Cooksnap discrepancy under [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124?focusedCommentId=10080).
+
 - **Baseline:** `main @ 4ff7481` (Merge PR #181). Historical sections above (05/12, 07/12, 09/12) remain intact. PR #165 (`fd05e02`) was approved by Dự and Chung and merged on 13/12/2026.
 - **PA1–PA4 historical management audit re-check:** Re-verified `team-contract.md`, `group-registration.md`, `w1-spec-design-assignment.md`, `w5-sprint03-assignment.md`, `w6-w10-weekly-plan.md`, `spec-kit-training-log.md`, and `sprint-01-report.md` through `sprint-04-report.md` on `main @ 4ff7481`. All remain properly dated historical records; `w6-w10-weekly-plan.md` already carries the PA5 superseding note pointing to `project-plan.md` and `sprint-05-report.md`. No historical facts or dates were rewritten.
 - **Completed evidence now on `main @ 4ff7481`:**
