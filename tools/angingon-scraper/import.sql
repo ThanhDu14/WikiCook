@@ -134,6 +134,10 @@ CROSS JOIN LATERAL jsonb_array_elements(r.doc->'steps') WITH ORDINALITY AS x(s, 
 JOIN recipe_steps st ON st.recipe_id = r.id AND st.position = ord
 CROSS JOIN LATERAL jsonb_array_elements_text(s->'images') WITH ORDINALITY AS y(img, img_ord);
 
+-- Commit the handoff with the recipe. Re-imports skipped by source_url never enter new_recipes.
+INSERT INTO nutrition_import_outbox (recipe_id)
+SELECT r.id FROM recipes r JOIN new_recipes n USING (id) WHERE r.status = 'PUBLISHED';
+
 SELECT (SELECT count(*) FROM stg_raw) AS rows_in_file,
        (SELECT count(*) FROM new_recipes) AS recipes_imported,
        (SELECT count(*) FROM recipes r JOIN new_recipes n USING (id) WHERE r.status = 'DRAFT') AS imported_as_draft;

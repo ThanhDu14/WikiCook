@@ -41,8 +41,8 @@ Mỗi thành viên ghi log vào một file riêng; file này là của **Nguyễ
 | 23 | 2026-11-18, 15:20 – 16:00 | Hoàn thiện frontend Reviews & Cooksnap 070, chạy thử với API thật, mở PR #98 (`SCRUM-78`) | 070 frontend |
 | 24 | 2026-11-18, 15:50 – 16:10 | Hoàn tất Use-Case Model / Specification v2.0, ghi trạng thái feedback PA3 và self-audit, mở PR #99 – #101 (`SCRUM-69`, `SCRUM-70`, `SCRUM-71`) | Use-Case Model, UC Specification, Sprint 04 Report |
 | 25 | 2026-11-18, 16:00 – 17:10 | Gemini 4 Hydrogen cải thiện UX toàn bộ frontend theo 20 nguyên tắc, Claude Code kiểm chứng và quay video so sánh trước/sau (PR #102) | Frontend (tất cả feature) |
-| 26 | 2026-11-20 | Sửa lỗi ảnh Cooksnap bị lệch xuống dưới trong lightbox (070) | 070 frontend |
-| 27 | 2026-12-04 | Gộp main vào backend 060, tích hợp bảo mật 010, review PR #124/#125/#128, viết test case UC-010-01 (`SCRUM-93`, `SCRUM-104`) | 060 backend, test UC-010-01 |
+| 26 | 2026-11-20 (commit 12:07) | Sửa lỗi ảnh Cooksnap bị lệch xuống dưới trong lightbox (070, PR #113, không có Jira key riêng) | 070 frontend |
+| 27 | 2026-12-04, 07:00 – 08:50 | Gộp main vào backend 060, tích hợp bảo mật 010, review PR #124/#125/#128, viết test case UC-010-01 (`SCRUM-93`, `SCRUM-104`) | 060 backend, test UC-010-01 |
 | 28 | 2026-12-04, 08:50 – 09:10 | Đối chiếu Spec Kit 020 và frontend 040/070 với code đã merge (`SCRUM-125`, PR #131) | 020, 040, 070 Spec Kit |
 | 29 | 2026-12-08, 17:40 – 18:15 | Sửa script smoke theo review PR #132, chạy lại trên main, tạo Jira Bug SCRUM-129 cho I-01 (`SCRUM-96`) | Admin 100 / 060 tích hợp |
 | 30 | 2026-12-08, 17:50 – 18:15 | Chạy 24 test case UC-010-01, tạo Jira Bug SCRUM-130 … 134 (`SCRUM-104`, PR #152) | Test UC-010-01 |
@@ -51,6 +51,7 @@ Mỗi thành viên ghi log vào một file riêng; file này là của **Nguyễ
 | 33 | 2026-12-08, 17:45 – 18:00 | Báo cáo sử dụng AI cuối kỳ và kiểm AI log 5 thành viên (`SCRUM-113`, PR #149) | Báo cáo AI |
 | 34 | 2026-12-08, 17:55 – 18:05 | Cooking Mode lấy công thức từ API 060 thay cho dữ liệu viết cứng (PR #150) | 050 frontend |
 | 35 | 2026-12-08, 18:20 – 18:30 | Đồng bộ Spec Kit 060 với code trên main (PR #154) và sửa đơn vị nguyên liệu trong Cooking Mode theo review PR #150 | 060 Spec Kit, 050 frontend |
+| 36 | 2026-12-13, 17:09 – 17:30 | Đối soát việc PA5 cuối kỳ: review PR #176 (§2.3) và hậu kiểm PR #179; cập nhật `scrum-111-demo-script.md` theo `main @ d5f3210`; soạn `duy-pa5-contribution.md` (`SCRUM-111`, `SCRUM-112`, `SCRUM-113`, `SCRUM-114`, `SCRUM-126`) | Demo script, Reflection PA5, AI log |
 
 ---
 
@@ -1619,7 +1620,7 @@ Prompt gửi Gemini 4 Hydrogen do Claude Code soạn (dòng đầu: `[MODEL: Gem
 
 | Trường | Nội dung |
 |---|---|
-| Thời gian truy cập | 2026-11-20 (giờ Việt Nam, UTC+7) |
+| Thời gian truy cập | 2026-11-20 (commit `8a21358` lúc 12:07 UTC+7; giờ bắt đầu phiên không được ghi lại) |
 | Người thực hiện | Nguyễn Đức Duy |
 | Tài liệu liên quan | `src/frontend/src/features/reviews/components/CooksnapLightbox.tsx`, màn hình `W-RV03-Lightbox` |
 | Công cụ AI, phiên bản, nền tảng | Claude Code (Claude Opus 5.5) trong VS Code |
@@ -2098,3 +2099,45 @@ Yêu cầu:
 
 - Cooking-mode và reviews: 35 file, 319 test pass; `tsc --noEmit` sạch; eslint sạch (08/12/2026). Chưa chạy lại toàn bộ test frontend sau lần sửa này.
 - PR #154 chỉ dựa trên việc file và test tồn tại trên main, không chạy test; Hiển sẽ đối chiếu khi review.
+
+---
+
+## Mục 36: Rà soát và hoàn tất tài liệu PA5 cuối kỳ của Duy (`SCRUM-111`, `SCRUM-112`, `SCRUM-113`, `SCRUM-114`, `SCRUM-126`)
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-12-13, 17:09 – 17:30 (giờ Việt Nam, UTC+7) |
+| Người thực hiện | Nguyễn Đức Duy |
+| Tài liệu liên quan | `docs/management/reports/sprint-05/scrum-111-demo-script.md`, `docs/management/reflections/duy-pa5-contribution.md`, `docs/ai_log/ai_log_duy.md`; comment review trên PR #176 và PR #179 |
+| Công cụ AI, phiên bản, nền tảng | Google Antigravity (Gemini 4 Neon, Medium) trên Windows 11 |
+| Mục đích | Kiểm tra toàn bộ đầu việc và PR cần Duy review trong ngày 13/12, kéo `main` mới nhất (`d5f3210`), gửi nhận xét review cho PR #176 (§2.3 Standup 02) và PR #179 (`SCRUM-126`), cập nhật kịch bản demo (`SCRUM-111`) khớp đủ 10 nhóm tính năng đã merge, và soạn bản đóng góp cá nhân PA5 (`SCRUM-112`) gửi Hiển |
+| Nhánh Git | `docs/duy-pa5-closeout-2026-12-13` (từ `main @ d5f3210`) |
+| Lịch sử chat (bằng chứng) | Phiên Antigravity `f9f4804b-c999-4fca-a71e-b0522a1e6665` |
+
+### Prompt đã dùng
+
+```text
+1. giờ bạn tìm repo wikicook xong rồi xem mình là Nguyễn Đức Duy acc github à DuyNguyen15-IT xem có cần việc gì cần làm trong hôm nay không xem báo cho mình rồi mình sẽ giao việc cho bạn sau
+2. pull main xong rồi review những pr nào cần mình review và làm hết tất cả việc nhóm giao cho mình
+```
+
+### Nội dung do AI tạo
+
+- Kiểm tra trạng thái GitHub PR, lịch sử commit `main @ d5f3210`, đối chiếu 5 đường dẫn bằng chứng trong §2.3 của `sprint-05-report.md` (PR #176) và chạy `git diff --no-index` kiểm mirror `030`/`031` của PR #179 (cả hai trả về 0 khác biệt); đăng comment review trên PR #176 và PR #179.
+- Cập nhật `docs/management/reports/sprint-05/scrum-111-demo-script.md` từ baseline `d580fbb` (08/12) lên `d5f3210` (13/12): gỡ các ghi chú `[if merged]` và rủi ro cũ của PR #119, #134, #143, #150 đã merge; giữ trống bảng 3 buổi tập thử (§5) vì nhóm chưa chạy, đồng thời dẫn chiếu 2 báo cáo chạy thử stack đơn lẻ (`scrum-114-demo-results-2026-12-11.md`, `scrum-101-rc-compose-2026-12-13.md`) kèm ranh giới rõ ràng.
+- Soạn mới `docs/management/reflections/duy-pa5-contribution.md` theo cấu trúc bằng chứng của `SCRUM-112`, tổng hợp các PR đã merge (#129–#132, #148–#154, #156) và danh sách 20 PR Duy đã review trong Sprint 5.
+- Bổ sung ghi chú giờ commit cho Mục 26, đồng bộ dòng 27 trong bảng mục lục và thêm Mục 36 vào `docs/ai_log/ai_log_duy.md`.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Bảng Rehearsal Log (§5 `SCRUM-111`) | Để trống 3 hàng buổi tập thật, không tự điền | Nhóm chưa tổ chức chạy thử tính giờ; không được bịa bằng chứng |
+| Đóng góp cá nhân (`SCRUM-112`) | Tách thành file `docs/management/reflections/duy-pa5-contribution.md` theo mẫu của Hưng | Để Hiển (`MaiHien3507`) có nguồn đối chứng rõ PR/commit khi tổng hợp báo cáo nhóm |
+| PR #179 và PR #176 đã merge | Đăng comment xác nhận hậu kiểm trên PR thay vì mở sửa không cần thiết | Cả 2 PR đã merge sạch lên `main`, nội dung và mirror đều đạt kiểm tra |
+
+### Cách sinh viên kiểm chứng
+
+- Kiểm tra `git diff --no-index specs/030-meal-planner src/specs/030-meal-planner` và `031` đều trả về mã thoát `0`.
+- Đối chiếu route demo với `src/frontend/src/app/routes.tsx` trên `main @ d5f3210`.
+- Kiểm tra toàn bộ đường dẫn tương đối và `git diff --check` sạch trước khi push nhánh và mở PR.

@@ -1,0 +1,85 @@
+{
+  "results": [
+    {
+      "name": "acknowledged uncheck and check persist after F5 on desktop",
+      "result": "Pass",
+      "listId": 5,
+      "checkedItems": 1
+    },
+    {
+      "name": "fresh independent login reads server state at 360px",
+      "result": "Pass",
+      "checkedItems": 1
+    },
+    {
+      "name": "uncheck on mobile persists and is visible to the first session",
+      "result": "Pass"
+    },
+    {
+      "name": "controlled HTTP 500 rolls back and retry persists normally",
+      "result": "Pass",
+      "fault": "500 injected for one PATCH, not an actual server outage"
+    },
+    {
+      "name": "offline failed write is reported and rolled back; online retry saves",
+      "result": "Pass",
+      "scope": "Online persistence repair; no offline queue claim"
+    },
+    {
+      "name": "another account and guest cannot patch this item; invalid body rejected",
+      "result": "Pass",
+      "foreignStatus": 404,
+      "guestStatus": 401,
+      "invalidStatus": 400
+    },
+    {
+      "name": "archive preserves purchased state and rejects later active-item writes",
+      "result": "Pass",
+      "archivedListId": 5,
+      "status": "ARCHIVED",
+      "isChecked": true,
+      "rejectedPatchStatus": 404
+    }
+  ],
+  "pictures": [
+    {
+      "name": "01-unchecked-desktop",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "name": "02-checked-reloaded-desktop",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "name": "03-checked-new-session-mobile",
+      "viewport": 360,
+      "document": 360
+    },
+    {
+      "name": "04-unchecked-reloaded-mobile",
+      "viewport": 360,
+      "document": 360
+    },
+    {
+      "name": "05-controlled-error-rollback",
+      "viewport": 360,
+      "document": 360
+    },
+    {
+      "name": "06-retry-persisted",
+      "viewport": 360,
+      "document": 360
+    },
+    {
+      "name": "07-offline-not-silently-saved",
+      "viewport": 360,
+      "document": 360
+    }
+  ],
+  "uuid": "dc1ab249-90f5-4b02-95ff-0fcc4a68c53e",
+  "listId": 5,
+  "pageErrors": [],
+  "credentials": "excluded; only synthetic accounts used"
+}

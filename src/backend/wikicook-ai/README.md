@@ -78,7 +78,7 @@ curl -s -X POST localhost:8080/api/v1/ai-planner/weeks/2026-10-19/generations \
 |---|---|---|
 | `wikicook.ai.mode` | `WIKICOOK_AI_MODE` | `mock` (`live` / `mock` / `offline`) |
 | `wikicook.ai.api-key` | `WIKICOOK_AI_API_KEY` | trống; không bao giờ ghi ra log |
-| `wikicook.ai.llm.model` | `WIKICOOK_AI_LLM_MODEL` | `gemini-3.5-flash` (`gemini-2.5-flash` đã đóng với key mới; `gemini-3.8-flash` chạy được nhưng mất ~40 s mỗi lời gọi) |
+| `wikicook.ai.llm.model` | `WIKICOOK_AI_LLM_MODEL` | `gemini-3.5-flash-lite` (13/12/2026: `gemini-3.5-flash` không trả lời trong 90 s với key của nhóm, kể cả prompt một câu; `flash-lite` trả lời trong 1–4 s. `gemini-2.5-flash` đã đóng với key mới; `gemini-3.8-flash` chạy được nhưng mất ~40 s mỗi lời gọi) |
 | `wikicook.ai.llm.timeout` | `WIKICOOK_AI_LLM_TIMEOUT` | `60s` |
 | `wikicook.ai.embedding.model` | `WIKICOOK_AI_EMBEDDING_MODEL` | `gemini-embedding-001` |
 | `wikicook.ai.embedding.dimensions` | `WIKICOOK_AI_EMBEDDING_DIMENSIONS` | `768` (khớp `VECTOR(768)`) |

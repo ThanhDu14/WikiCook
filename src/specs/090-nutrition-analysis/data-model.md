@@ -21,6 +21,8 @@ Theo `docs/analysis-and-design/database/full-schema.md` mục 4.7. Quyết đị
 | `hidden_reason` | `VARCHAR(300)` | NULL, `CHECK (NOT is_hidden OR hidden_reason IS NOT NULL)` | |
 | `hidden_by` | `BIGINT` | NULL, FK → `users` `ON DELETE SET NULL` | |
 | `computed_at` | `TIMESTAMPTZ` | NULL | Lần có kết quả hợp lệ gần nhất |
+| `created_at` | `TIMESTAMPTZ` | NOT NULL, `DEFAULT now()` | Lần đầu có dòng (lần ước tính đầu tiên) |
+| `updated_at` | `TIMESTAMPTZ` | NOT NULL, `DEFAULT now()` | Mọi lần ghi (upsert, kết quả, lỗi, ẩn/hiện) đặt lại `now()` |
 
 Ràng buộc thêm:
 - `CHECK (status <> 'AVAILABLE' OR (kcal IS NOT NULL AND protein_g IS NOT NULL AND carbs_g IS NOT NULL AND fat_g IS NOT NULL))`.

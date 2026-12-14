@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-07",
+  "source": "209e376",
+  "week": "2026-12-14",
+  "execution": "Chromium browser-assisted; real frontend/API/database; local deterministic provider stub; not live AI or final RC",
+  "results": [
+    {
+      "id": "TC-UC-031-01-11",
+      "status": "Pass",
+      "actual": {
+        "remaining": 0,
+        "nextAvailableAt": "2026-12-07T05:43:19.476038Z",
+        "manualThursdayLunchPersisted": true,
+        "quotaUnchangedByManualEdit": true,
+        "conditioning": "Real local-stub AI generation requests fill the five-count rolling window"
+      }
+    }
+  ]
+}

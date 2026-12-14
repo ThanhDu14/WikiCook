@@ -1,3 +1,4 @@
+import { editorText } from './strings.vi';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ApiError } from '@/shared/api/client';
 import { recipeEditorApi } from './api';
@@ -82,7 +83,7 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
       if (ignore) return;
       setOptions(value);
       try { localStorage.setItem(OPTIONS_KEY, JSON.stringify(value)); } catch { /* the live options remain usable */ }
-    }).catch(() => { if (!ignore && navigator.onLine && !previousOptions().units.length) setError('Không tải được danh mục. Hãy mở lại khi có kết nối.'); });
+    }).catch(() => { if (!ignore && navigator.onLine && !previousOptions().units.length) setError(editorText.optionsError); });
     const serverId = recipeId ?? current.current?.id;
     if (serverId != null) {
       const beforeFetch = current.current;
@@ -110,10 +111,10 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
           setRecovering(false);
           setRecovery(undefined);
           void removeDraft(owner, current.current?.key ?? key, serverId).catch(() => setStorageError(true));
-          current.current = null; setDraft(null); setError('Công thức không còn tồn tại hoặc bạn không có quyền mở.');
+          current.current = null; setDraft(null); setError(editorText.unavailable);
         } else if (pendingRecovery.current) {
-          setError('Không thể đối chiếu bản nháp với máy chủ. Dữ liệu vẫn được giữ trên máy này; hãy kết nối hoặc đăng nhập lại rồi thử lại.');
-        } else if (!current.current) setError('Không mở được công thức này.');
+          setError(editorText.comparisonError);
+        } else if (!current.current) setError(editorText.openError);
       });
     }
     return () => { ignore = true; };
@@ -129,7 +130,7 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
         url = URL.createObjectURL(file);
         setCoverPreview({ key: coverKey, url });
       }
-    }).catch(() => { if (!ignore) setError('Không đọc được ảnh bìa lưu trên máy.'); });
+    }).catch(() => { if (!ignore) setError(editorText.readCoverError); });
     return () => {
       ignore = true;
       if (url) URL.revokeObjectURL(url);
@@ -202,7 +203,7 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
         remember(fromServer(snapshot.key, await recipeEditorApi.submit(id, version), current.current?.document));
         await removeDraft(owner, snapshot.key, id).catch(() => setStorageError(true));
       } else if (submit) {
-        setError('Bản nháp vừa thay đổi. Hãy kiểm tra lại trước khi gửi.');
+        setError(editorText.changed);
       }
     } catch (cause) {
       if (!alive.current) return;
@@ -230,20 +231,20 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
           if (latest?.coverPending === uploadKey) remember({ ...latest, coverPending: undefined, dirty: latest.document !== uploadedDocument });
         }
         const messages: Record<string, string> = {
-          VALIDATION_ERROR: 'Bản nháp được giữ trên máy này. Sửa các mục được đánh dấu để tiếp tục đồng bộ.',
-          INCOMPLETE: 'Cần bổ sung các mục được đánh dấu trước khi gửi duyệt.',
-          NOT_EDITABLE: 'Công thức đã đổi trạng thái và hiện không thể chỉnh sửa. Hãy kiểm tra trạng thái mới nhất trên máy chủ.',
-          INVALID_TRANSITION: 'Không thể thực hiện thao tác ở trạng thái hiện tại. Hãy kiểm tra trạng thái công thức.',
-          DRAFT_LIMIT: 'Bạn đã có 20 bản nháp. Hãy hoàn tất hoặc xóa bớt trước khi tạo thêm.',
-          SUBMIT_LIMIT: 'Bạn đã đạt giới hạn 10 lần gửi trong 24 giờ.' + (typeof problem?.retryAt === 'string' ? ` Có thể gửi lại lúc ${new Date(problem.retryAt).toLocaleString('vi-VN')}.` : ''),
-          FILE_TOO_LARGE: 'Ảnh vượt quá 5 MB. Tệp bị từ chối đã được bỏ; hãy chọn ảnh nhỏ hơn.',
-          UNSUPPORTED_MEDIA_TYPE: 'Máy chủ từ chối định dạng ảnh. Hãy chọn ảnh JPEG, PNG hoặc WebP khác.',
-          NOT_FOUND: 'Công thức không còn tồn tại hoặc bạn không có quyền mở.',
-          EMAIL_NOT_VERIFIED: 'Xác minh email trước khi gửi duyệt. Bản nháp vẫn được giữ.',
+          VALIDATION_ERROR: editorText.validationError,
+          INCOMPLETE: editorText.incomplete,
+          NOT_EDITABLE: editorText.notEditable,
+          INVALID_TRANSITION: editorText.invalidTransition,
+          DRAFT_LIMIT: editorText.draftLimit,
+          SUBMIT_LIMIT: editorText.submitLimit + (typeof problem?.retryAt === 'string' ? editorText.retryAt(problem.retryAt) : ''),
+          FILE_TOO_LARGE: editorText.fileTooLarge,
+          UNSUPPORTED_MEDIA_TYPE: editorText.unsupportedMedia,
+          NOT_FOUND: editorText.unavailable,
+          EMAIL_NOT_VERIFIED: editorText.unverified,
         };
         setError(messages[code] ?? (uploadingCover && transient
-          ? 'Tải ảnh bìa thất bại. Ảnh vẫn được giữ trên máy này; hãy thử tải lại.'
-          : 'Chưa đồng bộ được. Hãy thử lại sau khi kết nối hoặc đăng nhập lại.'));
+          ? editorText.uploadError
+          : editorText.syncError));
       }
     } finally {
       busy.current = false;
@@ -288,7 +289,7 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
 
   const selectCover = async (file: File) => {
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
-      setError('Chọn ảnh JPEG, PNG hoặc WebP không quá 5 MB.');
+      setError(editorText.invalidCover);
       return;
     }
     const fileKey = `${owner}/${crypto.randomUUID()}`;
@@ -302,7 +303,7 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
       setCoverUploadFailed(false);
       blocked.current = false; setPaused(false);
     } catch {
-      setError('Không lưu được ảnh bìa trên máy. Hãy kiểm tra dung lượng trình duyệt.');
+      setError(editorText.storeCoverError);
     }
   };
 
@@ -317,7 +318,7 @@ export function useRecipeDraft(owner: string, recipeId: number | undefined, key:
       blocked.current = false; setPaused(false); setLocked(false);
     } catch (cause) {
       setError(cause instanceof ApiError && cause.problem.code === 'NOT_FOUND'
-        ? 'Công thức không còn tồn tại.' : 'Không rút lại được công thức. Hãy tải lại trạng thái rồi thử lại.');
+        ? editorText.notFound : editorText.withdrawError);
     } finally { busy.current = false; setSaving(false); }
   };
 

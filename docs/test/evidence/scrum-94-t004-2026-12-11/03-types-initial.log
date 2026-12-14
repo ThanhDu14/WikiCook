@@ -1,0 +1,37 @@
+src/features/recipe-detail/pages/RecipeDetailPage.test.tsx(342,70): error TS2322: Type 'string' is not assignable to type 'RecipeStatus | undefined'.
+src/features/recipe-editor/__tests__/draftRecovery.test.ts(30,80): error TS2322: Type 'Promise<{ version: number; lastWizardStep: number; general: GeneralInput; ingredients: IngredientRowInput[]; equipmentIds: number[]; steps: StepInput[]; ... 6 more ...; lastMessage?: string | ... 1 more ... | undefined; }>' is not assignable to type 'Promise<RecipeDraft>'.
+  Type '{ version: number; lastWizardStep: number; general: GeneralInput; ingredients: IngredientRowInput[]; equipmentIds: number[]; ... 7 more ...; lastMessage?: string | null; }' is not assignable to type 'RecipeDraft'.
+    Type '{ version: number; lastWizardStep: number; general: GeneralInput; ingredients: IngredientRowInput[]; equipmentIds: number[]; ... 7 more ...; lastMessage?: string | null; }' is not assignable to type '{ id: number; status: RecipeStatus; coverImageUrl: string | null; ingredients: IngredientRow[]; video: { url: string; platform: VideoPlatform; } | null; issues: Issue[]; updatedAt: string; }'.
+      Types of property 'coverImageUrl' are incompatible.
+        Type 'string | null | undefined' is not assignable to type 'string | null'.
+          Type 'undefined' is not assignable to type 'string | null'.
+src/features/recipe-editor/__tests__/useRecipeDraft.test.ts(26,80): error TS2322: Type 'Promise<{ version: number; lastWizardStep: number; general: GeneralInput; ingredients: IngredientRowInput[]; equipmentIds: number[]; steps: StepInput[]; ... 6 more ...; lastMessage?: string | ... 1 more ... | undefined; }>' is not assignable to type 'Promise<RecipeDraft>'.
+  Type '{ version: number; lastWizardStep: number; general: GeneralInput; ingredients: IngredientRowInput[]; equipmentIds: number[]; ... 7 more ...; lastMessage?: string | null; }' is not assignable to type 'RecipeDraft'.
+    Type '{ version: number; lastWizardStep: number; general: GeneralInput; ingredients: IngredientRowInput[]; equipmentIds: number[]; ... 7 more ...; lastMessage?: string | null; }' is not assignable to type '{ id: number; status: RecipeStatus; coverImageUrl: string | null; ingredients: IngredientRow[]; video: { url: string; platform: VideoPlatform; } | null; issues: Issue[]; updatedAt: string; }'.
+      Types of property 'coverImageUrl' are incompatible.
+        Type 'string | null | undefined' is not assignable to type 'string | null'.
+          Type 'undefined' is not assignable to type 'string | null'.
+src/features/recipe-editor/__tests__/useRecipeDraft.test.ts(153,59): error TS2345: Argument of type '{ status: "PENDING"; version: number; lastWizardStep: number; general: GeneralInput; equipmentIds: number[]; ingredients: Ingredient[]; ... 6 more ...; lastMessage?: string | null; }' is not assignable to parameter of type 'Omit<RecipeDraftInput, "ingredients" | "video"> & { id: number; status: RecipeStatus; coverImageUrl: string | null; ingredients: IngredientRow[]; video: { ...; } | null; issues: Issue[]; updatedAt: string; }'.
+  Type '{ status: "PENDING"; version: number; lastWizardStep: number; general: GeneralInput; equipmentIds: number[]; ingredients: Ingredient[]; ... 6 more ...; lastMessage?: string | null; }' is not assignable to type '{ id: number; status: RecipeStatus; coverImageUrl: string | null; ingredients: IngredientRow[]; video: { url: string; platform: VideoPlatform; } | null; issues: Issue[]; updatedAt: string; }'.
+    Types of property 'coverImageUrl' are incompatible.
+      Type 'string | null | undefined' is not assignable to type 'string | null'.
+        Type 'undefined' is not assignable to type 'string | null'.
+src/features/recipe-editor/__tests__/useRecipeDraft.test.ts(154,61): error TS2345: Argument of type '{ status: "DRAFT"; version: number; lastWizardStep: number; general: GeneralInput; equipmentIds: number[]; ingredients: Ingredient[]; ... 6 more ...; lastMessage?: string | null; }' is not assignable to parameter of type 'Omit<RecipeDraftInput, "ingredients" | "video"> & { id: number; status: RecipeStatus; coverImageUrl: string | null; ingredients: IngredientRow[]; video: { ...; } | null; issues: Issue[]; updatedAt: string; }'.
+  Type '{ status: "DRAFT"; version: number; lastWizardStep: number; general: GeneralInput; equipmentIds: number[]; ingredients: Ingredient[]; ... 6 more ...; lastMessage?: string | null; }' is not assignable to type '{ id: number; status: RecipeStatus; coverImageUrl: string | null; ingredients: IngredientRow[]; video: { url: string; platform: VideoPlatform; } | null; issues: Issue[]; updatedAt: string; }'.
+    Types of property 'coverImageUrl' are incompatible.
+      Type 'string | null | undefined' is not assignable to type 'string | null'.
+        Type 'undefined' is not assignable to type 'string | null'.
+src/features/recipe-editor/model.ts(79,93): error TS2552: Cannot find name 'EditorOptions'. Did you mean 'ErrorOptions'?
+src/features/recipe-editor/model.ts(95,40): error TS2749: 'Option' refers to a value, but is being used as a type here. Did you mean 'typeof Option'?
+src/features/recipe-editor/model.ts(135,37): error TS7006: Parameter 'unit' implicitly has an 'any' type.
+src/features/recipe-editor/useRecipeDraft.ts(192,11): error TS2322: Type 'import("/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/src/features/recipe-editor/model").RecipeDraft' is not assignable to type 'import("/home/hungj2020/Documents/User/hc tap/hk1-3/Software.../.worktrees/scrum-94-t004/src/frontend/src/features/recipe-editor/types").RecipeDraft'.
+  Type 'RecipeDraft' is not assignable to type '{ id: number; status: RecipeStatus; coverImageUrl: string | null; ingredients: IngredientRow[]; video: { url: string; platform: VideoPlatform; } | null; issues: Issue[]; updatedAt: string; }'.
+    Types of property 'coverImageUrl' are incompatible.
+      Type 'string | null | undefined' is not assignable to type 'string | null'.
+        Type 'undefined' is not assignable to type 'string | null'.
+src/features/recipe-editor/model.ts(79,93): error TS2552: Cannot find name 'EditorOptions'. Did you mean 'ErrorOptions'?
+src/features/recipe-editor/model.ts(95,40): error TS2304: Cannot find name 'Option'.
+src/features/recipe-editor/model.ts(135,37): error TS7006: Parameter 'unit' implicitly has an 'any' type.
+src/features/recipe-editor/model.ts(79,93): error TS2552: Cannot find name 'EditorOptions'. Did you mean 'ErrorOptions'?
+src/features/recipe-editor/model.ts(95,40): error TS2749: 'Option' refers to a value, but is being used as a type here. Did you mean 'typeof Option'?
+src/features/recipe-editor/model.ts(135,37): error TS7006: Parameter 'unit' implicitly has an 'any' type.

@@ -1,0 +1,57 @@
+{
+  "phase": "shopping-fix-mobile",
+  "recipeId": 6,
+  "checks": [
+    {
+      "name": "guest home and real UI registration/verification",
+      "result": "Pass"
+    },
+    {
+      "name": "wizard UI fields, quantities, save and reload",
+      "result": "Pass"
+    },
+    {
+      "name": "offline edit and real reconnect persistence",
+      "result": "Pass"
+    },
+    {
+      "name": "submit, Admin image and actual publish",
+      "result": "Pass"
+    },
+    {
+      "name": "guest real search and public detail",
+      "result": "Pass"
+    },
+    {
+      "name": "bookmark, collection persistence, cascading unsave",
+      "result": "Pass"
+    },
+    {
+      "name": "shopping checked state survives reload",
+      "result": "Pass",
+      "message": "Real PATCH acknowledged; checked state persisted after reload"
+    },
+    {
+      "name": "planner and real 4-serving ingredient import",
+      "result": "Pass"
+    },
+    {
+      "name": "Cooking Mode timer and actual review POST/public persistence",
+      "result": "Pass"
+    },
+    {
+      "name": "document has no horizontal overflow in captured viewports",
+      "result": "Pass"
+    },
+    {
+      "name": "desktop header labels stay on one line",
+      "result": "Pass"
+    },
+    {
+      "name": "dialogs stay within viewport",
+      "result": "Pass"
+    }
+  ],
+  "screenshots": 28,
+  "overflowScreens": []
+}

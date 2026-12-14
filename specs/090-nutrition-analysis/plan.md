@@ -1,6 +1,6 @@
 # Implementation Plan: Nutrition & Allergen Analysis
 
-**Branch**: `feature/SCRUM-xx-nutrition-analysis` *(TODO: mã Jira)* | **Date**: 2026-10-18 | **Spec**: [spec.md](spec.md)
+**Branch**: `feature/SCRUM-97-nutrition-analysis` (SCRUM-97 backend, SCRUM-98 frontend) | **Date**: 2026-10-18 | **Spec**: [spec.md](spec.md)
 
 **Input**: Feature specification from `specs/090-nutrition-analysis/spec.md`
 

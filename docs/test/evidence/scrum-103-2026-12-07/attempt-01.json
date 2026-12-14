@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-07",
+  "source": "209e376",
+  "week": "2026-12-14",
+  "execution": "Chromium browser-assisted; real frontend/API/database; local deterministic provider stub; not live AI or final RC",
+  "results": [
+    {
+      "id": "TC-UC-031-01-01",
+      "status": "Pass",
+      "actual": {
+        "remaining": 5,
+        "emptySlots": 20,
+        "defaults": "vegetarian, allergy/exclusion/cuisine=1 each, servings=4, maxMinutes=45; existing Monday lunch excluded"
+      }
+    },
+    {
+      "id": "TC-UC-031-01-03",
+      "status": "Pass",
+      "actual": {
+        "generationRequests": 0,
+        "servings": "Stepper stops at 1 and 20; invalid 0/21 cannot be entered",
+        "maxMinutes9": "inline error, generation disabled"
+      }
+    },
+    {
+      "id": "TC-UC-031-01-06",
+      "status": "Pass",
+      "actual": {
+        "http": 200,
+        "mode": "AUTO",
+        "notice": "AUTO_NO_AI",
+        "items": [
+          {
+            "recipeId": 2,
+            "day": "MONDAY",
+            "meal": "BREAKFAST"
+          },
+          {
+            "recipeId": 1,
+            "day": "TUESDAY",
+            "meal": "BREAKFAST"
+          },
+          {
+            "recipeId": 3,
+            "day": "WEDNESDAY",
+            "meal": "BREAKFAST"
+          }
+        ],
+        "chooseSlots": [],
+        "allowanceBefore": 5,
+        "allowanceAfter": 5,
+        "stub": {
+          "mode": "error",
+          "generateCalls": 1,
+          "embeddingCalls": 1
+        }
+      }
+    },
+    {
+      "id": "TC-UC-031-01-08",
+      "status": "Pass",
+      "actual": {
+        "http": 200,
+        "mode": "AUTO",
+        "notice": "AUTO_NO_AI",
+        "items": [
+          {
+            "recipeId": 1,
+            "day": "MONDAY",
+            "meal": "BREAKFAST"
+          },
+          {
+            "recipeId": 3,
+            "day": "TUESDAY",
+            "meal": "BREAKFAST"
+          },
+          {
+            "recipeId": 2,
+            "day": "WEDNESDAY",
+            "meal": "BREAKFAST"
+          }
+        ],
+        "chooseSlots": [],
+        "allowanceBefore": 5,
+        "allowanceAfter": 5,
+        "stub": {
+          "mode": "invalid",
+          "generateCalls": 2,
+          "embeddingCalls": 1
+        }
+      }
+    },
+    {
+      "id": "TC-UC-031-01-09",
+      "status": "Invalid run",
+      "actual": "expect(received).toBe(expected) // Object.is equality\n\nExpected: 1\nReceived: 3",
+      "originalHarnessOutcome": "Fail",
+      "reason": "Local stub initially did not read chunked HTTP requests; it generated empty picks. This is a harness failure, not an application test failure. Retest after correcting request parsing."
+    },
+    {
+      "id": "TC-UC-031-01-07",
+      "status": "Pass",
+      "actual": {
+        "elapsedMs": 60236,
+        "mode": "AUTO",
+        "notice": "AUTO_NO_AI",
+        "allowanceUnchanged": true,
+        "lateResponseDidNotReplace": true
+      }
+    },
+    {
+      "id": "TC-UC-031-01-12",
+      "status": "Invalid run",
+      "actual": "expect(received).toBe(expected) // Object.is equality\n\nExpected: \"AI\"\nReceived: \"AUTO\"",
+      "originalHarnessOutcome": "Fail",
+      "reason": "Local stub initially did not read chunked HTTP requests; it generated empty picks. This is a harness failure, not an application test failure. Retest after correcting request parsing."
+    }
+  ]
+}

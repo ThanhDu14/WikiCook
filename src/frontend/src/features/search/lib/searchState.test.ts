@@ -159,4 +159,16 @@ describe('searchState (T023)', () => {
       expect(updated.time).toBe('LE30');
     });
   });
+
+  describe('calorie band (090 T089)', () => {
+    it('reads and writes a known band and ignores an unknown one', () => {
+      expect(parseSearchState('?calories=OVER_800').calories).toBe('OVER_800');
+      expect(parseSearchState('?calories=1000').calories).toBeUndefined();
+      expect(toSearchParams({ calories: 'FROM_500_TO_800' }).get('calories')).toBe('FROM_500_TO_800');
+    });
+
+    it('drops the page when the band changes', () => {
+      expect(updateSearchState({ page: 3 }, { calories: 'UNDER_300' }).page).toBeUndefined();
+    });
+  });
 });

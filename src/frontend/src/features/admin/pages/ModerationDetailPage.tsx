@@ -217,7 +217,7 @@ export function ModerationDetailPage() {
         </Banner>
       ) : null}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.4fr) minmax(0, 1fr)', gap: '24px' }}>
+      <div className="admin-recipe-grid">
         <section className="sx-stack">
           {detail.coverImageUrl ? (
             <img

@@ -1,0 +1,6 @@
+Targeted ESLint: PASS (e2e-stack/ai-planner-case04.spec.ts)
+Python syntax compile: PASS (prepare_member.py)
+Opt-out run: 1 skipped without S103_CASE04_DISPOSABLE=YES
+Artifact JSON parse, report links, known private-value scan: PASS
+Old 24 artifact hashes and old branch HEAD: UNCHANGED
+No full frontend/backend suite claimed.

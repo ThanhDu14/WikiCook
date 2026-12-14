@@ -1,0 +1,14 @@
+{
+  "app": {
+    "tag": "wikicook-s94-retest-app:4fc9622",
+    "imageId": "sha256:ee17c5c1eef9bcd23f041ed161e23dccbbd084692933c91c12dc8df406a93603",
+    "revision": "4fc9622464831208b423b7f9aecd594978723aa3",
+    "expectedRevision": "4fc9622464831208b423b7f9aecd594978723aa3"
+  },
+  "web": {
+    "tag": "wikicook-s94-retest-web:4fc9622",
+    "imageId": "sha256:7913c6e8b20ddba9206188574ff09da69074b753eaf47a6ca866fa567e8460c6",
+    "revision": "4fc9622464831208b423b7f9aecd594978723aa3",
+    "expectedRevision": "4fc9622464831208b423b7f9aecd594978723aa3"
+  }
+}

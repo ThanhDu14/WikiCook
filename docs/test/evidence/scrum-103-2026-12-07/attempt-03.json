@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-07",
+  "source": "209e376",
+  "week": "2026-12-14",
+  "execution": "Chromium browser-assisted; real frontend/API/database; local deterministic provider stub; not live AI or final RC",
+  "results": [
+    {
+      "id": "TC-UC-031-01-13",
+      "status": "Pass",
+      "actual": {
+        "newRecipeId": 14,
+        "submit": "PENDING",
+        "approval": "PUBLISHED via real Admin endpoint",
+        "embeddingEventObserved": true,
+        "maxMinutes10OnlyCandidate": true,
+        "generatedRecipeIds": [
+          14
+        ],
+        "publishedStatus": "PUBLISHED",
+        "sourceMode": "real API/database; local provider stub; catalogue meal flags configured as fixture before publication"
+      }
+    },
+    {
+      "id": "TC-UC-031-01-10",
+      "status": "Invalid run",
+      "actual": "expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 422",
+      "originalHarnessOutcome": "Fail",
+      "reason": "Quota case selected already occupied slots after case 12; manual-picker locator used textbox instead of searchbox. Preconditions/locator corrected for retest; no application failure established."
+    },
+    {
+      "id": "TC-UC-031-01-11",
+      "status": "Invalid run",
+      "actual": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'T\u00ecm ki\u1ebfm', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input disabled title=\"S\u1eafp c\u00f3\" class=\"wk-input\" aria-label=\"T\u00ecm ki\u1ebfm\" placeholder=\"T\u00ecm m\u00f3n, nguy\u00ean li\u1ec7u\u2026\"/>\u001b[22m\n\u001b[2m    - fill(\"safe-lunch-2\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    59 \u00d7 waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying fill action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "originalHarnessOutcome": "Fail",
+      "reason": "Quota case selected already occupied slots after case 12; manual-picker locator used textbox instead of searchbox. Preconditions/locator corrected for retest; no application failure established."
+    }
+  ]
+}

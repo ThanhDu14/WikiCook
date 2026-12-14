@@ -4,6 +4,7 @@
  */
 
 import type {
+  CalorieRange,
   Difficulty,
   DietFilter,
   SearchSort,
@@ -16,6 +17,13 @@ export const VALID_TIME_RANGES: readonly TimeRange[] = [
   'LE30',
   'LE60',
   'GT60',
+];
+
+export const VALID_CALORIE_RANGES: readonly CalorieRange[] = [
+  'UNDER_300',
+  'FROM_300_TO_500',
+  'FROM_500_TO_800',
+  'OVER_800',
 ];
 
 export const VALID_DIFFICULTIES: readonly Difficulty[] = [
@@ -39,6 +47,10 @@ export const VALID_SORTS: readonly SearchSort[] = [
 
 function isTimeRange(value: string): value is TimeRange {
   return (VALID_TIME_RANGES as readonly string[]).includes(value);
+}
+
+function isCalorieRange(value: string): value is CalorieRange {
+  return (VALID_CALORIE_RANGES as readonly string[]).includes(value);
 }
 
 function isDifficulty(value: string): value is Difficulty {
@@ -101,6 +113,11 @@ export function parseSearchState(query: URLSearchParams | string): SearchState {
   const diet = params.get('diet');
   if (diet && isDiet(diet)) {
     state.diet = diet;
+  }
+
+  const calories = params.get('calories');
+  if (calories && isCalorieRange(calories)) {
+    state.calories = calories;
   }
 
   const sort = params.get('sort');
@@ -166,6 +183,10 @@ export function toSearchParams(state: SearchState): URLSearchParams {
     params.set('diet', state.diet);
   }
 
+  if (state.calories) {
+    params.set('calories', state.calories);
+  }
+
   if (state.sort) {
     params.set('sort', state.sort);
   }
@@ -208,6 +229,7 @@ export function updateSearchState(
     ('difficulty' in updates && updates.difficulty !== current.difficulty) ||
     ('method' in updates && updates.method !== current.method) ||
     ('diet' in updates && updates.diet !== current.diet) ||
+    ('calories' in updates && updates.calories !== current.calories) ||
     ('sort' in updates && updates.sort !== current.sort);
 
   if (qChanged) {

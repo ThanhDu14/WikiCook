@@ -1,3 +1,4 @@
+import { editorText } from './strings.vi';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { UnsavedChangesDialog } from '@/features/auth/components/UnsavedChangesDialog';
@@ -37,27 +38,27 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
     previousStep.current = step;
   }, [step]);
 
-  if (!draft) return <div className="recipe-editor re-shell"><p role="status">{error || 'Đang mở bản nháp…'}</p><Link to="/me/recipes">Công thức của tôi</Link></div>;
+  if (!draft) return <div className="recipe-editor re-shell"><p role="status">{error || editorText.opening}</p><Link to="/me/recipes">{editorText.myRecipes}</Link></div>;
   if (locked || !['DRAFT', 'REVISION_REQUESTED'].includes(draft.status)) {
     return <div className="recipe-editor re-shell re-stack">
-      <Link to={`/me/recipes?status=${draft.status}`} className="wk-link">‹ Công thức của tôi</Link>
-      <h1 className="wk-h2">{locked ? 'Công thức hiện không thể chỉnh sửa' : statusNames[draft.status]}</h1>
+      <Link to={`/me/recipes?status=${draft.status}`} className="wk-link">{editorText.backToRecipes}</Link>
+      <h1 className="wk-h2">{locked ? editorText.locked : statusNames[draft.status]}</h1>
       <span className={statusClass(draft.status)}>{statusNames[draft.status]}</span>
       {error && <p className="wk-error" role="alert">{error}</p>}
-      {draft.status === 'REJECTED' && <aside className="wk-banner wk-banner--danger" aria-label="Lý do từ chối">
-        <strong>Lý do từ chối</strong><p>{draft.lastMessage || 'Chưa tải được ghi chú kiểm duyệt.'}</p>
-        <p>Công thức bị từ chối chỉ có thể xem. Sao chép sang nháp mới để chỉnh sửa; ảnh bìa cần tải lại.</p>
+      {draft.status === 'REJECTED' && <aside className="wk-banner wk-banner--danger" aria-label={editorText.rejection}>
+        <strong>{editorText.rejection}</strong><p>{draft.lastMessage || editorText.noNote}</p>
+        <p>{editorText.rejectionHint}</p>
         <button type="button" className="wk-btn wk-btn--secondary" onClick={() => {
           const key = crypto.randomUUID();
           checkpoint(owner, { key, id: null, status: 'DRAFT', dirty: true, issues: [],
             document: { ...documentCopy(draft.document), version: 0, lastWizardStep: 1 } });
           navigate(`/recipes/new?draft=${key}`);
-        }}>Sao chép sang nháp mới</button>
+        }}>{editorText.copyDraft}</button>
       </aside>}
       {draft.status === 'PENDING' && <button type="button" className="wk-btn wk-btn--secondary" disabled={saving || offline || !authenticated}
-        onClick={() => void withdraw()}>Rút lại để sửa</button>}
-      {locked && <button type="button" className="wk-btn wk-btn--secondary" onClick={() => void refresh().catch(() => undefined)}>Tải lại trạng thái</button>}
-      <p role="status">{draft.status === 'PENDING' ? 'Công thức đã được gửi duyệt.' : `Công thức đang ở trạng thái ${statusNames[draft.status].toLocaleLowerCase('vi')}.`}</p>
+        onClick={() => void withdraw()}>{editorText.withdraw}</button>}
+      {locked && <button type="button" className="wk-btn wk-btn--secondary" onClick={() => void refresh().catch(() => undefined)}>{editorText.refreshStatus}</button>}
+      <p role="status">{draft.status === 'PENDING' ? editorText.submitted : editorText.statusText(draft.status)}</p>
       <div className="wx-panel re-panel"><RecipeReview draft={draft.document} options={options} cover={cover} /></div>
     </div>;
   }
@@ -86,25 +87,25 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
     if (issue && !codeIsWarning(issue.code)) setLinkedIssue(issue);
     void save();
   };
-  const saveStatus = recovering ? 'Chờ đối chiếu bản nháp · thay đổi được giữ trên máy này'
-    : saving ? 'Đang lưu…' : storageError ? 'Không lưu được trên máy này' : offline
-    ? 'Ngoại tuyến · thay đổi được giữ trên máy này'
-    : draft.dirty ? 'Đã lưu trên máy · chờ đồng bộ'
-      : draft.savedAt ? `Đã lưu lúc ${new Date(draft.savedAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}` : 'Bản nháp mới';
+  const saveStatus = recovering ? editorText.comparing
+    : saving ? editorText.saving : storageError ? editorText.storageError : offline
+    ? editorText.offline
+    : draft.dirty ? editorText.pendingSync
+      : draft.savedAt ? editorText.savedAt(new Date(draft.savedAt)) : editorText.newDraft;
 
   return (
     <div className="recipe-editor re-shell">
-      <Link to="/me/recipes" className="wk-link">‹ Công thức của tôi</Link>
+      <Link to="/me/recipes" className="wk-link">{editorText.backToRecipes}</Link>
       <header className="wx-head re-header">
-        <div><h1>{document.general.title?.trim() || 'Viết công thức'}</h1></div>
+        <div><h1>{document.general.title?.trim() || editorText.writeRecipe}</h1></div>
         <span className="wk-caption wk-muted re-save-status" role="status">{saveStatus}</span>
       </header>
-      {draft.status === 'REVISION_REQUESTED' && <aside className="wk-banner wk-banner--warning" aria-label="Ghi chú của kiểm duyệt viên">
-        <strong>Ghi chú của kiểm duyệt viên</strong><p>{draft.lastMessage || 'Chưa tải được ghi chú kiểm duyệt.'}</p>
-        <span className={statusClass(draft.status)}>Cần chỉnh sửa</span>
+      {draft.status === 'REVISION_REQUESTED' && <aside className="wk-banner wk-banner--warning" aria-label={editorText.moderationNote}>
+        <strong>{editorText.moderationNote}</strong><p>{draft.lastMessage || editorText.noNote}</p>
+        <span className={statusClass(draft.status)}>{editorText.revision}</span>
       </aside>}
       <div className="wx-split wx-split--left re-layout">
-        <nav className="wx-aside re-progress" aria-label="Các bước soạn công thức">
+        <nav className="wx-aside re-progress" aria-label={editorText.wizard}>
           <ol>{stepNames.map((name, index) => <li key={name}>
             <button type="button" disabled={index + 1 > step || saving} aria-current={index + 1 === step ? 'step' : undefined}
               onClick={() => { if (index + 1 < step) jump(index + 1); }}><span>{index + 1}</span>{name}</button>
@@ -114,65 +115,65 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
           <h2 className="wk-h2" id="recipe-step-title" ref={sectionTitle} tabIndex={-1}>{stepNames[step - 1]}</h2>
           {error && <p className="wk-banner wk-banner--danger" role="alert">{error}</p>}
           {recovering && !recovery && error && <button type="button" className="wk-btn wk-btn--secondary"
-            disabled={offline || !authenticated} onClick={retryRecovery}>Thử đối chiếu lại</button>}
+            disabled={offline || !authenticated} onClick={retryRecovery}>{editorText.retryRecovery}</button>}
           {coverUploadFailed && draft.coverPending && <div className="wk-banner wk-banner--info">
-            <p>Ảnh bìa vẫn được giữ trên máy này. Bạn có thể tải lại mà không cần chọn lại ảnh.</p>
+            <p>{editorText.keptCover}</p>
             <button type="button" className="wk-btn wk-btn--secondary" disabled={saving || offline || !authenticated || Boolean(conflict)}
-              onClick={() => void save()}>Thử tải lại ảnh bìa</button>
+              onClick={() => void save()}>{editorText.retryCover}</button>
           </div>}
           {step === 1 && <GeneralFields value={document.general} options={options} change={general => change({ general })}
             cover={cover} onCover={file => void selectCover(file)} errorAt={errorAt} saving={saving} />}
           {step === 2 && <IngredientFields rows={document.ingredients} options={options} change={ingredients => change({ ingredients })} errorAt={errorAt} warnings={warnings} offline={offline} />}
-          {step === 3 && <Picks label="Dụng cụ (tùy chọn)" options={options.equipment} selected={document.equipmentIds} issue={errorAt('equipmentIds')}
+          {step === 3 && <Picks label={editorText.optionalTools} options={options.equipment} selected={document.equipmentIds} issue={errorAt('equipmentIds')}
             change={equipmentIds => change({ equipmentIds })} />}
           {step === 4 && <StepFields rows={document.steps} change={steps => change({ steps })} errorAt={errorAt} />}
           {step === 5 && <VideoFields url={document.video?.url ?? ''} change={url => change({ video: url.trim() ? { url } : null })} issue={errorAt('video.url')} />}
           {step === 6 && <RecipeReview draft={document} options={options} cover={cover} issues={allIssues} jump={issue => jump(issue.step, false, issue)} />}
           {step === 6 && !emailVerified && <div className="wk-banner wk-banner--info">
-            <p>Xác minh email trước khi gửi duyệt. Bạn vẫn có thể lưu bản nháp.</p>
-            {authenticated && <a className="wk-link" href="#email-verification">Đến mục xác minh email</a>}
+            <p>{editorText.verifyHint}</p>
+            {authenticated && <a className="wk-link" href="#email-verification">{editorText.verifyLink}</a>}
           </div>}
           <footer className="re-actions">
-            {step > 1 && <button type="button" className="wk-btn wk-btn--secondary" disabled={saving} onClick={() => jump(step - 1)}>Quay lại</button>}
-            <button type="button" className="wk-btn wk-btn--secondary" disabled={saving || recovering || Boolean(conflict)} onClick={() => void save()}>Lưu nháp</button>
+            {step > 1 && <button type="button" className="wk-btn wk-btn--secondary" disabled={saving} onClick={() => jump(step - 1)}>{editorText.back}</button>}
+            <button type="button" className="wk-btn wk-btn--secondary" disabled={saving || recovering || Boolean(conflict)} onClick={() => void save()}>{editorText.save}</button>
             {step < 6
-              ? <button type="button" className="wk-btn wk-btn--primary" disabled={saving} onClick={() => jump(step + 1, true)}>Tiếp</button>
+              ? <button type="button" className="wk-btn wk-btn--primary" disabled={saving} onClick={() => jump(step + 1, true)}>{editorText.next}</button>
               : <button type="button" className="wk-btn wk-btn--primary"
-                  disabled={submitDisabled} onClick={() => setConfirmSubmit(true)}>{draft.status === 'REVISION_REQUESTED' ? 'Gửi lại để duyệt' : 'Gửi duyệt'}</button>}
+                  disabled={submitDisabled} onClick={() => setConfirmSubmit(true)}>{draft.status === 'REVISION_REQUESTED' ? editorText.resubmit : editorText.submit}</button>}
           </footer>
         </section>
       </div>
-      {recovery && <WizardDialog title="Khôi phục bản nháp">
-        <p>Có thay đổi chưa đồng bộ trên máy này. So sánh và chọn bản muốn giữ trước khi tiếp tục lưu.</p>
+      {recovery && <WizardDialog title={editorText.recover}>
+        <p>{editorText.recoveryHint}</p>
         <div className="re-grid">
-          <DraftVersion label="Máy chủ" title={recovery.general.title} timestamp={recovery.updatedAt} />
-          <DraftVersion label="Máy này" title={document.general.title} timestamp={draft.editedAt} />
+          <DraftVersion label={editorText.server} title={recovery.general.title} timestamp={recovery.updatedAt} />
+          <DraftVersion label={editorText.local} title={document.general.title} timestamp={draft.editedAt} />
         </div>
         <div className="wk-dialog__actions">
-          <button type="button" className="wk-btn wk-btn--secondary" onClick={() => resolveRecovery(false)}>Dùng bản trên máy chủ</button>
-          <button type="button" className="wk-btn wk-btn--primary" onClick={() => resolveRecovery(true)}>Khôi phục bản trên máy này</button>
+          <button type="button" className="wk-btn wk-btn--secondary" onClick={() => resolveRecovery(false)}>{editorText.useServer}</button>
+          <button type="button" className="wk-btn wk-btn--primary" onClick={() => resolveRecovery(true)}>{editorText.restoreLocal}</button>
         </div>
       </WizardDialog>}
-      {conflict && <WizardDialog title="Xung đột bản nháp">
-        <p>Bản nháp đã thay đổi trên thiết bị khác. Chọn phiên bản bạn muốn giữ.</p>
+      {conflict && <WizardDialog title={editorText.conflict}>
+        <p>{editorText.conflictHint}</p>
         <div className="re-grid">
-          <DraftVersion label="Máy chủ" title={conflict.general.title} timestamp={conflict.updatedAt} />
-          <DraftVersion label="Máy này" title={document.general.title} timestamp={draft.editedAt} />
+          <DraftVersion label={editorText.server} title={conflict.general.title} timestamp={conflict.updatedAt} />
+          <DraftVersion label={editorText.local} title={document.general.title} timestamp={draft.editedAt} />
         </div>
         <div className="wk-dialog__actions">
-          <button type="button" className="wk-btn wk-btn--secondary" onClick={() => resolveConflict(false)}>Dùng bản trên máy chủ</button>
+          <button type="button" className="wk-btn wk-btn--secondary" onClick={() => resolveConflict(false)}>{editorText.useServer}</button>
           {['DRAFT', 'REVISION_REQUESTED'].includes(conflict.status) && <button type="button" className="wk-btn wk-btn--primary"
-            onClick={() => resolveConflict(true)}>Giữ bản trên máy này</button>}
+            onClick={() => resolveConflict(true)}>{editorText.keepLocal}</button>}
         </div>
       </WizardDialog>}
-      {confirmSubmit && !conflict && <WizardDialog title="Xác nhận gửi duyệt" onCancel={() => setConfirmSubmit(false)}>
-        <p>Công thức sẽ ở chế độ chỉ đọc trong thời gian chờ duyệt.</p>
+      {confirmSubmit && !conflict && <WizardDialog title={editorText.confirmSubmit} onCancel={() => setConfirmSubmit(false)}>
+        <p>{editorText.readOnly}</p>
         <div className="wk-dialog__actions">
-          <button type="button" className="wk-btn wk-btn--secondary" onClick={() => setConfirmSubmit(false)}>Tiếp tục chỉnh sửa</button>
+          <button type="button" className="wk-btn wk-btn--secondary" onClick={() => setConfirmSubmit(false)}>{editorText.edit}</button>
           <button type="button" className="wk-btn wk-btn--primary" disabled={submitDisabled} onClick={() => {
             setConfirmSubmit(false);
             void save(true);
-          }}>Xác nhận gửi duyệt</button>
+          }}>{editorText.confirmSubmit}</button>
         </div>
       </WizardDialog>}
       <UnsavedChangesDialog blocker={blocker} />

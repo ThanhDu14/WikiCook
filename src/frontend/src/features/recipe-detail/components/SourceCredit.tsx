@@ -1,3 +1,4 @@
+import { detailText } from '../strings.vi';
 /** The url as a link target only when it is http(s): `javascript:`, `data:` and the like must never reach an href. */
 function safeHttpUrl(url: string): string | null {
   try {
@@ -16,7 +17,7 @@ export function SourceCredit({ source }: { source: { name: string; url: string }
   const href = safeHttpUrl(source.url);
   return (
     <p className="wk-small wk-muted">
-      Nguồn:{' '}
+      {detailText.source}{' '}
       {href ? (
         <a className="wk-link" href={href} target="_blank" rel="noopener noreferrer">
           {source.name}

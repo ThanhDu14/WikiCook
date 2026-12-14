@@ -68,7 +68,7 @@ describe('060 contract parity with backend #129', () => {
 
   it('withdraws a pending recipe idempotently and reports all six status counts', async () => {
     const draft = { ...emptyDraft(), id: 8, status: 'PENDING' as const, updatedAt: '2026-12-04T00:00:00Z', issues: [] };
-    const respond = createRecipeMock([draft]);
+    const respond = createRecipeMock([draft], account.owner);
     const response = await request(respond, '/recipes/8/withdraw', 'POST');
     expect(response.status).toBe(200);
     const withdrawn = await response.json();

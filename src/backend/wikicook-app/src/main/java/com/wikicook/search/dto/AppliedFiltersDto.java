@@ -1,6 +1,7 @@
 package com.wikicook.search.dto;
 
 import com.wikicook.mealplan.domain.DietType;
+import com.wikicook.search.domain.CalorieRange;
 import com.wikicook.search.domain.Difficulty;
 import com.wikicook.search.domain.TimeRange;
 import java.util.List;
@@ -12,5 +13,6 @@ public record AppliedFiltersDto(
         List<TaxonomyOptionDto> categories,
         List<Difficulty> difficulties,
         List<TaxonomyOptionDto> methods,
-        DietType diet) {
+        DietType diet,
+        CalorieRange calories) {
 }

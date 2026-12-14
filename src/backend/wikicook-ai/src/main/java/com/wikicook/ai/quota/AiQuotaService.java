@@ -10,6 +10,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.BiFunction;
 import org.springframework.transaction.support.TransactionTemplate;
 
 /**
@@ -50,14 +51,27 @@ public class AiQuotaService {
     public Reservation reserve(AiFeature feature, AiTrigger trigger, Long userId, Long recipeId,
                                LocalDate weekStart, Integer requestedSlots, Object constraints, UUID requestId) {
         String constraintsJson = toJson(constraints);
+        return reserveRow(feature, (allowed, now) -> new AiRequest(null, feature, userId, recipeId, null, trigger,
+                AiOutcome.FAILED, allowed, false, weekStart, requestedSlots, null, constraintsJson, null, now),
+                requestId);
+    }
+
+    /**
+     * {@link #reserve} for a call about one recipe (spec 090): no user, no week. {@code actorId} is the administrator
+     * who asked for an {@code ADMIN_RECALC} (FR-026), {@code null} for the automatic triggers.
+     */
+    public Reservation reserveForRecipe(AiFeature feature, AiTrigger trigger, long recipeId, Long actorId) {
+        return reserveRow(feature, (allowed, now) -> new AiRequest(null, feature, null, recipeId, actorId, trigger,
+                AiOutcome.FAILED, allowed, false, null, null, null, null, null, now), null);
+    }
+
+    /** The advisory lock makes check and insert atomic across instances. */
+    private Reservation reserveRow(AiFeature feature, BiFunction<Boolean, Instant, AiRequest> row, UUID requestId) {
         return transaction.execute(status -> {
             repository.lockFeature(feature);
             Instant now = clock.instant();
             boolean allowed = repository.countCalledLlmSince(feature, startOfDay(now)) < cap(feature);
-            long id = repository.insert(new AiRequest(null, feature, userId, recipeId, null, trigger,
-                    AiOutcome.FAILED, allowed, false, weekStart, requestedSlots, null, constraintsJson, null, now),
-                    requestId);
-            return new Reservation(id, allowed);
+            return new Reservation(repository.insert(row.apply(allowed, now), requestId), allowed);
         });
     }
 

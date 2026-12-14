@@ -1,0 +1,227 @@
+{
+  "testId": "TC-UC-031-01-04",
+  "fixedInstant": "2026-12-09T04:00:00Z",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "currentOptions": {
+    "weekStart": "2026-12-07",
+    "selectableDays": [
+      "WEDNESDAY",
+      "THURSDAY",
+      "FRIDAY",
+      "SATURDAY",
+      "SUNDAY"
+    ],
+    "emptySlots": [
+      {
+        "day": "WEDNESDAY",
+        "meal": "LUNCH"
+      },
+      {
+        "day": "WEDNESDAY",
+        "meal": "DINNER"
+      },
+      {
+        "day": "THURSDAY",
+        "meal": "BREAKFAST"
+      },
+      {
+        "day": "THURSDAY",
+        "meal": "LUNCH"
+      },
+      {
+        "day": "THURSDAY",
+        "meal": "DINNER"
+      },
+      {
+        "day": "FRIDAY",
+        "meal": "BREAKFAST"
+      },
+      {
+        "day": "FRIDAY",
+        "meal": "LUNCH"
+      },
+      {
+        "day": "FRIDAY",
+        "meal": "DINNER"
+      },
+      {
+        "day": "SATURDAY",
+        "meal": "BREAKFAST"
+      },
+      {
+        "day": "SATURDAY",
+        "meal": "LUNCH"
+      },
+      {
+        "day": "SATURDAY",
+        "meal": "DINNER"
+      },
+      {
+        "day": "SUNDAY",
+        "meal": "BREAKFAST"
+      },
+      {
+        "day": "SUNDAY",
+        "meal": "LUNCH"
+      },
+      {
+        "day": "SUNDAY",
+        "meal": "DINNER"
+      }
+    ],
+    "defaults": {
+      "allergenIds": [
+        11
+      ],
+      "excludedIngredientIds": [
+        3
+      ],
+      "dietType": "VEGETARIAN",
+      "servings": 4,
+      "maxCookTimeMinutes": 45,
+      "preferredCuisineIds": [
+        7
+      ]
+    },
+    "profileIncomplete": false,
+    "remaining": 5,
+    "nextAvailableAt": null,
+    "aiAvailableToday": true
+  },
+  "rejected": [
+    {
+      "week": "2026-12-07",
+      "day": "MONDAY",
+      "meal": "LUNCH",
+      "status": 422,
+      "code": "NO_EMPTY_SLOT"
+    },
+    {
+      "week": "2026-12-07",
+      "day": "WEDNESDAY",
+      "meal": "BREAKFAST",
+      "status": 422,
+      "code": "NO_EMPTY_SLOT"
+    },
+    {
+      "week": "2026-11-30",
+      "day": "MONDAY",
+      "meal": "LUNCH",
+      "status": 422,
+      "code": "PAST_WEEK"
+    }
+  ],
+  "remainingAfterRejected": 5,
+  "submitted": {
+    "requestId": "e21e8d76-2087-4bf9-ae76-9d93f37a90ae",
+    "days": [
+      "WEDNESDAY"
+    ],
+    "meals": [
+      "LUNCH",
+      "DINNER"
+    ],
+    "constraints": {
+      "allergenIds": [
+        11
+      ],
+      "excludedIngredientIds": [
+        3
+      ],
+      "dietType": "VEGETARIAN",
+      "servings": 4,
+      "maxCookTimeMinutes": 45,
+      "preferredCuisineIds": [
+        7
+      ]
+    }
+  },
+  "draft": {
+    "requestId": "e21e8d76-2087-4bf9-ae76-9d93f37a90ae",
+    "weekStart": "2026-12-07",
+    "mode": "AUTO",
+    "notice": "AUTO_NO_AI",
+    "items": [
+      {
+        "day": "WEDNESDAY",
+        "meal": "LUNCH",
+        "recipeId": 6,
+        "recipeName": "PA5-S103 safe-lunch-3",
+        "coverImageUrl": null,
+        "totalTimeMinutes": 20,
+        "servings": 4,
+        "source": "AUTO",
+        "dietType": "VEGAN"
+      },
+      {
+        "day": "WEDNESDAY",
+        "meal": "DINNER",
+        "recipeId": 4,
+        "recipeName": "PA5-S103 safe-lunch-1",
+        "coverImageUrl": null,
+        "totalTimeMinutes": 20,
+        "servings": 4,
+        "source": "AUTO",
+        "dietType": "VEGAN"
+      }
+    ],
+    "chooseSlots": [],
+    "removedPicks": 0,
+    "remaining": 5,
+    "nextAvailableAt": null,
+    "alternatives": [
+      {
+        "day": "WEDNESDAY",
+        "meal": "LUNCH",
+        "options": [
+          {
+            "recipeId": 5,
+            "recipeName": "PA5-S103 safe-lunch-2",
+            "coverImageUrl": null,
+            "totalTimeMinutes": 20,
+            "cuisineName": "PA5-S103 Việt Nam",
+            "dietType": "VEGAN"
+          }
+        ]
+      },
+      {
+        "day": "WEDNESDAY",
+        "meal": "DINNER",
+        "options": [
+          {
+            "recipeId": 5,
+            "recipeName": "PA5-S103 safe-lunch-2",
+            "coverImageUrl": null,
+            "totalTimeMinutes": 20,
+            "cuisineName": "PA5-S103 Việt Nam",
+            "dietType": "VEGAN"
+          }
+        ]
+      }
+    ]
+  },
+  "previousOptions": {
+    "weekStart": "2026-11-30",
+    "selectableDays": [],
+    "emptySlots": [],
+    "defaults": {
+      "allergenIds": [
+        11
+      ],
+      "excludedIngredientIds": [
+        3
+      ],
+      "dietType": "VEGETARIAN",
+      "servings": 4,
+      "maxCookTimeMinutes": 45,
+      "preferredCuisineIds": [
+        7
+      ]
+    },
+    "profileIncomplete": false,
+    "remaining": 5,
+    "nextAvailableAt": null,
+    "aiAvailableToday": true
+  },
+  "result": "Pass"
+}

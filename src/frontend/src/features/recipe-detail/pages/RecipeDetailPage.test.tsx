@@ -78,9 +78,29 @@ function renderPage(path = '/recipes/101') {
   );
 }
 
+/** 090: what the nutrition and allergen blocks read. Tests override them with `server.use(...)`. */
+function nutritionHandlers(
+  nutrition: Record<string, unknown> = {
+    state: 'NO_DATA',
+    lowConfidence: false,
+    dietLabels: [],
+    excluded: { toTaste: [], optional: [] },
+  },
+  allergens: { code: string; name: string }[] = [],
+) {
+  return [
+    http.get('/api/v1/recipes/:id/nutrition', ({ params }) =>
+      HttpResponse.json({ recipeId: Number(params.id), ...nutrition }),
+    ),
+    http.get('/api/v1/recipes/:id/allergens', ({ params }) =>
+      HttpResponse.json({ recipeId: Number(params.id), allergens }),
+    ),
+  ];
+}
+
 beforeEach(() => {
   installMemoryStorage();
-  server.use(listHandler(emptyList()));
+  server.use(listHandler(emptyList()), ...nutritionHandlers());
 });
 
 describe('RecipeDetailPage (060 T037, W-NU01)', () => {
@@ -89,7 +109,9 @@ describe('RecipeDetailPage (060 T037, W-NU01)', () => {
     renderPage();
 
     expect(screen.getByTestId('detail-skeleton')).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: 'Đang tải công thức' })).toHaveAttribute('aria-busy', 'true');
     expect(await screen.findByRole('heading', { level: 1, name: 'Gà kho gừng' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Gà kho gừng' })).not.toHaveFocus();
     expect(screen.getByRole('img', { name: 'Gà kho gừng' })).toHaveAttribute('src', 'https://cdn.example.com/recipes/101.jpg');
     expect(screen.getByText('Món kho · Việt Nam')).toBeInTheDocument();
     expect(screen.getByText('25 phút')).toBeInTheDocument();
@@ -98,6 +120,38 @@ describe('RecipeDetailPage (060 T037, W-NU01)', () => {
     expect(screen.getByText('4,7')).toBeInTheDocument();
     expect(screen.getByText('Sơ chế 10 phút · Nấu 15 phút')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Bắt đầu nấu' })).toHaveAttribute('href', '/cooking/101');
+  });
+
+  it.each([null, '', '   '])('uses presentation labels for a draft title %j and null difficulty', async title => {
+    const draft = makeRecipe({ status: 'DRAFT', title, difficulty: null, isOwner: true,
+      prepTimeMinutes: null, cookTimeMinutes: null, totalTimeMinutes: null, servings: null });
+    server.use(http.get(DETAIL_URL, () => HttpResponse.json(draft)));
+    renderPage();
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Công thức chưa đặt tên' })).toBeInTheDocument();
+    expect(within(screen.getByRole('navigation', { name: 'Vị trí' })).getByText('Công thức chưa đặt tên')).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('img', { name: 'Công thức chưa đặt tên' })).toBeInTheDocument();
+    expect(screen.getByTitle('Video: Công thức chưa đặt tên')).toBeInTheDocument();
+    expect(screen.getByText('Chưa chọn độ khó')).toBeInTheDocument();
+    expect(screen.queryByText('Dễ')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Bắt đầu nấu' })).not.toBeInTheDocument();
+    expect(screen.queryByText('1 phần')).not.toBeInTheDocument();
+    expect(draft.title).toBe(title);
+    expect(draft.difficulty).toBeNull();
+  });
+
+  it('labels a missing cover on an untitled draft', async () => {
+    server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe({ status: 'DRAFT', title: null, difficulty: null, coverImageUrl: null }))));
+    renderPage();
+    expect(await screen.findByRole('img', { name: 'Ảnh Công thức chưa đặt tên' })).toBeInTheDocument();
+  });
+
+  it('keeps a named draft title when only difficulty is null', async () => {
+    server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe({ status: 'DRAFT', difficulty: null }))));
+    renderPage();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Gà kho gừng' })).toBeInTheDocument();
+    expect(screen.getByText('Chưa chọn độ khó')).toBeInTheDocument();
+    expect(screen.queryByText('Dễ')).not.toBeInTheDocument();
   });
 
   it('hides "Bắt đầu nấu" on the author\'s own draft, since Cooking Mode opens only published recipes', async () => {
@@ -191,6 +245,32 @@ describe('RecipeDetailPage (060 T037, W-NU01)', () => {
     fail = false;
     await userEvent.click(retry);
     expect(await screen.findByRole('heading', { level: 1, name: 'Gà kho gừng' })).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1, name: 'Gà kho gừng' })).toHaveFocus());
+  });
+
+  it('returns retry focus to the new error heading if the request fails again', async () => {
+    const user = userEvent.setup();
+    server.use(http.get(DETAIL_URL, () => HttpResponse.json({ status: 500 }, { status: 500 })));
+    renderPage();
+    await user.click(await screen.findByRole('button', { name: 'Thử lại' }));
+    const heading = await screen.findByRole('heading', { name: 'Không tải được công thức' });
+    await waitFor(() => expect(heading).toHaveFocus());
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Thử lại' })).toHaveFocus();
+  });
+
+  it('places retry focus on the not-found heading if the recipe disappears', async () => {
+    let calls = 0;
+    server.use(http.get(DETAIL_URL, () => {
+      const status = ++calls === 1 ? 500 : 404;
+      return HttpResponse.json({ status }, { status });
+    }));
+    renderPage();
+    await userEvent.click(await screen.findByRole('button', { name: 'Thử lại' }));
+    const heading = await screen.findByRole('heading', { name: 'Công thức này không còn tồn tại' });
+    await waitFor(() => expect(heading).toHaveFocus());
+    await userEvent.tab();
+    expect(screen.getByRole('link', { name: 'Về Khám phá' })).toHaveFocus();
   });
   it('keeps the route\'s recipe when an older request resolves after a navigation', async () => {
     const pending = new Map<number, (recipe: RecipeDetail) => void>();
@@ -306,7 +386,7 @@ describe('RecipeDetailPage save block (080 on the real route)', () => {
     },
     { path: '/login', element: <Where /> },
   ];
-  const detail = (status = 'PUBLISHED') =>
+  const detail = (status: RecipeDetail['status'] = 'PUBLISHED') =>
     http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe({ id: 1, status })));
 
   it('saves and unsaves a published recipe and opens "Lưu vào bộ sưu tập"', async () => {
@@ -340,5 +420,56 @@ describe('RecipeDetailPage save block (080 on the real route)', () => {
     setupSaves(routes, '/recipes/1', { extra: [detail('DRAFT')] });
     expect(await screen.findByRole('heading', { level: 1, name: 'Gà kho gừng' })).toBeInTheDocument();
     expect(screen.queryByTestId('recipe-save-control')).toBeNull();
+  });
+
+});
+
+describe('RecipeDetailPage 090 nutrition and allergens (T088, W-NU02)', () => {
+  it('shows allergens from the catalogue, the AI estimate per serving and the AI diet labels apart', async () => {
+    server.use(
+      http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe())),
+      ...nutritionHandlers(
+        {
+          state: 'AVAILABLE',
+          lowConfidence: false,
+          servings: 3,
+          kcal: 320,
+          proteinG: 28,
+          carbsG: 18,
+          fatG: 14,
+          dietLabels: ['GLUTEN_FREE'],
+          excluded: { toTaste: [], optional: [] },
+        },
+        [{ code: 'FISH', name: 'Cá' }],
+      ),
+    );
+    renderPage();
+
+    const allergens = await screen.findByRole('region', { name: 'Chất gây dị ứng' });
+    expect(await within(allergens).findByText('Cá')).toBeInTheDocument();
+    const nutrition = screen.getByRole('region', { name: 'Dinh dưỡng' });
+    expect(await within(nutrition).findByText(/320/)).toBeInTheDocument();
+    expect(within(nutrition).getByText('Số liệu dinh dưỡng do AI ước tính, chỉ mang tính tham khảo')).toBeInTheDocument();
+    expect(await screen.findByText('Không gluten')).toBeInTheDocument();
+    // FR-017: the allergen warning never sits inside the AI block.
+    expect(nutrition.contains(allergens)).toBe(false);
+    expect(allergens.closest('[data-block-owner="090"]')).not.toBeNull();
+  });
+
+  it('says "Chưa có số liệu dinh dưỡng" while there is no estimate, and never blocks the recipe', async () => {
+    server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe())));
+    renderPage();
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Gà kho gừng' })).toBeInTheDocument();
+    expect(await screen.findByText('Chưa có số liệu dinh dưỡng')).toBeInTheDocument();
+  });
+
+  it('shows no nutrition or allergen block on a draft, which has no estimate', async () => {
+    server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe({ status: 'DRAFT', isOwner: true }))));
+    renderPage();
+
+    await screen.findByRole('heading', { level: 1 });
+    expect(screen.queryByRole('region', { name: 'Dinh dưỡng' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Chất gây dị ứng' })).not.toBeInTheDocument();
   });
 });

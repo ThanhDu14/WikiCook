@@ -86,6 +86,14 @@ export function ActiveFilterChips({
   }
 
   // Diet
+  if (state.calories) {
+    chips.push({
+      id: `calories-${state.calories}`,
+      label: strings.calorieRange[state.calories] ?? state.calories,
+      key: 'calories',
+    });
+  }
+
   if (state.diet) {
     chips.push({
       id: `diet-${state.diet}`,

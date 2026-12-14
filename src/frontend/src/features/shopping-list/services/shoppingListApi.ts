@@ -6,6 +6,7 @@ import type {
   ItemProvenance,
   MealPlanImportPreview,
   ShoppingList,
+  ShoppingListItem,
 } from './types';
 
 const BASE = '/shopping-lists';
@@ -17,6 +18,9 @@ export const shoppingListApi = {
   rename: (title: string) => api.patch<ShoppingList>(`${BASE}/active`, { title }),
 
   addCustomItem: (request: CreateCustomItemRequest) => api.post<ShoppingList>(`${BASE}/active/items`, request),
+
+  setChecked: (clientUuid: string, isChecked: boolean) =>
+    api.patch<ShoppingListItem>(`${BASE}/active/items/${encodeURIComponent(clientUuid)}`, { isChecked }),
 
   deleteItem: (clientUuid: string) => api.delete(`${BASE}/active/items/${encodeURIComponent(clientUuid)}`),
 

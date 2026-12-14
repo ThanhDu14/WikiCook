@@ -270,7 +270,8 @@ export function AdminTaxonomyPage() {
         </div>
       ) : data ? (
         <>
-          <div style={{ overflowX: 'auto' }}>
+          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- named scroll region must accept focus for keyboard horizontal scrolling */}
+          <div className="admin-taxonomy-table-scroll" role="region" aria-label={strings.taxonomy.title} tabIndex={0}>
             <table className="sx-table">
               <thead>
                 <tr>

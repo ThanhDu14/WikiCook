@@ -121,6 +121,7 @@ public class RecipeSearchService {
                 c.categories().stream().map(TaxonomyOptionDto::of).toList(),
                 c.difficulties().stream().sorted().toList(),
                 c.methods().stream().map(TaxonomyOptionDto::of).toList(),
-                c.diet());
+                c.diet(),
+                c.calories());
     }
 }

@@ -236,6 +236,8 @@ public class GenerationService {
                 throw new GenerationCancelledException();
             }
             boolean timedOut = !clock.instant().isBefore(deadline);
+            // The message carries only the HTTP status or failure kind, never the key, prompt or provider body.
+            log.warn("LLM unavailable, using the backup draft: {}", e.getMessage());
             backup(slots, candidates, constraints, seed, DraftNotice.AUTO_NO_AI,
                     timedOut ? AiOutcome.TIMEOUT : AiOutcome.AUTO_DRAFT, timedOut ? "TIMEOUT" : "LLM_UNAVAILABLE",
                     attempt);

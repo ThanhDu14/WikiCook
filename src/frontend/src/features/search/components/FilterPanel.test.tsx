@@ -22,9 +22,26 @@ describe('FilterPanel (T031, US2)', () => {
     expect(screen.getByText('Dưới 30 phút')).toBeInTheDocument();
     expect(screen.getByText('Dễ')).toBeInTheDocument();
 
-    // Calories filter must be deferred / hidden (R9)
-    expect(screen.queryByText(/calo/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/kcal/i)).not.toBeInTheDocument();
+  });
+
+  it('offers the calorie bands of 090 as a single choice, marked as an AI estimate (US6-1, FR-016)', async () => {
+    const handleChange = vi.fn();
+    const { rerender } = render(<FilterPanel options={mockSearchOptions} selected={{}} onChange={handleChange} />);
+
+    expect(screen.getByText('Calo mỗi phần · AI ước tính')).toBeInTheDocument();
+    for (const label of ['Dưới 300 kcal', '300–500 kcal', '500–800 kcal', 'Trên 800 kcal']) {
+      expect(screen.getByRole('button', { name: label })).toBeInTheDocument();
+    }
+
+    await userEvent.click(screen.getByRole('button', { name: '300–500 kcal' }));
+    expect(handleChange).toHaveBeenCalledWith(expect.objectContaining({ calories: 'FROM_300_TO_500' }));
+
+    rerender(
+      <FilterPanel options={mockSearchOptions} selected={{ calories: 'FROM_300_TO_500' }} onChange={handleChange} />,
+    );
+    expect(screen.getByRole('button', { name: '300–500 kcal' })).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(screen.getByRole('button', { name: '300–500 kcal' }));
+    expect(handleChange).toHaveBeenLastCalledWith({});
   });
 
   it('handles time as single choice toggle', async () => {

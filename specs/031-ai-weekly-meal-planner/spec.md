@@ -4,7 +4,7 @@
 
 **Created**: 2026-10-08
 
-**Status**: Draft
+**Status**: Implemented on main (PRs #45/#62/#65/#79/#145; reconciled 13/12/2026 under SCRUM-126, 109/13 tasks). Open: taste profile of US7 (T085a), live-provider evaluation (T097), security check (T098), dish roles FR-007a (T105–T107) and RC acceptance (T101)
 
 **Input**: User description: "Người dùng đã đăng nhập bấm "Tạo bằng AI" trên trang Meal Planner
 (spec 030) để AI xếp thực đơn cho tuần đang xem. Trước khi tạo, hệ thống hiện hộp thoại ràng buộc
