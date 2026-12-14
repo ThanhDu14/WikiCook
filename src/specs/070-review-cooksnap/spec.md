@@ -4,7 +4,7 @@
 
 **Created**: 2026-10-19
 
-**Status**: Clarified
+**Status**: Implemented on `main` (BE PR #93, FE PR #98/#102, verification/demo PR #108, historical Cooksnap media volume PR #118/#120, S3/CloudFront media PR #119, moderation integration PR #123; re-reconciled 2026-12-12 on `main @ 2497a01` under SCRUM-128 — pending RC confirmation)
 
 **Input**: User description: "Tạo đặc tả yêu cầu chức năng cho tính năng 070-review-cooksnap: Community Reviews, Cooksnaps & Interactive Ratings (Đánh giá cộng đồng, ảnh Cooksnap & Xếp hạng tương tác) của dự án WikiCook theo đúng cấu trúc spec-template.md."
 
@@ -302,3 +302,23 @@ As a **cook who just finished a recipe in Cooking Mode**, I want to be prompted 
 - **Status Convention**: Reviews and Cooksnaps use `status VARCHAR(10) CHECK IN ('VISIBLE','HIDDEN')` instead of `deleted_at`, consistent with `docs/analysis-and-design/database/full-schema.md` §4.9.
 - **Reports Table Sharing**: The `reports` table is a shared entity between spec `070-review-cooksnap` (this spec) and spec `100-admin-moderation` matching full-schema §4.10.
 - **Cooking Mode Integration (spec 050)**: The post-cooking review prompt relies on the Cooking Mode completion event. If Cooking Mode is not implemented, the review feature operates independently via the recipe detail page.
+
+---
+
+## PA5 Backend Reconciliation Note (SCRUM-128)
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
+
+- **Reconciliation baseline**: `main @ 2497a01` (refreshed 2026-12-12 after `PR #119`; original `SCRUM-128` snapshot was audited at `main @ 1608215` on 2026-12-08); the frontend slice was previously reconciled by Nguyễn Đức Duy under `SCRUM-125` (PR `#131`, preserved intact in `specs/070-review-cooksnap/tasks.md`).
+- **Delivered & verified backend PRs**:
+  - **PR `#93`** (`355bfcb`, `SCRUM-77`): Core `070` backend implementation (`V501__community.sql`, `com.wikicook.review.*` — originally `45` main / `15` test files at `1608215`; now **`47` main Java files** across 9 packages and **`16` unit/IT test files** on `main @ 2497a01` including `ReviewConcurrencyIT`, `ReviewRepositoryIT`, `ReviewControllerIT`, `CooksnapMediaControllerIT`, `ReviewReportControllerIT`, and `CooksnapFileSyncJobIT`).
+  - **PR `#108`** (`64b23bf`, `SCRUM-79`): Verification report (`docs/test/scrum-79-spec-kit-test-report.md` — `654/654` BE unit tests, `1,410` `mvn verify` tests, JaCoCo `com.wikicook.review.service` `76.08%` unit / `77.16%` IT) and published YouTube E2E demo (`https://www.youtube.com/watch?v=PS3sbgVm_jI` in `README.md`).
+  - **PR `#118`** (`3e99613`, `fix/070-cooksnap-media-volume`, **historical pre-`#119` config**): Previously configured `WIKICOOK_REVIEW_STORAGE_ROOTPATH=/var/lib/wikicook/media/cooksnaps` in `src/backend/docker-compose.yml` so Cooksnap uploads persisted on the shared `media` Docker volume instead of `uploads/cooksnaps/` (later superseded by `PR #119` below).
+  - **PR `#120`** (`f1e881e`, `chore/SCRUM-89-compose-seed`, **historical pre-`#119` docs**): Documented Cooksnap persistence on the local `media` Docker volume under `docs/analysis-and-design/architecture.md` (§4.3–4.4, §7.5) prior to `PR #119`.
+  - **PR `#119`** (`27cb699` — `5a264a7`, `5ed1bd8`, `504249f`, `03c30df`, `feat/media-s3-cloudfront`, **current storage design**): Replaced `WIKICOOK_REVIEW_STORAGE_ROOTPATH` and `LocalStorageServiceImpl.java` with shared `com.wikicook.common.media.MediaStorage` (`WIKICOOK_MEDIA_STORAGE=local|s3`, `WIKICOOK_MEDIA_DIR=/var/lib/wikicook/media`, `WIKICOOK_MEDIA_PUBLIC_BASE_URL` in `src/backend/docker-compose.yml:62–66`; documented in `docs/analysis-and-design/media-storage-s3.md`) via `MediaStorageCooksnapService` (storing under `cooksnaps/<key>`, `cooksnaps/thumb_<key>`, and moving hidden photos under `hidden/cooksnaps/...`); added `V504__cooksnap_files_pending.sql`, `CooksnapFilesPendingRepository`, `CooksnapFileSyncJob` (+ `CooksnapFileSyncJobIT`), lock-free S3/ETag media serving (`CooksnapMediaService`/`CooksnapMediaController`), and serialized `HIDE`/`RESTORE` file moves.
+  - **PR `#123`** (`5af78f0`, `feature/100-admin-moderation`): Integrated `070` with `100-admin-moderation` via `CommunityModerationFacade` / `CommunityModerationService` (`hideReview`, `restoreReview`, `deleteReviewByModeration`, `hideCooksnap`, `restoreCooksnap`, `deleteCooksnapByModeration`) + `CommunityModerationServiceTest`, and extended `ReviewReportController` / `ReviewReportService` with recipe/user reporting and `CONTENT_AUTO_QUARANTINED` audit events via `AuditWriter`.
+- **Task count (`specs/070-review-cooksnap/tasks.md`)**: **76 checked / 4 open** (`80` total; `T070` and `T071` checked; `T066`–`T069` remain open).
+- **Mirror parity (`T070`)**: Canonical `specs/070-review-cooksnap/` and mirror `src/specs/070-review-cooksnap/` are 100% synchronized (`git diff --no-index` reports zero differences).
+- **Criteria pending RC confirmation / follow-up**:
+  1. **Performance benchmark (`T066`)**: Execute 50-VU load run verifying `GET /recipes/{recipeId}/reviews` p95 `< 100ms` and `POST /reviews/{reviewId}/helpful` `< 300ms`.
+  2. **Manual QA & UI integration (`T067`, `T068`, `T069`)**: Manual `exiftool` verification on smartphone uploads (`TC-MAN-070-01`), mobile `375×667px` touch-target and Lightbox swipe check (`TC-MAN-070-02`), and author self-review UI walkthrough (`TC-MAN-070-03`) once `ReviewSection` is mounted into the real `060` recipe detail page (`SCRUM-101` / merged `RecipeDetailPage.tsx`) and `050` post-cooking handoff (`US6` / `FR-018`) is wired (`SCRUM-107`).
+  3. **Verified-email guard (`G-010-01`)**: `ReviewController.java` and `ReviewReportController.java` on `main @ 2497a01` do not yet enforce `@VerifiedEmailRequired` on mutating endpoints.
