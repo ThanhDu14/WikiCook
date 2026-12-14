@@ -3,7 +3,7 @@
 
 - **Course** CS300 / CSC13002 — Introduction to Software Engineering
 - **Assignment** PA5-2026, Group 05
-- **Version** 0.16-draft — Updated on 14/12/2026 (`main @ 4ff7481`) with §3.8 (`SCRUM-92` reconciliation status, 12/12 mirror parity and PR #160 conflict guide) and §4.7 (post-merge contract/attach status). Retains the 11/12 Standup 02, Sprint Review and Retrospective record (§§2.3–2.4) and all earlier snapshots verbatim. Chung review for `SCRUM-115` and Duy review for `SCRUM-92` remain pending.
+- **Version** 0.16-draft — Updated on 14/12/2026 (`main @ 4ff7481`) with §1.3 (Jira evidence), §3.8 (`SCRUM-92` reconciliation status, 12/12 mirror parity and PR #160 conflict guide) and §4.7 (post-merge contract/attach status). Retains the 11/12 Standup 02, Sprint Review and Retrospective record (§§2.3–2.4) and all earlier snapshots verbatim. Chung review for `SCRUM-115` and Duy review for `SCRUM-92` remain pending.
 - **Reading guide** — §1 and §2.1 retain the planning baseline. §2.2 records Standup 01. §2.3 and §2.4 cover the shared session on 11 December. The original Standup 02 preparation follows §2.4 for historical reference.
 
 - **Current reconciliation follow-up (14/12/2026):** See [§3.8](#38-dated-reconciliation-follow-up--14122026-scrum-92) (`main @ 4ff7481`). Earlier snapshots (§3.1–§3.7) and the [09/12 evidence report](scrum-92-reconciliation-2026-12-09.md) remain historical.
@@ -29,7 +29,7 @@
 | 11/12/2026 | 0.13-draft | Added the separately executed online shopping tick persistence repair/retest, preserving earlier Fail evidence and manual reports. Server-backed check/uncheck, reload/new-session readback and failure rollback verified; full offline sync/RC and assigned review remain pending. | SCRUM-94 / SCRUM-114; 040 follow-up |
 | 13/12/2026 | 0.14-draft | Updated §2.3 from Hưng’s confirmations and added §2.4 covering the PA5 review, both retrospectives and follow-up responsibilities. Kept the later demo evidence separate. | SCRUM-114 / SCRUM-115 |
 | 13/12/2026 | 0.15-draft | Added §3.7: the SCRUM-126 result for 030/031 (task decisions with evidence, contract comparison on a Compose build of `main @ 2249b29`, mirrors synchronized, gaps and owners). | [SCRUM-126](https://wikicook.atlassian.net/browse/SCRUM-126) |
-| 14/12/2026 | 0.16-draft | Added §3.8 (`SCRUM-92` reconciliation update on `main @ 4ff7481`: 12/12 mirror parity, 5-subtask readiness matrix and exact PR #160 conflict resolution steps) and §4.7 (post-merge contract/attach status). Synced version header; preserved §§1–4.6 verbatim. | [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) |
+| 14/12/2026 | 0.16-draft | Added §1.3 (14 December Jira evidence), §3.8 (`SCRUM-92` reconciliation update on `main @ 4ff7481`: 12/12 mirror parity, 5-subtask readiness matrix and exact PR #160 conflict resolution steps) and §4.7 (post-merge contract/attach status). Synced version header; preserved the earlier snapshots. | [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) |
 
 ## 1. Sprint 05 Overview and Jira Backlog
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -94,6 +94,23 @@ The Jira sprint is active. Jira records its start as **1 December 2026 at 14:43 
 | [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) | `[Ceremony]` Conduct Sprint 5 Review & Retrospective; Finalize Sprint Report, Project Plan & Management Docs | Lê Quốc Hưng | Trần Nguyễn Công Chung | 11/12/2026 |
 | [SCRUM-116](https://wikicook.atlassian.net/browse/SCRUM-116) | `[QA]` Final QA Audit of PA1–PA5 Package, Document Consistency & Demo Readiness | Trần Nguyễn Công Chung | Lê Quốc Hưng | 12/12/2026 |
 | [SCRUM-117](https://wikicook.atlassian.net/browse/SCRUM-117) | `[Release]` Prepare PDF Pipeline, Export Git Log & Package `PA5-Group05.zip` | Nguyễn Thành Dự | Mai Văn Hiển | 13/12/2026 |
+
+### 1.3. Jira snapshot on 14 December 2026
+*Performed by: Lê Quốc Hưng (LqHung06), with Codex assistance | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Lê Quốc Hưng (LqHung06), with Codex assistance*
+
+Codex captured the live [WikiCook - PA5 board](https://wikicook.atlassian.net/jira/software/projects/SCRUM/boards/1?sprint=38) and [backlog](https://wikicook.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog) on 14 December, after the 11 December meeting. Jira still showed the sprint open with scheduled dates of 1–11 December. All times below are ICT (UTC+7). The captures exclude the browser controls and account sidebar.
+
+| Scope | To Do | In Progress | In Review | Done | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Planned tasks (SCRUM-91–117) | 1 | 13 | 7 | 6 | 27 |
+| Retrospective records (SCRUM-118–123) | 0 | 0 | 0 | 6 | 6 |
+| Sprint 38 board | 1 | 13 | 7 | 12 | 33 |
+
+The query `project = SCRUM AND sprint = 38` returned these 33 tasks. The five children of SCRUM-92 and six Bugs (SCRUM-129–134) are outside this count. SCRUM-115 was In Progress. See §3.8 for the child issues.
+
+![Board at 14:00:04 ICT, with the PA5 sprint filter and SCRUM-92 showing one of five subtasks done](../../../assets/jira/sprint-05/board.jpg)
+
+The three backlog views overlap so that rows can be followed across screenshots. Open the [sprint header and first rows at 14:00:43](../../../assets/jira/sprint-05/backlog.jpg), [middle rows at 14:01:02](../../../assets/jira/sprint-05/backlog-middle.jpg) and [last rows including SCRUM-115 at 14:00:52](../../../assets/jira/sprint-05/backlog-end.jpg).
 
 ## 2. Scrum Meetings
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (§2.3) and Trần Nguyễn Công Chung (§2.4), pending for this revision | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -589,11 +606,15 @@ Baseline: **`main @ 4ff7481`** (after PR #179 and PR #181 merged). Automated com
 
 | Subtask / Owner / Reviewer | Merged evidence on `main @ 4ff7481` | Spec & task counts on `main` | Readiness classification & concrete remaining action |
 | --- | --- | --- | --- |
-| [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124) — Hiển (`010`/`011`); reviewer Duy | #135, #136, #137, #138, #139, #163 merged; 0 mirror diffs | `010`: 163/213; `011`: 123/157 | **Missing documentation cleanup:** `specs/010-user-authentication-roles/spec.md` and `specs/011-user-profile-dietary/spec.md` still carry outdated pre-implementation `Status: In Review (2026-11-09/11; needs approval before implementation)`. Hiển refreshes both `Status` lines (and mirrors), confirms `011` retention `T098a`/`T098b` mapping and obtains Duy review before closing `SCRUM-124`. |
-| [SCRUM-125](https://wikicook.atlassian.net/browse/SCRUM-125) — Duy (`020`, FE `040`/`070`); reviewer Hiển | #131 merged; 0 mirror diffs across `020`/`040`/`070` | `020`: 39/44; `040`: 44/81; `070`: 74/80 | **Likely ready pending Jira/reviewer confirmation:** verify whether Hiển's #131 approval covers the full `SCRUM-125` DoD (including `020` open items and FE `040`/`070` attribution) before transitioning Jira from To Do to Done. |
-| [SCRUM-126](https://wikicook.atlassian.net/browse/SCRUM-126) — Dự (`030`/`031`); reviewer Duy | #145 and #179 merged; 0 mirror diffs (was 16); §3.7 recorded | `030`: 117/120; `031`: 109/122 | **Ready for reviewer sign-off:** code, mirrors, OpenAPI compare and late AI log records are merged in #179. Duy reviews/confirms `SCRUM-126` DoD to move Jira from In Review to Done. |
+| [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124) — Hiển (`010`/`011`); reviewer Duy | #135, #136, #137, #138, #139, #163 merged; 0 mirror diffs | `010`: 163/213; `011`: 123/157 | **Spec and code diverge.** `specs/010-user-authentication-roles/spec.md` and `specs/011-user-profile-dietary/spec.md` still carry outdated pre-implementation `Status: In Review (2026-11-09/11; needs approval before implementation)`. Hiển refreshes both `Status` lines (and mirrors), tracks the open retention work described below and obtains Duy review before closing `SCRUM-124`. |
+| [SCRUM-125](https://wikicook.atlassian.net/browse/SCRUM-125) — Duy (`020`, FE `040`/`070`); reviewer Hiển | [#131](https://github.com/ThanhDu14/WikiCook/pull/131) merged with Hiển’s approval (Duy AI log §28); 0 mirror diffs across `020`/`040`/`070` | `020`: 39/44; `040`: 44/81; `070`: 74/80 | **Likely ready pending Jira/reviewer confirmation:** verify whether Hiển's #131 approval covers the full `SCRUM-125` DoD (including `020` open items and FE `040`/`070` attribution) before transitioning Jira from To Do to Done. |
+| [SCRUM-126](https://wikicook.atlassian.net/browse/SCRUM-126) — Dự (`030`/`031`); reviewer Duy | #145 and #179 merged; 0 mirror diffs (was 16); §3.7 recorded | `030`: 117/120; `031`: 109/122 | **In Review.** Hưng approved #179. [Duy’s post-merge check](https://github.com/ThanhDu14/WikiCook/pull/179#issuecomment-7670548808) confirmed mirror parity, §3.7 and AI log entries 35–45. Dự and Duy can now confirm closure in Jira. |
 | [SCRUM-127](https://wikicook.atlassian.net/browse/SCRUM-127) — Hưng (BE `040`, `050`); reviewer Duy | #125 merged with Duy approval | `040`: 44/81; `050`: 54/54 | **Done** (verified; do not reopen). |
 | [SCRUM-128](https://wikicook.atlassian.net/browse/SCRUM-128) — Chung (BE `070`); reviewer Duy | PR #160 **APPROVED** by Duy (`f58bfdb`), **CONFLICTING** on 1 file | `070`: 74/80 on `main` (76/80 on #160) | **Blocked only by 1-file merge conflict:** `docs/ai_log/ai_log_chung.md` (because #159 merged `Mục 21` onto `main`). **Action for Chung:** merge `origin/main` into `docs/SCRUM-128-reconcile-070-be`, keep #159's `Mục 21`, renumber `SCRUM-128` to **`Mục 22`** (heading, index/table reference, evidence note and PR description), verify `specs/070` ↔ `src/specs/070` diff is 0, push and merge #160, then confirm `SCRUM-128` Done with Duy. |
+
+**14 December Jira and source check (Codex-assisted).** The query `parent = SCRUM-92` returned five subtasks. SCRUM-124, SCRUM-125 and SCRUM-128 were To Do, SCRUM-126 was In Review and only SCRUM-127 was Done. For 030, the 117/120 count excludes the two struck-through rows T060 and T068. Including those rows gives 119/122 as in §3.7.
+
+[PR #163](https://github.com/ThanhDu14/WikiCook/pull/163) changed the 011 specification and mirror. On `4ff7481`, [AccountDeletionService](https://github.com/ThanhDu14/WikiCook/blob/4ff7481/src/backend/wikicook-app/src/main/java/com/wikicook/profile/service/AccountDeletionService.java#L106) still calls `cooksnaps.deleteAll`. [JdbcCooksnapCleanup](https://github.com/ThanhDu14/WikiCook/blob/4ff7481/src/backend/wikicook-app/src/main/java/com/wikicook/profile/port/JdbcCooksnapCleanup.java#L24-L26) deletes rows and schedules file deletion. The [confirmation copy](https://github.com/ThanhDu14/WikiCook/blob/4ff7481/src/frontend/src/features/profile/strings.vi.ts#L167-L176) still lists photos under deleted items. Hiển and Duy should record the owner and verification plan for T098a/T098b before accepting the reconciliation. This source check did not exercise account deletion.
 
 Parent **`SCRUM-92`** remains **In Progress** until all five subtasks (`SCRUM-124`–`128`) satisfy their DoD and Duy accepts the parent handoff.
 
