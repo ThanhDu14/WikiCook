@@ -16,12 +16,17 @@ function mmss(seconds: number) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
+function initialClock(state: CheckEmailState | null) {
+  const now = Date.now();
+  const until = state && !state.verificationEmailSent ? now + (state.retryAfterSeconds ?? 0) * 1000 : 0;
+  return { now, until };
+}
+
 /** W-AU03 Kiểm tra hộp thư (US2-4): the resend button counts down to the time the server allows (FR-017, AF 1.9). */
 export function CheckEmailPage() {
   const state = useLocation().state as CheckEmailState | null;
   // the countdown runs to a point in time, so a throttled background tab still shows the right seconds
-  const [until, setUntil] = useState(() => (state && !state.verificationEmailSent ? Date.now() + (state.retryAfterSeconds ?? 0) * 1000 : 0));
-  const [now, setNow] = useState(() => Date.now());
+  const [{ now, until }, setClock] = useState(() => initialClock(state));
   const [sending, setSending] = useState(false);
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
   const wait = Math.max(0, Math.ceil((until - now) / 1000));
@@ -29,15 +34,16 @@ export function CheckEmailPage() {
   useEffect(() => {
     if (until <= Date.now()) return;
     const timer = setInterval(() => {
-      setNow(Date.now());
-      if (Date.now() >= until) clearInterval(timer);
+      const current = Date.now();
+      setClock((prev) => ({ ...prev, now: current }));
+      if (current >= until) clearInterval(timer);
     }, 1000);
     return () => clearInterval(timer);
   }, [until]);
 
   function startWait(seconds: number) {
-    setNow(Date.now());
-    setUntil(Date.now() + seconds * 1000);
+    const current = Date.now();
+    setClock({ now: current, until: current + seconds * 1000 });
   }
 
   if (!state?.email) return <Navigate to="/register" replace />;
