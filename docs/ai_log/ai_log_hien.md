@@ -3411,7 +3411,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 | Spec / Tài liệu liên quan | `specs/011-user-profile-dietary` (FR-035, US4-6, T098a, T098b) và bản sao `src/specs/`; `docs/analysis-and-design/architecture.md` |
 | Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `8c150260` |
 | Mục đích | Sửa code cho đúng quyết định 2026-12-09: xóa tài khoản giữ Cooksnap và ảnh, ẩn danh tác giả |
-| Nhánh Git | `fix/SCRUM-124-keep-cooksnaps-on-deletion` (tạo từ `origin/main` @ `f24774d`). Chưa push, chưa có PR |
+| Nhánh Git | `fix/SCRUM-124-keep-cooksnaps-on-deletion` (tạo từ `origin/main` @ `f24774d`); PR [#187](https://github.com/ThanhDu14/WikiCook/pull/187), chờ Duy duyệt |
 
 ### Dòng tóm tắt theo mẫu AI Usage Notes
 
@@ -3420,6 +3420,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 ### Prompt đã dùng
 
 1. "làm T098a, T098b ở một nhánh riêng".
+2. "push nhánh đó và mở PR, gán Duy review": AI push nhánh và mở PR #187.
 
 ### Tóm tắt phản hồi của AI
 
