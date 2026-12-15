@@ -32,7 +32,7 @@ describe('DeleteAccountPage (spec 011 T094): delete my account', () => {
     vi.mocked(leaveTo).mockClear();
   });
 
-  it('US4-1: lists what is deleted and what stays anonymous (published and archived recipes, reviews and ratings)', async () => {
+  it('US4-1: lists what is deleted and what stays anonymous (recipes, reviews, ratings and cooking photos)', async () => {
     open();
 
     const deleted = await screen.findByRole('region', { name: 'Sẽ bị xóa' });
@@ -40,10 +40,11 @@ describe('DeleteAccountPage (spec 011 T094): delete my account', () => {
     expect(within(deleted).getByText(/Kế hoạch bữa ăn/)).toBeInTheDocument();
     expect(within(deleted).getByText(/Danh sách mua sắm/)).toBeInTheDocument();
     expect(within(deleted).getByText(/Bộ sưu tập/)).toBeInTheDocument();
-    expect(within(deleted).getByText(/Ảnh nấu thử/)).toBeInTheDocument();
+    expect(within(deleted).queryByText(/Ảnh nấu thử/)).not.toBeInTheDocument();
     const kept = screen.getByRole('region', { name: 'Được giữ lại, ẩn danh' });
     expect(within(kept).getByText(/Công thức đã đăng và đã lưu trữ/)).toBeInTheDocument();
     expect(within(kept).getByText(/Đánh giá và điểm/)).toBeInTheDocument();
+    expect(within(kept).getByText(/Ảnh nấu thử/)).toBeInTheDocument();
     expect(within(kept).getAllByText(/Người dùng đã xóa/).length).toBeGreaterThan(0);
   });
 
