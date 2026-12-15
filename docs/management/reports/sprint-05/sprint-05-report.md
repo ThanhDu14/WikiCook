@@ -3,10 +3,10 @@
 
 - **Course** CS300 / CSC13002 — Introduction to Software Engineering
 - **Assignment** PA5-2026, Group 05
-- **Version** 0.17-draft — 14/12/2026. §3.8 records the merge of [#160](https://github.com/ThanhDu14/WikiCook/pull/160) and the Cooksnap retention gap. Chung’s review of SCRUM-115 and Duy’s review of the SCRUM-92 follow-up are pending.
+- **Version** 0.18-draft — 15/12/2026. §3.9 records the 010/011 reconciliation and Cooksnap fix on `main @ 1207a0d`. Chung’s review of SCRUM-115 and Duy’s review of the SCRUM-92 report update are pending.
 - **Reading guide** — §1 and §2.1 retain the planning baseline. §2.2 records Standup 01. §2.3 and §2.4 cover the shared session on 11 December. The original Standup 02 preparation follows §2.4 for historical reference.
 
-- **Current reconciliation follow-up (14/12/2026):** See [§3.8](#38-dated-reconciliation-follow-up--14122026-scrum-92) (`main @ 4d97787`). Earlier snapshots (§3.1–§3.7) and the [09/12 evidence report](scrum-92-reconciliation-2026-12-09.md) remain historical.
+- **Current reconciliation follow-up (15/12/2026)** — See [§3.9](#39-reconciliation-after-the-cooksnap-fix). Sections 3.1–3.8 retain their dated findings, including the earlier deletion failure.
 
 ## Document Responsibility and Revision History
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (SCRUM-114) and Trần Nguyễn Công Chung (SCRUM-115), pending for this revision | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -31,6 +31,7 @@
 | 13/12/2026 | 0.15-draft | Added §3.7: the SCRUM-126 result for 030/031 (task decisions with evidence, contract comparison on a Compose build of `main @ 2249b29`, mirrors synchronized, gaps and owners). | [SCRUM-126](https://wikicook.atlassian.net/browse/SCRUM-126) |
 | 14/12/2026 | 0.16-draft | Added §1.3 (14 December Jira evidence), §3.8 (`SCRUM-92` reconciliation update on `main @ 4ff7481`: 12/12 mirror parity, 5-subtask readiness matrix and exact PR #160 conflict resolution steps) and §4.7 (post-merge contract/attach status). Synced version header; preserved the earlier snapshots. | [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) |
 | 14/12/2026 | 0.17-draft | Updated §3.8 after [#160](https://github.com/ThanhDu14/WikiCook/pull/160) merged. Recorded the local deletion test, the 011/070 handoff and remaining RC checks. | [SCRUM-128](https://wikicook.atlassian.net/browse/SCRUM-128), [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124?focusedCommentId=10080) |
+| 15/12/2026 | 0.18-draft | Added §3.9 after #186 and #187 merged. Updated task counts, review evidence and outstanding checks. | [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124), [SCRUM-128](https://wikicook.atlassian.net/browse/SCRUM-128) |
 
 ## 1. Sprint 05 Overview and Jira Backlog
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -622,6 +623,20 @@ Baseline: **`main @ 4d97787`** (after PR #160 merged). Automated comparison acro
 **Follow-up.** Hiển owns 011 T098a/T098b under [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124?focusedCommentId=10080). Chung should verify 070 Edge Case 5 and FR-019 with Hiển, including the public review response and deleted-author label. Duy should review the [070 task notes](../../../../specs/070-review-cooksnap/tasks.md) and the distinction between T041 coverage and retention before closing SCRUM-128.
 
 Parent **`SCRUM-92`** remains **In Progress** until all five subtasks (`SCRUM-124`–`128`) satisfy their DoD and Duy accepts the parent handoff.
+
+### 3.9. Reconciliation after the Cooksnap fix
+*Performed by: Lê Quốc Hưng (LqHung06) with Codex assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending for this report update | Edited by: Lê Quốc Hưng (LqHung06) with Codex*
+
+**15 December 2026, main `1207a0d`.** This update supersedes the open retention finding in §3.8. All 12 canonical feature directories match their submission mirrors. Counts below refer to the checkboxes on main. Jira review and RC acceptance are tracked separately.
+
+| Subtask and owner | Merged evidence | Checked / open | Review and remaining work |
+| --- | --- | --- | --- |
+| [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124) — Hiển | [#186](https://github.com/ThanhDu14/WikiCook/pull/186) (`138b45c`) classified 84 open items and checked 17. [#187](https://github.com/ThanhDu14/WikiCook/pull/187) (`1207a0d`) completed 011 T098a/b. See the [reconciliation report](scrum-124-reconciliation-2026-12-15.md) and [Hiển’s log](../../../ai_log/ai_log_hien.md), entries 60–61. | [010](../../../../specs/010-user-authentication-roles/tasks.md) 172 / 41. [011](../../../../specs/011-user-profile-dietary/tasks.md) 133 / 24, up from 131 / 26 after #186. | Hưng approved [#186](https://github.com/ThanhDu14/WikiCook/pull/186#pullrequestreview-6345069605) and [#187](https://github.com/ThanhDu14/WikiCook/pull/187#pullrequestreview-6345057133). Duy is the assigned Jira reviewer. His confirmation remains pending. The reconciliation report lists outstanding work including mail delivery and data retention. |
+| [SCRUM-128](https://wikicook.atlassian.net/browse/SCRUM-128) — Chung | [#160](https://github.com/ThanhDu14/WikiCook/pull/160) (`4d97787`) reconciled backend 070, including storage and moderation. [Chung’s log](../../../ai_log/ai_log_chung.md) retains #159 as entry 21 and #160 as entry 22. | [070](../../../../specs/070-review-cooksnap/tasks.md) 76 / 4. T070 and T071 were checked. | [Duy approved the reconciliation](https://github.com/ThanhDu14/WikiCook/pull/160#pullrequestreview-6313250615). The log conflict was resolved before merge. T066–T069 remain open for load, EXIF, mobile interaction and self-review checks on RC. |
+
+**Retest of the [14 December finding](https://wikicook.atlassian.net/browse/SCRUM-124?focusedCommentId=10080).** The [local review of #187](https://github.com/ThanhDu14/WikiCook/pull/187#pullrequestreview-6345057133) on `b57f683` used PostgreSQL Testcontainers, local media and synthetic accounts. Deletion returned 204. The review and Cooksnap retained null author IDs, the public API showed “Người dùng đã xóa” without an avatar, and the rating aggregates stayed unchanged. The original and thumbnail returned 200. A hidden photo stayed out of the list and both URLs returned 404. The confirmation screen now lists photos as retained.
+
+Codex ran 28 unit tests, 43 integration checks including two temporary probes, and 198 frontend tests. After the documentation merge, [backend CI](https://github.com/ThanhDu14/WikiCook/actions/runs/49472380788) and [frontend CI](https://github.com/ThanhDu14/WikiCook/actions/runs/49472380779) passed on `552c0c6`. Compose Q22, S3 and RC verification remain outstanding. The parent SCRUM-92 still requires all five child issues and Duy’s review.
 
 ## 4. Contract Freeze Record (Gate 1) — `SCRUM-110`
 *Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Lê Quốc Hưng (LqHung06) owns this report; section added for `SCRUM-110`*

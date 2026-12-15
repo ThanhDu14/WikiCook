@@ -132,6 +132,8 @@ The earlier merge-only actions for #135/#136 and initial draft #140 are supersed
 ## Current-State Follow-up — 14/12/2026
 *Performed by: Lê Quốc Hưng (LqHung06), with Antigravity assistance | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06), with Antigravity assistance*
 
+> **15/12 update, main `1207a0d`.** [#186](https://github.com/ThanhDu14/WikiCook/pull/186) and [#187](https://github.com/ThanhDu14/WikiCook/pull/187) merged. The local retest confirms anonymous Cooksnap retention. [Sprint 05 Report v0.18-draft, §3.9](sprint-05-report.md#39-reconciliation-after-the-cooksnap-fix) supersedes the retention gap and 010/011 counts below. Duy’s SCRUM-124 confirmation remains pending. The 14/12 snapshot is preserved for comparison.
+
 > **14/12 follow-up.** [#160](https://github.com/ThanhDu14/WikiCook/pull/160) merged at `4d97787`. This supersedes the #160 conflict and merge actions in the `4ff7481` snapshot below. The 070 count is now 76/80. See [Sprint 05 Report v0.17-draft, §3.8](sprint-05-report.md#38-dated-reconciliation-follow-up--14122026-scrum-92) for the remaining Cooksnap discrepancy under [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124?focusedCommentId=10080).
 
 - **Baseline:** `main @ 4ff7481` (Merge PR #181). Historical sections above (05/12, 07/12, 09/12) remain intact. PR #165 (`fd05e02`) was approved by Dự and Chung and merged on 13/12/2026.
