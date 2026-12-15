@@ -135,7 +135,7 @@ src/backend/
         │   │   ├── validation/   PlainTextLine, PlainTextLineValidator
         │   │   ├── port/         MealPlanDietaryAdapter, ShoppingDietaryAdapter, PublicRecipesPort,
         │   │   │                 IngredientCatalogPort, CuisineCatalogPort,
-        │   │   │                 AuthoredRecipeCleanupPort, CooksnapCleanupPort, ProfileAuditPort,
+        │   │   │                 AuthoredRecipeCleanupPort, ProfileAuditPort,
         │   │   │                 Jdbc* (stand-in tới khi 060, 100 có)
         │   │   ├── api/          DietaryCatalogChanges, AuthorDirectory, AuthorView
         │   │   └── config/       ProfileProperties, ProfileDefaultsConfig

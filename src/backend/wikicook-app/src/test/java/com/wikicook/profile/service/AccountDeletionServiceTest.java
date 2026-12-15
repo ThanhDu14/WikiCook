@@ -20,7 +20,6 @@ import com.wikicook.auth.service.AuthErrorCode;
 import com.wikicook.auth.service.AuthException;
 import com.wikicook.common.media.MediaStorage;
 import com.wikicook.profile.port.AuthoredRecipeCleanupPort;
-import com.wikicook.profile.port.CooksnapCleanupPort;
 import com.wikicook.profile.port.ProfileAuditPort;
 import com.wikicook.profile.repository.AccountRowRepository;
 import com.wikicook.profile.repository.AccountRowRepository.AccountRow;
@@ -52,13 +51,12 @@ class AccountDeletionServiceTest {
     private final BlockedEmails blocked = mock(BlockedEmails.class);
     private final ProfileAuditPort audit = mock(ProfileAuditPort.class);
     private final AuthoredRecipeCleanupPort recipes = mock(AuthoredRecipeCleanupPort.class);
-    private final CooksnapCleanupPort cooksnaps = mock(CooksnapCleanupPort.class);
     private final MediaStorage storage = mock(MediaStorage.class);
     private AccountDeletionService service;
 
     @BeforeEach
     void setUp() {
-        service = new AccountDeletionService(reauth, closure, guard, rows, blocked, audit, recipes, cooksnaps, storage);
+        service = new AccountDeletionService(reauth, closure, guard, rows, blocked, audit, recipes, storage);
     }
 
     private void row(String status, String avatar) {
@@ -72,13 +70,12 @@ class AccountDeletionServiceTest {
 
         service.deleteMine(USER, SESSION, "DELETE");
 
-        InOrder order = inOrder(reauth, guard, rows, audit, recipes, cooksnaps);
+        InOrder order = inOrder(reauth, guard, rows, audit, recipes);
         order.verify(reauth).requireRecent(SESSION, Duration.ofMinutes(5));
         order.verify(guard).assertSelfDeletionAllowed(USER);
         order.verify(rows).lockById(USER);
         order.verify(audit).record(eq(USER), eq("ACCOUNT_DELETED"), eq(Map.of("banned", false)));
         order.verify(recipes).deleteUnpublished(USER);
-        order.verify(cooksnaps).deleteAll(USER);
         order.verify(rows).delete(USER);
         verifyNoInteractions(blocked, closure);
         verify(storage).delete("av.webp"); // no transaction in a unit test: the "after commit" part runs at once
@@ -91,7 +88,7 @@ class AccountDeletionServiceTest {
             assertThatThrownBy(() -> service.deleteMine(USER, SESSION, text)).isInstanceOfSatisfying(ProfileException.class,
                     e -> assertThat(e.code()).isEqualTo(ProfileErrorCode.CONFIRMATION_MISMATCH));
         }
-        verifyNoInteractions(reauth, guard, rows, audit, recipes, cooksnaps, blocked, closure);
+        verifyNoInteractions(reauth, guard, rows, audit, recipes, blocked, closure);
     }
 
     @Test
@@ -102,7 +99,7 @@ class AccountDeletionServiceTest {
         assertThatThrownBy(() -> service.deleteMine(USER, SESSION, "DELETE")).isInstanceOfSatisfying(AuthException.class,
                 e -> assertThat(e.code()).isEqualTo(AuthErrorCode.REAUTH_REQUIRED));
 
-        verifyNoInteractions(guard, rows, audit, recipes, cooksnaps);
+        verifyNoInteractions(guard, rows, audit, recipes);
     }
 
     @Test
@@ -112,7 +109,7 @@ class AccountDeletionServiceTest {
 
         assertThatThrownBy(() -> service.deleteMine(USER, SESSION, "DELETE")).isInstanceOf(AuthException.class);
 
-        verifyNoInteractions(rows, audit, recipes, cooksnaps, blocked);
+        verifyNoInteractions(rows, audit, recipes, blocked);
     }
 
     @Test
@@ -131,7 +128,7 @@ class AccountDeletionServiceTest {
                 e -> assertThat(e.code()).isEqualTo(ProfileErrorCode.USER_NOT_FOUND));
 
         verify(rows, never()).delete(anyLong());
-        verifyNoInteractions(recipes, cooksnaps);
+        verifyNoInteractions(recipes);
     }
 
     @Test
@@ -142,14 +139,13 @@ class AccountDeletionServiceTest {
 
         service.closeBanned("token-1", "DELETE");
 
-        InOrder order = inOrder(closure, guard, rows, blocked, audit, recipes, cooksnaps);
+        InOrder order = inOrder(closure, guard, rows, blocked, audit, recipes);
         order.verify(closure).consume("token-1");
         order.verify(guard).assertSelfDeletionAllowed(USER);
         order.verify(rows).lockById(USER);
         order.verify(blocked).block(EMAIL);
         order.verify(audit).record(eq(USER), eq("ACCOUNT_DELETED"), eq(Map.of("banned", true)));
         order.verify(recipes).deleteUnpublished(USER);
-        order.verify(cooksnaps).deleteAll(USER);
         order.verify(rows).delete(USER);
         verifyNoInteractions(reauth);
     }

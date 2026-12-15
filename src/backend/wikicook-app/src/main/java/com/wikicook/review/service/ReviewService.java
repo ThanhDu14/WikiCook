@@ -502,7 +502,7 @@ public class ReviewService {
 
     private ReviewAuthorDto resolveAuthor(Long userId) {
         if (userId == null) {
-            return new ReviewAuthorDto(null, "Thành viên WikiCook", null, "MEMBER", true);
+            return new ReviewAuthorDto(null, "Người dùng đã xóa", null, "MEMBER", true);
         }
         try {
             List<Map<String, Object>> rows = jdbcTemplate.queryForList(

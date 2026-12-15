@@ -5,17 +5,14 @@ import com.wikicook.common.media.MediaStorage;
 import com.wikicook.auth.api.AuditWriter;
 import com.wikicook.profile.port.AuditWriterAdapter;
 import com.wikicook.profile.port.AuthoredRecipeCleanupPort;
-import com.wikicook.profile.port.CooksnapCleanupPort;
 import com.wikicook.profile.port.CuisineCatalogPort;
 import com.wikicook.profile.port.IngredientCatalogPort;
 import com.wikicook.profile.port.JdbcAuthoredRecipeCleanup;
-import com.wikicook.profile.port.JdbcCooksnapCleanup;
 import com.wikicook.profile.port.JdbcCuisineCatalog;
 import com.wikicook.profile.port.JdbcIngredientCatalog;
 import com.wikicook.profile.port.JdbcPublicRecipes;
 import com.wikicook.profile.port.ProfileAuditPort;
 import com.wikicook.profile.port.PublicRecipesPort;
-import com.wikicook.review.service.StorageService;
 import java.nio.file.Path;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
@@ -66,13 +63,6 @@ public class ProfileDefaultsConfig {
     @ConditionalOnMissingBean(AuthoredRecipeCleanupPort.class)
     AuthoredRecipeCleanupPort jdbcAuthoredRecipeCleanup(NamedParameterJdbcTemplate jdbc) {
         return new JdbcAuthoredRecipeCleanup(jdbc.getJdbcTemplate());
-    }
-
-    /** ⛓ 070: deletes the Cooksnaps (rows and files) of a deleted account until its own bean exists (T098, R11, 🕓 #4). */
-    @Bean
-    @ConditionalOnMissingBean(CooksnapCleanupPort.class)
-    CooksnapCleanupPort jdbcCooksnapCleanup(NamedParameterJdbcTemplate jdbc, StorageService files) {
-        return new JdbcCooksnapCleanup(jdbc.getJdbcTemplate(), files);
     }
 
     /** Avatars on local disk (research R7); 060 and 070 reuse the bean for their photos. */

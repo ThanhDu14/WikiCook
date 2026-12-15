@@ -7,7 +7,6 @@ import com.wikicook.auth.api.ReauthService;
 import com.wikicook.auth.service.AuthException;
 import com.wikicook.common.media.MediaStorage;
 import com.wikicook.profile.port.AuthoredRecipeCleanupPort;
-import com.wikicook.profile.port.CooksnapCleanupPort;
 import com.wikicook.profile.port.ProfileAuditPort;
 import com.wikicook.profile.repository.AccountRowRepository;
 import com.wikicook.profile.repository.AccountRowRepository.AccountRow;
@@ -36,9 +35,9 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
  *     meanwhile ({@code ACCOUNT_STATE_CHANGED}, or {@code ACCOUNT_SUSPENDED});
  * <li>only for a banned account: the hash of the email goes on the block list (FR-037b);
  * <li>the audit entry {@code ACCOUNT_DELETED} (no email, only {@code banned});
- * <li>the two ports delete what a foreign key cannot (recipes in review, Cooksnaps and their files);
+ * <li>the recipe port deletes what a foreign key cannot (recipes not yet published);
  * <li>{@code DELETE FROM users}: sessions, tokens, the dietary profile, meal plans and shopping lists follow by
- *     {@code CASCADE}; published and archived recipes and reviews lose their author;
+ *     {@code CASCADE}; published and archived recipes, reviews and Cooksnaps (with their photos) lose their author;
  * <li>after the commit, the avatar file. A file that cannot be deleted is logged and left: the deletion is decided.
  * </ol>
  */
@@ -58,11 +57,10 @@ public class AccountDeletionService {
     private final BlockedEmails blockedEmails;
     private final ProfileAuditPort audit;
     private final AuthoredRecipeCleanupPort recipes;
-    private final CooksnapCleanupPort cooksnaps;
     private final MediaStorage storage;
 
     public AccountDeletionService(ReauthService reauth, ClosureTokens closureTokens, AccountGuard guard, AccountRowRepository rows,
-            BlockedEmails blockedEmails, ProfileAuditPort audit, AuthoredRecipeCleanupPort recipes, CooksnapCleanupPort cooksnaps,
+            BlockedEmails blockedEmails, ProfileAuditPort audit, AuthoredRecipeCleanupPort recipes,
             MediaStorage storage) {
         this.reauth = reauth;
         this.closureTokens = closureTokens;
@@ -71,7 +69,6 @@ public class AccountDeletionService {
         this.blockedEmails = blockedEmails;
         this.audit = audit;
         this.recipes = recipes;
-        this.cooksnaps = cooksnaps;
         this.storage = storage;
     }
 
@@ -103,7 +100,6 @@ public class AccountDeletionService {
         }
         audit.record(userId, AUDIT_ACTION, Map.of("banned", banned));
         recipes.deleteUnpublished(userId);
-        cooksnaps.deleteAll(userId);
         rows.delete(userId);
         deleteAvatarAfterCommit(row.avatarStorageKey());
     }
