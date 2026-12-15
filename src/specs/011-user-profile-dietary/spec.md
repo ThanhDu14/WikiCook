@@ -7,8 +7,8 @@
 
 **Status**: Implemented in part; merged on `main` (compared at `4d97787`, 2026-12-15, SCRUM-124). Acceptance pending.
 Built: dietary profile, public profile and avatar, password change and set, account deletion and closure.
-Open: the 2026-12-09 Cooksnap retention rule of FR-035 is **not** implemented (T098a, T098b); catalogue change
-handling, author directory and admin panel are not built. See [tasks.md](tasks.md) and `docs/management/reports/sprint-05/scrum-124-reconciliation-2026-12-15.md`.
+Update (2026-12-15, [PR #187](https://github.com/ThanhDu14/WikiCook/pull/187)): account deletion retains anonymous Cooksnaps and their photos (FR-035, T098a). The confirmation screen lists them as retained (FR-031, T098b). Local tests passed. Compose Q22 and RC acceptance remain pending.
+Open: catalogue change handling, author directory and admin panel. See [tasks.md](tasks.md) and `docs/management/reports/sprint-05/scrum-124-reconciliation-2026-12-15.md`.
 History: In Review 2026-11-11; the SCRUM-72 PR (#84) was approved by Hưng, Duy left review comments.
 
 **Input**: User description: "Signed-in users (Member and above, spec 010) manage their personal profile

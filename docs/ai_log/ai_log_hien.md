@@ -3446,3 +3446,51 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 - Script đếm: mỗi task mở được phân loại đúng một lần (010: 50, 011: 34).
 - `diff -rq specs/<feature> src/specs/<feature>` không khác; `git diff --check` sạch; file giữ CRLF.
 - **Chưa kiểm:** quickstart 010 và 011, stack Compose, k6, accessibility, thử với người dùng; task đã tick trước lượt này chỉ được kiểm là file có tồn tại.
+
+---
+
+## Mục 61: Task SCRUM-124 – giữ lại Cooksnap khi xóa tài khoản (011 T098a, T098b)
+
+**Task: SCRUM-124 (Hiển làm, Duy duyệt)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-15 |
+| Giờ truy cập | khoảng 10 giờ (theo log build), không ghi chính xác lúc bắt đầu |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `specs/011-user-profile-dietary` (FR-035, US4-6, T098a, T098b) và bản sao `src/specs/`; `docs/analysis-and-design/architecture.md` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `8c150260` |
+| Mục đích | Sửa code cho đúng quyết định 2026-12-09: xóa tài khoản giữ Cooksnap và ảnh, ẩn danh tác giả |
+| Nhánh Git | `fix/SCRUM-124-keep-cooksnaps-on-deletion` (tạo từ `origin/main` @ `f24774d`); PR [#187](https://github.com/ThanhDu14/WikiCook/pull/187), chờ Duy duyệt |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code trong VS Code trên Windows 11*, truy cập ngày 15/12/2026, prompt: "làm T098a, T098b ở một nhánh riêng", dùng để viết test theo hành vi mới, gỡ port xóa Cooksnap, sửa chữ màn hình xác nhận, cập nhật tài liệu, chạy test và viết mục log này; Hiển cần đọc lại trước khi Duy duyệt.
+
+### Prompt đã dùng
+
+1. "làm T098a, T098b ở một nhánh riêng".
+2. "push nhánh đó và mở PR, gán Duy review": AI push nhánh và mở PR #187.
+
+### Tóm tắt phản hồi của AI
+
+- **Test trước:** `ReviewCooksnapOnDeletionIT` (ảnh còn, tải được, danh sách đánh giá công khai), `ReviewServiceTest` và `DeleteAccountPage.test.tsx` được sửa và chạy đỏ trước khi sửa code.
+- **Code:** gỡ `CooksnapCleanupPort`, `JdbcCooksnapCleanup` và bean; `AccountDeletionService` không còn bước xóa Cooksnap; chuyển dòng "Ảnh nấu thử" sang danh sách được giữ lại.
+- **Ngoài hai task:** `ReviewService` (070, phần của Chung) trả `displayName` của tác giả đã xóa là "Thành viên WikiCook", đổi thành "Người dùng đã xóa" theo 070 FR-019.
+- **Phát hiện, chưa sửa:** `ReviewService.updateReview` gọi `review.getUserId().equals(...)`, nên sửa một đánh giá đã ẩn danh sẽ gây NullPointerException thay vì 403 (đọc code, chưa viết test).
+- **Lỗi AI gặp và tự sửa:** `sed` đổi một file Java sang LF, đã trả lại CRLF; sót assertion cũ trong `AccountDeletionFailureIT`, `mvn verify` phát hiện, đã sửa.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Gỡ port và stand-in, không thêm cờ cấu hình | Dùng | `V501` đã đặt `ON DELETE SET NULL`, không còn gì để xóa bằng code |
+| Sửa nhãn tác giả ở module 070 | Dùng; **Chung cần xác nhận** | US4-6 yêu cầu "Người dùng đã xóa" |
+| Sửa lỗi NullPointerException ở `updateReview` | Bỏ, báo lại | Ngoài phạm vi T098a, thuộc 070 |
+| Commit không có `Co-Authored-By` hay "Generated with Claude Code" | Theo quy tắc của Hiển | Quy tắc trong memory |
+
+### Cách kiểm chứng
+
+- `mvn clean verify`: unit test 60, 32 (2 skip), 1075 và integration test 1028 đều pass; JaCoCo đạt (`profile.service` 94,1% dòng).
+- Frontend: lint 0 lỗi, 1328 test pass, build pass, `e2e/account-security.spec.ts` 5/5.
+- **Chưa kiểm:** quickstart Q22 trên stack Compose, lưu trữ S3, toàn bộ Playwright.

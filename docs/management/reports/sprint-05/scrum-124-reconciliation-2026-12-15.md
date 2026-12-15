@@ -3,6 +3,10 @@
 
 [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124) is a subtask of [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92). Reviewer: Duy. **Review is pending.** This report does not close the subtask and does not claim release-candidate acceptance.
 
+**15 December follow-up after [#186](https://github.com/ThanhDu14/WikiCook/pull/186) merged at `138b45c`.** The original results, section 5 and appendix below describe `4d97787`. [#187](https://github.com/ThanhDu14/WikiCook/pull/187) addresses both open Cooksnap tasks. The updated 011 count is **133 checked / 24 open** (previously 131 / 26). The 010 count remains **172 / 41**.
+
+In the [Codex-assisted review of `b57f683`](https://github.com/ThanhDu14/WikiCook/pull/187#pullrequestreview-6345057133), the deletion endpoint returned 204. The public photo and thumbnail returned 200 with an anonymous author, and a hidden photo stayed inaccessible (404). T098a covers retention and T098b covers the confirmation screen. The local checks used PostgreSQL and disk storage. Compose Q22, S3 verification and RC acceptance remain pending.
+
 ## 1. Result
 *Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Mai Văn Hiển (MaiHien3507)*
 

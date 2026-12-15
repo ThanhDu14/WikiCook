@@ -77,23 +77,17 @@ public interface AuthoredRecipeCleanupPort {
     void deleteUnpublished(long authorId);
 }
 
-/**
- * Sẽ gỡ (quyết định 2026-12-09, PR #151 mục 5): FR-035 giờ giữ cooksnap và ẩn danh tác giả, `V501` đã đặt
- * `cooksnaps.user_id ON DELETE SET NULL` nên không còn gì để xóa. Code hiện tại (`JdbcCooksnapCleanup`)
- * vẫn xóa, chờ sửa ở T098a.
- */
-public interface CooksnapCleanupPort {
-    void deleteAll(long userId);
-}
-
 /** Nội bộ 011: mặc định không làm gì tới khi nối AuditWriter của 010 (research R14, R19). */
 public interface ProfileAuditPort {
     void record(long userId, String action, Map<String, ?> details);
 }
 ```
 
-Dùng port thay vì sự kiện cho hai lệnh cleanup: chưa có listener thì sự kiện không làm gì và bản
+Dùng port thay vì sự kiện cho lệnh cleanup công thức: chưa có listener thì sự kiện không làm gì và bản
 nháp mồ côi âm thầm, còn bean mặc định luôn hiện rõ phần chưa làm (research R11).
+
+Cooksnap không có port cleanup: FR-035 (đổi 2026-12-09) giữ cooksnap và ảnh, `cooksnaps.user_id ON DELETE
+SET NULL` (`V501`) gỡ tác giả khi dòng `users` bị xóa (T098a).
 
 ## 2. Interface mà 011 cung cấp
 

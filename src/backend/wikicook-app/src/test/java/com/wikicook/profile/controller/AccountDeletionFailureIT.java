@@ -12,7 +12,6 @@ import com.wikicook.common.media.MediaStorage;
 import com.wikicook.common.security.AccountStatus;
 import com.wikicook.common.security.Role;
 import com.wikicook.profile.port.AuthoredRecipeCleanupPort;
-import com.wikicook.profile.port.CooksnapCleanupPort;
 import com.wikicook.profile.repository.AccountRowRepository;
 import com.wikicook.profile.support.DeletionFixtures;
 import com.wikicook.profile.support.DeletionFixtures.Seeded;
@@ -68,9 +67,6 @@ class AccountDeletionFailureIT extends AbstractPostgresIT {
     AuthoredRecipeCleanupPort recipePort;
 
     @MockitoSpyBean
-    CooksnapCleanupPort cooksnapPort;
-
-    @MockitoSpyBean
     BlockedEmails blockedEmails;
 
     @MockitoSpyBean
@@ -86,7 +82,7 @@ class AccountDeletionFailureIT extends AbstractPostgresIT {
 
     @AfterEach
     void healTheSpies() {
-        Mockito.reset(recipePort, cooksnapPort, blockedEmails, rows);
+        Mockito.reset(recipePort, blockedEmails, rows);
     }
 
     private MockHttpServletResponse delete(Seeded seeded) throws Exception {
@@ -131,21 +127,7 @@ class AccountDeletionFailureIT extends AbstractPostgresIT {
     }
 
     @Test
-    @DisplayName("SC-006, US4-9: the Cooksnap cleanup fails - everything is intact, files included")
-    void cooksnapCleanupFails() throws Exception {
-        Seeded seeded = fixtures.seed();
-        doThrow(new IllegalStateException("cooksnap cleanup broke")).when(cooksnapPort).deleteAll(anyLong());
-
-        assertThat(delete(seeded).getStatus()).isEqualTo(500);
-
-        assertIntact(seeded);
-        Mockito.reset(cooksnapPort);
-        assertThat(delete(seeded).getStatus()).isEqualTo(204);
-        assertThat(fixtures.cooksnapFileExists(seeded.cooksnapKey())).isFalse();
-    }
-
-    @Test
-    @DisplayName("SC-006, US4-9: the DELETE of the row fails after the ports ran - the recipes and Cooksnaps they deleted are back")
+    @DisplayName("SC-006, US4-9: the DELETE of the row fails after the recipe cleanup ran - the recipes it deleted are back")
     void deleteFails() throws Exception {
         Seeded seeded = fixtures.seed();
         doThrow(new IllegalStateException("delete broke")).when(rows).delete(anyLong());
@@ -199,11 +181,12 @@ class AccountDeletionFailureIT extends AbstractPostgresIT {
         assertThat(fixtures.count("SELECT count(*) FROM recipes WHERE id IN (?, ?, ?, ?)", seeded.draft(), seeded.pending(),
                 seeded.revisionRequested(), seeded.rejected())).isZero();
         assertThat(fixtures.count("SELECT count(*) FROM recipe_revisions WHERE id = ?", seeded.openRevisionOfPublished())).isZero();
-        // FR-035 the review stays, anonymous, the numbers do not move; the Cooksnap goes
+        // FR-035 the review and the Cooksnap stay, anonymous, and the numbers do not move
         assertThat(fixtures.count("SELECT count(*) FROM reviews WHERE id = ? AND user_id IS NULL", seeded.review())).isEqualTo(1);
         assertThat(jdbc.queryForObject("SELECT rating_avg FROM recipes WHERE id = ?", BigDecimal.class, seeded.othersRecipe()))
                 .isEqualByComparingTo("4.50");
-        assertThat(fixtures.count("SELECT count(*) FROM cooksnaps WHERE id = ?", seeded.cooksnap())).isZero();
+        assertThat(fixtures.count("SELECT count(*) FROM cooksnaps WHERE id = ? AND user_id IS NULL", seeded.cooksnap())).isEqualTo(1);
+        assertThat(fixtures.cooksnapFileExists(seeded.cooksnapKey())).isTrue();
         // FR-036 personal data
         assertThat(fixtures.count("SELECT count(*) FROM user_allergens WHERE user_id = ?", id)).isZero();
         assertThat(fixtures.count("SELECT count(*) FROM meal_plans WHERE user_id = ?", id)).isZero();
