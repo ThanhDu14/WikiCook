@@ -50,6 +50,8 @@ Baseline is `main @ da8ed04`. Only the frontend tasks were verified against `src
 
 Mirror decision: the mirror held an older state (the frontend tasks T003, T049–T063, T065 and T079 unchecked, 56 done / 24 open); canonical is newer, so it was kept and copied to the mirror. Counts: 74 checked / 6 open before and after (the frontend checks were already in canonical; no check mark changed, only path annotations).
 
+**15 December 2026 follow-up (SCRUM-125, Hưng with Codex, `main @ 1207a0d`).** The 04 December routing note is historical. [#119](https://github.com/ThanhDu14/WikiCook/pull/119) connected [RecipeDetailPage](https://github.com/ThanhDu14/WikiCook/blob/1207a0d/src/frontend/src/features/recipe-detail/pages/RecipeDetailPage.tsx#L280-L285) to `ReviewSection` on [`/recipes/:id`](https://github.com/ThanhDu14/WikiCook/blob/1207a0d/src/frontend/src/app/routes.tsx#L124). The page passes the recipe ID, title and ownership flag. The 85 review tests passed locally, including loading, filtering, pagination and retry in `ReviewSection.test.tsx`. This targeted run does not replace the T065 full suite or the manual T069 owner check. After [#160](https://github.com/ThanhDu14/WikiCook/pull/160), 070 remains at **76 checked / 4 open** (T066–T069).
+
 Open item (backend, owner Chung, not frontend): the review and Cooksnap endpoints accept unverified accounts, so FR-006 is not met (gap G-010-01 found in the fresh review of PR #130). Needs a verified-email guard on POST/PUT/DELETE review, Cooksnap, vote and report; the frontend only shows a sign-in prompt.
 
 ---

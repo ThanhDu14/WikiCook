@@ -4,7 +4,7 @@
 
 **Created**: 2026-10-19
 
-**Status**: Implemented on `main` (BE PR #93, FE PR #98/#102, verification/demo PR #108, historical Cooksnap media volume PR #118/#120, S3/CloudFront media PR #119, moderation integration PR #123; re-reconciled 2026-12-12 on `main @ 2497a01` under SCRUM-128 — pending RC confirmation; account-deletion fix merged in #187 under SCRUM-124, see Edge Case 5)
+**Status**: Implemented on `main` (BE PR #93, FE PR #98/#102, verification/demo PR #108, historical Cooksnap media volume PR #118/#120, S3/CloudFront media PR #119, moderation integration PR #123; re-reconciled 2026-12-12 on `main @ 2497a01` under SCRUM-128 — pending RC confirmation; account-deletion fix merged in #187 under SCRUM-124, see Edge Case 5) SCRUM-125 follow-up (2026-12-15): [#119](https://github.com/ThanhDu14/WikiCook/pull/119) mounted `ReviewSection` on the public recipe detail route. The manual author check (T069) remains open.
 
 **Input**: User description: "Tạo đặc tả yêu cầu chức năng cho tính năng 070-review-cooksnap: Community Reviews, Cooksnaps & Interactive Ratings (Đánh giá cộng đồng, ảnh Cooksnap & Xếp hạng tương tác) của dự án WikiCook theo đúng cấu trúc spec-template.md."
 

@@ -3,10 +3,10 @@
 
 - **Course** CS300 / CSC13002 — Introduction to Software Engineering
 - **Assignment** PA5-2026, Group 05
-- **Version** 0.18-draft — 15/12/2026. §3.9 records the 010/011 reconciliation and Cooksnap fix on `main @ 1207a0d`. Chung’s review of SCRUM-115 and Duy’s review of the SCRUM-92 report update are pending.
+- **Version** 0.19-draft — 15/12/2026. §3.10 records the SCRUM-125 updates and SCRUM-126 closure. Chung and Duy have yet to review this revision.
 - **Reading guide** — §1 and §2.1 retain the planning baseline. §2.2 records Standup 01. §2.3 and §2.4 cover the shared session on 11 December. The original Standup 02 preparation follows §2.4 for historical reference.
 
-- **Current reconciliation follow-up (15/12/2026)** — See [§3.9](#39-reconciliation-after-the-cooksnap-fix). Sections 3.1–3.8 retain their dated findings, including the earlier deletion failure.
+- **Current reconciliation follow-up (15/12/2026)** — See [§3.10](#310-search-shopping-and-reviews-reconciliation). Sections 3.1–3.9 retain their dated findings, including the earlier deletion failure.
 
 ## Document Responsibility and Revision History
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (SCRUM-114) and Trần Nguyễn Công Chung (SCRUM-115), pending for this revision | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -32,6 +32,7 @@
 | 14/12/2026 | 0.16-draft | Added §1.3 (14 December Jira evidence), §3.8 (`SCRUM-92` reconciliation update on `main @ 4ff7481`: 12/12 mirror parity, 5-subtask readiness matrix and exact PR #160 conflict resolution steps) and §4.7 (post-merge contract/attach status). Synced version header; preserved the earlier snapshots. | [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) |
 | 14/12/2026 | 0.17-draft | Updated §3.8 after [#160](https://github.com/ThanhDu14/WikiCook/pull/160) merged. Recorded the local deletion test, the 011/070 handoff and remaining RC checks. | [SCRUM-128](https://wikicook.atlassian.net/browse/SCRUM-128), [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124?focusedCommentId=10080) |
 | 15/12/2026 | 0.18-draft | Added §3.9 after #186 and #187 merged. Updated task counts, review evidence and outstanding checks. | [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124), [SCRUM-128](https://wikicook.atlassian.net/browse/SCRUM-128) |
+| 15/12/2026 | 0.19-draft | Reconciled search packaging and Recipe Detail integration. Recorded the Jira closure of SCRUM-126 and the current child states. | [SCRUM-125](https://wikicook.atlassian.net/browse/SCRUM-125), [SCRUM-126](https://wikicook.atlassian.net/browse/SCRUM-126) |
 
 ## 1. Sprint 05 Overview and Jira Backlog
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -637,6 +638,23 @@ Parent **`SCRUM-92`** remains **In Progress** until all five subtasks (`SCRUM-12
 **Retest of the [14 December finding](https://wikicook.atlassian.net/browse/SCRUM-124?focusedCommentId=10080).** The [local review of #187](https://github.com/ThanhDu14/WikiCook/pull/187#pullrequestreview-6345057133) on `b57f683` used PostgreSQL Testcontainers, local media and synthetic accounts. Deletion returned 204. The review and Cooksnap retained null author IDs, the public API showed “Người dùng đã xóa” without an avatar, and the rating aggregates stayed unchanged. The original and thumbnail returned 200. A hidden photo stayed out of the list and both URLs returned 404. The confirmation screen now lists photos as retained.
 
 Codex ran 28 unit tests, 43 integration checks including two temporary probes, and 198 frontend tests. After the documentation merge, [backend CI](https://github.com/ThanhDu14/WikiCook/actions/runs/49472380788) and [frontend CI](https://github.com/ThanhDu14/WikiCook/actions/runs/49472380779) passed on `552c0c6`. Compose Q22, S3 and RC verification remain outstanding. The parent SCRUM-92 still requires all five child issues and Duy’s review.
+
+### 3.10. Search, shopping and reviews reconciliation
+*Performed by: Lê Quốc Hưng (LqHung06) with Codex | Reviewed by: Nguyễn Đức Duy (SCRUM-92, pending for this revision) | Edited by: Lê Quốc Hưng (LqHung06) with Codex*
+
+**15 December 2026.** Jira shows **3 of 5** [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92) subtasks Done. SCRUM-126, SCRUM-127 and SCRUM-128 are Done. SCRUM-124 is In Review and SCRUM-125 is To Do. This supersedes the workflow snapshot in §3.8.
+
+**[SCRUM-125](https://wikicook.atlassian.net/browse/SCRUM-125) — Duy.** [Hiển approved the original reconciliation](https://github.com/ThanhDu14/WikiCook/pull/131#pullrequestreview-6202018628) in [#131](https://github.com/ThanhDu14/WikiCook/pull/131). See [Duy’s AI log](../../../ai_log/ai_log_duy.md), entry 28. The following adjustments compare `main @ 1207a0d` with this PR. The earlier approval covers #131 only.
+
+| Scope | Main checked / open | This PR checked / open | Evidence and remaining work |
+| --- | --- | --- | --- |
+| [020 search](../../../../specs/020-recipe-search-filter/tasks.md) | 39 / 5 | 38 / 6 | T001 reopened. The seven packages exist without the required package-info files. Duy to complete them or record an agreed change. T002 and T040–T041, T043–T044 remain open. |
+| [040 shopping](../../../../specs/040-shopping-list/tasks.md) | 44 / 37 | 45 / 36 | T048 checked. [#119](https://github.com/ThanhDu14/WikiCook/pull/119) mounted the serving selector and import action in [Recipe Detail](https://github.com/ThanhDu14/WikiCook/blob/1207a0d/src/frontend/src/features/recipe-detail/pages/RecipeDetailPage.tsx#L209-L217). The import test uses a mocked endpoint. T051 remains open. |
+| [070 reviews](../../../../specs/070-review-cooksnap/tasks.md) | 76 / 4 | 76 / 4 | [ReviewSection](https://github.com/ThanhDu14/WikiCook/blob/1207a0d/src/frontend/src/features/recipe-detail/pages/RecipeDetailPage.tsx#L280-L285) is mounted on the actual route. T066–T069 still need the performance and manual checks described in §3.9. |
+
+Codex ran Vitest on an isolated checkout of `1207a0d` using Node 22.23.4. All **306 tests in 37 files** passed (83 search, 110 shopping-list, 85 reviews and 28 recipe-detail). The three submission mirrors match their canonical directories. This was targeted frontend verification. No RC run was performed.
+
+**[SCRUM-126](https://wikicook.atlassian.net/browse/SCRUM-126) — Dự, Done.** [#179](https://github.com/ThanhDu14/WikiCook/pull/179) merged at `d5f3210`. [Duy confirmed](https://github.com/ThanhDu14/WikiCook/pull/179#issuecomment-7670548808) both mirrors, §3.7 and [Dự’s AI log](../../../ai_log/ai_log_thanhdu.md) entries 35–45. The 030 checklist has 119 checked and 3 open including two retired checked rows (117 / 3 excluding them). The 031 checklist has 109 checked and 13 open. [#162](https://github.com/ThanhDu14/WikiCook/pull/162) subsequently documented V302 and V303. T103 still awaits a checklist update. The reconciliation is complete. Live AI evaluation, privacy checks and RC acceptance remain separate.
 
 ## 4. Contract Freeze Record (Gate 1) — `SCRUM-110`
 *Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Lê Quốc Hưng (LqHung06) owns this report; section added for `SCRUM-110`*
