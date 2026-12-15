@@ -3411,7 +3411,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 | Spec / Tài liệu liên quan | `specs/010-*`, `specs/011-*` (`spec.md`, `tasks.md`) và bản sao trong `src/specs/`; `docs/management/reports/sprint-05/scrum-124-reconciliation-2026-12-15.md` |
 | Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `8c150260` |
 | Mục đích | So code auth/profile đã merge ở `main` (`4d97787`) với từng task còn mở, cập nhật trạng thái, bằng chứng và mirror |
-| Nhánh Git | `docs/SCRUM-124-reconcile-010-011` (tạo từ `origin/main`). Chưa push, chưa có PR |
+| Nhánh Git | `docs/SCRUM-124-reconcile-010-011` (tạo từ `origin/main`); PR [#186](https://github.com/ThanhDu14/WikiCook/pull/186), chờ Duy duyệt |
 
 ### Dòng tóm tắt theo mẫu AI Usage Notes
 
@@ -3421,6 +3421,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 
 1. "hãy viết prompt để làm SCRUM124 cho tôi": AI đọc repo và PR #184, soạn prompt gồm yêu cầu, 10 bước, ràng buộc chỉ sửa tài liệu và dừng trước khi push.
 2. "làm luôn theo prompt đó đi".
+3. "push nhánh và mở PR, gán Duy review": AI push nhánh và mở PR #186.
 
 ### Tóm tắt phản hồi của AI
 
