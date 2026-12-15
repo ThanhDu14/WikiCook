@@ -1,6 +1,7 @@
 package com.wikicook.review.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.wikicook.auth.controller.SecurityExceptionAdvice;
 import com.wikicook.review.dto.CreateReportRequest;
 import com.wikicook.review.dto.ReportReason;
 import com.wikicook.review.dto.ReportResponse;
@@ -13,22 +14,35 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.Instant;
 
 import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(controllers = ReviewReportController.class)
-@Import(ReviewExceptionHandler.class)
+@Import({
+        ReviewExceptionHandler.class,
+        SecurityExceptionAdvice.class,
+        ReviewReportControllerTest.MethodSecurityTestConfig.class
+})
 @AutoConfigureMockMvc(addFilters = false)
 class ReviewReportControllerTest {
+
+    @TestConfiguration(proxyBeanMethods = false)
+    @EnableMethodSecurity
+    static class MethodSecurityTestConfig {
+    }
 
     @Autowired
     private MockMvc mockMvc;
@@ -168,5 +182,65 @@ class ReviewReportControllerTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.targetType").value("USER"))
                 .andExpect(jsonPath("$.targetId").value(88));
+    }
+
+    @Test
+    @WithMockUser(authorities = "ROLE_MEMBER")
+    @DisplayName("SCRUM-130: POST /api/v1/reviews/{reviewId}/reports returns 403 EMAIL_NOT_VERIFIED for unverified account")
+    void testReportReviewUnverifiedEmailReturns403() throws Exception {
+        CreateReportRequest request = new CreateReportRequest(ReportReason.OFFENSIVE, "Ngôn từ phản cảm");
+
+        mockMvc.perform(post("/api/v1/reviews/{reviewId}/reports", 10L)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+
+        verifyNoInteractions(reportService);
+    }
+
+    @Test
+    @WithMockUser(authorities = "ROLE_MEMBER")
+    @DisplayName("SCRUM-130: POST /api/v1/cooksnaps/{cooksnapId}/reports returns 403 EMAIL_NOT_VERIFIED for unverified account")
+    void testReportCooksnapUnverifiedEmailReturns403() throws Exception {
+        CreateReportRequest request = new CreateReportRequest(ReportReason.UNSAFE, "Hình ảnh nguy hiểm");
+
+        mockMvc.perform(post("/api/v1/cooksnaps/{cooksnapId}/reports", 55L)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+
+        verifyNoInteractions(reportService);
+    }
+
+    @Test
+    @WithMockUser(authorities = "ROLE_MEMBER")
+    @DisplayName("SCRUM-130: POST /api/v1/recipes/{recipeId}/reports returns 403 EMAIL_NOT_VERIFIED for unverified account")
+    void testReportRecipeUnverifiedEmailReturns403() throws Exception {
+        CreateReportRequest request = new CreateReportRequest(ReportReason.SPAM, "Nội dung quảng cáo");
+
+        mockMvc.perform(post("/api/v1/recipes/{recipeId}/reports", 105L)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+
+        verifyNoInteractions(reportService);
+    }
+
+    @Test
+    @WithMockUser(authorities = "ROLE_MEMBER")
+    @DisplayName("SCRUM-130: POST /api/v1/users/{userId}/reports returns 403 EMAIL_NOT_VERIFIED for unverified account")
+    void testReportUserUnverifiedEmailReturns403() throws Exception {
+        CreateReportRequest request = new CreateReportRequest(ReportReason.SPAM, "Tài khoản rải link quảng cáo");
+
+        mockMvc.perform(post("/api/v1/users/{userId}/reports", 88L)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+
+        verifyNoInteractions(reportService);
     }
 }

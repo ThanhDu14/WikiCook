@@ -19,9 +19,12 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -214,5 +217,45 @@ class ReviewReportControllerIT extends AbstractPostgresIT {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
                 .andExpect(status().isNotFound());
+    }
+
+    @Test
+    @DisplayName("SCRUM-130: Unverified account gets 403 EMAIL_NOT_VERIFIED on all report endpoints")
+    void testUnverifiedEmailBlockedOnAllReportEndpoints() throws Exception {
+        RequestPostProcessor unverifiedMember = user("unverified-member")
+                .authorities(new SimpleGrantedAuthority("ROLE_MEMBER"));
+        CreateReportRequest req = new CreateReportRequest(ReportReason.SPAM, "Báo cáo từ tài khoản chưa xác minh email");
+
+        mvc.perform(post("/api/v1/reviews/{reviewId}/reports", reviewId)
+                        .with(unverifiedMember)
+                        .header(HeaderCurrentUser.HEADER, reporterId1)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(req)))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+
+        mvc.perform(post("/api/v1/cooksnaps/{cooksnapId}/reports", 1L)
+                        .with(unverifiedMember)
+                        .header(HeaderCurrentUser.HEADER, reporterId1)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(req)))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+
+        mvc.perform(post("/api/v1/recipes/{recipeId}/reports", recipeId)
+                        .with(unverifiedMember)
+                        .header(HeaderCurrentUser.HEADER, reporterId1)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(req)))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+
+        mvc.perform(post("/api/v1/users/{userId}/reports", reviewerId)
+                        .with(unverifiedMember)
+                        .header(HeaderCurrentUser.HEADER, reporterId1)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(req)))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
     }
 }
