@@ -3399,6 +3399,56 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 
 ---
 
+## Mục 60: Task SCRUM-124 – đối chiếu Spec Kit 010 và 011 với code đã merge
+
+**Task: SCRUM-124 (Hiển làm, Duy duyệt; subtask của SCRUM-92, hạn 05/12/2026)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-15 |
+| Giờ truy cập | không ghi lại |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `specs/010-*`, `specs/011-*` (`spec.md`, `tasks.md`) và bản sao trong `src/specs/`; `docs/management/reports/sprint-05/scrum-124-reconciliation-2026-12-15.md` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `8c150260` |
+| Mục đích | So code auth/profile đã merge ở `main` (`4d97787`) với từng task còn mở, cập nhật trạng thái, bằng chứng và mirror |
+| Nhánh Git | `docs/SCRUM-124-reconcile-010-011` (tạo từ `origin/main`); PR [#186](https://github.com/ThanhDu14/WikiCook/pull/186), chờ Duy duyệt |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code trong VS Code trên Windows 11*, truy cập ngày 15/12/2026, prompt: "hãy viết prompt để làm SCRUM124 cho tôi", rồi "làm luôn theo prompt đó đi", dùng để soạn prompt, phân loại 84 task còn mở của 010 và 011, chạy test, sửa `spec.md`, `tasks.md`, viết báo cáo đối chiếu và mục log này; Hiển cần đọc lại trước khi Duy duyệt.
+
+### Prompt đã dùng
+
+1. "hãy viết prompt để làm SCRUM124 cho tôi": AI đọc repo và PR #184, soạn prompt gồm yêu cầu, 10 bước, ràng buộc chỉ sửa tài liệu và dừng trước khi push.
+2. "làm luôn theo prompt đó đi".
+3. "push nhánh và mở PR, gán Duy review": AI push nhánh và mở PR #186.
+
+### Tóm tắt phản hồi của AI
+
+- **Task:** 010 từ 163/50 (tick/mở) thành 172/41; 011 từ 123/34 thành 131/26. Phân loại đủ 84 task mở.
+- **Status:** sửa dòng `Status` của hai `spec.md`; thêm ghi chú có ngày vào `tasks.md`; `specs/` và `src/specs/` giống hệt nhau.
+- **Lệch code/spec (chỉ ghi, không sửa code):** xóa tài khoản vẫn xóa Cooksnap (T098a, T098b); không có bộ gửi `email_outbox`; chưa có job xóa tài khoản chưa xác minh (FR-005) và job retention.
+- **Test:** backend unit test đều pass; integration test 1029 ca, 1 ca fail (`SignInTimingIT`, chạy riêng 3 lần: 1 fail, 2 pass); frontend lint, 1326 test, build pass; e2e 57 pass, 10 skip, 2 fail ở `meal-planner.spec.ts` (030).
+- **Lỗi AI gặp và tự sửa:** lần kiểm file đầu chỉ quét trong `src/` nên báo thiếu nhầm các file `docs/`; bản áp dụng đầu làm hai cây mirror lệch nhau ở link tương đối; lượt e2e ghi đè 3 ảnh trong `docs/test/evidence/`, đã khôi phục.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Tick 17 task (9 của 010, 8 của 011) | Dùng; **Hiển đọc lại, Duy duyệt** | Có code trên `main` và test liên quan pass, hoặc tài liệu đã có nội dung |
+| Tick T185 | Bỏ | E2E còn 2 ca fail |
+| Sửa code T098a, T098b trong lượt này | Bỏ | Task chỉ sửa tài liệu; làm ở PR riêng |
+| Commit không có `Co-Authored-By` hay "Generated with Claude Code" | Theo quy tắc của Hiển | Quy tắc trong memory |
+
+### Cách kiểm chứng
+
+- `mvn clean verify`, `npm run lint`, `npm test`, `npm run build`, `npm run e2e` trên máy Windows tại `4d97787`.
+- Script đếm: mỗi task mở được phân loại đúng một lần (010: 50, 011: 34).
+- `diff -rq specs/<feature> src/specs/<feature>` không khác; `git diff --check` sạch; file giữ CRLF.
+- **Chưa kiểm:** quickstart 010 và 011, stack Compose, k6, accessibility, thử với người dùng; task đã tick trước lượt này chỉ được kiểm là file có tồn tại.
+
+---
+
 ## Mục 61: Task SCRUM-124 – giữ lại Cooksnap khi xóa tài khoản (011 T098a, T098b)
 
 **Task: SCRUM-124 (Hiển làm, Duy duyệt)**
