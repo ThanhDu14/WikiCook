@@ -5,7 +5,12 @@
 
 **Created**: 2026-10-02
 
-**Status**: In Review (revised 2026-11-09; needs Duy's approval by PR before implementation)
+**Status**: Implemented in part; merged on `main` (compared at `4d97787`, 2026-12-15, SCRUM-124). Acceptance pending.
+Built: sign-in, registration and verification, role checks, password reset, Google sign-in, account administration,
+and the SCRUM-100 work (re-authentication by e-mail link, suspension expiry, CSP).
+Not built: the notification e-mail dispatcher, the unverified-account purge (FR-005) and retention jobs, the role
+change notice in the web app. See [tasks.md](tasks.md) and `docs/management/reports/sprint-05/scrum-124-reconciliation-2026-12-15.md`.
+History: revised 2026-11-09; PR #84 approved by Hưng, Duy left review comments; no approval by Duy is recorded there.
 
 **Input**: User description: "Describe the login feature: user stories, acceptance criteria and edge
 cases. A good spec has a summary + user stories + acceptance criteria + functional and
