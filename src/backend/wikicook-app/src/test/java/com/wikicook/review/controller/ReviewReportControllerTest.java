@@ -57,6 +57,7 @@ class ReviewReportControllerTest {
     private ReviewCurrentUserId currentUserId;
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("POST /api/v1/reviews/{reviewId}/reports returns 201")
     void testReportReviewSuccess() throws Exception {
         Long reviewId = 10L;
@@ -80,6 +81,7 @@ class ReviewReportControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("POST /api/v1/cooksnaps/{cooksnapId}/reports returns 201")
     void testReportCooksnapSuccess() throws Exception {
         Long cooksnapId = 55L;
@@ -102,6 +104,7 @@ class ReviewReportControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("POST /api/v1/reviews/{reviewId}/reports returns 403 on self-report")
     void testSelfReportReturns403() throws Exception {
         Long reviewId = 10L;
@@ -121,6 +124,7 @@ class ReviewReportControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("POST /api/v1/reviews/{reviewId}/reports returns 409 on duplicate report")
     void testDuplicateReportReturns409() throws Exception {
         Long reviewId = 10L;
@@ -140,6 +144,7 @@ class ReviewReportControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("POST /api/v1/reviews/{reviewId}/reports returns 404 when review not found")
     void testReviewNotFoundReturns404() throws Exception {
         Long reviewId = 99999L;
@@ -159,6 +164,7 @@ class ReviewReportControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("POST /api/v1/recipes/{recipeId}/reports and /users/{userId}/reports return 201")
     void testReportRecipeAndUserSuccess() throws Exception {
         when(currentUserId.requireId()).thenReturn(300L);

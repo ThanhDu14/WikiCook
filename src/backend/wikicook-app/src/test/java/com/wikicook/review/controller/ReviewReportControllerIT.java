@@ -73,12 +73,20 @@ class ReviewReportControllerIT extends AbstractPostgresIT {
         reviewId = review.getId();
     }
 
+    private static RequestPostProcessor verifiedMember() {
+        return user("verified-member").authorities(
+                new SimpleGrantedAuthority("ROLE_MEMBER"),
+                new SimpleGrantedAuthority("EMAIL_VERIFIED")
+        );
+    }
+
     @Test
     @DisplayName("T075: Member reports review returns 201 Created")
     void testReportReviewSuccess() throws Exception {
         CreateReportRequest req = new CreateReportRequest(ReportReason.OFFENSIVE, "Dùng từ ngữ không phù hợp");
 
         mvc.perform(post("/api/v1/reviews/{reviewId}/reports", reviewId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reporterId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
@@ -94,6 +102,7 @@ class ReviewReportControllerIT extends AbstractPostgresIT {
         CreateReportRequest req = new CreateReportRequest(ReportReason.SPAM, "Tự báo cáo bài mình");
 
         mvc.perform(post("/api/v1/reviews/{reviewId}/reports", reviewId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
@@ -107,12 +116,14 @@ class ReviewReportControllerIT extends AbstractPostgresIT {
         CreateReportRequest req = new CreateReportRequest(ReportReason.SPAM, "Báo cáo lần 1");
 
         mvc.perform(post("/api/v1/reviews/{reviewId}/reports", reviewId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reporterId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
                 .andExpect(status().isCreated());
 
         mvc.perform(post("/api/v1/reviews/{reviewId}/reports", reviewId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reporterId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
@@ -128,6 +139,7 @@ class ReviewReportControllerIT extends AbstractPostgresIT {
             long reporter = mf.user();
             CreateReportRequest req = new CreateReportRequest(ReportReason.OFFENSIVE, "Báo cáo thứ " + i);
             mvc.perform(post("/api/v1/reviews/{reviewId}/reports", reviewId)
+                            .with(verifiedMember())
                             .header(HeaderCurrentUser.HEADER, reporter)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(json.writeValueAsString(req)))
@@ -155,6 +167,7 @@ class ReviewReportControllerIT extends AbstractPostgresIT {
         CreateReportRequest req = new CreateReportRequest(ReportReason.COPYRIGHT, "Sao chép từ sách nấu ăn");
 
         mvc.perform(post("/api/v1/recipes/{recipeId}/reports", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reporterId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
@@ -165,6 +178,7 @@ class ReviewReportControllerIT extends AbstractPostgresIT {
 
         // Duplicate report by same reporter -> 409
         mvc.perform(post("/api/v1/recipes/{recipeId}/reports", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reporterId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
@@ -173,6 +187,7 @@ class ReviewReportControllerIT extends AbstractPostgresIT {
 
         // Self-report by recipe author -> 403
         mvc.perform(post("/api/v1/recipes/{recipeId}/reports", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, authorId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
@@ -186,6 +201,7 @@ class ReviewReportControllerIT extends AbstractPostgresIT {
         CreateReportRequest req = new CreateReportRequest(ReportReason.SPAM, "Tài khoản rải link quảng cáo");
 
         mvc.perform(post("/api/v1/users/{userId}/reports", reviewerId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reporterId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
@@ -196,6 +212,7 @@ class ReviewReportControllerIT extends AbstractPostgresIT {
 
         // Duplicate report -> 409
         mvc.perform(post("/api/v1/users/{userId}/reports", reviewerId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reporterId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
@@ -203,6 +220,7 @@ class ReviewReportControllerIT extends AbstractPostgresIT {
 
         // Self-report -> 403
         mvc.perform(post("/api/v1/users/{userId}/reports", reporterId1)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reporterId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
@@ -213,6 +231,7 @@ class ReviewReportControllerIT extends AbstractPostgresIT {
                 "INSERT INTO users (email, display_name, is_system) VALUES (?, 'System Bot', true) RETURNING id",
                 Long.class, "sys-" + java.util.UUID.randomUUID() + "@wikicook.test");
         mvc.perform(post("/api/v1/users/{userId}/reports", systemId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reporterId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))

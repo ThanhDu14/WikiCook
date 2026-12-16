@@ -58,12 +58,20 @@ class ReviewControllerIT extends AbstractPostgresIT {
         recipeId = rf.publishedRecipe("Bún bò Huế cay nồng", "Bún tươi");
     }
 
+    private static RequestPostProcessor verifiedMember() {
+        return user("verified-member").authorities(
+                new SimpleGrantedAuthority("ROLE_MEMBER"),
+                new SimpleGrantedAuthority("EMAIL_VERIFIED")
+        );
+    }
+
     @Test
     @DisplayName("T025: Submit valid JSON review returns 201 Created and updates stats")
     void testCreateReviewJsonSuccess() throws Exception {
         CreateReviewRequest req = new CreateReviewRequest((short) 5, "Món bún bò ngon chuẩn vị Huế!", "Thêm chút ruốc");
 
         mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
@@ -82,6 +90,7 @@ class ReviewControllerIT extends AbstractPostgresIT {
         CreateReviewRequest req = new CreateReviewRequest((short) 5, "Tự nấu tự khen cực phẩm!", null);
 
         mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, authorId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
@@ -95,12 +104,14 @@ class ReviewControllerIT extends AbstractPostgresIT {
         CreateReviewRequest req = new CreateReviewRequest((short) 5, "Đánh giá lần đầu tiên", null);
 
         mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
                 .andExpect(status().isCreated());
 
         mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
@@ -114,6 +125,7 @@ class ReviewControllerIT extends AbstractPostgresIT {
         CreateReviewRequest createReq = new CreateReviewRequest((short) 5, "Đánh giá ban đầu 5 sao", null);
 
         String responseStr = mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(createReq)))
@@ -125,6 +137,7 @@ class ReviewControllerIT extends AbstractPostgresIT {
         UpdateReviewRequest updateReq = new UpdateReviewRequest((short) 4, "Sửa lại 4 sao: hơi cay quá", "Bớt ớt bột", null);
 
         mvc.perform(put("/api/v1/reviews/{reviewId}", reviewId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(updateReq)))
@@ -140,6 +153,7 @@ class ReviewControllerIT extends AbstractPostgresIT {
         CreateReviewRequest createReq = new CreateReviewRequest((short) 5, "Đánh giá để xóa thử nghiệm", null);
 
         String responseStr = mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(createReq)))
@@ -150,12 +164,14 @@ class ReviewControllerIT extends AbstractPostgresIT {
 
         // Delete review
         mvc.perform(delete("/api/v1/reviews/{reviewId}", reviewId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1))
                 .andExpect(status().isNoContent());
 
         // Re-review after hard delete succeeds with 201 Created
         CreateReviewRequest newReq = new CreateReviewRequest((short) 5, "Đánh giá mới tinh sau khi xóa!", null);
         mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(newReq)))
@@ -167,6 +183,7 @@ class ReviewControllerIT extends AbstractPostgresIT {
     void testGetRecipeReviewsPublic() throws Exception {
         CreateReviewRequest req = new CreateReviewRequest((short) 5, "Khách vào đọc thấy đánh giá này!", null);
         mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
@@ -185,6 +202,7 @@ class ReviewControllerIT extends AbstractPostgresIT {
     void testToggleHelpfulVote() throws Exception {
         CreateReviewRequest createReq = new CreateReviewRequest((short) 5, "Bài viết hữu ích để thử vote", null);
         String responseStr = mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(createReq)))
@@ -195,6 +213,7 @@ class ReviewControllerIT extends AbstractPostgresIT {
 
         // Reviewer 2 votes helpful -> count = 1, hasVoted = true
         mvc.perform(post("/api/v1/reviews/{reviewId}/helpful", reviewId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId2))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.helpfulCount").value(1))
@@ -202,6 +221,7 @@ class ReviewControllerIT extends AbstractPostgresIT {
 
         // Reviewer 2 votes again -> count = 0, hasVoted = false
         mvc.perform(post("/api/v1/reviews/{reviewId}/helpful", reviewId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId2))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.helpfulCount").value(0))
@@ -209,6 +229,7 @@ class ReviewControllerIT extends AbstractPostgresIT {
 
         // Author of review attempts to vote on own review -> 403 Forbidden
         mvc.perform(post("/api/v1/reviews/{reviewId}/helpful", reviewId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1))
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.type").value("https://wikicook.com/errors/self-helpful-vote-forbidden"));

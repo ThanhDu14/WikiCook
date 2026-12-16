@@ -66,6 +66,7 @@ class ReviewControllerTest {
     private ReviewCurrentUserId currentUserId;
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("POST /api/v1/recipes/{recipeId}/reviews JSON creates review and returns 201")
     void testCreateReviewJson() throws Exception {
         Long recipeId = 105L;
@@ -99,6 +100,7 @@ class ReviewControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("POST /api/v1/recipes/{recipeId}/reviews Multipart creates review with images and returns 201")
     void testCreateReviewMultipart() throws Exception {
         Long recipeId = 105L;
@@ -149,6 +151,7 @@ class ReviewControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("POST /api/v1/recipes/{recipeId}/reviews returns 403 when author reviews own recipe")
     void testAuthorSelfReviewReturns403() throws Exception {
         Long recipeId = 105L;
@@ -171,6 +174,7 @@ class ReviewControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("POST /api/v1/recipes/{recipeId}/reviews returns 409 when user already reviewed")
     void testDuplicateReviewReturns409() throws Exception {
         Long recipeId = 105L;
@@ -192,6 +196,7 @@ class ReviewControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("POST /api/v1/recipes/{recipeId}/reviews returns 429 when rate limit exceeded")
     void testRateLimitReturns429() throws Exception {
         Long recipeId = 105L;
@@ -213,6 +218,7 @@ class ReviewControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("POST /api/v1/reviews/{reviewId}/helpful toggles helpful vote")
     void testToggleHelpfulVote() throws Exception {
         Long reviewId = 10L;
@@ -229,6 +235,7 @@ class ReviewControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("DELETE /api/v1/reviews/{reviewId} returns 204 No Content")
     void testDeleteReview() throws Exception {
         Long reviewId = 10L;
