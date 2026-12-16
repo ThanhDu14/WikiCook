@@ -80,7 +80,7 @@ Verified merged backend & delivery PRs:
 
 Counts: **76 checked / 4 open** (`80` tasks total; changed from `74/6` by checking `T070` and `T071` with verified evidence).
 
-Open backend follow-up (`G-010-01`): Confirmed directly in `ReviewController.java` and `ReviewReportController.java` on `main @ 2497a01` that `@VerifiedEmailRequired` is not yet enforced on mutating review/vote/report endpoints (tracked alongside `010`/`SCRUM-107` RC verification).
+Backend follow-up (`G-010-01` / `G-070-01-02`, `SCRUM-130`, updated 2026-12-16): Previously confirmed missing on `main @ 2497a01`; now `@VerifiedEmailRequired` has been enforced on all 6 mutating endpoints of `ReviewController.java` (`createReviewMultipart`, `createReviewJson`, `updateReviewMultipart`, `updateReviewJson`, `deleteReview`, `toggleHelpfulVote`, while keeping `getRecipeReviews` public) and all 4 `@PostMapping` endpoints of `ReviewReportController.java` (`reportReview`, `reportCooksnap`, `reportRecipe`, `reportUser`). Automated verification passed `40/40` (`ReviewControllerTest` 15/15, `ReviewReportControllerTest` 10/10, `ReviewControllerIT` 8/8, `ReviewReportControllerIT` 7/7); **pending RC retest confirmation** for `TC-UC-070-01-11` (`docs/test/test-cases.md` §8.3 / §8.5).
 
 ---
 

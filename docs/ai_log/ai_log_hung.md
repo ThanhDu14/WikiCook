@@ -115,6 +115,9 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-096](#ai-096) | Codex desktop, Linux; model/phiên bản ứng dụng chưa được Hưng xác nhận cho phiên này | 11/12/2026; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-096; screenshot Web và kết quả lệnh là artifact kiểm thử | Codex sửa frontend/backend, chạy test/Web và ghi báo cáo; Hưng yêu cầu sửa, chưa xác nhận tự chạy lại | Tick/bỏ tick online sau server ACK giữ qua F5; full offline sync/RC và review còn riêng |
 | [AI-097](#ai-097) | Codex desktop, Linux; model/phiên bản ứng dụng chưa được Hưng xác nhận cho phiên này | 11/12/2026; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-097; nhật ký tự khai, không đính kèm lịch sử chat AI | Codex rà soát/đóng gói Git và chuẩn bị PR theo ủy quyền; không có lượt Hưng tự chạy lại mới | Trạng thái đóng gói tham chiếu Git/PR; chưa peer approve hoặc RC acceptance |
 | [AI-098](#ai-098) | Codex desktop, Linux, model và phiên bản ứng dụng chưa xác nhận | 13/12/2026, giờ truy cập chưa xác nhận | Prompt nguyên văn ở AI-098, không đính kèm lịch sử chat | Hưng giao việc, Codex sửa mã và chạy kiểm thử | Đã kiểm tra cục bộ, chờ review và RC |
+| [AI-099](#ai-099) | Codex desktop, Linux, model và phiên bản ứng dụng chưa xác nhận | 13/12/2026, giờ truy cập chưa xác nhận | Prompt nguyên văn ở AI-099 | Hưng xác nhận quyết định nhóm, Codex cập nhật tài liệu và chạy kiểm tra | Đã kiểm tra cục bộ, chưa nghiệm thu RC |
+| [AI-100](#ai-100) | Google Antigravity CLI, Linux; phiên bản ứng dụng chưa xác nhận riêng | 14/12/2026, 13:28–13:34 (UTC+7) | Prompt bàn giao PA5 ở AI-100, không đính kèm toàn bộ lịch sử chat | Hưng giao hoàn tất PR T030 và rà soát PA5; Antigravity hậu kiểm #181, đồng bộ main 4ff7481, chạy test/lint/build, commit và tạo PR | Đã kiểm tra tự động trên 4ff7481; chờ Duy review PR và nghiệm thu RC |
+| [AI-101](#ai-101) | Codex desktop, Linux; model và phiên bản ứng dụng chưa được Hưng xác nhận | 16/12/2026, giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-101, không đính kèm lịch sử chat | Hưng yêu cầu 21 công thức/trang; Codex sửa trang tìm kiếm, chạy test và cập nhật Spec Kit/AI log | Đã đẩy lên PR #189; 86 Vitest, 19 Maven, build và Web layout kiểm tra đạt |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -222,7 +225,9 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-096](#ai-096) | 040: sửa tick nguyên liệu bị mất sau F5 và kiểm thử Web lại | 11/12/2026; giờ truy cập AI chưa xác nhận | Nhánh fix/SCRUM-94-demo-ui-audit; real PATCH/SQL/Web evidence, lịch sử Fail giữ nguyên |
 | [AI-097](#ai-097) | SCRUM-94: đóng gói bản sửa giao diện/tick và chuẩn bị gửi Duy review | 11/12/2026; giờ truy cập AI chưa xác nhận | Nhánh fix/SCRUM-94-demo-ui-audit; baseline main 2497a01, source/evidence của AI-095/096 |
 | [AI-098](#ai-098) | SCRUM-94/T005 — Chuẩn hóa tiếng Việt cho Recipe Editor và Recipe Detail | 13/12/2026, giờ truy cập chưa xác nhận | main d23df10, hai bộ chuỗi, Vitest và Spec Kit 060 |
-| [AI-099](#ai-099) | PR #189 — tăng trang tìm kiếm lên 21 công thức, cân bố cục lưới và đồng bộ Spec Kit 020 | 16/12/2026; giờ truy cập AI chưa xác nhận | PR #189, nhánh `fix/SCRUM-97-nutrition-label-conflict-admin-status`, baseline `66bdaec`; Vitest 86, Maven 19, build và Docker Web/Playwright |
+| [AI-099](#ai-099) | SCRUM-94/T030 — Chốt quy tắc giữ nháp, kiểm tra RC và rà PR | 13/12/2026, giờ truy cập chưa xác nhận | main b2d4c4d, Spec Kit 060, Vitest và các PR tại thời điểm rà soát |
+| [AI-100](#ai-100) | SCRUM-94/T030 — Đồng bộ main 4ff7481, kiểm thử lại và mở PR; hậu kiểm PR #181 | 14/12/2026, 13:28–13:34 (UTC+7) | main 4ff7481, nhánh docs/SCRUM-94-t030-acceptance, Vitest/lint/build và unit test #181 |
+| [AI-101](#ai-101) | PR #189 — tăng trang tìm kiếm lên 21 công thức, cân bố cục lưới và đồng bộ Spec Kit 020 | 16/12/2026; giờ truy cập AI chưa xác nhận | PR #189, nhánh `fix/SCRUM-97-nutrition-label-conflict-admin-status`, đồng bộ `main @ 9153e21`, Vitest 86, Maven 19, build và Docker Web/Playwright |
 
 ---
 
@@ -4357,7 +4362,42 @@ Lượt build đầu báo TS2307 do đường dẫn import kiểu Difficulty sau
 
 <a id="ai-099"></a>
 
-## Mục 99 — PR #189: phân trang 21 công thức và cân bố cục lưới (16/12/2026)
+## Mục 99 — SCRUM-94/T030 — Chốt phương án lưu nháp, kiểm tra điều kiện RC và rà PR (13/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex desktop trên Linux, Git, GitHub CLI, Jira, Vitest, Bash và Python. Model và phiên bản ứng dụng chưa được Hưng xác nhận cho phiên này. |
+| 2. Thời gian truy cập (ngày và giờ) | 13/12/2026 (UTC+7), chưa xác nhận giờ truy cập AI. |
+| 3. Prompt / yêu cầu đầu vào | “Bạn hãy cập nhật Spec Kit và AI log để chốt T030 theo phương án A nhóm đã duyệt, đồng bộ cả hai bản tasks.md và kiểm tra xem còn thiếu gì để nghiệm thu RC cho SCRUM-94 nhé, và rà soát PR tiếp giúp tôi nhé, review được thì approve nhóm do tôi ủy quyền đã có quyền review nhé” |
+| 4. Mục đích sử dụng AI | Đồng bộ quyết định của nhóm với hiện thực T030, phân biệt bằng chứng trên main với nghiệm thu RC và kiểm tra các PR đang mở. |
+| 5. Nội dung do AI tạo/sửa | Codex cập nhật spec, plan và tasks của 060 cùng bản sao trong src/specs, đánh dấu T030 và giữ T042 mở. Không sửa mã ứng dụng. Codex đối chiếu lịch sử #168, #177, kiểm tra Jira, chạy Vitest và rà PR. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng xác nhận nhóm chọn phương án A và chấp nhận Dự review thay Duy cho #176, #177. Việc đối chiếu, chạy lệnh và ghi tài liệu do Codex thực hiện. Chưa có xác nhận Hưng tự kiểm thử lại hoặc duyệt RC. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn của Hưng, không đính kèm hội thoại hay ảnh chat. Tham chiếu [T030](../../specs/060-recipe-editor/tasks.md#t030-acceptance), [kiểm thử 09/12](../test/scrum-94-t030-2026-12-09.md), [#168](https://github.com/ThanhDu14/WikiCook/pull/168) và [#177](https://github.com/ThanhDu14/WikiCook/pull/177). |
+
+- Sau khi lưu thành công phiên bản mới nhất, giữ bản nháp sạch theo tài khoản. Chỉ xóa cờ chưa đồng bộ khi không còn chỉnh sửa mới hơn hay ảnh chờ tải. Giữ nguyên các ghi chú lịch sử về quyết định còn chờ ở thời điểm 09/12.
+- Trên main `b2d4c4d`, Codex chạy `npm test -- --maxWorkers=3 src/features/recipe-editor/ src/features/recipe-detail/ src/features/reviews/` trong `src/frontend`. Kết quả 25 file, 266/266 đạt, gồm Editor 156, Detail 25 và Reviews 85. Chưa chạy lại Compose trên RC hay nâng cấp từ PA4.
+- Các kiểm tra riêng ngoài bộ test trên: #143 `cf736df` còn lỗi bỏ lọc calories ở cả hai ca bổ sung trên bản sao tạm. Phần phát sự kiện import chưa thay đổi, chưa chạy crawl. #144 `8c97439` còn bốn dòng Fail thiếu mã Bug. Với #178 `31efea6`, đoạn cuối script trả mã 0 khi giả lập zip lỗi và ba ảnh bằng chứng SCRUM-114 trên bản sao sau nén không còn khớp SHA-256. Chưa chạy đóng gói toàn bộ. Không có approval mới trong lượt rà này.
+
+<a id="ai-100"></a>
+
+## Mục 100 — SCRUM-94/T030 — Hậu kiểm PR #181, đồng bộ `main @ 4ff7481`, kiểm thử lại và mở PR T030 (14/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Google Antigravity CLI trên Linux, Git, GitHub CLI, Docker (`maven:3.9-eclipse-temurin-21`), Node.js `v22.23.4`, Vitest, ESLint, Vite và Python. Phiên bản CLI/model chưa được Hưng xác nhận thủ công riêng. |
+| 2. Thời gian truy cập (ngày và giờ) | 14/12/2026, 13:28 – 13:34 (UTC+7). |
+| 3. Prompt / yêu cầu đầu vào | Bản bàn giao PA5 của Hưng yêu cầu kiểm tra GitHub, Jira, `main`, các worktree, rà soát PR #181 (đã được Hưng xác nhận đã merge lúc 13:31), và hoàn tất T030 SCRUM-94 trên worktree `.worktrees/scrum-94-ui-audit` (bảo toàn 7 file đang sửa, đồng bộ `main`, kiểm thử lại, commit, push và mở PR gán Duy review). |
+| 4. Mục đích sử dụng AI | Hậu kiểm PR #181 sau merge, đồng bộ nhánh T030 lên `main @ 4ff7481` không làm mất thay đổi sẵn có, chạy kiểm thử tự động frontend và tạo PR nghiệm thu T030. |
+| 5. Nội dung do AI tạo/sửa | Không sửa mã ứng dụng. Antigravity đối chiếu `useRecipeDraft.ts`/`recovery.ts` với phương án A, fast-forward nhánh `docs/SCRUM-94-t030-acceptance` lên `4ff7481`, bổ sung dòng ghi nhận lượt chạy kiểm thử ngày 14/12 vào hai bản `tasks.md` của Spec Kit 060, ghi mục AI-100 trong `docs/ai_log/ai_log_hung.md`, commit, push và tạo PR gán `DucDuyNguyen15-IT` review. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng trực tiếp bàn giao phạm vi, xác nhận #181 đã merge và ủy quyền thao tác Git/GitHub cho PR T030. Việc chạy lệnh kiểm thử, kiểm tra parity và tạo PR do Antigravity thực hiện; không tuyên bố Hưng tự chạy lại kiểm thử hay đã hoàn tất nghiệm thu RC. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm toàn bộ lịch sử chat. Tham chiếu `main @ 4ff7481` ([PR #181](https://github.com/ThanhDu14/WikiCook/pull/181)), nhánh `docs/SCRUM-94-t030-acceptance`, và [hồ sơ T030](../../specs/060-recipe-editor/tasks.md#t030-acceptance). |
+
+- Hậu kiểm PR #181 (`bf0ca22` → merge commit `4ff7481`): `docker compose config` nhận mặc định `WIKICOOK_AI_LLM_MODEL=gemini-3.5-flash-lite` và nhận giá trị override qua biến môi trường; `GenerationService` chỉ log `e.getMessage()` (không lộ API key, prompt hay nội dung lỗi từ provider); unit test mock/stub trên Java 21 (`wikicook-ai` và `wikicook-app` cho `aiplanner` + `nutrition`) đạt `BUILD SUCCESS` (273/273 unit tests trong `wikicook-app`), không gọi provider thật.
+- Kiểm tra trên `docs/SCRUM-94-t030-acceptance` sau fast-forward lên `4ff7481` (Node `v22.23.4`): `npm test -- --maxWorkers=3 src/features/recipe-editor/ src/features/recipe-detail/ src/features/reviews/` đạt **269/269 test trên 25 file**; `npm run lint` đạt 0 lỗi, 4 cảnh báo cũ; `npm run build` (`tsc -b && vite build`) thành công (có cảnh báo kích thước chunk). Hai bản `specs/060-recipe-editor/` và `src/specs/060-recipe-editor/` khớp nhau hoàn toàn (`diff -ru` trống). Chưa chạy lại trình duyệt thật hoặc RC Compose trong mục này.
+
+<a id="ai-101"></a>
+
+## Mục 101 — PR #189: phân trang 21 công thức và cân bố cục lưới (16/12/2026)
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
@@ -4365,11 +4405,11 @@ Lượt build đầu báo TS2307 do đường dẫn import kiểu Difficulty sau
 | 2. Thời gian truy cập (ngày và giờ) | Ngày thao tác 16/12/2026 (UTC+7); giờ truy cập AI chưa xác nhận. Timestamp build/test là thời gian công cụ chạy, không dùng làm giờ truy cập AI. |
 | 3. Prompt / yêu cầu đầu vào | “Nâng lên 21 công thức cho đẹp nhé.” |
 | 4. Mục đích sử dụng AI | Tăng số kết quả trên mỗi trang tìm kiếm từ 20 lên 21 để lấp đủ lưới ba cột và đồng bộ hợp đồng, mock, tài liệu, kiểm thử. |
-| 5. Nội dung do AI tạo/sửa | Codex đổi page size ở backend, cập nhật mock/search tests, OpenAPI và Spec Kit 020 ở cả hai bản, cùng Use-Case Specification. Giữ câu trả lời 20 của mục Clarifications 2026-10-08 như lịch sử; thêm quyết định cập nhật ngày 16/12/2026 để ghi yêu cầu hiện hành. Ở viewport hai cột, thẻ lẻ cuối cùng được mở rộng hết hàng. Vitest 11 file/86 test, Maven `RecipeSearchServiceTest` và `RecipeSearchControllerIT` tổng 19 test, production build đạt (Vite có cảnh báo chunk trên 500 kB). Docker Web của PR #189 trả 21 thẻ ở các trang đầu/giữa/cuối được lấy mẫu; trang 297 có 9 thẻ. Playwright đo 1440/820/390 px và trang cuối: không tràn ngang, thẻ cuối lẻ ở 820 px chiếm toàn chiều rộng. |
+| 5. Nội dung do AI tạo/sửa | Codex đổi page size ở backend, cập nhật mock/search tests, OpenAPI và Spec Kit 020 ở cả hai bản, cùng Use-Case Specification. Giữ câu trả lời 20 của mục Clarifications 2026-10-08 như lịch sử; thêm quyết định cập nhật ngày 16/12/2026 để ghi yêu cầu hiện hành. Ở viewport hai cột, thẻ lẻ cuối cùng được mở rộng hết hàng. Vitest 11 file/86 test, Maven `RecipeSearchServiceTest` và `RecipeSearchControllerIT` tổng 19 test, production build đạt (Vite có cảnh báo chunk trên 500 kB). Docker Web của PR #189 trả 21 thẻ ở các trang đầu/giữa/cuối được lấy mẫu; trang cuối 297 có 9 thẻ. Playwright đo 1440/820/390 px và trang cuối: không tràn ngang, thẻ cuối lẻ ở 820 px chiếm toàn chiều rộng. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu số lượng 21; Codex đọc repo/PR, sửa mã và tài liệu, chạy kiểm thử/build và đo bố cục. Hưng chưa xác nhận đã tự chạy lại hoặc nghiệm thu riêng kết quả trên nhánh sau thay đổi. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn trước của Hưng, không đính kèm ảnh hoặc lịch sử hội thoại AI. Kết quả test, build và phép đo Playwright là minh chứng thực thi của Codex, không phải bằng chứng Hưng tự kiểm thử. Bản ghi làm việc trên PR #189, nhánh `fix/SCRUM-97-nutrition-label-conflict-admin-status`, từ head `66bdaec`. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn trước của Hưng, không đính kèm ảnh hoặc lịch sử hội thoại AI. Kết quả test, build và phép đo Playwright là minh chứng thực thi của Codex, không phải bằng chứng Hưng tự kiểm thử. Thay đổi nằm trên PR #189, nhánh `fix/SCRUM-97-nutrition-label-conflict-admin-status`, sau khi đồng bộ `main`. |
 
-Thay đổi được thực hiện trong checkout PR #189 của Dự. Không tạo PR mới. Bố cục ba cột trên desktop được kiểm tra bằng số thẻ thực tế; thay đổi kỹ thuật cũng làm 21 thành page size API nên API, mock và hợp đồng cùng dùng một giá trị. Đây là yêu cầu mới của Hưng. Lịch sử quyết định gốc vẫn được giữ nguyên.
+Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log bằng cách giữ nguyên AI-099 và AI-100 đã có trên `main`; mục mới được đánh số AI-101. Quyết định 20 thẻ ngày 08/10 được giữ làm lịch sử; yêu cầu mới của Hưng thay page size hiện hành thành 21. Không tạo PR mới.
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 

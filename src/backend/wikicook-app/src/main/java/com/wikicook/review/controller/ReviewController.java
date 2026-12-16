@@ -1,5 +1,6 @@
 package com.wikicook.review.controller;
 
+import com.wikicook.common.security.VerifiedEmailRequired;
 import com.wikicook.review.dto.CreateReviewRequest;
 import com.wikicook.review.dto.HelpfulVoteResponse;
 import com.wikicook.review.dto.ReviewListResponse;
@@ -41,6 +42,7 @@ public class ReviewController {
         this.currentUserId = currentUserId;
     }
 
+    @VerifiedEmailRequired
     @Operation(summary = "Tạo đánh giá mới dạng multipart kèm ảnh Cooksnap")
     @PostMapping(value = "/recipes/{recipeId}/reviews", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
@@ -60,6 +62,7 @@ public class ReviewController {
         return reviewService.createReview(recipeId, userId, clientIp, request, cooksnapFiles);
     }
 
+    @VerifiedEmailRequired
     @Operation(summary = "Tạo đánh giá mới dạng JSON (không có ảnh)")
     @PostMapping(value = "/recipes/{recipeId}/reviews", consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
@@ -87,6 +90,7 @@ public class ReviewController {
         return reviewService.getRecipeReviews(recipeId, userId, page, size, sort, rating, hasCooksnapOnly);
     }
 
+    @VerifiedEmailRequired
     @Operation(summary = "Chỉnh sửa đánh giá của chính mình dạng multipart")
     @PutMapping(value = "/reviews/{reviewId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ReviewResponse updateReviewMultipart(
@@ -103,6 +107,7 @@ public class ReviewController {
         return reviewService.updateReview(reviewId, userId, request, newFiles);
     }
 
+    @VerifiedEmailRequired
     @Operation(summary = "Chỉnh sửa đánh giá của chính mình dạng JSON")
     @PutMapping(value = "/reviews/{reviewId}", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ReviewResponse updateReviewJson(
@@ -113,6 +118,7 @@ public class ReviewController {
         return reviewService.updateReview(reviewId, userId, request, null);
     }
 
+    @VerifiedEmailRequired
     @Operation(summary = "Xóa đánh giá của chính mình")
     @DeleteMapping("/reviews/{reviewId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -121,6 +127,7 @@ public class ReviewController {
         reviewService.deleteReview(reviewId, userId, false);
     }
 
+    @VerifiedEmailRequired
     @Operation(summary = "Bình chọn hoặc hủy bình chọn hữu ích")
     @PostMapping("/reviews/{reviewId}/helpful")
     public HelpfulVoteResponse toggleHelpfulVote(@PathVariable Long reviewId) {

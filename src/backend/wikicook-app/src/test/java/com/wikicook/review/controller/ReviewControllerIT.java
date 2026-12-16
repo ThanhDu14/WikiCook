@@ -14,12 +14,17 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -53,12 +58,20 @@ class ReviewControllerIT extends AbstractPostgresIT {
         recipeId = rf.publishedRecipe("Bún bò Huế cay nồng", "Bún tươi");
     }
 
+    private static RequestPostProcessor verifiedMember() {
+        return user("verified-member").authorities(
+                new SimpleGrantedAuthority("ROLE_MEMBER"),
+                new SimpleGrantedAuthority("EMAIL_VERIFIED")
+        );
+    }
+
     @Test
     @DisplayName("T025: Submit valid JSON review returns 201 Created and updates stats")
     void testCreateReviewJsonSuccess() throws Exception {
         CreateReviewRequest req = new CreateReviewRequest((short) 5, "Món bún bò ngon chuẩn vị Huế!", "Thêm chút ruốc");
 
         mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
@@ -77,6 +90,7 @@ class ReviewControllerIT extends AbstractPostgresIT {
         CreateReviewRequest req = new CreateReviewRequest((short) 5, "Tự nấu tự khen cực phẩm!", null);
 
         mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, authorId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
@@ -90,12 +104,14 @@ class ReviewControllerIT extends AbstractPostgresIT {
         CreateReviewRequest req = new CreateReviewRequest((short) 5, "Đánh giá lần đầu tiên", null);
 
         mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
                 .andExpect(status().isCreated());
 
         mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
@@ -109,6 +125,7 @@ class ReviewControllerIT extends AbstractPostgresIT {
         CreateReviewRequest createReq = new CreateReviewRequest((short) 5, "Đánh giá ban đầu 5 sao", null);
 
         String responseStr = mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(createReq)))
@@ -120,6 +137,7 @@ class ReviewControllerIT extends AbstractPostgresIT {
         UpdateReviewRequest updateReq = new UpdateReviewRequest((short) 4, "Sửa lại 4 sao: hơi cay quá", "Bớt ớt bột", null);
 
         mvc.perform(put("/api/v1/reviews/{reviewId}", reviewId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(updateReq)))
@@ -135,6 +153,7 @@ class ReviewControllerIT extends AbstractPostgresIT {
         CreateReviewRequest createReq = new CreateReviewRequest((short) 5, "Đánh giá để xóa thử nghiệm", null);
 
         String responseStr = mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(createReq)))
@@ -145,12 +164,14 @@ class ReviewControllerIT extends AbstractPostgresIT {
 
         // Delete review
         mvc.perform(delete("/api/v1/reviews/{reviewId}", reviewId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1))
                 .andExpect(status().isNoContent());
 
         // Re-review after hard delete succeeds with 201 Created
         CreateReviewRequest newReq = new CreateReviewRequest((short) 5, "Đánh giá mới tinh sau khi xóa!", null);
         mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(newReq)))
@@ -162,6 +183,7 @@ class ReviewControllerIT extends AbstractPostgresIT {
     void testGetRecipeReviewsPublic() throws Exception {
         CreateReviewRequest req = new CreateReviewRequest((short) 5, "Khách vào đọc thấy đánh giá này!", null);
         mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
@@ -180,6 +202,7 @@ class ReviewControllerIT extends AbstractPostgresIT {
     void testToggleHelpfulVote() throws Exception {
         CreateReviewRequest createReq = new CreateReviewRequest((short) 5, "Bài viết hữu ích để thử vote", null);
         String responseStr = mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(createReq)))
@@ -190,6 +213,7 @@ class ReviewControllerIT extends AbstractPostgresIT {
 
         // Reviewer 2 votes helpful -> count = 1, hasVoted = true
         mvc.perform(post("/api/v1/reviews/{reviewId}/helpful", reviewId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId2))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.helpfulCount").value(1))
@@ -197,6 +221,7 @@ class ReviewControllerIT extends AbstractPostgresIT {
 
         // Reviewer 2 votes again -> count = 0, hasVoted = false
         mvc.perform(post("/api/v1/reviews/{reviewId}/helpful", reviewId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId2))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.helpfulCount").value(0))
@@ -204,9 +229,79 @@ class ReviewControllerIT extends AbstractPostgresIT {
 
         // Author of review attempts to vote on own review -> 403 Forbidden
         mvc.perform(post("/api/v1/reviews/{reviewId}/helpful", reviewId)
+                        .with(verifiedMember())
                         .header(HeaderCurrentUser.HEADER, reviewerId1))
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.type").value("https://wikicook.com/errors/self-helpful-vote-forbidden"));
+    }
+
+    @Test
+    @DisplayName("SCRUM-130: Unverified account gets 403 EMAIL_NOT_VERIFIED on review mutations while GET stays open")
+    void testUnverifiedEmailBlockedOnReviewMutationsAndAllowedOnGet() throws Exception {
+        RequestPostProcessor unverifiedMember = user("unverified-member")
+                .authorities(new SimpleGrantedAuthority("ROLE_MEMBER"));
+
+        CreateReviewRequest createReq = new CreateReviewRequest((short) 5, "Đánh giá từ tài khoản chưa xác minh email", null);
+        UpdateReviewRequest updateReq = new UpdateReviewRequest((short) 4, "Chỉnh sửa từ tài khoản chưa xác minh email", null, null);
+        MockMultipartFile imageFile = new MockMultipartFile("cooksnapFiles", "test.jpg", "image/jpeg", new byte[]{1, 2, 3});
+
+        mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(unverifiedMember)
+                        .header(HeaderCurrentUser.HEADER, reviewerId1)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(createReq)))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+
+        mvc.perform(multipart("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .file(imageFile)
+                        .with(unverifiedMember)
+                        .header(HeaderCurrentUser.HEADER, reviewerId1)
+                        .param("rating", "5")
+                        .param("comment", "Đánh giá multipart từ tài khoản chưa xác minh email"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+
+        mvc.perform(put("/api/v1/reviews/{reviewId}", 1L)
+                        .with(unverifiedMember)
+                        .header(HeaderCurrentUser.HEADER, reviewerId1)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(updateReq)))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+
+        mvc.perform(multipart(HttpMethod.PUT, "/api/v1/reviews/{reviewId}", 1L)
+                        .file(imageFile)
+                        .with(unverifiedMember)
+                        .header(HeaderCurrentUser.HEADER, reviewerId1)
+                        .param("rating", "4")
+                        .param("comment", "Chỉnh sửa multipart từ tài khoản chưa xác minh email"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+
+        mvc.perform(delete("/api/v1/reviews/{reviewId}", 1L)
+                        .with(unverifiedMember)
+                        .header(HeaderCurrentUser.HEADER, reviewerId1))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+
+        mvc.perform(post("/api/v1/reviews/{reviewId}/helpful", 1L)
+                        .with(unverifiedMember)
+                        .header(HeaderCurrentUser.HEADER, reviewerId1))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+
+        Long reviewCount = jdbc.queryForObject("SELECT count(*) FROM reviews WHERE recipe_id = ?", Long.class, recipeId);
+        assertThat(reviewCount).isZero();
+
+        // Guest and unverified member can still read public reviews
+        mvc.perform(get("/api/v1/recipes/{recipeId}/reviews", recipeId))
+                .andExpect(status().isOk());
+
+        mvc.perform(get("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .with(unverifiedMember)
+                        .header(HeaderCurrentUser.HEADER, reviewerId1))
+                .andExpect(status().isOk());
     }
 }
 
