@@ -111,7 +111,6 @@ export function RegisterPage() {
             if (errors.displayName) setErrors((prev) => ({ ...prev, displayName: '' }));
           }}
           error={errors.displayName}
-          helper={strings.fields.displayNameHelper}
           counter={`${codePoints(displayName.trim())}/${NAME_MAX}`}
         />
         <div style={{ display: 'grid', gap: 'var(--space-2)' }}>

@@ -80,4 +80,22 @@ describe('Pagination (T039, US4)', () => {
     const page1Btn = screen.getByRole('button', { name: '1' });
     expect(page1Btn).toHaveStyle({ minHeight: '44px', minWidth: '44px' });
   });
+
+  it('shows the first and last page and two pages around the current one, never every page', () => {
+    render(<Pagination currentPage={7} totalPages={292} onPageChange={vi.fn()} />);
+
+    const numbers = screen
+      .getAllByRole('button')
+      .map((b) => b.textContent)
+      .filter((t) => /^\d+$/.test(t ?? ''));
+    expect(numbers).toEqual(['1', '5', '6', '7', '8', '9', '292']);
+    expect(screen.getAllByText('…')).toHaveLength(2);
+  });
+
+  it('lists every page when there are only a few', () => {
+    render(<Pagination currentPage={1} totalPages={5} onPageChange={vi.fn()} />);
+
+    expect(screen.getByRole('button', { name: '5' })).toBeInTheDocument();
+    expect(screen.queryByText('…')).not.toBeInTheDocument();
+  });
 });

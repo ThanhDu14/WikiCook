@@ -48,7 +48,8 @@ export function SearchResultsPage() {
       ...appliedFilters,
       // A cleared band is omitted by the panel. Override the previous URL value.
       calories: appliedFilters.calories,
-      q: searchState.q,
+      // Picking a filter starts over on the whole catalogue: the typed words are dropped.
+      q: undefined,
       showHidden: searchState.showHidden,
     });
     setSearchParams(toSearchParams(next));

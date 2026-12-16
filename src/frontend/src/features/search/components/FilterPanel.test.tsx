@@ -128,4 +128,20 @@ describe('FilterPanel (T031, US2)', () => {
     const chip = screen.getByRole('button', { name: 'Dưới 30 phút' });
     expect(chip).toHaveStyle({ minHeight: '44px' });
   });
+
+  it('shows six choices of a long group and the rest behind "Xem thêm"', async () => {
+    const categories = Array.from({ length: 10 }, (_, i) => ({ slug: `c${i}`, name: `Loại ${i}` }));
+    render(
+      <FilterPanel options={{ ...mockSearchOptions, categories }} selected={{ category: ['c8'] }} onChange={vi.fn()} />,
+    );
+
+    expect(screen.getByRole('button', { name: 'Loại 5' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Loại 6' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Loại 8' })).toBeInTheDocument(); // a chosen one stays visible
+
+    await userEvent.click(screen.getByRole('button', { name: 'Xem thêm 3' }));
+
+    expect(screen.getByRole('button', { name: 'Loại 9' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Thu gọn' })).toBeInTheDocument();
+  });
 });

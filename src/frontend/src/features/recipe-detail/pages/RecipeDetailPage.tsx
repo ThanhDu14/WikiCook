@@ -3,14 +3,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { NotFoundPage } from '@/app/NotFoundPage';
 import { RecipeSaveControl } from '@/features/collections/components/RecipeSaveControl';
-import { AiDietLabels, AllergenArea, NutritionBlock } from '@/features/nutrition';
+import { AiDietLabels, AllergenCheck, NutritionBlock } from '@/features/nutrition';
 import { AddToPlanButton } from '@/features/meal-planner/components/AddToPlanButton';
 import { ReviewSection } from '@/features/reviews/ReviewSection';
 import { RecipeIngredientsPanel } from '@/features/shopping-list/components/RecipeIngredientsPanel';
 import { ApiError } from '@/shared/api/client';
 import { recipeDetailApi } from '../api';
 import { BlockSlot } from '../components/BlockSlot';
-import { SourceCredit } from '../components/SourceCredit';
 import { StepList } from '../components/StepList';
 import { VideoPlayer } from '../components/VideoPlayer';
 import { videoEmbedUrl } from '../lib/video';
@@ -45,6 +44,8 @@ export function RecipeDetailPage() {
   const [attempt, setAttempt] = useState(0);
   const state: State = loaded?.recipeId === recipeId ? loaded.state : { kind: 'loading' };
   const heading = useRef<HTMLHeadingElement>(null);
+  // where the allergen check was asked for: after saving (hero) or after adding to the shopping list (ingredients)
+  const [allergenCheck, setAllergenCheck] = useState<'save' | 'list' | null>(null);
   const focusAfterRetry = useRef(false);
 
   useEffect(() => {
@@ -127,6 +128,7 @@ export function RecipeDetailPage() {
   const ingredients = recipe.ingredientGroups.flatMap((group) =>
     group.items.map((item) => ({ ...item, group: group.name })),
   );
+  const ingredientNames = ingredients.map((item) => item.name);
   const embed = recipe.video ? videoEmbedUrl(recipe.video.url.trim()) : null;
 
   return (
@@ -165,16 +167,12 @@ export function RecipeDetailPage() {
                 .join(' · ')}
             </p>
           )}
-          {recipe.source ? (
-            <SourceCredit source={recipe.source} />
-          ) : (
-            <span className="wk-byline">{recipe.author.displayName}</span>
-          )}
+          {!recipe.source && <span className="wk-byline">{recipe.author.displayName}</span>}
           {recipe.description && <p className="wk-muted wx-detail__desc">{recipe.description}</p>}
-          <div className="sx-row" style={{ flexWrap: 'wrap' }}>
+          <div className="sx-row wx-detail__actions">
             {/* 050 cooking mode: it opens only published recipes, so a draft gets no dead link */}
             {recipe.status === 'PUBLISHED' && (
-              <Link className="wk-btn wk-btn--primary wk-btn--lg" to={`/cooking/${recipe.id}`}>
+              <Link className="wk-btn wk-btn--primary" to={`/cooking/${recipe.id}`}>
                 {detailText.startCooking}
               </Link>
             )}
@@ -192,87 +190,94 @@ export function RecipeDetailPage() {
                 />
               )}
             </BlockSlot>
+            {/* 040 shopping list: the button opens the pre-import sheet with the ingredients */}
+            <BlockSlot owner="040">
+              {recipe.status === 'PUBLISHED' && (
+                <RecipeIngredientsPanel
+                  variant="button"
+                  onAdded={() => setAllergenCheck('list')}
+                  recipe={{
+                    recipeId: recipe.id,
+                    title,
+                    baseServings: recipe.servings ?? 1,
+                    ingredients: ingredients.map((item) => ({
+                      ingredientId: item.ingredientId,
+                      name: item.name,
+                      quantity: item.quantity,
+                      unit: item.unit.name,
+                      group: item.group,
+                      note: item.note,
+                      optional: item.optional,
+                    })),
+                  }}
+                />
+              )}
+            </BlockSlot>
             {/* 080 save and collections, with the guest sign-in detour; only a published recipe can be saved */}
             <BlockSlot owner="080">
-              {recipe.status === 'PUBLISHED' && <RecipeSaveControl recipeId={recipe.id} />}
+              {recipe.status === 'PUBLISHED' && (
+                <RecipeSaveControl recipeId={recipe.id} onSaved={() => setAllergenCheck('save')} />
+              )}
             </BlockSlot>
           </div>
+          {allergenCheck === 'list' && (
+            <p className="wk-small" role="status">
+              {detailText.addedToList}{' '}
+              <Link className="wk-link" to="/shopping-list">
+                {detailText.viewList}
+              </Link>
+            </p>
+          )}
+          {allergenCheck && <AllergenCheck recipeId={recipe.id} ingredients={ingredientNames} />}
         </div>
       </div>
 
-      <div className="wx-split wx-split--left wx-detail__split">
-        <div className="wx-aside sx-stack">
-          {/* 090 allergens from the checked ingredient catalogue, never the AI (FR-017); first, as in W-NU02 */}
-          <BlockSlot owner="090">
-            {recipe.status === 'PUBLISHED' && <AllergenArea recipeId={recipe.id} />}
-          </BlockSlot>
-          {/* 040 shopping list: servings selector + "Thêm vào danh sách đi chợ" */}
-          <BlockSlot owner="040">
-            <RecipeIngredientsPanel
-              recipe={{
-                recipeId: recipe.id,
-                title,
-                baseServings: recipe.servings ?? 1,
-                ingredients: ingredients.map((item) => ({
-                  ingredientId: item.ingredientId,
-                  name: item.name,
-                  quantity: item.quantity,
-                  unit: item.unit.name,
-                  group: item.group,
-                  note: item.note,
-                  optional: item.optional,
-                })),
-              }}
-            />
-          </BlockSlot>
-          {recipe.equipment.length > 0 && (
-            <section className="wx-panel" aria-labelledby="equipment-heading">
-              <h2 id="equipment-heading" className="wk-h3">
-                {detailText.equipment}
-              </h2>
-              <ul style={{ margin: 0, paddingLeft: 20 }}>
-                {recipe.equipment.map((item) => (
-                  <li key={item.id}>{item.name}</li>
-                ))}
-              </ul>
-            </section>
-          )}
-          {/* 090 AI estimate per serving and AI diet labels; only a published recipe has an estimate (FR-001) */}
-          <BlockSlot owner="090">
-            {recipe.status === 'PUBLISHED' && (
-              <div className="sx-stack">
-                <NutritionBlock recipeId={recipe.id} />
-                <AiDietLabels recipeId={recipe.id} />
-              </div>
-            )}
-          </BlockSlot>
-        </div>
-
-        <div className="sx-stack" style={{ gap: 32, minWidth: 0 }}>
-          <section className="sx-stack" style={{ gap: 16 }} aria-labelledby="steps-heading">
-            <h2 id="steps-heading" className="wk-h2">
-              {detailText.steps}
+      <div className="sx-stack wx-detail__main">
+        {recipe.equipment.length > 0 && (
+          <section className="wx-panel" aria-labelledby="equipment-heading">
+            <h2 id="equipment-heading" className="wk-h3">
+              {detailText.equipment}
             </h2>
-            {recipe.steps.length > 0 ? (
-              <StepList steps={recipe.steps} />
-            ) : (
-              <p className="wk-muted">{detailText.noSteps}</p>
-            )}
+            <ul style={{ margin: 0, paddingLeft: 20 }}>
+              {recipe.equipment.map((item) => (
+                <li key={item.id}>{item.name}</li>
+              ))}
+            </ul>
           </section>
-
-          {embed && (
-            <section className="sx-stack" style={{ gap: 12 }} aria-labelledby="video-heading">
-              <h2 id="video-heading" className="wk-h2">
-                {detailText.video}
-              </h2>
-              <div className="wx-detail__video">
-                <VideoPlayer src={embed} title={detailText.videoTitle(title)} />
-              </div>
-            </section>
+        )}
+        {/* 090 AI estimate per serving and AI diet labels; only a published recipe has an estimate (FR-001) */}
+        <BlockSlot owner="090">
+          {recipe.status === 'PUBLISHED' && (
+            <div className="sx-stack">
+              <NutritionBlock recipeId={recipe.id} />
+              <AiDietLabels recipeId={recipe.id} />
+            </div>
           )}
+        </BlockSlot>
+      </div>
 
-          {recipe.source && <SourceCredit source={recipe.source} />}
-        </div>
+      <div className="sx-stack wx-detail__main" style={{ gap: 32 }}>
+        <section className="sx-stack" style={{ gap: 16 }} aria-labelledby="steps-heading">
+          <h2 id="steps-heading" className="wk-h2">
+            {detailText.steps}
+          </h2>
+          {recipe.steps.length > 0 ? (
+            <StepList steps={recipe.steps} />
+          ) : (
+            <p className="wk-muted">{detailText.noSteps}</p>
+          )}
+        </section>
+
+        {embed && (
+          <section className="sx-stack" style={{ gap: 12 }} aria-labelledby="video-heading">
+            <h2 id="video-heading" className="wk-h2">
+              {detailText.video}
+            </h2>
+            <div className="wx-detail__video">
+              <VideoPlayer src={embed} title={detailText.videoTitle(title)} />
+            </div>
+          </section>
+        )}
       </div>
 
       {/* 070 reviews and Cooksnaps */}

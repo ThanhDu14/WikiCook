@@ -65,7 +65,7 @@ describe('app shell', () => {
     await activeTitle();
 
     const footer = screen.getByRole('contentinfo');
-    expect(within(footer).getByText('Công thức nấu ăn do cộng đồng biên soạn')).toBeInTheDocument();
+    expect(within(footer).queryByText(/cộng đồng biên soạn|Backend/)).not.toBeInTheDocument();
     const links = within(footer).getByRole('navigation', { name: 'Liên kết chân trang' });
     for (const label of ['Giới thiệu', 'Quy tắc cộng đồng', 'Điều khoản', 'Quyền riêng tư']) {
       expect(within(links).getByText(label)).toBeInTheDocument();

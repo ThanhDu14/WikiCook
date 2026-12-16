@@ -33,9 +33,6 @@ export function AllergenPicker({ options, selected, onToggle }: Props) {
           );
         })}
       </div>
-      <p className="wk-helper">
-        <span>{strings.dietary.allergenNote}</span>
-      </p>
     </fieldset>
   );
 }

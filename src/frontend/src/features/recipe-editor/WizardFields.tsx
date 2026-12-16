@@ -1,5 +1,6 @@
 import { editorText } from './strings.vi';
 import { VideoPlayer } from '@/features/recipe-detail/components/VideoPlayer';
+import { Icon } from '@/shared/ui/Icon';
 import { Children, cloneElement, isValidElement, useEffect, useId, useState, type ChangeEvent, type ReactNode } from 'react';
 import { recipeEditorApi } from './api';
 import { difficultyNames, issueMessage, videoPreview } from './model';
@@ -56,13 +57,17 @@ export function Picks({ label, options, selected = [], change, limit, issue }: {
     <fieldset className="re-picks">
       <legend>{label}</legend>
       <div className="re-pick-list">
-        {options.map(({ id, name }) => (
-          <label className="wk-check" key={id}>
-            <input type="checkbox" checked={selected.includes(id)} disabled={limit != null && selected.length >= limit && !selected.includes(id)}
-              onChange={event => change(event.target.checked ? [...selected, id] : selected.filter(value => value !== id))} />
-            {name}
-          </label>
-        ))}
+        {options.map(({ id, name }) => {
+          const on = selected.includes(id);
+          return (
+            <label className={`wk-chip re-chip${on ? ' wk-chip--active' : ''}`} key={id}>
+              <input type="checkbox" className="re-hidden-input" checked={on} disabled={limit != null && selected.length >= limit && !on}
+                onChange={event => change(event.target.checked ? [...selected, id] : selected.filter(value => value !== id))} />
+              {on && <span aria-hidden="true">✓</span>}
+              {name}
+            </label>
+          );
+        })}
       </div>
       {issue && <small className="wk-error" role="alert">{issueMessage(issue)}</small>}
     </fieldset>
@@ -78,37 +83,69 @@ function NumberField({ label, value, set, min, max, issue }: { label: string; va
 
 const difficulties = Object.entries(difficultyNames).map(([id, name]) => ({ id, name }));
 
+function DifficultyPick({ value, change, issue }: { value?: Difficulty | null; change: (value: Difficulty) => void; issue?: Issue }) {
+  return <div className={`wk-field re-field${issue ? ' is-error' : ''}`} role="group" aria-label={editorText.difficulty}>
+    <span className="wk-label">{editorText.difficulty}</span>
+    <div className="wk-segmented re-segmented">
+      {difficulties.map(({ id, name }) => (
+        <button key={id} type="button" aria-pressed={value === id} onClick={() => change(id as Difficulty)}>{name}</button>
+      ))}
+    </div>
+    {issue && <small className="wk-error" role="alert">{issueMessage(issue)}</small>}
+  </div>;
+}
+
+function CoverDrop({ cover, onCover, saving, issue }: { cover?: string | null; onCover: (file: File) => void; saving: boolean; issue?: Issue }) {
+  const id = useId();
+  const [over, setOver] = useState(false);
+  return <div className="wk-field re-field">
+    <span className="wk-label">{editorText.cover}</span>
+    <label htmlFor={id} className={`re-drop${over ? ' is-over' : ''}${issue ? ' is-error' : ''}${cover ? ' has-cover' : ''}`}
+      onDragOver={event => { event.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
+      onDrop={event => { event.preventDefault(); setOver(false); const file = event.dataTransfer.files?.[0]; if (file && !saving) onCover(file); }}>
+      {cover ? <>
+        <img src={cover} alt={editorText.coverAlt} />
+        <span className="re-drop__change"><Icon name="camera" size={16} />{editorText.coverChange}</span>
+      </> : <>
+        <span className="re-drop__icon"><Icon name="camera" /></span>
+        <span className="re-drop__text">{editorText.coverAdd}</span>
+        <small className="re-drop__hint">{editorText.coverDrop} · {editorText.coverHint}</small>
+      </>}
+      <input id={id} className="re-hidden-input" type="file" accept="image/jpeg,image/png,image/webp" disabled={saving} aria-invalid={Boolean(issue)}
+        onChange={event => { const file = event.currentTarget.files?.[0]; if (file) onCover(file); }} />
+    </label>
+    {issue && <small className="wk-error" role="alert">{issueMessage(issue)}</small>}
+  </div>;
+}
+
 export function GeneralFields({ value, options, change, cover, onCover, errorAt, saving }: {
   value: General; options: EditorOptions; change: (value: General) => void; cover?: string | null;
   onCover: (file: File) => void; errorAt: ErrorAt; saving: boolean;
 }) {
   return (
     <div className="re-stack">
-      <CountedText label={editorText.title} value={value.title} limit={100} placeholder={editorText.titlePlaceholder}
-        change={title => change({ ...value, title })} issue={errorAt('general.title')} />
-      <CountedText label={editorText.description} value={value.description} limit={500} rows={3} issue={errorAt('general.description')}
-        change={description => change({ ...value, description })} />
-      <div className="re-cover">
-        {cover && <img src={cover} alt={editorText.coverAlt} />}
-        <Field label={editorText.cover} issue={errorAt('cover')}>
-          <input className="wk-input" type="file" accept="image/jpeg,image/png,image/webp" disabled={saving}
-            onChange={event => { const file = event.currentTarget.files?.[0]; if (file) onCover(file); }} />
-          <small>{editorText.coverHint}</small>
-        </Field>
+      <div className="re-general-top">
+        <CoverDrop cover={cover} onCover={onCover} saving={saving} issue={errorAt('cover')} />
+        <div className="re-stack">
+          <CountedText label={editorText.title} value={value.title} limit={100} placeholder={editorText.titlePlaceholder}
+            change={title => change({ ...value, title })} issue={errorAt('general.title')} />
+          <CountedText label={editorText.description} value={value.description} limit={500} rows={5} issue={errorAt('general.description')}
+            change={description => change({ ...value, description })} />
+        </div>
       </div>
-      <div className="re-grid">
+      <div className="re-grid re-grid--3">
         <Pick label={editorText.cuisine} options={options.cuisines} value={value.cuisineId} issue={errorAt('general.cuisineId')}
           change={id => change({ ...value, cuisineId: id ? Number(id) : null })} />
         <Pick label={editorText.category} options={options.categories} value={value.categoryId} issue={errorAt('general.categoryId')}
           change={id => change({ ...value, categoryId: id ? Number(id) : null })} />
-        <Pick label={editorText.difficulty} options={difficulties} value={value.difficulty} issue={errorAt('general.difficulty')}
-          change={id => change({ ...value, difficulty: id ? id as Difficulty : null })} />
-        <NumberField label={editorText.servings} min={1} max={50} value={value.servings} issue={errorAt('general.servings')}
-          set={servings => change({ ...value, servings })} />
+        <DifficultyPick value={value.difficulty} issue={errorAt('general.difficulty')}
+          change={difficulty => change({ ...value, difficulty })} />
         <NumberField label={editorText.prepMinutes} min={0} max={1440} value={value.prepTimeMinutes} issue={errorAt('general.prepTimeMinutes')}
           set={prepTimeMinutes => change({ ...value, prepTimeMinutes })} />
         <NumberField label={editorText.cookMinutes} min={0} max={1440} value={value.cookTimeMinutes} issue={errorAt('general.cookTimeMinutes')}
           set={cookTimeMinutes => change({ ...value, cookTimeMinutes })} />
+        <NumberField label={editorText.servings} min={1} max={50} value={value.servings} issue={errorAt('general.servings')}
+          set={servings => change({ ...value, servings })} />
       </div>
       <Picks label={editorText.methods} options={options.methods} selected={value.methodIds} issue={errorAt('general.methodIds')}
         change={methodIds => change({ ...value, methodIds })} />
@@ -172,9 +209,9 @@ function IngredientName({ row, change, issue, offline }: { row: Ingredient; chan
 
 function RowActions({ index, total, shift, remove }: { index: number; total: number; shift: (delta: number) => void; remove?: () => void }) {
   return <div className="re-row-actions">
-    <button type="button" className="wk-btn wk-btn--secondary wk-btn--sm" disabled={index === 0} onClick={() => shift(-1)}>{editorText.up}</button>
-    <button type="button" className="wk-btn wk-btn--secondary wk-btn--sm" disabled={index === total - 1} onClick={() => shift(1)}>{editorText.down}</button>
-    {remove && <button type="button" className="wk-btn wk-btn--secondary wk-btn--sm" onClick={remove}>{editorText.remove}</button>}
+    <button type="button" className="re-icon-btn" aria-label={editorText.up} title={editorText.up} disabled={index === 0} onClick={() => shift(-1)}>↑</button>
+    <button type="button" className="re-icon-btn" aria-label={editorText.down} title={editorText.down} disabled={index === total - 1} onClick={() => shift(1)}>↓</button>
+    {remove && <button type="button" className="re-icon-btn re-icon-btn--danger" aria-label={editorText.remove} title={editorText.remove} onClick={remove}>✕</button>}
   </div>;
 }
 
@@ -200,9 +237,11 @@ export function IngredientFields({ rows, options, change, errorAt, warnings, off
       const replace = (draftRow: Ingredient) => change(rows.map((entry, position) => position === index ? draftRow : entry));
       const issue = (name: string) => errorAt(`ingredients[${index}].${name}`);
       const warning = warnings.find(entry => entry.field === `ingredients[${index}]` || entry.field.startsWith(`ingredients[${index}].`));
-      return <fieldset key={row.clientKey} className="re-item">
-        <legend>{editorText.ingredients} {index + 1}</legend>
-        <div className="re-grid">
+      return <fieldset key={row.clientKey} className="re-item re-card">
+        <legend className="re-card__num">{index + 1}</legend>
+        <RowActions index={index} total={rows.length} shift={delta => change(moveRow(rows, index, delta))}
+          remove={() => change(rows.filter((_, position) => position !== index))} />
+        <div className="re-grid re-ingredient-grid">
           <IngredientName row={row} change={replace} issue={issue('ingredientId') ?? issue('proposedName')} offline={offline} />
           <Field label={editorText.group} issue={issue('groupName')}>
             <input className="wk-input" value={row.groupName ?? ''} maxLength={60} placeholder={editorText.groupExample}
@@ -218,12 +257,10 @@ export function IngredientFields({ rows, options, change, errorAt, warnings, off
             onChange={event => replace({ ...row, optional: event.target.checked })} /> {editorText.optional}</label>
         </div>
         {warning && <p className="wk-banner wk-banner--warning">{issueMessage(warning)}</p>}
-        <RowActions index={index} total={rows.length} shift={delta => change(moveRow(rows, index, delta))}
-          remove={() => change(rows.filter((_, position) => position !== index))} />
       </fieldset>;
     })}
     {errorAt('ingredients') && <small className="wk-error" role="alert">{editorText.requireIngredient}</small>}
-    <button type="button" className="wk-btn wk-btn--secondary" disabled={rows.length >= 50}
+    <button type="button" className="re-add" disabled={rows.length >= 50}
       onClick={() => change([...rows, { clientKey: crypto.randomUUID(), quantityText: '', optional: false }])}>{editorText.addIngredient}</button>
   </div>;
 }
@@ -236,8 +273,8 @@ function StepTimer({ value, change, issue }: { value?: number | null; change: (v
     const part = Math.max(0, Math.min(factor === 60 ? 1440 : 59, Math.trunc(Number(raw))));
     change(raw === '' && other === 0 ? null : Math.min(86400, part * factor + other));
   };
-  return <fieldset className="re-item" aria-describedby={id}>
-    <legend>{editorText.timer}</legend>
+  return <fieldset className="re-item re-timer" aria-describedby={id}>
+    <legend>⏱ {editorText.timer}</legend>
     <div className="re-grid">
       <Field label={editorText.timerMinutes}>
         <input className="wk-input" type="number" min={0} max={1440} step={1} value={minutes} aria-invalid={Boolean(issue)}
@@ -258,18 +295,18 @@ export function StepFields({ rows, change, errorAt }: { rows: Step[]; change: (r
   return <div className="re-stack">
     {rows.map((step, index) => {
       const update = (value: Step) => change(rows.map((entry, position) => position === index ? value : entry));
-      return <fieldset key={step.clientKey} className="re-item">
-        <legend>{editorText.step} {index + 1}</legend>
+      return <fieldset key={step.clientKey} className="re-item re-card">
+        <legend className="re-card__num">{index + 1}</legend>
+        <RowActions index={index} total={rows.length} shift={delta => change(moveRow(rows, index, delta))}
+          remove={() => change(rows.filter((_, position) => position !== index))} />
         <CountedText label={editorText.instructions} value={step.content} limit={1000} rows={4}
           issue={errorAt(`steps[${index}].content`)} change={content => update({ ...step, content })} />
         <StepTimer value={step.timerSeconds} change={timerSeconds => update({ ...step, timerSeconds })}
           issue={errorAt(`steps[${index}].timerSeconds`)} />
-        <RowActions index={index} total={rows.length} shift={delta => change(moveRow(rows, index, delta))}
-          remove={() => change(rows.filter((_, position) => position !== index))} />
       </fieldset>;
     })}
     {errorAt('steps') && <small className="wk-error" role="alert">{editorText.requireStep}</small>}
-    <button type="button" className="wk-btn wk-btn--secondary" disabled={rows.length >= 30}
+    <button type="button" className="re-add" disabled={rows.length >= 30}
       onClick={() => change([...rows, { clientKey: crypto.randomUUID() }])}>{editorText.addStep}</button>
   </div>;
 }
