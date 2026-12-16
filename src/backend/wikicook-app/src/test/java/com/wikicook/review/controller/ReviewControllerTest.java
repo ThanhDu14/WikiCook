@@ -1,6 +1,7 @@
 package com.wikicook.review.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.wikicook.auth.controller.SecurityExceptionAdvice;
 import com.wikicook.review.dto.CreateReviewRequest;
 import com.wikicook.review.dto.HelpfulVoteResponse;
 import com.wikicook.review.dto.RatingSummaryDto;
@@ -19,9 +20,12 @@ import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -44,9 +48,18 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(controllers = ReviewController.class)
-@Import(ReviewExceptionHandler.class)
+@Import({
+        ReviewExceptionHandler.class,
+        SecurityExceptionAdvice.class,
+        ReviewControllerTest.MethodSecurityTestConfig.class
+})
 @AutoConfigureMockMvc(addFilters = false)
 class ReviewControllerTest {
+
+    @TestConfiguration(proxyBeanMethods = false)
+    @EnableMethodSecurity
+    static class MethodSecurityTestConfig {
+    }
 
     @Autowired
     private MockMvc mockMvc;
@@ -61,6 +74,7 @@ class ReviewControllerTest {
     private ReviewCurrentUserId currentUserId;
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("POST /api/v1/recipes/{recipeId}/reviews JSON creates review and returns 201")
     void testCreateReviewJson() throws Exception {
         Long recipeId = 105L;
@@ -94,6 +108,7 @@ class ReviewControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("POST /api/v1/recipes/{recipeId}/reviews Multipart creates review with images and returns 201")
     void testCreateReviewMultipart() throws Exception {
         Long recipeId = 105L;
@@ -144,6 +159,7 @@ class ReviewControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("POST /api/v1/recipes/{recipeId}/reviews returns 403 when author reviews own recipe")
     void testAuthorSelfReviewReturns403() throws Exception {
         Long recipeId = 105L;
@@ -166,6 +182,7 @@ class ReviewControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("POST /api/v1/recipes/{recipeId}/reviews returns 409 when user already reviewed")
     void testDuplicateReviewReturns409() throws Exception {
         Long recipeId = 105L;
@@ -187,6 +204,7 @@ class ReviewControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("POST /api/v1/recipes/{recipeId}/reviews returns 429 when rate limit exceeded")
     void testRateLimitReturns429() throws Exception {
         Long recipeId = 105L;
@@ -208,6 +226,7 @@ class ReviewControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("POST /api/v1/reviews/{reviewId}/helpful toggles helpful vote")
     void testToggleHelpfulVote() throws Exception {
         Long reviewId = 10L;
@@ -224,6 +243,7 @@ class ReviewControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("DELETE /api/v1/reviews/{reviewId} returns 204 No Content")
     void testDeleteReview() throws Exception {
         Long reviewId = 10L;
@@ -235,6 +255,125 @@ class ReviewControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = "ROLE_MEMBER")
+    @DisplayName("SCRUM-130: POST /api/v1/recipes/{recipeId}/reviews JSON returns 403 EMAIL_NOT_VERIFIED for unverified account")
+    void testCreateReviewJsonUnverifiedEmailReturns403() throws Exception {
+        CreateReviewRequest request = new CreateReviewRequest(
+                (short) 5,
+                "Món phở bò thơm ngon đậm đà, nước dùng rất trong!",
+                null
+        );
+
+        mockMvc.perform(post("/api/v1/recipes/{recipeId}/reviews", 105L)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+
+        verifyNoInteractions(reviewService);
+    }
+
+    @Test
+    @WithMockUser(authorities = "ROLE_MEMBER")
+    @DisplayName("SCRUM-130: POST /api/v1/recipes/{recipeId}/reviews Multipart returns 403 EMAIL_NOT_VERIFIED for unverified account")
+    void testCreateReviewMultipartUnverifiedEmailReturns403() throws Exception {
+        MockMultipartFile imageFile = new MockMultipartFile(
+                "cooksnapFiles", "test.jpg", "image/jpeg", new byte[]{1, 2, 3}
+        );
+
+        mockMvc.perform(multipart("/api/v1/recipes/{recipeId}/reviews", 105L)
+                        .file(imageFile)
+                        .param("rating", "5")
+                        .param("comment", "Món phở bò thơm ngon đậm đà!"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+
+        verifyNoInteractions(reviewService);
+    }
+
+    @Test
+    @WithMockUser(authorities = "ROLE_MEMBER")
+    @DisplayName("SCRUM-130: PUT /api/v1/reviews/{reviewId} JSON returns 403 EMAIL_NOT_VERIFIED for unverified account")
+    void testUpdateReviewJsonUnverifiedEmailReturns403() throws Exception {
+        UpdateReviewRequest request = new UpdateReviewRequest(
+                (short) 4,
+                "Sửa lại đánh giá chi tiết hơn một chút",
+                null,
+                null
+        );
+
+        mockMvc.perform(put("/api/v1/reviews/{reviewId}", 10L)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+
+        verifyNoInteractions(reviewService);
+    }
+
+    @Test
+    @WithMockUser(authorities = "ROLE_MEMBER")
+    @DisplayName("SCRUM-130: PUT /api/v1/reviews/{reviewId} Multipart returns 403 EMAIL_NOT_VERIFIED for unverified account")
+    void testUpdateReviewMultipartUnverifiedEmailReturns403() throws Exception {
+        MockMultipartFile imageFile = new MockMultipartFile(
+                "cooksnapFiles", "updated.jpg", "image/jpeg", new byte[]{1, 2, 3}
+        );
+
+        mockMvc.perform(multipart(HttpMethod.PUT, "/api/v1/reviews/{reviewId}", 10L)
+                        .file(imageFile)
+                        .param("rating", "4")
+                        .param("comment", "Sửa lại đánh giá kèm ảnh mới!"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+
+        verifyNoInteractions(reviewService);
+    }
+
+    @Test
+    @WithMockUser(authorities = "ROLE_MEMBER")
+    @DisplayName("SCRUM-130: DELETE /api/v1/reviews/{reviewId} returns 403 EMAIL_NOT_VERIFIED for unverified account")
+    void testDeleteReviewUnverifiedEmailReturns403() throws Exception {
+        mockMvc.perform(delete("/api/v1/reviews/{reviewId}", 10L))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+
+        verifyNoInteractions(reviewService);
+    }
+
+    @Test
+    @WithMockUser(authorities = "ROLE_MEMBER")
+    @DisplayName("SCRUM-130: POST /api/v1/reviews/{reviewId}/helpful returns 403 EMAIL_NOT_VERIFIED for unverified account")
+    void testToggleHelpfulVoteUnverifiedEmailReturns403() throws Exception {
+        mockMvc.perform(post("/api/v1/reviews/{reviewId}/helpful", 10L))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("EMAIL_NOT_VERIFIED"));
+
+        verifyNoInteractions(reviewService);
+    }
+
+    @Test
+    @WithMockUser(authorities = "ROLE_MEMBER")
+    @DisplayName("SCRUM-130: GET /api/v1/recipes/{recipeId}/reviews remains open for unverified account")
+    void testGetRecipeReviewsAllowsUnverifiedAccount() throws Exception {
+        Long recipeId = 105L;
+        when(currentUserId.getOptionalId()).thenReturn(200L);
+
+        RatingSummaryDto summary = new RatingSummaryDto(
+                BigDecimal.valueOf(4.5), 10, Map.of(5, 6L, 4, 3L, 3, 1L)
+        );
+        ReviewListResponse response = new ReviewListResponse(List.of(), 10L, 1, 0, 10, summary);
+
+        when(reviewService.getRecipeReviews(eq(recipeId), eq(200L), eq(0), eq(10), eq("NEWEST"), isNull(), eq(false)))
+                .thenReturn(response);
+
+        mockMvc.perform(get("/api/v1/recipes/{recipeId}/reviews", recipeId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(10))
+                .andExpect(jsonPath("$.ratingSummary.averageRating").value(4.5));
+    }
+
+    @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("G-070-01-01: POST JSON rejects padded short comment (<10 chars after trim) with 400")
     void testCreateReviewJsonPaddedShortCommentReturns400() throws Exception {
         String rawJson = """
@@ -254,6 +393,7 @@ class ReviewControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("G-070-01-01: PUT JSON rejects padded short comment (<10 chars after trim) with 400")
     void testUpdateReviewJsonPaddedShortCommentReturns400() throws Exception {
         String rawJson = """
@@ -274,6 +414,7 @@ class ReviewControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("G-070-01-01: POST JSON trims leading/trailing whitespace from comment and substitutionTip")
     void testCreateReviewJsonTrimsCommentAndSubstitutionTip() throws Exception {
         Long recipeId = 105L;
@@ -309,6 +450,7 @@ class ReviewControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("G-070-01-01: PUT JSON trims comment and normalizes blank substitutionTip to null")
     void testUpdateReviewJsonTrimsCommentAndNormalizesBlankTip() throws Exception {
         Long reviewId = 10L;
@@ -345,6 +487,7 @@ class ReviewControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("G-070-01-01: POST Multipart trims comment and substitutionTip before forwarding to service")
     void testCreateReviewMultipartTrimsCommentAndSubstitutionTip() throws Exception {
         Long recipeId = 105L;
@@ -378,6 +521,7 @@ class ReviewControllerTest {
     }
 
     @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
     @DisplayName("G-070-01-03: POST JSON ignores client-forged X-Forwarded-For header when resolving client IP")
     void testCreateReviewJsonIgnoresSpoofedXForwardedForHeader() throws Exception {
         Long recipeId = 105L;
