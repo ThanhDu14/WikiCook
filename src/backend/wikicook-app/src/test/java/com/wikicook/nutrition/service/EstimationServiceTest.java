@@ -38,9 +38,13 @@ import java.util.Optional;
 import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.mockito.ArgumentCaptor;
 
 /** T029: one estimate from input to stored row (research R7–R9, FR-006, FR-012, FR-020). */
+@ExtendWith(OutputCaptureExtension.class)
 class EstimationServiceTest {
 
     private static final long RECIPE = 42;
@@ -138,6 +142,16 @@ class EstimationServiceTest {
         verify(rows).markFailedIfFingerprint(RECIPE, FP, FailureReason.AI_ERROR);
         verify(quota).finish(7, AiOutcome.FAILED, true, null, "AI_ERROR");
         verify(llm, times(1)).complete(any(), any(), any()); // FR-006: no second call
+    }
+
+    @Test
+    void providerErrorLogsWhyTheAiFailed(CapturedOutput output) { // 090 acceptance F5: AI_ERROR had no cause in logs
+        given(input(4, List.of(), List.of(), true));
+        when(llm.complete(any(), any(), any())).thenThrow(new AiUnavailableException("Gemini returned HTTP 503"));
+
+        service.process(task(AiTrigger.APPROVAL));
+
+        assertThat(output.getOut()).contains("WARN").contains("recipe " + RECIPE).contains("Gemini returned HTTP 503");
     }
 
     @Test

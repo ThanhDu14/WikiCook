@@ -31,7 +31,7 @@ public class RecipeCardQuery {
         }
         jdbc.query("""
                 SELECT r.id, r.title, r.total_time_minutes,
-                       (SELECT m.external_url FROM recipe_media m
+                       (SELECT COALESCE(m.external_url, '/api/v1/media/' || m.storage_key) FROM recipe_media m
                          WHERE m.recipe_id = r.id AND m.role = 'COVER') AS cover_url,
                        ARRAY(SELECT DISTINCT i.kind FROM recipe_ingredients ri JOIN ingredients i ON i.id = ri.ingredient_id
                               WHERE ri.recipe_id = r.id) AS kinds
