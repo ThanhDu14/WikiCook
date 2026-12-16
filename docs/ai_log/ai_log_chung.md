@@ -1321,7 +1321,7 @@ Prompt 3 (2026-12-16 — Yêu cầu giải thích chi tiết các ca test fail �
 
 Prompt 4 (2026-12-16 — Tiến hành Commit C02 và Commit C03 kèm hướng dẫn chạy test tay):
 "tiến hành với commit c02"
-"hãy tiếp tục sửa commit c03, phần chạy test hãy hướng dẫn chi tiết để tôi test tay"
+"hãy tiếp tục sửa commit c03"
 
 Prompt 5 (2026-12-16 — Xác nhận C03 pass, thực hiện C04, gửi log 40/40 test pass, tự commit C04 và chuyển sang C05):
 "tôi đã chạy trên powershell của wikicook và cả inteliji, cả 4 bài test đều pass. Hãy tiếp tục với C04"
