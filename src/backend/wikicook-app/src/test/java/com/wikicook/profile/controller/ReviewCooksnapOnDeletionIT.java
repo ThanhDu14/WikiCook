@@ -1,7 +1,10 @@
 package com.wikicook.profile.controller;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.wikicook.common.media.MediaStorage;
 import com.wikicook.profile.support.DeletionFixtures;
@@ -21,10 +24,9 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 
 /**
- * Spec 011 T088 (US4-6, FR-035, 🕓 #4), against the real tables of spec 070 ({@code V501}): the reviews stay, anonymous, and
- * the rating and the review count of the recipe do not change; the Cooksnaps of the user are deleted, rows and files; the
- * Cooksnaps of other people stay. {@code cooksnaps.user_id} is {@code ON DELETE SET NULL}, so without the cleanup port the
- * pictures would outlive the account.
+ * Spec 011 T088, T098a (US4-6, FR-035), against the real tables of spec 070 ({@code V501}): the reviews stay, anonymous, and
+ * the rating and the review count of the recipe do not change; the Cooksnaps of the user stay too, rows and files, with no
+ * author ({@code cooksnaps.user_id} is {@code ON DELETE SET NULL}), and are shown as written by a deleted user.
  */
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -72,28 +74,40 @@ class ReviewCooksnapOnDeletionIT extends AbstractPostgresIT {
     }
 
     @Test
-    @DisplayName("US4-6, FR-035: the Cooksnaps of the user are deleted with their files; those of other people stay")
-    void cooksnapsAreDeleted() throws Exception {
+    @DisplayName("US4-6, FR-035: the Cooksnaps of the user stay with their files and have no author")
+    void cooksnapsStayAnonymous() throws Exception {
         Seeded seeded = fixtures.seed();
+
+        delete(seeded);
+
+        assertThat(fixtures.count("SELECT count(*) FROM cooksnaps WHERE id = ? AND user_id IS NULL", seeded.cooksnap())).isEqualTo(1);
         assertThat(fixtures.cooksnapFileExists(seeded.cooksnapKey())).isTrue();
-
-        mvc.perform(post("/api/v1/me/deletion").header("Authorization", seeded.me().bearer()).contentType("application/json")
-                .content("{\"confirmation\":\"DELETE\"}"));
-
-        assertThat(fixtures.count("SELECT count(*) FROM cooksnaps WHERE id = ?", seeded.cooksnap())).isZero();
-        assertThat(fixtures.cooksnapFileExists(seeded.cooksnapKey())).isFalse();
         assertThat(fixtures.count("SELECT count(*) FROM cooksnaps WHERE storage_key = ?", seeded.otherCooksnapKey())).isEqualTo(1);
-        assertThat(fixtures.cooksnapFileExists(seeded.otherCooksnapKey())).isTrue();
+        mvc.perform(get("/api/v1/media/cooksnaps/{key}", seeded.cooksnapKey())).andExpect(status().isOk());
+        mvc.perform(get("/api/v1/media/cooksnaps/{key}", seeded.cooksnapKey()).param("thumbnail", "true"))
+                .andExpect(status().isOk());
     }
 
     @Test
-    @DisplayName("no Cooksnap row is left that points to nobody (user_id NULL) for this user's pictures")
-    void noOrphanedPicture() throws Exception {
+    @DisplayName("US4-6, 070 FR-019: the public review list shows the photo, by \"Người dùng đã xóa\" with no id or avatar")
+    void publicListShowsDeletedUser() throws Exception {
         Seeded seeded = fixtures.seed();
 
-        mvc.perform(post("/api/v1/me/deletion").header("Authorization", seeded.me().bearer()).contentType("application/json")
-                .content("{\"confirmation\":\"DELETE\"}"));
+        delete(seeded);
 
-        assertThat(fixtures.count("SELECT count(*) FROM cooksnaps WHERE storage_key = ?", seeded.cooksnapKey())).isZero();
+        String mine = "$.items[?(@.id == " + seeded.review() + ")]";
+        mvc.perform(get("/api/v1/recipes/{id}/reviews", seeded.othersRecipe()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath(mine + ".author.displayName").value("Người dùng đã xóa"))
+                .andExpect(jsonPath(mine + ".author.isDeleted").value(true))
+                .andExpect(jsonPath(mine + ".author.id").value(org.hamcrest.Matchers.contains(org.hamcrest.Matchers.nullValue())))
+                .andExpect(jsonPath(mine + ".author.avatarUrl")
+                        .value(org.hamcrest.Matchers.contains(org.hamcrest.Matchers.nullValue())))
+                .andExpect(jsonPath(mine + ".cooksnaps[0].id").value(org.hamcrest.Matchers.contains((int) seeded.cooksnap())));
+    }
+
+    private void delete(Seeded seeded) throws Exception {
+        mvc.perform(post("/api/v1/me/deletion").header("Authorization", seeded.me().bearer()).contentType("application/json")
+                .content("{\"confirmation\":\"DELETE\"}")).andExpect(status().isNoContent());
     }
 }

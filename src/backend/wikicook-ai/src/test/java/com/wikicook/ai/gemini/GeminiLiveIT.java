@@ -39,7 +39,7 @@ class GeminiLiveIT {
     @BeforeAll
     static void connect() {
         String key = System.getenv("WIKICOOK_AI_API_KEY");
-        llm = new GeminiLlmClient(BASE_URL, key, env("WIKICOOK_AI_LLM_MODEL", "gemini-3.5-flash"));
+        llm = new GeminiLlmClient(BASE_URL, key, env("WIKICOOK_AI_LLM_MODEL", "gemini-3.5-flash-lite"));
         embedding = new GeminiEmbeddingClient(BASE_URL, key, env("WIKICOOK_AI_EMBEDDING_MODEL", "gemini-embedding-001"),
                 768, Duration.ofSeconds(30));
     }

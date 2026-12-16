@@ -457,7 +457,7 @@ class ReviewServiceTest {
         assertThat(response.ratingSummary().totalReviews()).isEqualTo(2);
 
         // Deleted author verified
-        assertThat(response.items().get(1).author().displayName()).isEqualTo("Thành viên WikiCook");
+        assertThat(response.items().get(1).author().displayName()).isEqualTo("Người dùng đã xóa");
         assertThat(response.items().get(1).author().isDeleted()).isTrue();
     }
 }

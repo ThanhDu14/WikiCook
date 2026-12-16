@@ -46,30 +46,42 @@ describe('CheckEmailPage (spec 010 T087)', () => {
   });
 
   it('resends the e-mail and then counts down before it can be sent again', async () => {
-    const user = userEvent.setup();
-    let body: unknown;
-    server.use(
-      http.post('/api/v1/auth/verification/resend', async ({ request }) => {
-        body = await request.json();
-        return new HttpResponse(null, { status: 202 });
-      }),
-    );
-    renderPage({ email: 'thanhdu@gmail.com', verificationEmailSent: true });
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-01-01T00:00:00Z'));
+    try {
+      const user = userEvent.setup();
+      let body: unknown;
+      server.use(
+        http.post('/api/v1/auth/verification/resend', async ({ request }) => {
+          body = await request.json();
+          return new HttpResponse(null, { status: 202 });
+        }),
+      );
+      renderPage({ email: 'thanhdu@gmail.com', verificationEmailSent: true });
 
-    await user.click(await screen.findByRole('button', { name: 'Gửi lại email' }));
+      await user.click(await screen.findByRole('button', { name: 'Gửi lại email' }));
 
-    expect(await screen.findByText('Đã gửi lại email xác minh.')).toBeInTheDocument();
-    expect(body).toEqual({ email: 'thanhdu@gmail.com' });
-    expect(screen.getByRole('button', { name: 'Gửi lại email' })).toBeDisabled();
-    expect(screen.getByText(/Gửi lại được sau 01:00/)).toBeInTheDocument();
+      expect(await screen.findByText('Đã gửi lại email xác minh.')).toBeInTheDocument();
+      expect(body).toEqual({ email: 'thanhdu@gmail.com' });
+      expect(screen.getByRole('button', { name: 'Gửi lại email' })).toBeDisabled();
+      expect(screen.getByText(/Gửi lại được sau 01:00/)).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('when the send limit was hit (verificationEmailSent = false) waits retryAfterSeconds first (FR-017, AF 1.9)', async () => {
-    renderPage({ email: 'thanhdu@gmail.com', verificationEmailSent: false, retryAfterSeconds: 125 });
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-01-01T00:00:00Z'));
+    try {
+      renderPage({ email: 'thanhdu@gmail.com', verificationEmailSent: false, retryAfterSeconds: 125 });
 
-    expect(await screen.findByRole('button', { name: 'Gửi lại email' })).toBeDisabled();
-    expect(screen.getByText(/Gửi lại được sau 02:05/)).toBeInTheDocument();
-    expect(screen.getByText(/chưa gửi được email xác minh/)).toBeInTheDocument();
+      expect(await screen.findByRole('button', { name: 'Gửi lại email' })).toBeDisabled();
+      expect(screen.getByText(/Gửi lại được sau 02:05/)).toBeInTheDocument();
+      expect(screen.getByText(/chưa gửi được email xác minh/)).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('on 429 says how many minutes to wait and blocks the button', async () => {
@@ -96,6 +108,47 @@ describe('CheckEmailPage (spec 010 T087)', () => {
       expect(screen.getByRole('button', { name: 'Gửi lại email' })).toBeEnabled();
     } finally {
       vi.useRealTimers();
+    }
+  });
+
+  it('starts the resend countdown at 01:00 even when Date.now advances by 1ms between calls', async () => {
+    const user = userEvent.setup();
+    let tick = 1_700_000_000_000;
+    const nowSpy = vi.spyOn(Date, 'now').mockImplementation(() => {
+      tick += 1;
+      return tick;
+    });
+    server.use(http.post('/api/v1/auth/verification/resend', () => new HttpResponse(null, { status: 202 })));
+
+    try {
+      renderPage({ email: 'thanhdu@gmail.com', verificationEmailSent: true });
+
+      await user.click(await screen.findByRole('button', { name: 'Gửi lại email' }));
+
+      expect(await screen.findByText('Đã gửi lại email xác minh.')).toBeInTheDocument();
+      expect(screen.getByText(/Gửi lại được sau 01:00/)).toBeInTheDocument();
+      expect(screen.queryByText(/Gửi lại được sau 01:01/)).not.toBeInTheDocument();
+    } finally {
+      nowSpy.mockRestore();
+    }
+  });
+
+  it('initializes the retryAfterSeconds countdown from a single timestamp snapshot', async () => {
+    let tick = 1_700_000_000_000;
+    let drifting = true;
+    const nowSpy = vi.spyOn(Date, 'now').mockImplementation(() => {
+      if (drifting) tick += 1000;
+      return tick;
+    });
+
+    try {
+      renderPage({ email: 'thanhdu@gmail.com', verificationEmailSent: false, retryAfterSeconds: 125 });
+      drifting = false;
+
+      expect(await screen.findByRole('button', { name: 'Gửi lại email' })).toBeDisabled();
+      expect(screen.getByText(/Gửi lại được sau 02:05/)).toBeInTheDocument();
+    } finally {
+      nowSpy.mockRestore();
     }
   });
 });
