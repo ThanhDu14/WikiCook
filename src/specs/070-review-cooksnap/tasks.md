@@ -82,6 +82,8 @@ Counts: **76 checked / 4 open** (`80` tasks total; changed from `74/6` by checki
 
 Open backend follow-up (`G-010-01`): Confirmed directly in `ReviewController.java` and `ReviewReportController.java` on `main @ 2497a01` that `@VerifiedEmailRequired` is not yet enforced on mutating review/vote/report endpoints (tracked alongside `010`/`SCRUM-107` RC verification).
 
+Backend follow-up (`G-070-01-01`, `SCRUM-135`, updated 2026-12-16): Added compact constructors in `CreateReviewRequest.java` and `UpdateReviewRequest.java` to trim `comment` and `substitutionTip` (normalizing blank `substitutionTip` to `null`) before Bean Validation (`@Valid`) and persistence, and aligned `ReviewController.validateReviewInput` (multipart) to enforce `10..2000` / `<= 500` on trimmed values so padded short comments such as `"   Ngon lắm   "` (8 trimmed characters) return `400` on both JSON and multipart endpoints. Verified by `29/29` unit tests (`ReviewControllerTest` 13/13, `ReviewServiceTest` 16/16); **pending RC retest confirmation** for `TC-UC-070-01-05` (`docs/test/test-cases.md` §8.3 / §8.5).
+
 ---
 
 ## Path Conventions

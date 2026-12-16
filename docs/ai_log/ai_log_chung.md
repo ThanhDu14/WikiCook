@@ -26,6 +26,7 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 20 | 2026-12-08 | Nâng cấp Test Plan bản PA5 (`SCRUM-102`): 5 mục bắt buộc PA5, mẫu `TC-<UC>-<NN>`/`BUG-<NNN>`, bảng tái sử dụng PA2 Auth (`TC-001`–`TC-011`) và Cross-Feature Smoke Checklist cho Bug Bash (`09/12`) | `docs/test/test-plan.md` |
 | 21 | 2026-12-08 – 2026-12-12 | Soạn bộ PA5 Manual Test Cases `UC-050-01` (`TC-UC-050-01-01`–`15`), rà soát `24` file test Vitest (gồm `recipeReader.test.ts` từ PR `#150`), xử lý các vòng review PR `#159` của `@LqHung06` (đổi probe ảnh sang `GET`) và đồng bộ `main` (`SCRUM-106`) | `docs/test/test-cases.md` (Section 6), `docs/ai_log/ai_log_chung.md` |
 | 22 | 2026-12-08 – 2026-12-12 | Đối soát Spec Kit Backend Feature `070-review-cooksnap` (`SCRUM-128` thuộc `SCRUM-92`), cập nhật re-baseline sau `PR #119` (`47/16`, `V504`, `WIKICOOK_MEDIA_STORAGE`), đồng bộ zero-diff sang `src/specs/070-review-cooksnap/` và xử lý review PR `#160` | `specs/070-review-cooksnap/`, `src/specs/070-review-cooksnap/`, `docs/ai_log/ai_log_chung.md` |
+| 24 | 2026-12-16 | Sửa lỗi kiểm tra độ dài chuỗi đệm khoảng trắng `G-070-01-01` / `TC-UC-070-01-05` (`SCRUM-135`) theo 3 commit TDD: trim `comment` và `substitutionTip` trước Bean Validation và khi lưu DB, thống nhất JSON với multipart, xác nhận xanh `29/29` unit test và đồng bộ mirror `tasks.md` | `com.wikicook.review.{dto,controller}`, `specs/070-review-cooksnap/tasks.md`, `src/specs/070-review-cooksnap/tasks.md`, `docs/ai_log/ai_log_chung.md` |
 
 ---
 
@@ -1281,3 +1282,66 @@ Prompt 3 (2026-12-12 — Xử lý review #6274562284 của @DucDuyNguyen15-IT sa
 | **Re-baseline sau `PR #119` & đồng bộ `main @ 2497a01`** | **Giữ `#118`/`#120` làm lịch sử**, bổ sung **`PR #119` + `47/16` tệp**, đánh số **`Mục 22`** (sau #159) và ghi rõ model | Xác nhận trực tiếp `WIKICOOK_REVIEW_STORAGE_ROOTPATH` và `LocalStorageServiceImpl.java` đã bị gỡ khỏi `main`, thay bằng `MediaStorageCooksnapService`, `CooksnapFilesPendingRepository`, `CooksnapFileSyncJob`, `CooksnapFileSyncJobIT` và `V504__cooksnap_files_pending.sql`; giữ nguyên `Mục 20` (`SCRUM-102`) từ `main`, giữ `Mục 21` của #159, chuyển `SCRUM-128` sang `Mục 22` và bổ sung tên model `Google Antigravity (Gemini)`. |
 | **Kiểm toán các phiên BE `070` trong AI log** | **Xác nhận đủ**, không tạo mục bổ sung muộn giả | Kiểm tra mục lục `docs/ai_log/ai_log_chung.md`: các phiên Spec Kit & hiện thực/kiểm thử BE `070` của Chung đã ghi đủ tại `Mục 3, 4, 9, 13, 14, 15, 18`; PR `#118`, `#120`, `#119` do thành viên khác thực hiện. |
 | **Kiểm chứng đồng bộ mirror `src/specs/`** | **Xác minh 0 khác biệt** giữa `specs/` và `src/specs/` | Chạy `git diff --no-index specs/070-review-cooksnap src/specs/070-review-cooksnap` trả về exit code `0` (không có sai lệch nội dung nào). |
+
+---
+
+## Mục 24: Sửa lỗi không trim `comment` và `substitutionTip` trước kiểm tra độ dài & lưu DB (`SCRUM-135` / `G-070-01-01` / `TC-UC-070-01-05`)
+
+> Lưu ý đánh số: `Mục 23` được dành cho PR 1A (`SCRUM-130` trên nhánh `fix/SCRUM-130-review-verified-email`); nhánh `fix/070-review-validation-ratelimit` (Giai đoạn 1B-1) đánh số tiếp theo là `Mục 24` để tránh trùng số khi gộp về `main`.
+
+### 24.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 24** \| **Ngày thực hiện:** 2026-12-16 |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | [SCRUM-135](https://wikicook.atlassian.net/browse/SCRUM-135) (Giai đoạn 1B-1 — Bug `G-070-01-01`, liên kết `TC-UC-070-01-05`, Spec `070` `FR-004` / `AF 1.2`): Chuẩn hóa trim `comment` và `substitutionTip` trước khi kiểm tra độ dài (`min = 10`, `max = 2000` / `max = 500`) và trước khi lưu xuống CSDL, đồng nhất giữa JSON (`createReviewJson`, `updateReviewJson`) và multipart (`createReviewMultipart`, `updateReviewMultipart`) |
+| **Tài liệu & Mã nguồn liên quan** | `docs/test/test-cases.md` (§8.2 `TC-UC-070-01-05`, §8.3 `G-070-01-01`), `specs/070-review-cooksnap/{spec.md,tasks.md}`, `src/specs/070-review-cooksnap/tasks.md`, `src/frontend/src/features/reviews/{components/ReviewForm.tsx,lib/validation.ts}`, `src/backend/wikicook-app/src/main/java/com/wikicook/review/{dto/CreateReviewRequest.java,dto/UpdateReviewRequest.java,controller/ReviewController.java,service/ReviewService.java}`, `src/backend/wikicook-app/src/test/java/com/wikicook/review/{controller/ReviewControllerTest.java,service/ReviewServiceTest.java}` |
+| **Công cụ AI & Model** | Google Antigravity (Gemini), Maven Surefire, IntelliJ IDEA, Git CLI |
+| **Mục đích làm việc** | Khắc phục sai lệch `G-070-01-01` (chuỗi `"   Ngon lắm   "` có 14 ký tự thô nhưng chỉ 8 ký tự sau khi bỏ khoảng trắng đầu/cuối vẫn lọt `201` ở JSON endpoint và bị lưu kèm khoảng trắng) theo đúng 3 commit TDD (C06 RED tests → C07 fix DTO compact constructors & `validateReviewInput` → C08 cập nhật `tasks.md`, đồng bộ mirror 0-diff và ghi nhận `Mục 24`). |
+| **Nhánh Git** | `fix/070-review-validation-ratelimit` (tạo từ `main @ 1207a0d`) |
+| **Minh chứng (Evidence)** | Commit C06 (`52fd21c`): 7 test hồi quy mới chạy RED `7/7` (`POST JSON` trả `201`, `PUT JSON` trả `200` thay vì `400` cho `"   Ngon lắm   "`, chuỗi hợp lệ bị truyền/lưu kèm khoảng trắng); Commit C07 (`9545802`): sửa `CreateReviewRequest`, `UpdateReviewRequest`, `ReviewController.validateReviewInput`, sinh viên tự chạy xác nhận xanh **`29/29`** (`ReviewControllerTest` 13/13, `ReviewServiceTest` 16/16); Commit C08: `git diff --no-index specs/070-review-cooksnap/tasks.md src/specs/070-review-cooksnap/tasks.md` trả về exit code `0`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini)**, truy cập ngày 16/12/2026; prompt: bám sát `docs/test/test-cases.md` (§8.3 `G-070-01-01`), `specs/070-review-cooksnap/spec.md` (`FR-004`, `AF 1.2`) và mã nguồn thực tế (`CreateReviewRequest`, `UpdateReviewRequest`, `ReviewController`, `ReviewService`, `ReviewServiceTest`, `ReviewControllerTest`), thực hiện 3 commit TDD trên nhánh `fix/070-review-validation-ratelimit` cho `SCRUM-135` (C06 viết test RED cho `"   Ngon lắm   "` và trim chuỗi hợp lệ khi lưu; C07 trim `comment` và `substitutionTip` trước khi validate độ dài và lưu DB, thống nhất JSON với multipart; C08 cập nhật `tasks.md` + đồng bộ mirror 0-diff + ghi `Mục 24`); AI hỗ trợ đối chiếu hành vi FE (`ReviewForm.tsx`, `validation.ts`) với BE, viết 7 test hồi quy dùng raw JSON payload, bổ sung compact constructor cho 2 DTO record và đồng bộ `validateReviewInput`; sinh viên xác nhận kết quả RED `7/7`, chạy kiểm chứng xanh `29/29` (`ReviewControllerTest` 13/13, `ReviewServiceTest` 16/16), xác minh không ảnh hưởng các lớp test `review` khác và trực tiếp thực hiện các commit C06 (`52fd21c`), C07 (`9545802`) và C08.
+
+---
+
+### 24.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2026-12-16 — Khởi tạo Giai đoạn 1B-1 SCRUM-135 theo 3 commit TDD):
+"[GIAI ĐOẠN 1B-1 — Jira SCRUM-135 (G-070-01-01 / TC-UC-070-01-05) — 3 COMMITS TDD]
+Nguyên tắc: bám 100% docs/test/test-cases.md (§8.3 G-070-01-01), specs/070-review-cooksnap/spec.md (FR-004, AF 1.2) và mã nguồn thực tế; không tự sửa hợp đồng ngoài tài liệu.
+1. Tạo nhánh fix/070-review-validation-ratelimit từ main mới nhất.
+2. Đọc trước: CreateReviewRequest.java, UpdateReviewRequest.java, ReviewController.java, ReviewService.java, ReviewServiceTest.java, ReviewControllerTest.java.
+3. Kiểm tra cách multipart endpoint đang trim chuỗi để JSON endpoint (createReviewJson & updateReviewJson) thống nhất hoàn toàn với multipart endpoint (không cho khoảng trắng đầu/cuối lách min = 10, ví dụ '   Ngon lắm   ' phải trả 400).
+4. Thực hiện theo 3 commit (dừng báo kết quả trước mỗi commit): C06 viết test RED; C07 trim comment và substitutionTip trước validate và lưu DB; C08 cập nhật tasks.md + đồng bộ mirror 0-diff + thêm Mục 24 vào ai_log_chung.md."
+
+Prompt 2 (2026-12-16 — Triển khai sửa code Commit C07 và rà soát phạm vi kiểm thử):
+"bắt đầu sửa code cho commit 07: trim comment và substitutionTip trước khi validate độ dài và lưu DB. Thực hiện sửa code và thông báo cho tôi để tôi chạy test khi đã sửa xong"
+"[Gửi kết quả chạy ReviewControllerTest 13/13 PASS và ReviewServiceTest 16/16 PASS] Tất cả các bài test cần thực hiện tại commit 07 đã pass, kiểm tra xem có cần chạy thêm test nào ở commit 07 hay không, nếu không, tôi sẽ thực hiện commit"
+```
+
+---
+
+### 24.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- **Commit C06 (`52fd21c`):** 7 ca kiểm thử hồi quy (`5` ca trong `ReviewControllerTest` dùng raw JSON & multipart payload có khoảng trắng đệm; `2` ca trong `ReviewServiceTest` kiểm chứng `createReview` & `updateReview` lưu chuỗi đã trim và chuẩn hóa `substitutionTip` toàn khoảng trắng về `null`).
+- **Commit C07 (`9545802`):** Compact constructor trong `CreateReviewRequest.java` và `UpdateReviewRequest.java` (trim `comment`, trim `substitutionTip` và chuyển rỗng sang `null`), đồng thời thống nhất `ReviewController.validateReviewInput` kiểm tra cả cận dưới/trên (`10..2000` / `<= 500`) trên chuỗi đã trim.
+- **Commit C08:** Ghi chú cập nhật `G-070-01-01` (`SCRUM-135`) trong `specs/070-review-cooksnap/tasks.md`, bản đồng bộ `src/specs/070-review-cooksnap/tasks.md` và `Mục 24` này.
+
+---
+
+### 24.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+
+| Hạng mục kiểm soát | Quyết định của sinh viên | Phân tích lý do kỹ thuật & Xác minh thực tế |
+|---|---|---|
+| **Kiểm chứng chống false-positive ở test JSON (C06)** | **Dùng raw JSON string** trong `ReviewControllerTest` thay vì serialize từ `new CreateReviewRequest(...)` | Khi `CreateReviewRequest` có compact constructor ở C07, nếu tạo object trước rồi serialize bằng `ObjectMapper` thì khoảng trắng sẽ bị cắt trước khi gửi HTTP; dùng raw JSON bảo đảm Jackson deserialize đúng payload có padding `"   Ngon lắm   "` qua mạng và tái hiện RED chuẩn `7/7`. |
+| **Thống nhất chuẩn trim giữa FE, Multipart và JSON (C07)** | **Chuẩn hóa tập trung tại compact constructor của 2 DTO record** + đồng bộ `validateReviewInput` | Đối chiếu trực tiếp `ReviewForm.tsx:49–50` (`comment.trim()`, `tip.trim() || null`) và `validation.ts:15–19`; dùng compact constructor giúp Bean Validation (`@Valid`) tự động kiểm tra trên chuỗi đã trim cho cả `POST`/`PUT` JSON đồng thời mọi luồng đi qua `ReviewService` (kể cả multipart) đều lưu dữ liệu đã chuẩn hóa mà không thay đổi hợp đồng API. |
+| **Kiểm chứng test xanh & phạm vi tác động (C07)** | **Tự chạy kiểm chứng `29/29` PASS** (`ReviewControllerTest` 13/13, `ReviewServiceTest` 16/16) và rà soát toàn bộ `10` lớp `*Test` trong `com.wikicook.review` | Xác nhận 8 lớp `*Test` còn lại không tham chiếu `CreateReviewRequest`/`UpdateReviewRequest`/`ReviewController`; giữ nguyên trạng thái `TC-UC-070-01-05` trong `docs/test/test-cases.md` chờ retest trên RC. |
+| **Đồng bộ mirror Spec Kit 0-diff (C08)** | **Xác minh `git diff --no-index` exit `0`** | Đối chiếu `specs/070-review-cooksnap/tasks.md` và `src/specs/070-review-cooksnap/tasks.md` có 0 khác biệt; giữ nguyên dòng `G-010-01` (thuộc PR 1A `SCRUM-130`) để tránh xung đột khi hợp nhất. |
+
+#### Kết quả nghiệm thu cuối giai đoạn 1B-1 (Final Verified Outcomes)
+- **Production code (`3` file):** `CreateReviewRequest.java`, `UpdateReviewRequest.java`, `ReviewController.java` (`+22/-4` dòng).
+- **Unit tests (`2` file — `29/29` PASS):** `ReviewControllerTest` (`13/13`), `ReviewServiceTest` (`16/16`).
+- **Tài liệu & Mirror (`3` file):** `specs/070-review-cooksnap/tasks.md` ↔ `src/specs/070-review-cooksnap/tasks.md` (`0` khác biệt) và `docs/ai_log/ai_log_chung.md` (Mục lục dòng `24` + `Mục 24`).
