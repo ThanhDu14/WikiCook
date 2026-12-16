@@ -1319,7 +1319,7 @@ Prompt 2 (2026-12-15 — Xác nhận tạo Commit C01 sau khi xem kết quả RE
 Prompt 3 (2026-12-16 — Yêu cầu giải thích chi tiết các ca test fail ở C01):
 "hãy giải thích các test fail ở commit trước, nguyên nhân vì sao test fail, các test nào bị fail và hướng giải quyết"
 
-Prompt 4 (2026-12-16 — Tiến hành Commit C02 và Commit C03 kèm hướng dẫn chạy test tay):
+Prompt 4 (2026-12-16 — Tiến hành Commit C02 và Commit C03):
 "tiến hành với commit c02"
 "hãy tiếp tục sửa commit c03"
 
