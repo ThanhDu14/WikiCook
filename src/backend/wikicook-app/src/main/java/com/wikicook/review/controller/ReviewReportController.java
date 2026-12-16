@@ -1,5 +1,6 @@
 package com.wikicook.review.controller;
 
+import com.wikicook.common.security.VerifiedEmailRequired;
 import com.wikicook.review.dto.CreateReportRequest;
 import com.wikicook.review.dto.ReportResponse;
 import com.wikicook.review.service.ReviewReportService;
@@ -27,6 +28,7 @@ public class ReviewReportController {
         this.currentUserId = currentUserId;
     }
 
+    @VerifiedEmailRequired
     @Operation(summary = "Báo cáo vi phạm bài đánh giá")
     @PostMapping("/reviews/{reviewId}/reports")
     @ResponseStatus(HttpStatus.CREATED)
@@ -38,6 +40,7 @@ public class ReviewReportController {
         return reportService.reportReview(reviewId, userId, request);
     }
 
+    @VerifiedEmailRequired
     @Operation(summary = "Báo cáo vi phạm ảnh Cooksnap")
     @PostMapping("/cooksnaps/{cooksnapId}/reports")
     @ResponseStatus(HttpStatus.CREATED)
@@ -49,6 +52,7 @@ public class ReviewReportController {
         return reportService.reportCooksnap(cooksnapId, userId, request);
     }
 
+    @VerifiedEmailRequired
     @Operation(summary = "Báo cáo vi phạm một công thức đã xuất bản")
     @PostMapping("/recipes/{recipeId}/reports")
     @ResponseStatus(HttpStatus.CREATED)
@@ -60,6 +64,7 @@ public class ReviewReportController {
         return reportService.reportRecipe(recipeId, userId, request);
     }
 
+    @VerifiedEmailRequired
     @Operation(summary = "Báo cáo vi phạm một tài khoản người dùng")
     @PostMapping("/users/{userId}/reports")
     @ResponseStatus(HttpStatus.CREATED)
