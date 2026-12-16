@@ -3,10 +3,10 @@
 
 - **Course** CS300 / CSC13002 — Introduction to Software Engineering
 - **Assignment** PA5-2026, Group 05
-- **Version** 0.19-draft — 15/12/2026. §3.10 records the SCRUM-125 updates and SCRUM-126 closure. Chung and Duy have yet to review this revision.
+- **Version** 0.20-draft — 16/12/2026. §3.10 records Hiển’s confirmation and the SCRUM-125 transition to Done. Chung and Duy have yet to review this revision.
 - **Reading guide** — §1 and §2.1 retain the planning baseline. §2.2 records Standup 01. §2.3 and §2.4 cover the shared session on 11 December. The original Standup 02 preparation follows §2.4 for historical reference.
 
-- **Current reconciliation follow-up (15/12/2026)** — See [§3.10](#310-search-shopping-and-reviews-reconciliation). Sections 3.1–3.9 retain their dated findings, including the earlier deletion failure.
+- **Current reconciliation follow-up (16/12/2026)** — See [§3.10](#310-search-shopping-and-reviews-reconciliation). Sections 3.1–3.9 retain their dated findings, including the earlier deletion failure.
 
 ## Document Responsibility and Revision History
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (SCRUM-114) and Trần Nguyễn Công Chung (SCRUM-115), pending for this revision | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -33,6 +33,7 @@
 | 14/12/2026 | 0.17-draft | Updated §3.8 after [#160](https://github.com/ThanhDu14/WikiCook/pull/160) merged. Recorded the local deletion test, the 011/070 handoff and remaining RC checks. | [SCRUM-128](https://wikicook.atlassian.net/browse/SCRUM-128), [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124?focusedCommentId=10080) |
 | 15/12/2026 | 0.18-draft | Added §3.9 after #186 and #187 merged. Updated task counts, review evidence and outstanding checks. | [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124), [SCRUM-128](https://wikicook.atlassian.net/browse/SCRUM-128) |
 | 15/12/2026 | 0.19-draft | Reconciled search packaging and Recipe Detail integration. Recorded the Jira closure of SCRUM-126 and the current child states. | [SCRUM-125](https://wikicook.atlassian.net/browse/SCRUM-125), [SCRUM-126](https://wikicook.atlassian.net/browse/SCRUM-126) |
+| 16/12/2026 | 0.20-draft | Recorded the reviewer’s decision on SCRUM-125 and the remaining dependency for SCRUM-92. | [SCRUM-125](https://wikicook.atlassian.net/browse/SCRUM-125), [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124) |
 
 ## 1. Sprint 05 Overview and Jira Backlog
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -655,6 +656,10 @@ Codex ran 28 unit tests, 43 integration checks including two temporary probes, a
 Codex ran Vitest on an isolated checkout of `1207a0d` using Node 22.23.4. All **306 tests in 37 files** passed (83 search, 110 shopping-list, 85 reviews and 28 recipe-detail). The three submission mirrors match their canonical directories. This was targeted frontend verification. No RC run was performed.
 
 **[SCRUM-126](https://wikicook.atlassian.net/browse/SCRUM-126) — Dự, Done.** [#179](https://github.com/ThanhDu14/WikiCook/pull/179) merged at `d5f3210`. [Duy confirmed](https://github.com/ThanhDu14/WikiCook/pull/179#issuecomment-7670548808) both mirrors, §3.7 and [Dự’s AI log](../../../ai_log/ai_log_thanhdu.md) entries 35–45. The 030 checklist has 119 checked and 3 open including two retired checked rows (117 / 3 excluding them). The 031 checklist has 109 checked and 13 open. [#162](https://github.com/ThanhDu14/WikiCook/pull/162) subsequently documented V302 and V303. T103 still awaits a checklist update. The reconciliation is complete. Live AI evaluation, privacy checks and RC acceptance remain separate.
+
+**16 December 2026.** [Hiển confirmed the SCRUM-125 reconciliation at `d428f66`](https://github.com/ThanhDu14/WikiCook/pull/184#issuecomment-7766690035) after comparing the three mirrors and independently running all 306 targeted tests. [SCRUM-125](https://wikicook.atlassian.net/browse/SCRUM-125) moved to Done. His confirmation covers only this subtask. The open checklist items above, RC acceptance and review of the full PR remain separate.
+
+**Four of five SCRUM-92 subtasks are Done** (125–128). [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124?focusedCommentId=10081) remains In Review pending Duy’s confirmation of the 010/011 reconciliation. The parent remains In Progress pending that decision and acceptance of the handoff.
 
 ## 4. Contract Freeze Record (Gate 1) — `SCRUM-110`
 *Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Lê Quốc Hưng (LqHung06) owns this report; section added for `SCRUM-110`*

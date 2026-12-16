@@ -3,7 +3,7 @@
 
 Initial audit: 05/12/2026 (ICT), main bfd930f. Rechecked: 07/12/2026, main 209e376. This is a source review and closeout checklist; it does not certify final-product consistency or a meeting that has not happened. Reviewer: Chung.
 
-> **Current disposition:** see [Current-State Follow-up — 14/12/2026](#current-state-follow-up--14122026). Earlier findings, statuses and unchecked actions (05/12, 07/12 and 09/12) retain their original dates; this note does not rewrite or retroactively approve them.
+> **Current disposition:** see the 16/12 update in [Current-State Follow-up — 14/12/2026](#current-state-follow-up--14122026). Earlier findings, statuses and unchecked actions (05/12, 07/12 and 09/12) retain their original dates; this note does not rewrite or retroactively approve them.
 
 ## Findings and Changes
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -131,6 +131,10 @@ The earlier merge-only actions for #135/#136 and initial draft #140 are supersed
 
 ## Current-State Follow-up — 14/12/2026
 *Performed by: Lê Quốc Hưng (LqHung06), with Antigravity assistance | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06), with Antigravity assistance*
+
+> **16/12/2026 follow-up by Lê Quốc Hưng with Codex, main `9153e21`.** [Sprint 05 Report §3.10](sprint-05-report.md#310-search-shopping-and-reviews-reconciliation) records Hiển’s confirmation of SCRUM-125. Four of five SCRUM-92 subtasks are Done. Duy’s review of SCRUM-124 remains open. [#183](https://github.com/ThanhDu14/WikiCook/pull/183) merged the T030 decision. [#185](https://github.com/ThanhDu14/WikiCook/pull/185) addressed the countdown failure and [passed CI](https://github.com/ThanhDu14/WikiCook/actions/runs/49230137033). The earlier PR and CI snapshots below retain their original dates.
+>
+> **Outstanding work.** Chung’s review of §2.4, the plan and this audit remains pending. The test plan is now v2.1. The remote still has no `v1.0.0-rc.N` tag and `docs/test/test-report.md` is absent from this main revision. Keep live 031 cases 02 and 14, RC checks, rehearsals, packaging and final QA open until evidence is available.
 
 > **15/12 reconciliation update.** [SCRUM-126](https://wikicook.atlassian.net/browse/SCRUM-126) is Done. Three of the five SCRUM-92 subtasks are now Done. [Sprint 05 Report §3.10](sprint-05-report.md#310-search-shopping-and-reviews-reconciliation) records the current SCRUM-125 corrections in PR #184 and separates them from the earlier counts on main.
 

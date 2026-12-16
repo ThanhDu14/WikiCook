@@ -26,6 +26,7 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 20 | 2026-12-08 | Nâng cấp Test Plan bản PA5 (`SCRUM-102`): 5 mục bắt buộc PA5, mẫu `TC-<UC>-<NN>`/`BUG-<NNN>`, bảng tái sử dụng PA2 Auth (`TC-001`–`TC-011`) và Cross-Feature Smoke Checklist cho Bug Bash (`09/12`) | `docs/test/test-plan.md` |
 | 21 | 2026-12-08 – 2026-12-12 | Soạn bộ PA5 Manual Test Cases `UC-050-01` (`TC-UC-050-01-01`–`15`), rà soát `24` file test Vitest (gồm `recipeReader.test.ts` từ PR `#150`), xử lý các vòng review PR `#159` của `@LqHung06` (đổi probe ảnh sang `GET`) và đồng bộ `main` (`SCRUM-106`) | `docs/test/test-cases.md` (Section 6), `docs/ai_log/ai_log_chung.md` |
 | 22 | 2026-12-08 – 2026-12-12 | Đối soát Spec Kit Backend Feature `070-review-cooksnap` (`SCRUM-128` thuộc `SCRUM-92`), cập nhật re-baseline sau `PR #119` (`47/16`, `V504`, `WIKICOOK_MEDIA_STORAGE`), đồng bộ zero-diff sang `src/specs/070-review-cooksnap/` và xử lý review PR `#160` | `specs/070-review-cooksnap/`, `src/specs/070-review-cooksnap/`, `docs/ai_log/ai_log_chung.md` |
+| 23 | 2026-12-15 – 2026-12-16 | Sửa lỗi bảo mật `G-010-01` / `G-070-01-02` (`SCRUM-130`) theo quy trình 5 commit TDD: bổ sung `@VerifiedEmailRequired` cho toàn bộ endpoint mutation của `ReviewController` và `ReviewReportController`, xác nhận xanh `40/40` unit/IT và cập nhật ghi chú Spec Kit `070` (đồng bộ mirror 0-diff) | `com.wikicook.review.controller`, `specs/070-review-cooksnap/tasks.md`, `src/specs/070-review-cooksnap/tasks.md`, `docs/ai_log/ai_log_chung.md` |
 
 ---
 
@@ -1281,3 +1282,75 @@ Prompt 3 (2026-12-12 — Xử lý review #6274562284 của @DucDuyNguyen15-IT sa
 | **Re-baseline sau `PR #119` & đồng bộ `main @ 2497a01`** | **Giữ `#118`/`#120` làm lịch sử**, bổ sung **`PR #119` + `47/16` tệp**, đánh số **`Mục 22`** (sau #159) và ghi rõ model | Xác nhận trực tiếp `WIKICOOK_REVIEW_STORAGE_ROOTPATH` và `LocalStorageServiceImpl.java` đã bị gỡ khỏi `main`, thay bằng `MediaStorageCooksnapService`, `CooksnapFilesPendingRepository`, `CooksnapFileSyncJob`, `CooksnapFileSyncJobIT` và `V504__cooksnap_files_pending.sql`; giữ nguyên `Mục 20` (`SCRUM-102`) từ `main`, giữ `Mục 21` của #159, chuyển `SCRUM-128` sang `Mục 22` và bổ sung tên model `Google Antigravity (Gemini)`. |
 | **Kiểm toán các phiên BE `070` trong AI log** | **Xác nhận đủ**, không tạo mục bổ sung muộn giả | Kiểm tra mục lục `docs/ai_log/ai_log_chung.md`: các phiên Spec Kit & hiện thực/kiểm thử BE `070` của Chung đã ghi đủ tại `Mục 3, 4, 9, 13, 14, 15, 18`; PR `#118`, `#120`, `#119` do thành viên khác thực hiện. |
 | **Kiểm chứng đồng bộ mirror `src/specs/`** | **Xác minh 0 khác biệt** giữa `specs/` và `src/specs/` | Chạy `git diff --no-index specs/070-review-cooksnap src/specs/070-review-cooksnap` trả về exit code `0` (không có sai lệch nội dung nào). |
+
+---
+
+## Mục 23: Sửa lỗi thiếu `@VerifiedEmailRequired` trên các endpoint Review & Report theo quy trình 5 commit TDD (`SCRUM-130` / `G-010-01` / `G-070-01-02`)
+
+### 23.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 23** \| **Ngày thực hiện:** 2026-12-15 – 2026-12-16 |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | [SCRUM-130](https://wikicook.atlassian.net/browse/SCRUM-130) (Giai đoạn 1A — Bug `G-010-01` / `G-070-01-02`, liên kết `TC-UC-070-01-11`): Bắt buộc quyền `EMAIL_VERIFIED` (`@VerifiedEmailRequired`) trên toàn bộ endpoint mutation của `ReviewController` và `ReviewReportController`, giữ nguyên `GET /api/v1/recipes/{recipeId}/reviews` công khai |
+| **Tài liệu & Mã nguồn liên quan** | `docs/test/test-cases.md` (§8.3 `G-070-01-02`, §8.5 `TC-UC-070-01-11`), `specs/070-review-cooksnap/tasks.md`, `src/specs/070-review-cooksnap/tasks.md`, `src/backend/wikicook-app/src/main/java/com/wikicook/common/security/VerifiedEmailRequired.java`, `src/backend/wikicook-app/src/main/java/com/wikicook/auth/controller/SecurityExceptionAdvice.java`, `src/backend/wikicook-app/src/main/java/com/wikicook/recipe/controller/RecipeDraftController.java` (mẫu L68), `src/backend/wikicook-app/src/main/java/com/wikicook/review/controller/{ReviewController.java,ReviewReportController.java}`, `src/backend/wikicook-app/src/test/java/com/wikicook/review/controller/{ReviewControllerTest.java,ReviewControllerIT.java,ReviewReportControllerTest.java,ReviewReportControllerIT.java}` |
+| **Công cụ AI & Model** | Google Antigravity (Gemini), Maven Surefire/Failsafe, IntelliJ IDEA, Git CLI |
+| **Mục đích làm việc** | Khắc phục lỗ hổng phân quyền `FR-006` (tài khoản đã đăng nhập nhưng chưa xác minh email vẫn tạo/sửa/xóa review, vote hữu ích và gửi report thành công `201`/`200`/`204` thay vì bị chặn `403 EMAIL_NOT_VERIFIED`) theo đúng 5 commit TDD tách bạch (C01 RED tests → C02 `ReviewController` → C03 `ReviewReportController` → C04 cập nhật test cũ + xác nhận xanh 100% → C05 cập nhật `tasks.md`, đồng bộ mirror 0-diff và ghi nhận AI log). |
+| **Nhánh Git** | `fix/SCRUM-130-review-verified-email` (tạo từ `main @ 1207a0d`) |
+| **Minh chứng (Evidence)** | Chuỗi 5 commit TDD sạch: `58584b4` (C01 RED: `10/12` fail tái hiện đúng lỗi, `2/2` GET pass), `b213e6d` (C02 `ReviewController`: `8/8` test mục tiêu pass), `0dc1772` (C03 `ReviewReportController`: `4/4` test report unverified pass do sinh viên chạy tay trên PowerShell và IntelliJ IDEA), `dfe85db` (C04 cập nhật quyền `EMAIL_VERIFIED` cho các test mutation hiện có — sinh viên tự chạy và xác nhận xanh **`40/40`**: `ReviewControllerTest` 15/15, `ReviewReportControllerTest` 10/10, `ReviewControllerIT` 8/8, `ReviewReportControllerIT` 7/7), và C05 đồng bộ `git diff --no-index specs/070-review-cooksnap/tasks.md src/specs/070-review-cooksnap/tasks.md` trả về exit code `0`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini)**, truy cập ngày 15/12/2026 và 16/12/2026; prompt: đọc trước toàn bộ 7 nhóm tệp SSoT (`test-cases.md`, `specs/070-review-cooksnap/tasks.md`, `VerifiedEmailRequired`, `SecurityExceptionAdvice`, `RecipeDraftController`, `ReviewController`, `ReviewReportController` và 4 suite test controller `070`), rồi làm việc từng bước theo đúng 5 commit TDD cho `SCRUM-130` trên nhánh `fix/SCRUM-130-review-verified-email` và dừng sau mỗi commit để sinh viên kiểm tra/chạy test xác nhận; AI hỗ trợ viết bộ test RED (C01), bổ sung `@VerifiedEmailRequired` lên 6 method mutation của `ReviewController` (C02) và 4 endpoint `@PostMapping` của `ReviewReportController` (C03), cập nhật mock/security context `EMAIL_VERIFIED` cho các ca test hiện có (C04), cập nhật ghi chú `G-010-01` + đồng bộ mirror 0-diff + ghi `Mục 23` (C05); sinh viên rà soát nguyên nhân 10 test RED ở C01, tự chạy kiểm chứng C03 trên PowerShell & IntelliJ IDEA (`4/4` pass), tự chạy đủ 4 suite Unit/IT ở C04 xác nhận `40/40` pass và tự thực hiện commit `dfe85db` trước khi chốt C05.
+
+---
+
+### 23.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2026-12-15 — Khởi tạo Giai đoạn 1A SCRUM-130 theo quy trình 5 commit TDD):
+"[GIAI ĐOẠN 1A — Jira SCRUM-130 (G-010-01 / G-070-01-02) — 5 COMMITS TDD]
+Nguyên tắc cứng: Làm việc từng bước cùng tôi; KHÔNG tự gộp nhiều bước vào 1 commit và KHÔNG tự suy diễn ngoài mã nguồn/tài liệu thật của repo. Trước khi sửa bất kỳ file nào, PHẢI đọc test-cases.md (§8.3 G-070-01-02, §8.5 TC-UC-070-01-11), specs/070-review-cooksnap/tasks.md (G-010-01), VerifiedEmailRequired.java, SecurityExceptionAdvice.java, RecipeDraftController.java (L68), ReviewController.java, ReviewReportController.java và 4 file test controller của 070.
+Thực hiện đúng 5 commit trên nhánh fix/SCRUM-130-review-verified-email (dừng sau mỗi commit): C01 viết test RED xác nhận lỗi hiện tại trên main; C02 gắn @VerifiedEmailRequired lên 6 mutation endpoints của ReviewController (giữ getRecipeReviews công khai); C03 gắn @VerifiedEmailRequired lên 4 POST endpoints của ReviewReportController; C04 cập nhật test hiện có bổ sung EMAIL_VERIFIED và hướng dẫn chạy xanh 100% 4 suite trước khi commit; C05 cập nhật G-010-01 trong tasks.md, đồng bộ mirror 0-diff, ghi Mục 23 vào ai_log_chung.md và xuất tiêu đề/mô tả PR 1A."
+
+Prompt 2 (2026-12-15 — Xác nhận tạo Commit C01 sau khi xem kết quả RED):
+"tôi xác nhận"
+
+Prompt 3 (2026-12-16 — Yêu cầu giải thích chi tiết các ca test fail ở C01):
+"hãy giải thích các test fail ở commit trước, nguyên nhân vì sao test fail, các test nào bị fail và hướng giải quyết"
+
+Prompt 4 (2026-12-16 — Tiến hành Commit C02 và Commit C03):
+"tiến hành với commit c02"
+"hãy tiếp tục sửa commit c03"
+
+Prompt 5 (2026-12-16 — Xác nhận C03 pass, thực hiện C04, gửi log 40/40 test pass, tự commit C04 và chuyển sang C05):
+"tôi đã chạy trên powershell của wikicook và cả inteliji, cả 4 bài test đều pass. Hãy tiếp tục với C04"
+"[Dán toàn bộ kết quả chạy 4 suite: ReviewControllerTest 15/15, ReviewReportControllerTest 10/10, ReviewControllerIT 8/8, ReviewReportControllerIT 7/7] Phần commit tôi sẽ làm, bạn check kết quả chạy test này"
+"tiếp tục với C05"
+```
+
+---
+
+### 23.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- **Commit C01 (`58584b4`):** Các ca kiểm thử RED xác minh chặn `403 EMAIL_NOT_VERIFIED` cho tài khoản chưa xác minh email (`ROLE_MEMBER`, không có `EMAIL_VERIFIED`) và giữ mở `GET /api/v1/recipes/{recipeId}/reviews` trong `ReviewControllerTest`, `ReviewReportControllerTest`, `ReviewControllerIT`, `ReviewReportControllerIT` (kèm `@EnableMethodSecurity` + `SecurityExceptionAdvice` cho slice `@WebMvcTest`).
+- **Commit C02 (`b213e6d`):** Gắn `@VerifiedEmailRequired` lên 6 method mutation trong `ReviewController.java` (`createReviewMultipart`, `createReviewJson`, `updateReviewMultipart`, `updateReviewJson`, `deleteReview`, `toggleHelpfulVote`), giữ `getRecipeReviews` công khai.
+- **Commit C03 (`0dc1772`):** Gắn `@VerifiedEmailRequired` lên 4 endpoint `@PostMapping` trong `ReviewReportController.java` (`reportReview`, `reportCooksnap`, `reportRecipe`, `reportUser`).
+- **Commit C04 (`dfe85db`):** Bổ sung `@WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})` trong 2 `*Test` và helper `verifiedMember()` (`.with(verifiedMember())`) trong 2 `*IT` cho các test mutation hiện có (giữ nguyên các test guest/unverified).
+- **Commit C05:** Cập nhật ghi chú `G-010-01` / `G-070-01-02` trong `specs/070-review-cooksnap/tasks.md`, đồng bộ `src/specs/070-review-cooksnap/tasks.md`, ghi nhận `Mục 23` này và soạn tiêu đề/mô tả PR 1A.
+
+---
+
+### 23.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+
+| Hạng mục kiểm soát | Quyết định của sinh viên | Phân tích lý do kỹ thuật & Xác minh thực tế |
+|---|---|---|
+| **Kiểm soát kỷ luật TDD 5 commit độc lập** | **Dừng duyệt sau từng commit**, cấm gộp bước | Bảo đảm lịch sử git minh bạch cho reviewer: C01 tái hiện RED (`10/12` fail, `2/2` GET pass) trước khi đụng mã nguồn sản xuất; C02 và C03 tách riêng theo từng controller; C04 chỉ cập nhật security context của test cũ. |
+| **Đối chiếu nguyên nhân RED ở C01** | **Yêu cầu giải trình rõ** từng test fail, nguyên nhân cơ chế Spring Method Security và phương án xử lý trước khi cho phép chuyển C02 | Xác nhận cơ chế `@VerifiedEmailRequired` (`@PreAuthorize("hasAuthority('EMAIL_VERIFIED')")`) + `SecurityExceptionAdvice` chặn trước khi vào controller (`verifyNoInteractions` trên service), khớp hoàn toàn mẫu `RecipeDraftController.java:68` và `PermissionMatrixIT`. |
+| **Chủ động chạy test tay C03 trên hai môi trường** | **Tự chạy kiểm chứng** trên PowerShell và IntelliJ IDEA | Xác nhận `4/4` ca test unverified mới của `ReviewReportControllerTest` đều PASS (`403 EMAIL_NOT_VERIFIED`) sau C03 trước khi cho phép chuyển sang C04. |
+| **Nghiệm thu xanh 100% 4 suite Unit + Integration & tự commit C04** | **Tự chạy cả 4 suite** (`ReviewControllerTest`, `ReviewReportControllerTest`, `ReviewControllerIT`, `ReviewReportControllerIT`) và tự thực hiện commit `dfe85db` | Xác nhận `40/40` ca kiểm thử PASS (25 Unit + 15 Integration với PostgreSQL Testcontainers, gồm cả các ca mới `SCRUM-130` và toàn bộ ca hồi quy cũ như self-review, duplicate, rate-limit, auto-quarantine 10 reports, public guest GET). |
+| **Kiểm tra phạm vi ảnh hưởng liên module & đồng bộ mirror** | **Xác minh không làm vỡ test khác** (`AdminReportControllerIT` đã dùng `AuthTestSupport` có `emailVerified = true`; `CooksnapMediaController` chỉ có `GET` công khai) và giữ `tasks.md` ở trạng thái chờ RC retest | Không vội đóng `TC-UC-070-01-11` trong `docs/test/test-cases.md` trước khi retest trên bản RC; xác nhận `git diff --no-index specs/070-review-cooksnap/tasks.md src/specs/070-review-cooksnap/tasks.md` trả về exit code `0`. |
+
+#### Kết quả nghiệm thu cuối nhánh (Final Verified Outcomes)
+- **Production code (`2` file):** `ReviewController.java` (`+7` dòng: `@VerifiedEmailRequired` trên 6 mutation endpoints, giữ `getRecipeReviews` công khai) và `ReviewReportController.java` (`+5` dòng: `@VerifiedEmailRequired` trên 4 report endpoints).
+- **Test suites (`4` file — `40/40` PASS):** `ReviewControllerTest` (`15/15`), `ReviewReportControllerTest` (`10/10`), `ReviewControllerIT` (`8/8`), `ReviewReportControllerIT` (`7/7`).
+- **Tài liệu & Mirror (`3` file):** `specs/070-review-cooksnap/tasks.md` ↔ `src/specs/070-review-cooksnap/tasks.md` (`0` khác biệt) và `docs/ai_log/ai_log_chung.md` (Mục lục + `Mục 23`).
