@@ -132,10 +132,12 @@ public class ReviewController {
         if (rating == null || rating < 1 || rating > 5) {
             throw new CooksnapProcessingException("Điểm đánh giá phải từ 1 đến 5 sao.");
         }
-        if (comment == null || comment.trim().length() < 10 || comment.length() > 2000) {
+        String trimmedComment = comment != null ? comment.trim() : null;
+        if (trimmedComment == null || trimmedComment.length() < 10 || trimmedComment.length() > 2000) {
             throw new CooksnapProcessingException("Nhận xét phải có từ 10 đến 2000 ký tự.");
         }
-        if (substitutionTip != null && substitutionTip.length() > 500) {
+        String trimmedTip = substitutionTip != null ? substitutionTip.trim() : null;
+        if (trimmedTip != null && trimmedTip.length() > 500) {
             throw new CooksnapProcessingException("Mẹo thay thế nguyên liệu tối đa 500 ký tự.");
         }
     }
