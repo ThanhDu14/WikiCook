@@ -4,7 +4,9 @@
 
 **Created**: 2026-10-08
 
-**Status**: Partially implemented (reconciled with `main @ 1608215` on 08/12/2026). The week-7 scope is on main: backend PR #129, wizard/autosave/My Recipes PR #128 and acceptance PR #147. Of the 42 tasks in [tasks.md](tasks.md), 32 are done and 10 are open. Still open: the public Recipe Detail page (open PR #119), editing a published recipe, archive/restore/delete, step photos and the RC quickstart run.
+**Status (13/12/2026)**: The week-7 checklist has 41 of 42 tasks checked after T030 acceptance. Recipe Detail landed in [#119](https://github.com/ThanhDu14/WikiCook/pull/119). T042 remains open for the release candidate. This count applies only to [the scoped task list](tasks.md), not all later user stories.
+
+**Historical status**: Partially implemented (reconciled with `main @ 1608215` on 08/12/2026). The week-7 scope is on main: backend PR #129, wizard/autosave/My Recipes PR #128 and acceptance PR #147. Of the 42 tasks in [tasks.md](tasks.md), 32 are done and 10 are open. Still open: the public Recipe Detail page (open PR #119), editing a published recipe, archive/restore/delete, step photos and the RC quickstart run.
 
 **Input**: User description: "Signed-in users with a verified email (Member and above, spec 010 FR-006)
 create recipes through a 6-step wizard that validates each step: (1) general information, (2)
@@ -126,6 +128,9 @@ typed content present.
 3. **Given** the network is lost, **When** the user keeps editing, **Then** changes are kept on the
    device, the indicator shows "Offline — changes saved on this device", and they are sent
    automatically once the connection returns.
+   After the latest changes are acknowledged, the device keeps a clean copy scoped to the author
+   for offline reopening. An earlier save response must not clear newer edits or a pending cover.
+   Reopening a clean copy online refreshes it without asking the author to resolve a conflict.
 4. **Given** the session expires while editing, **When** the next save happens, **Then** the user is
    asked to sign in again in place and, after signing in, the unsaved changes are saved without
    retyping.
