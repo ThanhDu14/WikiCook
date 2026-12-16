@@ -1,0 +1,35 @@
+# terraform.tfvars.example — demo environment
+# Sao chép thành terraform.tfvars và điền giá trị thực (file này được commit, tfvars thì không).
+# app_image_tag do scripts/deploy-backend.sh ghi vào image.auto.tfvars.
+
+# AWS region
+aws_region = "ap-southeast-1"
+
+# Tên dự án
+project_name = "wikicook"
+
+# Label môi trường (không thay đổi)
+environment = "demo"
+
+# Tên S3 bucket chứa Terraform state (lấy từ output của bootstrap)
+# Ví dụ: "wikicook-terraform-state-123456789012"
+state_bucket = "wikicook-terraform-state-ACCOUNT_ID"
+
+# Workload chạy ở AZ đầu; AZ thứ hai chỉ có subnet (ALB, RDS subnet group bắt buộc 2 AZ)
+availability_zones = ["ap-southeast-1a", "ap-southeast-1b"]
+
+# 1 task 1 vCPU / 2 GB: Spring Boot khởi động và gọi AI ổn định
+task_cpu    = 1024
+task_memory = 2048
+
+# mock khi chưa có Gemini key; đổi "live" sau khi chạy scripts/set-secrets.sh
+ai_mode = "mock"
+
+# db.t4g.small nếu import nhiều embedding (build index HNSW nhanh hơn)
+db_instance_class = "db.t4g.micro"
+
+# WAF trên CloudFront (~0.5 USD cho 3 ngày)
+enable_waf = false
+
+# Nhận alarm CloudWatch (mỗi địa chỉ phải bấm xác nhận subscription)
+alarm_emails = ["you@example.com"]
