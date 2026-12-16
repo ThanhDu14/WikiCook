@@ -9,7 +9,7 @@
 | Date | Version | Author | Change |
 | --- | --- | --- | --- |
 | 13/12/2026 | 0.1-draft | Mai Văn Hiển, with Claude Code | First compilation of team, Spec Kit, AI, SDLC and individual reflections. Contributions from Chung and Dự are not yet confirmed. |
-| 16/12/2026 | 0.2-draft | Mai Văn Hiển, with Claude Code | Replaced §5.4 with the paragraph Chung confirmed on [#182](https://github.com/ThanhDu14/WikiCook/pull/182#issuecomment-7741019418). Dự's paragraph is not yet confirmed. |
+| 16/12/2026 | 0.2-draft | Mai Văn Hiển, with Claude Code | Replaced §5.4 with the paragraph Chung confirmed on [#182](https://github.com/ThanhDu14/WikiCook/pull/182#issuecomment-7741019418). Updated the status of PR #162 in §5.3. Dự's paragraph is not yet confirmed. |
 
 ## Scope and Sources
 *Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
@@ -109,7 +109,7 @@ As Product Owner and Requirements Lead in Sprint 5 (PA5), I finalized the Vision
 ### 5.3. Mai Văn Hiển
 *Performed by: Mai Văn Hiển (MaiHien3507), drafted by Claude Code from Hiển's answers | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507)*
 
-I was mainly responsible for the architecture work, including the C4 diagrams, deployment view and database schema (SCRUM-80, SCRUM-81 and SCRUM-110; PR #106 merged, PR #162 still open). I used AI to write Spec Kit and project documents, to write code and tests, and to review pull requests and analyse errors. I checked its output by reading the diffs, comparing them with the specifications and asking it to fix what did not match. My biggest difficulty was that the AI sometimes made mistakes or decided things the team had not agreed on, so I cross-checked its answers against the specifications and the code instead of trusting them immediately. Next time I would run more tests myself and spend more effort understanding the code rather than relying on AI.
+I was mainly responsible for the architecture work, including the C4 diagrams, deployment view and database schema (SCRUM-80, SCRUM-81 and SCRUM-110; PR #106 and PR #162 merged). I used AI to write Spec Kit and project documents, to write code and tests, and to review pull requests and analyse errors. I checked its output by reading the diffs, comparing them with the specifications and asking it to fix what did not match. My biggest difficulty was that the AI sometimes made mistakes or decided things the team had not agreed on, so I cross-checked its answers against the specifications and the code instead of trusting them immediately. Next time I would run more tests myself and spend more effort understanding the code rather than relying on AI.
 
 ### 5.4. Trần Nguyễn Công Chung
 *Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507)*
