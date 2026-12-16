@@ -208,5 +208,44 @@ class ReviewControllerIT extends AbstractPostgresIT {
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.type").value("https://wikicook.com/errors/self-helpful-vote-forbidden"));
     }
+
+    @Test
+    @DisplayName("G-070-01-03: Forged X-Forwarded-For headers do not bypass 5-per-10m rate limit (TC-UC-070-01-14/15)")
+    void testForgedXForwardedForCannotBypassRateLimit() throws Exception {
+        CreateReviewRequest req = new CreateReviewRequest((short) 5, "Đánh giá kiểm tra giới hạn tốc độ!", null);
+        String payload = json.writeValueAsString(req);
+
+        // Request 1 succeeds (201), requests 2..5 hit duplicate check (409) and count toward the 5-request window
+        mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .header(HeaderCurrentUser.HEADER, reviewerId2)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(payload))
+                .andExpect(status().isCreated());
+
+        for (int i = 2; i <= 5; i++) {
+            mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                            .header(HeaderCurrentUser.HEADER, reviewerId2)
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(payload))
+                    .andExpect(status().isConflict());
+        }
+
+        // Requests 6 and 7 with spoofed X-Forwarded-For must still be blocked with 429
+        mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .header(HeaderCurrentUser.HEADER, reviewerId2)
+                        .header("X-Forwarded-For", "203.0.113.7")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(payload))
+                .andExpect(status().isTooManyRequests())
+                .andExpect(jsonPath("$.type").value("https://wikicook.com/errors/rate-limit-exceeded"));
+
+        mvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .header(HeaderCurrentUser.HEADER, reviewerId2)
+                        .header("X-Forwarded-For", "203.0.113.8")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(payload))
+                .andExpect(status().isTooManyRequests())
+                .andExpect(jsonPath("$.type").value("https://wikicook.com/errors/rate-limit-exceeded"));
+    }
 }
 

@@ -370,5 +370,37 @@ class ReviewControllerTest {
         assertThat(captor.getValue().comment()).isEqualTo("Món phở bò thơm ngon đậm đà!");
         assertThat(captor.getValue().substitutionTip()).isEqualTo("Thêm chút hành phi");
     }
+
+    @Test
+    @DisplayName("G-070-01-03: POST JSON ignores client-forged X-Forwarded-For header when resolving client IP")
+    void testCreateReviewJsonIgnoresSpoofedXForwardedForHeader() throws Exception {
+        Long recipeId = 105L;
+        Long userId = 200L;
+        when(currentUserId.requireId()).thenReturn(userId);
+
+        CreateReviewRequest request = new CreateReviewRequest(
+                (short) 5,
+                "Món phở bò thơm ngon đậm đà, nước dùng rất trong!",
+                null
+        );
+        ReviewResponse response = new ReviewResponse(
+                1L, recipeId,
+                new ReviewAuthorDto(userId, "Chung Tran", null, "MEMBER", false),
+                (short) 5, request.comment(), null,
+                List.of(), 0, false, Instant.now(), Instant.now(), true
+        );
+        when(reviewService.createReview(eq(recipeId), eq(userId), anyString(), any(CreateReviewRequest.class), isNull()))
+                .thenReturn(response);
+
+        mockMvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .header("X-Forwarded-For", "203.0.113.7")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isCreated());
+
+        ArgumentCaptor<String> ipCaptor = ArgumentCaptor.forClass(String.class);
+        verify(reviewService).createReview(eq(recipeId), eq(userId), ipCaptor.capture(), any(CreateReviewRequest.class), isNull());
+        assertThat(ipCaptor.getValue()).isEqualTo("127.0.0.1");
+    }
 }
 
