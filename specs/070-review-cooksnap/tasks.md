@@ -84,6 +84,8 @@ Open backend follow-up (`G-010-01`): Confirmed directly in `ReviewController.jav
 
 Backend follow-up (`G-070-01-01`, `SCRUM-135`, updated 2026-12-16): Added compact constructors in `CreateReviewRequest.java` and `UpdateReviewRequest.java` to trim `comment` and `substitutionTip` (normalizing blank `substitutionTip` to `null`) before Bean Validation (`@Valid`) and persistence, and aligned `ReviewController.validateReviewInput` (multipart) to enforce `10..2000` / `<= 500` on trimmed values so padded short comments such as `"   Ngon lắm   "` (8 trimmed characters) return `400` on both JSON and multipart endpoints. Verified by `29/29` unit tests (`ReviewControllerTest` 13/13, `ReviewServiceTest` 16/16); **pending RC retest confirmation** for `TC-UC-070-01-05` (`docs/test/test-cases.md` §8.3 / §8.5).
 
+Backend follow-up (`G-070-01-03`, `SCRUM-136`, updated 2026-12-16): Keyed `RateLimitingService` strictly by authenticated `userId` (`"user:" + userId`, with `"ip:"` defensive fallback when `userId == null`) and removed manual `X-Forwarded-For` leftmost-IP parsing from `ReviewController.resolveClientIp` so it uses `request.getRemoteAddr()` consistently with `server.forward-headers-strategy: native` and `AuthController.java`. Spoofed `X-Forwarded-For` headers can no longer reset the 5-per-10-minute quota (`FR-021`). Verified by `17/17` unit tests (`RateLimitingServiceTest` 3/3, `ReviewControllerTest` 14/14) plus IT coverage added in `ReviewControllerIT`; **pending RC retest confirmation** for `TC-UC-070-01-14` / `TC-UC-070-01-15` (`docs/test/test-cases.md` §8.3 / §8.5).
+
 ---
 
 ## Path Conventions

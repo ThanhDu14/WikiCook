@@ -27,6 +27,7 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 21 | 2026-12-08 – 2026-12-12 | Soạn bộ PA5 Manual Test Cases `UC-050-01` (`TC-UC-050-01-01`–`15`), rà soát `24` file test Vitest (gồm `recipeReader.test.ts` từ PR `#150`), xử lý các vòng review PR `#159` của `@LqHung06` (đổi probe ảnh sang `GET`) và đồng bộ `main` (`SCRUM-106`) | `docs/test/test-cases.md` (Section 6), `docs/ai_log/ai_log_chung.md` |
 | 22 | 2026-12-08 – 2026-12-12 | Đối soát Spec Kit Backend Feature `070-review-cooksnap` (`SCRUM-128` thuộc `SCRUM-92`), cập nhật re-baseline sau `PR #119` (`47/16`, `V504`, `WIKICOOK_MEDIA_STORAGE`), đồng bộ zero-diff sang `src/specs/070-review-cooksnap/` và xử lý review PR `#160` | `specs/070-review-cooksnap/`, `src/specs/070-review-cooksnap/`, `docs/ai_log/ai_log_chung.md` |
 | 24 | 2026-12-16 | Sửa lỗi kiểm tra độ dài chuỗi đệm khoảng trắng `G-070-01-01` / `TC-UC-070-01-05` (`SCRUM-135`) theo 3 commit TDD: trim `comment` và `substitutionTip` trước Bean Validation và khi lưu DB, thống nhất JSON với multipart, xác nhận xanh `29/29` unit test và đồng bộ mirror `tasks.md` | `com.wikicook.review.{dto,controller}`, `specs/070-review-cooksnap/tasks.md`, `src/specs/070-review-cooksnap/tasks.md`, `docs/ai_log/ai_log_chung.md` |
+| 25 | 2026-12-16 | Sửa lỗi giả mạo `X-Forwarded-For` vượt rate limit `G-070-01-03` / `TC-UC-070-01-15` (`SCRUM-136`) theo 3 commit TDD: khóa `RateLimitingService` theo `userId`, bỏ tự cắt `X-Forwarded-For` trong `ReviewController.resolveClientIp`, xác nhận xanh `17/17` unit test và đồng bộ mirror `tasks.md` | `com.wikicook.review.{service,controller}`, `specs/070-review-cooksnap/tasks.md`, `src/specs/070-review-cooksnap/tasks.md`, `docs/ai_log/ai_log_chung.md` |
 
 ---
 
@@ -1345,3 +1346,62 @@ Prompt 2 (2026-12-16 — Triển khai sửa code Commit C07 và rà soát phạm
 - **Production code (`3` file):** `CreateReviewRequest.java`, `UpdateReviewRequest.java`, `ReviewController.java` (`+22/-4` dòng).
 - **Unit tests (`2` file — `29/29` PASS):** `ReviewControllerTest` (`13/13`), `ReviewServiceTest` (`16/16`).
 - **Tài liệu & Mirror (`3` file):** `specs/070-review-cooksnap/tasks.md` ↔ `src/specs/070-review-cooksnap/tasks.md` (`0` khác biệt) và `docs/ai_log/ai_log_chung.md` (Mục lục dòng `24` + `Mục 24`).
+
+---
+
+## Mục 25: Ngăn giả mạo `X-Forwarded-For` vượt giới hạn tốc độ đánh giá (`SCRUM-136` / `G-070-01-03` / `TC-UC-070-01-15`)
+
+### 25.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 25** \| **Ngày thực hiện:** 2026-12-16 |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | [SCRUM-136](https://wikicook.atlassian.net/browse/SCRUM-136) (Giai đoạn 1B-2 — Bug `G-070-01-03`, liên kết `TC-UC-070-01-14` & `TC-UC-070-01-15`, Spec `070` `FR-021` / `AF 1.10` / Anti-spam): Ngăn client giả mạo header `X-Forwarded-For` để reset giới hạn 5 đánh giá / 10 phút trong `RateLimitingService` và `ReviewController` |
+| **Tài liệu & Mã nguồn liên quan** | `docs/test/test-cases.md` (§8.2 `TC-UC-070-01-14`/`15`, §8.3 `G-070-01-03`), `specs/070-review-cooksnap/{spec.md,tasks.md}`, `src/specs/070-review-cooksnap/tasks.md`, `src/backend/wikicook-app/src/main/resources/application.yml` (`server.forward-headers-strategy: native`), `src/backend/wikicook-app/src/main/java/com/wikicook/auth/controller/AuthController.java` (mẫu `clientIp`), `src/backend/wikicook-app/src/main/java/com/wikicook/review/{service/RateLimitingService.java,controller/ReviewController.java}`, `src/backend/wikicook-app/src/test/java/com/wikicook/review/{service/RateLimitingServiceTest.java,controller/ReviewControllerTest.java,controller/ReviewControllerIT.java}` |
+| **Công cụ AI & Model** | Google Antigravity (Gemini), IntelliJ IDEA, Maven Surefire, Git CLI |
+| **Mục đích làm việc** | Khắc phục lỗ hổng anti-spam `G-070-01-03` (key `"userId:clientIp"` kết hợp cắt phần tử đầu tiên của `X-Forwarded-For` khiến client tự chèn `X-Forwarded-For: 203.0.113.7` / `203.0.113.8` mở bucket mới và vượt trần `429`) theo đúng 3 commit TDD (C09 test RED → C10 khóa key theo `userId` & bỏ tự cắt `X-Forwarded-For` → C11 cập nhật `tasks.md`, đồng bộ mirror 0-diff và ghi nhận `Mục 25`). |
+| **Nhánh Git** | `fix/070-review-validation-ratelimit` (tiếp nối sau `dd4e616`) |
+| **Minh chứng (Evidence)** | Commit C09 (`98f75b6`): 2 unit test mới xác nhận RED (`RateLimitingServiceTest` không ném `429` khi đổi IP sang `203.0.113.7`; `ReviewControllerTest` nhận `203.0.113.7` thay vì `127.0.0.1`) + bổ sung IT tái hiện `TC-UC-070-01-14`/`15` trong `ReviewControllerIT`; Commit C10 (`a5fab1e`): khóa key theo `"user:" + userId` và dùng `request.getRemoteAddr()`, sinh viên tự chạy xác nhận xanh **`17/17`** (`RateLimitingServiceTest` 3/3, `ReviewControllerTest` 14/14); Commit C11: `git diff --no-index specs/070-review-cooksnap/tasks.md src/specs/070-review-cooksnap/tasks.md` exit `0`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini)**, truy cập ngày 16/12/2026; prompt: phân tích cơ chế key hiện tại của `RateLimitingService.checkRateLimit(Long userId, String clientIp)` và `ReviewController.resolveClientIp`, đề xuất bản sửa tối giản chuẩn bảo mật bám `G-070-01-03` (`TC-UC-070-01-14`/`15`, `FR-021`) và chờ duyệt trước khi thực hiện 3 commit TDD cho `SCRUM-136` (C09 test RED giả mạo `X-Forwarded-For`; C10 sửa `RateLimitingService` + `ReviewController`; C11 cập nhật `tasks.md` + đồng bộ mirror 0-diff + ghi `Mục 25`); AI hỗ trợ đối chiếu `application.yml` (`forward-headers-strategy: native`) và `AuthController.java`, viết test RED ở cả 3 lớp (`RateLimitingServiceTest`, `ReviewControllerTest`, `ReviewControllerIT`) và áp dụng bản sửa phòng thủ 2 lớp; sinh viên duyệt phương án trước khi sửa, tự chạy kiểm chứng xanh `17/17` (`RateLimitingServiceTest` 3/3, `ReviewControllerTest` 14/14) và trực tiếp thực hiện các commit C09 (`98f75b6`), C10 (`a5fab1e`) và C11.
+
+---
+
+### 25.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2026-12-16 — Phân tích & lập kế hoạch Giai đoạn 1B-2 SCRUM-136 theo 3 commit TDD):
+"[GIAI ĐOẠN 1B-2 — Jira SCRUM-136 (G-070-01-03 / TC-UC-070-01-15) — 3 COMMITS TDD]
+Đứng trên nhánh fix/070-review-validation-ratelimit. Nguyên tắc cứng: đọc kỹ docs/test/test-cases.md (§8.2 TC-UC-070-01-14, 15 và §8.3 G-070-01-03), specs/070-review-cooksnap/spec.md (AF 1.10 / Anti-spam), ReviewController.java (resolveClientIp), RateLimitingService.java, RateLimitingServiceTest.java, ReviewControllerTest.java, ReviewControllerIT.java.
+1. Phân tích cơ chế key hiện tại của RateLimitingService.checkRateLimit(Long userId, String clientIp) và đề xuất bản sửa tối giản, chuẩn bảo mật (khóa theo userId đã xác thực, không tin giá trị đầu của X-Forwarded-For do client tự ghi; đảm bảo TC-UC-070-01-14 và 15 đều trả 429 từ request thứ 6 bất kể X-Forwarded-For thay đổi). Dừng chờ tôi duyệt phương án trước khi sửa.
+2. Thực hiện đúng 3 commit: C09 viết test RED giả mạo X-Forwarded-For; C10 sửa RateLimitingService.java / ReviewController.java và xác nhận GREEN; C11 cập nhật tasks.md + đồng bộ 0-diff + thêm Mục 25 vào ai_log_chung.md."
+
+Prompt 2 (2026-12-16 — Gửi kết quả chạy test C10 và hoàn tất Commit C11):
+"[Gửi kết quả chạy RateLimitingServiceTest 3/3 PASS và ReviewControllerTest 14/14 PASS]"
+"Đã hoàn thành commit 10, tiến hành thực hiện commit 11: ghi nhận sửa lỗi và ghi ai_log"
+```
+
+---
+
+### 25.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- **Phân tích & Đề xuất:** Chỉ rõ 2 nguyên nhân kết hợp (key `"userId:clientIp"` trong `RateLimitingService` + tự cắt `X-Forwarded-For.split(",")[0]` trong `ReviewController.resolveClientIp` trái với `server.forward-headers-strategy: native` và `AuthController.java`).
+- **Commit C09 (`98f75b6`):** 3 ca kiểm thử hồi quy mới trong `RateLimitingServiceTest` (`testForgedOrChangedClientIpCannotBypassUserRateLimit`), `ReviewControllerTest` (`testCreateReviewJsonIgnoresSpoofedXForwardedForHeader`) và `ReviewControllerIT` (`testForgedXForwardedForCannotBypassRateLimit`).
+- **Commit C10 (`a5fab1e`):** Khóa key Caffeine theo `"user:" + userId` (fallback `"ip:"` khi `userId == null`) trong `RateLimitingService.java` và dùng `request.getRemoteAddr()` trong `ReviewController.resolveClientIp`.
+- **Commit C11:** Ghi chú cập nhật `G-070-01-03` (`SCRUM-136`) trong `specs/070-review-cooksnap/tasks.md`, bản đồng bộ `src/specs/070-review-cooksnap/tasks.md` và `Mục 25` này.
+
+---
+
+### 25.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+
+| Hạng mục kiểm soát | Quyết định của sinh viên | Phân tích lý do kỹ thuật & Xác minh thực tế |
+|---|---|---|
+| **Thẩm định thiết kế phòng thủ 2 lớp trước khi sửa code** | **Duyệt phương án khóa thuần theo `userId`** + bỏ tự cắt `X-Forwarded-For` | Khớp đúng `FR-021` (giới hạn 5 review / 10 phút theo tài khoản), bảo toàn tính độc lập giữa nhiều tài khoản sau cùng NAT/Wi-Fi, không phá vỡ chữ ký `checkRateLimit(Long, String)` đang được `ReviewService` sử dụng và đồng nhất cơ chế lấy IP với `AuthController.java` + `server.forward-headers-strategy: native`. |
+| **Xác minh RED ở C09 & chạy kiểm chứng tay GREEN ở C10** | **Kiểm tra RED `2/2`** ở C09, sau đó **tự chạy kiểm chứng `17/17` PASS** (`RateLimitingServiceTest` 3/3, `ReviewControllerTest` 14/14) ở C10 | Xác nhận request thứ 6 và thứ 7 với `203.0.113.7` / `203.0.113.8` trên cùng `userId` đều bị chặn `429` và controller bỏ qua header `X-Forwarded-For` giả mạo; giữ nguyên trạng thái `TC-UC-070-01-15` trong `docs/test/test-cases.md` chờ retest trên RC qua nginx `:13000`. |
+| **Đồng bộ mirror Spec Kit 0-diff (C11)** | **Xác minh `git diff --no-index` exit `0`** | Đối chiếu `specs/070-review-cooksnap/tasks.md` và `src/specs/070-review-cooksnap/tasks.md` không có khác biệt. |
+
+#### Kết quả nghiệm thu cuối giai đoạn 1B-2 (Final Verified Outcomes)
+- **Production code (`2` file):** `RateLimitingService.java` (`+6/-3` dòng) và `ReviewController.java` (`+2/-5` dòng).
+- **Unit & Integration tests (`3` file):** `RateLimitingServiceTest` (`3/3` PASS), `ReviewControllerTest` (`14/14` PASS), cùng test IT `testForgedXForwardedForCannotBypassRateLimit` bổ sung trong `ReviewControllerIT`.
+- **Tài liệu & Mirror (`3` file):** `specs/070-review-cooksnap/tasks.md` ↔ `src/specs/070-review-cooksnap/tasks.md` (`0` khác biệt) và `docs/ai_log/ai_log_chung.md` (Mục lục dòng `25` + `Mục 25`).
