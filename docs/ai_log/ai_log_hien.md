@@ -3724,7 +3724,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 |---|---|
 | Ngày | 2026-12-16 (từ 16:51, UTC+7) |
 | Người thực hiện | Mai Văn Hiển |
-| Spec / Tài liệu liên quan | `docs/ai_log/ai_log_hien.md`, `sprint-05-report.md` §3.10 của PR #184, `specs/020`, `040`, `070` |
+| Spec / Tài liệu liên quan | `docs/ai_log/ai_log_hien.md`, `reflective-report.md` §5.4, `sprint-05-report.md` §3.10 của PR #184, `specs/020`, `040`, `070` |
 | Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `2d8e488d` |
 | Mục đích | Gộp `main` vào nhánh PR #182, ghi các phiên còn thiếu (Mục 62 – 65), đối chiếu và phản hồi phần SCRUM-125 theo yêu cầu của Hưng |
 | Nhánh Git | `docs/SCRUM-112-reflective-report`; PR [#182](https://github.com/ThanhDu14/WikiCook/pull/182) |
@@ -3737,11 +3737,16 @@ Có 2 việc cần làm:
 - Hoàn thành công việc trong PR184 mà Hưng nhờ hoàn thiện
 ```
 
+```text
+có, thay §5.4 bằng đoạn của Chung rồi commit và push
+```
+
 ### Tóm tắt phản hồi của AI
 
 - **Conflict:** chỉ ở file log này; giữ Mục 60, 61 của `main` và đặt Mục 59 trước Mục 60.
 - **AI log:** đọc transcript, thêm Mục 62 – 66 và các dòng 55 – 66 trong bảng đầu file. Bỏ các phiên chỉ review PR, hỏi đáp hoặc câu lệnh nhỏ.
 - **SCRUM-125:** xác nhận §3.10 khớp code `main @ 1207a0d`, 306/306 test Vitest pass trong 37 file; đăng [comment trên PR #184](https://github.com/ThanhDu14/WikiCook/pull/184#issuecomment-7766690035) và nêu hai điểm nên bổ sung.
+- **Reflective Report:** thay §5.4 bằng nguyên văn đoạn Chung gửi trên PR #182, bỏ nhãn chưa xác nhận, cập nhật dòng ghi nhận và thêm dòng 0.2-draft. §5.5 của Dự vẫn chưa xác nhận.
 
 ### Phần đã sử dụng / chỉnh sửa / bỏ
 

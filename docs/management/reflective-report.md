@@ -9,6 +9,7 @@
 | Date | Version | Author | Change |
 | --- | --- | --- | --- |
 | 13/12/2026 | 0.1-draft | Mai Văn Hiển, with Claude Code | First compilation of team, Spec Kit, AI, SDLC and individual reflections. Contributions from Chung and Dự are not yet confirmed. |
+| 16/12/2026 | 0.2-draft | Mai Văn Hiển, with Claude Code | Replaced §5.4 with the paragraph Chung confirmed on [#182](https://github.com/ThanhDu14/WikiCook/pull/182#issuecomment-7741019418). Dự's paragraph is not yet confirmed. |
 
 ## Scope and Sources
 *Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
@@ -111,11 +112,9 @@ As Product Owner and Requirements Lead in Sprint 5 (PA5), I finalized the Vision
 I was mainly responsible for the architecture work, including the C4 diagrams, deployment view and database schema (SCRUM-80, SCRUM-81 and SCRUM-110; PR #106 merged, PR #162 still open). I used AI to write Spec Kit and project documents, to write code and tests, and to review pull requests and analyse errors. I checked its output by reading the diffs, comparing them with the specifications and asking it to fix what did not match. My biggest difficulty was that the AI sometimes made mistakes or decided things the team had not agreed on, so I cross-checked its answers against the specifications and the code instead of trusting them immediately. Next time I would run more tests myself and spend more effort understanding the code rather than relying on AI.
 
 ### 5.4. Trần Nguyễn Công Chung
-*Performed by: drafted by Mai Văn Hiển (MaiHien3507) with Claude Code from repository evidence | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Mai Văn Hiển (MaiHien3507)*
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507)*
 
-> **Draft from repository evidence, not yet confirmed by Chung.**
-
-I was responsible for the administration and moderation feature (100, PR #123), fixed the admin image URL bug (SCRUM-129, PR #157), upgraded the PA5 Test Plan (SCRUM-102, PR #158) and wrote 15 manual test cases for Cooking Mode (SCRUM-106, PR #159). I used Google Antigravity to help write code and documents, then checked the results against the source code, Docker and CI. A notable difficulty was going through many review rounds, with PR #159 alone sent back for changes three times. I handled it by rechecking the database schema, public routes and test suite, and then correcting the commands in the test cases.
+As QA Lead and feature developer, I delivered the Reviews and Cooksnap backend (070, PR #93, #108) and the Admin and Moderation module (100, PR #123), fixed the admin media URL bug (SCRUM-129, PR #157), upgraded the PA5 Test Plan (SCRUM-102, PR #158, #170), authored 15 manual test cases for Cooking Mode (SCRUM-106, PR #159), and reconciled the 070 backend Spec Kit and mirror (SCRUM-128, PR #160). I used Google Antigravity to assist with Spec Kit authoring, code/test scaffolding, and documentation drafts, while I verified outputs directly against the source code, Vitest/Maven test suites, Docker Compose, and GitHub Actions CI. My biggest difficulty was handling repeated review rounds and merge conflicts on shared files—PR #159 went through three change-request rounds over executable SQL fixtures and HTTP media probes, and parallel branches repeatedly conflicted in `ai_log_chung.md`. I resolved these issues by checking the actual database schema, Spring Security route rules, and frontend test suite before updating fixtures, switching probes from `HEAD` to `GET`, and synchronizing branches against `main` before merging. Next time, I would verify every test command, fixture, and shared-document baseline against a live local Compose stack before opening a pull request, and keep documentation PRs smaller to reduce review cycles and log conflicts.
 
 ### 5.5. Nguyễn Thành Dự
 *Performed by: drafted by Mai Văn Hiển (MaiHien3507) with Claude Code from repository evidence | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Mai Văn Hiển (MaiHien3507)*
