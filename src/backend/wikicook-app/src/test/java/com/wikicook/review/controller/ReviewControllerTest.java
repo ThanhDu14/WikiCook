@@ -8,6 +8,7 @@ import com.wikicook.review.dto.ReviewAuthorDto;
 import com.wikicook.review.dto.ReviewListResponse;
 import com.wikicook.review.dto.ReviewResponse;
 import com.wikicook.review.dto.UpdateReviewRequest;
+import com.wikicook.review.exception.CooksnapProcessingException;
 import com.wikicook.review.exception.RateLimitExceededException;
 import com.wikicook.review.exception.ReviewAlreadyExistsException;
 import com.wikicook.review.exception.SelfReviewForbiddenException;
@@ -21,6 +22,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -30,6 +32,10 @@ import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.containsInAnyOrder;
+import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.not;
+import static org.hamcrest.Matchers.blankOrNullString;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -401,6 +407,134 @@ class ReviewControllerTest {
         ArgumentCaptor<String> ipCaptor = ArgumentCaptor.forClass(String.class);
         verify(reviewService).createReview(eq(recipeId), eq(userId), ipCaptor.capture(), any(CreateReviewRequest.class), isNull());
         assertThat(ipCaptor.getValue()).isEqualTo("127.0.0.1");
+    }
+
+    @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
+    @DisplayName("G-070-01-04 (SCRUM-137): POST JSON invalid fields returns RFC 7807 validation-error with invalidParams")
+    void testCreateReviewJsonInvalidFieldsReturnsContractBadRequest() throws Exception {
+        String tipTooLong = "a".repeat(501);
+        String rawJson = """
+                {
+                  "rating": 0,
+                  "comment": "Ngắn",
+                  "substitutionTip": "%s"
+                }
+                """.formatted(tipTooLong);
+
+        mockMvc.perform(post("/api/v1/recipes/{recipeId}/reviews", 105L)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(rawJson))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.type").value("https://wikicook.com/errors/validation-error"))
+                .andExpect(jsonPath("$.title").value("Bad Request"))
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.detail").value("Dữ liệu đánh giá không hợp lệ. Vui lòng kiểm tra lại các trường thông tin."))
+                .andExpect(jsonPath("$.invalidParams", hasSize(3)))
+                .andExpect(jsonPath("$.invalidParams[*].name", containsInAnyOrder("rating", "comment", "substitutionTip")))
+                .andExpect(jsonPath("$.invalidParams[?(@.name == 'rating')].reason").isNotEmpty())
+                .andExpect(jsonPath("$.invalidParams[?(@.name == 'comment')].reason").isNotEmpty())
+                .andExpect(jsonPath("$.invalidParams[?(@.name == 'substitutionTip')].reason").isNotEmpty());
+
+        verifyNoInteractions(reviewService);
+    }
+
+    @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
+    @DisplayName("G-070-01-04 (SCRUM-137): POST JSON padded short comment returns validation-error with comment invalidParam")
+    void testCreateReviewJsonPaddedShortCommentReturnsValidationErrorContract() throws Exception {
+        String rawJson = """
+                {
+                  "rating": 5,
+                  "comment": "   Ngon lắm   ",
+                  "substitutionTip": null
+                }
+                """;
+
+        mockMvc.perform(post("/api/v1/recipes/{recipeId}/reviews", 105L)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(rawJson))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.type").value("https://wikicook.com/errors/validation-error"))
+                .andExpect(jsonPath("$.title").value("Bad Request"))
+                .andExpect(jsonPath("$.detail").value("Dữ liệu đánh giá không hợp lệ. Vui lòng kiểm tra lại các trường thông tin."))
+                .andExpect(jsonPath("$.invalidParams[0].name").value("comment"))
+                .andExpect(jsonPath("$.invalidParams[0].reason", not(blankOrNullString())));
+
+        verifyNoInteractions(reviewService);
+    }
+
+    @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
+    @DisplayName("G-070-01-04 (SCRUM-137): PUT JSON invalid fields returns RFC 7807 validation-error with invalidParams")
+    void testUpdateReviewJsonInvalidFieldsReturnsContractBadRequest() throws Exception {
+        String tipTooLong = "b".repeat(501);
+        String rawJson = """
+                {
+                  "rating": 6,
+                  "comment": "Ngắn",
+                  "substitutionTip": "%s",
+                  "removeCooksnapIds": null
+                }
+                """.formatted(tipTooLong);
+
+        mockMvc.perform(put("/api/v1/reviews/{reviewId}", 10L)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(rawJson))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.type").value("https://wikicook.com/errors/validation-error"))
+                .andExpect(jsonPath("$.title").value("Bad Request"))
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.detail").value("Dữ liệu đánh giá không hợp lệ. Vui lòng kiểm tra lại các trường thông tin."))
+                .andExpect(jsonPath("$.invalidParams", hasSize(3)))
+                .andExpect(jsonPath("$.invalidParams[*].name", containsInAnyOrder("rating", "comment", "substitutionTip")));
+
+        verifyNoInteractions(reviewService);
+    }
+
+    @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
+    @DisplayName("G-070-01-04 (SCRUM-137): POST Multipart invalid fields returns RFC 7807 validation-error with invalidParams")
+    void testCreateReviewMultipartInvalidFieldsReturnsContractBadRequest() throws Exception {
+        when(currentUserId.requireId()).thenReturn(200L);
+        String tipTooLong = "c".repeat(501);
+
+        mockMvc.perform(multipart("/api/v1/recipes/{recipeId}/reviews", 105L)
+                        .param("rating", "0")
+                        .param("comment", "   Ngon lắm   ")
+                        .param("substitutionTip", tipTooLong))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.type").value("https://wikicook.com/errors/validation-error"))
+                .andExpect(jsonPath("$.title").value("Bad Request"))
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.detail").value("Dữ liệu đánh giá không hợp lệ. Vui lòng kiểm tra lại các trường thông tin."))
+                .andExpect(jsonPath("$.invalidParams", hasSize(3)))
+                .andExpect(jsonPath("$.invalidParams[*].name", containsInAnyOrder("rating", "comment", "substitutionTip")));
+
+        verifyNoInteractions(reviewService);
+    }
+
+    @Test
+    @WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})
+    @DisplayName("G-070-01-04 (SCRUM-137): Cooksnap file errors keep cooksnap-processing-error type (TC-UC-070-01-17)")
+    void testCreateReviewMultipartFileErrorKeepsCooksnapProcessingErrorType() throws Exception {
+        Long recipeId = 105L;
+        Long userId = 200L;
+        when(currentUserId.requireId()).thenReturn(userId);
+        when(reviewService.createReview(eq(recipeId), eq(userId), anyString(), any(CreateReviewRequest.class), anyList()))
+                .thenThrow(new CooksnapProcessingException("Tối đa 3 ảnh Cooksnap cho mỗi bài đánh giá."));
+
+        MockMultipartFile imageFile = new MockMultipartFile(
+                "cooksnapFiles", "test.jpg", "image/jpeg", new byte[]{1, 2, 3}
+        );
+
+        mockMvc.perform(multipart("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .file(imageFile)
+                        .param("rating", "5")
+                        .param("comment", "Món phở bò thơm ngon đậm đà!"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.type").value("https://wikicook.com/errors/cooksnap-processing-error"))
+                .andExpect(jsonPath("$.detail").value("Tối đa 3 ảnh Cooksnap cho mỗi bài đánh giá."));
     }
 }
 
