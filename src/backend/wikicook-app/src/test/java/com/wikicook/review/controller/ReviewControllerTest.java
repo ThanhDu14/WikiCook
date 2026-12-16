@@ -7,12 +7,14 @@ import com.wikicook.review.dto.RatingSummaryDto;
 import com.wikicook.review.dto.ReviewAuthorDto;
 import com.wikicook.review.dto.ReviewListResponse;
 import com.wikicook.review.dto.ReviewResponse;
+import com.wikicook.review.dto.UpdateReviewRequest;
 import com.wikicook.review.exception.RateLimitExceededException;
 import com.wikicook.review.exception.ReviewAlreadyExistsException;
 import com.wikicook.review.exception.SelfReviewForbiddenException;
 import com.wikicook.review.service.ReviewService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -27,7 +29,10 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -221,6 +226,149 @@ class ReviewControllerTest {
 
         mockMvc.perform(delete("/api/v1/reviews/{reviewId}", reviewId))
                 .andExpect(status().isNoContent());
+    }
+
+    @Test
+    @DisplayName("G-070-01-01: POST JSON rejects padded short comment (<10 chars after trim) with 400")
+    void testCreateReviewJsonPaddedShortCommentReturns400() throws Exception {
+        String rawJson = """
+                {
+                  "rating": 5,
+                  "comment": "   Ngon lắm   ",
+                  "substitutionTip": null
+                }
+                """;
+
+        mockMvc.perform(post("/api/v1/recipes/{recipeId}/reviews", 105L)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(rawJson))
+                .andExpect(status().isBadRequest());
+
+        verifyNoInteractions(reviewService);
+    }
+
+    @Test
+    @DisplayName("G-070-01-01: PUT JSON rejects padded short comment (<10 chars after trim) with 400")
+    void testUpdateReviewJsonPaddedShortCommentReturns400() throws Exception {
+        String rawJson = """
+                {
+                  "rating": 4,
+                  "comment": "   Ngon lắm   ",
+                  "substitutionTip": null,
+                  "removeCooksnapIds": null
+                }
+                """;
+
+        mockMvc.perform(put("/api/v1/reviews/{reviewId}", 10L)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(rawJson))
+                .andExpect(status().isBadRequest());
+
+        verifyNoInteractions(reviewService);
+    }
+
+    @Test
+    @DisplayName("G-070-01-01: POST JSON trims leading/trailing whitespace from comment and substitutionTip")
+    void testCreateReviewJsonTrimsCommentAndSubstitutionTip() throws Exception {
+        Long recipeId = 105L;
+        Long userId = 200L;
+        when(currentUserId.requireId()).thenReturn(userId);
+
+        ReviewResponse response = new ReviewResponse(
+                1L, recipeId,
+                new ReviewAuthorDto(userId, "Chung Tran", null, "MEMBER", false),
+                (short) 5, "Món phở bò thơm ngon đậm đà!", "Thêm chút chanh tươi",
+                List.of(), 0, false, Instant.now(), Instant.now(), true
+        );
+        when(reviewService.createReview(eq(recipeId), eq(userId), anyString(), any(CreateReviewRequest.class), isNull()))
+                .thenReturn(response);
+
+        String rawJson = """
+                {
+                  "rating": 5,
+                  "comment": "   Món phở bò thơm ngon đậm đà!   ",
+                  "substitutionTip": "   Thêm chút chanh tươi   "
+                }
+                """;
+
+        mockMvc.perform(post("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(rawJson))
+                .andExpect(status().isCreated());
+
+        ArgumentCaptor<CreateReviewRequest> captor = ArgumentCaptor.forClass(CreateReviewRequest.class);
+        verify(reviewService).createReview(eq(recipeId), eq(userId), anyString(), captor.capture(), isNull());
+        assertThat(captor.getValue().comment()).isEqualTo("Món phở bò thơm ngon đậm đà!");
+        assertThat(captor.getValue().substitutionTip()).isEqualTo("Thêm chút chanh tươi");
+    }
+
+    @Test
+    @DisplayName("G-070-01-01: PUT JSON trims comment and normalizes blank substitutionTip to null")
+    void testUpdateReviewJsonTrimsCommentAndNormalizesBlankTip() throws Exception {
+        Long reviewId = 10L;
+        Long userId = 200L;
+        when(currentUserId.requireId()).thenReturn(userId);
+
+        ReviewResponse response = new ReviewResponse(
+                reviewId, 105L,
+                new ReviewAuthorDto(userId, "Chung Tran", null, "MEMBER", false),
+                (short) 4, "Sửa lại đánh giá ngon lắm!", null,
+                List.of(), 0, false, Instant.now(), Instant.now(), true
+        );
+        when(reviewService.updateReview(eq(reviewId), eq(userId), any(UpdateReviewRequest.class), isNull()))
+                .thenReturn(response);
+
+        String rawJson = """
+                {
+                  "rating": 4,
+                  "comment": "   Sửa lại đánh giá ngon lắm!   ",
+                  "substitutionTip": "   ",
+                  "removeCooksnapIds": null
+                }
+                """;
+
+        mockMvc.perform(put("/api/v1/reviews/{reviewId}", reviewId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(rawJson))
+                .andExpect(status().isOk());
+
+        ArgumentCaptor<UpdateReviewRequest> captor = ArgumentCaptor.forClass(UpdateReviewRequest.class);
+        verify(reviewService).updateReview(eq(reviewId), eq(userId), captor.capture(), isNull());
+        assertThat(captor.getValue().comment()).isEqualTo("Sửa lại đánh giá ngon lắm!");
+        assertThat(captor.getValue().substitutionTip()).isNull();
+    }
+
+    @Test
+    @DisplayName("G-070-01-01: POST Multipart trims comment and substitutionTip before forwarding to service")
+    void testCreateReviewMultipartTrimsCommentAndSubstitutionTip() throws Exception {
+        Long recipeId = 105L;
+        Long userId = 200L;
+        when(currentUserId.requireId()).thenReturn(userId);
+
+        MockMultipartFile imageFile = new MockMultipartFile(
+                "cooksnapFiles", "test.jpg", "image/jpeg", new byte[]{1, 2, 3}
+        );
+
+        ReviewResponse response = new ReviewResponse(
+                1L, recipeId,
+                new ReviewAuthorDto(userId, "Chung Tran", null, "MEMBER", false),
+                (short) 5, "Món phở bò thơm ngon đậm đà!", "Thêm chút hành phi",
+                List.of(), 0, false, Instant.now(), Instant.now(), true
+        );
+        when(reviewService.createReview(eq(recipeId), eq(userId), anyString(), any(CreateReviewRequest.class), anyList()))
+                .thenReturn(response);
+
+        mockMvc.perform(multipart("/api/v1/recipes/{recipeId}/reviews", recipeId)
+                        .file(imageFile)
+                        .param("rating", "5")
+                        .param("comment", "   Món phở bò thơm ngon đậm đà!   ")
+                        .param("substitutionTip", "   Thêm chút hành phi   "))
+                .andExpect(status().isCreated());
+
+        ArgumentCaptor<CreateReviewRequest> captor = ArgumentCaptor.forClass(CreateReviewRequest.class);
+        verify(reviewService).createReview(eq(recipeId), eq(userId), anyString(), captor.capture(), anyList());
+        assertThat(captor.getValue().comment()).isEqualTo("Món phở bò thơm ngon đậm đà!");
+        assertThat(captor.getValue().substitutionTip()).isEqualTo("Thêm chút hành phi");
     }
 }
 
