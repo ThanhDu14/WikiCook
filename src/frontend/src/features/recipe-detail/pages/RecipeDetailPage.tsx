@@ -10,6 +10,7 @@ import { RecipeIngredientsPanel } from '@/features/shopping-list/components/Reci
 import { ApiError } from '@/shared/api/client';
 import { recipeDetailApi } from '../api';
 import { BlockSlot } from '../components/BlockSlot';
+import { SourceCredit } from '../components/SourceCredit';
 import { StepList } from '../components/StepList';
 import { VideoPlayer } from '../components/VideoPlayer';
 import { videoEmbedUrl } from '../lib/video';
@@ -129,6 +130,20 @@ export function RecipeDetailPage() {
     group.items.map((item) => ({ ...item, group: group.name })),
   );
   const ingredientNames = ingredients.map((item) => item.name);
+  const forShopping = {
+    recipeId: recipe.id,
+    title,
+    baseServings: recipe.servings ?? 1,
+    ingredients: ingredients.map((item) => ({
+      ingredientId: item.ingredientId,
+      name: item.name,
+      quantity: item.quantity,
+      unit: item.unit.name,
+      group: item.group,
+      note: item.note,
+      optional: item.optional,
+    })),
+  };
   const embed = recipe.video ? videoEmbedUrl(recipe.video.url.trim()) : null;
 
   return (
@@ -196,20 +211,7 @@ export function RecipeDetailPage() {
                 <RecipeIngredientsPanel
                   variant="button"
                   onAdded={() => setAllergenCheck('list')}
-                  recipe={{
-                    recipeId: recipe.id,
-                    title,
-                    baseServings: recipe.servings ?? 1,
-                    ingredients: ingredients.map((item) => ({
-                      ingredientId: item.ingredientId,
-                      name: item.name,
-                      quantity: item.quantity,
-                      unit: item.unit.name,
-                      group: item.group,
-                      note: item.note,
-                      optional: item.optional,
-                    })),
-                  }}
+                  recipe={forShopping}
                 />
               )}
             </BlockSlot>
@@ -233,6 +235,7 @@ export function RecipeDetailPage() {
       </div>
 
       <div className="sx-stack wx-detail__main">
+        {ingredients.length > 0 && <RecipeIngredientsPanel variant="list" recipe={forShopping} />}
         {recipe.equipment.length > 0 && (
           <section className="wx-panel" aria-labelledby="equipment-heading">
             <h2 id="equipment-heading" className="wk-h3">
@@ -266,6 +269,8 @@ export function RecipeDetailPage() {
           ) : (
             <p className="wk-muted">{detailText.noSteps}</p>
           )}
+          {/* attribution of an imported recipe (060, scraper licence): small, after the steps */}
+          {recipe.source && <SourceCredit source={recipe.source} />}
         </section>
 
         {embed && (

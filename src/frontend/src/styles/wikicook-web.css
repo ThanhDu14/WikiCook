@@ -309,3 +309,6 @@
 .sl-week{display:grid;gap:var(--space-3)}
 .sl-week__head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-3);padding-bottom:var(--space-2);border-bottom:2px solid var(--color-ink)}
 .sl-week__head .wk-h3{margin:0;font-size:22px}
+/* Recipe page: ingredients to read (no ticks), two columns when wide. */
+.wx-ingredients .wx-ingredient-group ul{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));column-gap:var(--space-6)}
+.wx-ingredients .wx-ingredient-line{min-height:40px;border-bottom:1px dashed var(--color-border)}

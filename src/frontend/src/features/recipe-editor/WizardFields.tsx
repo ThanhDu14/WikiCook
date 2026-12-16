@@ -112,6 +112,7 @@ function CoverDrop({ cover, onCover, saving, issue }: { cover?: string | null; o
         <small className="re-drop__hint">{editorText.coverDrop} · {editorText.coverHint}</small>
       </>}
       <input id={id} className="re-hidden-input" type="file" accept="image/jpeg,image/png,image/webp" disabled={saving} aria-invalid={Boolean(issue)}
+        aria-label={editorText.cover}
         onChange={event => { const file = event.currentTarget.files?.[0]; if (file) onCover(file); }} />
     </label>
     {issue && <small className="wk-error" role="alert">{issueMessage(issue)}</small>}
@@ -238,7 +239,7 @@ export function IngredientFields({ rows, options, change, errorAt, warnings, off
       const issue = (name: string) => errorAt(`ingredients[${index}].${name}`);
       const warning = warnings.find(entry => entry.field === `ingredients[${index}]` || entry.field.startsWith(`ingredients[${index}].`));
       return <fieldset key={row.clientKey} className="re-item re-card">
-        <legend className="re-card__num">{index + 1}</legend>
+        <legend className="re-card__num"><span aria-hidden="true">{index + 1}</span><span className="sr-only">{editorText.ingredients} {index + 1}</span></legend>
         <RowActions index={index} total={rows.length} shift={delta => change(moveRow(rows, index, delta))}
           remove={() => change(rows.filter((_, position) => position !== index))} />
         <div className="re-grid re-ingredient-grid">
@@ -296,7 +297,7 @@ export function StepFields({ rows, change, errorAt }: { rows: Step[]; change: (r
     {rows.map((step, index) => {
       const update = (value: Step) => change(rows.map((entry, position) => position === index ? value : entry));
       return <fieldset key={step.clientKey} className="re-item re-card">
-        <legend className="re-card__num">{index + 1}</legend>
+        <legend className="re-card__num"><span aria-hidden="true">{index + 1}</span><span className="sr-only">{editorText.step} {index + 1}</span></legend>
         <RowActions index={index} total={rows.length} shift={delta => change(moveRow(rows, index, delta))}
           remove={() => change(rows.filter((_, position) => position !== index))} />
         <CountedText label={editorText.instructions} value={step.content} limit={1000} rows={4}

@@ -14,8 +14,11 @@ interface RecipeIngredientsPanelProps {
   importRecipe?: (request: ImportRecipeRequest, idempotencyKey: string) => Promise<unknown>;
   /** Called once the recipe has been added to the shopping list. */
   onAdded?: () => void;
-  /** `button`: only the "Thêm vào danh sách đi chợ" button and its sheet, without the ingredient list. */
-  variant?: 'panel' | 'button';
+  /**
+   * `button`: only the "Thêm vào danh sách đi chợ" button and its sheet; `list`: the ingredients to read, by group,
+   * without ticks, servings or button (the recipe page, design 2026-12-16).
+   */
+  variant?: 'panel' | 'button' | 'list';
 }
 
 const SERVINGS = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 });
@@ -92,12 +95,32 @@ export function RecipeIngredientsPanel({
     />
   );
 
+  const displayGroups = groups.map((group, groupIndex) => ({
+    key: `${group.name ?? ''}-${groupIndex}`, name: group.name,
+    rows: group.rows.map((row, rowIndex) => ({
+      key: `${row.ingredientId}-${rowIndex}`,
+      line: ingredientLine(row.name, row.quantity, row.unit), note: row.note, optional: row.optional,
+    })),
+  }));
+
+  if (variant === 'list') {
+    return (
+      <section className="wx-panel wx-ingredients" aria-labelledby="ingredients-heading">
+        <div className="sx-between">
+          <h2 id="ingredients-heading" className="wk-h3">Nguyên liệu</h2>
+          <span className="wk-small wk-muted">{`${SERVINGS.format(recipe.baseServings)} người`}</span>
+        </div>
+        <IngredientGroups groups={displayGroups} />
+      </section>
+    );
+  }
+
   if (variant === 'button') {
     return (
       <>
         <button className="wk-btn wk-btn--primary" type="button" onClick={openSheet}>
           <Icon name="bag" />
-          Thêm vào đi chợ
+          Thêm vào danh sách đi chợ
         </button>
         {sheet}
       </>
@@ -118,13 +141,7 @@ export function RecipeIngredientsPanel({
           </button>
         </span>
       </div>
-      <IngredientGroups checkable groups={groups.map((group, groupIndex) => ({
-        key: `${group.name ?? ''}-${groupIndex}`, name: group.name,
-        rows: group.rows.map((row, rowIndex) => ({
-          key: `${row.ingredientId}-${rowIndex}`,
-          line: ingredientLine(row.name, row.quantity, row.unit), note: row.note, optional: row.optional,
-        })),
-      }))} />
+      <IngredientGroups checkable groups={displayGroups} />
       {hasOptional && (
         <p className="wk-small wk-muted">Nguyên liệu tùy chọn không được thêm vào danh sách đi chợ.</p>
       )}

@@ -19,7 +19,8 @@ describe('FilterPanel (T031, US2)', () => {
     expect(screen.getByText('Canh / Súp')).toBeInTheDocument();
     expect(screen.getByText('Chiên')).toBeInTheDocument();
     expect(screen.getByText('Luộc')).toBeInTheDocument();
-    expect(screen.getByText('Dưới 30 phút')).toBeInTheDocument();
+    // the time group was dropped from the panel (design 2026-12-16)
+    expect(screen.queryByText('Dưới 30 phút')).not.toBeInTheDocument();
     expect(screen.getByText('Dễ')).toBeInTheDocument();
 
   });
@@ -44,31 +45,18 @@ describe('FilterPanel (T031, US2)', () => {
     expect(handleChange).toHaveBeenLastCalledWith({});
   });
 
-  it('handles time as single choice toggle', async () => {
+  it('handles the diet as a single choice toggle', async () => {
     const handleChange = vi.fn();
-    const { rerender } = render(
-      <FilterPanel
-        options={mockSearchOptions}
-        selected={{}}
-        onChange={handleChange}
-      />,
-    );
+    const diet = mockSearchOptions.diets![0];
+    const { rerender } = render(<FilterPanel options={mockSearchOptions} selected={{}} onChange={handleChange} />);
+    const chip = () => screen.getAllByRole('button').find((b) => b.getAttribute('aria-pressed') !== null && b.closest('div')?.previousElementSibling?.textContent === 'Chế độ ăn')!;
 
-    // Select "Dưới 30 phút"
-    await userEvent.click(screen.getByRole('button', { name: 'Dưới 30 phút' }));
-    expect(handleChange).toHaveBeenCalledWith(expect.objectContaining({ time: 'LE30' }));
+    await userEvent.click(chip());
+    expect(handleChange).toHaveBeenCalledWith(expect.objectContaining({ diet }));
 
-    // When already selected, clicking it toggles off
-    rerender(
-      <FilterPanel
-        options={mockSearchOptions}
-        selected={{ time: 'LE30' }}
-        onChange={handleChange}
-      />,
-    );
-
-    await userEvent.click(screen.getByRole('button', { name: 'Dưới 30 phút' }));
-    expect(handleChange).toHaveBeenCalledWith(expect.objectContaining({ time: undefined }));
+    rerender(<FilterPanel options={mockSearchOptions} selected={{ diet }} onChange={handleChange} />);
+    await userEvent.click(chip());
+    expect(handleChange).toHaveBeenLastCalledWith({});
   });
 
   it('handles cuisine as multi-choice', async () => {
@@ -125,7 +113,7 @@ describe('FilterPanel (T031, US2)', () => {
       />,
     );
 
-    const chip = screen.getByRole('button', { name: 'Dưới 30 phút' });
+    const chip = screen.getByRole('button', { name: 'Dễ' });
     expect(chip).toHaveStyle({ minHeight: '44px' });
   });
 

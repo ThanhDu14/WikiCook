@@ -36,14 +36,14 @@ describe('SearchResultsPage (T025, US1)', () => {
     vi.restoreAllMocks();
   });
 
-  it('clears the calorie band on a second click and preserves the query', async () => {
+  it('clears the calorie band on a second click; picking a filter drops the keyword (design 2026-12-16)', async () => {
     const user = userEvent.setup();
     const { router } = renderSearchResults('/search?q=ga');
     const band = { name: 'Dưới 300 kcal' };
     await user.click(await screen.findByRole('button', { ...band, pressed: false }));
-    expect(router.state.location.search).toContain('calories=UNDER_300');
+    expect(router.state.location.search).toBe('?calories=UNDER_300');
     await user.click(await screen.findByRole('button', { ...band, pressed: true }));
-    expect(router.state.location.search).toBe('?q=ga');
+    expect(router.state.location.search).toBe('');
   });
 
   it('clears a calorie band applied from the URL through the mobile sheet', async () => {
@@ -54,7 +54,7 @@ describe('SearchResultsPage (T025, US1)', () => {
     const sheet = within(await screen.findByRole('dialog'));
     await user.click(sheet.getByRole('button', { name: 'Dưới 300 kcal', pressed: true }));
     await user.click(sheet.getByRole('button', { name: /Hiện .* kết quả/ }));
-    expect(router.state.location.search).toBe('?q=ga');
+    expect(router.state.location.search).toBe('');
   });
 
   it('displays loading skeleton while fetching initial results', async () => {

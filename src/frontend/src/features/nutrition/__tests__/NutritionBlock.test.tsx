@@ -67,24 +67,24 @@ describe('NutritionBlock (090 US1, T039)', () => {
     expect(disclaimer()).toBeVisible();
   });
 
-  it.each(['AVAILABLE', 'CALCULATING', 'NO_DATA'] as const)(
+  it.each(['AVAILABLE', 'CALCULATING'] as const)(
     'shows the disclaimer without expanding anything in state %s (US1-2, FR-016)',
     async (state) => {
       serve(state === 'AVAILABLE' ? available : empty(state));
       render(<NutritionBlock recipeId={RECIPE} />);
 
-      expect(disclaimer()).toBeVisible();
-      await screen.findByText(state === 'AVAILABLE' ? '520' : state === 'CALCULATING' ? /Đang tính/ : text.noData);
+      await screen.findByText(state === 'AVAILABLE' ? '520' : /Đang tính/);
       expect(disclaimer()).toBeVisible();
     },
   );
 
-  it('says "no data" without numbers or errors when there is no estimate (US1-4)', async () => {
-    serve(empty('NO_DATA'));
-    render(<NutritionBlock recipeId={RECIPE} />);
+  it('shows nothing at all when there is no estimate (design 2026-12-16)', async () => {
+    const calls = serve(empty('NO_DATA'));
+    const { container } = render(<NutritionBlock recipeId={RECIPE} />);
 
-    expect(await screen.findByText(text.noData)).toBeInTheDocument();
-    expect(screen.queryByText(text.kcal)).not.toBeInTheDocument();
+    await vi.waitFor(() => expect(calls.count).toBeGreaterThan(0));
+    expect(container).toBeEmptyDOMElement();
+    expect(screen.queryByText(text.noData)).not.toBeInTheDocument();
     expect(screen.queryByText(/lỗi|error/i)).not.toBeInTheDocument();
   });
 
@@ -197,13 +197,12 @@ describe('NutritionBlock (090 US1, T039)', () => {
     expect(disclaimer()).toBeVisible();
   });
 
-  it('shows no numbers, only "no data" and the disclaimer, when the first load fails', async () => {
-    serve('error');
-    render(<NutritionBlock recipeId={RECIPE} />);
+  it('shows nothing, and no error, when the first load fails', async () => {
+    const calls = serve('error');
+    const { container } = render(<NutritionBlock recipeId={RECIPE} />);
 
-    expect(await screen.findByText(text.noData)).toBeInTheDocument();
-    expect(screen.queryByText(text.kcal)).not.toBeInTheDocument();
-    expect(disclaimer()).toBeVisible();
+    await vi.waitFor(() => expect(calls.count).toBeGreaterThan(0));
+    expect(container).toBeEmptyDOMElement();
     expect(screen.queryByText(/lỗi|error|failed/i)).not.toBeInTheDocument();
   });
 
