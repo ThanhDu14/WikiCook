@@ -142,13 +142,10 @@ public class ReviewController {
         }
     }
 
+    /** Uses the container-resolved remote address ({@code server.forward-headers-strategy=native}), never trusting raw X-Forwarded-For. */
     private String resolveClientIp(HttpServletRequest request) {
-        if (request == null) {
+        if (request == null || request.getRemoteAddr() == null || request.getRemoteAddr().isBlank()) {
             return "127.0.0.1";
-        }
-        String xForwardedFor = request.getHeader("X-Forwarded-For");
-        if (xForwardedFor != null && !xForwardedFor.isBlank()) {
-            return xForwardedFor.split(",")[0].trim();
         }
         return request.getRemoteAddr();
     }
