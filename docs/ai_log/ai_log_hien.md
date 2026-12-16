@@ -3509,7 +3509,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 | Spec / Tài liệu liên quan | `specs/090-nutrition-analysis` (FR-018, US4, `contracts/openapi.yaml`) và bản sao `src/specs/`; `docs/test/test-plan.md` §7.6 (`SMK-090-03`) |
 | Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `3c0c9485` |
 | Mục đích | Sửa lỗi: người có dị ứng tải lại trang công thức thì không còn được đánh dấu chất dị ứng của mình |
-| Nhánh Git | `fix/SCRUM-108-allergen-highlight-after-reload` (tạo từ `origin/main` @ `9153e21`); chưa push, chưa mở PR |
+| Nhánh Git | `fix/SCRUM-108-allergen-highlight-after-reload` (tạo từ `origin/main` @ `9153e21`); PR [#191](https://github.com/ThanhDu14/WikiCook/pull/191), chờ Dự duyệt |
 
 ### Dòng tóm tắt theo mẫu AI Usage Notes
 
@@ -3518,6 +3518,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 ### Prompt đã dùng
 
 1. "sửa luôn BUG-A trên nhánh riêng".
+2. "push nhánh đó và mở PR, gán Dự review": AI push nhánh và mở PR #191.
 
 ### Tóm tắt phản hồi của AI
 
