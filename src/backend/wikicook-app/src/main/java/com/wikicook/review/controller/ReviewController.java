@@ -5,7 +5,8 @@ import com.wikicook.review.dto.HelpfulVoteResponse;
 import com.wikicook.review.dto.ReviewListResponse;
 import com.wikicook.review.dto.ReviewResponse;
 import com.wikicook.review.dto.UpdateReviewRequest;
-import com.wikicook.review.exception.CooksnapProcessingException;
+import com.wikicook.review.exception.ReviewValidationException;
+import com.wikicook.review.exception.ReviewValidationException.InvalidParam;
 import com.wikicook.review.service.ReviewService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -26,6 +27,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -129,16 +131,22 @@ public class ReviewController {
     }
 
     private void validateReviewInput(Short rating, String comment, String substitutionTip) {
+        List<InvalidParam> invalidParams = new ArrayList<>();
         if (rating == null || rating < 1 || rating > 5) {
-            throw new CooksnapProcessingException("Điểm đánh giá phải từ 1 đến 5 sao.");
+            invalidParams.add(new InvalidParam("rating", "Điểm đánh giá phải từ 1 đến 5 sao."));
         }
         String trimmedComment = comment != null ? comment.trim() : null;
-        if (trimmedComment == null || trimmedComment.length() < 10 || trimmedComment.length() > 2000) {
-            throw new CooksnapProcessingException("Nhận xét phải có từ 10 đến 2000 ký tự.");
+        if (trimmedComment == null || trimmedComment.isEmpty()) {
+            invalidParams.add(new InvalidParam("comment", "Nội dung nhận xét không được để trống"));
+        } else if (trimmedComment.length() < 10 || trimmedComment.length() > 2000) {
+            invalidParams.add(new InvalidParam("comment", "Nhận xét phải có từ 10 đến 2000 ký tự."));
         }
         String trimmedTip = substitutionTip != null ? substitutionTip.trim() : null;
         if (trimmedTip != null && trimmedTip.length() > 500) {
-            throw new CooksnapProcessingException("Mẹo thay thế nguyên liệu tối đa 500 ký tự.");
+            invalidParams.add(new InvalidParam("substitutionTip", "Mẹo thay thế nguyên liệu tối đa 500 ký tự."));
+        }
+        if (!invalidParams.isEmpty()) {
+            throw new ReviewValidationException(invalidParams);
         }
     }
 
