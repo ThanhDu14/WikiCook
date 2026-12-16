@@ -14,7 +14,12 @@ export function ResultsList({ items, className = '' }: ResultsListProps) {
       data-testid="search-results-list"
     >
       {items.map((recipe) => (
-        <RecipeCard key={recipe.id} recipe={recipe} actions={<RecipeSaveButton recipeId={recipe.id} />} />
+        <RecipeCard
+          key={recipe.id}
+          recipe={recipe}
+          className="md:max-lg:last:odd:col-span-2"
+          actions={<RecipeSaveButton recipeId={recipe.id} />}
+        />
       ))}
     </div>
   );

@@ -222,6 +222,7 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-096](#ai-096) | 040: sửa tick nguyên liệu bị mất sau F5 và kiểm thử Web lại | 11/12/2026; giờ truy cập AI chưa xác nhận | Nhánh fix/SCRUM-94-demo-ui-audit; real PATCH/SQL/Web evidence, lịch sử Fail giữ nguyên |
 | [AI-097](#ai-097) | SCRUM-94: đóng gói bản sửa giao diện/tick và chuẩn bị gửi Duy review | 11/12/2026; giờ truy cập AI chưa xác nhận | Nhánh fix/SCRUM-94-demo-ui-audit; baseline main 2497a01, source/evidence của AI-095/096 |
 | [AI-098](#ai-098) | SCRUM-94/T005 — Chuẩn hóa tiếng Việt cho Recipe Editor và Recipe Detail | 13/12/2026, giờ truy cập chưa xác nhận | main d23df10, hai bộ chuỗi, Vitest và Spec Kit 060 |
+| [AI-099](#ai-099) | PR #189 — tăng trang tìm kiếm lên 21 công thức, cân bố cục lưới và đồng bộ Spec Kit 020 | 16/12/2026; giờ truy cập AI chưa xác nhận | PR #189, nhánh `fix/SCRUM-97-nutrition-label-conflict-admin-status`, baseline `66bdaec`; Vitest 86, Maven 19, build và Docker Web/Playwright |
 
 ---
 
@@ -4353,6 +4354,22 @@ Bản ghi được soạn tại bước chuẩn bị commit. Các câu “uncomm
 | 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn của Hưng, không đính kèm ảnh hay lịch sử chat. Có thể đối chiếu diff nhánh `refactor/SCRUM-94-vietnamese-strings-t005`, [test tiếng Việt](../../src/frontend/src/features/recipe-editor/__tests__/strings.vi.test.ts) và [Spec Kit 060](../../specs/060-recipe-editor/tasks.md). |
 
 Lượt build đầu báo TS2307 do đường dẫn import kiểu Difficulty sau khi tách file. Codex đã sửa và build lại thành công, Vite cảnh báo kích thước chunk. Vitest đạt 1272/1272 test trong 158 file, ESLint có 4 cảnh báo và 0 lỗi. Đây là kiểm tra frontend cục bộ, chưa chạy lại trên trình duyệt thật hoặc RC. T030 và T042 vẫn mở.
+
+<a id="ai-099"></a>
+
+## Mục 99 — PR #189: phân trang 21 công thức và cân bố cục lưới (16/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex desktop trên Linux cùng Git/GitHub CLI, Node.js, Vitest, TypeScript/Vite, Java 21, Maven, Docker/Testcontainers và Playwright Chromium. Model AI và phiên bản ứng dụng chưa được Hưng xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | Ngày thao tác 16/12/2026 (UTC+7); giờ truy cập AI chưa xác nhận. Timestamp build/test là thời gian công cụ chạy, không dùng làm giờ truy cập AI. |
+| 3. Prompt / yêu cầu đầu vào | “Nâng lên 21 công thức cho đẹp nhé.” |
+| 4. Mục đích sử dụng AI | Tăng số kết quả trên mỗi trang tìm kiếm từ 20 lên 21 để lấp đủ lưới ba cột và đồng bộ hợp đồng, mock, tài liệu, kiểm thử. |
+| 5. Nội dung do AI tạo/sửa | Codex đổi page size ở backend, cập nhật mock/search tests, OpenAPI và Spec Kit 020 ở cả hai bản, cùng Use-Case Specification. Giữ câu trả lời 20 của mục Clarifications 2026-10-08 như lịch sử; thêm quyết định cập nhật ngày 16/12/2026 để ghi yêu cầu hiện hành. Ở viewport hai cột, thẻ lẻ cuối cùng được mở rộng hết hàng. Vitest 11 file/86 test, Maven `RecipeSearchServiceTest` và `RecipeSearchControllerIT` tổng 19 test, production build đạt (Vite có cảnh báo chunk trên 500 kB). Docker Web của PR #189 trả 21 thẻ ở các trang đầu/giữa/cuối được lấy mẫu; trang 297 có 9 thẻ. Playwright đo 1440/820/390 px và trang cuối: không tràn ngang, thẻ cuối lẻ ở 820 px chiếm toàn chiều rộng. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu số lượng 21; Codex đọc repo/PR, sửa mã và tài liệu, chạy kiểm thử/build và đo bố cục. Hưng chưa xác nhận đã tự chạy lại hoặc nghiệm thu riêng kết quả trên nhánh sau thay đổi. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn trước của Hưng, không đính kèm ảnh hoặc lịch sử hội thoại AI. Kết quả test, build và phép đo Playwright là minh chứng thực thi của Codex, không phải bằng chứng Hưng tự kiểm thử. Bản ghi làm việc trên PR #189, nhánh `fix/SCRUM-97-nutrition-label-conflict-admin-status`, từ head `66bdaec`. |
+
+Thay đổi được thực hiện trong checkout PR #189 của Dự. Không tạo PR mới. Bố cục ba cột trên desktop được kiểm tra bằng số thẻ thực tế; thay đổi kỹ thuật cũng làm 21 thành page size API nên API, mock và hợp đồng cùng dùng một giá trị. Đây là yêu cầu mới của Hưng. Lịch sử quyết định gốc vẫn được giữ nguyên.
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 

@@ -81,7 +81,7 @@ class RecipeSearchControllerIT extends AbstractPostgresIT {
                 .andExpect(jsonPath("$.items[0].coverImageUrl").value(nullValue()))
                 .andExpect(jsonPath("$.items[0].conflicts").isEmpty())
                 .andExpect(jsonPath("$.page").value(1))
-                .andExpect(jsonPath("$.pageSize").value(20))
+                .andExpect(jsonPath("$.pageSize").value(21))
                 .andExpect(jsonPath("$.sort").value("RELEVANCE"))
                 .andExpect(jsonPath("$.keyword").value("pho bo"))
                 .andExpect(jsonPath("$.keywordTruncated").value(false))

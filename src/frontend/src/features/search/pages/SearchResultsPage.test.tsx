@@ -64,7 +64,7 @@ describe('SearchResultsPage (T025, US1)', () => {
         return HttpResponse.json({
           items: [],
           page: 1,
-          pageSize: 20,
+          pageSize: 21,
           totalItems: 0,
           totalPages: 0,
           sort: 'RELEVANCE',
@@ -108,7 +108,7 @@ describe('SearchResultsPage (T025, US1)', () => {
         return HttpResponse.json({
           items: [],
           page: 1,
-          pageSize: 20,
+          pageSize: 21,
           totalItems: 0,
           totalPages: 0,
           sort: 'RELEVANCE',
@@ -162,7 +162,7 @@ describe('SearchResultsPage (T025, US1)', () => {
             },
           ],
           page: 1,
-          pageSize: 20,
+          pageSize: 21,
           totalItems: 1,
           totalPages: 1,
           sort: 'RELEVANCE',
