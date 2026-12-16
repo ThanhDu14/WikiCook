@@ -3494,3 +3494,49 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 - `mvn clean verify`: unit test 60, 32 (2 skip), 1075 và integration test 1028 đều pass; JaCoCo đạt (`profile.service` 94,1% dòng).
 - Frontend: lint 0 lỗi, 1328 test pass, build pass, `e2e/account-security.spec.ts` 5/5.
 - **Chưa kiểm:** quickstart Q22 trên stack Compose, lưu trữ S3, toàn bộ Playwright.
+
+---
+
+## Mục 62: Task SCRUM-108 – mất đánh dấu dị ứng cá nhân sau khi tải lại trang (090, FR-018)
+
+**Task: SCRUM-108 (lỗi phát hiện khi chạy Bug Bash chéo, chưa có Jira Bug)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-16 |
+| Giờ truy cập | buổi chiều và tối, không ghi chính xác lúc bắt đầu |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `specs/090-nutrition-analysis` (FR-018, US4, `contracts/openapi.yaml`) và bản sao `src/specs/`; `docs/test/test-plan.md` §7.6 (`SMK-090-03`) |
+| Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `3c0c9485` |
+| Mục đích | Sửa lỗi: người có dị ứng tải lại trang công thức thì không còn được đánh dấu chất dị ứng của mình |
+| Nhánh Git | `fix/SCRUM-108-allergen-highlight-after-reload` (tạo từ `origin/main` @ `9153e21`); chưa push, chưa mở PR |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code trong Antigravity IDE trên Windows 11*, truy cập ngày 16/12/2026, prompt: "sửa luôn BUG-A trên nhánh riêng", dùng để tìm nguyên nhân, viết test tái hiện, sửa frontend và backend, chạy test, kiểm trên trình duyệt và viết mục log này; Hiển cần đọc lại trước khi mở PR.
+
+### Prompt đã dùng
+
+1. "sửa luôn BUG-A trên nhánh riêng".
+
+### Tóm tắt phản hồi của AI
+
+- **Hai nguyên nhân:** `AllergenArea` chỉ tải lại khi đổi `recipeId`, nên request gửi trước khi phiên đăng nhập khôi phục không bao giờ được gửi lại. Ngoài ra câu trả lời cho khách là `public, max-age=60` mà không có `Vary: Authorization`, nên trình duyệt trả bản của khách cho request đã có token.
+- **Test trước:** hai test mới trong `AllergenArea.test.tsx` và một assertion trong `RecipeAllergensControllerIT` chạy đỏ trước khi sửa code.
+- **Code:** component tải lại khi đổi tài khoản và không hiện dấu của người đọc trước; endpoint allergens thêm `Vary: Authorization`; contract ghi thêm hai header.
+- **Lỗi AI tự phát hiện:** sau khi chỉ sửa frontend, unit test đã xanh nhưng trên trình duyệt thật lỗi vẫn còn. Kiểm tra header mới ra nguyên nhân thứ hai.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| `Vary: Authorization` ở backend | Dùng | Đúng cho mọi cache (trình duyệt, proxy, CDN), không phải tắt cache của khách |
+| `cache: 'no-store'` ở frontend | Bỏ | Chỉ che lỗi ở một client |
+| Đọc `AuthContext` thay vì `useAuth()` | Dùng | Component vẫn render được khi không có `AuthProvider` |
+
+### Cách kiểm chứng
+
+- `mvn clean verify`: BUILD SUCCESS, 1030 integration test không lỗi, JaCoCo đạt.
+- Frontend: 1330 test pass, lint 0 lỗi, `tsc -b` không lỗi.
+- Compose và Chromium: trước khi sửa, 8/8 lần tải lại không được đánh dấu; sau khi sửa, 11/11 lượt được đánh dấu.
+- **Chưa kiểm:** trình duyệt khác, CloudFront, chạy lại trên tag RC.
