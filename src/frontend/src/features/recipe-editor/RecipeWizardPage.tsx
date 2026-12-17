@@ -97,7 +97,7 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
     <div className="recipe-editor re-shell">
       <Link to="/me/recipes" className="wk-link">{editorText.backToRecipes}</Link>
       <header className="wx-head re-header">
-        <div><h1>{document.general.title?.trim() || editorText.writeRecipe}</h1></div>
+        <div><p className="wk-eyebrow">{editorText.writeRecipe}</p><h1>{document.general.title?.trim() || editorText.writeRecipe}</h1></div>
         <span className="wk-caption wk-muted re-save-status" role="status">{saveStatus}</span>
       </header>
       {draft.status === 'REVISION_REQUESTED' && <aside className="wk-banner wk-banner--warning" aria-label={editorText.moderationNote}>
@@ -108,7 +108,8 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
         <nav className="wx-aside re-progress" aria-label={editorText.wizard}>
           <ol>{stepNames.map((name, index) => <li key={name}>
             <button type="button" disabled={index + 1 > step || saving} aria-current={index + 1 === step ? 'step' : undefined}
-              onClick={() => { if (index + 1 < step) jump(index + 1); }}><span>{index + 1}</span>{name}</button>
+              data-done={index + 1 < step || undefined}
+              onClick={() => { if (index + 1 < step) jump(index + 1); }}><span>{index + 1 < step ? '✓' : index + 1}</span>{name}</button>
           </li>)}</ol>
         </nav>
         <section className="wx-panel re-panel" aria-labelledby="recipe-step-title">

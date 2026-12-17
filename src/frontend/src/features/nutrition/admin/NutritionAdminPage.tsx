@@ -11,6 +11,8 @@ import { HideDialog } from './HideDialog';
 
 const PAGE_SIZE = 20;
 const DEBOUNCE_MS = 300;
+/** How often the list is read again while a recipe is still queued or running (F2 of the 090 acceptance run). */
+const POLL_MS = 2500;
 const STATUSES = Object.keys(vi.admin.status) as AdminStatus[];
 
 type Failure = 'forbidden' | 'load' | null;
@@ -65,6 +67,13 @@ export function NutritionAdminPage() {
       active = false;
     };
   }, [status, q, page, reload]);
+
+  const anyQueued = data?.items.some((row) => row.queued) ?? false;
+  useEffect(() => {
+    if (!anyQueued) return undefined;
+    const timer = setTimeout(() => setReload((n) => n + 1), POLL_MS);
+    return () => clearTimeout(timer);
+  }, [anyQueued, data]);
 
   const run = async (row: EstimateRow, action: () => Promise<void>) => {
     setBusy(row.recipeId);
@@ -173,7 +182,7 @@ export function NutritionAdminPage() {
                       {row.lastAttemptAt ? (
                         <>
                           <div className="wk-small">{formatDateTime(row.lastAttemptAt)}</div>
-                          {row.lastReason ? (
+                          {row.queued ? null : row.lastReason ? (
                             <div className="wk-small wk-muted">{vi.admin.reason[row.lastReason]}</div>
                           ) : row.lastOutcome ? (
                             <div className="wk-small wk-muted">{vi.admin.outcome[row.lastOutcome]}</div>

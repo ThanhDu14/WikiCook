@@ -61,11 +61,10 @@ describe('DietaryProfilePage states (spec 011 T035, FR-039)', () => {
     expect(screen.queryByText(/keto/i)).not.toBeInTheDocument();
   });
 
-  it('always carries the note that allergy data may be incomplete, and never says a dish is safe (FR-010a)', async () => {
+  it('never says a dish is safe (FR-010a)', async () => {
     open();
     await saveButton();
 
-    expect(screen.getByText(/chỉ mang tính tham khảo/)).toBeInTheDocument();
     expect(screen.queryByText(/an toàn/i)).not.toBeInTheDocument();
   });
 

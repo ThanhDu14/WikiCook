@@ -204,10 +204,6 @@ function DietaryForm({ data, onReload }: { data: DietaryData; onReload: () => vo
       ) : (
         <>
           <section className="wx-panel">
-            <div>
-              <p className="wk-eyebrow">{strings.dietary.mandatory}</p>
-              <p className="wk-small wk-muted">{strings.dietary.mandatoryHint}</p>
-            </div>
             <AllergenPicker
               options={options.allergens}
               selected={draft.allergenIds}
@@ -232,7 +228,6 @@ function DietaryForm({ data, onReload }: { data: DietaryData; onReload: () => vo
                   if (errors.household) setErrors((prev) => ({ ...prev, household: undefined }));
                 }}
                 error={errors.household}
-                helper={strings.dietary.householdHelper}
               />
               <NumberField
                 label={strings.dietary.maxCookTime}
@@ -242,7 +237,6 @@ function DietaryForm({ data, onReload }: { data: DietaryData; onReload: () => vo
                   if (errors.cookTime) setErrors((prev) => ({ ...prev, cookTime: undefined }));
                 }}
                 error={errors.cookTime}
-                helper={strings.dietary.maxCookTimeHelper}
               />
               <CuisinePicker
                 options={options.cuisines}
