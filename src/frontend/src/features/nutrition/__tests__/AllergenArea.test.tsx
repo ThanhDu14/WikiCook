@@ -1,5 +1,7 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
+import { AuthContext, type AuthContextValue } from '@/features/auth/authContext';
+import { setAccessToken } from '@/shared/api/session';
 import { server } from '@/test/server';
 import { AllergenArea } from '../components/AllergenArea';
 import { NutritionBlock } from '../components/NutritionBlock';
@@ -90,5 +92,64 @@ describe('AllergenArea (090 US4, T045)', () => {
     expect(block).not.toBeNull();
     expect(block.contains(allergens)).toBe(false);
     expect(allergens.contains(block)).toBe(false);
+  });
+});
+
+/** The session as `AuthProvider` hands it out: nobody while it is being restored, then the signed-in account. */
+function session(accountId: number | null) {
+  return { account: accountId === null ? null : { id: accountId } } as AuthContextValue;
+}
+
+function page(accountId: number | null) {
+  return (
+    <AuthContext.Provider value={session(accountId)}>
+      <AllergenArea recipeId={RECIPE} />
+    </AuthContext.Provider>
+  );
+}
+
+/** Like the backend: `inMyProfile` only for a request that carries the token; `broken` fails the next requests. */
+function servePersonal() {
+  const backend = { broken: false, requests: 0 };
+  server.use(
+    http.get('/api/v1/recipes/:id/allergens', ({ request }) => {
+      backend.requests += 1;
+      if (backend.broken) return HttpResponse.error();
+      const mine = request.headers.has('authorization');
+      return HttpResponse.json({ recipeId: RECIPE, allergens: [{ code: 'PEANUT', name: 'Đậu phộng', inMyProfile: mine }] });
+    }),
+  );
+  return backend;
+}
+
+describe('AllergenArea follows the session (FR-018)', () => {
+  afterEach(() => setAccessToken(null));
+
+  it('marks my allergen when the session is restored after the page was opened', async () => {
+    servePersonal();
+    const view = render(page(null));
+    expect(await screen.findByText('Đậu phộng')).toBeInTheDocument();
+    expect(screen.queryByText(text.inMyProfile)).not.toBeInTheDocument();
+
+    setAccessToken('restored');
+    view.rerender(page(1));
+
+    expect(await screen.findByText(text.inMyProfile)).toBeInTheDocument();
+  });
+
+  it('drops the mark at once on sign-out, and keeps the list when asking again fails', async () => {
+    const backend = servePersonal();
+    setAccessToken('mine');
+    const view = render(page(1));
+    expect(await screen.findByText(text.inMyProfile)).toBeInTheDocument();
+
+    backend.broken = true;
+    setAccessToken(null);
+    view.rerender(page(null));
+
+    expect(screen.queryByText(text.inMyProfile)).not.toBeInTheDocument();
+    await waitFor(() => expect(backend.requests).toBe(2));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(screen.getByText('Đậu phộng')).toBeInTheDocument();
   });
 });
