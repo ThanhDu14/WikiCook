@@ -22,5 +22,13 @@ public record UpdateReviewRequest(
 
     @Size(max = 3, message = "Tối đa 3 ảnh Cooksnap")
     List<Long> removeCooksnapIds
-) {}
+) {
+    public UpdateReviewRequest {
+        comment = comment != null ? comment.trim() : null;
+        if (substitutionTip != null) {
+            String trimmedTip = substitutionTip.trim();
+            substitutionTip = trimmedTip.isEmpty() ? null : trimmedTip;
+        }
+    }
+}
 
