@@ -1,0 +1,8 @@
+# terraform.tfvars.example — bootstrap
+# Sao chép thành terraform.tfvars nếu muốn đổi giá trị mặc định.
+
+aws_region   = "ap-southeast-1"
+project_name = "wikicook"
+
+# Để trống → wikicook-terraform-state-<account-id>
+# state_bucket_name = ""

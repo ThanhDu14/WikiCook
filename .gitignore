@@ -34,3 +34,11 @@ playwright-report/
 
 # Cooksnap files written by integration tests run from src/backend/wikicook-app (spec 070)
 src/backend/wikicook-app/uploads/
+
+# Terraform (terraform/): plugin cache, local state, real variable values, Lambda zip
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+terraform/**/.build/
