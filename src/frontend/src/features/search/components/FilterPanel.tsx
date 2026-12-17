@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { VALID_CALORIE_RANGES } from '../lib/searchState';
 import { strings } from '../strings.vi';
-import type { CalorieRange, Difficulty, DietFilter, SearchOptions, SearchState } from '../types';
+import type { CalorieRange, Difficulty, DietFilter, SearchOptions, SearchState, TimeRange } from '../types';
 
 export interface FilterPanelProps {
   options: SearchOptions;
@@ -50,7 +50,7 @@ function ChipGroup({ label, choices, onToggle }: { label: string; choices: Choic
 }
 
 export function FilterPanel({ options, selected, onChange, variant = 'sidebar', className = '' }: FilterPanelProps) {
-  const toggleSingle = <K extends 'diet' | 'calories'>(key: K, value: NonNullable<SearchState[K]>) => {
+  const toggleSingle = <K extends 'time' | 'diet' | 'calories'>(key: K, value: NonNullable<SearchState[K]>) => {
     const next = { ...selected };
     if (selected[key] !== value) next[key] = value;
     else delete next[key];
@@ -71,6 +71,15 @@ export function FilterPanel({ options, selected, onChange, variant = 'sidebar', 
 
   const groups = (
     <>
+      <ChipGroup
+        label={strings.filters.timeGroup}
+        choices={(options.timeRanges ?? []).map((time) => ({
+          value: time,
+          label: strings.timeRange[time],
+          active: selected.time === time,
+        }))}
+        onToggle={(v) => toggleSingle('time', v as TimeRange)}
+      />
       <ChipGroup label={strings.filters.cuisineGroup} choices={multi('cuisine', options.cuisines)} onToggle={(v) => toggleMulti('cuisine', v)} />
       <ChipGroup
         label={strings.filters.difficultyGroup}

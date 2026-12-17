@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { NotFoundPage } from '@/app/NotFoundPage';
 import { RecipeSaveControl } from '@/features/collections/components/RecipeSaveControl';
-import { AiDietLabels, AllergenCheck, NutritionBlock } from '@/features/nutrition';
+import { AiDietLabels, AllergenArea, AllergenCheck, NutritionBlock } from '@/features/nutrition';
 import { AddToPlanButton } from '@/features/meal-planner/components/AddToPlanButton';
 import { ReviewSection } from '@/features/reviews/ReviewSection';
 import { RecipeIngredientsPanel } from '@/features/shopping-list/components/RecipeIngredientsPanel';
@@ -252,6 +252,7 @@ export function RecipeDetailPage() {
         <BlockSlot owner="090">
           {recipe.status === 'PUBLISHED' && (
             <div className="sx-stack">
+              <AllergenArea recipeId={recipe.id} />
               <NutritionBlock recipeId={recipe.id} />
               <AiDietLabels recipeId={recipe.id} />
             </div>

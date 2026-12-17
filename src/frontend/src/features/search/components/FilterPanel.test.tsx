@@ -19,8 +19,7 @@ describe('FilterPanel (T031, US2)', () => {
     expect(screen.getByText('Canh / Súp')).toBeInTheDocument();
     expect(screen.getByText('Chiên')).toBeInTheDocument();
     expect(screen.getByText('Luộc')).toBeInTheDocument();
-    // the time group was dropped from the panel (design 2026-12-16)
-    expect(screen.queryByText('Dưới 30 phút')).not.toBeInTheDocument();
+    expect(screen.getByText('Dưới 30 phút')).toBeInTheDocument();
     expect(screen.getByText('Dễ')).toBeInTheDocument();
 
   });

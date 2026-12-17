@@ -118,6 +118,7 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-099](#ai-099) | Codex desktop, Linux, model và phiên bản ứng dụng chưa xác nhận | 13/12/2026, giờ truy cập chưa xác nhận | Prompt nguyên văn ở AI-099 | Hưng xác nhận quyết định nhóm, Codex cập nhật tài liệu và chạy kiểm tra | Đã kiểm tra cục bộ, chưa nghiệm thu RC |
 | [AI-100](#ai-100) | Google Antigravity CLI, Linux; phiên bản ứng dụng chưa xác nhận riêng | 14/12/2026, 13:28–13:34 (UTC+7) | Prompt bàn giao PA5 ở AI-100, không đính kèm toàn bộ lịch sử chat | Hưng giao hoàn tất PR T030 và rà soát PA5; Antigravity hậu kiểm #181, đồng bộ main 4ff7481, chạy test/lint/build, commit và tạo PR | Đã kiểm tra tự động trên 4ff7481; chờ Duy review PR và nghiệm thu RC |
 | [AI-101](#ai-101) | Codex desktop, Linux; model và phiên bản ứng dụng chưa được Hưng xác nhận | 16/12/2026, giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-101, không đính kèm lịch sử chat | Hưng yêu cầu 21 công thức/trang; Codex sửa trang tìm kiếm, chạy test và cập nhật Spec Kit/AI log | Đã đẩy lên PR #189; 86 Vitest, 19 Maven, build và Web layout kiểm tra đạt |
+| [AI-102](#ai-102) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 17/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-102, không kèm lịch sử chat | Hưng chọn xử lý các phát hiện và yêu cầu approve, merge khi đạt. Chưa xác nhận Hưng tự kiểm thử. | SCRUM-97 — Khôi phục dị ứng, trạng thái dinh dưỡng và bộ lọc tìm kiếm |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -228,6 +229,7 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-099](#ai-099) | SCRUM-94/T030 — Chốt quy tắc giữ nháp, kiểm tra RC và rà PR | 13/12/2026, giờ truy cập chưa xác nhận | main b2d4c4d, Spec Kit 060, Vitest và các PR tại thời điểm rà soát |
 | [AI-100](#ai-100) | SCRUM-94/T030 — Đồng bộ main 4ff7481, kiểm thử lại và mở PR; hậu kiểm PR #181 | 14/12/2026, 13:28–13:34 (UTC+7) | main 4ff7481, nhánh docs/SCRUM-94-t030-acceptance, Vitest/lint/build và unit test #181 |
 | [AI-101](#ai-101) | PR #189 — tăng trang tìm kiếm lên 21 công thức, cân bố cục lưới và đồng bộ Spec Kit 020 | 16/12/2026; giờ truy cập AI chưa xác nhận | PR #189, nhánh `fix/SCRUM-97-nutrition-label-conflict-admin-status`, đồng bộ `main @ 9153e21`, Vitest 86, Maven 19, build và Docker Web/Playwright |
+| [AI-102](#ai-102) | SCRUM-97 — Khôi phục dị ứng, trạng thái dinh dưỡng và bộ lọc tìm kiếm | 17/12/2026, giờ truy cập AI chưa xác nhận | [PR #189](https://github.com/ThanhDu14/WikiCook/pull/189), [kịch bản §3.3](https://github.com/ThanhDu14/WikiCook/blob/afa1087/docs/management/reports/sprint-05/scrum-111-demo-script.md#L90), [SMK-090-03](../test/test-plan.md) |
 
 ---
 
@@ -4410,6 +4412,20 @@ Lượt build đầu báo TS2307 do đường dẫn import kiểu Difficulty sau
 | 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn trước của Hưng, không đính kèm ảnh hoặc lịch sử hội thoại AI. Kết quả test, build và phép đo Playwright là minh chứng thực thi của Codex, không phải bằng chứng Hưng tự kiểm thử. Thay đổi nằm trên PR #189, nhánh `fix/SCRUM-97-nutrition-label-conflict-admin-status`, sau khi đồng bộ `main`. |
 
 Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log bằng cách giữ nguyên AI-099 và AI-100 đã có trên `main`; mục mới được đánh số AI-101. Quyết định 20 thẻ ngày 08/10 được giữ làm lịch sử; yêu cầu mới của Hưng thay page size hiện hành thành 21. Không tạo PR mới.
+
+<a id="ai-102"></a>
+
+## Mục 102 — SCRUM-97 — Khôi phục dị ứng, trạng thái dinh dưỡng và bộ lọc tìm kiếm (17/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 17/12/2026, giờ truy cập AI chưa xác nhận. |
+| 3. Prompt / yêu cầu đầu vào | “Xử lý theo đề xuất nhé, đảm bảo approve và merge luôn” |
+| 4. Mục đích sử dụng AI | Đối chiếu #189 với Spec Kit 020, 090 và kịch bản demo đã merge trong #192. |
+| 5. Nội dung do AI tạo/sửa | Codex khôi phục vùng dị ứng khi mở công thức đã đăng và thông báo khi chưa có dữ liệu dinh dưỡng, giữ cảnh báo khi lưu hoặc thêm vào danh sách. Khôi phục lựa chọn thời gian, giữ từ khóa khi lọc và xóa đúng bộ lọc trên URL. Codex cập nhật kiểm thử, chạy Vitest cho Search, Nutrition và Recipe Detail (18 tệp, 160/160 đạt). Đây là kiểm tra frontend, chưa nghiệm thu RC, chưa chạy AI thật. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng chọn xử lý các phát hiện và yêu cầu approve, merge khi đạt. Chưa xác nhận Hưng tự kiểm thử. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #189](https://github.com/ThanhDu14/WikiCook/pull/189), [kịch bản §3.3](https://github.com/ThanhDu14/WikiCook/blob/afa1087/docs/management/reports/sprint-05/scrum-111-demo-script.md#L90), [SMK-090-03](../test/test-plan.md). |
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 

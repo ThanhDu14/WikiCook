@@ -426,7 +426,7 @@ describe('RecipeDetailPage save block (080 on the real route)', () => {
 });
 
 describe('RecipeDetailPage 090 nutrition and allergens (T088, W-NU02)', () => {
-  it('shows the AI estimate per serving and the AI diet labels, and no allergen panel (design 2026-12-16)', async () => {
+  it('shows allergens from the catalogue, the AI estimate per serving and the AI diet labels apart', async () => {
     server.use(
       http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe())),
       ...nutritionHandlers(
@@ -446,22 +446,23 @@ describe('RecipeDetailPage 090 nutrition and allergens (T088, W-NU02)', () => {
     );
     renderPage();
 
-    const nutrition = await screen.findByRole('region', { name: 'Dinh dưỡng' });
+    const allergens = await screen.findByRole('region', { name: 'Chất gây dị ứng' });
+    expect(await within(allergens).findByText('Cá')).toBeInTheDocument();
+    const nutrition = screen.getByRole('region', { name: 'Dinh dưỡng' });
     expect(await within(nutrition).findByText(/320/)).toBeInTheDocument();
     expect(within(nutrition).getByText('Số liệu dinh dưỡng do AI ước tính, chỉ mang tính tham khảo')).toBeInTheDocument();
     expect(await screen.findByText('Không gluten')).toBeInTheDocument();
-    // allergens are checked against the reader's profile after a save or an add to the list, not shown as a panel
-    expect(screen.queryByRole('region', { name: 'Chất gây dị ứng' })).not.toBeInTheDocument();
+    // FR-017: the allergen warning never sits inside the AI block.
+    expect(nutrition.contains(allergens)).toBe(false);
+    expect(allergens.closest('[data-block-owner="090"]')).not.toBeNull();
   });
 
-  it('shows no nutrition block while there is no estimate, and never blocks the recipe', async () => {
+  it('says "Chưa có số liệu dinh dưỡng" while there is no estimate, and never blocks the recipe', async () => {
     server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe())));
     renderPage();
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Gà kho gừng' })).toBeInTheDocument();
-    await screen.findByRole('heading', { name: 'Các bước' });
-    expect(screen.queryByText('Chưa có số liệu dinh dưỡng')).not.toBeInTheDocument();
-    expect(screen.queryByRole('region', { name: 'Dinh dưỡng' })).not.toBeInTheDocument();
+    expect(await screen.findByText('Chưa có số liệu dinh dưỡng')).toBeInTheDocument();
   });
 
   it('shows no nutrition or allergen block on a draft, which has no estimate', async () => {

@@ -63,12 +63,12 @@ function Available({ nutrition }: { nutrition: RecipeNutrition }) {
 }
 
 /**
- * Nutrition per serving of a recipe page (US1, screens NU-02 / NU-03): calculating or the estimate, always with the
- * disclaimer; without an estimate nothing is shown. It takes no servings on purpose: changing servings on the page never changes these numbers
+ * Nutrition per serving of a recipe page (US1, screens NU-02 / NU-03): calculating, no data or the estimate, always
+ * with the disclaimer. It takes no servings on purpose: changing servings on the page never changes these numbers
  * (US1-6). Everything from the API is rendered as text (NFR-005).
  */
 export function NutritionBlock({ recipeId }: { recipeId: number }) {
-  const { data } = useRecipeNutrition(recipeId);
+  const { data, loaded } = useRecipeNutrition(recipeId);
   let content;
   if (data?.state === 'AVAILABLE') {
     content = <Available nutrition={data} />;
@@ -82,9 +82,10 @@ export function NutritionBlock({ recipeId }: { recipeId: number }) {
         <Skeleton />
       </>
     );
+  } else if (loaded) {
+    content = <strong>{vi.noData}</strong>;
   } else {
-    // no estimate (or still loading): the block is not shown at all
-    return null;
+    content = <Skeleton />;
   }
   return (
     <section className="wk-nutrition" aria-label={vi.blockTitle}>
