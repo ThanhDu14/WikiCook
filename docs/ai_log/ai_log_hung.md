@@ -126,6 +126,7 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-107](#ai-107) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 16/12/2026, giờ truy cập AI chưa xác nhận | Prompt tóm lược ở AI-107, không kèm lịch sử chat | Hưng chọn phương án chạy song song và yêu cầu bằng chứng. Chưa xác nhận Hưng tự chạy lại hoặc nghiệm thu RC. | SCRUM-108 — Bug Bash chéo 080 và 100 |
 | [AI-108](#ai-108) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 16/12/2026, giờ truy cập AI chưa xác nhận | Prompt tóm lược ở AI-108, không kèm lịch sử chat | Hưng xác định hai vấn đề cần ghi nhận và người phân loại. Chưa có xác nhận Hưng tự rà lại bằng chứng hoặc Chung đã phân loại. | SCRUM-108 — Tạo hai Bug và cập nhật báo cáo kiểm thử |
 | [AI-109](#ai-109) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 17/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-109, không kèm lịch sử chat | Hưng chọn các ưu tiên và cho phép merge PR đạt yêu cầu. Chưa xác nhận Hưng tự chạy lại test hoặc kiểm tra từng ảnh. | SCRUM-108 — Kiểm tra minh chứng và rà soát PR #184, #192, #189 |
+| [AI-110](#ai-110) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 17/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-110, không kèm lịch sử chat | Hưng yêu cầu rà soát, chọn sửa cả ba vấn đề và cho phép approve, merge khi đạt. Chưa xác nhận Hưng tự kiểm thử hoặc triển khai AWS. | PR #195 — Rà soát và sửa triển khai AWS |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -244,6 +245,7 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-107](#ai-107) | SCRUM-108 — Bug Bash chéo 080 và 100 | 16/12/2026, giờ truy cập AI chưa xác nhận | [Báo cáo 9 ca](../test/test-report.md), [log trình duyệt](../test/evidence/scrum-108-2026-12-16/browser.log), [ảnh ARCHIVED](../test/evidence/scrum-108-2026-12-16/080-04-archived.png) và [ảnh kiểm duyệt](../test/evidence/scrum-108-2026-12-16/100-02-own.png). |
 | [AI-108](#ai-108) | SCRUM-108 — Tạo hai Bug và cập nhật báo cáo kiểm thử | 16/12/2026, giờ truy cập AI chưa xác nhận | [Báo cáo 9 ca](../test/test-report.md), [SCRUM-138](https://wikicook.atlassian.net/browse/SCRUM-138), [SCRUM-139](https://wikicook.atlassian.net/browse/SCRUM-139), [badge](../test/evidence/scrum-108-2026-12-16/100-03-mod-recheck.png) và [audit ở 360 px](../test/evidence/scrum-108-2026-12-16/100-ux-audit-logs.png). |
 | [AI-109](#ai-109) | SCRUM-108 — Kiểm tra minh chứng và rà soát PR #184, #192, #189 | 17/12/2026, giờ truy cập AI chưa xác nhận | [Báo cáo](../test/test-report.md), [SHA-256](../test/evidence/scrum-108-2026-12-16/SHA256SUMS), [#184](https://github.com/ThanhDu14/WikiCook/pull/184), [review #192](https://github.com/ThanhDu14/WikiCook/pull/192#pullrequestreview-6386116170), [#189](https://github.com/ThanhDu14/WikiCook/pull/189) |
+| [AI-110](#ai-110) | PR #195 — Rà soát và sửa triển khai AWS | 17/12/2026, giờ truy cập AI chưa xác nhận | [Sửa script](https://github.com/ThanhDu14/WikiCook/commit/33dc432), [review](https://github.com/ThanhDu14/WikiCook/pull/195#pullrequestreview-6394005993), [merge](https://github.com/ThanhDu14/WikiCook/commit/775b976) |
 
 ---
 
@@ -4541,6 +4543,20 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 | 5. Nội dung do AI tạo/sửa | Codex đối chiếu chín SMK-ID với Test Plan, xác minh SHA-256 của 44 tệp và ghi rõ người thực thi trong báo cáo. Không chạy lại chín ca. Codex cập nhật tiêu đề và mô tả #184, kiểm tra kịch bản, approve và merge #192 (afa1087). Tại #189 (96d755e), 240 test Vitest của Nutrition, Shopping List và Search đạt. Codex phát hiện khác biệt giữa giao diện và yêu cầu 090 về dị ứng và trạng thái thiếu dữ liệu, chưa approve. Không dùng quota AI thật. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng chọn các ưu tiên và cho phép merge PR đạt yêu cầu. Chưa xác nhận Hưng tự chạy lại test hoặc kiểm tra từng ảnh. |
 | 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Báo cáo](../test/test-report.md), [SHA-256](../test/evidence/scrum-108-2026-12-16/SHA256SUMS), [#184](https://github.com/ThanhDu14/WikiCook/pull/184), [review #192](https://github.com/ThanhDu14/WikiCook/pull/192#pullrequestreview-6386116170), [#189](https://github.com/ThanhDu14/WikiCook/pull/189). |
+
+<a id="ai-110"></a>
+
+## Mục 110 — PR #195 — Rà soát và sửa triển khai AWS (17/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 17/12/2026, giờ truy cập AI chưa xác nhận. |
+| 3. Prompt / yêu cầu đầu vào | “Review PR #195 giúp tôi nhé, nếu ổn thì approve và merge luôn” và “Sửa trực tiếp 3 vấn đề trên nhánh PR #195 theo đề xuất nhé, kiểm tra lại nếu ổn thì approve và merge luôn”. |
+| 4. Mục đích sử dụng AI | Xác minh quy trình triển khai ECS, nhập dữ liệu trước Flyway và build lại cùng commit. |
+| 5. Nội dung do AI tạo/sửa | Codex tái hiện thông báo thành công sai khi rollback bằng mô phỏng, sửa 2 script, 2 tệp output Terraform và README. Codex chạy Terraform 1.12.2 fmt và validate ba cấu hình, ShellCheck, Bash syntax và 15 tình huống giả lập đạt, sau đó approve và merge #195. Mô phỏng migration chỉ kiểm tra điều kiện trước dump. Không chạy AWS apply, nhập dữ liệu thật hay xác nhận hệ thống live. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu rà soát, chọn sửa cả ba vấn đề và cho phép approve, merge khi đạt. Chưa xác nhận Hưng tự kiểm thử hoặc triển khai AWS. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Sửa script](https://github.com/ThanhDu14/WikiCook/commit/33dc432), [review](https://github.com/ThanhDu14/WikiCook/pull/195#pullrequestreview-6394005993), [merge](https://github.com/ThanhDu14/WikiCook/commit/775b976). |
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 
