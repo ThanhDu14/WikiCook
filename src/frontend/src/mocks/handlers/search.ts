@@ -86,7 +86,7 @@ export const searchHandlers = [
       return HttpResponse.json({
         items: [],
         page: 1,
-        pageSize: 20,
+        pageSize: 21,
         totalItems: 0,
         totalPages: 0,
         sort: effectiveSort,
@@ -113,7 +113,7 @@ export const searchHandlers = [
       return HttpResponse.json({
         items: [],
         page: 1,
-        pageSize: 20,
+        pageSize: 21,
         totalItems: 0,
         totalPages: 0,
         sort: effectiveSort,
@@ -155,7 +155,7 @@ export const searchHandlers = [
           },
         ],
         page,
-        pageSize: 20,
+        pageSize: 21,
         totalItems: 48,
         totalPages: 3,
         sort: effectiveSort,
@@ -237,9 +237,9 @@ export const searchHandlers = [
     return HttpResponse.json({
       items: page === 1 ? defaultItems : page2Items,
       page,
-      pageSize: 20,
+      pageSize: 21,
       totalItems: 42,
-      totalPages: 3,
+      totalPages: 2,
       sort: effectiveSort,
       keyword: q ?? '',
       keywordTruncated: false,

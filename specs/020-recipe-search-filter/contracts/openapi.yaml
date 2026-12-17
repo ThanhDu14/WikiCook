@@ -110,9 +110,9 @@ paths:
                         cuisine: Việt Nam
                         conflicts: []
                     page: 1
-                    pageSize: 20
+                    pageSize: 21
                     totalItems: 42
-                    totalPages: 3
+                    totalPages: 2
                     sort: RELEVANCE
                     keyword: ga
                     keywordTruncated: false
@@ -144,7 +144,7 @@ paths:
                           - { type: ALLERGEN, name: Đậu phộng }
                           - { type: EXCLUDED_INGREDIENT, name: Ngò rí }
                     page: 1
-                    pageSize: 20
+                    pageSize: 21
                     totalItems: 48
                     totalPages: 3
                     sort: RELEVANCE
@@ -157,7 +157,7 @@ paths:
                   value:
                     items: []
                     page: 1
-                    pageSize: 20
+                    pageSize: 21
                     totalItems: 0
                     totalPages: 0
                     sort: RELEVANCE
@@ -170,7 +170,7 @@ paths:
                   value:
                     items: []
                     page: 1
-                    pageSize: 20
+                    pageSize: 21
                     totalItems: 0
                     totalPages: 0
                     sort: RELEVANCE
@@ -324,10 +324,10 @@ components:
       properties:
         items:
           type: array
-          maxItems: 20
+          maxItems: 21
           items: { $ref: '#/components/schemas/RecipeCard' }
         page: { type: integer, description: Page actually returned (1-based; 1 when totalPages = 0) }
-        pageSize: { type: integer, enum: [20] }
+        pageSize: { type: integer, enum: [21] }
         totalItems: { type: integer }
         totalPages: { type: integer }
         sort: { $ref: '#/components/schemas/SearchSort' }

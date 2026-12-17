@@ -101,7 +101,8 @@ describe('the 060 recipe editor preview', () => {
     await waitFor(() => expect(screen.getByRole('button', { name: /Thông tin chung/ })).toBeEnabled());
     await user.click(screen.getByRole('button', { name: /Thông tin chung/ }));
     expect(await screen.findByRole('textbox', { name: 'Tên công thức' })).toHaveValue('');
-    expect(screen.getByRole('combobox', { name: 'Độ khó' })).toHaveValue('');
+    const difficulty = screen.getByRole('group', { name: 'Độ khó' });
+    for (const button of within(difficulty).getAllByRole('button')) expect(button).toHaveAttribute('aria-pressed', 'false');
   });
 
   it('validates forward navigation and can save and reopen an incomplete draft', async () => {

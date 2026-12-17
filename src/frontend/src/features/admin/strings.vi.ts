@@ -203,7 +203,7 @@ export const strings = {
   },
   proposals: {
     title: 'Nguyên liệu đề xuất',
-    subtitle: 'Từ trình soạn công thức (060 FR-007).',
+    subtitle: 'Người viết công thức đề xuất thêm vào danh mục.',
     emptyTitle: 'Chưa có đề xuất nào',
     empty: 'Hiện không có nguyên liệu đề xuất nào đang chờ duyệt.',
     columns: {
@@ -444,6 +444,6 @@ export const strings = {
   },
   nutritionSlot: {
     title: 'Ước tính dinh dưỡng',
-    description: 'Khu vực mở rộng dành riêng cho module Phân tích Dinh dưỡng (Spec 090).',
+    description: 'Chưa có dữ liệu ước tính dinh dưỡng.',
   },
 } as const;

@@ -91,6 +91,32 @@ describe('NutritionAdminPage (T064)', () => {
     expect(await screen.findByText(text.admin.page.queued)).toBeInTheDocument();
   });
 
+  it('does not show the placeholder outcome of an attempt that is still queued or running', async () => {
+    serve([row({ queued: true, lastOutcome: 'FAILED', lastReason: null })]);
+    render(<NutritionAdminPage />);
+
+    const cells = within((await screen.findByText('Phở bò')).closest('tr')!);
+    expect(cells.getByText(text.admin.page.queued)).toBeInTheDocument();
+    expect(cells.queryByText(text.admin.outcome.FAILED)).not.toBeInTheDocument();
+  });
+
+  it('refreshes by itself until no row is queued', async () => {
+    let calls = 0;
+    server.use(
+      http.get('/api/v1/admin/nutrition', () => {
+        calls += 1;
+        return HttpResponse.json(
+          page([calls === 1 ? row({ queued: true, lastOutcome: 'FAILED' }) : row({ kcal: 610, queued: false })]),
+        );
+      }),
+    );
+    render(<NutritionAdminPage />);
+    await screen.findByText(text.admin.page.queued);
+
+    expect(await screen.findByText(text.admin.outcome.SUCCESS, {}, { timeout: 5000 })).toBeInTheDocument();
+    expect(screen.queryByText(text.admin.page.queued)).not.toBeInTheDocument();
+  }, 10000);
+
   it('asks for a reason of 1 to 300 characters before hiding', async () => {
     let body: unknown = null;
     serve([row({})]);

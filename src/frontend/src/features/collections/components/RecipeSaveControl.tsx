@@ -1,4 +1,4 @@
-import { useContext } from 'react';
+import { useContext, useEffect, useRef } from 'react';
 import { AuthContext } from '@/features/auth/authContext';
 import { BookmarkIcon } from '@/app/navIcons';
 import { useRecipeSave } from '../hooks/useRecipeSave';
@@ -9,14 +9,21 @@ import { SaveOverlays } from './SaveOverlays';
  * The save block of the recipe detail page (US1-1, US1-7, US2): the save button, the line "Đã lưu · trong N bộ sưu tập" and
  * "Lưu vào bộ sưu tập". The page owner mounts it once: `<RecipeSaveControl recipeId={id} />` (research TA-4).
  */
-export function RecipeSaveControl({ recipeId }: { recipeId: number }) {
+export function RecipeSaveControl({ recipeId, onSaved }: { recipeId: number; onSaved?: () => void }) {
   const auth = useContext(AuthContext);
   if (!auth) return null;
-  return <ControlInner recipeId={recipeId} />;
+  return <ControlInner recipeId={recipeId} onSaved={onSaved} />;
 }
 
-function ControlInner({ recipeId }: { recipeId: number }) {
+function ControlInner({ recipeId, onSaved }: { recipeId: number; onSaved?: () => void }) {
   const save = useRecipeSave(recipeId);
+  // tells the page once the recipe goes from not saved to saved (not on the first load of an already saved one)
+  const was = useRef<boolean | null>(null);
+  useEffect(() => {
+    if (!save.status) return;
+    if (was.current === false && save.saved) onSaved?.();
+    was.current = save.saved;
+  }, [save.status, save.saved, onSaved]);
   const label = save.saved ? strings.save.saved : strings.save.save;
   return (
     <div className="flex flex-wrap items-center gap-ds-3" data-testid="recipe-save-control">

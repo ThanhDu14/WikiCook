@@ -85,7 +85,7 @@ Final count: 39 of 44 checked, 5 open (T002, T040, T041, T043, T044). Remaining 
 
 - [x] T017 [US1] [BE] Write `RecipeSearchQueryRepositoryIT`: `neverReturnsUnpublished` (DRAFT, PENDING, REJECTED, REVISION_REQUESTED, ARCHIVED never appear, also not in counts); `ignoresDiacriticsAndCase` ("pho bo", "PHỞ BÒ", "dau" → "Đậu"); `titleRanksAboveIngredient` ("ga"); `matchesDescriptionIngredientsTags`; `allWordsRankAboveSomeWords` ("canh chua cá"); `blankKeywordBrowsesAllNewestFirst`; `tieBreakPublishedAtThenId` in `src/backend/wikicook-app/src/test/java/com/wikicook/search/repository/RecipeSearchQueryRepositoryIT.java`
 - [x] T018 [US1] [BE] Implement `RecipeSearchQueryRepository` with `NamedParameterJdbcTemplate`: `status = 'PUBLISHED'` first; `search_vector @@ to_tsquery('simple', f_unaccent(:tsq))`; `ts_rank` ordering; `count` + `page` queries; cover from `recipe_media` `COVER` (`external_url`, else `'/api/v1/media/' || storage_key`); `rating_avg` returned as null when `review_count = 0`; only fixed SQL fragments, every value bound (research R3, R8) in `src/backend/wikicook-app/src/main/java/com/wikicook/search/repository/RecipeSearchQueryRepository.java`
-- [x] T019 [P] [US1] [BE] Create DTO records `RecipeCardDto`, `ConflictDto`, `SearchResponse`, `AppliedFiltersDto`, `TaxonomyOptionDto`, `DietaryNoticeDto` exactly as `contracts/openapi.yaml` (field names, nullability, `pageSize` = 20) in `src/backend/wikicook-app/src/main/java/com/wikicook/search/dto/`
+- [x] T019 [P] [US1] [BE] Create DTO records `RecipeCardDto`, `ConflictDto`, `SearchResponse`, `AppliedFiltersDto`, `TaxonomyOptionDto`, `DietaryNoticeDto` exactly as `contracts/openapi.yaml` (field names, nullability, `pageSize` = 21) in `src/backend/wikicook-app/src/main/java/com/wikicook/search/dto/`
 - [x] T020 [US1] [BE] Write `RecipeSearchServiceTest` (Mockito): `clampsPageBeyondLast`, `echoesTrimmedKeyword`, `marksKeywordTruncated`, `relevanceFallsBackToNewestWithoutKeyword` in `src/backend/wikicook-app/src/test/java/com/wikicook/search/service/RecipeSearchServiceTest.java` — actual tests: `KeywordTest` (`trimsAndSplitsIntoLowerCaseTokens`, `cutsAt100CharactersAndFlagsIt`), `SearchCriteriaParserTest.relevanceWithoutKeywordFallsBackToNewest`, `RecipeSearchServiceTest.clampsPageBeyondLast`
 - [x] T021 [US1] [BE] Implement `RecipeSearchService#search(SearchCriteria, Optional<Long> viewer)` in `src/backend/wikicook-app/src/main/java/com/wikicook/search/service/RecipeSearchService.java`
 - [x] T022 [US1] [BE] Write `RecipeSearchControllerIT` (`@SpringBootTest`, MockMvc, Testcontainers): `GET /api/v1/recipes/search?q=pho%20bo` → 200 with contract shape; special characters `%*<script>` → 200; then implement `RecipeSearchController` (`@GetMapping("/api/v1/recipes/search")`, list params repeatable, springdoc annotations) in `src/backend/wikicook-app/src/main/java/com/wikicook/search/controller/RecipeSearchController.java`
@@ -131,7 +131,7 @@ Final count: 39 of 44 checked, 5 open (T002, T040, T041, T043, T044). Remaining 
 
 ## Phase 6: User Story 4 — Sort, pages, share (P2)
 
-**Goal**: four sort orders, numbered pages of 20, URL restores everything.
+**Goal**: four sort orders, numbered pages of 21, URL restores everything.
 
 **Independent test**: quickstart §4 check 5; UI walkthrough step 5.
 

@@ -12,6 +12,13 @@ interface RecipeIngredientsPanelProps {
   recipe: RecipeForImport;
   /** Defaults to the 040 import endpoint; the key comes from the sheet, one per opening (contracts/integration.md 3.1). */
   importRecipe?: (request: ImportRecipeRequest, idempotencyKey: string) => Promise<unknown>;
+  /** Called once the recipe has been added to the shopping list. */
+  onAdded?: () => void;
+  /**
+   * `button`: only the "Thêm vào danh sách đi chợ" button and its sheet; `list`: the ingredients to read, by group,
+   * without ticks, servings or button (the recipe page, design 2026-12-16).
+   */
+  variant?: 'panel' | 'button' | 'list';
 }
 
 const SERVINGS = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 });
@@ -30,7 +37,12 @@ function ingredientLine(name: string, quantity: number | null, unit: string | nu
  * the serving selector rescales every quantity, and the button opens the SL-03 pre-import sheet at those servings.
  * The 020 recipe detail page mounts it with the recipe it already loaded.
  */
-export function RecipeIngredientsPanel({ recipe, importRecipe = defaultImport }: RecipeIngredientsPanelProps) {
+export function RecipeIngredientsPanel({
+  recipe,
+  importRecipe = defaultImport,
+  onAdded,
+  variant = 'panel',
+}: RecipeIngredientsPanelProps) {
   const preview = useIngredientAggregation({ baseServings: recipe.baseServings, ingredients: recipe.ingredients });
   // Optional ingredients stay in the reader but are never imported (the 060 import port leaves them out), so the
   // sheet and the success count only ever count what really lands on the list.
@@ -64,12 +76,55 @@ export function RecipeIngredientsPanel({ recipe, importRecipe = defaultImport }:
     }
     const excluded = new Set(request.excludedIngredientIds);
     setAddedCount(importable.ingredients.filter((ingredient) => !excluded.has(ingredient.ingredientId)).length);
+    onAdded?.();
   }
 
   function openSheet() {
     setError(null);
     setAddedCount(null);
     setSheetOpen(true);
+  }
+
+  const sheet = sheetOpen && (
+    <PreImportBottomSheet
+      recipe={importable}
+      initialServings={preview.servings}
+      error={error}
+      onConfirm={confirmImport}
+      onClose={() => setSheetOpen(false)}
+    />
+  );
+
+  const displayGroups = groups.map((group, groupIndex) => ({
+    key: `${group.name ?? ''}-${groupIndex}`, name: group.name,
+    rows: group.rows.map((row, rowIndex) => ({
+      key: `${row.ingredientId}-${rowIndex}`,
+      line: ingredientLine(row.name, row.quantity, row.unit), note: row.note, optional: row.optional,
+    })),
+  }));
+
+  if (variant === 'list') {
+    return (
+      <section className="wx-panel wx-ingredients" aria-labelledby="ingredients-heading">
+        <div className="sx-between">
+          <h2 id="ingredients-heading" className="wk-h3">Nguyên liệu</h2>
+          <span className="wk-small wk-muted">{`${SERVINGS.format(recipe.baseServings)} người`}</span>
+        </div>
+        <IngredientGroups groups={displayGroups} />
+      </section>
+    );
+  }
+
+  if (variant === 'button') {
+    return (
+      <>
+        <button className="wk-btn wk-btn--primary" type="button" onClick={openSheet}>
+          <Icon name="bag" />
+          Thêm vào danh sách đi chợ
+        </button>
+        {sheet}
+      </>
+    );
   }
 
   return (
@@ -86,13 +141,7 @@ export function RecipeIngredientsPanel({ recipe, importRecipe = defaultImport }:
           </button>
         </span>
       </div>
-      <IngredientGroups checkable groups={groups.map((group, groupIndex) => ({
-        key: `${group.name ?? ''}-${groupIndex}`, name: group.name,
-        rows: group.rows.map((row, rowIndex) => ({
-          key: `${row.ingredientId}-${rowIndex}`,
-          line: ingredientLine(row.name, row.quantity, row.unit), note: row.note, optional: row.optional,
-        })),
-      }))} />
+      <IngredientGroups checkable groups={displayGroups} />
       {hasOptional && (
         <p className="wk-small wk-muted">Nguyên liệu tùy chọn không được thêm vào danh sách đi chợ.</p>
       )}
@@ -111,15 +160,7 @@ export function RecipeIngredientsPanel({ recipe, importRecipe = defaultImport }:
         <Icon name="bag" />
         Thêm vào danh sách đi chợ
       </button>
-      {sheetOpen && (
-        <PreImportBottomSheet
-          recipe={importable}
-          initialServings={preview.servings}
-          error={error}
-          onConfirm={confirmImport}
-          onClose={() => setSheetOpen(false)}
-        />
-      )}
+      {sheet}
     </section>
   );
 }

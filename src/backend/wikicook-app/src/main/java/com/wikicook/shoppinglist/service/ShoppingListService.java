@@ -10,6 +10,8 @@ import com.wikicook.shoppinglist.domain.ShoppingListStatus;
 import com.wikicook.shoppinglist.domain.Unit;
 import com.wikicook.shoppinglist.dto.*;
 import com.wikicook.shoppinglist.port.RecipeCoverPort;
+import com.wikicook.shoppinglist.port.MealSlotPort;
+import com.wikicook.shoppinglist.dto.MealSlotDto;
 import com.wikicook.shoppinglist.port.RecipeDetailPort;
 import com.wikicook.shoppinglist.repository.ImportKeyRepository;
 import com.wikicook.shoppinglist.repository.ImportKeyRepository.Operation;
@@ -60,6 +62,7 @@ public class ShoppingListService {
     private final UnitRepository unitRepository;
     private final MealPlanHandoffPort mealPlanHandoffPort;
     private final RecipeCoverPort recipeCoverPort;
+    private final MealSlotPort mealSlotPort;
     private final ImportKeyRepository importKeys;
 
     @Autowired
@@ -71,6 +74,7 @@ public class ShoppingListService {
                                UnitRepository unitRepository,
                                MealPlanHandoffPort mealPlanHandoffPort,
                                RecipeCoverPort recipeCoverPort,
+                               MealSlotPort mealSlotPort,
                                ImportKeyRepository importKeys) {
         this.shoppingListRepository = shoppingListRepository;
         this.shoppingListItemRepository = shoppingListItemRepository;
@@ -80,6 +84,7 @@ public class ShoppingListService {
         this.unitRepository = unitRepository;
         this.mealPlanHandoffPort = mealPlanHandoffPort;
         this.recipeCoverPort = recipeCoverPort;
+        this.mealSlotPort = mealSlotPort;
         this.importKeys = importKeys;
     }
 
@@ -412,7 +417,10 @@ public class ShoppingListService {
                 checkedItems,
                 clearedItems,
                 aisleGroups,
-                recipeCovers(items)
+                recipeCovers(items),
+                mealSlots(items),
+                list.getCreatedAt(),
+                list.getArchivedAt()
         );
     }
 
@@ -425,6 +433,17 @@ public class ShoppingListService {
                 .collect(Collectors.toSet());
         // null in unit tests that build the service with mocks only
         return recipeCoverPort == null || recipeIds.isEmpty() ? Map.of() : recipeCoverPort.findCovers(recipeIds);
+    }
+
+    private Map<Long, MealSlotDto> mealSlots(List<ShoppingListItem> items) {
+        Set<Long> ids = items.stream()
+                .filter(i -> !i.isCleared() && i.getSources() != null)
+                .flatMap(i -> i.getSources().stream())
+                .map(ShoppingListItemSource::getMealPlanItemId)
+                .filter(java.util.Objects::nonNull)
+                .collect(Collectors.toSet());
+        // null in unit tests that build the service with mocks only
+        return mealSlotPort == null || ids.isEmpty() ? Map.of() : mealSlotPort.findSlots(ids);
     }
 
     private String resolveUnitName(Long unitId, String transientName) {

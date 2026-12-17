@@ -130,7 +130,7 @@ export function groupByDish(list: ShoppingList): DishSection[] {
  * The part of an item one dish needs: its sources summed, in a unit people buy in (g ↔ kg, ml ↔ l) and rounded up
  * for a countable unit. {@code null} when the sources are in different units, so no share can be given.
  */
-function share(item: ShoppingListItem, sources: Source[]): DishEntry | null {
+export function share(item: ShoppingListItem, sources: Source[]): DishEntry | null {
   const unit = sources[0].unitName;
   if (sources.some((s) => s.unitName !== unit)) return null;
   if (sources.every((s) => s.contributedQuantity == null)) return { item, quantity: null, unit };

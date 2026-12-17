@@ -8,6 +8,16 @@ Trước khi chạy `import.sh`, khởi động backend để Flyway áp dụng 
 Sau khi nhập, worker dinh dưỡng sẽ xử lý các món mới đã xuất bản và có thể dùng quota AI
 nếu đã cấu hình provider. Kiểm tra [luồng xử lý 090](../../specs/090-nutrition-analysis/contracts/integration.md) trước khi nhập hàng loạt.
 
+## Nạp embedding (AI Weekly Meal Planner, spec 031)
+
+`data/embeddings.csv.gz` chứa embedding `gemini-embedding-001` của các món đã cào, khoá theo `source_url`. Sau khi chạy `import.sh`:
+
+```bash
+./import-embeddings.sh path/to/embeddings.csv.gz            # thêm --dry-run để chỉ kiểm tra, không ghi
+```
+
+Chạy lại được (ghi đè embedding cũ của cùng món). Lưu ý: job đối soát lúc 3 giờ sáng sẽ thay embedding bằng vector của model đang cấu hình (`mock` ở chế độ mặc định); khi đó chạy lại lệnh trên.
+
 ## Cài đặt
 
 ```bash

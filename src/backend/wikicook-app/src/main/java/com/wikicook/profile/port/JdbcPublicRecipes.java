@@ -20,7 +20,7 @@ public class JdbcPublicRecipes implements PublicRecipesPort {
     public List<PublicRecipeCard> findPublishedByAuthor(long authorId, int page, int size) {
         return jdbc.query("""
                 SELECT r.id, r.title, r.total_time_minutes, r.rating_avg, r.review_count,
-                       (SELECT COALESCE(m.storage_key, m.external_url) FROM recipe_media m
+                       (SELECT COALESCE(m.external_url, '/api/v1/media/' || m.storage_key) FROM recipe_media m
                          WHERE m.recipe_id = r.id AND m.role = 'COVER') AS cover_url
                   FROM recipes r
                  WHERE r.author_id = :authorId AND r.status = 'PUBLISHED'

@@ -58,6 +58,14 @@ content of the recipe detail page.
   to be ranked by its average rating; recipes with fewer than 3 reviews (including none) are listed
   after all ranked recipes, ordered by their average and then newest first.
 
+### Decision update 2026-12-16
+
+The 2026-10-08 clarification above records the original 20-card page size. On 2026-12-16 the product
+owner requested 21 search results per page to avoid an unfilled card slot in the three-column results
+grid. The current implementation and FR-016 use 21; numbered pagination and shareable page URLs are
+unchanged. This update supersedes only the original page-size value and preserves the earlier decision
+as project history.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Search recipes by keyword (Priority: P1)
@@ -180,7 +188,7 @@ Back and confirm the previous state returns.
 2. **Given** results, **When** the user chooses "Top rated", "Newest" or "Quickest", **Then** the list
    is re-ordered accordingly and the user returns to page 1.
 3. **Given** more than one page of results, **When** the user moves to another page, **Then** the next
-   set of 20 recipes is shown and the view scrolls to the top of the results.
+   set of 21 recipes is shown and the view scrolls to the top of the results.
 4. **Given** any search state, **When** the user copies the page address and opens it elsewhere (also
    as a guest), **Then** the same keyword, filters, sort order and page are restored.
 5. **Given** the user changed filters or pages several times, **When** they press the browser Back
@@ -264,7 +272,7 @@ Back and confirm the previous state returns.
   without reviews.
 - **FR-015**: Ties in every sort order MUST be broken by publication date, newest first, then by a stable
   unique order.
-- **FR-016**: Results MUST be shown as numbered pages of 20 recipes (no infinite scroll or "load more"),
+- **FR-016**: Results MUST be shown as numbered pages of 21 recipes (no infinite scroll or "load more"),
   and the total number of matching recipes MUST be displayed.
 - **FR-017**: Changing the keyword, a filter or the sort order MUST return the user to page 1.
 

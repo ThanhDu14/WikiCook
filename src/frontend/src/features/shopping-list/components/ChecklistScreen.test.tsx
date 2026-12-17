@@ -60,15 +60,15 @@ describe('ChecklistScreen (SL-01 / SL-02)', () => {
     const boKho = await screen.findByRole('region', { name: 'Bò kho' });
     expect(within(boKho).getByText('Thịt bò')).toBeInTheDocument();
     expect(within(boKho).getByText('600 g')).toBeInTheDocument();
-    expect(within(boKho).getByText('còn 1/1')).toBeInTheDocument();
+    expect(within(boKho).getByText('0/1')).toBeInTheDocument();
     expect(within(screen.getByRole('region', { name: 'Bò xào' })).getByText('400 g')).toBeInTheDocument();
     expect(screen.queryByText('600 g Bò kho · 400 g Bò xào')).not.toBeInTheDocument();
 
-    const custom = screen.getByRole('region', { name: 'Món tự thêm' });
+    // typed-in items are their own group, after the dishes (design 2026-12-16)
+    const custom = screen.getAllByRole('region', { name: 'Đồ tự thêm' })[0];
     expect(within(custom).getByText('Nước mắm')).toBeInTheDocument();
-    expect(within(custom).getByText('Đã đủ')).toBeInTheDocument();
-    // a section bought in full goes last
-    expect(screen.getAllByRole('region').at(-1)).toBe(custom);
+    expect(within(custom).getByText('✓ Đã đủ')).toBeInTheDocument();
+    expect(screen.getAllByRole('region').at(-1)).toHaveAccessibleName('Đồ tự thêm');
     expect(screen.getByText('Đã mua 1/2 món')).toBeInTheDocument();
     expect(screen.getByText('50%')).toBeInTheDocument();
   });
@@ -84,7 +84,7 @@ describe('ChecklistScreen (SL-01 / SL-02)', () => {
     expect(screen.getByText('Đã mua 2/2 món')).toBeInTheDocument();
   });
 
-  it('adds a custom item into "Món tự thêm"', async () => {
+  it('adds a custom item into "Đồ tự thêm"', async () => {
     const user = setup(makeList());
     server.use(
       http.post(`${BASE}/active/items`, () =>
@@ -96,7 +96,7 @@ describe('ChecklistScreen (SL-01 / SL-02)', () => {
     await user.type(screen.getByLabelText('Tên món'), 'Nước mắm');
     await user.click(screen.getByRole('button', { name: 'Thêm vào danh sách' }));
 
-    const custom = await screen.findByRole('region', { name: 'Món tự thêm' });
+    const custom = (await screen.findAllByRole('region', { name: 'Đồ tự thêm' }))[0];
     expect(within(custom).getByText('Nước mắm')).toBeInTheDocument();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
@@ -267,8 +267,9 @@ describe('ChecklistScreen (SL-01 / SL-02)', () => {
     expect(await screen.findByText(/Đã sao chép danh sách/)).toBeInTheDocument();
   });
 
-  it('shows six sections a page, with the recipe photo on its dish', async () => {
-    const items = Array.from({ length: 8 }, (_, n) =>
+  // three dishes of the weekly plan on Monday, Tuesday and Wednesday
+  const planned = () => {
+    const items = [0, 1, 2].map((n) =>
       makeItem({
         clientUuid: `i${n}`,
         displayName: `Nguyên liệu ${n}`,
@@ -277,37 +278,44 @@ describe('ChecklistScreen (SL-01 / SL-02)', () => {
         ],
       }),
     );
-    const user = setup(makeList({ aisleGroups: [makeGroup(items)], recipeCovers: { '1': 'https://img/mon-1.jpg' } }));
+    return makeList({
+      aisleGroups: [makeGroup(items)],
+      recipeCovers: { '1': 'https://img/mon-1.jpg' },
+      mealSlots: {
+        '1': { date: '2026-12-14', dayOfWeek: 1, meal: 'LUNCH', servings: 2 },
+        '2': { date: '2026-12-15', dayOfWeek: 2, meal: 'DINNER', servings: 2 },
+        '3': { date: '2026-12-16', dayOfWeek: 3, meal: 'DINNER', servings: 2 },
+      },
+    });
+  };
 
-    expect(await screen.findByRole('region', { name: 'Món 1' })).toBeInTheDocument();
-    expect(screen.getAllByRole('region')).toHaveLength(6);
-    expect(screen.getByRole('img', { name: 'Món 1' })).toHaveAttribute('src', 'https://img/mon-1.jpg');
-    expect(screen.queryByRole('region', { name: 'Món 7' })).not.toBeInTheDocument();
+  it('groups the dishes of the plan by day, with a tab per day and the recipe photo on its dish', async () => {
+    const user = setup(planned());
 
-    await user.click(screen.getByRole('button', { name: '2' }));
-    expect(screen.getAllByRole('region').map((r) => r.getAttribute('aria-label'))).toEqual(['Món 7', 'Món 8']);
+    const monday = await screen.findByRole('region', { name: 'Thứ Hai' });
+    const dish = within(monday).getByRole('region', { name: 'Món 1' });
+    expect(dish.querySelector('img')).toHaveAttribute('src', 'https://img/mon-1.jpg');
+    expect(screen.getByRole('region', { name: 'Thứ Ba' })).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: /phân trang|trang/i })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('tab', { name: /T3/ }));
+    expect(screen.queryByRole('region', { name: 'Thứ Hai' })).not.toBeInTheDocument();
+    expect(within(screen.getByRole('region', { name: 'Thứ Ba' })).getByRole('region', { name: 'Món 2' })).toBeInTheDocument();
   });
 
-  it('prints every section, not only the current page', async () => {
-    const items = Array.from({ length: 8 }, (_, n) =>
-      makeItem({
-        clientUuid: `i${n}`,
-        displayName: `Nguyên liệu ${n}`,
-        sources: [
-          { sourceId: n, recipeId: n + 1, mealPlanItemId: n + 1, recipeTitleSnapshot: `Món ${n + 1}`, contributedQuantity: 1, unitName: 'g' },
-        ],
-      }),
-    );
-    setup(makeList({ aisleGroups: [makeGroup(items)] }));
-    await screen.findByRole('region', { name: 'Món 1' });
+  it('prints every day, not only the chosen tab', async () => {
+    const user = setup(planned());
+    await screen.findByRole('region', { name: 'Thứ Hai' });
+    await user.click(screen.getByRole('tab', { name: /T3/ }));
 
     act(() => {
       window.dispatchEvent(new Event('beforeprint'));
     });
-    expect(screen.getAllByRole('region')).toHaveLength(8);
+    expect(screen.getByRole('region', { name: 'Thứ Hai' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Thứ Tư' })).toBeInTheDocument();
     act(() => {
       window.dispatchEvent(new Event('afterprint'));
     });
-    expect(screen.getAllByRole('region')).toHaveLength(6);
+    expect(screen.queryByRole('region', { name: 'Thứ Hai' })).not.toBeInTheDocument();
   });
 });

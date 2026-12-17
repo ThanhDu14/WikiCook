@@ -45,11 +45,14 @@ export function SearchResultsPage() {
 
   const handleApplyFilters = (appliedFilters: SearchState) => {
     const next = updateSearchState(searchState, {
-      ...appliedFilters,
-      // A cleared band is omitted by the panel. Override the previous URL value.
+      // Both panels emit a complete selection. Missing keys clear old URL filters.
+      time: appliedFilters.time,
+      cuisine: appliedFilters.cuisine,
+      category: appliedFilters.category,
+      difficulty: appliedFilters.difficulty,
+      method: appliedFilters.method,
+      diet: appliedFilters.diet,
       calories: appliedFilters.calories,
-      q: searchState.q,
-      showHidden: searchState.showHidden,
     });
     setSearchParams(toSearchParams(next));
   };

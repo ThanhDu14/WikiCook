@@ -97,6 +97,8 @@ export const strings = {
     /** FR-016: the figures are an AI estimate; recipes without one are left out while a band is picked. */
     calorieGroup: 'Calo mỗi phần · AI ước tính',
     reset: 'Đặt lại',
+    showMore: (count: number) => `Xem thêm ${count}`,
+    showLess: 'Thu gọn',
     applyButton: (count: number) => `Hiện ${count} kết quả`,
     removeChipAriaLabel: (label: string) => `Bỏ lọc ${label}`,
   },

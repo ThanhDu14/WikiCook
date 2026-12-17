@@ -45,4 +45,4 @@ Both observations are open for Chung’s severity and ownership decisions. IDs b
 
 **BUG-139** · [100-ux-audit-logs.png](evidence/scrum-108-2026-12-16/100-ux-audit-logs.png) · [100-ux-users.png](evidence/scrum-108-2026-12-16/100-ux-users.png) · [100-768-audit-logs.png](evidence/scrum-108-2026-12-16/100-768-audit-logs.png) · [100-1024-users.png](evidence/scrum-108-2026-12-16/100-1024-users.png)
 
-[Checksums of the selected evidence](evidence/scrum-108-2026-12-16/SHA256SUMS) · [AI execution](../ai_log/ai_log_hung.md#ai-105) · [Jira and reporting](../ai_log/ai_log_hung.md#ai-106)
+[Checksums of the selected evidence](evidence/scrum-108-2026-12-16/SHA256SUMS) · [AI execution](../ai_log/ai_log_hung.md#ai-107) · [Jira and reporting](../ai_log/ai_log_hung.md#ai-108)
