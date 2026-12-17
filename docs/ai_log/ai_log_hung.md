@@ -121,6 +121,9 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-102](#ai-102) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 14/12/2026, giờ truy cập chưa xác nhận (bổ sung ngày 16/12/2026) | Prompt tóm lược ở AI-102, không kèm lịch sử chat | Hưng giao việc và xác định phạm vi. Codex thao tác công cụ và soạn nội dung. Chưa có xác nhận Hưng tự kiểm tra lại. | SCRUM-115 / SCRUM-92 — Ảnh Jira và đối soát sau PR #160 |
 | [AI-103](#ai-103) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 15/12/2026, giờ truy cập chưa xác nhận (bổ sung ngày 16/12/2026) | Prompt tóm lược ở AI-103, không kèm lịch sử chat | Hưng giao việc và xác định phạm vi. Codex thao tác công cụ và soạn nội dung. Chưa có xác nhận Hưng tự kiểm tra lại. | SCRUM-92 / SCRUM-115 — Kiểm tra lại Cooksnap và cập nhật §3.9–3.10 |
 | [AI-104](#ai-104) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 16/12/2026, giờ truy cập chưa xác nhận | Prompt tóm lược ở AI-104, không kèm lịch sử chat | Hưng giao việc và xác định phạm vi. Codex thao tác công cụ và soạn nội dung. Chưa có xác nhận Hưng tự kiểm tra lại. | SCRUM-115 / SCRUM-92 — Xác nhận SCRUM-125 và đồng bộ #184 |
+| [AI-105](#ai-105) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 16/12/2026, giờ truy cập AI chưa xác nhận | Prompt tóm lược ở AI-105, không kèm lịch sử chat | Hưng chọn phương án chạy song song và yêu cầu bằng chứng. Chưa xác nhận Hưng tự chạy lại hoặc nghiệm thu RC. | SCRUM-108 — Bug Bash chéo 080 và 100 |
+| [AI-106](#ai-106) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 16/12/2026, giờ truy cập AI chưa xác nhận | Prompt tóm lược ở AI-106, không kèm lịch sử chat | Hưng xác định hai vấn đề cần ghi nhận và người phân loại. Chưa có xác nhận Hưng tự rà lại bằng chứng hoặc Chung đã phân loại. | SCRUM-108 — Tạo hai Bug và cập nhật báo cáo kiểm thử |
+| [AI-107](#ai-107) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 17/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-107, không kèm lịch sử chat | Hưng chọn các ưu tiên và cho phép merge PR đạt yêu cầu. Chưa xác nhận Hưng tự chạy lại test hoặc kiểm tra từng ảnh. | SCRUM-108 — Kiểm tra minh chứng và rà soát PR #184, #192, #189 |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -234,6 +237,9 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-102](#ai-102) | SCRUM-115 / SCRUM-92 — Ảnh Jira và đối soát sau PR #160 | 14/12/2026, giờ truy cập chưa xác nhận (bổ sung ngày 16/12/2026) | [75d5a84](https://github.com/ThanhDu14/WikiCook/commit/75d5a84), [37b56c6](https://github.com/ThanhDu14/WikiCook/commit/37b56c6) và [ghi nhận ban đầu](https://wikicook.atlassian.net/browse/SCRUM-124?focusedCommentId=10080). |
 | [AI-103](#ai-103) | SCRUM-92 / SCRUM-115 — Kiểm tra lại Cooksnap và cập nhật §3.9–3.10 | 15/12/2026, giờ truy cập chưa xác nhận (bổ sung ngày 16/12/2026) | [Kết quả #187](https://github.com/ThanhDu14/WikiCook/pull/187#pullrequestreview-6345057133), [566dbc2](https://github.com/ThanhDu14/WikiCook/commit/566dbc2), [d428f66](https://github.com/ThanhDu14/WikiCook/commit/d428f66) và [§3.10](../management/reports/sprint-05/sprint-05-report.md#310-search-shopping-and-reviews-reconciliation). |
 | [AI-104](#ai-104) | SCRUM-115 / SCRUM-92 — Xác nhận SCRUM-125 và đồng bộ #184 | 16/12/2026, giờ truy cập chưa xác nhận | [Phản hồi của Hiển](https://github.com/ThanhDu14/WikiCook/pull/184#issuecomment-7766690035), [SCRUM-125](https://wikicook.atlassian.net/browse/SCRUM-125) và [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124?focusedCommentId=10081). |
+| [AI-105](#ai-105) | SCRUM-108 — Bug Bash chéo 080 và 100 | 16/12/2026, giờ truy cập AI chưa xác nhận | [Báo cáo 9 ca](../test/test-report.md), [log trình duyệt](../test/evidence/scrum-108-2026-12-16/browser.log), [ảnh ARCHIVED](../test/evidence/scrum-108-2026-12-16/080-04-archived.png) và [ảnh kiểm duyệt](../test/evidence/scrum-108-2026-12-16/100-02-own.png). |
+| [AI-106](#ai-106) | SCRUM-108 — Tạo hai Bug và cập nhật báo cáo kiểm thử | 16/12/2026, giờ truy cập AI chưa xác nhận | [Báo cáo 9 ca](../test/test-report.md), [SCRUM-138](https://wikicook.atlassian.net/browse/SCRUM-138), [SCRUM-139](https://wikicook.atlassian.net/browse/SCRUM-139), [badge](../test/evidence/scrum-108-2026-12-16/100-03-mod-recheck.png) và [audit ở 360 px](../test/evidence/scrum-108-2026-12-16/100-ux-audit-logs.png). |
+| [AI-107](#ai-107) | SCRUM-108 — Kiểm tra minh chứng và rà soát PR #184, #192, #189 | 17/12/2026, giờ truy cập AI chưa xác nhận | [Báo cáo](../test/test-report.md), [SHA-256](../test/evidence/scrum-108-2026-12-16/SHA256SUMS), [#184](https://github.com/ThanhDu14/WikiCook/pull/184), [review #192](https://github.com/ThanhDu14/WikiCook/pull/192#pullrequestreview-6386116170), [#189](https://github.com/ThanhDu14/WikiCook/pull/189) |
 
 ---
 
@@ -4459,6 +4465,48 @@ Lượt build đầu báo TS2307 do đường dẫn import kiểu Difficulty sau
 | 5. Nội dung do AI tạo/sửa | Codex kiểm tra Jira và GitHub, chuyển SCRUM-125 sang Done theo xác nhận riêng của Hiển, giữ SCRUM-124 ở In Review để chờ Duy. Codex đồng bộ main 9153e21, ghép AI-099–101, bổ sung AI-102–103, sửa dấu câu trong hai bản 040/070 và cập nhật tài liệu quản lý. Codex đối chiếu 12 cặp thư mục Spec Kit và kiểm tra thứ tự 104 mục trong cả hai bảng tra. Khi xuất thử Project Plan, Sprint 05 Report và audit, công cụ dựng được 6 sơ đồ Mermaid và không báo tràn ngang. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng giao việc và xác định phạm vi. Codex thao tác công cụ và soạn nội dung. Chưa có xác nhận Hưng tự kiểm tra lại. |
 | 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm lịch sử chat. [Phản hồi của Hiển](https://github.com/ThanhDu14/WikiCook/pull/184#issuecomment-7766690035), [SCRUM-125](https://wikicook.atlassian.net/browse/SCRUM-125) và [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124?focusedCommentId=10081). |
+
+<a id="ai-105"></a>
+
+## Mục 105 — SCRUM-108 — Bug Bash chéo 080 và 100 (16/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 16/12/2026, giờ truy cập AI chưa xác nhận. Ghi ngày 16/12/2026. |
+| 3. Prompt / yêu cầu đầu vào | Tóm lược yêu cầu của Hưng. Chạy chín ca Bug Bash trên Docker cô lập, chụp ảnh và tổng hợp kết quả theo SMK-ID song song với công việc #184. |
+| 4. Mục đích sử dụng AI | Kiểm tra bốn ca lưu công thức và năm ca quản trị theo §7 trên main 9153e21 trước RC. |
+| 5. Nội dung do AI tạo/sửa | Codex dựng Docker Compose riêng, tạo dữ liệu giả, dùng Playwright, API và truy vấn chỉ đọc để kiểm tra. Cả 9 ca đạt các tiêu chí §7. Codex chạy lại thao tác bỏ lưu để ghi đủ phản hồi DELETE, chờ đúng tiêu đề khi đổi trang và dùng hasNext khi đọc audit. Ghi nhận riêng chênh lệch badge Moderator và bảng khó đọc ở 360 px. Log thực thi từ 19:06 đến 19:09 ICT không xác định giờ truy cập AI. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng chọn phương án chạy song song và yêu cầu bằng chứng. Chưa xác nhận Hưng tự chạy lại hoặc nghiệm thu RC. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Báo cáo 9 ca](../test/test-report.md), [log trình duyệt](../test/evidence/scrum-108-2026-12-16/browser.log), [ảnh ARCHIVED](../test/evidence/scrum-108-2026-12-16/080-04-archived.png) và [ảnh kiểm duyệt](../test/evidence/scrum-108-2026-12-16/100-02-own.png). |
+
+<a id="ai-106"></a>
+
+## Mục 106 — SCRUM-108 — Tạo hai Bug và cập nhật báo cáo kiểm thử (16/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 16/12/2026, giờ truy cập AI chưa xác nhận. Ghi ngày 16/12/2026. |
+| 3. Prompt / yêu cầu đầu vào | Tóm lược yêu cầu của Hưng. Tạo hai Bug riêng trên Jira, tag Chung phân loại và cập nhật tài liệu kiểm thử cùng AI log kèm ảnh. |
+| 4. Mục đích sử dụng AI | Chuyển hai phát hiện UX cho Chung và giữ kết quả ban đầu để đối chiếu khi retest. |
+| 5. Nội dung do AI tạo/sửa | Codex kiểm tra danh sách Bug, tạo SCRUM-138 và SCRUM-139, tag Công Chung Trần Nguyễn trên cả hai và để mức độ nghiêm trọng chờ phân loại. Codex lập bảng kết quả, chọn 33 ảnh Web và log từ lần chạy AI-105, kèm SHA-256. Chrome chặn tải tệp trực tiếp lên Jira. Ảnh nằm trong tài liệu kiểm thử của nhánh này. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng xác định hai vấn đề cần ghi nhận và người phân loại. Chưa có xác nhận Hưng tự rà lại bằng chứng hoặc Chung đã phân loại. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Báo cáo 9 ca](../test/test-report.md), [SCRUM-138](https://wikicook.atlassian.net/browse/SCRUM-138), [SCRUM-139](https://wikicook.atlassian.net/browse/SCRUM-139), [badge](../test/evidence/scrum-108-2026-12-16/100-03-mod-recheck.png) và [audit ở 360 px](../test/evidence/scrum-108-2026-12-16/100-ux-audit-logs.png). |
+
+<a id="ai-107"></a>
+
+## Mục 107 — SCRUM-108 — Kiểm tra minh chứng và rà soát PR #184, #192, #189 (17/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 17/12/2026, giờ truy cập AI chưa xác nhận. |
+| 3. Prompt / yêu cầu đầu vào | “Tiến hành làm P0.1, P0.2 , P0.3 , P1.1 nhé , xem cacs PR các nào ổn thì merge không cần test quá nhiều đâu” |
+| 4. Mục đích sử dụng AI | Rà soát và lưu kết quả Bug Bash, sửa thông tin PR quản lý, kiểm tra kịch bản demo và thay đổi giao diện. |
+| 5. Nội dung do AI tạo/sửa | Codex đối chiếu chín SMK-ID với Test Plan, xác minh SHA-256 của 44 tệp và ghi rõ người thực thi trong báo cáo. Không chạy lại chín ca. Codex cập nhật tiêu đề và mô tả #184, kiểm tra kịch bản, approve và merge #192 (afa1087). Tại #189 (96d755e), 240 test Vitest của Nutrition, Shopping List và Search đạt. Codex phát hiện khác biệt giữa giao diện và yêu cầu 090 về dị ứng và trạng thái thiếu dữ liệu, chưa approve. Không dùng quota AI thật. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng chọn các ưu tiên và cho phép merge PR đạt yêu cầu. Chưa xác nhận Hưng tự chạy lại test hoặc kiểm tra từng ảnh. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Báo cáo](../test/test-report.md), [SHA-256](../test/evidence/scrum-108-2026-12-16/SHA256SUMS), [#184](https://github.com/ThanhDu14/WikiCook/pull/184), [review #192](https://github.com/ThanhDu14/WikiCook/pull/192#pullrequestreview-6386116170), [#189](https://github.com/ThanhDu14/WikiCook/pull/189). |
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 

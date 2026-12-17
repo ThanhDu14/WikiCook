@@ -1,0 +1,46 @@
+Author GET /recipes/editor/options 200 
+Administrator GET /admin/moderation/recipes/6 200 
+Administrator POST /admin/moderation/recipes/6/approve 200 
+Member POST /recipes/6/reviews 201 
+Administrator POST /recipes/6/reviews 201 
+Member POST /recipes/6/reports 201 
+Author POST /cooksnaps/1/reports 201 
+Member POST /reviews/2/reports 201 
+2026-12-16T19:06:53.685160+07:00
+Moderator GET /admin/reports?page=0&size=50 200 
+Queue [(1, 'RECIPE'), (2, 'COOKSNAP')]
+Moderator GET /admin/reports/1 200 
+/api/v1/media/c5fcb076-452a-440f-b0e9-a3fd1aedbfba.png 200 image/png (640, 360)
+Moderator GET /admin/reports/2 200 
+/api/v1/media/cooksnaps/cs_6_1797422813453_76697fb8.webp 200 image/webp (640, 360)
+Moderator GET /admin/reports/3 403 {'type': 'https://wikicook.com/errors/staff-report-restricted', 'title': 'Forbidden', 'status': 403, 'detail': 'Báo cáo liên quan đến Kiểm duyệt viên hoặc Quản trị viên chỉ do Quản trị viên xử lý.', '
+Moderator POST /admin/reports/3/resolve 403 {'type': 'https://wikicook.com/errors/staff-report-restricted', 'title': 'Forbidden', 'status': 403, 'detail': 'Báo cáo liên quan đến Kiểm duyệt viên hoặc Quản trị viên chỉ do Quản trị viên xử lý.', '
+Administrator GET /admin/reports?page=0&size=50 200 
+Queue [(1, 'RECIPE'), (2, 'COOKSNAP'), (3, 'REVIEW')]
+Administrator GET /admin/reports/1 200 
+/api/v1/media/c5fcb076-452a-440f-b0e9-a3fd1aedbfba.png 200 image/png (640, 360)
+Administrator GET /admin/reports/2 200 
+/api/v1/media/cooksnaps/cs_6_1797422813453_76697fb8.webp 200 image/webp (640, 360)
+Administrator GET /admin/reports/3 200 
+Administrator POST /admin/reports/3/resolve 403 {'type': 'https://wikicook.com/errors/self-moderation-forbidden', 'title': 'Forbidden', 'status': 403, 'detail': 'Không được phép tự xử lý báo cáo vi phạm nhắm vào nội dung hoặc tài khoản của chính mì
+Administrator GET /admin/reports/3 200 
+After self resolve OPEN
+2026-12-16T19:07:06.348398+07:00
+Moderator GET /admin/reports?page=0&size=50 200 
+Queue [(1, 'RECIPE'), (2, 'COOKSNAP')]
+Moderator GET /admin/reports/1 200 
+/api/v1/media/c5fcb076-452a-440f-b0e9-a3fd1aedbfba.png 200 image/png (640, 360)
+Moderator GET /admin/reports/2 200 
+/api/v1/media/cooksnaps/cs_6_1797422813453_76697fb8.webp 200 image/webp (640, 360)
+Moderator GET /admin/reports/3 403 STAFF_REPORT_RESTRICTED
+Moderator POST /admin/reports/3/resolve 403 STAFF_REPORT_RESTRICTED
+Administrator GET /admin/reports?page=0&size=50 200 
+Queue [(1, 'RECIPE'), (2, 'COOKSNAP'), (3, 'REVIEW')]
+Administrator GET /admin/reports/1 200 
+/api/v1/media/c5fcb076-452a-440f-b0e9-a3fd1aedbfba.png 200 image/png (640, 360)
+Administrator GET /admin/reports/2 200 
+/api/v1/media/cooksnaps/cs_6_1797422813453_76697fb8.webp 200 image/webp (640, 360)
+Administrator GET /admin/reports/3 200 
+Administrator POST /admin/reports/3/resolve 403 SELF_MODERATION_FORBIDDEN
+Administrator GET /admin/reports/3 200 
+After self resolve OPEN
