@@ -36,7 +36,7 @@ public class CollectionReadRepository {
     }
 
     private static final String COVER = """
-            (SELECT COALESCE(m.storage_key, m.external_url) FROM recipe_media m
+            (SELECT COALESCE(m.external_url, '/api/v1/media/' || m.storage_key) FROM recipe_media m
               WHERE m.recipe_id = r.id AND m.role = 'COVER')""";
 
     private final NamedParameterJdbcTemplate jdbc;

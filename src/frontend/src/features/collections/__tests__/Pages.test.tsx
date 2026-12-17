@@ -27,7 +27,8 @@ describe('CollectionsPage (US3, US4, BM01)', () => {
     expect(await screen.findByText('Bạn chưa lưu công thức nào')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Khám phá công thức' })).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: 'Tạo bộ sưu tập' }).length).toBeGreaterThan(0);
-    expect(within(screen.getByTestId('default-collection')).getByText('0 công thức')).toBeInTheDocument();
+    // the empty default collection is not shown as a card on its own (design 2026-12-16)
+    expect(screen.queryByTestId('default-collection')).not.toBeInTheDocument();
   });
 
   it('shows a loading state first', () => {

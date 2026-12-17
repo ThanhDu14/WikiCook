@@ -5,72 +5,69 @@ export interface PaginationProps {
   className?: string;
 }
 
-export function Pagination({
-  currentPage,
-  totalPages,
-  onPageChange,
-  className = '',
-}: PaginationProps) {
+/** Pages on each side of the current one; the first and the last are always shown. */
+const SIBLINGS = 2;
+
+/** `1 … 5 6 [7] 8 9 … 292`: a short run around the current page instead of a button for every page. */
+function pageItems(current: number, total: number): Array<number | 'gap'> {
+  const first = Math.max(2, current - SIBLINGS);
+  const last = Math.min(total - 1, current + SIBLINGS);
+  const items: Array<number | 'gap'> = [1];
+  if (first > 2) items.push(first === 3 ? 2 : 'gap');
+  for (let p = first; p <= last; p += 1) items.push(p);
+  if (last < total - 1) items.push(last === total - 2 ? total - 1 : 'gap');
+  if (total > 1) items.push(total);
+  return items;
+}
+
+/** Search results pagination (W-SR02): `.wk-pagination` of the design system, touch targets of 44 px (NFR-002). */
+export function Pagination({ currentPage, totalPages, onPageChange, className = '' }: PaginationProps) {
   if (totalPages <= 1) {
     return null;
   }
 
-  const handlePageClick = (page: number) => {
-    if (page === currentPage || page < 1 || page > totalPages) {
-      return;
-    }
+  const go = (page: number) => {
+    if (page === currentPage || page < 1 || page > totalPages) return;
     onPageChange(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+  const target = { minHeight: '44px', minWidth: '44px' };
 
   return (
-    <nav
-      className={`wk-pagination ${className}`}
-      aria-label="Phân trang"
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: '4px',
-        marginTop: '24px',
-      }}
-    >
+    <nav className={`wk-pagination wx-pagination ${className}`} aria-label="Phân trang">
       <button
         type="button"
-        className="wk-btn wk-btn--ghost"
         aria-label="Trang trước"
         disabled={currentPage <= 1}
-        onClick={() => handlePageClick(currentPage - 1)}
-        style={{ minHeight: '44px', minWidth: '44px', padding: '0 8px' }}
+        onClick={() => go(currentPage - 1)}
+        style={target}
       >
         ‹
       </button>
-
-      {pages.map((p) => {
-        const isCurrent = p === currentPage;
-        return (
+      {pageItems(currentPage, totalPages).map((item, index) =>
+        item === 'gap' ? (
+          <span key={`gap-${index}`} className="wx-pagination__gap" aria-hidden="true">
+            …
+          </span>
+        ) : (
           <button
-            key={p}
+            key={item}
             type="button"
-            className={`wk-btn ${isCurrent ? 'wk-btn--primary' : 'wk-btn--ghost'}`}
-            aria-current={isCurrent ? 'page' : undefined}
-            onClick={() => handlePageClick(p)}
-            style={{ minHeight: '44px', minWidth: '44px', padding: '0 12px' }}
+            aria-current={item === currentPage ? 'page' : undefined}
+            onClick={() => go(item)}
+            style={target}
           >
-            {p}
+            {item}
           </button>
-        );
-      })}
-
+        ),
+      )}
       <button
         type="button"
-        className="wk-btn wk-btn--ghost"
         aria-label="Trang sau"
         disabled={currentPage >= totalPages}
-        onClick={() => handlePageClick(currentPage + 1)}
-        style={{ minHeight: '44px', minWidth: '44px', padding: '0 8px' }}
+        onClick={() => go(currentPage + 1)}
+        style={target}
       >
         ›
       </button>

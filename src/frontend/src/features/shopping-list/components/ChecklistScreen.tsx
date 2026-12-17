@@ -3,24 +3,17 @@ import { flushSync } from 'react-dom';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useShoppingList } from '../hooks/useShoppingList';
 import { listToPlainText } from '../services/exportText';
-import { formatQuantity } from '../services/format';
-import { Pagination } from '@/features/search/components/Pagination';
-import { groupByDish, SECTIONS_PER_PAGE, type DishSection } from '../services/byDish';
+import { groupByDay } from '../services/byDay';
 import type { ShoppingListItem } from '../services/types';
 import { mondayOf, parseIsoDate, toIsoDate } from '../services/week';
 import { AddCustomItemDialog } from './AddCustomItemDialog';
 import { Icon } from './Icon';
-import type { IconName } from './iconPaths';
 import { ImportMealPlanDialog } from './ImportMealPlanDialog';
 import { ItemProvenanceModal } from './ItemProvenanceModal';
+import { ByAisleView, ByDishView } from './PlanView';
 import { Overlay } from './Overlay';
 
 const TITLE_MAX = 60;
-function quantityLabel(item: ShoppingListItem, quantity: number | null, unit: string | null): string {
-  const label = formatQuantity(quantity, unit);
-  return item.isManuallyEdited ? `${label} (đã chỉnh sửa)` : label;
-}
-
 function EditableTitle({ title, onSave }: { title: string; onSave: (title: string) => Promise<unknown> }) {
   const [draft, setDraft] = useState<string | null>(null);
 
@@ -65,69 +58,6 @@ function EditableTitle({ title, onSave }: { title: string; onSave: (title: strin
   );
 }
 
-const SECTION_ICON: Partial<Record<DishSection['kind'], IconName>> = { shared: 'pantry', custom: 'plus' };
-
-function DishPanel({
-  section,
-  onOpen,
-  isItemChecked,
-  onToggle,
-  pendingChecked,
-}: {
-  section: DishSection;
-  onOpen: (item: ShoppingListItem) => void;
-  isItemChecked: (item: ShoppingListItem) => boolean;
-  onToggle: (clientUuid: string) => void;
-  pendingChecked: ReadonlySet<string>;
-}) {
-  const remaining = section.entries.filter((e) => !isItemChecked(e.item)).length;
-  const [coverFailed, setCoverFailed] = useState(false);
-  const showCover = section.coverUrl && !coverFailed;
-  return (
-    <section className={`wx-dish wx-panel${remaining === 0 ? ' is-done' : ''}`} aria-label={section.title}>
-      <div className={`wx-dish__media${showCover ? '' : ' wx-dish__media--icon'}`}>
-        {showCover ? (
-          <img src={section.coverUrl} alt={section.title} loading="lazy" onError={() => setCoverFailed(true)} />
-        ) : (
-          <Icon name={SECTION_ICON[section.kind] ?? 'bag'} className="wk-icon--32" />
-        )}
-      </div>
-      <div className="wx-dish__body">
-        <div className="wx-dish__head">
-          <h3 className="wk-h3">
-            {section.title}
-            {section.times > 1 && <span className="wx-dish__times">{`×${section.times}`}</span>}
-          </h3>
-          <span className="wk-aisle__count">{remaining === 0 ? 'Đã đủ' : `còn ${remaining}/${section.entries.length}`}</span>
-        </div>
-        <div className="wx-dish__items">
-          {section.entries.map(({ item, quantity, unit }) => {
-            const checked = isItemChecked(item);
-            return (
-              <div key={item.clientUuid} className={`wk-item${checked ? ' is-checked' : ''}`}>
-                <label className="wk-item__box" style={{ cursor: 'pointer' }}>
-                  <input
-                    type="checkbox"
-                    aria-label={item.displayName}
-                    checked={checked}
-                    disabled={pendingChecked.has(item.clientUuid)}
-                    onChange={() => onToggle(item.clientUuid)}
-                    style={{ cursor: 'pointer' }}
-                  />
-                </label>
-                <button type="button" className="wk-item__text wx-dish__name" onClick={() => onOpen(item)}>
-                  <span className="wk-item__name">{item.displayName}</span>
-                </button>
-                <span className="wk-item__qty">{quantityLabel(item, quantity, unit)}</span>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /** Copies text, falling back to a hidden textarea where the async clipboard is not allowed (plain http, old browsers). */
 async function copyText(text: string): Promise<void> {
   if (navigator.clipboard?.writeText) {
@@ -168,7 +98,8 @@ export function ChecklistScreen() {
     return { week: toIsoDate(mondayOf(parseIsoDate(week) ?? new Date())), skippedUnavailable: skipped };
   });
   const [notice, setNotice] = useState<string | null>(null);
-  const [page, setPage] = useState(1);
+  // "Theo món" groups by day and dish; "Đi chợ" lists every item once by aisle
+  const [view, setView] = useState<'dish' | 'aisle'>('dish');
   // printing (the "In" item or Ctrl+P) shows every section, not only the current page
   const [printAll, setPrintAll] = useState(false);
   useEffect(() => {
@@ -253,16 +184,7 @@ export function ChecklistScreen() {
   const total = allItems.length;
   const checked = allItems.filter(isItemChecked).length;
   const percent = total === 0 ? 0 : Math.round((checked / total) * 100);
-  // sections already bought in full go last
-  const sections = groupByDish(list)
-    .map((section, index) => ({ section, index, done: section.entries.every((e) => isItemChecked(e.item)) }))
-    .sort((a, b) => Number(a.done) - Number(b.done) || a.index - b.index)
-    .map(({ section }) => section);
-  const pageCount = Math.max(1, Math.ceil(sections.length / SECTIONS_PER_PAGE));
-  const currentPage = Math.min(page, pageCount);
-  const pageSections = printAll
-    ? sections
-    : sections.slice((currentPage - 1) * SECTIONS_PER_PAGE, currentPage * SECTIONS_PER_PAGE);
+  const groups = groupByDay(list);
   const aisleOf = (item: ShoppingListItem) =>
     list.aisleGroups.find((g) => g.items.some((i) => i.clientUuid === item.clientUuid))?.aisleName ?? '';
 
@@ -435,24 +357,34 @@ export function ChecklistScreen() {
           <p>Nhập nguyên liệu từ thực đơn tuần hoặc từ một công thức, hoặc tự thêm món cần mua.</p>
         </div>
       ) : (
-        <div className="wx-dish-list">
-          {pageSections.map((section) => (
-            <DishPanel
-              key={section.key}
-              section={section}
+        <>
+          <div className="wk-segmented sl-viewbar wx-print-hide" role="group" aria-label="Cách xem">
+            <button type="button" aria-pressed={view === 'dish'} onClick={() => setView('dish')}>
+              Theo món
+            </button>
+            <button type="button" aria-pressed={view === 'aisle'} onClick={() => setView('aisle')}>
+              Đi chợ (gộp theo quầy)
+            </button>
+          </div>
+          {view === 'dish' ? (
+            <ByDishView
+              groups={groups}
+              showAll={printAll}
               onOpen={(item) => setOpened({ item, aisleName: aisleOf(item) })}
               isItemChecked={isItemChecked}
               onToggle={onToggle}
               pendingChecked={pendingChecked}
             />
-          ))}
-        </div>
-      )}
-
-      {total > 0 && (
-        <div className="wx-print-hide">
-          <Pagination currentPage={currentPage} totalPages={pageCount} onPageChange={setPage} />
-        </div>
+          ) : (
+            <ByAisleView
+              list={list}
+              onOpen={(item) => setOpened({ item, aisleName: aisleOf(item) })}
+              isItemChecked={isItemChecked}
+              onToggle={onToggle}
+              pendingChecked={pendingChecked}
+            />
+          )}
+        </>
       )}
 
       {adding && <AddCustomItemDialog onSubmit={addItem} onClose={closeAdd} />}

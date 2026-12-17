@@ -19,7 +19,7 @@ const mockResponseA: SearchResponse = {
     },
   ],
   page: 1,
-  pageSize: 20,
+  pageSize: 21,
   totalItems: 1,
   totalPages: 1,
   sort: 'RELEVANCE',

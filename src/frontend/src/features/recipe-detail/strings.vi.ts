@@ -22,6 +22,12 @@ export const detailText = {
   reviews: 'Đánh giá',
   optional: '(tùy chọn)',
   source: 'Nguồn:',
+  addedToList: 'Đã thêm vào danh sách đi chợ.',
+  openPhoto: (alt: string) => `Phóng to ${alt}`,
+  closePhoto: 'Đóng',
+  prevPhoto: 'Ảnh trước',
+  nextPhoto: 'Ảnh sau',
+  viewList: 'Xem danh sách',
 
   hours: 'giờ',
   minutes: 'phút',

@@ -99,7 +99,7 @@ public class RecipePickerQueryRepository {
         String sql = """
                 SELECT * FROM (
                     SELECT r.id, r.title, r.total_time_minutes, cu.name AS cuisine_name,
-                           (SELECT COALESCE(m.storage_key, m.external_url) FROM recipe_media m
+                           (SELECT COALESCE(m.external_url, '/api/v1/media/' || m.storage_key) FROM recipe_media m
                              WHERE m.recipe_id = r.id AND m.role = 'COVER') AS cover_url,
                            %s AS meal_suited,
                            %s AS cuisine_preferred,

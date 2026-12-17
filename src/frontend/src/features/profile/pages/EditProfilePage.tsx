@@ -120,7 +120,6 @@ function EditProfileForm({ profile, onReload }: { profile: MyProfile; onReload: 
             if (errors.displayName) setErrors((prev) => ({ ...prev, displayName: undefined }));
           }}
           error={errors.displayName}
-          helper={strings.edit.displayNameHelper}
           counter={`${codePointLength(stripped(displayName))}/${NAME_MAX}`}
         />
         <div className="wk-field">
@@ -139,7 +138,7 @@ function EditProfileForm({ profile, onReload }: { profile: MyProfile; onReload: 
             aria-describedby="profile-bio-help"
           />
           <p className={errors.bio ? 'wk-error' : 'wk-helper'} id="profile-bio-help">
-            <span>{errors.bio ?? strings.edit.bioHelper}</span>
+            <span>{errors.bio}</span>
             <span>
               {codePointLength(stripped(bio))}/{BIO_MAX}
             </span>

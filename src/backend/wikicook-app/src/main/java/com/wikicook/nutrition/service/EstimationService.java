@@ -100,6 +100,9 @@ public class EstimationService {
             return;
         } catch (RuntimeException e) {
             boolean timedOut = Duration.between(start, clock.instant()).compareTo(timeout) >= 0;
+            // the message names the HTTP status or the I/O problem; the key travels in a header and is never in it
+            log.warn("Nutrition estimate of recipe {} failed ({}): {}: {}", task.recipeId(),
+                    timedOut ? "TIMEOUT" : "AI_ERROR", e.getClass().getSimpleName(), e.getMessage());
             fail(task, reservation, timedOut ? AiOutcome.TIMEOUT : AiOutcome.FAILED, true,
                     timedOut ? FailureReason.TIMEOUT : FailureReason.AI_ERROR);
             return;
