@@ -25,7 +25,7 @@ public record SearchCriteria(
         int page,
         boolean showHidden) {
 
-    public static final int PAGE_SIZE = 20;
+    public static final int PAGE_SIZE = 21;
 
     public SearchCriteria {
         cuisines = List.copyOf(cuisines);

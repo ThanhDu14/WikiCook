@@ -43,6 +43,20 @@ export interface ShoppingList {
   aisleGroups: AisleGroup[];
   /** Recipe id → cover photo URL, for the recipes of the list that have one. */
   recipeCovers?: Record<string, string>;
+  /** Meal plan item id → its day and meal, for the dishes that came from the weekly plan. */
+  mealSlots?: Record<string, MealSlot>;
+  /** ISO instants; `archivedAt` is null for the active list. */
+  createdAt?: string;
+  archivedAt?: string | null;
+}
+
+export interface MealSlot {
+  /** yyyy-MM-dd */
+  date: string;
+  /** 1 = Monday … 7 = Sunday */
+  dayOfWeek: number;
+  meal: 'BREAKFAST' | 'LUNCH' | 'DINNER';
+  servings: number;
 }
 
 export interface CreateCustomItemRequest {

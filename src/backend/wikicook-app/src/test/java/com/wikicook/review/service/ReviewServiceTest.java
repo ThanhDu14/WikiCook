@@ -21,6 +21,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Page;
@@ -459,5 +460,73 @@ class ReviewServiceTest {
         // Deleted author verified
         assertThat(response.items().get(1).author().displayName()).isEqualTo("Người dùng đã xóa");
         assertThat(response.items().get(1).author().isDeleted()).isTrue();
+    }
+
+    @Test
+    @DisplayName("G-070-01-01: createReview persists trimmed comment and substitutionTip")
+    void testCreateReviewPersistsTrimmedCommentAndTip() {
+        Long recipeId = 105L;
+        Long userId = 200L;
+        CreateReviewRequest request = new CreateReviewRequest(
+                (short) 5,
+                "   Món phở bò thơm ngon đậm đà!   ",
+                "   Thêm chút hành phi   "
+        );
+
+        when(jdbcTemplate.queryForList(anyString(), eq(recipeId)))
+                .thenReturn(List.of(Map.of("id", recipeId, "author_id", 999L, "status", "PUBLISHED")));
+        when(reviewRepository.findByRecipeIdAndUserId(recipeId, userId))
+                .thenReturn(Optional.empty());
+        when(reviewRepository.save(any(Review.class))).thenAnswer(inv -> {
+            Review r = inv.getArgument(0);
+            r.setId(1L);
+            return r;
+        });
+
+        ReviewResponse response = reviewService.createReview(recipeId, userId, "127.0.0.1", request, null);
+
+        ArgumentCaptor<Review> captor = ArgumentCaptor.forClass(Review.class);
+        verify(reviewRepository).save(captor.capture());
+        assertThat(captor.getValue().getComment()).isEqualTo("Món phở bò thơm ngon đậm đà!");
+        assertThat(captor.getValue().getSubstitutionTip()).isEqualTo("Thêm chút hành phi");
+        assertThat(response.comment()).isEqualTo("Món phở bò thơm ngon đậm đà!");
+        assertThat(response.substitutionTip()).isEqualTo("Thêm chút hành phi");
+    }
+
+    @Test
+    @DisplayName("G-070-01-01: updateReview persists trimmed comment and normalizes blank substitutionTip to null")
+    void testUpdateReviewPersistsTrimmedCommentAndNullsBlankTip() {
+        Long reviewId = 10L;
+        Long ownerId = 200L;
+        Long recipeId = 105L;
+
+        Review review = Review.builder()
+                .id(reviewId)
+                .recipeId(recipeId)
+                .userId(ownerId)
+                .rating((short) 5)
+                .comment("Ngon tuyệt đỉnh nhưng hơi nhạt!")
+                .status(ReviewStatus.VISIBLE)
+                .cooksnaps(new java.util.ArrayList<>())
+                .build();
+
+        UpdateReviewRequest request = new UpdateReviewRequest(
+                (short) 4,
+                "   Cập nhật đánh giá mới ngon lắm!   ",
+                "   ",
+                null
+        );
+
+        when(reviewRepository.findById(reviewId)).thenReturn(Optional.of(review));
+        when(jdbcTemplate.queryForList(anyString(), eq(recipeId)))
+                .thenReturn(List.of(Map.of("id", recipeId, "author_id", 999L, "status", "PUBLISHED")));
+        when(reviewRepository.save(any(Review.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        ReviewResponse response = reviewService.updateReview(reviewId, ownerId, request, null);
+
+        assertThat(review.getComment()).isEqualTo("Cập nhật đánh giá mới ngon lắm!");
+        assertThat(review.getSubstitutionTip()).isNull();
+        assertThat(response.comment()).isEqualTo("Cập nhật đánh giá mới ngon lắm!");
+        assertThat(response.substitutionTip()).isNull();
     }
 }

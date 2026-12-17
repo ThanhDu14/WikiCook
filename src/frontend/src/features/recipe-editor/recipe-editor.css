@@ -64,3 +64,71 @@
 @media (max-width: 700px) { .re-grid { grid-template-columns: minmax(0, 1fr); } }
 
 .recipe-editor .wk-badge { justify-self: start; }
+
+/* ---- Visual refresh (W-RE02 … W-RE05) ---- */
+.re-hidden-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.re-panel { padding: var(--space-6); gap: var(--space-5); box-shadow: var(--shadow-1); border-radius: var(--radius-lg); }
+.re-panel > h2 { display: flex; align-items: center; gap: var(--space-3); padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
+
+/* stepper */
+.re-progress ol { gap: 4px; }
+.re-progress button { gap: var(--space-3); padding: 10px 12px; border-radius: 12px; border: 0; min-height: 48px; color: var(--color-ink); cursor: pointer; }
+.re-progress span { width: 30px; height: 30px; flex-basis: 30px; background: transparent; border: 1.5px solid var(--color-border); color: var(--color-ink-muted); font-size: 14px; font-weight: 600; }
+.re-progress button[aria-current] { background: var(--color-surface); color: var(--color-ink); box-shadow: var(--shadow-1); }
+.re-progress button[aria-current] span { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+.re-progress button[data-done] span { background: var(--color-primary-tint); border-color: var(--color-primary); color: var(--color-primary-strong); }
+.re-progress button[data-done]:hover { background: var(--color-surface); }
+
+/* general: cover beside title, 3-column facts */
+.re-general-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.re-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.re-drop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; aspect-ratio: 16 / 10;
+  border: 1.5px dashed #D8CBB5; border-radius: var(--radius-lg); background: #F6EFE3; cursor: pointer; overflow: hidden; text-align: center; padding: var(--space-5);
+  transition: border-color .15s, background .15s; }
+.re-drop:hover, .re-drop.is-over { border-color: var(--color-primary); background: var(--color-primary-tint); }
+.re-drop.is-error { border-color: var(--color-danger); background: var(--color-danger-tint); }
+.re-drop__icon { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 6px; border-radius: 50%; background: var(--color-surface); color: var(--color-primary); box-shadow: var(--shadow-1); transition: transform .15s; }
+.re-drop:hover .re-drop__icon { transform: translateY(-2px); }
+.re-drop__text { font-weight: 600; color: var(--color-ink); }
+.re-drop__hint { max-width: 32ch; color: var(--color-ink-muted); font: var(--text-small); line-height: 1.4; }
+.re-drop.has-cover { padding: 0; border: 0; background: var(--color-surface-alt); }
+.re-drop.has-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.re-drop__change { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 92%); color: var(--color-ink); font: var(--text-small); font-weight: 600; box-shadow: var(--shadow-1); transition: background .15s; }
+.re-drop.has-cover:hover .re-drop__change { background: #fff; }
+.re-drop:has(input:focus-visible) { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+.re-segmented { display: flex; width: 100%; }
+.re-segmented button { flex: 1; min-height: 40px; }
+
+/* chips instead of checkboxes */
+.re-picks { border: 0; padding: 0; display: grid; gap: var(--space-2); }
+.re-picks legend { font: var(--text-small); font-weight: 600; margin-bottom: var(--space-2); }
+.re-pick-list { gap: var(--space-2); }
+.re-chip { position: relative; cursor: pointer; user-select: none; }
+.re-chip:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+.re-chip:has(input:focus-visible) { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+
+/* ingredient and step cards */
+.re-card { position: relative; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); padding: var(--space-5) var(--space-5) var(--space-4) calc(var(--space-5) + 40px); display: grid; gap: var(--space-3); transition: box-shadow .15s; }
+.re-card:hover, .re-card:focus-within { box-shadow: var(--shadow-1); }
+.re-card > .re-card__num { position: absolute; top: var(--space-5); left: var(--space-4); display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; background: var(--color-primary); color: var(--color-on-primary); font: var(--text-small); font-weight: 700; }
+.re-card > .re-row-actions { position: absolute; top: var(--space-3); right: var(--space-3); margin: 0; gap: 2px; }
+.re-card > .re-grid, .re-card > .re-counted { padding-right: 112px; }
+.re-ingredient-grid { grid-template-columns: 2fr 1fr 1fr; }
+.re-ingredient-grid > .re-ingredient-name { grid-column: 1 / 2; }
+.re-icon-btn { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: var(--color-ink-muted); cursor: pointer; font-size: 16px; }
+.re-icon-btn:hover:not(:disabled) { background: var(--color-surface-alt); color: var(--color-ink); }
+.re-icon-btn--danger:hover:not(:disabled) { background: var(--color-danger-tint); color: var(--color-danger); }
+.re-icon-btn:disabled { opacity: .3; cursor: default; }
+.re-timer { border: 0; padding: var(--space-3); background: var(--color-surface-alt); border-radius: var(--radius-md); }
+.re-timer legend { float: left; width: 100%; margin-bottom: var(--space-2); }
+.re-add { width: 100%; min-height: 56px; border: 1.5px dashed var(--color-border); border-radius: var(--radius-lg); background: transparent; color: var(--color-primary-strong); font: inherit; font-weight: 600; cursor: pointer; transition: border-color .15s, background .15s; }
+.re-add:hover:not(:disabled) { border-color: var(--color-primary); background: var(--color-primary-tint); }
+.re-add:disabled { opacity: .5; cursor: default; }
+.re-actions .wk-btn--primary { min-width: 140px; }
+
+@media (max-width: 900px) {
+  .re-general-top, .re-grid--3, .re-ingredient-grid { grid-template-columns: minmax(0, 1fr); }
+  .re-card > .re-grid, .re-card > .re-counted { padding-right: 0; }
+  .re-card > .re-row-actions { position: static; justify-content: flex-end; }
+}

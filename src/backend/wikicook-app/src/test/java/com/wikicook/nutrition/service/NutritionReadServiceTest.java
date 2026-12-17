@@ -9,6 +9,7 @@ import static org.mockito.Mockito.when;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wikicook.nutrition.domain.DietLabel;
 import com.wikicook.nutrition.domain.FailureReason;
+import com.wikicook.nutrition.domain.IngredientKind;
 import com.wikicook.nutrition.domain.NutritionStatus;
 import com.wikicook.nutrition.domain.RecipeNutrition;
 import com.wikicook.nutrition.dto.NutritionState;
@@ -19,6 +20,7 @@ import com.wikicook.nutrition.service.exception.RecipeNotFoundException;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -31,11 +33,14 @@ class NutritionReadServiceTest {
 
     private final PublishedRecipeQuery recipes = mock(PublishedRecipeQuery.class);
     private final RecipeNutritionRepository rows = mock(RecipeNutritionRepository.class);
-    private final NutritionReadService service = new NutritionReadService(recipes, rows, new ObjectMapper());
+    private final EstimationInputBuilder catalogue = mock(EstimationInputBuilder.class);
+    private final NutritionReadService service =
+            new NutritionReadService(recipes, rows, catalogue, new ObjectMapper());
 
     @BeforeEach
     void published() {
         when(recipes.servingsOfPublished(RECIPE)).thenReturn(Optional.of(4));
+        when(catalogue.catalogueFacts(RECIPE)).thenReturn(new CatalogueFacts(Set.of(), Set.of()));
     }
 
     private static RecipeNutrition row(NutritionStatus status, boolean lowConfidence, boolean hidden,
@@ -153,5 +158,24 @@ class NutritionReadServiceTest {
 
         assertThatThrownBy(() -> service.getForRecipe(RECIPE)).isInstanceOf(RecipeNotFoundException.class);
         verifyNoInteractions(rows);
+    }
+
+    @Test
+    void aLabelThatTheCatalogueNowContradictsIsNotShown() { // FR-011, SC-004: milk linked after the estimate
+        stored(row(NutritionStatus.AVAILABLE, false, false, null));
+        when(catalogue.catalogueFacts(RECIPE)).thenReturn(new CatalogueFacts(Set.of("MILK"), Set.of()));
+
+        RecipeNutritionDto dto = service.getForRecipe(RECIPE);
+
+        assertThat(dto.kcal()).isEqualTo(520);
+        assertThat(dto.dietLabels()).isEmpty();
+    }
+
+    @Test
+    void aLabelThatTheCatalogueKindNowContradictsIsNotShown() { // FR-011: an ingredient re-classified as DAIRY
+        stored(row(NutritionStatus.AVAILABLE, false, false, null));
+        when(catalogue.catalogueFacts(RECIPE)).thenReturn(new CatalogueFacts(Set.of(), Set.of(IngredientKind.DAIRY)));
+
+        assertThat(service.getForRecipe(RECIPE).dietLabels()).isEmpty();
     }
 }

@@ -77,7 +77,10 @@ class ShoppingListControllerTest {
                 0,
                 0,
                 Collections.emptyList(),
-                java.util.Map.of()
+                java.util.Map.of(),
+                java.util.Map.of(),
+                null,
+                null
         );
     }
 

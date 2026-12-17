@@ -33,7 +33,7 @@ export function CollectionsPage() {
     <div className="sx-stack" style={{ gap: 16 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
         <h1 className="wk-h1">{strings.list.title}</h1>
-        {data && (
+        {data && !nothingSaved && (
           <button type="button" className="wk-btn wk-btn--primary" onClick={() => setCreating(true)}>
             {strings.list.create}
           </button>
@@ -46,36 +46,38 @@ export function CollectionsPage() {
 
       {data && (
         <>
-          <ul
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-ds-4"
-            style={{ listStyle: 'none', padding: 0, margin: 0 }}
-            data-testid="collection-list"
-          >
-            {data.items.map((c) => (
-              <li key={c.id} className="wk-card" data-testid={c.isDefault ? 'default-collection' : 'collection'}>
-                <Link to={`/saved/${c.id}`} aria-label={c.name} style={{ color: 'inherit', textDecoration: 'none' }}>
-                  <Previews urls={c.previewImageUrls} />
-                  <div className="wk-card__body">
-                    <h2 className="wk-card__title">{c.name}</h2>
-                    <div className="wk-meta">
-                      <span>{strings.list.recipes(c.recipeCount)}</span>
-                      {c.unavailableCount > 0 && <span>{strings.list.unavailable(c.unavailableCount)}</span>}
+          {!nothingSaved && (
+            <ul
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-ds-4"
+              style={{ listStyle: 'none', padding: 0, margin: 0 }}
+              data-testid="collection-list"
+            >
+              {data.items.map((c) => (
+                <li key={c.id} className="wk-card" data-testid={c.isDefault ? 'default-collection' : 'collection'}>
+                  <Link to={`/saved/${c.id}`} aria-label={c.name} style={{ color: 'inherit', textDecoration: 'none' }}>
+                    <Previews urls={c.previewImageUrls} />
+                    <div className="wk-card__body">
+                      <h2 className="wk-card__title">{c.name}</h2>
+                      <div className="wk-meta">
+                        <span>{strings.list.recipes(c.recipeCount)}</span>
+                        {c.unavailableCount > 0 && <span>{strings.list.unavailable(c.unavailableCount)}</span>}
+                      </div>
                     </div>
-                  </div>
-                </Link>
-                {!c.isDefault && (
-                  <div style={{ display: 'flex', gap: 8, padding: '0 var(--space-4) var(--space-4)' }}>
-                    <button type="button" className="wk-btn wk-btn--secondary wk-btn--sm" onClick={() => setRenaming(c)}>
-                      {strings.list.rename}
-                    </button>
-                    <button type="button" className="wk-btn wk-btn--ghost wk-btn--sm" onClick={() => setDeleting(c)}>
-                      {strings.list.remove}
-                    </button>
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
+                  </Link>
+                  {!c.isDefault && (
+                    <div style={{ display: 'flex', gap: 8, padding: '0 var(--space-4) var(--space-4)' }}>
+                      <button type="button" className="wk-btn wk-btn--secondary wk-btn--sm" onClick={() => setRenaming(c)}>
+                        {strings.list.rename}
+                      </button>
+                      <button type="button" className="wk-btn wk-btn--ghost wk-btn--sm" onClick={() => setDeleting(c)}>
+                        {strings.list.remove}
+                      </button>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
           {nothingSaved && (
             <EmptyState title={strings.list.emptyTitle} hint={strings.list.emptyHint}>
               <Link to="/" className="wk-btn wk-btn--primary">

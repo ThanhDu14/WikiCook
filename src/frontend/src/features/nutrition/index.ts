@@ -4,6 +4,7 @@
  */
 export { NutritionBlock } from './components/NutritionBlock';
 export { AllergenArea } from './components/AllergenArea';
+export { AllergenCheck } from './components/AllergenCheck';
 export { AiDietLabels } from './components/AiDietLabels';
 export { CalorieValue } from './components/CalorieValue';
 export { NutritionDisclaimer } from './components/NutritionDisclaimer';

@@ -16,7 +16,7 @@ public class RateLimitingService {
     private static final int MAX_REQUESTS = 5;
     private static final Duration WINDOW_DURATION = Duration.ofMinutes(10);
 
-    // Key: "userId:clientIp" -> List of submission timestamps
+    // Key: "user:<userId>" (or "ip:<clientIp>" defensive fallback) -> List of submission timestamps
     private final Cache<String, List<Instant>> submissionCache;
 
     public RateLimitingService() {
@@ -27,11 +27,14 @@ public class RateLimitingService {
     }
 
     /**
-     * Checks if the user / IP pair has exceeded the rate limit of 5 submissions per 10 minutes.
+     * Checks if the authenticated user has exceeded the rate limit of 5 submissions per 10 minutes (FR-021).
+     * Keyed strictly by {@code userId} when present so changing or spoofing IP headers cannot bypass the limit.
      * Throws RateLimitExceededException if exceeded; records the request timestamp otherwise.
      */
     public synchronized void checkRateLimit(Long userId, String clientIp) {
-        String key = (userId != null ? userId.toString() : "anon") + ":" + (clientIp != null ? clientIp : "unknown");
+        String key = userId != null
+                ? "user:" + userId
+                : "ip:" + (clientIp != null && !clientIp.isBlank() ? clientIp : "unknown");
         Instant now = Instant.now();
         Instant windowStart = now.minus(WINDOW_DURATION);
 

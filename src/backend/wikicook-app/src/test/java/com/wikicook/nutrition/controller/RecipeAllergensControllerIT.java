@@ -1,6 +1,7 @@
 package com.wikicook.nutrition.controller;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.hasItem;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -95,7 +96,9 @@ class RecipeAllergensControllerIT extends AbstractPostgresIT {
     void aGuestGetsACacheableAnswer() throws Exception {
         mvc.perform(allergens(seed.recipeC()))
                 .andExpect(status().isOk())
-                .andExpect(header().string("Cache-Control", "public, max-age=60"));
+                .andExpect(header().string("Cache-Control", "public, max-age=60"))
+                // else a browser answers the same URL, now with a token, from the guest's cached list (FR-018)
+                .andExpect(header().stringValues("Vary", hasItem("Authorization")));
     }
 
     @Test

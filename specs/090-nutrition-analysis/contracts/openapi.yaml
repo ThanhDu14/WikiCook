@@ -53,6 +53,9 @@ paths:
       responses:
         '200':
           description: Danh sách allergen, không trùng
+          headers:
+            Cache-Control: { schema: { type: string, example: 'public, max-age=60' }, description: '`no-store` khi gọi kèm JWT' }
+            Vary: { schema: { type: string, example: 'Authorization' }, description: 'Cùng URL nhưng nội dung khác theo người đọc (FR-018)' }
           content:
             application/json:
               schema: { $ref: '#/components/schemas/RecipeAllergens' }

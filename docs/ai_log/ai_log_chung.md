@@ -26,6 +26,10 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 20 | 2026-12-08 | Nâng cấp Test Plan bản PA5 (`SCRUM-102`): 5 mục bắt buộc PA5, mẫu `TC-<UC>-<NN>`/`BUG-<NNN>`, bảng tái sử dụng PA2 Auth (`TC-001`–`TC-011`) và Cross-Feature Smoke Checklist cho Bug Bash (`09/12`) | `docs/test/test-plan.md` |
 | 21 | 2026-12-08 – 2026-12-12 | Soạn bộ PA5 Manual Test Cases `UC-050-01` (`TC-UC-050-01-01`–`15`), rà soát `24` file test Vitest (gồm `recipeReader.test.ts` từ PR `#150`), xử lý các vòng review PR `#159` của `@LqHung06` (đổi probe ảnh sang `GET`) và đồng bộ `main` (`SCRUM-106`) | `docs/test/test-cases.md` (Section 6), `docs/ai_log/ai_log_chung.md` |
 | 22 | 2026-12-08 – 2026-12-12 | Đối soát Spec Kit Backend Feature `070-review-cooksnap` (`SCRUM-128` thuộc `SCRUM-92`), cập nhật re-baseline sau `PR #119` (`47/16`, `V504`, `WIKICOOK_MEDIA_STORAGE`), đồng bộ zero-diff sang `src/specs/070-review-cooksnap/` và xử lý review PR `#160` | `specs/070-review-cooksnap/`, `src/specs/070-review-cooksnap/`, `docs/ai_log/ai_log_chung.md` |
+| 23 | 2026-12-15 – 2026-12-16 | Sửa lỗi bảo mật `G-010-01` / `G-070-01-02` (`SCRUM-130`) theo quy trình 5 commit TDD: bổ sung `@VerifiedEmailRequired` cho toàn bộ endpoint mutation của `ReviewController` và `ReviewReportController`, xác nhận xanh `40/40` unit/IT và cập nhật ghi chú Spec Kit `070` (đồng bộ mirror 0-diff) | `com.wikicook.review.controller`, `specs/070-review-cooksnap/tasks.md`, `src/specs/070-review-cooksnap/tasks.md`, `docs/ai_log/ai_log_chung.md` |
+| 24 | 2026-12-16 | Sửa lỗi kiểm tra độ dài chuỗi đệm khoảng trắng `G-070-01-01` / `TC-UC-070-01-05` (`SCRUM-135`) theo 3 commit TDD: trim `comment` và `substitutionTip` trước Bean Validation và khi lưu DB, thống nhất JSON với multipart, xác nhận xanh `29/29` unit test và đồng bộ mirror `tasks.md` | `com.wikicook.review.{dto,controller}`, `specs/070-review-cooksnap/tasks.md`, `src/specs/070-review-cooksnap/tasks.md`, `docs/ai_log/ai_log_chung.md` |
+| 25 | 2026-12-16 | Sửa lỗi giả mạo `X-Forwarded-For` vượt rate limit `G-070-01-03` / `TC-UC-070-01-15` (`SCRUM-136`) theo 3 commit TDD: khóa `RateLimitingService` theo `userId`, bỏ tự cắt `X-Forwarded-For` trong `ReviewController.resolveClientIp`, xác nhận xanh `17/17` unit test và đồng bộ mirror `tasks.md` | `com.wikicook.review.{service,controller}`, `specs/070-review-cooksnap/tasks.md`, `src/specs/070-review-cooksnap/tasks.md`, `docs/ai_log/ai_log_chung.md` |
+| 26 | 2026-12-16 | Sửa hợp đồng lỗi `400 BadRequest` (`G-070-01-04` / `TC-UC-070-01-19`, `SCRUM-137`) theo 3 commit TDD: khóa scope `ReviewExceptionHandler` theo `ReviewController`, trả RFC 7807 `validation-error` + `invalidParams` cho cả JSON & multipart (giữ `cooksnap-processing-error` cho lỗi ảnh), xác nhận `44/44` PASS (0 regression `auth`/`admin`) và đồng bộ mirror `tasks.md` | `com.wikicook.review.{controller,exception}`, `specs/070-review-cooksnap/tasks.md`, `src/specs/070-review-cooksnap/tasks.md`, `docs/ai_log/ai_log_chung.md` |
 
 ---
 
@@ -1281,3 +1285,259 @@ Prompt 3 (2026-12-12 — Xử lý review #6274562284 của @DucDuyNguyen15-IT sa
 | **Re-baseline sau `PR #119` & đồng bộ `main @ 2497a01`** | **Giữ `#118`/`#120` làm lịch sử**, bổ sung **`PR #119` + `47/16` tệp**, đánh số **`Mục 22`** (sau #159) và ghi rõ model | Xác nhận trực tiếp `WIKICOOK_REVIEW_STORAGE_ROOTPATH` và `LocalStorageServiceImpl.java` đã bị gỡ khỏi `main`, thay bằng `MediaStorageCooksnapService`, `CooksnapFilesPendingRepository`, `CooksnapFileSyncJob`, `CooksnapFileSyncJobIT` và `V504__cooksnap_files_pending.sql`; giữ nguyên `Mục 20` (`SCRUM-102`) từ `main`, giữ `Mục 21` của #159, chuyển `SCRUM-128` sang `Mục 22` và bổ sung tên model `Google Antigravity (Gemini)`. |
 | **Kiểm toán các phiên BE `070` trong AI log** | **Xác nhận đủ**, không tạo mục bổ sung muộn giả | Kiểm tra mục lục `docs/ai_log/ai_log_chung.md`: các phiên Spec Kit & hiện thực/kiểm thử BE `070` của Chung đã ghi đủ tại `Mục 3, 4, 9, 13, 14, 15, 18`; PR `#118`, `#120`, `#119` do thành viên khác thực hiện. |
 | **Kiểm chứng đồng bộ mirror `src/specs/`** | **Xác minh 0 khác biệt** giữa `specs/` và `src/specs/` | Chạy `git diff --no-index specs/070-review-cooksnap src/specs/070-review-cooksnap` trả về exit code `0` (không có sai lệch nội dung nào). |
+
+---
+
+## Mục 23: Sửa lỗi thiếu `@VerifiedEmailRequired` trên các endpoint Review & Report theo quy trình 5 commit TDD (`SCRUM-130` / `G-010-01` / `G-070-01-02`)
+
+### 23.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 23** \| **Ngày thực hiện:** 2026-12-15 – 2026-12-16 |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | [SCRUM-130](https://wikicook.atlassian.net/browse/SCRUM-130) (Giai đoạn 1A — Bug `G-010-01` / `G-070-01-02`, liên kết `TC-UC-070-01-11`): Bắt buộc quyền `EMAIL_VERIFIED` (`@VerifiedEmailRequired`) trên toàn bộ endpoint mutation của `ReviewController` và `ReviewReportController`, giữ nguyên `GET /api/v1/recipes/{recipeId}/reviews` công khai |
+| **Tài liệu & Mã nguồn liên quan** | `docs/test/test-cases.md` (§8.3 `G-070-01-02`, §8.5 `TC-UC-070-01-11`), `specs/070-review-cooksnap/tasks.md`, `src/specs/070-review-cooksnap/tasks.md`, `src/backend/wikicook-app/src/main/java/com/wikicook/common/security/VerifiedEmailRequired.java`, `src/backend/wikicook-app/src/main/java/com/wikicook/auth/controller/SecurityExceptionAdvice.java`, `src/backend/wikicook-app/src/main/java/com/wikicook/recipe/controller/RecipeDraftController.java` (mẫu L68), `src/backend/wikicook-app/src/main/java/com/wikicook/review/controller/{ReviewController.java,ReviewReportController.java}`, `src/backend/wikicook-app/src/test/java/com/wikicook/review/controller/{ReviewControllerTest.java,ReviewControllerIT.java,ReviewReportControllerTest.java,ReviewReportControllerIT.java}` |
+| **Công cụ AI & Model** | Google Antigravity (Gemini), Maven Surefire/Failsafe, IntelliJ IDEA, Git CLI |
+| **Mục đích làm việc** | Khắc phục lỗ hổng phân quyền `FR-006` (tài khoản đã đăng nhập nhưng chưa xác minh email vẫn tạo/sửa/xóa review, vote hữu ích và gửi report thành công `201`/`200`/`204` thay vì bị chặn `403 EMAIL_NOT_VERIFIED`) theo đúng 5 commit TDD tách bạch (C01 RED tests → C02 `ReviewController` → C03 `ReviewReportController` → C04 cập nhật test cũ + xác nhận xanh 100% → C05 cập nhật `tasks.md`, đồng bộ mirror 0-diff và ghi nhận AI log). |
+| **Nhánh Git** | `fix/SCRUM-130-review-verified-email` (tạo từ `main @ 1207a0d`) |
+| **Minh chứng (Evidence)** | Chuỗi 5 commit TDD sạch: `58584b4` (C01 RED: `10/12` fail tái hiện đúng lỗi, `2/2` GET pass), `b213e6d` (C02 `ReviewController`: `8/8` test mục tiêu pass), `0dc1772` (C03 `ReviewReportController`: `4/4` test report unverified pass do sinh viên chạy tay trên PowerShell và IntelliJ IDEA), `dfe85db` (C04 cập nhật quyền `EMAIL_VERIFIED` cho các test mutation hiện có — sinh viên tự chạy và xác nhận xanh **`40/40`**: `ReviewControllerTest` 15/15, `ReviewReportControllerTest` 10/10, `ReviewControllerIT` 8/8, `ReviewReportControllerIT` 7/7), và C05 đồng bộ `git diff --no-index specs/070-review-cooksnap/tasks.md src/specs/070-review-cooksnap/tasks.md` trả về exit code `0`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini)**, truy cập ngày 15/12/2026 và 16/12/2026; prompt: đọc trước toàn bộ 7 nhóm tệp SSoT (`test-cases.md`, `specs/070-review-cooksnap/tasks.md`, `VerifiedEmailRequired`, `SecurityExceptionAdvice`, `RecipeDraftController`, `ReviewController`, `ReviewReportController` và 4 suite test controller `070`), rồi làm việc từng bước theo đúng 5 commit TDD cho `SCRUM-130` trên nhánh `fix/SCRUM-130-review-verified-email` và dừng sau mỗi commit để sinh viên kiểm tra/chạy test xác nhận; AI hỗ trợ viết bộ test RED (C01), bổ sung `@VerifiedEmailRequired` lên 6 method mutation của `ReviewController` (C02) và 4 endpoint `@PostMapping` của `ReviewReportController` (C03), cập nhật mock/security context `EMAIL_VERIFIED` cho các ca test hiện có (C04), cập nhật ghi chú `G-010-01` + đồng bộ mirror 0-diff + ghi `Mục 23` (C05); sinh viên rà soát nguyên nhân 10 test RED ở C01, tự chạy kiểm chứng C03 trên PowerShell & IntelliJ IDEA (`4/4` pass), tự chạy đủ 4 suite Unit/IT ở C04 xác nhận `40/40` pass và tự thực hiện commit `dfe85db` trước khi chốt C05.
+
+---
+
+### 23.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2026-12-15 — Khởi tạo Giai đoạn 1A SCRUM-130 theo quy trình 5 commit TDD):
+"[GIAI ĐOẠN 1A — Jira SCRUM-130 (G-010-01 / G-070-01-02) — 5 COMMITS TDD]
+Nguyên tắc cứng: Làm việc từng bước cùng tôi; KHÔNG tự gộp nhiều bước vào 1 commit và KHÔNG tự suy diễn ngoài mã nguồn/tài liệu thật của repo. Trước khi sửa bất kỳ file nào, PHẢI đọc test-cases.md (§8.3 G-070-01-02, §8.5 TC-UC-070-01-11), specs/070-review-cooksnap/tasks.md (G-010-01), VerifiedEmailRequired.java, SecurityExceptionAdvice.java, RecipeDraftController.java (L68), ReviewController.java, ReviewReportController.java và 4 file test controller của 070.
+Thực hiện đúng 5 commit trên nhánh fix/SCRUM-130-review-verified-email (dừng sau mỗi commit): C01 viết test RED xác nhận lỗi hiện tại trên main; C02 gắn @VerifiedEmailRequired lên 6 mutation endpoints của ReviewController (giữ getRecipeReviews công khai); C03 gắn @VerifiedEmailRequired lên 4 POST endpoints của ReviewReportController; C04 cập nhật test hiện có bổ sung EMAIL_VERIFIED và hướng dẫn chạy xanh 100% 4 suite trước khi commit; C05 cập nhật G-010-01 trong tasks.md, đồng bộ mirror 0-diff, ghi Mục 23 vào ai_log_chung.md và xuất tiêu đề/mô tả PR 1A."
+
+Prompt 2 (2026-12-15 — Xác nhận tạo Commit C01 sau khi xem kết quả RED):
+"tôi xác nhận"
+
+Prompt 3 (2026-12-16 — Yêu cầu giải thích chi tiết các ca test fail ở C01):
+"hãy giải thích các test fail ở commit trước, nguyên nhân vì sao test fail, các test nào bị fail và hướng giải quyết"
+
+Prompt 4 (2026-12-16 — Tiến hành Commit C02 và Commit C03):
+"tiến hành với commit c02"
+"hãy tiếp tục sửa commit c03"
+
+Prompt 5 (2026-12-16 — Xác nhận C03 pass, thực hiện C04, gửi log 40/40 test pass, tự commit C04 và chuyển sang C05):
+"tôi đã chạy trên powershell của wikicook và cả inteliji, cả 4 bài test đều pass. Hãy tiếp tục với C04"
+"[Dán toàn bộ kết quả chạy 4 suite: ReviewControllerTest 15/15, ReviewReportControllerTest 10/10, ReviewControllerIT 8/8, ReviewReportControllerIT 7/7] Phần commit tôi sẽ làm, bạn check kết quả chạy test này"
+"tiếp tục với C05"
+```
+
+---
+
+### 23.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- **Commit C01 (`58584b4`):** Các ca kiểm thử RED xác minh chặn `403 EMAIL_NOT_VERIFIED` cho tài khoản chưa xác minh email (`ROLE_MEMBER`, không có `EMAIL_VERIFIED`) và giữ mở `GET /api/v1/recipes/{recipeId}/reviews` trong `ReviewControllerTest`, `ReviewReportControllerTest`, `ReviewControllerIT`, `ReviewReportControllerIT` (kèm `@EnableMethodSecurity` + `SecurityExceptionAdvice` cho slice `@WebMvcTest`).
+- **Commit C02 (`b213e6d`):** Gắn `@VerifiedEmailRequired` lên 6 method mutation trong `ReviewController.java` (`createReviewMultipart`, `createReviewJson`, `updateReviewMultipart`, `updateReviewJson`, `deleteReview`, `toggleHelpfulVote`), giữ `getRecipeReviews` công khai.
+- **Commit C03 (`0dc1772`):** Gắn `@VerifiedEmailRequired` lên 4 endpoint `@PostMapping` trong `ReviewReportController.java` (`reportReview`, `reportCooksnap`, `reportRecipe`, `reportUser`).
+- **Commit C04 (`dfe85db`):** Bổ sung `@WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})` trong 2 `*Test` và helper `verifiedMember()` (`.with(verifiedMember())`) trong 2 `*IT` cho các test mutation hiện có (giữ nguyên các test guest/unverified).
+- **Commit C05:** Cập nhật ghi chú `G-010-01` / `G-070-01-02` trong `specs/070-review-cooksnap/tasks.md`, đồng bộ `src/specs/070-review-cooksnap/tasks.md`, ghi nhận `Mục 23` này và soạn tiêu đề/mô tả PR 1A.
+
+---
+
+### 23.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+
+| Hạng mục kiểm soát | Quyết định của sinh viên | Phân tích lý do kỹ thuật & Xác minh thực tế |
+|---|---|---|
+| **Kiểm soát kỷ luật TDD 5 commit độc lập** | **Dừng duyệt sau từng commit**, cấm gộp bước | Bảo đảm lịch sử git minh bạch cho reviewer: C01 tái hiện RED (`10/12` fail, `2/2` GET pass) trước khi đụng mã nguồn sản xuất; C02 và C03 tách riêng theo từng controller; C04 chỉ cập nhật security context của test cũ. |
+| **Đối chiếu nguyên nhân RED ở C01** | **Yêu cầu giải trình rõ** từng test fail, nguyên nhân cơ chế Spring Method Security và phương án xử lý trước khi cho phép chuyển C02 | Xác nhận cơ chế `@VerifiedEmailRequired` (`@PreAuthorize("hasAuthority('EMAIL_VERIFIED')")`) + `SecurityExceptionAdvice` chặn trước khi vào controller (`verifyNoInteractions` trên service), khớp hoàn toàn mẫu `RecipeDraftController.java:68` và `PermissionMatrixIT`. |
+| **Chủ động chạy test tay C03 trên hai môi trường** | **Tự chạy kiểm chứng** trên PowerShell và IntelliJ IDEA | Xác nhận `4/4` ca test unverified mới của `ReviewReportControllerTest` đều PASS (`403 EMAIL_NOT_VERIFIED`) sau C03 trước khi cho phép chuyển sang C04. |
+| **Nghiệm thu xanh 100% 4 suite Unit + Integration & tự commit C04** | **Tự chạy cả 4 suite** (`ReviewControllerTest`, `ReviewReportControllerTest`, `ReviewControllerIT`, `ReviewReportControllerIT`) và tự thực hiện commit `dfe85db` | Xác nhận `40/40` ca kiểm thử PASS (25 Unit + 15 Integration với PostgreSQL Testcontainers, gồm cả các ca mới `SCRUM-130` và toàn bộ ca hồi quy cũ như self-review, duplicate, rate-limit, auto-quarantine 10 reports, public guest GET). |
+| **Kiểm tra phạm vi ảnh hưởng liên module & đồng bộ mirror** | **Xác minh không làm vỡ test khác** (`AdminReportControllerIT` đã dùng `AuthTestSupport` có `emailVerified = true`; `CooksnapMediaController` chỉ có `GET` công khai) và giữ `tasks.md` ở trạng thái chờ RC retest | Không vội đóng `TC-UC-070-01-11` trong `docs/test/test-cases.md` trước khi retest trên bản RC; xác nhận `git diff --no-index specs/070-review-cooksnap/tasks.md src/specs/070-review-cooksnap/tasks.md` trả về exit code `0`. |
+
+#### Kết quả nghiệm thu cuối nhánh (Final Verified Outcomes)
+- **Production code (`2` file):** `ReviewController.java` (`+7` dòng: `@VerifiedEmailRequired` trên 6 mutation endpoints, giữ `getRecipeReviews` công khai) và `ReviewReportController.java` (`+5` dòng: `@VerifiedEmailRequired` trên 4 report endpoints).
+- **Test suites (`4` file — `40/40` PASS):** `ReviewControllerTest` (`15/15`), `ReviewReportControllerTest` (`10/10`), `ReviewControllerIT` (`8/8`), `ReviewReportControllerIT` (`7/7`).
+- **Tài liệu & Mirror (`3` file):** `specs/070-review-cooksnap/tasks.md` ↔ `src/specs/070-review-cooksnap/tasks.md` (`0` khác biệt) và `docs/ai_log/ai_log_chung.md` (Mục lục + `Mục 23`).
+
+---
+
+## Mục 24: Sửa lỗi không trim `comment` và `substitutionTip` trước kiểm tra độ dài & lưu DB (`SCRUM-135` / `G-070-01-01` / `TC-UC-070-01-05`)
+
+> Lưu ý đánh số: `Mục 23` được dành cho PR 1A (`SCRUM-130` trên nhánh `fix/SCRUM-130-review-verified-email`); nhánh `fix/070-review-validation-ratelimit` (Giai đoạn 1B-1) đánh số tiếp theo là `Mục 24` để tránh trùng số khi gộp về `main`.
+
+### 24.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 24** \| **Ngày thực hiện:** 2026-12-16 |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | [SCRUM-135](https://wikicook.atlassian.net/browse/SCRUM-135) (Giai đoạn 1B-1 — Bug `G-070-01-01`, liên kết `TC-UC-070-01-05`, Spec `070` `FR-004` / `AF 1.2`): Chuẩn hóa trim `comment` và `substitutionTip` trước khi kiểm tra độ dài (`min = 10`, `max = 2000` / `max = 500`) và trước khi lưu xuống CSDL, đồng nhất giữa JSON (`createReviewJson`, `updateReviewJson`) và multipart (`createReviewMultipart`, `updateReviewMultipart`) |
+| **Tài liệu & Mã nguồn liên quan** | `docs/test/test-cases.md` (§8.2 `TC-UC-070-01-05`, §8.3 `G-070-01-01`), `specs/070-review-cooksnap/{spec.md,tasks.md}`, `src/specs/070-review-cooksnap/tasks.md`, `src/frontend/src/features/reviews/{components/ReviewForm.tsx,lib/validation.ts}`, `src/backend/wikicook-app/src/main/java/com/wikicook/review/{dto/CreateReviewRequest.java,dto/UpdateReviewRequest.java,controller/ReviewController.java,service/ReviewService.java}`, `src/backend/wikicook-app/src/test/java/com/wikicook/review/{controller/ReviewControllerTest.java,service/ReviewServiceTest.java}` |
+| **Công cụ AI & Model** | Google Antigravity (Gemini), Maven Surefire, IntelliJ IDEA, Git CLI |
+| **Mục đích làm việc** | Khắc phục sai lệch `G-070-01-01` (chuỗi `"   Ngon lắm   "` có 14 ký tự thô nhưng chỉ 8 ký tự sau khi bỏ khoảng trắng đầu/cuối vẫn lọt `201` ở JSON endpoint và bị lưu kèm khoảng trắng) theo đúng 3 commit TDD (C06 RED tests → C07 fix DTO compact constructors & `validateReviewInput` → C08 cập nhật `tasks.md`, đồng bộ mirror 0-diff và ghi nhận `Mục 24`). |
+| **Nhánh Git** | `fix/070-review-validation-ratelimit` (tạo từ `main @ 1207a0d`) |
+| **Minh chứng (Evidence)** | Commit C06 (`52fd21c`): 7 test hồi quy mới chạy RED `7/7` (`POST JSON` trả `201`, `PUT JSON` trả `200` thay vì `400` cho `"   Ngon lắm   "`, chuỗi hợp lệ bị truyền/lưu kèm khoảng trắng); Commit C07 (`9545802`): sửa `CreateReviewRequest`, `UpdateReviewRequest`, `ReviewController.validateReviewInput`, sinh viên tự chạy xác nhận xanh **`29/29`** (`ReviewControllerTest` 13/13, `ReviewServiceTest` 16/16); Commit C08: `git diff --no-index specs/070-review-cooksnap/tasks.md src/specs/070-review-cooksnap/tasks.md` trả về exit code `0`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini)**, truy cập ngày 16/12/2026; prompt: bám sát `docs/test/test-cases.md` (§8.3 `G-070-01-01`), `specs/070-review-cooksnap/spec.md` (`FR-004`, `AF 1.2`) và mã nguồn thực tế (`CreateReviewRequest`, `UpdateReviewRequest`, `ReviewController`, `ReviewService`, `ReviewServiceTest`, `ReviewControllerTest`), thực hiện 3 commit TDD trên nhánh `fix/070-review-validation-ratelimit` cho `SCRUM-135` (C06 viết test RED cho `"   Ngon lắm   "` và trim chuỗi hợp lệ khi lưu; C07 trim `comment` và `substitutionTip` trước khi validate độ dài và lưu DB, thống nhất JSON với multipart; C08 cập nhật `tasks.md` + đồng bộ mirror 0-diff + ghi `Mục 24`); AI hỗ trợ đối chiếu hành vi FE (`ReviewForm.tsx`, `validation.ts`) với BE, viết 7 test hồi quy dùng raw JSON payload, bổ sung compact constructor cho 2 DTO record và đồng bộ `validateReviewInput`; sinh viên xác nhận kết quả RED `7/7`, chạy kiểm chứng xanh `29/29` (`ReviewControllerTest` 13/13, `ReviewServiceTest` 16/16), xác minh không ảnh hưởng các lớp test `review` khác và trực tiếp thực hiện các commit C06 (`52fd21c`), C07 (`9545802`) và C08.
+
+---
+
+### 24.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2026-12-16 — Khởi tạo Giai đoạn 1B-1 SCRUM-135 theo 3 commit TDD):
+"[GIAI ĐOẠN 1B-1 — Jira SCRUM-135 (G-070-01-01 / TC-UC-070-01-05) — 3 COMMITS TDD]
+Nguyên tắc: bám 100% docs/test/test-cases.md (§8.3 G-070-01-01), specs/070-review-cooksnap/spec.md (FR-004, AF 1.2) và mã nguồn thực tế; không tự sửa hợp đồng ngoài tài liệu.
+1. Tạo nhánh fix/070-review-validation-ratelimit từ main mới nhất.
+2. Đọc trước: CreateReviewRequest.java, UpdateReviewRequest.java, ReviewController.java, ReviewService.java, ReviewServiceTest.java, ReviewControllerTest.java.
+3. Kiểm tra cách multipart endpoint đang trim chuỗi để JSON endpoint (createReviewJson & updateReviewJson) thống nhất hoàn toàn với multipart endpoint (không cho khoảng trắng đầu/cuối lách min = 10, ví dụ '   Ngon lắm   ' phải trả 400).
+4. Thực hiện theo 3 commit (dừng báo kết quả trước mỗi commit): C06 viết test RED; C07 trim comment và substitutionTip trước validate và lưu DB; C08 cập nhật tasks.md + đồng bộ mirror 0-diff + thêm Mục 24 vào ai_log_chung.md."
+
+Prompt 2 (2026-12-16 — Triển khai sửa code Commit C07 và rà soát phạm vi kiểm thử):
+"bắt đầu sửa code cho commit 07: trim comment và substitutionTip trước khi validate độ dài và lưu DB. Thực hiện sửa code và thông báo cho tôi để tôi chạy test khi đã sửa xong"
+"[Gửi kết quả chạy ReviewControllerTest 13/13 PASS và ReviewServiceTest 16/16 PASS] Tất cả các bài test cần thực hiện tại commit 07 đã pass, kiểm tra xem có cần chạy thêm test nào ở commit 07 hay không, nếu không, tôi sẽ thực hiện commit"
+```
+
+---
+
+### 24.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- **Commit C06 (`52fd21c`):** 7 ca kiểm thử hồi quy (`5` ca trong `ReviewControllerTest` dùng raw JSON & multipart payload có khoảng trắng đệm; `2` ca trong `ReviewServiceTest` kiểm chứng `createReview` & `updateReview` lưu chuỗi đã trim và chuẩn hóa `substitutionTip` toàn khoảng trắng về `null`).
+- **Commit C07 (`9545802`):** Compact constructor trong `CreateReviewRequest.java` và `UpdateReviewRequest.java` (trim `comment`, trim `substitutionTip` và chuyển rỗng sang `null`), đồng thời thống nhất `ReviewController.validateReviewInput` kiểm tra cả cận dưới/trên (`10..2000` / `<= 500`) trên chuỗi đã trim.
+- **Commit C08:** Ghi chú cập nhật `G-070-01-01` (`SCRUM-135`) trong `specs/070-review-cooksnap/tasks.md`, bản đồng bộ `src/specs/070-review-cooksnap/tasks.md` và `Mục 24` này.
+
+---
+
+### 24.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+
+| Hạng mục kiểm soát | Quyết định của sinh viên | Phân tích lý do kỹ thuật & Xác minh thực tế |
+|---|---|---|
+| **Kiểm chứng chống false-positive ở test JSON (C06)** | **Dùng raw JSON string** trong `ReviewControllerTest` thay vì serialize từ `new CreateReviewRequest(...)` | Khi `CreateReviewRequest` có compact constructor ở C07, nếu tạo object trước rồi serialize bằng `ObjectMapper` thì khoảng trắng sẽ bị cắt trước khi gửi HTTP; dùng raw JSON bảo đảm Jackson deserialize đúng payload có padding `"   Ngon lắm   "` qua mạng và tái hiện RED chuẩn `7/7`. |
+| **Thống nhất chuẩn trim giữa FE, Multipart và JSON (C07)** | **Chuẩn hóa tập trung tại compact constructor của 2 DTO record** + đồng bộ `validateReviewInput` | Đối chiếu trực tiếp `ReviewForm.tsx:49–50` (`comment.trim()`, `tip.trim() || null`) và `validation.ts:15–19`; dùng compact constructor giúp Bean Validation (`@Valid`) tự động kiểm tra trên chuỗi đã trim cho cả `POST`/`PUT` JSON đồng thời mọi luồng đi qua `ReviewService` (kể cả multipart) đều lưu dữ liệu đã chuẩn hóa mà không thay đổi hợp đồng API. |
+| **Kiểm chứng test xanh & phạm vi tác động (C07)** | **Tự chạy kiểm chứng `29/29` PASS** (`ReviewControllerTest` 13/13, `ReviewServiceTest` 16/16) và rà soát toàn bộ `10` lớp `*Test` trong `com.wikicook.review` | Xác nhận 8 lớp `*Test` còn lại không tham chiếu `CreateReviewRequest`/`UpdateReviewRequest`/`ReviewController`; giữ nguyên trạng thái `TC-UC-070-01-05` trong `docs/test/test-cases.md` chờ retest trên RC. |
+| **Đồng bộ mirror Spec Kit 0-diff (C08)** | **Xác minh `git diff --no-index` exit `0`** | Đối chiếu `specs/070-review-cooksnap/tasks.md` và `src/specs/070-review-cooksnap/tasks.md` có 0 khác biệt; giữ nguyên dòng `G-010-01` (thuộc PR 1A `SCRUM-130`) để tránh xung đột khi hợp nhất. |
+
+#### Kết quả nghiệm thu cuối giai đoạn 1B-1 (Final Verified Outcomes)
+- **Production code (`3` file):** `CreateReviewRequest.java`, `UpdateReviewRequest.java`, `ReviewController.java` (`+22/-4` dòng).
+- **Unit tests (`2` file — `29/29` PASS):** `ReviewControllerTest` (`13/13`), `ReviewServiceTest` (`16/16`).
+- **Tài liệu & Mirror (`3` file):** `specs/070-review-cooksnap/tasks.md` ↔ `src/specs/070-review-cooksnap/tasks.md` (`0` khác biệt) và `docs/ai_log/ai_log_chung.md` (Mục lục dòng `24` + `Mục 24`).
+
+---
+
+## Mục 25: Ngăn giả mạo `X-Forwarded-For` vượt giới hạn tốc độ đánh giá (`SCRUM-136` / `G-070-01-03` / `TC-UC-070-01-15`)
+
+### 25.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 25** \| **Ngày thực hiện:** 2026-12-16 |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | [SCRUM-136](https://wikicook.atlassian.net/browse/SCRUM-136) (Giai đoạn 1B-2 — Bug `G-070-01-03`, liên kết `TC-UC-070-01-14` & `TC-UC-070-01-15`, Spec `070` `FR-021` / `AF 1.10` / Anti-spam): Ngăn client giả mạo header `X-Forwarded-For` để reset giới hạn 5 đánh giá / 10 phút trong `RateLimitingService` và `ReviewController` |
+| **Tài liệu & Mã nguồn liên quan** | `docs/test/test-cases.md` (§8.2 `TC-UC-070-01-14`/`15`, §8.3 `G-070-01-03`), `specs/070-review-cooksnap/{spec.md,tasks.md}`, `src/specs/070-review-cooksnap/tasks.md`, `src/backend/wikicook-app/src/main/resources/application.yml` (`server.forward-headers-strategy: native`), `src/backend/wikicook-app/src/main/java/com/wikicook/auth/controller/AuthController.java` (mẫu `clientIp`), `src/backend/wikicook-app/src/main/java/com/wikicook/review/{service/RateLimitingService.java,controller/ReviewController.java}`, `src/backend/wikicook-app/src/test/java/com/wikicook/review/{service/RateLimitingServiceTest.java,controller/ReviewControllerTest.java,controller/ReviewControllerIT.java}` |
+| **Công cụ AI & Model** | Google Antigravity (Gemini), IntelliJ IDEA, Maven Surefire, Git CLI |
+| **Mục đích làm việc** | Khắc phục lỗ hổng anti-spam `G-070-01-03` (key `"userId:clientIp"` kết hợp cắt phần tử đầu tiên của `X-Forwarded-For` khiến client tự chèn `X-Forwarded-For: 203.0.113.7` / `203.0.113.8` mở bucket mới và vượt trần `429`) theo đúng 3 commit TDD (C09 test RED → C10 khóa key theo `userId` & bỏ tự cắt `X-Forwarded-For` → C11 cập nhật `tasks.md`, đồng bộ mirror 0-diff và ghi nhận `Mục 25`). |
+| **Nhánh Git** | `fix/070-review-validation-ratelimit` (tiếp nối sau `dd4e616`) |
+| **Minh chứng (Evidence)** | Commit C09 (`98f75b6`): 2 unit test mới xác nhận RED (`RateLimitingServiceTest` không ném `429` khi đổi IP sang `203.0.113.7`; `ReviewControllerTest` nhận `203.0.113.7` thay vì `127.0.0.1`) + bổ sung IT tái hiện `TC-UC-070-01-14`/`15` trong `ReviewControllerIT`; Commit C10 (`a5fab1e`): khóa key theo `"user:" + userId` và dùng `request.getRemoteAddr()`, sinh viên tự chạy xác nhận xanh **`17/17`** (`RateLimitingServiceTest` 3/3, `ReviewControllerTest` 14/14); Commit C11: `git diff --no-index specs/070-review-cooksnap/tasks.md src/specs/070-review-cooksnap/tasks.md` exit `0`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini)**, truy cập ngày 16/12/2026; prompt: phân tích cơ chế key hiện tại của `RateLimitingService.checkRateLimit(Long userId, String clientIp)` và `ReviewController.resolveClientIp`, đề xuất bản sửa tối giản chuẩn bảo mật bám `G-070-01-03` (`TC-UC-070-01-14`/`15`, `FR-021`) và chờ duyệt trước khi thực hiện 3 commit TDD cho `SCRUM-136` (C09 test RED giả mạo `X-Forwarded-For`; C10 sửa `RateLimitingService` + `ReviewController`; C11 cập nhật `tasks.md` + đồng bộ mirror 0-diff + ghi `Mục 25`); AI hỗ trợ đối chiếu `application.yml` (`forward-headers-strategy: native`) và `AuthController.java`, viết test RED ở cả 3 lớp (`RateLimitingServiceTest`, `ReviewControllerTest`, `ReviewControllerIT`) và áp dụng bản sửa phòng thủ 2 lớp; sinh viên duyệt phương án trước khi sửa, tự chạy kiểm chứng xanh `17/17` (`RateLimitingServiceTest` 3/3, `ReviewControllerTest` 14/14) và trực tiếp thực hiện các commit C09 (`98f75b6`), C10 (`a5fab1e`) và C11.
+
+---
+
+### 25.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2026-12-16 — Phân tích & lập kế hoạch Giai đoạn 1B-2 SCRUM-136 theo 3 commit TDD):
+"[GIAI ĐOẠN 1B-2 — Jira SCRUM-136 (G-070-01-03 / TC-UC-070-01-15) — 3 COMMITS TDD]
+Đứng trên nhánh fix/070-review-validation-ratelimit. Nguyên tắc cứng: đọc kỹ docs/test/test-cases.md (§8.2 TC-UC-070-01-14, 15 và §8.3 G-070-01-03), specs/070-review-cooksnap/spec.md (AF 1.10 / Anti-spam), ReviewController.java (resolveClientIp), RateLimitingService.java, RateLimitingServiceTest.java, ReviewControllerTest.java, ReviewControllerIT.java.
+1. Phân tích cơ chế key hiện tại của RateLimitingService.checkRateLimit(Long userId, String clientIp) và đề xuất bản sửa tối giản, chuẩn bảo mật (khóa theo userId đã xác thực, không tin giá trị đầu của X-Forwarded-For do client tự ghi; đảm bảo TC-UC-070-01-14 và 15 đều trả 429 từ request thứ 6 bất kể X-Forwarded-For thay đổi). Dừng chờ tôi duyệt phương án trước khi sửa.
+2. Thực hiện đúng 3 commit: C09 viết test RED giả mạo X-Forwarded-For; C10 sửa RateLimitingService.java / ReviewController.java và xác nhận GREEN; C11 cập nhật tasks.md + đồng bộ 0-diff + thêm Mục 25 vào ai_log_chung.md."
+
+Prompt 2 (2026-12-16 — Gửi kết quả chạy test C10 và hoàn tất Commit C11):
+"[Gửi kết quả chạy RateLimitingServiceTest 3/3 PASS và ReviewControllerTest 14/14 PASS]"
+"Đã hoàn thành commit 10, tiến hành thực hiện commit 11: ghi nhận sửa lỗi và ghi ai_log"
+```
+
+---
+
+### 25.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- **Phân tích & Đề xuất:** Chỉ rõ 2 nguyên nhân kết hợp (key `"userId:clientIp"` trong `RateLimitingService` + tự cắt `X-Forwarded-For.split(",")[0]` trong `ReviewController.resolveClientIp` trái với `server.forward-headers-strategy: native` và `AuthController.java`).
+- **Commit C09 (`98f75b6`):** 3 ca kiểm thử hồi quy mới trong `RateLimitingServiceTest` (`testForgedOrChangedClientIpCannotBypassUserRateLimit`), `ReviewControllerTest` (`testCreateReviewJsonIgnoresSpoofedXForwardedForHeader`) và `ReviewControllerIT` (`testForgedXForwardedForCannotBypassRateLimit`).
+- **Commit C10 (`a5fab1e`):** Khóa key Caffeine theo `"user:" + userId` (fallback `"ip:"` khi `userId == null`) trong `RateLimitingService.java` và dùng `request.getRemoteAddr()` trong `ReviewController.resolveClientIp`.
+- **Commit C11:** Ghi chú cập nhật `G-070-01-03` (`SCRUM-136`) trong `specs/070-review-cooksnap/tasks.md`, bản đồng bộ `src/specs/070-review-cooksnap/tasks.md` và `Mục 25` này.
+
+---
+
+### 25.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+
+| Hạng mục kiểm soát | Quyết định của sinh viên | Phân tích lý do kỹ thuật & Xác minh thực tế |
+|---|---|---|
+| **Thẩm định thiết kế phòng thủ 2 lớp trước khi sửa code** | **Duyệt phương án khóa thuần theo `userId`** + bỏ tự cắt `X-Forwarded-For` | Khớp đúng `FR-021` (giới hạn 5 review / 10 phút theo tài khoản), bảo toàn tính độc lập giữa nhiều tài khoản sau cùng NAT/Wi-Fi, không phá vỡ chữ ký `checkRateLimit(Long, String)` đang được `ReviewService` sử dụng và đồng nhất cơ chế lấy IP với `AuthController.java` + `server.forward-headers-strategy: native`. |
+| **Xác minh RED ở C09 & chạy kiểm chứng tay GREEN ở C10** | **Kiểm tra RED `2/2`** ở C09, sau đó **tự chạy kiểm chứng `17/17` PASS** (`RateLimitingServiceTest` 3/3, `ReviewControllerTest` 14/14) ở C10 | Xác nhận request thứ 6 và thứ 7 với `203.0.113.7` / `203.0.113.8` trên cùng `userId` đều bị chặn `429` và controller bỏ qua header `X-Forwarded-For` giả mạo; giữ nguyên trạng thái `TC-UC-070-01-15` trong `docs/test/test-cases.md` chờ retest trên RC qua nginx `:13000`. |
+| **Đồng bộ mirror Spec Kit 0-diff (C11)** | **Xác minh `git diff --no-index` exit `0`** | Đối chiếu `specs/070-review-cooksnap/tasks.md` và `src/specs/070-review-cooksnap/tasks.md` không có khác biệt. |
+
+#### Kết quả nghiệm thu cuối giai đoạn 1B-2 (Final Verified Outcomes)
+- **Production code (`2` file):** `RateLimitingService.java` (`+6/-3` dòng) và `ReviewController.java` (`+2/-5` dòng).
+- **Unit & Integration tests (`3` file):** `RateLimitingServiceTest` (`3/3` PASS), `ReviewControllerTest` (`14/14` PASS), cùng test IT `testForgedXForwardedForCannotBypassRateLimit` bổ sung trong `ReviewControllerIT`.
+- **Tài liệu & Mirror (`3` file):** `specs/070-review-cooksnap/tasks.md` ↔ `src/specs/070-review-cooksnap/tasks.md` (`0` khác biệt) và `docs/ai_log/ai_log_chung.md` (Mục lục dòng `25` + `Mục 25`).
+
+---
+
+## Mục 26: Chuẩn hóa phản hồi RFC 7807 `validation-error` kèm `invalidParams` trong `ReviewExceptionHandler` khóa phạm vi (`SCRUM-137` / `G-070-01-04` / `TC-UC-070-01-19`)
+
+### 26.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 26** \| **Ngày thực hiện:** 2026-12-16 |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | [SCRUM-137](https://wikicook.atlassian.net/browse/SCRUM-137) (Giai đoạn 1B-3 — Bug `G-070-01-04`, liên kết `TC-UC-070-01-19`, hợp đồng `openapi.yaml` `components/responses/BadRequest`): Trả RFC 7807 `400 validation-error` với `detail` tiếng Việt và `invalidParams: [{ name, reason }]` cho cả JSON Bean Validation lẫn multipart field validation (`rating`, `comment`, `substitutionTip`), khóa phạm vi `@RestControllerAdvice(basePackageClasses = ReviewController.class)` để không ảnh hưởng module khác và giữ nguyên `cooksnap-processing-error` cho lỗi xử lý file ảnh Cooksnap |
+| **Tài liệu & Mã nguồn liên quan** | `docs/test/test-cases.md` (§8.2 `TC-UC-070-01-19`, §8.3 `G-070-01-04`), `specs/070-review-cooksnap/contracts/openapi.yaml` (L850–L915), `specs/070-review-cooksnap/tasks.md`, `src/specs/070-review-cooksnap/tasks.md`, `src/frontend/src/features/reviews/{lib/errors.ts,components/ReviewForm.test.tsx}`, `src/backend/wikicook-app/src/main/java/com/wikicook/review/{exception/ReviewValidationException.java,controller/ReviewExceptionHandler.java,controller/ReviewController.java}`, `src/backend/wikicook-app/src/test/java/com/wikicook/{review/controller/ReviewControllerTest.java,auth/controller/AuthExceptionHandlerTest.java,admin/controller/AdminExceptionHandlerTest.java}` |
+| **Công cụ AI & Model** | Google Antigravity (Gemini), Maven Surefire, IntelliJ IDEA, Git CLI |
+| **Mục đích làm việc** | Khắc phục sai lệch `G-070-01-04` (lỗi `@Valid` JSON rơi về handler mặc định của Spring trả `about:blank` + `"Invalid request content."` không có `invalidParams`; lỗi field multipart trả `cooksnap-processing-error`) để `ReviewForm` hiển thị đúng lỗi theo từng trường qua `fieldErrors()` mà không cướp handler validation của `auth`/`admin`/`recipe`/`shoppinglist`/`profile`/`nutrition`/`collection`, theo đúng 3 commit TDD (C12 RED tests → C13 scoped handler + `ReviewValidationException` → C14 cập nhật `tasks.md`, đồng bộ mirror 0-diff và ghi nhận `Mục 26`). |
+| **Nhánh Git** | `fix/070-review-validation-ratelimit` (tiếp nối sau `4fb5402`) |
+| **Minh chứng (Evidence)** | Commit C12 (`babe287`): sinh viên tự chạy xác nhận RED (`Tests run: 5, Failures: 4, Errors: 0` — 3 test JSON trả `about:blank`, 1 test multipart trả `cooksnap-processing-error`, 1 test lỗi file ảnh `TC-UC-070-01-17` pass); Commit C13 (`48f2f79` — `ReviewValidationException` + `ReviewExceptionHandler` khóa scope + `ReviewController.validateReviewInput`): sinh viên tự chạy xác nhận xanh **`44/44`** (`ReviewControllerTest` 19/19, `AuthExceptionHandlerTest` 13/13, `AdminExceptionHandlerTest` 12/12 — 0 regression liên module); Commit C14: `git diff --no-index specs/070-review-cooksnap/tasks.md src/specs/070-review-cooksnap/tasks.md` exit `0`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini)**, truy cập ngày 16/12/2026; prompt: đọc trước `test-cases.md` (§8.2 `TC-UC-070-01-19`, §8.3 `G-070-01-04`), `openapi.yaml` (L870–L915), `errors.ts` phía FE và `ReviewExceptionHandler.java`, khóa phạm vi `@RestControllerAdvice(basePackageClasses = ReviewController.class)` và thực hiện 3 commit TDD cho `SCRUM-137` (C12 test hợp đồng RED gắn `@WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})`; C13 trả `400 validation-error` + `invalidParams` cho cả JSON Bean Validation lẫn multipart field validation trong khi giữ nguyên `CooksnapProcessingException` cho lỗi file ảnh; C14 cập nhật `tasks.md` + đồng bộ mirror 0-diff + ghi `Mục 26` + xuất mô tả PR 1B); AI hỗ trợ đối chiếu hợp đồng `openapi.yaml`/`errors.ts`, kiểm tra không có module ngoài phụ thuộc `ReviewExceptionHandler`, viết 5 test hợp đồng và triển khai handler có chống trùng field; sinh viên trực tiếp quyết định xử lý đồng nhất cả 2 vế JSON + multipart, tự chạy xác nhận RED (`4/5` fail, `1` regression pass) ở C12, tự chạy xác nhận xanh `44/44` (`ReviewControllerTest` 19/19, `AuthExceptionHandlerTest` 13/13, `AdminExceptionHandlerTest` 12/12) ở C13 và trực tiếp thực hiện các commit C12 (`babe287`), C13 (`48f2f79`) và C14.
+
+---
+
+### 26.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2026-12-16 — Đọc tài liệu & xác định phạm vi Giai đoạn 1B-3 SCRUM-137):
+"[GIAI ĐOẠN 1B-3 — Jira SCRUM-137 (G-070-01-04 / TC-UC-070-01-19) — 3 COMMITS TDD]
+Đứng trên nhánh fix/070-review-validation-ratelimit. PHẢI đọc trước: docs/test/test-cases.md (§8.2 TC-UC-070-01-19, §8.3 G-070-01-04), specs/070-review-cooksnap/contracts/openapi.yaml (L870–L915), src/frontend/src/features/reviews/ (fieldErrors() / errors.ts), và ReviewExceptionHandler.java.
+RÀO CHẮN BẮT BUỘC: khóa phạm vi @RestControllerAdvice(basePackageClasses = ReviewController.class) để TUYỆT ĐỐI KHÔNG cướp xử lý lỗi validation của các module khác (auth, admin, recipe, shoppinglist, profile, nutrition, collection).
+Thực hiện 3 commit: C12 test hợp đồng RED; C13 handler trả ProblemDetail + invalidParams và kiểm chứng 0 regression liên module; C14 cập nhật tasks.md + đồng bộ mirror 0-diff + thêm Mục 26 và xuất tiêu đề/mô tả PR 1B."
+
+Prompt 2 (2026-12-16 — Chốt phạm vi cả 2 vế JSON + Multipart & triển khai C12, C13, C14):
+"1. Đồng ý bắt đầu viết test RED cho Commit C12 với mã Jira thật SCRUM-137 (gắn @WithMockUser(authorities = {'ROLE_MEMBER', 'EMAIL_VERIFIED'})).
+2. Ở C13, xử lý luôn CẢ 2 vế của G-070-01-04: JSON Bean Validation và multipart field validation đều trả 400 validation-error + invalidParams: [{ name, reason }]; giữ nguyên CooksnapProcessingException cho lỗi xử lý file ảnh Cooksnap; bắt buộc khóa scope @RestControllerAdvice(basePackageClasses = ReviewController.class)."
+"[Gửi log chạy tay RED 4/5 fail + 1 pass cho C12]"
+"tiến hành fix review: thêm handler validation trong review exception handler"
+"[Gửi kết quả chạy tay GREEN: ReviewControllerTest 19/19, AuthExceptionHandlerTest 13/13, AdminExceptionHandlerTest 12/12] tất cả đều đã pass, tiến hành đóng gói kết quả và chuẩn bị cho commit tiếp theo"
+```
+
+---
+
+### 26.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- **Commit C12 (`babe287`):** 5 ca kiểm thử hợp đồng mới trong `ReviewControllerTest.java` (JSON `POST` sai 3 field, JSON `POST` comment `"   Ngon lắm   "`, JSON `PUT` sai 3 field, Multipart `POST` sai 3 field, và 1 test bảo toàn `cooksnap-processing-error` cho lỗi ảnh).
+- **Commit C13 (`48f2f79`):** Tạo `ReviewValidationException.java` (`InvalidParam(name, reason)`), khóa `@RestControllerAdvice(basePackageClasses = ReviewController.class)` và thêm các handler validation (`MethodArgumentNotValidException`, `ReviewValidationException`, `ConstraintViolationException`, `MissingServletRequestParameterException`, `MethodArgumentTypeMismatchException`, `HttpMessageNotReadableException`) trong `ReviewExceptionHandler.java`, đồng bộ `ReviewController.validateReviewInput`.
+- **Commit C14:** Ghi chú cập nhật `G-070-01-04` (`SCRUM-137`) trong `specs/070-review-cooksnap/tasks.md`, bản đồng bộ `src/specs/070-review-cooksnap/tasks.md`, `Mục 26` này và tiêu đề/mô tả PR 1B.
+
+---
+
+### 26.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+
+| Hạng mục kiểm soát | Quyết định của sinh viên | Phân tích lý do kỹ thuật & Xác minh thực tế |
+|---|---|---|
+| **Đóng trọn vẹn cả 2 vế JSON & Multipart của `G-070-01-04`** | **Bắt buộc** chuẩn hóa cả Bean Validation JSON lẫn `validateReviewInput` multipart, nhưng **giữ nguyên** `CooksnapProcessingException` cho lỗi file ảnh | Tách biệt rạch ròi lỗi trường form (`rating`/`comment`/`substitutionTip` → `validation-error` + `invalidParams` để FE `fieldErrors()` gắn lỗi ngay cạnh input) với lỗi xử lý file/ảnh (`>3` ảnh ở `TC-UC-070-01-17`, magic bytes, `>5MB` → `cooksnap-processing-error`). |
+| **Rào chắn khóa scope `@RestControllerAdvice`** | **Bắt buộc** `@RestControllerAdvice(basePackageClasses = ReviewController.class)` + chạy hồi quy liên module | Ngăn triệt để việc `@Order(Ordered.HIGHEST_PRECEDENCE)` cướp `MethodArgumentNotValidException` từ `auth`, `admin`, `recipe`, `mealplan`, `shoppinglist`, `profile`, `nutrition`, `collection`; kiểm chứng thực tế bằng `AuthExceptionHandlerTest` (`13/13`) và `AdminExceptionHandlerTest` (`12/12`) PASS 100%. |
+| **Sẵn sàng tương thích nhánh `SCRUM-130`** | **Gắn sẵn** `@WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})` cho toàn bộ 5 test mới của C12 | Tránh xung đột bảo mật khi PR 1A (`SCRUM-130`) và PR 1B (`SCRUM-135`/`136`/`137`) hợp nhất vào `main`. |
+| **Chống trùng field trong `invalidParams` & đồng bộ mirror 0-diff** | **Ưu tiên `@NotBlank`/`@NotNull`** trên cùng 1 field và xác minh `git diff --no-index` exit `0` | Tránh trường hợp chuỗi rỗng kích hoạt cả `@NotBlank` và `@Size` khiến vòng lặp `errors.ts` ghi đè ngẫu nhiên thông báo lỗi; xác nhận `specs/070-review-cooksnap/tasks.md` khớp 0-diff với `src/specs/070-review-cooksnap/tasks.md`; giữ `TC-UC-070-01-19` chờ retest trên RC. |
+
+#### Kết quả nghiệm thu cuối nhánh `fix/070-review-validation-ratelimit` (Giai đoạn 1B: `SCRUM-135` + `SCRUM-136` + `SCRUM-137`)
+- **Production code (`6` file):** `CreateReviewRequest.java`, `UpdateReviewRequest.java`, `RateLimitingService.java`, `ReviewValidationException.java`, `ReviewExceptionHandler.java`, `ReviewController.java`.
+- **Unit & Integration tests:** `ReviewControllerTest` (`19/19`), `ReviewServiceTest` (`16/16`), `RateLimitingServiceTest` (`3/3`), `AuthExceptionHandlerTest` (`13/13`), `AdminExceptionHandlerTest` (`12/12`) — 100% PASS, 0 cross-module regression; kèm `ReviewControllerIT` coverage cho `SCRUM-136`.
+- **Tài liệu & Mirror (`3` file):** `specs/070-review-cooksnap/tasks.md` ↔ `src/specs/070-review-cooksnap/tasks.md` (`0` khác biệt) và `docs/ai_log/ai_log_chung.md` (Mục lục & `Mục 24`, `Mục 25`, `Mục 26`).

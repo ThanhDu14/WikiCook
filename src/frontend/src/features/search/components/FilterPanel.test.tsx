@@ -44,31 +44,18 @@ describe('FilterPanel (T031, US2)', () => {
     expect(handleChange).toHaveBeenLastCalledWith({});
   });
 
-  it('handles time as single choice toggle', async () => {
+  it('handles the diet as a single choice toggle', async () => {
     const handleChange = vi.fn();
-    const { rerender } = render(
-      <FilterPanel
-        options={mockSearchOptions}
-        selected={{}}
-        onChange={handleChange}
-      />,
-    );
+    const diet = mockSearchOptions.diets![0];
+    const { rerender } = render(<FilterPanel options={mockSearchOptions} selected={{}} onChange={handleChange} />);
+    const chip = () => screen.getAllByRole('button').find((b) => b.getAttribute('aria-pressed') !== null && b.closest('div')?.previousElementSibling?.textContent === 'Chế độ ăn')!;
 
-    // Select "Dưới 30 phút"
-    await userEvent.click(screen.getByRole('button', { name: 'Dưới 30 phút' }));
-    expect(handleChange).toHaveBeenCalledWith(expect.objectContaining({ time: 'LE30' }));
+    await userEvent.click(chip());
+    expect(handleChange).toHaveBeenCalledWith(expect.objectContaining({ diet }));
 
-    // When already selected, clicking it toggles off
-    rerender(
-      <FilterPanel
-        options={mockSearchOptions}
-        selected={{ time: 'LE30' }}
-        onChange={handleChange}
-      />,
-    );
-
-    await userEvent.click(screen.getByRole('button', { name: 'Dưới 30 phút' }));
-    expect(handleChange).toHaveBeenCalledWith(expect.objectContaining({ time: undefined }));
+    rerender(<FilterPanel options={mockSearchOptions} selected={{ diet }} onChange={handleChange} />);
+    await userEvent.click(chip());
+    expect(handleChange).toHaveBeenLastCalledWith({});
   });
 
   it('handles cuisine as multi-choice', async () => {
@@ -125,7 +112,23 @@ describe('FilterPanel (T031, US2)', () => {
       />,
     );
 
-    const chip = screen.getByRole('button', { name: 'Dưới 30 phút' });
+    const chip = screen.getByRole('button', { name: 'Dễ' });
     expect(chip).toHaveStyle({ minHeight: '44px' });
+  });
+
+  it('shows six choices of a long group and the rest behind "Xem thêm"', async () => {
+    const categories = Array.from({ length: 10 }, (_, i) => ({ slug: `c${i}`, name: `Loại ${i}` }));
+    render(
+      <FilterPanel options={{ ...mockSearchOptions, categories }} selected={{ category: ['c8'] }} onChange={vi.fn()} />,
+    );
+
+    expect(screen.getByRole('button', { name: 'Loại 5' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Loại 6' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Loại 8' })).toBeInTheDocument(); // a chosen one stays visible
+
+    await userEvent.click(screen.getByRole('button', { name: 'Xem thêm 3' }));
+
+    expect(screen.getByRole('button', { name: 'Loại 9' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Thu gọn' })).toBeInTheDocument();
   });
 });

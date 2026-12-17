@@ -65,11 +65,13 @@ Mỗi thành viên ghi log vào một file riêng; file này là của **Mai Vă
 | 59 | 2026-12-12 → 2026-12-13 | Task SCRUM-112 – soạn prompt, thu đóng góp cá nhân và viết Reflective Report PA5 | `reflective-report.md` |
 | 60 | 2026-12-15 | Task SCRUM-124 – đối chiếu Spec Kit 010 và 011 với code đã merge | 010, 011 |
 | 61 | 2026-12-15 | Task SCRUM-124 – giữ lại Cooksnap khi xóa tài khoản | 011 T098a, T098b |
-| 62 | 2026-12-08 | SCRUM-100 – sửa finding còn lại của review PR #135 và #136 | `q22-compose-selftest.sh` |
-| 63 | 2026-12-09 | Task SCRUM-105 – test Search UC-020-01, soạn ca verify 090 | `scrum-105-execution.md` |
-| 64 | 2026-12-09 | Giữ Cooksnap và ẩn danh tác giả trong spec 011 (PR #151, #163) | 011 |
-| 65 | 2026-12-09 → 2026-12-13 | SCRUM-110 – giải quyết conflict PR #162 | PR #162 |
-| 66 | 2026-12-16 | Giải conflict PR #182, bổ sung AI log, xác nhận SCRUM-125 trên PR #184 | `ai_log_hien.md`, PR #182, #184 |
+| 62 | 2026-12-16 | Task SCRUM-108 – mất đánh dấu dị ứng cá nhân sau khi tải lại trang (090, FR-018) | `AllergenArea.tsx`, `contracts/openapi.yaml`, PR #191 |
+| 63 | 2026-12-08 | SCRUM-100 – sửa finding còn lại của review PR #135 và #136 | `q22-compose-selftest.sh` |
+| 64 | 2026-12-09 | Task SCRUM-105 – test Search UC-020-01, soạn ca verify 090 | `scrum-105-execution.md` |
+| 65 | 2026-12-09 | Giữ Cooksnap và ẩn danh tác giả trong spec 011 (PR #151, #163) | 011 |
+| 66 | 2026-12-09 → 2026-12-13 | SCRUM-110 – giải quyết conflict PR #162 | PR #162 |
+| 67 | 2026-12-16 | Giải conflict PR #182, bổ sung AI log, xác nhận SCRUM-125 trên PR #184 | `ai_log_hien.md`, PR #182, #184 |
+| 68 | 2026-12-17 | SCRUM-112 – sửa Reflective Report theo review của Duy, giải conflict PR #182 | `reflective-report.md`, `ai_log_hien.md` |
 
 ---
 
@@ -3560,7 +3562,54 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 
 ---
 
-## Mục 62: SCRUM-100 – sửa finding còn lại của review PR #135 và #136
+## Mục 62: Task SCRUM-108 – mất đánh dấu dị ứng cá nhân sau khi tải lại trang (090, FR-018)
+
+**Task: SCRUM-108 (lỗi phát hiện khi chạy Bug Bash chéo, chưa có Jira Bug)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-16 |
+| Giờ truy cập | buổi chiều và tối, không ghi chính xác lúc bắt đầu |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `specs/090-nutrition-analysis` (FR-018, US4, `contracts/openapi.yaml`) và bản sao `src/specs/`; `docs/test/test-plan.md` §7.6 (`SMK-090-03`) |
+| Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `3c0c9485` |
+| Mục đích | Sửa lỗi: người có dị ứng tải lại trang công thức thì không còn được đánh dấu chất dị ứng của mình |
+| Nhánh Git | `fix/SCRUM-108-allergen-highlight-after-reload` (tạo từ `origin/main` @ `9153e21`); PR [#191](https://github.com/ThanhDu14/WikiCook/pull/191), chờ Dự duyệt |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code trong Antigravity IDE trên Windows 11*, truy cập ngày 16/12/2026, prompt: "sửa luôn BUG-A trên nhánh riêng", dùng để tìm nguyên nhân, viết test tái hiện, sửa frontend và backend, chạy test, kiểm trên trình duyệt và viết mục log này; Hiển cần đọc lại trước khi mở PR.
+
+### Prompt đã dùng
+
+1. "sửa luôn BUG-A trên nhánh riêng".
+2. "push nhánh đó và mở PR, gán Dự review": AI push nhánh và mở PR #191.
+
+### Tóm tắt phản hồi của AI
+
+- **Hai nguyên nhân:** `AllergenArea` chỉ tải lại khi đổi `recipeId`, nên request gửi trước khi phiên đăng nhập khôi phục không bao giờ được gửi lại. Ngoài ra câu trả lời cho khách là `public, max-age=60` mà không có `Vary: Authorization`, nên trình duyệt trả bản của khách cho request đã có token.
+- **Test trước:** hai test mới trong `AllergenArea.test.tsx` và một assertion trong `RecipeAllergensControllerIT` chạy đỏ trước khi sửa code.
+- **Code:** component tải lại khi đổi tài khoản và không hiện dấu của người đọc trước; endpoint allergens thêm `Vary: Authorization`; contract ghi thêm hai header.
+- **Lỗi AI tự phát hiện:** sau khi chỉ sửa frontend, unit test đã xanh nhưng trên trình duyệt thật lỗi vẫn còn. Kiểm tra header mới ra nguyên nhân thứ hai.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| `Vary: Authorization` ở backend | Dùng | Đúng cho mọi cache (trình duyệt, proxy, CDN), không phải tắt cache của khách |
+| `cache: 'no-store'` ở frontend | Bỏ | Chỉ che lỗi ở một client |
+| Đọc `AuthContext` thay vì `useAuth()` | Dùng | Component vẫn render được khi không có `AuthProvider` |
+
+### Cách kiểm chứng
+
+- `mvn clean verify`: BUILD SUCCESS, 1030 integration test không lỗi, JaCoCo đạt.
+- Frontend: 1330 test pass, lint 0 lỗi, `tsc -b` không lỗi.
+- Compose và Chromium: trước khi sửa, 8/8 lần tải lại không được đánh dấu; sau khi sửa, 11/11 lượt được đánh dấu.
+- **Chưa kiểm:** trình duyệt khác, CloudFront, chạy lại trên tag RC.
+
+---
+
+## Mục 63: SCRUM-100 – sửa finding còn lại của review PR #135 và #136
 
 **Task: SCRUM-100 (review PR)**
 
@@ -3598,7 +3647,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 
 ---
 
-## Mục 63: Task SCRUM-105 – chạy test Search UC-020-01 và soạn ca verify 090
+## Mục 64: Task SCRUM-105 – chạy test Search UC-020-01 và soạn ca verify 090
 
 **Task: SCRUM-105 (Hiển làm, Duy duyệt phần 020, Dự duyệt phần 090)**
 
@@ -3639,7 +3688,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 
 ---
 
-## Mục 64: Issue 8 của PR #151 – giữ Cooksnap và ẩn danh tác giả trong spec 011
+## Mục 65: Issue 8 của PR #151 – giữ Cooksnap và ẩn danh tác giả trong spec 011
 
 **Task: Tài liệu spec 011**
 
@@ -3679,7 +3728,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 
 ---
 
-## Mục 65: Giải quyết conflict PR #162 (SCRUM-110)
+## Mục 66: Giải quyết conflict PR #162 (SCRUM-110)
 
 **Task: SCRUM-110**
 
@@ -3716,7 +3765,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 
 ---
 
-## Mục 66: Giải conflict PR #182, bổ sung AI log và xác nhận SCRUM-125 trên PR #184
+## Mục 67: Giải conflict PR #182, bổ sung AI log và xác nhận SCRUM-125 trên PR #184
 
 **Task: SCRUM-112 và SCRUM-125 (Hiển là reviewer của SCRUM-125)**
 
@@ -3726,7 +3775,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | `docs/ai_log/ai_log_hien.md`, `reflective-report.md` §5.4, `sprint-05-report.md` §3.10 của PR #184, `specs/020`, `040`, `070` |
 | Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `2d8e488d` |
-| Mục đích | Gộp `main` vào nhánh PR #182, ghi các phiên còn thiếu (Mục 62 – 65), đối chiếu và phản hồi phần SCRUM-125 theo yêu cầu của Hưng |
+| Mục đích | Gộp `main` vào nhánh PR #182, ghi các phiên còn thiếu (Mục 63 – 66), đối chiếu và phản hồi phần SCRUM-125 theo yêu cầu của Hưng |
 | Nhánh Git | `docs/SCRUM-112-reflective-report`; PR [#182](https://github.com/ThanhDu14/WikiCook/pull/182) |
 
 ### Prompt đã dùng
@@ -3744,7 +3793,7 @@ có, thay §5.4 bằng đoạn của Chung rồi commit và push
 ### Tóm tắt phản hồi của AI
 
 - **Conflict:** chỉ ở file log này; giữ Mục 60, 61 của `main` và đặt Mục 59 trước Mục 60.
-- **AI log:** đọc transcript, thêm Mục 62 – 66 và các dòng 55 – 66 trong bảng đầu file. Bỏ các phiên chỉ review PR, hỏi đáp hoặc câu lệnh nhỏ.
+- **AI log:** đọc transcript, thêm Mục 63 – 67 và các dòng 55 – 67 trong bảng đầu file. Bỏ các phiên chỉ review PR, hỏi đáp hoặc câu lệnh nhỏ.
 - **SCRUM-125:** xác nhận §3.10 khớp code `main @ 1207a0d`, 306/306 test Vitest pass trong 37 file; đăng [comment trên PR #184](https://github.com/ThanhDu14/WikiCook/pull/184#issuecomment-7766690035) và nêu hai điểm nên bổ sung.
 - **Reflective Report:** thay §5.4 bằng nguyên văn đoạn Chung gửi trên PR #182, bỏ nhãn chưa xác nhận, cập nhật dòng ghi nhận và thêm dòng 0.2-draft. §5.5 của Dự vẫn chưa xác nhận.
 
@@ -3752,7 +3801,7 @@ có, thay §5.4 bằng đoạn của Chung rồi commit và push
 
 | Phần | Quyết định | Lý do |
 |---|---|---|
-| Mục 62 – 65 | Dùng; **Hiển cần đọc lại** | AI viết lại từ transcript |
+| Mục 63 – 66 | Dùng; **Hiển cần đọc lại** | AI viết lại từ transcript |
 | Comment xác nhận SCRUM-125 | Dùng | Đã đăng bằng tài khoản của Hiển |
 | Approve cả PR #184 | Bỏ | Hưng chỉ nhờ xác nhận phạm vi SCRUM-125 |
 
@@ -3760,3 +3809,41 @@ có, thay §5.4 bằng đoạn của Chung rồi commit và push
 
 - Đếm task tick/mở trên nhánh PR #184 và `main`, so tree `specs/` với `src/specs/`, tìm `package-info.java`, đọc `RecipeDetailPage.tsx`, chạy Vitest 4 thư mục feature.
 - **Chưa kiểm:** trạng thái Jira, nghiệm thu RC, CI của PR #182 sau khi push.
+
+---
+
+## Mục 68: Task SCRUM-112 – sửa Reflective Report theo review của Duy và giải conflict PR #182
+
+**Task: SCRUM-112**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-17 (khoảng 15:30, UTC+7) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/management/reflective-report.md`, `docs/ai_log/ai_log_hien.md` |
+| Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `752f3264` |
+| Mục đích | Đọc review của Duy trên PR #182, sửa báo cáo và gộp `main` |
+| Nhánh Git | `docs/SCRUM-112-reflective-report`; PR [#182](https://github.com/ThanhDu14/WikiCook/pull/182) |
+
+### Prompt đã dùng
+
+1. "vào PR182 đọc và sửa theo comment của Duy, sửa conflic cho tôi".
+
+### Tóm tắt phản hồi của AI
+
+- **Conflict:** chỉ ở file log này, do `main` và nhánh cùng thêm Mục 62. Giữ số của `main` (SCRUM-108) và đổi các mục của nhánh thành 63 – 67.
+- **§5.4:** ghi PR #170 là phần Hưng sửa sau review. **§4:** ghi rõ #139 là PR xếp chồng.
+- **Chưa làm:** §5.2 chờ Duy gửi bản rút gọn; §5.5 chờ Dự xác nhận và thêm câu bài học.
+- AI phát hiện thêm: §5.4 ghi #108 cho backend 070, nhưng PR này chỉ có `README.md` và test report SCRUM-79; chưa sửa, cần Chung xác nhận.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Sửa §4, §5.4 và kết quả gộp | Dùng; **Hiển cần đọc lại** | §5.4 là đoạn Chung đã xác nhận, cần báo Chung |
+| Viết thay đoạn của Duy và Dự | Bỏ | Đoạn phản tư cá nhân do từng người viết |
+
+### Cách kiểm chứng
+
+- `gh pr view 108`, `139`, `158`, `170`; `git diff --check origin/main`.
+- **Chưa kiểm:** không chạy test (chỉ sửa tài liệu), không đối chiếu Jira.

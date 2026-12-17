@@ -81,7 +81,7 @@ function makeNewestResponse(items: RecipeCardType[]) {
   return {
     items,
     page: 1,
-    pageSize: 20,
+    pageSize: 21,
     totalItems: items.length,
     totalPages: items.length > 0 ? 1 : 0,
     sort: 'NEWEST' as const,

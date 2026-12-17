@@ -11,7 +11,6 @@ export const strings = {
   },
   fields: {
     displayName: 'Tên hiển thị',
-    displayNameHelper: 'Hiển thị cạnh công thức của bạn',
     email: 'Email',
     password: 'Mật khẩu',
     confirmPassword: 'Nhập lại mật khẩu',

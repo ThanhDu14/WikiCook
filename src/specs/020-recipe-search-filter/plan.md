@@ -12,7 +12,7 @@ week 7 must-have set in `docs/management/w6-w10-weekly-plan.md`.
 Anyone can search `PUBLISHED` recipes by keyword, with or without Vietnamese diacritics, and narrow the
 results with combinable filters (total time, cuisine, category, difficulty, cooking method, diet).
 Signed-in users automatically have recipes with their allergens or excluded ingredients hidden, with
-a per-search override that shows them with warnings. Results are sorted, paged by 20 and fully
+a per-search override that shows them with warnings. Results are sorted, paged by 21 and fully
 described by the URL.
 
 Technically: a new migration `V204` fills `recipes.search_vector` through one SQL function; a new
@@ -61,7 +61,7 @@ Vitest + React Testing Library + MSW for the front end.
 | II. Test-first | ✅ | `tasks.md` puts each test before its code; every acceptance scenario maps to a test (matrix below); JaCoCo ≥ 70 % on `com.wikicook.search.service`; Testcontainers, no H2. |
 | III. Simple layers | ✅ | `SearchController → RecipeSearchService → RecipeSearchQueryRepository → PostgreSQL`; DTO records only. JDBC instead of JPA for this read-only query is justified in research R8 and below. |
 | IV. Security | ✅ | Keyword tokenized to letters/digits and bound as a parameter (R3); sort and filters map to fixed SQL fragments by enum; errors as `ProblemDetail`; keyword rendered as text in React (no `dangerouslySetInnerHTML`). |
-| V. Consistent UX | ✅ | 360 px up, bottom sheet < 768 px, strings in `features/search/strings.vi.ts`, shared `RecipeCard` in `shared/ui`, pages of 20. |
+| V. Consistent UX | ✅ | 360 px up, bottom sheet < 768 px, strings in `features/search/strings.vi.ts`, shared `RecipeCard` in `shared/ui`, pages of 21. |
 | Technical constraints | ✅ | Java 21, Spring Boot 3, Flyway (new file, merged files untouched), `/api/v1`, OpenAPI. |
 
 **Re-check after Phase 1**: ✅ PASS. Design adds no table, no library; the only shared-code changes are
@@ -146,7 +146,7 @@ src/frontend/src/
 | FR-012, AS 2.7 | `FilterSheet` (< 768 px) | `FilterSheet.test.tsx` |
 | FR-013 | `RecipeCard` | `RecipeCard.test.tsx` |
 | FR-014, FR-014a, FR-015, AS 4.1–4.2 | `SearchSort` → ORDER BY | `RecipeSearchQueryRepositoryIT.sortOrders`, `.topRatedNeedsThreeReviews` |
-| FR-016, FR-017, AS 4.3, 4.6 | page 20, clamp | `RecipeSearchServiceTest.clampsPageBeyondLast`; `searchState.test.ts` |
+| FR-016, FR-017, AS 4.3, 4.6 | page 21, clamp | `RecipeSearchServiceTest.clampsPageBeyondLast`; `searchState.test.ts` |
 | FR-018, FR-021, FR-022, AS 3.1–3.2, SC-004 | `DietRuleSql` with `DietType.NONE` | `RecipeSearchQueryRepositoryIT.hidesAllergenAndExcluded` |
 | FR-019, AS 3.6 | `hiddenCount` | `RecipeSearchServiceTest.reportsHiddenCount` |
 | FR-020, AS 3.3 | `showHidden` + `conflicts` | `RecipeSearchControllerIT.showHiddenReturnsConflicts`; `SearchResultsPage.test.tsx` |

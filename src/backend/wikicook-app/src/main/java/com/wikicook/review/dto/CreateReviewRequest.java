@@ -18,5 +18,13 @@ public record CreateReviewRequest(
 
     @Size(max = 500, message = "Mẹo thay thế nguyên liệu tối đa 500 ký tự")
     String substitutionTip
-) {}
+) {
+    public CreateReviewRequest {
+        comment = comment != null ? comment.trim() : null;
+        if (substitutionTip != null) {
+            String trimmedTip = substitutionTip.trim();
+            substitutionTip = trimmedTip.isEmpty() ? null : trimmedTip;
+        }
+    }
+}
 

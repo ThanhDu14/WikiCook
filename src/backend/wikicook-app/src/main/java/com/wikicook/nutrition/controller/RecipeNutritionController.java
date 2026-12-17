@@ -24,7 +24,9 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * Public reads of the recipe page (research R14): the stored estimate and the catalogue allergens, as two endpoints
  * so the allergens stay available when the AI part failed (FR-017). A guest may call both (PublicRoutes); a guest's
- * answer is cacheable for 60 s, a signed-in reader's is not stored ({@code no-store}), as it may be personal.
+ * answer is cacheable for 60 s, a signed-in reader's is not stored ({@code no-store}), as it may be personal. The
+ * allergens answer differs per reader at one URL, so it varies on {@code Authorization}: without that a browser would
+ * give a reader who has just signed in the guest's cached list, with no mark on their own allergens (FR-018).
  * Nothing here calls the AI (FR-003, FR-007).
  */
 @RestController
@@ -61,7 +63,10 @@ public class RecipeNutritionController {
             summary = "Cảnh báo dị ứng từ catalogue nguyên liệu (FR-017, FR-018, US4)")
     public ResponseEntity<RecipeAllergensDto> allergens(@PathVariable @Min(1) long recipeId) {
         Optional<Long> viewer = viewer();
-        return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, cacheFor(viewer)).body(allergens.getForRecipe(recipeId, viewer));
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CACHE_CONTROL, cacheFor(viewer))
+                .varyBy(HttpHeaders.AUTHORIZATION)
+                .body(allergens.getForRecipe(recipeId, viewer));
     }
 
     private static String cacheFor(Optional<Long> viewer) {

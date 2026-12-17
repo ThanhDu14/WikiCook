@@ -54,5 +54,24 @@ class RateLimitingServiceTest {
         assertThatCode(() -> rateLimitingService.checkRateLimit(userB, ipB))
                 .doesNotThrowAnyException();
     }
+
+    @Test
+    @DisplayName("G-070-01-03: Changing or spoofing client IP does not reset 5-per-10m limit for the same userId")
+    void testForgedOrChangedClientIpCannotBypassUserRateLimit() {
+        Long userId = 101L;
+
+        for (int i = 1; i <= 5; i++) {
+            assertThatCode(() -> rateLimitingService.checkRateLimit(userId, "192.168.1.10"))
+                    .doesNotThrowAnyException();
+        }
+
+        assertThatThrownBy(() -> rateLimitingService.checkRateLimit(userId, "203.0.113.7"))
+                .isInstanceOf(RateLimitExceededException.class)
+                .hasMessageContaining("Bạn gửi đánh giá quá nhanh. Vui lòng thử lại sau 10 phút.");
+
+        assertThatThrownBy(() -> rateLimitingService.checkRateLimit(userId, "203.0.113.8"))
+                .isInstanceOf(RateLimitExceededException.class)
+                .hasMessageContaining("Bạn gửi đánh giá quá nhanh. Vui lòng thử lại sau 10 phút.");
+    }
 }
 
