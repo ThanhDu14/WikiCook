@@ -27,3 +27,8 @@ output "execution_role_arn" {
   description = "ARN of the execution role (one-off tasks such as scripts/migrate-data.sh)"
   value       = aws_iam_role.execution.arn
 }
+
+output "task_definition_arn" {
+  description = "Exact revision registered for the application"
+  value       = aws_ecs_task_definition.app.arn
+}

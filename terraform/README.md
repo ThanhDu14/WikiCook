@@ -64,24 +64,42 @@ cd terraform/environments/demo
 cp terraform.tfvars.example terraform.tfvars   # điền state_bucket, alarm_emails
 terraform init -reconfigure -backend-config="bucket=${STATE_BUCKET}" -backend-config="region=${AWS_REGION}"
 cd -
-./scripts/deploy-backend.sh
-
-# 4. Frontend
-./scripts/deploy-frontend.sh
 ```
 
-### Đưa dữ liệu local lên (lần đầu)
+**Chọn cách khởi tạo database trước lần deploy backend đầu tiên.** Theo mặc định ECS chạy một task và Flyway tạo bảng ngay khi ứng dụng khởi động. Dừng task sau đó vẫn để lại các bảng này.
 
-DB phải còn trống khi restore (app chạy Flyway lúc khởi động), nên dựng demo với `app_desired_count = 0` trước:
+- **Cài mới** — Giữ số task mặc định và bỏ qua bước khôi phục dữ liệu.
+- **Khôi phục bản dump local** — Đặt `app_desired_count = 0` trong `terraform/environments/demo/terraform.tfvars` ngay bây giờ. Sau lệnh bên dưới, kiểm tra thông báo `staged with zero tasks` rồi nhập dữ liệu trước khi bật ứng dụng.
 
 ```bash
-# demo/terraform.tfvars: app_desired_count = 0  → terraform apply
-./scripts/set-secrets.sh                       # email hash key = key trong src/backend/.env
-./scripts/migrate-data.sh -b wikicook-media-679592457530
-# demo/terraform.tfvars: app_desired_count = 1  → terraform apply
+./scripts/deploy-backend.sh
 ```
 
-`migrate-data.sh` dump DB local, đẩy lên `s3://<media>/imports/` (xoá khi xong), chạy một task ECS trong lớp app để `pg_restore` vào RDS và giải nén ảnh bìa vào EFS, rồi sync `avatars/`, `cooksnaps/`, `hidden/` từ bucket cũ.
+Tag mặc định ghép Git SHA với mã riêng cho mỗi lần build để có thể deploy lại cùng commit. Nếu dùng `-t`, chọn tag chưa tồn tại trong ECR. Script kiểm tra revision, số task và image đang chạy trước khi báo thành công. Tài khoản triển khai cần các quyền `ecs:DescribeServices`, `ecs:ListTasks` và `ecs:DescribeTasks`.
+
+### Khôi phục dữ liệu local (tùy chọn, chỉ khi RDS trống)
+
+Dùng đúng email hash key đã ghi dữ liệu gốc. Nếu Flyway đã tạo bảng, dừng lại và kiểm tra database đích. Cờ `-f` chỉ bỏ qua kiểm tra bảng, không làm sạch schema. Tránh dùng cờ này khi nhập lần đầu.
+
+```bash
+./scripts/set-secrets.sh
+./scripts/migrate-data.sh
+```
+
+Script tải bản dump và ảnh bìa tạm lên S3, khôi phục vào RDS và EFS rồi dọn các tệp tạm. Để đồng bộ cả avatar và Cooksnap, thêm `-b <old-media-bucket>` vào lệnh migrate. Chỉ sau khi khôi phục thành công và kiểm tra số bản ghi, đổi `app_desired_count = 1` trong `terraform/environments/demo/terraform.tfvars` rồi chạy:
+
+```bash
+terraform -chdir=terraform/environments/demo apply
+aws ecs wait services-stable --cluster "$(terraform -chdir=terraform/environments/demo output -raw ecs_cluster_name)" --services "$(terraform -chdir=terraform/environments/demo output -raw ecs_service_name)"
+```
+
+Đối chiếu revision đang chạy với `terraform -chdir=terraform/environments/demo output -raw ecs_task_definition_arn` trước khi tiếp tục.
+
+### Triển khai frontend
+
+```bash
+./scripts/deploy-frontend.sh
+```
 
 Mở https://wikicook.thanhdu.click.
 

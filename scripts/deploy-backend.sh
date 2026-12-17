@@ -10,14 +10,13 @@ usage() {
     cat <<'USAGE'
 Usage: deploy-backend.sh [-t TAG] [-y] [-h]
 
-  -t TAG  image tag (default: short git SHA, plus a timestamp when the tree is dirty;
-          ECR tags are immutable, so every build gets a new tag)
+  -t TAG  unused immutable ECR tag (default: Git SHA, optional dirty marker and unique build ID)
   -y      terraform apply -auto-approve
   -h      show this help
 
 Steps: docker build src/backend → push to the ECR repo of the shared environment →
 write app_image_tag to terraform/environments/demo/image.auto.tfvars → terraform apply →
-wait until the ECS service is stable (circuit breaker rolls back a broken image).
+verify the ECS deployment and running images. Zero tasks means staged for migration.
 USAGE
 }
 
@@ -32,14 +31,16 @@ while getopts ":t:yh" opt; do
     esac
 done
 
-require aws docker terraform git
+require aws docker terraform git python3
 
 if [[ -z $TAG ]]; then
     TAG=$(git -C "$ROOT_DIR" rev-parse --short=12 HEAD)
     if [[ -n $(git -C "$ROOT_DIR" status --porcelain -- src/backend) ]]; then
-        TAG="$TAG-dirty-$(date +%Y%m%d%H%M%S)"
+        TAG="$TAG-dirty"
     fi
+    TAG="$TAG-$(python3 -I -c 'import uuid; print(uuid.uuid4().hex[:16])')"
 fi
+[[ $TAG =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$ ]] || die "invalid image tag"
 
 REPO_URL=$(tf_output "$SHARED_DIR" ecr_repository_url)
 REGISTRY=${REPO_URL%%/*}
@@ -65,4 +66,31 @@ CLUSTER=$(tf_output "$DEMO_DIR" ecs_cluster_name)
 SERVICE=$(tf_output "$DEMO_DIR" ecs_service_name)
 log "Waiting for $SERVICE to become stable (first start runs Flyway, a few minutes)"
 aws ecs wait services-stable --region "$REGION" --cluster "$CLUSTER" --services "$SERVICE"
-log "Backend $TAG is live: $(tf_output "$DEMO_DIR" site_url)"
+# The waiter also succeeds after a rollback and when both counts are zero.
+EXPECTED=$(tf_output "$DEMO_DIR" ecs_task_definition_arn)
+DESIRED=$(tf_output "$DEMO_DIR" ecs_desired_count)
+state=$(aws ecs describe-services --region "$REGION" --cluster "$CLUSTER" --services "$SERVICE" \
+    --query 'services[0].[taskDefinition,desiredCount,runningCount,pendingCount]' --output text)
+read -r revision desired running pending <<<"$state"
+[[ $revision == "$EXPECTED" ]] || die "Unexpected ECS revision $revision (expected $EXPECTED). Check rollback events."
+[[ $DESIRED =~ ^[0-9]+$ && $desired == "$DESIRED" && $running == "$DESIRED" && $pending == 0 ]] \
+    || die "Unexpected ECS counts: desired=$desired running=$running pending=$pending (expected $DESIRED)"
+if [[ $DESIRED == 0 ]]; then
+    log "Backend $TAG staged with zero tasks. Complete migration before starting the service."
+    exit 0
+fi
+
+# Inspect only the revision and app image, never task environment variables.
+tasks=$(aws ecs list-tasks --region "$REGION" --cluster "$CLUSTER" --service-name "$SERVICE" \
+    --desired-status RUNNING --query 'taskArns' --output text)
+mapfile -t arns < <(tr '\t' '\n' <<<"$tasks" | sed '/^$/d')
+[[ ${#arns[@]} == "$DESIRED" ]] || die "Expected $DESIRED running tasks, found ${#arns[@]}"
+for arn in "${arns[@]}"; do
+    actual=$(aws ecs describe-tasks --region "$REGION" --cluster "$CLUSTER" --tasks "$arn" \
+        --query "tasks[0].[taskDefinitionArn,lastStatus,containers[?name=='app'].image | [0]]" --output text)
+    read -r task_revision status image <<<"$actual"
+    [[ $task_revision == "$EXPECTED" && $status == RUNNING && $image == "$IMAGE" ]] \
+        || die "Task $arn does not match the requested deployment ($EXPECTED, $IMAGE)"
+done
+SITE=$(tf_output "$DEMO_DIR" site_url)
+log "Backend $TAG is live: $SITE"

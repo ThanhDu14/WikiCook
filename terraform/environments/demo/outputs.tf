@@ -91,3 +91,13 @@ output "db_name" {
   description = "Database name"
   value       = module.rds.db_name
 }
+
+output "ecs_task_definition_arn" {
+  description = "Expected ECS revision after deployment"
+  value       = module.ecs.task_definition_arn
+}
+
+output "ecs_desired_count" {
+  description = "Requested task count, including zero for migration"
+  value       = var.app_desired_count
+}

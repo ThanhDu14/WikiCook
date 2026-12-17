@@ -58,9 +58,11 @@ DB_NAME=$(tf_output "$DEMO_DIR" db_name)
 DB_SECRET=$(tf_output "$DEMO_DIR" db_master_secret_arn)
 REGION=$(cut -d: -f4 <<<"$DB_SECRET")
 
-running=$(aws ecs describe-services --region "$REGION" --cluster "$CLUSTER" --services "$SERVICE" \
-    --query 'services[0].runningCount' --output text)
-[[ $running == 0 ]] || die "$SERVICE has $running running task(s); set app_desired_count = 0 and apply first"
+counts=$(aws ecs describe-services --region "$REGION" --cluster "$CLUSTER" --services "$SERVICE" \
+    --query 'services[0].[desiredCount,runningCount,pendingCount]' --output text)
+read -r desired running pending <<<"$counts"
+[[ $desired == 0 && $running == 0 && $pending == 0 ]] \
+    || die "Stop $SERVICE before migration (desired=$desired running=$running pending=$pending). Set app_desired_count = 0 and apply first."
 
 TMP_DIR=$(mktemp -d)
 chmod 700 "$TMP_DIR"
