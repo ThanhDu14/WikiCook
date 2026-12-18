@@ -676,16 +676,29 @@ Chung merged [#184](https://github.com/ThanhDu14/WikiCook/pull/184) at 18:41 ICT
 | In Progress | 12 | 97, 101, 103, 104, 106, 107, 108, 109, 111, 113, 115, 117 |
 | To Do | 1 | 116 |
 
-**Changes since 16 December.** [#192](https://github.com/ThanhDu14/WikiCook/pull/192) updated the demo script, [#189](https://github.com/ThanhDu14/WikiCook/pull/189) updated search, [#190](https://github.com/ThanhDu14/WikiCook/pull/190) addressed review validation, [#191](https://github.com/ThanhDu14/WikiCook/pull/191) fixed allergen highlighting and [#195](https://github.com/ThanhDu14/WikiCook/pull/195) added deployment infrastructure. These merges preceded [#184](https://github.com/ThanhDu14/WikiCook/pull/184). Deployment and RC verification still need evidence from [SCRUM-101](https://wikicook.atlassian.net/browse/SCRUM-101).
+**Owner handoff.** The same 27 Jira issues are grouped by assignee below. Issue numbers describe assigned work, not individual effort or sign-off.
+
+| Owner | Done | In Review | In Progress | To Do |
+| --- | --- | --- | --- | --- |
+| Hưng | 91, 92, 114 | 94 | 103, 115 | — |
+| Duy | — | 93, 96 | 104, 109, 111, 113 | — |
+| Dự | — | 98 | 97, 101, 107, 117 | — |
+| Chung | — | 95, 102 | 106, 108 | 116 |
+| Hiển | 99, 100, 105, 110 | 112 | — | — |
+
+**Changes since 16 December.** [#192](https://github.com/ThanhDu14/WikiCook/pull/192) updated the demo script, [#189](https://github.com/ThanhDu14/WikiCook/pull/189) updated search, [#190](https://github.com/ThanhDu14/WikiCook/pull/190) addressed review validation, [#191](https://github.com/ThanhDu14/WikiCook/pull/191) fixed allergen highlighting and [#195](https://github.com/ThanhDu14/WikiCook/pull/195) added deployment infrastructure. These merges preceded [#184](https://github.com/ThanhDu14/WikiCook/pull/184). After that review, [#194](https://github.com/ThanhDu14/WikiCook/pull/194) merged the use-case updates into [main at 0211428](https://github.com/ThanhDu14/WikiCook/commit/021142876b5a60c560bfdd348a96f193257b9e25). Deployment and RC verification still need evidence from [SCRUM-101](https://wikicook.atlassian.net/browse/SCRUM-101).
 
 | Open work | Evidence at the snapshot | Next action |
 | --- | --- | --- |
 | [#196](https://github.com/ThanhDu14/WikiCook/pull/196) · [SCRUM-140](https://wikicook.atlassian.net/browse/SCRUM-140) and [SCRUM-141](https://wikicook.atlassian.net/browse/SCRUM-141) | Both CI workflows passed. The initial demo exposed unsuitable vegetarian suggestions and incorrect imported serving labels. Branch retests passed with mock AI. | Review the fixes and repeat on the chosen candidate. |
 | [#197](https://github.com/ThanhDu14/WikiCook/pull/197) · [SCRUM-94](https://wikicook.atlassian.net/browse/SCRUM-94) and [SCRUM-103](https://wikicook.atlassian.net/browse/SCRUM-103) | Frontend CI passed. The editor journey initially timed out. The corrected test waited for sync and the rerun passed 4/4. The planner run used mock mode. | Obtain review and run the [RC checklist](../../../test/scrum-94-103-rc-checklist.md). |
 | [#198](https://github.com/ThanhDu14/WikiCook/pull/198) · [SCRUM-108](https://wikicook.atlassian.net/browse/SCRUM-108) | Hưng’s 16 December contribution reports 9/9 smoke passes and separate [SCRUM-138](https://wikicook.atlassian.net/browse/SCRUM-138) and [SCRUM-139](https://wikicook.atlassian.net/browse/SCRUM-139) findings. | Chung reviews and consolidates the full test report. |
-| [#182](https://github.com/ThanhDu14/WikiCook/pull/182), [#193](https://github.com/ThanhDu14/WikiCook/pull/193) and [#194](https://github.com/ThanhDu14/WikiCook/pull/194) | Changes requested on the reflective and use-case reports. The AI usage report awaits review. | Track the revised documents before package export. |
+| [#182](https://github.com/ThanhDu14/WikiCook/pull/182) and [#193](https://github.com/ThanhDu14/WikiCook/pull/193) | Duy requested changes on the reflective report. Chung is the requested reviewer for AI usage. | Refresh the AI totals against the release revision. |
+| [#199](https://github.com/ThanhDu14/WikiCook/pull/199) | Management drafts and the RC checklist await review. The demo script overlaps with #196. | Reconcile §3.4 and both revision entries after #196 lands. |
+| [#200](https://github.com/ThanhDu14/WikiCook/pull/200) | [Backend CI](https://github.com/ThanhDu14/WikiCook/actions/runs/50317082139/job/155209856043) returned 200 instead of 410 for a replaced verification link. | Hiển investigates and reruns verification before integration. |
+| [#201](https://github.com/ThanhDu14/WikiCook/pull/201) | The PDF export change awaits Duy and Dự. | Rebuild the package from the accepted tag. |
 
-All four Bugs above were To Do in Jira at read-back. Keep the original observations and record retests separately. The [management audit](scrum-115-management-audit.md#management-review-on-18-december-2026) tracks the remaining work for [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115).
+At the later 18 December check, Jira showed 13 Bugs. SCRUM-129 through SCRUM-139 were To Do, including Chung’s SCRUM-138 and SCRUM-139. Hưng’s SCRUM-140 and SCRUM-141 were In Review. Keep the original observations and record retests separately. The [management audit](scrum-115-management-audit.md#management-review-on-18-december-2026) tracks the remaining work for [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115).
 
 ## 4. Contract Freeze Record (Gate 1) — `SCRUM-110`
 *Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Lê Quốc Hưng (LqHung06) owns this report; section added for `SCRUM-110`*
