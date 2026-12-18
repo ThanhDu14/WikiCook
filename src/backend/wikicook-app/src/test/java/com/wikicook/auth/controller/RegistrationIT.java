@@ -287,6 +287,18 @@ class RegistrationIT extends AbstractPostgresIT {
     }
 
     @Test
+    @DisplayName("FR-001 (SCRUM-134): the display name counts code points, so 26 emoji are accepted and 51 are refused")
+    void displayNameCountsCodePoints() throws Exception {
+        String ok = AuthTestSupport.uniqueEmail();
+        assertThat(register("😀".repeat(26), ok, "Banhmi2026", "Banhmi2026").getStatus()).isEqualTo(201);
+
+        MockHttpServletResponse refused = register("😀".repeat(51), AuthTestSupport.uniqueEmail(), "Banhmi2026",
+                "Banhmi2026");
+        assertThat(refused.getStatus()).isEqualTo(400);
+        assertThat(fieldCode(body(refused), "displayName")).isEqualTo("TOO_LONG");
+    }
+
+    @Test
     @DisplayName("FR-001: the display name is trimmed to 1-50 characters, a blank one is required")
     void displayNameIsTrimmed() throws Exception {
         String email = AuthTestSupport.uniqueEmail();

@@ -1,6 +1,7 @@
 package com.wikicook.auth.dto;
 
 import com.wikicook.auth.service.EmailNormalizer;
+import com.wikicook.auth.validation.MaxCodePoints;
 import com.wikicook.auth.validation.PasswordPair;
 import com.wikicook.auth.validation.ValidPassword;
 import jakarta.validation.constraints.Email;
@@ -15,7 +16,7 @@ import jakarta.validation.constraints.Size;
  */
 @ValidPassword
 public record RegisterRequest(
-        @NotBlank @Size(max = 50) String displayName,
+        @NotBlank @MaxCodePoints(50) String displayName,
         @NotBlank @Size(max = 254) @Email String email,
         @NotNull @ValidPassword String password,
         @NotNull String confirmPassword) implements PasswordPair {

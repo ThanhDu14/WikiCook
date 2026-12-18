@@ -115,6 +115,21 @@ public class OneTimeTokenService {
                 .orElse(new Inspection(Status.UNKNOWN, null, null));
     }
 
+    /**
+     * True when the token is the one used most recently by its user for this purpose. A token replaced by a newer one
+     * is marked used when the newer one is issued, so it always has an earlier {@code used_at} than the link that was
+     * finally consumed.
+     */
+    @Transactional(readOnly = true)
+    public boolean isLastUsed(String token, long userId, TokenPurpose purpose) {
+        Boolean last = jdbc.queryForObject("""
+                SELECT t.used_at IS NOT NULL AND t.used_at >= (
+                    SELECT MAX(o.used_at) FROM one_time_tokens o WHERE o.user_id = t.user_id AND o.purpose = t.purpose)
+                FROM one_time_tokens t WHERE t.token_hash = ? AND t.purpose = ? AND t.user_id = ?
+                """, Boolean.class, SessionService.hash(token), purpose.name(), userId);
+        return Boolean.TRUE.equals(last);
+    }
+
     /** The user a token was issued to, whatever its state (to resend an expired link). */
     @Transactional(readOnly = true)
     public Optional<Long> userOf(String token, TokenPurpose purpose) {

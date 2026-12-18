@@ -143,6 +143,7 @@ describe('RegisterPage (spec 010 T086)', () => {
     expect(screen.getByLabelText('Mật khẩu')).toHaveValue('');
     expect(screen.getByLabelText('Nhập lại mật khẩu')).toHaveValue('');
     expect(screen.getAllByRole('link', { name: 'Đăng nhập' }).length).toBeGreaterThan(0);
+    expect(screen.getByRole('link', { name: 'Đặt lại mật khẩu' })).toHaveAttribute('href', '/forgot-password');
   });
 
   it('shows the field errors the server found', async () => {
