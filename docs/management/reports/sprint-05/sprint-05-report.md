@@ -3,10 +3,10 @@
 
 - **Course** CS300 / CSC13002 — Introduction to Software Engineering
 - **Assignment** PA5-2026, Group 05
-- **Version** 0.21-draft — 18/12/2026. The preceding revision was approved in [#184](https://github.com/ThanhDu14/WikiCook/pull/184). Review of this update is pending.
+- **Version** 0.22-draft — 19/12/2026. The last approved version is in [#184](https://github.com/ThanhDu14/WikiCook/pull/184). Review of this update is pending.
 - **Reading guide** — §1 and §2.1 retain the planning baseline. §2.2 records Standup 01. §2.3 and §2.4 cover the shared session on 11 December. The original Standup 02 preparation follows §2.4 for historical reference.
 
-- **Current status** — [§3.11](#311-reconciliation-on-18-december-2026) supersedes the dated Jira and review statuses in §§3.1–3.10. The original meeting records and test failures are preserved.
+- **Current status** — [§1.4](#14-sprint-scope-on-19-december-2026) records the latest sprint membership and counts. [§3.11](#311-reconciliation-on-18-december-2026) supersedes the dated Jira and review statuses in §§3.1–3.10. The original meeting records and test failures are preserved.
 
 ## Document Responsibility and Revision History
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (SCRUM-114) and Trần Nguyễn Công Chung (SCRUM-115), pending for this revision | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -35,6 +35,7 @@
 | 15/12/2026 | 0.19-draft | Reconciled search packaging and Recipe Detail integration. Recorded the Jira closure of SCRUM-126 and the current child states. | [SCRUM-125](https://wikicook.atlassian.net/browse/SCRUM-125), [SCRUM-126](https://wikicook.atlassian.net/browse/SCRUM-126) |
 | 16/12/2026 | 0.20-draft | Recorded the reviewer’s decision on SCRUM-125 and the remaining dependency for SCRUM-92. | [SCRUM-125](https://wikicook.atlassian.net/browse/SCRUM-125), [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124) |
 | 18/12/2026 | 0.21-draft | Recorded the closure of [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92), approval of [#184](https://github.com/ThanhDu14/WikiCook/pull/184), current test evidence and remaining RC work. | [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) |
+| 19/12/2026 | 0.22-draft | Recorded the addition of 13 existing bugs to Sprint 38 in §1.4 and verified assignees and statuses. | [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) |
 
 ## 1. Sprint 05 Overview and Jira Backlog
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -116,6 +117,22 @@ The query `project = SCRUM AND sprint = 38` returned these 33 tasks. The five ch
 ![Board at 14:00:04 ICT, with the PA5 sprint filter and SCRUM-92 showing one of five subtasks done](../../../assets/jira/sprint-05/board.jpg)
 
 The three backlog views overlap so that rows can be followed across screenshots. Open the [sprint header and first rows at 14:00:43](../../../assets/jira/sprint-05/backlog.jpg), [middle rows at 14:01:02](../../../assets/jira/sprint-05/backlog-middle.jpg) and [last rows including SCRUM-115 at 14:00:52](../../../assets/jira/sprint-05/backlog-end.jpg).
+
+### 1.4. Sprint scope on 19 December 2026
+*Performed by: Codex at Lê Quốc Hưng’s request | Reviewed by: Trần Nguyễn Công Chung (pending) | Edited by: Codex*
+
+On 19 December, Codex moved [13 existing bugs](https://wikicook.atlassian.net/issues/?jql=project%20%3D%20SCRUM%20AND%20sprint%20%3D%2038%20AND%20issuetype%20%3D%20Bug%20ORDER%20BY%20key) from the backlog into the still-active WikiCook - PA5 sprint (38). The team logged these defects during testing after the 1 December planning meeting. The original commitment remains 27 tasks.
+
+| Work included in the sprint query | To Do | In Progress | In Review | Done | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Planned tasks (SCRUM-91–117) | 1 | 12 | 7 | 7 | 27 |
+| Retrospective records (SCRUM-118–123) | 0 | 0 | 0 | 6 | 6 |
+| Chung’s bugs (SCRUM-129–130 and SCRUM-135–139) | 7 | 0 | 0 | 0 | 7 |
+| Hiển’s bugs (SCRUM-131–134) | 4 | 0 | 0 | 0 | 4 |
+| Hưng’s bugs (SCRUM-140–141) | 0 | 0 | 2 | 0 | 2 |
+| **Sprint 38** | 12 | 12 | 9 | 13 | 46 |
+
+The [sprint query](https://wikicook.atlassian.net/issues/?jql=project%20%3D%20SCRUM%20AND%20sprint%20%3D%2038%20ORDER%20BY%20key) returned 33 tasks and 13 bugs. Counting the five completed [SCRUM-92 subtasks](https://wikicook.atlassian.net/issues/?jql=parent%20%3D%20SCRUM-92%20ORDER%20BY%20key) separately brings the reconciliation total to 51 records, including 18 Done. Codex compared the assignee account ID and status ID for each bug before and after the move. All 13 pairs matched.
 
 ## 2. Scrum Meetings
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (§2.3) and Trần Nguyễn Công Chung (§2.4), pending for this revision | Edited by: Lê Quốc Hưng (LqHung06)*
