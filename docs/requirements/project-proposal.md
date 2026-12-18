@@ -10,12 +10,15 @@
 | **Section 4** | AI Weekly Meal Planner & Data Flow | **Mai Văn Hiển (MaiHien3507)** | **Nguyễn Thành Dự (ThanhDu14)** | **Lê Quốc Hưng (LqHung06)** |
 | **Section 5** | End-to-End User Journey & Workflow Diagram | **Nguyễn Đức Duy (DucDuyNguyen15-IT), Lê Quốc Hưng (LqHung06)** | **Nguyễn Thành Dự (ThanhDu14)** | **Mai Văn Hiển (MaiHien3507)** |
 | **Final Edition** *(v3.0)* | Final-product status in Sections 2.2, 3 and 4.8 | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Trần Nguyễn Công Chung (itzchugnn)**, pending | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** |
+| **Final sync** *(v3.1)* | Final-product status re-checked in Section 3 | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Trần Nguyễn Công Chung (itzchugnn)** and **Mai Văn Hiển (MaiHien3507)**, pending | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** |
 
 ### Revision History
 
 | Date | Version | Description | Author |
 | :---: | :---: | :--- | :--- |
 | **08/12/2026** | `v3.0` | Final Edition (`SCRUM-109`): the PA1 proposal is kept as written; a *Final product status* line under each feature of Section 3, a note in Section 2.2 and in Section 4.8 state what the final product on `main` (`d580fbb`, 08/12/2026) delivers, and the duplicated "What it does" line of Section 3.1 is removed. Features 3.8 (collections, PR #134) and 3.9 (nutrition, PR #143) are recorded as in progress. Earlier versions are in the Git history of this file. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
+| **16/12/2026** | `v3.1` | Final sync (`SCRUM-109`) with `main` at `9153e21`: a *Final product status (v3.1)* line is added under the features whose delivery changed after PR #119 (Recipe Detail page, meal-plan import into the shopping list), #134 (collections), #143 (nutrition and allergens), #150 (Cooking Mode reads the recipe API), #187 (Cooksnaps kept on account deletion) and #188 (verified e-mail on reviews and reports). The `v3.0` lines are kept. The `v3.0` row was approved and merged on GitHub by Nguyễn Thành Dự on 09/12/2026 (PR #151); no review by Trần Nguyễn Công Chung is recorded there. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
+| **18/12/2026** | `v3.1.1` | Re-checked on `main` at `775b976` after Hiển's review of PR #194: 3.4 shopping list has two views since PR #189; 3.7 is *Delivered in part*, as Vision 5.7. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 
 ---
 
@@ -120,30 +123,35 @@ WikiCook provides a robust suite of **10 core feature modules**, engineered to d
 - **What it does:** Allows users to register, log in (via Email/Password or OAuth 2.0 with Google), manage their personal avatar, and define dietary profiles (e.g., vegetarian, halal, keto, specific allergies, household size).
 - **Why it is useful:** Personalizes all downstream recommendations according to the user's family size and dietary constraints, preventing accidental exposure to food allergens and saving preference setup time.
 - **Final product status *(v3.0)*:** Delivered. Registration with e-mail verification, sign-in with e-mail or Google, password reset and change, avatar and public profile, account deletion, and a dietary profile with allergens, excluded ingredients, preferred cuisines, household size and maximum cooking time. The diet types offered are None, Vegetarian, Vegan and Pescatarian; halal and keto are not offered.
+- **Final product status *(v3.1, 16/12/2026)*:** Delivered. When an account is deleted, its published recipes, reviews, ratings and Cooksnaps stay, shown as "Người dùng đã xóa"; its dietary profile, meal plans, shopping lists, collections and unpublished recipes are deleted. Roles are Member, Contributor (verified contributor), Moderator and Administrator; Moderators review content and may suspend accounts for up to 30 days, Administrators also change roles, ban and lift sanctions.
 
 ### 3.2. Smart Recipe Discovery & Multi-Criteria Filtering
 
 - **What it does:** Provides full-text keyword search alongside multi-dimensional filters based on preparation time, cuisine origin (Vietnamese, Italian, Japanese, etc.), difficulty level, cooking method (air fryer, boiling, baking), and calories.
 - **Why it is useful:** Enables users to find exactly what they desire within seconds rather than browsing through hundreds of irrelevant food posts.
 - **Final product status *(v3.0)*:** Delivered: keyword search ignoring diacritics, filters by time, cuisine, difficulty, method and category, hiding of recipes that conflict with the dietary profile, sorting and shareable URLs. The calories filter waits for the nutrition feature (3.9), and the full recipe detail page is in an open pull request (#119).
+- **Final product status *(v3.1, 16/12/2026)*:** Delivered, including the calories filter and the full recipe detail page (PR #119, PR #143). Pantry matching remains a later increment.
 
 ### 3.3. Weekly Meal Planner & Schedule
 
 - **What it does:** Provides an intuitive drag-and-drop calendar interface where users can assign breakfast, lunch, and dinner recipes for each day of the upcoming week. Includes an AI-powered auto-generation feature that suggests balanced daily menus.
 - **Why it is useful:** Eradicates daily decision fatigue, promotes balanced home nutrition, and facilitates planned, stress-free bulk cooking.
 - **Final product status *(v3.0)*:** Delivered, with a 7-day calendar of breakfast, lunch and dinner and the AI Weekly Meal Planner of Section 4. Dishes are moved with a "Move to" menu rather than drag-and-drop.
+- **Final product status *(v3.1, 16/12/2026)*:** Delivered; recipes can be added to the plan from the recipe detail page, a week is sent to the shopping list, and each day shows its calories.
 
 ### 3.4. Automated Smart Shopping List
 
 - **What it does:** Automatically compiles ingredients from selected recipes or weekly meal plans into a consolidated shopping checklist, merging duplicate items and grouping entries by supermarket aisle category (Produce, Meat & Seafood, Spices & Condiments, Dairy & Eggs).
 - **Why it is useful:** Eliminates duplicate purchases, speeds up supermarket grocery trips, and guarantees no crucial seasoning or herb is forgotten before cooking begins.
 - **Final product status *(v3.0)*:** Delivered in part: the active list with custom items, archive and history, and merging and scaling of a recipe's ingredients in the backend. Importing a whole meal plan and opening the recipe import from a page are in an open pull request (#119); grouping by supermarket aisle and offline use are not built.
+- **Final product status *(v3.1, 16/12/2026)*:** Delivered in part: importing one recipe from its detail page and a whole meal plan now works (PR #119); the list has two views since PR #189, by dish ("Theo món") and by aisle ("Đi chợ (gộp theo quầy)"), ticks are saved, and the list can be copied as text or printed. Offline use, clearing bought items with undo and moving items between aisles are not built.
 
 ### 3.5. Interactive Hands-Free Cooking Mode & Integrated Timers
 
 - **What it does:** Displays recipe execution in a clean, high-contrast, distraction-free fullscreen view with large text steps. Users can trigger concurrent countdown timers for distinct cooking stages (e.g., simmering broth for 15 mins while sautéing garlic for 2 mins) with audible alarms.
 - **Why it is useful:** Prevents messy kitchen accidents on device touchscreens, eliminates overcooking or burned meals, and keeps the cook fully focused on food preparation.
 - **Final product status *(v3.0)*:** Delivered in the browser: full-screen step cards, concurrent timers with alarms, optional voice commands and a screen kept awake. It reads recipes from a bundled copy of the catalogue and is opened from the meal planner until the recipe detail page is merged.
+- **Final product status *(v3.1, 16/12/2026)*:** Delivered: Cooking Mode reads the recipe from the server and is started with "Bắt đầu nấu" on the recipe detail page (PR #150).
 
 ### 3.6. Rich Recipe Creation & Multimedia Contribution Editor
 
@@ -156,18 +164,21 @@ WikiCook provides a robust suite of **10 core feature modules**, engineered to d
 - **What it does:** Allows cooks to rate recipes on a 5-star scale, post text comments, share helpful modifications (e.g., "substituted fish sauce with soy sauce for vegan version"), and upload photos of their own finished results (*Cooksnaps*).
 - **Why it is useful:** Fosters social trust and community engagement, providing real-world proof of whether a recipe turns out as promised before someone attempts it.
 - **Final product status *(v3.0)*:** Delivered: 1–5 star ratings, comments with substitution tips, up to three Cooksnap photos per review, "helpful" votes and reports. The prompt to review at the end of Cooking Mode is not built.
+- **Final product status *(v3.1, 16/12/2026)*:** Delivered in part (as Vision 5.7, PO decision on PR #194): the prompt to review at the end of Cooking Mode (`UC-070-06`) is deferred; posting, editing and reporting reviews and Cooksnaps needs a verified e-mail (PR #188).
 
 ### 3.8. Personal Recipe Bookmarks & Custom Collections
 
 - **What it does:** Enables users to save favorite recipes and organize them into personalized themed cookbooks (e.g., "Quick 15-Minute Dinners", "Tet Holiday Specials", "Healthy Lunchboxes").
 - **Why it is useful:** Empowers users to curate their own private culinary repertoire for quick recall without having to search the entire global catalog repeatedly.
 - **Final product status *(v3.0)*:** In progress — the feature is in an open pull request (#134) and is not part of the delivered product.
+- **Final product status *(v3.1, 16/12/2026)*:** Delivered (PR #134, merged 09/12/2026): one-tap save into "Đã lưu", named collections and their pages.
 
 ### 3.9. LLM-Powered Nutritional Analysis & Dietary Warning Badges
 
 - **What it does:** Leverages a Large Language Model (LLM) API (e.g., Gemini, GPT) to automatically analyze a recipe's ingredient list and estimate caloric values, macronutrient distributions (protein, carbohydrates, fats), and prominent allergen/dietary safety tags (Gluten-Free, Dairy-Free, Nut-Free, Low-Sodium) per serving. Results are displayed with a disclaimer: *"Nutritional estimates are AI-generated and intended for reference purposes only."*
 - **Why it is useful:** Eliminates the need for a complex nutritional database while still providing actionable dietary insights. Safeguards vulnerable family members with severe allergies and assists health-conscious users in meeting their fitness and wellness targets effortlessly.
 - **Final product status *(v3.0)*:** In progress — the estimates and badges are in an open pull request (#143) and are not part of the delivered product. As decided in the Vision Document §5.9, allergen badges come from moderator-curated ingredient–allergen links, not from the LLM.
+- **Final product status *(v3.1, 16/12/2026)*:** Delivered (PR #143, merged 13/12/2026): AI estimates of calories, protein, carbohydrates and fat per serving with a disclaimer, allergen warnings from moderator-curated ingredient–allergen links, AI diet labels, and an administrator page to review, recalculate and hide estimates.
 
 ### 3.10. Admin Dashboard & Content Moderation
 
@@ -178,6 +189,7 @@ WikiCook provides a robust suite of **10 core feature modules**, engineered to d
   - **Platform Analytics Overview:** Dashboard widgets displaying key metrics such as total recipes, new submissions pending review, active users, most popular recipes, and community engagement statistics.
 - **Why it is useful:** Ensures content quality, community safety, and platform integrity. Prevents spam, plagiarized, or inappropriate recipe submissions from reaching end users. Enables efficient platform governance at scale as the recipe catalog and user base grow.
 - **Final product status *(v3.0)*:** Delivered: moderation queue with bulk approve/reject and revision requests, a queue for ingredients proposed by authors, report handling, suspensions, bans and roles, taxonomies, featured recipes, a metrics dashboard and an audit log. Moderators do not create or edit recipes themselves (no recipe CRUD in the back office); recipes come from the contribution wizard (3.6) and the seeded catalogue.
+- **Final product status *(v3.1, 16/12/2026)*:** Delivered as in `v3.0`; the back office also has the nutrition page of 3.9 (Administrator only).
 
 ---
 

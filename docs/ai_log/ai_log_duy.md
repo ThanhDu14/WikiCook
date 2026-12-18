@@ -52,6 +52,7 @@ Mỗi thành viên ghi log vào một file riêng; file này là của **Nguyễ
 | 34 | 2026-12-08, 17:55 – 18:05 | Cooking Mode lấy công thức từ API 060 thay cho dữ liệu viết cứng (PR #150) | 050 frontend |
 | 35 | 2026-12-08, 18:20 – 18:30 | Đồng bộ Spec Kit 060 với code trên main (PR #154) và sửa đơn vị nguyên liệu trong Cooking Mode theo review PR #150 | 060 Spec Kit, 050 frontend |
 | 36 | 2026-12-13, 17:09 – 17:30 | Đối soát việc PA5 cuối kỳ: review PR #176 (§2.3) và hậu kiểm PR #179; cập nhật `scrum-111-demo-script.md` theo `main @ d5f3210`; soạn `duy-pa5-contribution.md` (`SCRUM-111`, `SCRUM-112`, `SCRUM-113`, `SCRUM-114`, `SCRUM-126`) | Demo script, Reflection PA5, AI log |
+| 37 | 2026-12-16, 23:10 – 23:50 | Điều phối 7 agent: review #182/#184, xác nhận SCRUM-124, smoke trước RC, đối chiếu API 060/100, PR #192/#193/#194 | Kiểm thử, tài liệu PA5, review |
 
 ---
 
@@ -2141,3 +2142,57 @@ Yêu cầu:
 - Kiểm tra `git diff --no-index specs/030-meal-planner src/specs/030-meal-planner` và `031` đều trả về mã thoát `0`.
 - Đối chiếu route demo với `src/frontend/src/app/routes.tsx` trên `main @ d5f3210`.
 - Kiểm tra toàn bộ đường dẫn tương đối và `git diff --check` sạch trước khi push nhánh và mở PR.
+
+## Mục 37: Điều phối việc PA5 tối 16/12 bằng 7 agent song song: review PR #182/#184, xác nhận SCRUM-124, smoke trước RC, đối chiếu 060/100, cập nhật tài liệu (`SCRUM-104`, `SCRUM-108`, `SCRUM-109`, `SCRUM-111`, `SCRUM-113`, `SCRUM-124`)
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-12-16, 23:10 – 23:50 (giờ Việt Nam, UTC+7) |
+| Người thực hiện | Nguyễn Đức Duy |
+| Tài liệu liên quan | `D:/HK1-26-27/SE/plan.md` (kế hoạch nội bộ, không nộp); PR #192 (`SCRUM-111`), #193 (`SCRUM-113`), #194 (`SCRUM-109`); review trên PR #182, #184; comment Jira `SCRUM-124`; kết quả smoke trước RC lưu ngoài repo (`smoke-pre-rc-2026-12-16/`) |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.341 (Claude Opus 5.5) trong Antigravity IDE trên Windows 11; 7 agent con chạy nền cùng phiên |
+| Mục đích | Đọc kế hoạch PA5 và tin nhắn phân công của Chung (`SCRUM-108`), xác định việc của Duy trong tuần, rồi làm hết các việc làm được trong tối 16/12 bằng nhiều agent song song |
+| Nhánh Git | `docs/SCRUM-111-demo-final`, `docs/SCRUM-113-final-refresh`, `docs/SCRUM-109-final-sync` (đều từ `main @ 9153e21`) |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `d7a3fa73-153d-477a-9837-8c672faea397` (cung cấp khi được yêu cầu) |
+
+### Prompt đã dùng
+
+```text
+1. Bối cảnh: mình là Duy (PO, WikiCook). Nhóm đã gửi hướng dẫn nạp dữ liệu (recipes.jsonl.gz, embeddings.csv.gz) và Chung (người tổng hợp SCRUM-108) giao cho mình 5 ca Bug Bash chéo (SMK-011-01..04, SMK-INT-03), hỏi trạng thái 4 Bug Auth SCRUM-131..134, báo tình hình SCRUM-130 và hẹn review SCRUM-113/SCRUM-108.
+   Yêu cầu: đọc plan.md của nhóm và tin nhắn của Chung, kiểm tra trạng thái thật trên GitHub và Jira, rồi cho mình biết tuần này mình phải làm gì, chỗ nào trong tin nhắn của Chung không còn đúng, và soạn sẵn câu trả lời gửi Chung.
+
+2. Mục tiêu: làm hết các việc của Duy làm được ngay trong tối nay, chia cho nhiều agent chạy song song.
+   Ràng buộc: mỗi agent dùng worktree riêng, không đổi nhánh của repo chính; không sửa AI log; commit và PR không ghi tên AI; kết quả smoke chạy trước khi có tag RC phải ghi rõ SHA và "pre-RC", không tạo Jira Bug khi chưa xem lại; việc cần người thật (nhắn TA, tập demo, thiết bị thật) thì để lại.
+   Kết quả mong muốn: review #182/#184, xác nhận SCRUM-124, smoke + retest 010, đối chiếu API 060/100 với frontend, PR cho SCRUM-109/111/113 và bảng tổng kết.
+
+3. Đồng ý với 7 câu trả lời PO gợi ý cho PR #194: đăng thành comment PO trên PR và soạn AI log cho phiên này để mình duyệt trước khi ghi.
+```
+
+### Nội dung do AI tạo
+
+- Đối chiếu `plan.md` với Jira và GitHub: chưa có tag `v1.0.0-rc.1` (main `9153e21`); SCRUM-131..134 vẫn To Do (131/133/134 Low, 132 Medium), chưa có commit sửa; SCRUM-130 đã sửa qua PR #188. Soạn câu trả lời gửi Chung.
+- Agent 1: review PR #182 (Reflective Report) và PR #184 (closeout, commit `64244d2`), cả hai **request changes**: #182 có đoạn Dự chưa xác nhận, #170 ghi nhầm cho Chung, đoạn §5.2 của Duy quá dài và thiếu bài học; #184 chỉ lệch phiên bản trong tiêu đề và mô tả (v2.4-draft, 0.20-draft).
+- Agent 2: kiểm SCRUM-124, đếm lại 010 = 172/213 và 011 = 133/157, hai bản `specs/` và `src/specs/` giống nhau; xác nhận lỗi mất ảnh Cooksnap khi xóa tài khoản đã sửa qua #187; đăng comment xác nhận đủ DoD (còn T116 thiếu ghi chú).
+- Agent 3: chạy smoke trước RC trên `9153e21` (Compose riêng `wikicook-smoke`, Playwright + Edge): SMK-011-01..04 và SMK-INT-03 **Pass**; TC-UC-010-01 ca 04/09/13/18 **Fail** (trùng SCRUM-131..134), ca 19 **Pass**, ca 22 **Blocked** (chưa có job dọn tài khoản chưa xác minh).
+- Agent 4: đối chiếu API 060 và 100 với frontend: không lệch, không cần PR; `mvn verify` và lint/Vitest/build đều xanh; phát hiện 3 lỗ hổng ngoài phạm vi (ảnh Cooksnap bị cách ly không xem được ở trang báo cáo, bộ lọc audit thiếu 3 hành động 090, chưa có UI báo cáo công thức/người dùng).
+- Agent 5: PR #194 cập nhật Vision, Proposal, Use-Case Model/Specification và Changes lên v3.1 (59 Implemented, 4 Partial, 5 Deferred), kèm 7 câu hỏi PO.
+- Agent 6: PR #193 làm mới AI Usage Report v0.2 (264 mục trên main) và mục kiểm 5 AI log.
+- Agent 7: PR #192 viết lại kịch bản demo theo khung 15 phút, cột người trình bày để TBD.
+- Đăng comment PO trả lời 7 câu hỏi trên PR #194 và commit `436e8d7` áp dụng quyết định 2 và 3.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Phạm vi giao cho agent | Không giao nhắn TA, tập demo, kiểm thiết bị thật | Những việc này cần người thật, AI không làm thay được |
+| Smoke trước RC | Chỉ ghi là "pre-RC" trên `9153e21`, chạy lại khi có tag RC; không tạo Jira Bug | Test Plan không cho cộng kết quả nhiều build; 4 Fail đã có Bug SCRUM-131..134 |
+| 7 câu hỏi PO trên PR #194 | Đồng ý: đổi "Not built" thành "Deferred"; 5.7 thành "Delivered in part"; UC-040-03 giữ Partial, AS5/AS6 Deferred; `architecture.md` để Hiển mở PR riêng; chạy lại test trên RC; ghi nhận thiếu ma trận FR-test; chủ từng module xác nhận OQ-011-07 | Ưu tiên ghi đúng tình trạng sản phẩm thay vì ghi đã xong |
+| Chủ module trong câu 7 | Sửa lại người được gắn tên (030 Dự, 040 Hưng, 080 Hiển) trước khi đăng | Bản nháp AI gắn sai, đã đối chiếu `w6-w10-weekly-plan.md` |
+| Đoạn phản tư §5.2 (#182) | Duy tự viết, không để AI viết thay | Đây là phản tư cá nhân |
+
+### Cách sinh viên kiểm chứng
+
+- Mở từng PR (#192, #193, #194) và hai review (#182, #184) trên GitHub, kiểm tra không có dòng ghi tên AI trong commit và mô tả.
+- Đọc comment SCRUM-124 trên Jira, đối chiếu con số 172/213 và 133/157 với báo cáo của Hưng.
+- Xem `smoke-pre-rc-2026-12-16/results.md` và ảnh bằng chứng của từng ca; kiểm tra ca Fail trùng mô tả của SCRUM-131..134.
+- Đối chiếu bảng phân công module trong `docs/management/w6-w10-weekly-plan.md` trước khi đăng comment PO.
