@@ -136,3 +136,20 @@ test('real API wizard and My Recipes fit 360 px @phone', async ({ page }, testIn
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('real-my-recipes-360.png'), fullPage: true });
 });
+
+test('private draft is readable only by its author', async ({ playwright }) => {
+  const owner = await playwright.request.newContext();
+  const other = await playwright.request.newContext();
+  const guest = await playwright.request.newContext();
+  try {
+    const author = await verifiedAccount(owner, 's94-owner');
+    const member = await verifiedAccount(other, 's94-reader');
+    const draft = await call(owner, '/recipes', 'POST', author.token, { clientDraftId: crypto.randomUUID() });
+    const url = base + `/api/v1/recipes/${draft.id}/draft`;
+    expect((await guest.get(url)).status()).toBe(401);
+    expect((await owner.get(url, { headers: { Authorization: `Bearer ${author.token}` } })).status()).toBe(200);
+    expect((await other.get(url, { headers: { Authorization: `Bearer ${member.token}` } })).status()).toBe(404);
+  } finally {
+    await Promise.all([owner.dispose(), other.dispose(), guest.dispose()]);
+  }
+});
