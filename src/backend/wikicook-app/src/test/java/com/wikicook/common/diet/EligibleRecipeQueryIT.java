@@ -72,6 +72,19 @@ class EligibleRecipeQueryIT extends AbstractPostgresIT {
     }
 
     @Test
+    void restrictedDraftsRequireKnownKindsBeforeAndAfterGeneration() {
+        long unknown = f.newRecipe("Cháo hàu").ingredients(rice, f.ingredient("Hàu sữa", "OTHER")).create();
+        long egg = f.newRecipe("Yến mạch trứng").ingredients(f.ingredient("Yến mạch", "OTHER"),
+                f.ingredient("Trứng gà", "OTHER")).create();
+        long mixed = f.newRecipe("Xốt cà rốt").ingredients(f.ingredient("Cà rốt sốt thịt", "OTHER")).create();
+        var vegetarian = new DietRestrictions(Set.of(), Set.of(), DietType.VEGETARIAN);
+        assertThat(lunch(vegetarian)).containsExactly(egg);
+        assertThat(query.stillEligible(List.of(unknown, egg, mixed), vegetarian)).containsExactly(egg);
+        assertThat(lunch(new DietRestrictions(Set.of(), Set.of(), DietType.VEGAN))).isEmpty();
+        assertThat(lunch(DietRestrictions.none())).containsExactlyInAnyOrder(unknown, egg, mixed);
+    }
+
+    @Test
     void dietTypesFollowIngredientKind() { // FR-009a
         long pork = f.newRecipe("Thịt kho").ingredients(f.ingredient("Thịt heo", "MEAT")).create();
         long fishSauce = f.newRecipe("Rau muống luộc chấm nước mắm")
