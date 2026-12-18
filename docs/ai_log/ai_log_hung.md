@@ -141,6 +141,7 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-122](#ai-122) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-122, không kèm lịch sử chat | Hưng chỉ định phạm vi, Docker cô lập, giữ dữ liệu và AI mock. Chưa xác nhận Hưng tự chạy hoặc duyệt bản phản tư. | SCRUM-94/103/112/115/117 — Tổng duyệt sáu PR, kiểm thử mock và kiểm tra gói PA5 |
 | [AI-123](#ai-123) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-123, không kèm lịch sử chat | Hưng giới hạn phạm vi ở timeout, yêu cầu mock, chỉ định người nhận và mục tiêu đóng task. Chưa xác nhận Hưng tự chạy lại. | SCRUM-103/115 — Sửa timeout tạo thực đơn và điều phối chốt RC |
 | [AI-124](#ai-124) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-124, không kèm lịch sử chat | Hưng yêu cầu mở PR, push hai bản ghi và giải thích số issue. Chưa xác nhận Hưng tự đối chiếu Jira. | SCRUM-103/113 — Mở PR timeout, cập nhật Bug Bash và đối chiếu phạm vi sprint |
+| [AI-125](#ai-125) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-125, không kèm lịch sử chat | Hưng xác định 13 bug và yêu cầu giữ nguyên người phụ trách, trạng thái. Chưa xác nhận Hưng tự kiểm tra lại. | SCRUM-115/113 — Gán 13 bug vào sprint PA5 và cập nhật Sprint Report |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -274,6 +275,7 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-122](#ai-122) | SCRUM-94/103/112/115/117 — Tổng duyệt sáu PR, kiểm thử mock và kiểm tra gói PA5 | 19/12/2026, giờ truy cập AI chưa xác nhận | [AI-121](https://github.com/ThanhDu14/WikiCook/commit/cdf97a5), [#202](https://github.com/ThanhDu14/WikiCook/pull/202), bản ghép cục bộ 415eb44, bản nháp badfcac và output/pdf/AUDIT-19.md cục bộ |
 | [AI-123](#ai-123) | SCRUM-103/115 — Sửa timeout tạo thực đơn và điều phối chốt RC | 19/12/2026, giờ truy cập AI chưa xác nhận | [Bình luận #196](https://github.com/ThanhDu14/WikiCook/pull/196#issuecomment-7848125411), commit cục bộ cfcc341, wc-timeout19/shots/browser-results.json và PA5-ke-hoach-chot-RC.md |
 | [AI-124](#ai-124) | SCRUM-103/113 — Mở PR timeout, cập nhật Bug Bash và đối chiếu phạm vi sprint | 19/12/2026, giờ truy cập AI chưa xác nhận | [#203](https://github.com/ThanhDu14/WikiCook/pull/203), [#198](https://github.com/ThanhDu14/WikiCook/pull/198), [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92) |
+| [AI-125](#ai-125) | SCRUM-115/113 — Gán 13 bug vào sprint PA5 và cập nhật Sprint Report | 19/12/2026, giờ truy cập AI chưa xác nhận | [Sprint Report](https://github.com/ThanhDu14/WikiCook/commit/a06f453), [AI-124](https://github.com/ThanhDu14/WikiCook/commit/4f4b31a) |
 
 ---
 
@@ -4781,6 +4783,20 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 | 5. Nội dung do AI tạo/sửa | Codex push cfcc341, mở #203 vào main, push d6e19bc và ddddd07 lên #198. Kiểm tra Jira thấy 6 task bổ sung, 5 subtask của SCRUM-92 và 13 bug chưa gán sprint sau SCRUM-117. Không sửa Jira. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu mở PR, push hai bản ghi và giải thích số issue. Chưa xác nhận Hưng tự đối chiếu Jira. |
 | 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [#203](https://github.com/ThanhDu14/WikiCook/pull/203), [#198](https://github.com/ThanhDu14/WikiCook/pull/198), [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92). |
+
+<a id="ai-125"></a>
+
+## Mục 125 — SCRUM-115/113 — Gán 13 bug vào sprint PA5 và cập nhật Sprint Report (19/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, giờ truy cập AI chưa xác nhận. |
+| 3. Prompt / yêu cầu đầu vào | “Tiến hành theo đề xuất nhé, gán 13 bug từ SCRUM-129 đến SCRUM-141 vào sprint PA5, giữ nguyên người phụ trách và trạng thái, cập nhật Sprint Report và push AI-124 lên nhánh Bug Bash luôn nhé” |
+| 4. Mục đích sử dụng AI | Đồng bộ phạm vi thực tế trên Jira và báo cáo sprint. |
+| 5. Nội dung do AI tạo/sửa | Codex gán 13 bug vào sprint 38, đối chiếu ID người phụ trách và trạng thái trước sau, xác nhận 13/13 giữ nguyên. Cập nhật mục 1.4 trên #199 và push AI-124 lên #198. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng xác định 13 bug và yêu cầu giữ nguyên người phụ trách, trạng thái. Chưa xác nhận Hưng tự kiểm tra lại. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Sprint Report](https://github.com/ThanhDu14/WikiCook/commit/a06f453), [AI-124](https://github.com/ThanhDu14/WikiCook/commit/4f4b31a). |
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 
