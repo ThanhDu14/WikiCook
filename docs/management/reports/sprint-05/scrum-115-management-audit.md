@@ -3,7 +3,7 @@
 
 Initial audit: 05/12/2026 (ICT), main bfd930f. Rechecked: 07/12/2026, main 209e376. This is a source review and closeout checklist; it does not certify final-product consistency or a meeting that has not happened. Reviewer: Chung.
 
-> **Current disposition:** see [Current-State Follow-up — 09/12/2026](#current-state-follow-up--09122026). Earlier findings, statuses and unchecked actions below retain their original dates; this note does not rewrite or retroactively approve them.
+> **Current disposition:** see the 16/12 update in [Current-State Follow-up — 14/12/2026](#current-state-follow-up--14122026). Earlier findings, statuses and unchecked actions (05/12, 07/12 and 09/12) retain their original dates; this note does not rewrite or retroactively approve them.
 
 ## Findings and Changes
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -126,3 +126,33 @@ The earlier merge-only actions for #135/#136 and initial draft #140 are supersed
 - [ ] Dự identifies the accepted RC/source/images/migrations/seed/AI mode and exact ZIP; Chung audits the complete intended package and PDF output. No final tag, ZIP or final PDF was produced here.
 - [ ] Confirm official TA/Moodle/demo dates and any team-approved schedule/sprint changes using their real confirmation dates; no new answer is supplied here.
 - [ ] Obtain Chung's review of this 09/12 update and remaining actual closeout evidence before marking SCRUM-115 Done.
+
+---
+
+## Current-State Follow-up — 14/12/2026
+*Performed by: Lê Quốc Hưng (LqHung06), with Antigravity assistance | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06), with Antigravity assistance*
+
+> **16/12/2026 follow-up by Lê Quốc Hưng with Codex, main `9153e21`.** [Sprint 05 Report §3.10](sprint-05-report.md#310-search-shopping-and-reviews-reconciliation) records Hiển’s confirmation of SCRUM-125. Four of five SCRUM-92 subtasks are Done. Duy’s review of SCRUM-124 remains open. [#183](https://github.com/ThanhDu14/WikiCook/pull/183) merged the T030 decision. [#185](https://github.com/ThanhDu14/WikiCook/pull/185) addressed the countdown failure and [passed CI](https://github.com/ThanhDu14/WikiCook/actions/runs/49230137033). The earlier PR and CI snapshots below retain their original dates.
+>
+> **Outstanding work.** Chung’s review of §2.4, the plan and this audit remains pending. The test plan is now v2.1. The remote still has no `v1.0.0-rc.N` tag and `docs/test/test-report.md` is absent from this main revision. Keep live 031 cases 02 and 14, RC checks, rehearsals, packaging and final QA open until evidence is available.
+
+> **15/12 reconciliation update.** [SCRUM-126](https://wikicook.atlassian.net/browse/SCRUM-126) is Done. Three of the five SCRUM-92 subtasks are now Done. [Sprint 05 Report §3.10](sprint-05-report.md#310-search-shopping-and-reviews-reconciliation) records the current SCRUM-125 corrections in PR #184 and separates them from the earlier counts on main.
+
+> **15/12 update, main `1207a0d`.** [#186](https://github.com/ThanhDu14/WikiCook/pull/186) and [#187](https://github.com/ThanhDu14/WikiCook/pull/187) merged. The local retest confirms anonymous Cooksnap retention. [Sprint 05 Report v0.18-draft, §3.9](sprint-05-report.md#39-reconciliation-after-the-cooksnap-fix) supersedes the retention gap and 010/011 counts below. Duy’s SCRUM-124 confirmation remains pending. The 14/12 snapshot is preserved for comparison.
+
+> **14/12 follow-up.** [#160](https://github.com/ThanhDu14/WikiCook/pull/160) merged at `4d97787`. This supersedes the #160 conflict and merge actions in the `4ff7481` snapshot below. The 070 count is now 76/80. See [Sprint 05 Report v0.17-draft, §3.8](sprint-05-report.md#38-dated-reconciliation-follow-up--14122026-scrum-92) for the remaining Cooksnap discrepancy under [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124?focusedCommentId=10080).
+
+- **Baseline:** `main @ 4ff7481` (Merge PR #181). Historical sections above (05/12, 07/12, 09/12) remain intact. PR #165 (`fd05e02`) was approved by Dự and Chung and merged on 13/12/2026.
+- **PA1–PA4 historical management audit re-check:** Re-verified `team-contract.md`, `group-registration.md`, `w1-spec-design-assignment.md`, `w5-sprint03-assignment.md`, `w6-w10-weekly-plan.md`, `spec-kit-training-log.md`, and `sprint-01-report.md` through `sprint-04-report.md` on `main @ 4ff7481`. All remain properly dated historical records; `w6-w10-weekly-plan.md` already carries the PA5 superseding note pointing to `project-plan.md` and `sprint-05-report.md`. No historical facts or dates were rewritten.
+- **Completed evidence now on `main @ 4ff7481`:**
+  - All 10 functional groups (`010`–`100`) merged (#119, #134, #143, #150, #175, #177, #181).
+  - All 12 `specs/` ↔ `src/specs/` feature trees synchronized with 0 diff (including #179 for `030`/`031`).
+  - Standup 02 + Sprint 5 Review & Retrospective (11/12/2026, 19:15–21:30 ICT, 5/5 present) recorded in `sprint-05-report.md` §§2.3–2.4 (PR #176 merged `2249b29`; Chung review for §2.4 pending).
+  - Requirements (#151), Architecture/C4/Schema (#162), AI Usage Report (#149), Test Plan v2.0 (#158/#170), Demo Script refresh (#180), Hưng & Duy contributions (#167/#180), Clean-DB Compose smoke (`2249b29`, 42/42 fresh / 39/39 reset) and PA5 package rehearsal (`d23df10`, 64/64 PDFs, 33 MB zip) (#178).
+  - Project Plan updated to `v2.3-draft` (Section 8) and Sprint 05 Report updated to `0.16-draft` (§1.3, §3.8 and §4.7).
+- [x] **14/12 follow-up.** [Sprint report §1.3](sprint-05-report.md#13-jira-snapshot-on-14-december-2026) records the Jira board and three backlog views captured at 14:00–14:01 ICT. The board totals agree with the 33 tasks returned for sprint 38.
+- **Still open / waiting on RC, QA or owners (do NOT close `SCRUM-115` until resolved):**
+  - [ ] **Open PRs:** #160 (Chung `SCRUM-128`, approved, 1-file conflict in `ai_log_chung.md`), #182 (Hiển `SCRUM-112` Reflective Report, reviewer Duy), #183 (Hưng `SCRUM-94/T030`, reviewer Duy), and this `SCRUM-115`/`SCRUM-92` PR (reviewer Chung).
+  - [ ] **Testing & CI gates:** `SCRUM-103` live cases `TC-UC-031-01-02` & `14` await authorized local `WIKICOOK_AI_API_KEY`; `docs/test/test-report.md` (`SCRUM-108`) is not yet on `main`; frontend CI run `49097496010` on `ae989e48` failed 1 timer test (`CheckEmailPage.test.tsx`, 1325/1326) and must be confirmed green on the RC.
+  - [ ] **RC tag, rehearsals & final QA:** remote still has only `v0.8.0-beta.1`; Rehearsals 1–3 (`SCRUM-111`) are not run; `T042` (060 BE clean-DB RC quickstart) remains open; `architecture.md` lines 204 & 927 still name `gemini-3.5-flash`; final `PA5-Group05.zip` (33 MB vs potential 20 MB upload cap) awaits RC rebuild (`SCRUM-117`) and Chung's QA Audit (`SCRUM-116`).
+  - [ ] **Reviewer sign-off:** Trần Nguyễn Công Chung (`itzchugnn`) explicitly reviews and approves `SCRUM-115` (including `sprint-05-report.md` §2.4, `project-plan.md` v2.3-draft and this audit).

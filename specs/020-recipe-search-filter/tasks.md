@@ -37,6 +37,8 @@ Source baseline is `main @ da8ed04`. Spec 020 was delivered but this list was ne
 
 Final count: 39 of 44 checked, 5 open (T002, T040, T041, T043, T044). Remaining work: close T002 as won't-do, add the importer line in its own PR, run quickstart §2–§5 and the accessibility pass on an integrated build for the RC record (SCRUM-105). Checked items keep their historical implementation meaning; RC acceptance must be recorded separately.
 
+**15 December 2026 follow-up (SCRUM-125, Hưng with Codex, `main @ 1207a0d`).** T001 is partial. All seven Java packages exist, but each still lacks the required `package-info.java`. Following [Hiển’s review](https://github.com/ThanhDu14/WikiCook/pull/131#pullrequestreview-6202018628), Duy should add the files or document an agreed scope change before checking T001. The 04 December snapshot above remains historical. Current count: **38 checked / 6 open** (T001, T002, T040, T041, T043, T044). The targeted search suite passed 83 tests. RC checks remain open.
+
 ## Format: `[ID] [P?] [Story] [Owner] Description`
 
 ## Path Conventions
@@ -49,7 +51,7 @@ Final count: 39 of 44 checked, 5 open (T002, T040, T041, T043, T044). Remaining 
 
 ## Phase 1: Setup
 
-- [x] T001 [BE] Create package skeleton `com.wikicook.search` with sub-packages `api`, `controller`, `domain`, `dto`, `port`, `repository`, `service` (one `package-info.java` each) in `src/backend/wikicook-app/src/main/java/com/wikicook/search/` — actual: the seven sub-packages exist under `com.wikicook.search` (`api`, `controller`, `domain`, `dto`, `port`, `repository`, `service`) but no `package-info.java` files were added
+- [ ] T001 [BE] Create package skeleton `com.wikicook.search` with sub-packages `api`, `controller`, `domain`, `dto`, `port`, `repository`, `service` (one `package-info.java` each) in `src/backend/wikicook-app/src/main/java/com/wikicook/search/` — actual: the seven sub-packages exist under `com.wikicook.search` (`api`, `controller`, `domain`, `dto`, `port`, `repository`, `service`) but no `package-info.java` files were added
 - [ ] T002 [P] [FE] Add a browser mock mode: run `npx msw init public --save` in `src/frontend`, create `src/frontend/src/mocks/browser.ts` (`setupWorker(...handlers)`) and `src/frontend/src/mocks/handlers/index.ts`; in `src/frontend/src/main.tsx` start the worker only when `import.meta.env.VITE_API_MOCK === 'true'` (dynamic import, never in production builds); document `VITE_API_MOCK=true npm run dev` in `src/frontend/README.md` — open, dropped by decision: the browser mock worker was removed in `904731f` (10/11/2026) because the frontend runs against the real API only; `msw` stays for the Vitest handlers. Close as won't-do at review
 - [x] T003 [P] [FE] Create MSW handlers for `GET /api/v1/recipes/search`, `GET /api/v1/recipes/search/options`, `GET /api/v1/recipes/featured` in `src/frontend/src/mocks/handlers/search.ts`, returning the `examples` of `specs/020-recipe-search-filter/contracts/openapi.yaml` (choose `allHidden` when `q=goi ga`, `noResults` when `q=xyzabc`, `showingHidden` when `showHidden=true`, HTTP 500 when `q=loi`); export the same handlers for Vitest from `src/frontend/src/features/search/__tests__/handlers.ts`
 - [x] T004 [P] [FE] Create TypeScript types mirroring the contract schemas `RecipeCard`, `Conflict`, `SearchResponse`, `AppliedFilters`, `DietaryNotice`, `SearchOptions`, `TimeRange`, `Difficulty`, `DietFilter`, `SearchSort` in `src/frontend/src/features/search/types.ts`
