@@ -3,7 +3,7 @@
 
 Initial audit: 05/12/2026 (ICT), main bfd930f. Rechecked: 07/12/2026, main 209e376. This is a source review and closeout checklist; it does not certify final-product consistency or a meeting that has not happened. Reviewer: Chung.
 
-> **Current disposition:** see the 16/12 update in [Current-State Follow-up — 14/12/2026](#current-state-follow-up--14122026). Earlier findings, statuses and unchecked actions (05/12, 07/12 and 09/12) retain their original dates; this note does not rewrite or retroactively approve them.
+> **18 December update** — [Current review and remaining work](#management-review-on-18-december-2026). Earlier findings and checkboxes describe the dates on which they were recorded.
 
 ## Findings and Changes
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -156,3 +156,21 @@ The earlier merge-only actions for #135/#136 and initial draft #140 are supersed
   - [ ] **Testing & CI gates:** `SCRUM-103` live cases `TC-UC-031-01-02` & `14` await authorized local `WIKICOOK_AI_API_KEY`; `docs/test/test-report.md` (`SCRUM-108`) is not yet on `main`; frontend CI run `49097496010` on `ae989e48` failed 1 timer test (`CheckEmailPage.test.tsx`, 1325/1326) and must be confirmed green on the RC.
   - [ ] **RC tag, rehearsals & final QA:** remote still has only `v0.8.0-beta.1`; Rehearsals 1–3 (`SCRUM-111`) are not run; `T042` (060 BE clean-DB RC quickstart) remains open; `architecture.md` lines 204 & 927 still name `gemini-3.5-flash`; final `PA5-Group05.zip` (33 MB vs potential 20 MB upload cap) awaits RC rebuild (`SCRUM-117`) and Chung's QA Audit (`SCRUM-116`).
   - [ ] **Reviewer sign-off:** Trần Nguyễn Công Chung (`itzchugnn`) explicitly reviews and approves `SCRUM-115` (including `sprint-05-report.md` §2.4, `project-plan.md` v2.3-draft and this audit).
+
+## Management review on 18 December 2026
+*Performed by: Codex at the request of Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (pending for this draft) | Edited by: Codex*
+
+**[SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) remains In Progress.** [Chung](https://github.com/ThanhDu14/WikiCook/pull/184#pullrequestreview-6408825796) and [Duy](https://github.com/ThanhDu14/WikiCook/pull/184#pullrequestreview-6408909480) approved [#184](https://github.com/ThanhDu14/WikiCook/pull/184), merged at [0975879](https://github.com/ThanhDu14/WikiCook/commit/09758790f28fe2f2ca7580bcb8c7fe1938f54fee). This supersedes the prior pending-review notes for Project Plan 2.4-draft and Sprint 05 Report 0.20-draft. Their approval does not extend to this new draft.
+
+| Check | Finding | Evidence or remaining action |
+| --- | --- | --- |
+| Ceremony and audit | Recorded | [Sprint 05 Report](sprint-05-report.md) §§2.3–2.4 record the full 11 December session, five attendees and both retrospectives. Preserve the original PA1–PA4 records and the four [board and backlog captures](../../../assets/jira/sprint-05/). |
+| Reconciliation | Done | [§3.11](sprint-05-report.md#311-reconciliation-on-18-december-2026) records all five children and [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92) as Done. No mirror differences at this SHA. |
+| Delivery and risks | Draft updated | [Project Plan 2.5-draft §9](../../project-plan.md#9-release-readiness-on-18-december-2026) covers ten groups, owners, build sequence and risk responses. |
+| Test evidence | Partial | [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#197](https://github.com/ThanhDu14/WikiCook/pull/197) and [#198](https://github.com/ThanhDu14/WikiCook/pull/198) remain outside main. [RC checklist](../../../test/scrum-94-103-rc-checklist.md) separates the two live checks, upgrade and fresh-install results. |
+
+**Before final review**
+
+- [ ] Record the accepted tag, SHA, migration results and unresolved defects from Dự and Chung. Reconcile branch results with the exact release build.
+- [ ] Update the final Jira snapshot, test totals and rehearsal outcomes with dated evidence. Record remaining gaps explicitly. Cross-check the package and QA status with [SCRUM-117](https://wikicook.atlassian.net/browse/SCRUM-117) and [SCRUM-116](https://wikicook.atlassian.net/browse/SCRUM-116).
+- [ ] Update the plan, sprint report and audit together. Keep earlier dates intact and ask Chung to review the final revision before moving [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) to Done.
