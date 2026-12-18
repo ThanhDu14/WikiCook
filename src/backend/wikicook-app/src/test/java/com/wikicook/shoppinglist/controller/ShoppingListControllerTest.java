@@ -252,7 +252,7 @@ class ShoppingListControllerTest {
     @DisplayName("GET /api/v1/shopping-lists/items/{clientUuid}/provenance returns provenance items")
     void getItemProvenance_returns200() throws Exception {
         UUID itemUuid = UUID.randomUUID();
-        ItemProvenanceDto p = new ItemProvenanceDto(1L, 10L, null, "Bò kho", new BigDecimal("600"), "g");
+        ItemProvenanceDto p = new ItemProvenanceDto(1L, 10L, null, "Bò kho", new BigDecimal("600"), "g", BigDecimal.valueOf(4));
         when(shoppingListService.getItemProvenance(userId, itemUuid)).thenReturn(List.of(p));
 
         mockMvc.perform(get("/api/v1/shopping-lists/items/" + itemUuid + "/provenance"))

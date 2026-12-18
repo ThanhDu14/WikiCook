@@ -383,10 +383,10 @@ class IngredientAggregationServiceTest {
                 List.of(new RecipeIngredientImportDto(1L, "Thịt bò", new BigDecimal("100"), 1L, "g", 2L, "MEAT_SEAFOOD"))
         );
 
-        ingredientAggregationService.aggregateRecipe(activeList, recipe, BigDecimal.ONE, null);
+        ingredientAggregationService.aggregateRecipe(activeList, recipe, new BigDecimal("4.5"), null);
 
         assertThat(activeList.getItems()).hasSize(1);
-        assertThat(activeList.getItems().get(0).getSources().get(0).getScaledServings()).isEqualTo(1);
+        assertThat(activeList.getItems().get(0).getSources().get(0).getScaledServings()).isEqualByComparingTo("4.5");
     }
 
     @Test
