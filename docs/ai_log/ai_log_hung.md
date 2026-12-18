@@ -138,6 +138,7 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-119](#ai-119) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-119, không kèm lịch sử chat | Hưng chỉ định các nhánh, phạm vi cập nhật Jira và điều kiện merge. Chưa xác nhận Hưng tự kiểm tra CI. | SCRUM-94/103/115/113 — Mở PR nghiệm thu thử, đồng bộ nhánh và cập nhật Jira |
 | [AI-120](#ai-120) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-120, không kèm lịch sử chat | Hưng chỉ định người review và điều kiện merge. Chưa xác nhận Hưng tự kiểm tra CI. | SCRUM-94/103/113/115 — Đồng bộ AI-119 và kiểm tra điều kiện tích hợp |
 | [AI-121](#ai-121) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-121, không kèm lịch sử chat | Hưng yêu cầu push AI-120 và xác định việc có thể chủ động làm. Chưa xác nhận Hưng tự kiểm tra CI. | SCRUM-113/115 — Đồng bộ AI-120 và rà soát PR, công việc trước RC |
+| [AI-122](#ai-122) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-122, không kèm lịch sử chat | Hưng chỉ định phạm vi, Docker cô lập, giữ dữ liệu và AI mock. Chưa xác nhận Hưng tự chạy hoặc duyệt bản phản tư. | SCRUM-94/103/112/115/117 — Tổng duyệt sáu PR, kiểm thử mock và kiểm tra gói PA5 |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -268,6 +269,7 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-119](#ai-119) | SCRUM-94/103/115/113 — Mở PR nghiệm thu thử, đồng bộ nhánh và cập nhật Jira | 19/12/2026, giờ truy cập AI chưa xác nhận | [PR #202](https://github.com/ThanhDu14/WikiCook/pull/202), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199), [PR #198](https://github.com/ThanhDu14/WikiCook/pull/198), [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [SCRUM-94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10099), [SCRUM-103](https://wikicook.atlassian.net/browse/SCRUM-103?focusedCommentId=10100), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115?focusedCommentId=10101) |
 | [AI-120](#ai-120) | SCRUM-94/103/113/115 — Đồng bộ AI-119 và kiểm tra điều kiện tích hợp | 19/12/2026, giờ truy cập AI chưa xác nhận | [AI-119](https://github.com/ThanhDu14/WikiCook/commit/85167c3), [yêu cầu review #202](https://github.com/ThanhDu14/WikiCook/pull/202#issuecomment-7847616570), [CI #202](https://github.com/ThanhDu14/WikiCook/actions/runs/50345000139), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199) |
 | [AI-121](#ai-121) | SCRUM-113/115 — Đồng bộ AI-120 và rà soát PR, công việc trước RC | 19/12/2026, giờ truy cập AI chưa xác nhận | [AI-120](https://github.com/ThanhDu14/WikiCook/commit/cffe20fba1fe7d7a72e13b9419897aea096de0f7), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199), [CI #200](https://github.com/ThanhDu14/WikiCook/actions/runs/50317082139) |
+| [AI-122](#ai-122) | SCRUM-94/103/112/115/117 — Tổng duyệt sáu PR, kiểm thử mock và kiểm tra gói PA5 | 19/12/2026, giờ truy cập AI chưa xác nhận | [AI-121](https://github.com/ThanhDu14/WikiCook/commit/cdf97a5), [#202](https://github.com/ThanhDu14/WikiCook/pull/202), bản ghép cục bộ 415eb44, bản nháp badfcac và output/pdf/AUDIT-19.md cục bộ |
 
 ---
 
@@ -4733,6 +4735,20 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 | 5. Nội dung do AI tạo/sửa | Codex push AI-120 lên #198, kiểm tra 9 PR, so 36 cặp nhánh bằng git merge-tree và đối chiếu năm issue Jira đang mở của Hưng. Chỉ cặp #196 và #199 xung đột nội dung. Chưa có PR đủ điều kiện merge. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu push AI-120 và xác định việc có thể chủ động làm. Chưa xác nhận Hưng tự kiểm tra CI. |
 | 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [AI-120](https://github.com/ThanhDu14/WikiCook/commit/cffe20fba1fe7d7a72e13b9419897aea096de0f7), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199), [CI #200](https://github.com/ThanhDu14/WikiCook/actions/runs/50317082139). |
+
+<a id="ai-122"></a>
+
+## Mục 122 — SCRUM-94/103/112/115/117 — Tổng duyệt sáu PR, kiểm thử mock và kiểm tra gói PA5 (19/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, giờ truy cập AI chưa xác nhận. |
+| 3. Prompt / yêu cầu đầu vào | “Tiến hành P0.3, P1.1, P0.1, P0.2 và P1.2 theo đề xuất nhé, dựng Docker cô lập, giữ nguyên dataset và database hiện có, kiểm thử AI bằng mock thôi nhé. Push AI-121 lên nhánh Bug Bash luôn giúp tôi.” |
+| 4. Mục đích sử dụng AI | Tìm lỗi trước RC, kiểm tra tài liệu, minh chứng cá nhân và gói nộp. |
+| 5. Nội dung do AI tạo/sửa | Codex push AI-121, ghép thử #196–199, #201–202, kiểm tra cài mới và nâng cấp, chạy 30 test nháp và 4 ca trình duyệt hẹp, kiểm thử mock mở rộng (6/7 qua, timeout 504 qua khi thử Nginx 90 giây), phát hiện ô hẹn giờ hẹp và thiếu ảnh từng bước. Tạo hai bản vá thử, đối chiếu 79 PDF, log nhóm và 11 task, soạn bản phản tư nháp. Chưa nghiệm thu RC hoặc AI thật. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng chỉ định phạm vi, Docker cô lập, giữ dữ liệu và AI mock. Chưa xác nhận Hưng tự chạy hoặc duyệt bản phản tư. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [AI-121](https://github.com/ThanhDu14/WikiCook/commit/cdf97a5), [#202](https://github.com/ThanhDu14/WikiCook/pull/202), bản ghép cục bộ 415eb44, bản nháp badfcac và output/pdf/AUDIT-19.md cục bộ. |
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 
