@@ -125,6 +125,14 @@ hr { border: 0; border-top: .5pt solid #b0bec6; margin: 12pt 0; }
             svg.style.width = box.width * scale + 'px';
             svg.style.height = box.height * scale + 'px';
           }
+          // Move an adjacent heading onto the diagram page after all titles
+          // have been resolved, including those shared by consecutive figures.
+          for (const figure of document.querySelectorAll('figure[data-diagram]')) {
+            const heading = figure.previousElementSibling;
+            if (!heading?.matches('h1,h2,h3,h4,h5,h6')) continue;
+            heading.classList.add('diagram-title');
+            figure.querySelector('.diagram-title').replaceWith(heading);
+          }
         }, diagrams);
       }
       const imageCount = await page.evaluate(async () => {
