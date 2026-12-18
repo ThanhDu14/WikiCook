@@ -363,12 +363,13 @@ describe('RecipeDetailPage (060 T037, W-NU01)', () => {
 
     const panel = (await screen.findByRole('heading', { name: 'Nguyên liệu' })).closest('section')!;
     expect(within(panel).getByText(/Ớt/)).toHaveTextContent('(tùy chọn)');
-    await user.click(within(panel).getByRole('button', { name: /Thêm vào danh sách đi chợ/ }));
+    // the button sits in the action row since the ingredients became a list to read (design 2026-12-16)
+    await user.click(screen.getByRole('button', { name: /Thêm vào danh sách đi chợ/ }));
     const sheet = await screen.findByRole('dialog');
     expect(within(sheet).queryByText(/Ớt/)).toBeNull();
     await user.click(within(sheet).getByRole('button', { name: 'Thêm 1 món' }));
 
-    expect(await screen.findByText(/Đã thêm 1 món vào danh sách đi chợ/)).toBeInTheDocument();
+    expect(await screen.findByText(/Đã thêm vào danh sách đi chợ/)).toBeInTheDocument();
     expect(body).toMatchObject({ excludedIngredientIds: [] });
   });
 });

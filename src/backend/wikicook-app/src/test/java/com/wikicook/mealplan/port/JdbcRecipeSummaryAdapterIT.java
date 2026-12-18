@@ -58,6 +58,17 @@ class JdbcRecipeSummaryAdapterIT extends AbstractPostgresIT {
     }
 
     @Test
+    void anUploadedCoverIsServedThroughTheMediaEndpoint() { // 090 acceptance: the planner showed a bare storage key
+        long rice = f.newRecipe("Cơm chiên dương châu").ingredients(f.ingredient("Cơm nguội", "PLANT")).create();
+        jdbc.update("INSERT INTO recipe_media (recipe_id, role, storage_key, content_type, size_bytes) "
+                + "VALUES (?, 'COVER', ?, 'image/png', 1024)", rice,
+                "4e060b99-com-chien.png");
+
+        assertThat(recipes.findByIds(List.of(rice)).get(rice).coverImageUrl())
+                .isEqualTo("/api/v1/media/4e060b99-com-chien.png");
+    }
+
+    @Test
     void noIdsNoQuery() {
         assertThat(recipes.findByIds(List.of())).isEmpty();
     }

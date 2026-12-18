@@ -1155,7 +1155,7 @@ To support Trần Nguyễn Công Chung (`@itzchugnn`) in task **`SCRUM-58`** (em
 - **Primary Actor:** **Guest** — any visitor, signed in or not (Vision §3.2 "Busy Home Cook"; Member inherits this use case).
 
 #### 3. Description
-Lets any visitor type the name of a dish or an ingredient and immediately see matching **published** recipes. The keyword is matched against recipe name, description, ingredient names and tags, ignoring letter case and Vietnamese diacritics ("pho bo" finds "Phở bò"; "đ" ↔ "d"). Results are ranked by relevance and shown as numbered pages of 20 recipe cards. This is the base use case of Feature 020: filters (`UC-020-02`), dietary exclusion (`UC-020-03`) and sorting/paging/sharing (`UC-020-04`) extend it.
+Lets any visitor type the name of a dish or an ingredient and immediately see matching **published** recipes. The keyword is matched against recipe name, description, ingredient names and tags, ignoring letter case and Vietnamese diacritics ("pho bo" finds "Phở bò"; "đ" ↔ "d"). Results are ranked by relevance and shown as numbered pages of 21 recipe cards. This is the base use case of Feature 020: filters (`UC-020-02`), dietary exclusion (`UC-020-03`) and sorting/paging/sharing (`UC-020-04`) extend it.
 
 #### 4. Preconditions
 - The actor can reach the WikiCook web application (no account is required).
@@ -1168,7 +1168,7 @@ Lets any visitor type the name of a dish or an ingredient and immediately see ma
 4. **Show Loading State:** Within 300 ms the system navigates to the results page and shows skeleton result cards (FR-025).
 5. **Execute Search:** The system searches only `PUBLISHED` recipes, matching the normalized keyword against recipe name, description, ingredient names and tags (FR-002, FR-003).
 6. **Rank Results:** The system orders matches by relevance: name matches above tag/ingredient matches, which rank above description-only matches; recipes matching more of the keyword's words rank higher; ties are broken by publication date, newest first, then by a stable unique order (FR-005, FR-015).
-7. **Display Results:** The system shows the results page with the heading "Kết quả cho “ga”", the total number of matching recipes (e.g., "42 công thức") and the first page of 20 cards. Each card shows the cover image, recipe name, total time (preparation + cooking), difficulty, average rating and number of reviews (FR-013, FR-016).
+7. **Display Results:** The system shows the results page with the heading "Kết quả cho “ga”", the total number of matching recipes (e.g., "42 công thức") and the first page of 21 cards. Each card shows the cover image, recipe name, total time (preparation + cooking), difficulty, average rating and number of reviews (FR-013, FR-016).
 8. **Update Address:** The system writes the keyword, sort order and page into the page address so the search can be reloaded, shared and navigated with Back/Forward (FR-023; detailed in `UC-020-04`).
 9. **Open a Recipe:** The actor selects a card (e.g., "Gà kho gừng"). The use case ends and `UC-020-06` View Recipe Details begins.
 
@@ -1417,7 +1417,7 @@ Extends `UC-020-01` when the actor is signed in and has a dietary profile. Every
 - **Primary Actor:** **Guest** (Vision §3.2 "User comparing options with family"; Member inherits this use case).
 
 #### 3. Description
-Extends `UC-020-01` at the results page. The actor changes the sort order (Relevance, Newest, Top rated, Quickest), moves between numbered pages of 20 recipes and shares the page address. The keyword, filters, sort order and page always live in the address, so reloading, sharing and the browser Back/Forward buttons restore exactly the same search.
+Extends `UC-020-01` at the results page. The actor changes the sort order (Relevance, Newest, Top rated, Quickest), moves between numbered pages of 21 recipes and shares the page address. The keyword, filters, sort order and page always live in the address, so reloading, sharing and the browser Back/Forward buttons restore exactly the same search.
 
 #### 4. Preconditions
 - The actor is on the results page of `UC-020-01`, or opens a results address shared by someone else.
@@ -1445,7 +1445,7 @@ Extends `UC-020-01` at the results page. The actor changes the sort order (Relev
     2. For a page number beyond the last page, the system shows the last valid page.
   - *Outcome:* No error page is ever shown for a malformed address (FR-024, US4 AS6).
 - **AF 4.3: Only One Page of Results:**
-  - *Trigger:* At Step 5, there are 20 results or fewer.
+  - *Trigger:* At Step 5, there are 21 results or fewer.
   - *Steps:*
     1. The system hides the pagination control; the total count is still displayed.
 - **AF 4.4: Shared Address Opened by a Member with a Dietary Profile:**
@@ -1461,7 +1461,7 @@ Extends `UC-020-01` at the results page. The actor changes the sort order (Relev
 #### 8. Special Requirements
 - **Shareability:** 100% of shared search links reproduce the same keyword, filters, sort order, page and results when opened in another browser (SC-005).
 - **Stable Paging:** Tie-breaking guarantees that pages never repeat or skip recipes for an unchanged catalogue (FR-015).
-- **Pagination Style:** Numbered pages of 20 only — no infinite scroll or "load more" (FR-016, Clarification 2026-10-08).
+- **Pagination Style:** Numbered pages of 21 only — no infinite scroll or "load more" (FR-016, Clarification 2026-10-08).
 - **Accessibility:** The sort control and pagination are keyboard-operable (NFR-006).
 
 #### UI Screen References & Asset Gaps (SCRUM-58)

@@ -80,8 +80,8 @@ class RecipeSearchServiceTest {
         assertThat(r.page()).isEqualTo(3);
         assertThat(r.totalPages()).isEqualTo(3);
         assertThat(r.totalItems()).isEqualTo(45);
-        assertThat(r.pageSize()).isEqualTo(20);
-        verify(repository).page(any(), isNull(), eq(40), eq(20));
+        assertThat(r.pageSize()).isEqualTo(21);
+        verify(repository).page(any(), isNull(), eq(42), eq(21));
     }
 
     @Test
@@ -181,7 +181,7 @@ class RecipeSearchServiceTest {
         assertThat(r.totalItems()).isEqualTo(48);
         assertThat(r.items().getFirst().conflicts())
                 .containsExactly(new ConflictDto(ConflictDto.Type.ALLERGEN, "Đậu phộng"));
-        verify(repository).page(any(), isNull(), eq(0), eq(20));
+        verify(repository).page(any(), isNull(), eq(0), eq(21));
     }
 
     @Test

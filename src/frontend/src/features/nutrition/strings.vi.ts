@@ -31,6 +31,11 @@ export const vi = {
   /** US4-2, worded as contracts/openapi.yaml and quickstart N10: never "allergen-free". */
   noAllergens: 'Không có chất gây dị ứng nào được ghi trong danh mục nguyên liệu',
   inMyProfile: 'Có trong hồ sơ dị ứng của bạn',
+  allergenCheck: {
+    conflict: (names: string) => `Lưu ý: món này có chất bạn dị ứng: ${names}`,
+    clear: 'Món này không trùng với dị ứng trong hồ sơ của bạn',
+    ingredients: (list: string) => `Nguyên liệu: ${list}`,
+  },
 
   aiLabelsTitle: 'Gợi ý của AI',
   aiLabelsNote: 'AI gợi ý, không dùng để lọc an toàn.',

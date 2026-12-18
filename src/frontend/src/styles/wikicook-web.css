@@ -219,3 +219,96 @@
 .admin-taxonomy-table-scroll .sx-table{min-width:760px;overflow-wrap:normal}
 .admin-taxonomy-table-scroll .sx-table th{white-space:nowrap}
 .admin-taxonomy-table-scroll .sx-table td:first-child{min-width:180px;overflow-wrap:anywhere}
+/* Pagination as buttons (W-SR02): same look as the design-system links, short run with gaps. */
+.wx-pagination{margin-top:var(--space-6)}
+.wk-pagination button{display:grid;place-items:center;min-width:var(--touch-sm);height:var(--touch-sm);padding:0 var(--space-2);border:0;border-radius:var(--radius-pill);background:none;color:var(--color-ink);font:inherit;font-weight:500;cursor:pointer}
+.wk-pagination button:hover:not(:disabled):not([aria-current="page"]){background:var(--color-border)}
+.wk-pagination button[aria-current="page"]{background:var(--color-ink);color:var(--color-bg);font-weight:700}
+.wk-pagination button:disabled{opacity:.35;cursor:default}
+.wk-pagination .wx-pagination__gap{min-width:24px;color:var(--color-muted,#8a8378)}
+/* Filter sidebar (W-SR02): tighter chips so two or three fit a row; long groups fold behind "Xem thêm". */
+.wx-aside.wx-panel{padding:var(--space-4)}
+.wx-aside .wk-chips{gap:6px}
+.wx-aside .wk-chip{padding:0 10px}
+.wx-aside .wx-filter-more{align-self:flex-start;min-height:32px;padding:0;border:0;background:none}
+/* Recipe page: one look and size for the actions; equipment, nutrition and steps in one centred column. */
+.wx-detail__actions{flex-wrap:wrap;align-items:center}
+.wx-detail__actions .wk-btn{min-height:48px;height:48px;padding:0 var(--space-5);background:var(--color-primary);border-color:var(--color-primary);color:var(--color-on-primary);font-size:inherit}
+.wx-detail__actions [data-testid="saved-line"]{display:none}
+.wx-detail__main{width:100%;max-width:1040px;margin-inline:auto}
+/* Step photos: bigger, clickable, open in a full-screen viewer. */
+.wx-detail .wx-step__text{font-size:1.0625rem;line-height:1.7}
+.wx-detail .wx-step__photos{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.wx-step__photo{display:block;padding:0;border:0;background:none;cursor:zoom-in;border-radius:var(--radius-md);overflow:hidden}
+.wx-step__photo img{transition:transform .2s}
+.wx-step__photo:hover img{transform:scale(1.04)}
+.wx-photoviewer{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:56px 72px;background:rgba(23,20,17,.94);outline:none}
+.wx-photoviewer figure{margin:0;display:grid;gap:12px;justify-items:center;max-height:100%}
+.wx-photoviewer img{max-width:min(1200px,100%);max-height:calc(100vh - 140px);object-fit:contain;border-radius:var(--radius-md)}
+.wx-photoviewer figcaption{color:#F1E9DC;font:var(--text-small)}
+.wx-photoviewer__close,.wx-photoviewer__nav{position:absolute;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:28px;cursor:pointer}
+.wx-photoviewer__close{top:16px;right:16px;font-size:20px}
+.wx-photoviewer__nav--prev{left:16px;top:50%;transform:translateY(-50%)}
+.wx-photoviewer__nav--next{right:16px;top:50%;transform:translateY(-50%)}
+.wx-photoviewer__close:hover,.wx-photoviewer__nav:hover{background:rgba(255,255,255,.24)}
+.wx-photoviewer__backdrop{position:absolute;inset:0;border:0;background:none;cursor:zoom-out}
+.wx-photoviewer figure{position:relative}
+/* Shopping list by day and dish (design 2026-12-16): view switch, day tabs, a card per dish with its ingredients. */
+.sl-viewbar{display:flex;width:max-content;max-width:100%;margin-bottom:var(--space-2)}
+.sl-viewbar button{min-height:40px;padding:0 var(--space-4)}
+.sl-plan{display:grid;gap:var(--space-6)}
+.sl-tabs{display:flex;gap:var(--space-2);overflow-x:auto;padding-bottom:4px;position:sticky;top:0;z-index:2;background:var(--color-bg);padding-top:var(--space-2)}
+.sl-tabs button{flex:0 0 auto;min-height:40px;padding:0 var(--space-4);border:1.5px solid var(--color-border);border-radius:var(--radius-pill);background:var(--color-surface);color:var(--color-ink);font:var(--text-small);font-weight:600;cursor:pointer;white-space:nowrap}
+.sl-tabs button[aria-selected="true"]{background:var(--color-ink);border-color:var(--color-ink);color:var(--color-bg)}
+.sl-group{display:grid;gap:var(--space-3)}
+.sl-group__head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-3);flex-wrap:wrap;padding-bottom:var(--space-2);border-bottom:2px solid var(--color-ink)}
+.sl-group__head .wk-h3{margin:0;font-size:22px}
+.sl-group__date{margin-left:var(--space-2);font:var(--text-small);font-weight:600;color:var(--color-primary-strong)}
+.sl-group__dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:var(--space-4);align-items:start}
+.sl-dish{display:grid;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden;transition:box-shadow .15s}
+.sl-dish:hover{box-shadow:var(--shadow-1)}
+.sl-dish.is-done{opacity:.6}
+.sl-dish__head{display:flex;align-items:center;gap:var(--space-3);width:100%;padding:var(--space-3) var(--space-4);border:0;border-bottom:1px solid var(--color-border);background:var(--color-surface-alt);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.sl-dish__head--static{cursor:default}
+.sl-dish__media{display:grid;place-items:center;flex:0 0 56px;width:56px;height:56px;border-radius:12px;overflow:hidden;background:var(--color-surface);color:var(--color-primary)}
+.sl-dish__media img{width:100%;height:100%;object-fit:cover}
+.sl-dish__title{display:grid;flex:1;min-width:0}
+.sl-dish__title strong{font:var(--text-body-strong);font-size:17px;overflow-wrap:anywhere}
+.sl-dish__title small{color:var(--color-ink-muted);font:var(--text-small)}
+.sl-dish__count{flex:0 0 auto;padding:4px 10px;border-radius:var(--radius-pill);background:var(--color-surface);font:var(--text-small);font-weight:700}
+.sl-dish__count.is-done{background:var(--color-primary-tint);color:var(--color-primary-strong)}
+.sl-dish__chevron{color:var(--color-ink-muted)}
+.sl-dish__items{list-style:none;margin:0;padding:var(--space-1) var(--space-4) var(--space-2)}
+.sl-row{display:flex;align-items:center;gap:var(--space-3);min-height:48px;border-bottom:1px dashed var(--color-border)}
+.sl-row:last-child{border-bottom:0}
+.sl-row__box{display:grid;place-items:center;width:28px;height:44px;cursor:pointer}
+.sl-row__box input{width:20px;height:20px;accent-color:var(--color-primary);cursor:pointer}
+.sl-row__name{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;padding:8px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.sl-row__shared{padding:1px 8px;border-radius:var(--radius-pill);background:var(--color-saffron-tint);color:var(--color-ink);font:var(--text-small);font-size:12px}
+.sl-row__qty{flex:0 0 auto;color:var(--color-ink-muted);font:var(--text-small);font-weight:600;text-align:right}
+.sl-row.is-checked .sl-row__name,.sl-row.is-checked .sl-row__qty{text-decoration:line-through;color:var(--color-ink-muted)}
+@media (max-width:700px){.sl-group__dishes{grid-template-columns:minmax(0,1fr)}}
+@media print{.sl-dish{break-inside:avoid;opacity:1 !important}.sl-dish__media{display:none}}
+/* Shopping history (SL-07): one card per archived trip. */
+.sl-trips{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:var(--space-4)}
+.sl-trip{display:grid;grid-template-columns:160px minmax(0,1fr);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden;transition:box-shadow .15s}
+.sl-trip:hover{box-shadow:var(--shadow-1)}
+.sl-trip__covers{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:2px;padding:0;border:0;background:var(--color-surface-alt);cursor:pointer;min-height:100%}
+.sl-trip__covers img{width:100%;height:100%;object-fit:cover}
+.sl-trip__covers > :only-child{grid-column:1 / -1}
+.sl-trip__ph{display:grid;place-items:center;color:var(--color-primary);background:var(--color-primary-tint)}
+.sl-trip__body{display:grid;gap:var(--space-2);padding:var(--space-4)}
+.sl-trip__title{margin:0;font:var(--text-body-strong);font-size:18px;overflow-wrap:anywhere}
+.sl-trip__dishes{margin:0;color:var(--color-ink);font:var(--text-small);overflow-wrap:anywhere}
+.sl-trip__stats{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);font:var(--text-small);color:var(--color-ink-muted)}
+.sl-trip__stats strong{color:var(--color-ink)}
+.sl-trip__bar{height:6px;border-radius:var(--radius-pill);background:var(--color-surface-alt);overflow:hidden}
+.sl-trip__bar span{display:block;height:100%;background:var(--color-primary)}
+.sl-trip__actions{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-1)}
+@media (max-width:700px){.sl-trips{grid-template-columns:minmax(0,1fr)}.sl-trip{grid-template-columns:96px minmax(0,1fr)}}
+.sl-week{display:grid;gap:var(--space-3)}
+.sl-week__head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-3);padding-bottom:var(--space-2);border-bottom:2px solid var(--color-ink)}
+.sl-week__head .wk-h3{margin:0;font-size:22px}
+/* Recipe page: ingredients to read (no ticks), two columns when wide. */
+.wx-ingredients .wx-ingredient-group ul{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));column-gap:var(--space-6)}
+.wx-ingredients .wx-ingredient-line{min-height:40px;border-bottom:1px dashed var(--color-border)}

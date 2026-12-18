@@ -36,6 +36,19 @@ describe('SearchResultsPage (T025, US1)', () => {
     vi.restoreAllMocks();
   });
 
+  it('preserves the keyword when selecting, removing and resetting time filters', async () => {
+    const user = userEvent.setup();
+    const { router } = renderSearchResults('/search?q=ga&page=2');
+    const time = { name: 'Dưới 30 phút' };
+    await user.click(await screen.findByRole('button', { ...time, pressed: false }));
+    expect(router.state.location.search).toBe('?q=ga&time=LE30');
+    await user.click(await screen.findByRole('button', { ...time, pressed: true }));
+    expect(router.state.location.search).toBe('?q=ga');
+    await user.click(await screen.findByRole('button', { ...time, pressed: false }));
+    await user.click(screen.getByRole('button', { name: 'Đặt lại' }));
+    expect(router.state.location.search).toBe('?q=ga');
+  });
+
   it('clears the calorie band on a second click and preserves the query', async () => {
     const user = userEvent.setup();
     const { router } = renderSearchResults('/search?q=ga');
@@ -64,7 +77,7 @@ describe('SearchResultsPage (T025, US1)', () => {
         return HttpResponse.json({
           items: [],
           page: 1,
-          pageSize: 20,
+          pageSize: 21,
           totalItems: 0,
           totalPages: 0,
           sort: 'RELEVANCE',
@@ -108,7 +121,7 @@ describe('SearchResultsPage (T025, US1)', () => {
         return HttpResponse.json({
           items: [],
           page: 1,
-          pageSize: 20,
+          pageSize: 21,
           totalItems: 0,
           totalPages: 0,
           sort: 'RELEVANCE',
@@ -162,7 +175,7 @@ describe('SearchResultsPage (T025, US1)', () => {
             },
           ],
           page: 1,
-          pageSize: 20,
+          pageSize: 21,
           totalItems: 1,
           totalPages: 1,
           sort: 'RELEVANCE',

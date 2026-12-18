@@ -94,7 +94,7 @@ diet, dietary-profile exclusion, sorting, pagination. Calories filter and rate l
   minus count with it (two `COUNT(*)` over the same filtered set), computed both with and without the
   override so the SR-06 banner can show the total over all pages, not only the current page. With
   `showHidden=true` the rule is not applied and each card carries `conflicts[]` (allergen `name_vi` or ingredient `name`) for the
-  recipes that break it, read with one extra query for the 20 ids on the page. Diet type is never taken
+  recipes that break it, read with one extra query for the 21 ids on the page. Diet type is never taken
   from the profile (FR-022).
 - **Rationale**: FR-021 requires the same rule as the AI planner; `DietRuleSql` is that rule
   (`com.wikicook.common.diet`). Keeping `showHidden` in the URL only makes "this search only" (FR-020)
@@ -119,7 +119,7 @@ diet, dietary-profile exclusion, sorting, pagination. Calories filter and rate l
 
 ## R7. Pagination and sort
 
-- **Decision**: `page` is 1-based, page size fixed at 20, `sort` is `RELEVANCE | NEWEST | TOP_RATED |
+- **Decision**: `page` is 1-based, page size fixed at 21, `sort` is `RELEVANCE | NEWEST | TOP_RATED |
   QUICKEST`. Default `RELEVANCE` with a keyword, `NEWEST` without; `RELEVANCE` without a keyword falls
   back to `NEWEST`. A page beyond the last returns the last page and the response states the page it
   actually returned (acceptance 4.6). `TOP_RATED` orders by `(review_count >= 3) DESC, rating_avg DESC,

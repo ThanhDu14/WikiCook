@@ -1,0 +1,25 @@
+# terraform.tfvars.example — shared environment
+# Sao chép thành terraform.tfvars và điền giá trị thực (file này được commit, tfvars thì không).
+
+# AWS region
+aws_region = "ap-southeast-1"
+
+# Tên dự án
+project_name = "wikicook"
+
+# Label môi trường (không thay đổi)
+environment = "shared"
+
+# Hosted zone đã có trên Route 53 và tên miền của web
+hosted_zone_name = "thanhdu.click"
+domain_name      = "wikicook.thanhdu.click"
+
+# SES còn ở sandbox: chỉ gửi được tới địa chỉ đã xác minh.
+# Mỗi địa chỉ nhận 1 mail xác minh từ AWS sau khi apply — bấm link trong mail.
+ses_test_recipients = [
+  "you@example.com",
+]
+
+# Nhận cảnh báo chi phí (để trống → không tạo budget)
+alert_emails     = ["you@example.com"]
+budget_limit_usd = 30

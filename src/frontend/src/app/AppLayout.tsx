@@ -1,6 +1,6 @@
 import { useDraftPrivacy } from '@/features/recipe-editor/useDraftPrivacy';
 import type { ReactNode } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { strings as adminStrings } from '@/features/admin/strings.vi';
 import { AccountMenu } from '@/features/auth/components/AccountMenu';
 import { EmailVerificationBanner } from '@/features/auth/components/EmailVerificationBanner';
@@ -9,7 +9,6 @@ import { hasRole } from '@/features/auth/lib/roles';
 import { strings as authStrings } from '@/features/auth/strings.vi';
 import { useAuth } from '@/features/auth/useAuth';
 import { Icon as UiIcon } from '@/shared/ui/Icon';
-import { HealthBadge } from './HealthBadge';
 import { BagIcon, BellIcon, BookmarkIcon, CalendarIcon, CompassIcon, PenIcon, SearchIcon, UserIcon } from './navIcons';
 
 type Icon = (props: { size?: 24 }) => ReactNode;
@@ -73,10 +72,7 @@ function Header() {
             </NavLink>
           ) : null}
         </nav>
-        <div className="wk-search wx-nav__search max-[900px]:!hidden">
-          <SearchIcon />
-          <input className="wk-input" placeholder="Tìm món, nguyên liệu…" aria-label="Tìm kiếm" title={SOON} disabled />
-        </div>
+        <HeaderSearch />
         <div className="wx-nav__end ml-auto min-[901px]:ml-0">
           <NavLink to="/recipes/new" aria-label="Viết công thức" className="wk-btn wk-btn--secondary wk-btn--sm wx-nav__write max-[900px]:!hidden">
             <PenIcon />
@@ -92,13 +88,31 @@ function Header() {
   );
 }
 
-/** Footer of the desktop screens (W-MP01); the backend status stays visible for the FE ↔ BE wiring. */
+/** Header search box: Enter opens the search results for the typed words. */
+function HeaderSearch() {
+  const navigate = useNavigate();
+  return (
+    <form
+      role="search"
+      className="wk-search wx-nav__search max-[900px]:!hidden"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const q = String(new FormData(event.currentTarget).get('q') ?? '').trim();
+        navigate(q ? `/search?q=${encodeURIComponent(q)}` : '/search');
+      }}
+    >
+      <SearchIcon />
+      <input className="wk-input" name="q" type="search" placeholder="Tìm món, nguyên liệu…" aria-label="Tìm kiếm" maxLength={100} />
+    </form>
+  );
+}
+
+/** Footer of the desktop screens (W-MP01): the logo and the footer links. */
 function Footer() {
   return (
     <footer className="wx-foot max-[900px]:hidden">
       <div className="wx-wrap wx-foot__in">
         <Logo small />
-        <span>Công thức nấu ăn do cộng đồng biên soạn</span>
         <nav aria-label="Liên kết chân trang">
           {['Giới thiệu', 'Quy tắc cộng đồng', 'Điều khoản', 'Quyền riêng tư'].map((label) => (
             <span key={label} title={SOON}>
@@ -106,7 +120,6 @@ function Footer() {
             </span>
           ))}
         </nav>
-        <HealthBadge />
       </div>
     </footer>
   );

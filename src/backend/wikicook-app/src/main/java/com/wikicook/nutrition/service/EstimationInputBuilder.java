@@ -52,4 +52,14 @@ public class EstimationInputBuilder {
         CatalogueFacts facts = new CatalogueFacts(query.allergenCodes(recipeId), kinds);
         return new EstimationInput(servings, included, toTaste, optional, facts, Fingerprint.of(servings, lines));
     }
+
+    /** What the catalogue says about the recipe today, for checking stored AI labels when they are read (FR-011). */
+    @Transactional(readOnly = true)
+    public CatalogueFacts catalogueFacts(long recipeId) {
+        Set<IngredientKind> kinds = EnumSet.noneOf(IngredientKind.class);
+        for (IngredientRow row : query.ingredients(recipeId)) {
+            kinds.add(row.kind());
+        }
+        return new CatalogueFacts(query.allergenCodes(recipeId), kinds);
+    }
 }
