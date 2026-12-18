@@ -8,6 +8,7 @@ const crypto = require('node:crypto');
 const { execFileSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const MarkdownIt = require('markdown-it');
+const { portableLink } = require('./links.cjs');
 const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '../..');
@@ -93,6 +94,11 @@ hr { border: 0; border-top: .5pt solid #b0bec6; margin: 12pt 0; }
       await page.goto(pathToFileURL(source).href);
       await page.setContent('<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="' +
         pathToFileURL(path.dirname(source) + path.sep).href + '"><style>' + css + '</style></head><body>' + html + '</body></html>');
+      // Handle both Markdown links and raw HTML. Keep image sources local for embedding.
+      const anchors = page.locator('a[href]');
+      const hrefs = await anchors.evaluateAll(nodes => nodes.map(a => a.getAttribute('href')));
+      const links = hrefs.map(href => portableLink(href, source, root, manifest.sourceCommit));
+      await anchors.evaluateAll((nodes, urls) => nodes.forEach((a, i) => a.setAttribute('href', urls[i])), links);
       if (diagrams.length) {
         await page.addScriptTag({ path: path.join(__dirname, 'node_modules/mermaid/dist/mermaid.min.js') });
         await page.evaluate(async sources => {
@@ -143,6 +149,13 @@ hr { border: 0; border-top: .5pt solid #b0bec6; margin: 12pt 0; }
             section.append(after);
             after = next;
           }
+        }
+        for (const section of document.querySelectorAll('section.wide-section')) {
+          // A trailing separator or an introduction to the next list can orphan a page.
+          const end = section.lastElementChild;
+          if (end?.tagName === 'P' && end.textContent.trim().endsWith(':') &&
+              ['UL', 'OL'].includes(section.nextElementSibling?.tagName)) section.after(end);
+          if (end?.tagName === 'HR') end.remove();
         }
         const images = [...document.querySelectorAll('img')];
         await Promise.all(images.map(image => image.complete ? Promise.resolve() : new Promise(resolve => {

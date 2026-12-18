@@ -29,3 +29,9 @@ tmp/pdfs/venv/bin/python tools/pdf/check_layout.py
 ```
 
 Run after export completes. The checker rasterizes every page, creates numbered contact sheets under `tmp/pdfs/inspection/` and writes `output/pdf/inspection.json` with page sizes, near-empty candidates and extracted text outside page bounds. Inspect contact sheets and enlarge dense diagrams, table continuations and page boundaries; a zero count alone does not prove visual quality.
+
+## Portable PDF links
+
+Run `node --test tools/pdf/links.test.cjs` before exporting. The PDF links to files, directories and sections on GitHub at the source commit recorded in the manifest. Publish that commit before distributing the PDFs. Readers need repository access. External web and email links retain their destinations. Local images are embedded during export. A missing local link target or a path outside the checkout stops the export. Check fragment names separately.
+
+The exporter keeps a short introduction ending in a colon with its following list and drops trailing separators from wide sections to avoid nearly empty pages. Inspect the rendered pages after content changes.
