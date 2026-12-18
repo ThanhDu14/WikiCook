@@ -4,7 +4,7 @@
 
 **Date:** 16/12/2026 (UTC+7). **Baseline:** `main @ 9153e21ac7fb323988981a3227ba8ae690c7e20c` (merge of PR #183, 16/12/2026 16:56). **Status:** final numbers for review.
 
-> **Numbers are a snapshot of `main @ 9153e21`.** Five PRs were still open at that time: #182, #184, #189, #190 and #191. Four of them add AI log entries (15 in total, listed in Appendix B) and #190/#191 may change before merge. These entries are **not** counted in the totals. If they merge before the package freeze, the totals in §3 and §4 grow by the numbers in the "Pending" column.
+> **Numbers are a snapshot of `main @ 9153e21`.** Five PRs were still open at that time: #182, #184, #189, #190 and #191. All five add AI log entries (15 in total, listed in Appendix B) and #190/#191 may change before merge. These entries are **not** counted in the totals. If they merge before the package freeze, the totals in §3 and §4 grow by the numbers in the "Pending" column.
 
 ## Document Responsibility and Revision History
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -64,6 +64,8 @@ What changed since v0.1 and what the distribution shows:
 
 ### 3.1. PA5 tasks covered by each member's log
 
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
 | Member | PA5 Jira tasks owned (Sprint 05 report §1, §3.4) | With an entry on `main` | No entry on `main` | PA5 PRs cited in the entries |
 |---|---|---|---|---|
 | Hưng | SCRUM-91, 92, 94, 103, 114, 115, 127 | all 7 | — | #124–#130, #132, #133, #135, #136, #140–#142, #146–#148, #164, #168, #177, #181 |
@@ -79,6 +81,8 @@ A task without an entry is not proof of a missing log: the owner may not have us
 
 ### 4.1. Entries per model family
 
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
 | Member | Claude | Gemini / Antigravity | OpenAI | Antigravity, model not stated | Model or model version not named |
 |---|---:|---:|---:|---:|---:|
 | Hưng | 11 | 28 | 63 | 1 | 28 |
@@ -91,6 +95,8 @@ A task without an entry is not proof of a missing log: the owner may not have us
 Rows can add up to more than the member's entry count, because an entry naming two families is counted under both (Duy 18, 19, 22, 25; Hưng 25, 39, 77). "Model or version not named": Hưng 19–23 and 25 (Gemini/GPT without a version), Hưng 79–100 (Codex or Antigravity, model "chưa được Hưng xác nhận"); Chung 17–20 (no model) and 21–23 ("Gemini" without a version).
 
 ### 4.2. Tools as recorded in each log
+
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 | Member | Tools, versions and platforms recorded |
 |---|---|
@@ -116,6 +122,8 @@ Rows can add up to more than the member's entry count, because an entry naming t
 
 ### 6.1. Recurring practices
 
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
 All five logs keep AI output apart from what the student decided. Their own labels are "Nội dung do AI tạo" / "Tóm tắt phản hồi của AI" for the AI part and "Phần sinh viên tự quyết định và chỉnh sửa", "Phần đã sử dụng / chỉnh sửa / bỏ", "Sự can thiệp chuyên môn & Kiểm chứng" or Hưng's field 6 for the student part. The practices that recur:
 
 - **Running the real build and test suites before accepting code:** `mvn verify` with JaCoCo, Vitest/ESLint/`vite build`, Playwright/Chromium, Docker Compose smoke runs (Duy 27, 34; Hiển 50, 61; Dự 45; Chung 23; Hưng 90–96).
@@ -125,6 +133,8 @@ All five logs keep AI output apart from what the student decided. Their own labe
 - **Mirror and link checks:** `diff -r` / `git diff --no-index` between `specs/` and `src/specs/` (Duy 28, 36; Hiển 55, 60; Chung 22).
 
 ### 6.2. What the AI executed vs what the member checked
+
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 The Guidelines ask for the student's own verification. A test result in an entry can come from the member or from the agent running the command. The table separates the two, as the logs state it.
 
@@ -170,6 +180,8 @@ This section refreshes the v0.1 check in [ai-log-check.md](ai-log-check.md). The
 
 ### 8.1. Required fields per member
 
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
 Counts are entries that have the field or section. "Prompt / AI output / Decision / Verification" are the four content fields; the last three columns are the metadata fields that most often fail.
 
 | Member | Entries (numbering, index) | Prompt | AI output | Student decision | Verification | Model named | Access hour | Chat/session reference |
@@ -181,6 +193,8 @@ Counts are entries that have the field or section. "Prompt / AI output / Decisio
 | Chung | 23 (Mục 1–23; index 23 rows) | 20 | 15 separate | 15 separate | 20 | 16 | 11 | 0 |
 
 ### 8.2. Gaps per member (findings, not fixes)
+
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 **Hưng** (`ai_log_hung.md`)
 - **Field 7 (chat history):** every entry says no screenshot or chat history is attached and uses the log itself as the declaration. No entry gives a conversation reference in field 7. Nine entries (Mục 11–13, 15–18, 24, 25) do contain an Antigravity session ID, but only in the preserved original record, not in field 7. Several fields say the conversation still exists ("còn hội thoại, chưa xuất", e.g. Mục 39–43). The request from the PR #155 discussion (add a reference such as tool + session title/ID + date, "available on request", or state "not available") is still open.
@@ -219,6 +233,8 @@ Counts are entries that have the field or section. "Prompt / AI output / Decisio
 - Pending: Mục 24–26 on #190 (SCRUM-135–137).
 
 ### 8.3. Status of the v0.1 findings
+
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 | v0.1 finding | Status at `9153e21` |
 |---|---|
