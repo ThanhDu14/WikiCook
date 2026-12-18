@@ -102,9 +102,9 @@ All steps as `planner`.
 
 | Step | Account | Click path | Expected result |
 | --- | --- | --- | --- |
-| 1 | `cook` | `/recipes/:id` of the recipe approved in 3.2 → “Bắt đầu nấu” (`/cooking/:id`) → “Bước tiếp theo” / “Bước trước”; on the timed step press “Bắt đầu” on the “Theo công thức” timer (or “+ Thêm hẹn giờ”) | “Bước x / n”; timer counts down, “Tạm dừng” / “+1 phút” work; “Thoát” |
+| 1 | `cook` | `/recipes/:id` of the recipe approved in 3.2 → “Bắt đầu nấu” (`/cooking/:id`) → “Bước tiếp theo” / “Bước trước”; on the timed step click the duration marked “Theo công thức” to start immediately. For a custom timer use “+ Thêm hẹn giờ” → “Bắt đầu” | “Bước x / n”; timer counts down, “Tạm dừng” / “+1 phút” work; “Thoát” |
 | 2 | `cook` | Back on `/recipes/:id` → section “Đánh giá và Cooksnap” → “Viết đánh giá”: stars, “Nhận xét” (≥ 10 ký tự), “Ảnh Cooksnap” → “Thêm ảnh” → “Gửi đánh giá” | “Đã gửi đánh giá. Cảm ơn bạn đã chia sẻ!”; rating summary updates |
-| 3 | `planner` (another account) | Same recipe → review card “Tùy chọn đánh giá” → “Báo cáo” → dialog “Báo cáo đánh giá”: “Lý do báo cáo” = Spam / quảng cáo → “Gửi báo cáo” | “Cảm ơn bạn đã báo cáo. Chúng tôi sẽ xem xét.” |
+| 3 | `planner` (another account) | Same recipe → another member’s review card → “Báo cáo” → dialog “Báo cáo đánh giá”: “Lý do báo cáo” = Spam / quảng cáo → “Gửi báo cáo” | “Cảm ơn bạn đã báo cáo. Chúng tôi sẽ xem xét.” |
 | 4 | `moderator` | `/admin` → “Xử lý báo cáo” (`/admin/reports`) → row → “Xem” (`/admin/reports/:id`) → “Xử lý” = “Ẩn nội dung”, “Ghi chú xử lý / lý do” → “Xác nhận xử lý” | “Đã xử lý xong …” |
 | 5 | `guest` or `cook` | Reload `/recipes/:id` | The review is no longer listed and the average/count are recomputed (hidden reviews are excluded: `ReviewStatus.HIDDEN`) |
 
@@ -170,3 +170,4 @@ Fill one row after each timed team rehearsal; leave rows blank until a rehearsal
 | 13/12/2026 | Nguyễn Đức Duy | Refreshed to integrated `main @ d5f3210` (PRs #119, #134, #143, #150, #175) |
 | 13/12/2026 | Lê Quốc Hưng | Corrected shopping sync, weekly import and AI demo fallbacks |
 | 16/12/2026 | Nguyễn Đức Duy | Rewritten to the agreed 15-minute structure (5 segments, live demo, no slides); presenters reset to TBD; click paths verified on `main @ 9153e21`; data preparation (import, embeddings, allergen mapping, AI key/fallback) added; rehearsal log reset to three empty rows; known gaps listed |
+| 18/12/2026 | Codex at Lê Quốc Hưng’s request | Verified the preset timer and direct report buttons on the isolated build. Corrected §3.4 steps 1 and 3. Team rehearsal log unchanged. |

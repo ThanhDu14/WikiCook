@@ -40,7 +40,10 @@ npm test -- src/features/recipe-editor src/features/recipe-detail
 npx tsc -b
 npm run lint
 npm run build
-npx playwright test --config playwright.recipe-editor-stack.config.ts --project desktop recipe-editor-main.spec.ts
+# Set disposable bootstrap admin variables locally for the handoff and revision suites.
+: "${SMOKE_ADMIN_EMAIL:?}" "${SMOKE_ADMIN_PASSWORD:?}"
+export SMOKE_ADMIN_EMAIL SMOKE_ADMIN_PASSWORD RECIPE_EDITOR_HANDOFF=1 RECIPE_EDITOR_LIVE=1
+npx playwright test --config playwright.recipe-editor-stack.config.ts --workers 1 recipe-editor-main.spec.ts recipe-editor-handoff.spec.ts recipe-editor-live.spec.ts
 npx playwright test --config playwright.recipe-recovery.config.ts --project desktop
 ```
 
@@ -54,7 +57,7 @@ npx playwright test --config playwright.recipe-recovery.config.ts --project desk
 | Save and access | With controlled time check no timed save at 29 s and one at 30 s. Private draft GET as guest, owner and second Member returns 401, 200 and 404 respectively. | Not Run | — |
 | Recovery | Edit offline, reconnect, wait for successful PUT before reload. Check local and server recovery choices separately on conflict. Preserve initial failures and distinguish a test timing error from data loss. | Not Run | — |
 | Session | Force PUT and refresh 401, sign in again and check recovery. Log out and switch accounts. No other author’s local draft is exposed. | Not Run | — |
-| Frontend | Record counts and failures for unit tests, typecheck, lint, build and both browser suites. Check narrow layout separately at 360 px. | Not Run | — |
+| Frontend | Record counts and failures for unit tests, typecheck, lint, build and both browser suites. Record the phone project at 360 px separately from physical-device checks. Verify that the Moderator can see the cover in the queue and detail, then approve and check public discovery. | Not Run | — |
 | T042 dependency | Collect Duy’s 12 API results from quickstart §§1–3 and coverage for this SHA. Use authenticated users in place of legacy dev headers. Track separately from frontend results. | Not Run | — |
 
 ## 3. [SCRUM-103](https://wikicook.atlassian.net/browse/SCRUM-103) — AI weekly planner

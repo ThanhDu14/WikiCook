@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-18 ICT",
+  "operator": "Codex",
+  "stage": "pre-RC",
+  "tree": "3ab712b5a3a0f5ef7208212cc76efbd82bb6abea",
+  "sources": [
+    "0975879",
+    "30bc5dd",
+    "7e3c315"
+  ],
+  "provider": "built-in mock, no API key",
+  "upgrade": {
+    "before": 501,
+    "after": 508,
+    "probeBeforeAndAfter": "1|1|PA4 preserved dish|1|PA4 preserved list|ACTIVE",
+    "login": 200
+  },
+  "passedBrowserTests": [
+    "e2e/recipe-editor-handoff.spec.ts:65:1 › real API handoff: UI cover, pending list, Moderator images, publication and published list (18.3s)",
+    "e2e/recipe-editor-live.spec.ts:20:1 › real API: invalid save → corrected draft → pending → withdraw → revision → rejected copy (15.3s)",
+    "e2e/recipe-editor-main.spec.ts:9:1 › main backend: draft, verification gate, cover, recovery, My Recipes, submit and withdraw (8.7s)",
+    "e2e/recipe-editor-handoff.spec.ts:118:1 › real API wizard and My Recipes fit 360 px @phone (7.5s)",
+    "e2e/recipe-editor-recovery.spec.ts:37:3 › real API: reopen from My Recipes and explicitly choose local after a remote edit (4.2s)",
+    "e2e/recipe-editor-recovery.spec.ts:37:3 › real API: reopen from My Recipes and explicitly choose server after a remote edit (4.6s)",
+    "e2e/recipe-editor-recovery.spec.ts:83:1 › real API: revoke the session, fail save and refresh, sign back in and save without retyping (5.0s)"
+  ],
+  "passedUnitTests": {
+    "common.diet.DietRuleSqlTest": 3,
+    "aiplanner.service.BackupPlannerTest": 10,
+    "aiplanner.service.CandidateServiceTest": 2,
+    "aiplanner.service.ConfirmServiceTest": 3,
+    "aiplanner.service.GenerationOptionsServiceTest": 13,
+    "aiplanner.service.GenerationServiceFallbackTest": 8,
+    "aiplanner.service.GenerationServiceRetryTest": 5,
+    "aiplanner.service.GenerationServiceTest": 21,
+    "aiplanner.service.DraftValidatorTest": 7,
+    "aiplanner.service.RepeatAvoiderTest": 4,
+    "aiplanner.repository.RecipeCardQueryTest": 1
+  },
+  "readerFixture": [
+    "1440 search and photo viewer OK",
+    "360 search and photo viewer OK"
+  ],
+  "plannerSmallCatalog": [
+    {
+      "id": "TC-UC-031-01-01",
+      "status": "Pass",
+      "actual": {
+        "remaining": 5,
+        "emptySlots": 20,
+        "defaults": "vegetarian, allergy/exclusion/cuisine=1 each, servings=4, maxMinutes=45; existing Monday lunch excluded"
+      }
+    },
+    {
+      "id": "TC-UC-031-01-03",
+      "status": "Pass",
+      "actual": {
+        "generationRequests": 0,
+        "servings": "Stepper stops at 1 and 20; invalid 0/21 cannot be entered",
+        "maxMinutes9": "inline error, generation disabled"
+      }
+    },
+    {
+      "id": "TC-UC-031-01-05",
+      "status": "Pass",
+      "actual": {
+        "http": 422,
+        "code": "NOT_ENOUGH_RECIPES",
+        "calledLlm": false,
+        "allowanceUnchanged": true,
+        "selectionsRestored": true,
+        "retryItems": [
+          2,
+          1
+        ],
+        "fixture": "Fresh isolated small catalogue: exactly two eligible breakfasts"
+      }
+    },
+    {
+      "id": "TC-UC-031-01-12",
+      "status": "Pass",
+      "actual": {
+        "unconfirmedLostAfterReload": true,
+        "confirmedPersistedDishes": 3,
+        "originalManualLunchUnchanged": true,
+        "rows": "1|BREAKFAST|AUTO|4\n1|LUNCH|MANUAL|4\n2|BREAKFAST|AUTO|4"
+      }
+    }
+  ],
+  "plannerNote": "Case 12 variant used AUTO with two breakfasts. Cases 01 and 03 used the small catalog. Cases 02 and 14 were not run.",
+  "demoHttp": [
+    "p POST /api/v1/shopping-lists/active/import/meal-plan 200",
+    "p POST /api/v1/shopping-lists/active/import/meal-plan 200",
+    "p POST /api/v1/ai-planner/weeks/2026-12-28/generations 200",
+    "c POST /api/v1/recipes/6396/reviews 201",
+    "p POST /api/v1/reviews/3/reports 201",
+    "m POST /api/v1/admin/reports/2/resolve 200",
+    "p POST /api/v1/ai-planner/weeks/2026-12-21/generations 200",
+    "p POST /api/v1/ai-planner/weeks/2026-12-21/confirm 200"
+  ]
+}
