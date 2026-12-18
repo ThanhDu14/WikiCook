@@ -136,6 +136,7 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-117](#ai-117) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 18/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-117, không kèm lịch sử chat | Hưng chỉ định người review và điều kiện merge. Chưa xác nhận Hưng tự kiểm tra CI. | SCRUM-113/117/140/141/115 — Đồng bộ AI-116, yêu cầu review và kiểm tra điều kiện tích hợp |
 | [AI-118](#ai-118) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 18/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-118, không kèm lịch sử chat | Hưng xác định phạm vi, yêu cầu Docker cô lập, giữ dữ liệu và chỉ dùng AI mock. Chưa xác nhận Hưng tự chạy hoặc nghiệm thu. | SCRUM-94/103/115 — Kiểm thử bổ sung, tự động hóa kiểm tra RC và đối chiếu quản lý |
 | [AI-119](#ai-119) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-119, không kèm lịch sử chat | Hưng chỉ định các nhánh, phạm vi cập nhật Jira và điều kiện merge. Chưa xác nhận Hưng tự kiểm tra CI. | SCRUM-94/103/115/113 — Mở PR nghiệm thu thử, đồng bộ nhánh và cập nhật Jira |
+| [AI-120](#ai-120) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-120, không kèm lịch sử chat | Hưng chỉ định người review và điều kiện merge. Chưa xác nhận Hưng tự kiểm tra CI. | SCRUM-94/103/113/115 — Đồng bộ AI-119 và kiểm tra điều kiện tích hợp |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -264,6 +265,7 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-117](#ai-117) | SCRUM-113/117/140/141/115 — Đồng bộ AI-116, yêu cầu review và kiểm tra điều kiện tích hợp | 18/12/2026, giờ truy cập AI chưa xác nhận | [AI-116](https://github.com/ThanhDu14/WikiCook/commit/1f7c4c586f3327882177af9485e1c5cba01c289c), [yêu cầu review](https://github.com/ThanhDu14/WikiCook/pull/201#issuecomment-7846286240), [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199) |
 | [AI-118](#ai-118) | SCRUM-94/103/115 — Kiểm thử bổ sung, tự động hóa kiểm tra RC và đối chiếu quản lý | 18/12/2026, giờ truy cập AI chưa xác nhận | Commit kiểm thử cục bộ `41f0753` trên `test/SCRUM-94-103-rc-automation`, tài liệu `6fc7aba` trên `docs/SCRUM-115-rc-checklist`, [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199) |
 | [AI-119](#ai-119) | SCRUM-94/103/115/113 — Mở PR nghiệm thu thử, đồng bộ nhánh và cập nhật Jira | 19/12/2026, giờ truy cập AI chưa xác nhận | [PR #202](https://github.com/ThanhDu14/WikiCook/pull/202), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199), [PR #198](https://github.com/ThanhDu14/WikiCook/pull/198), [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [SCRUM-94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10099), [SCRUM-103](https://wikicook.atlassian.net/browse/SCRUM-103?focusedCommentId=10100), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115?focusedCommentId=10101) |
+| [AI-120](#ai-120) | SCRUM-94/103/113/115 — Đồng bộ AI-119 và kiểm tra điều kiện tích hợp | 19/12/2026, giờ truy cập AI chưa xác nhận | [AI-119](https://github.com/ThanhDu14/WikiCook/commit/85167c3), [yêu cầu review #202](https://github.com/ThanhDu14/WikiCook/pull/202#issuecomment-7847616570), [CI #202](https://github.com/ThanhDu14/WikiCook/actions/runs/50345000139), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199) |
 
 ---
 
@@ -4701,6 +4703,20 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 | 5. Nội dung do AI tạo/sửa | Codex mở #202, push tài liệu #199 và AI-118 lên #198, đăng bình luận tiến độ cho ba task. Hai job CI của #196 đạt nhưng thiếu approval khi kiểm tra. Xác nhận xung đột với #199 khi ghép thử. Chưa merge #196. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng chỉ định các nhánh, phạm vi cập nhật Jira và điều kiện merge. Chưa xác nhận Hưng tự kiểm tra CI. |
 | 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #202](https://github.com/ThanhDu14/WikiCook/pull/202), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199), [PR #198](https://github.com/ThanhDu14/WikiCook/pull/198), [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [SCRUM-94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10099), [SCRUM-103](https://wikicook.atlassian.net/browse/SCRUM-103?focusedCommentId=10100), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115?focusedCommentId=10101). |
+
+<a id="ai-120"></a>
+
+## Mục 120 — SCRUM-94/103/113/115 — Đồng bộ AI-119 và kiểm tra điều kiện tích hợp (19/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, giờ truy cập AI chưa xác nhận. |
+| 3. Prompt / yêu cầu đầu vào | “Push AI-119 lên nhánh Bug Bash luôn nhé, tag Duy và Dự vào PR #202 nhờ review giúp tôi, kiểm tra lại CI #202 và PR #196 nếu đủ điều kiện thì merge và xử lý conflict #199 luôn nhé” |
+| 4. Mục đích sử dụng AI | Điều phối review và rà soát khả năng tích hợp trước RC. |
+| 5. Nội dung do AI tạo/sửa | Codex push AI-119 lên #198, tag Duy và Dự và gửi yêu cầu review #202 qua GitHub CLI. CI #202 và #196 đều qua, cả hai thiếu approval. Git merge-tree ghi nhận xung đột kịch bản giữa #196 và #199. Chưa merge hoặc thay đổi kịch bản. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng chỉ định người review và điều kiện merge. Chưa xác nhận Hưng tự kiểm tra CI. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [AI-119](https://github.com/ThanhDu14/WikiCook/commit/85167c3), [yêu cầu review #202](https://github.com/ThanhDu14/WikiCook/pull/202#issuecomment-7847616570), [CI #202](https://github.com/ThanhDu14/WikiCook/actions/runs/50345000139), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199). |
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 
