@@ -132,6 +132,7 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-113](#ai-113) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 18/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-113, không kèm lịch sử chat | Hưng chọn phạm vi đồng bộ, chuẩn bị hai ca live, chạy thử Recipe Editor và kiểm tra Bug Bash. Chưa xác nhận Hưng tự chạy lại. | SCRUM-94/103/108/141 — Kiểm tra trước RC và đồng bộ Spec Kit |
 | [AI-114](#ai-114) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 18/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-114, không kèm lịch sử chat | Hưng yêu cầu cập nhật tài liệu và chuẩn bị checklist. Chưa xác nhận Hưng tự kiểm chứng bản sửa hoặc chạy nghiệm thu RC. | SCRUM-115/94/103 — Cập nhật tài liệu quản lý và chuẩn bị nghiệm thu RC |
 | [AI-115](#ai-115) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 18/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-115, không kèm lịch sử chat | Hưng xác định phạm vi kiểm thử, yêu cầu cô lập dữ liệu và chỉ dùng mock. Chưa xác nhận Hưng tự chạy hoặc duyệt kết quả. | SCRUM-94/103/111/115 — Kiểm thử tích hợp trước RC và rà soát PDF |
+| [AI-116](#ai-116) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 18/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-116, không kèm lịch sử chat | Hưng yêu cầu merge #194, cập nhật Jira, hoàn thiện công cụ xuất PDF và rà nhật ký nhóm. Chưa xác nhận Hưng tự kiểm thử hoặc đối chiếu số liệu. | SCRUM-113/117/140/141 — Tích hợp #194, cập nhật Bug, xuất PDF và rà nhật ký nhóm |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -256,6 +257,7 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-113](#ai-113) | SCRUM-94/103/108/141 — Kiểm tra trước RC và đồng bộ Spec Kit | 18/12/2026, giờ truy cập AI chưa xác nhận | [PR #196](https://github.com/ThanhDu14/WikiCook/commit/30bc5dd), [Bug Bash](https://github.com/ThanhDu14/WikiCook/commit/c6d8b01), [PR #197](https://github.com/ThanhDu14/WikiCook/pull/197) ([7e3c315](https://github.com/ThanhDu14/WikiCook/commit/7e3c315)) |
 | [AI-114](#ai-114) | SCRUM-115/94/103 — Cập nhật tài liệu quản lý và chuẩn bị nghiệm thu RC | 18/12/2026, giờ truy cập AI chưa xác nhận | [PR #184](https://github.com/ThanhDu14/WikiCook/pull/184), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) và commit cục bộ `9b81ff9` trên `docs/SCRUM-115-rc-checklist`. |
 | [AI-115](#ai-115) | SCRUM-94/103/111/115 — Kiểm thử tích hợp trước RC và rà soát PDF | 18/12/2026, giờ truy cập AI chưa xác nhận | [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [PR #197](https://github.com/ThanhDu14/WikiCook/pull/197), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199) và báo cáo `docs/test/pa5-integration-2026-12-18.md` tại commit cục bộ `90b7101`. |
+| [AI-116](#ai-116) | SCRUM-113/117/140/141 — Tích hợp #194, cập nhật Bug, xuất PDF và rà nhật ký nhóm | 18/12/2026, giờ truy cập AI chưa xác nhận | [PR #194](https://github.com/ThanhDu14/WikiCook/pull/194), [PR #201](https://github.com/ThanhDu14/WikiCook/pull/201), [SCRUM-140](https://wikicook.atlassian.net/browse/SCRUM-140?focusedCommentId=10097), [SCRUM-141](https://wikicook.atlassian.net/browse/SCRUM-141?focusedCommentId=10098) |
 
 ---
 
@@ -4637,6 +4639,20 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 | 5. Nội dung do AI tạo/sửa | Codex dựng bốn stack riêng, chạy 7 ca trình duyệt Recipe Editor, 77 unit test backend và các ca planner 01, 03, 05, biến thể AUTO của 12. Codex lưu các lần thử chưa thành công và kết quả chạy lại, sửa hướng dẫn demo, checklist và năm liên kết. Bản xuất thử 29 PDF sau điều chỉnh có 455 trang. Chưa nghiệm thu RC, chưa gọi Gemini thật và chưa xác minh trên thiết bị vật lý. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng xác định phạm vi kiểm thử, yêu cầu cô lập dữ liệu và chỉ dùng mock. Chưa xác nhận Hưng tự chạy hoặc duyệt kết quả. |
 | 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [PR #197](https://github.com/ThanhDu14/WikiCook/pull/197), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199) và báo cáo `docs/test/pa5-integration-2026-12-18.md` tại commit cục bộ `90b7101`. |
+
+<a id="ai-116"></a>
+
+## Mục 116 — SCRUM-113/117/140/141 — Tích hợp #194, cập nhật Bug, xuất PDF và rà nhật ký nhóm (18/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 18/12/2026, giờ truy cập AI chưa xác nhận. |
+| 3. Prompt / yêu cầu đầu vào | “Tiến hành P0.1, P0.2, P0.3 và P1.1 theo đề xuất nhé, merge PR #194, cập nhật Jira, hoàn thiện công cụ xuất PDF và audit AI log của cả nhóm giúp tôi.” |
+| 4. Mục đích sử dụng AI | Chuẩn bị nghiệm thu PA5 và đối chiếu số liệu báo cáo AI với các nhánh chưa merge. |
+| 5. Nội dung do AI tạo/sửa | Codex merge #194, chuyển hai Bug sang In Review, sửa liên kết và phân trang PDF trên #201, đóng gói thử 72 tài liệu, phát hiện và sửa hai trang tiêu đề sơ đồ đứng riêng. Codex ghép thử kịch bản #196 và #199 ở máy cục bộ, lập bảng rà soát 275 mục trên main và 16 mục riêng của #182 và #198 trước khi ghi mục này. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu merge #194, cập nhật Jira, hoàn thiện công cụ xuất PDF và rà nhật ký nhóm. Chưa xác nhận Hưng tự kiểm thử hoặc đối chiếu số liệu. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #194](https://github.com/ThanhDu14/WikiCook/pull/194), [PR #201](https://github.com/ThanhDu14/WikiCook/pull/201), [SCRUM-140](https://wikicook.atlassian.net/browse/SCRUM-140?focusedCommentId=10097), [SCRUM-141](https://wikicook.atlassian.net/browse/SCRUM-141?focusedCommentId=10098). |
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 
