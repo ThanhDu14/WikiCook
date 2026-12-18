@@ -18,6 +18,7 @@
 | :---: | :---: | :--- | :--- |
 | **08/12/2026** | `v3.0` | Final Edition (`SCRUM-109`): the PA1 proposal is kept as written; a *Final product status* line under each feature of Section 3, a note in Section 2.2 and in Section 4.8 state what the final product on `main` (`d580fbb`, 08/12/2026) delivers, and the duplicated "What it does" line of Section 3.1 is removed. Features 3.8 (collections, PR #134) and 3.9 (nutrition, PR #143) are recorded as in progress. Earlier versions are in the Git history of this file. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 | **16/12/2026** | `v3.1` | Final sync (`SCRUM-109`) with `main` at `9153e21`: a *Final product status (v3.1)* line is added under the features whose delivery changed after PR #119 (Recipe Detail page, meal-plan import into the shopping list), #134 (collections), #143 (nutrition and allergens), #150 (Cooking Mode reads the recipe API), #187 (Cooksnaps kept on account deletion) and #188 (verified e-mail on reviews and reports). The `v3.0` lines are kept. The `v3.0` row was approved and merged on GitHub by Nguyễn Thành Dự on 09/12/2026 (PR #151); no review by Trần Nguyễn Công Chung is recorded there. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
+| **18/12/2026** | `v3.1.1` | Re-checked on `main` at `775b976` after Hiển's review of PR #194: 3.4 shopping list has two views since PR #189; 3.7 is *Delivered in part*, as Vision 5.7. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 
 ---
 
@@ -143,7 +144,7 @@ WikiCook provides a robust suite of **10 core feature modules**, engineered to d
 - **What it does:** Automatically compiles ingredients from selected recipes or weekly meal plans into a consolidated shopping checklist, merging duplicate items and grouping entries by supermarket aisle category (Produce, Meat & Seafood, Spices & Condiments, Dairy & Eggs).
 - **Why it is useful:** Eliminates duplicate purchases, speeds up supermarket grocery trips, and guarantees no crucial seasoning or herb is forgotten before cooking begins.
 - **Final product status *(v3.0)*:** Delivered in part: the active list with custom items, archive and history, and merging and scaling of a recipe's ingredients in the backend. Importing a whole meal plan and opening the recipe import from a page are in an open pull request (#119); grouping by supermarket aisle and offline use are not built.
-- **Final product status *(v3.1, 16/12/2026)*:** Delivered in part: importing one recipe from its detail page and a whole meal plan now works (PR #119); the list is laid out dish by dish, ticks are saved, and the list can be copied as text or printed. Offline use, clearing bought items with undo and moving items between aisles are not built.
+- **Final product status *(v3.1, 16/12/2026)*:** Delivered in part: importing one recipe from its detail page and a whole meal plan now works (PR #119); the list has two views since PR #189, by dish ("Theo món") and by aisle ("Đi chợ (gộp theo quầy)"), ticks are saved, and the list can be copied as text or printed. Offline use, clearing bought items with undo and moving items between aisles are not built.
 
 ### 3.5. Interactive Hands-Free Cooking Mode & Integrated Timers
 
@@ -163,7 +164,7 @@ WikiCook provides a robust suite of **10 core feature modules**, engineered to d
 - **What it does:** Allows cooks to rate recipes on a 5-star scale, post text comments, share helpful modifications (e.g., "substituted fish sauce with soy sauce for vegan version"), and upload photos of their own finished results (*Cooksnaps*).
 - **Why it is useful:** Fosters social trust and community engagement, providing real-world proof of whether a recipe turns out as promised before someone attempts it.
 - **Final product status *(v3.0)*:** Delivered: 1–5 star ratings, comments with substitution tips, up to three Cooksnap photos per review, "helpful" votes and reports. The prompt to review at the end of Cooking Mode is not built.
-- **Final product status *(v3.1, 16/12/2026)*:** Delivered as in `v3.0`; posting, editing and reporting reviews and Cooksnaps needs a verified e-mail (PR #188). The prompt at the end of Cooking Mode is still not built.
+- **Final product status *(v3.1, 16/12/2026)*:** Delivered in part (as Vision 5.7, PO decision on PR #194): the prompt to review at the end of Cooking Mode (`UC-070-06`) is deferred; posting, editing and reporting reviews and Cooksnaps needs a verified e-mail (PR #188).
 
 ### 3.8. Personal Recipe Bookmarks & Custom Collections
 

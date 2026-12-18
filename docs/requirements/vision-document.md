@@ -4,7 +4,7 @@
 **Project Name:** WikiCook — Intelligent Culinary & Meal Planning Ecosystem  
 **Team:** Group 05  
 **Template:** Adapted from the RUP Vision template for small projects (`rup_vision_sp.docx`)  
-**Document Version:** 3.1 (Final Edition, final sync with the product on `main` at `9153e21`, Project Assignment 5, `SCRUM-109`)  
+**Document Version:** 3.1.1 (Final Edition, final sync with the product on `main` at `9153e21`, re-checked on `775b976` on 18/12/2026, Project Assignment 5, `SCRUM-109`)  
 **Date:** December 16, 2026 (`v3.0`: December 8, 2026; Second Edition: November 6, 2026)  
 
 ---
@@ -41,6 +41,7 @@
 | **06/11/2026** | `v2.0` | Second Edition final (`SCRUM-60`): aligned NFR-REL-10 and the `Build v0.5` row of §7.11 with the revised Project Plan (`SCRUM-59`): `db`, `app` and `web` containers healthy with no Redis, and `Build v0.5` on 05/11/2026 (Moodle deadline 00:00, 08/11/2026). No TA feedback on PA2 was received as of 06/11/2026 (`SCRUM-47`), so every change in this edition comes from an internal consistency audit against the Use-Case Model, the Use-Case Specifications and the revised Project Plan; see `Changes.md`, Section B. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 | **08/12/2026** | `v3.0` | Final Edition (`SCRUM-109`): aligned with the final product on `main` at `d580fbb` (08/12/2026). Added Section 5.12 (release status of each feature) and a *Final release* note under the features and workflows that the product delivers only in part; §1.2 states what the final release contains; §3.3, §4.1 and NFR-COM-06 drop Redis, which the product does not use, and name Google Gemini and the local media volume; §5.11, §8.1 – §8.3 now list the 68 use cases of Use-Case Model `v3.0` (adds `UC-010-05`, `UC-011-06`, `UC-070-07`, `UC-070-08`; closes model issue 7). Features `080` (PR #134) and `090` (PR #143) are recorded as in progress, not delivered. No feature added or removed. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 | **16/12/2026** | `v3.1` | Final sync (`SCRUM-109`) with `main` at `9153e21`, after PR #119 (Recipe Detail page, meal-plan import into the shopping list, S3 media), #134 (`080`), #143 (`090` with its administrator page), #150 (Cooking Mode reads the recipe API), #187 (Cooksnaps kept on account deletion) and #188 (verified e-mail on reviews and reports). A *Final release (v3.1)* note is added where the delivery changed; §5.12 is updated: features 5.1, 5.3, 5.5, 5.8, 5.9 and 5.10 are delivered, 5.2, 5.4, 5.6 and 5.7 in part (5.7 without the post-cooking prompt, `UC-070-06` deferred; PO decision on PR #194), with 59 of 68 use cases implemented, 4 partial and 5 deferred. §3.3 and §4.1 name the optional S3 + CloudFront media store and point to the C4 views of the Software Architecture Document; NFR-PRV-06 now lists Cooksnaps among the data kept anonymously (spec `011` FR-035). The `v3.0` row was approved and merged on GitHub by Nguyễn Thành Dự on 09/12/2026 (PR #151); no review by Trần Nguyễn Công Chung is recorded there. No feature added or removed. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
+| **18/12/2026** | `v3.1.1` | Re-checked on `main` at `775b976` after Hiển's review of PR #194: the shopping list has two views since PR #189, by dish and by aisle (§5.4, §6.1). | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 
 ---
 
@@ -314,7 +315,7 @@ The Smart Shopping List turns a confirmed meal plan, a single recipe or ad-hoc i
 
 *Final release (v3.0):* delivered in part (spec `040`): the active list with custom items, renaming, archive, history and restore, and ticking items. Import of one recipe with scaling, merging, unit conversion and provenance exists in the API but no page opens it yet; import from a meal plan is in PR #119. Aisle grouping, offline use and copy or print are not built.
 
-*Final release (v3.1, 16/12/2026):* delivered in part. Added since `v3.0`: import of one recipe from the Recipe Detail page and of a planned week (PR #119), the list laid out dish by dish with ticks saved on the server, and copying the list as text and printing it. Still not built: offline mode and background sync, clearing bought items with undo, moving an item to another aisle, and the two-column print layout.
+*Final release (v3.1, 16/12/2026):* delivered in part. Added since `v3.0`: import of one recipe from the Recipe Detail page and of a planned week (PR #119), the list with two views, by dish and by aisle ("Đi chợ (gộp theo quầy)", PR #189), ticks saved on the server, and copying the list as text (grouped by dish) and printing it. Still not built: offline mode and background sync, clearing bought items with undo, moving an item to another aisle, and the two-column print layout.
 
 ### 5.5. Hands-free Cooking Mode & Timers
 
@@ -459,7 +460,7 @@ flowchart TD
 
 *Final release (v3.0):* steps 1–11 run on the final product. Steps 12–13 do not: the planner hands the week over (`UC-030-05`, partial), but the meal-plan import into the shopping list is in PR #119 and aisle grouping is not built (Section 5.12).
 
-*Final release (v3.1, 16/12/2026):* steps 11–13 now run: the confirmed week is sent to the shopping list, scaled and merged (PR #119). The list is laid out dish by dish rather than by supermarket aisle (spec `040` US3, revised 09/12/2026); each item still keeps its aisle.
+*Final release (v3.1, 16/12/2026):* steps 11–13 now run: the confirmed week is sent to the shopping list, scaled and merged (PR #119). The list can be viewed dish by dish ("Theo món") or by supermarket aisle ("Đi chợ (gộp theo quầy)", PR #189).
 
 ### 6.2. Workflow 2 — Pantry Search & Hands-free Cooking
 
