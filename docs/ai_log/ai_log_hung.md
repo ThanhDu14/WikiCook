@@ -127,6 +127,8 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-108](#ai-108) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 16/12/2026, giờ truy cập AI chưa xác nhận | Prompt tóm lược ở AI-108, không kèm lịch sử chat | Hưng xác định hai vấn đề cần ghi nhận và người phân loại. Chưa có xác nhận Hưng tự rà lại bằng chứng hoặc Chung đã phân loại. | SCRUM-108 — Tạo hai Bug và cập nhật báo cáo kiểm thử |
 | [AI-109](#ai-109) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 17/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-109, không kèm lịch sử chat | Hưng chọn các ưu tiên và cho phép merge PR đạt yêu cầu. Chưa xác nhận Hưng tự chạy lại test hoặc kiểm tra từng ảnh. | SCRUM-108 — Kiểm tra minh chứng và rà soát PR #184, #192, #189 |
 | [AI-110](#ai-110) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 17/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-110, không kèm lịch sử chat | Hưng yêu cầu rà soát, chọn sửa cả ba vấn đề và cho phép approve, merge khi đạt. Chưa xác nhận Hưng tự kiểm thử hoặc triển khai AWS. | PR #195 — Rà soát và sửa triển khai AWS |
+| [AI-111](#ai-111) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 18/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-111, không kèm lịch sử chat | Hưng yêu cầu cô lập Docker và giữ dữ liệu gốc. Chưa xác nhận Hưng tự chạy hoặc duyệt kết quả. | SCRUM-111 — Kiểm tra ba luồng demo trước RC |
+| [AI-112](#ai-112) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 18/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-112, không kèm lịch sử chat | Hưng yêu cầu lập hai Bug, sửa, kiểm tra rồi mở PR nếu đạt. Chưa xác nhận Hưng tự kiểm thử. | SCRUM-140 và SCRUM-141 — Lọc món và khẩu phần nhập |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -246,6 +248,8 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-108](#ai-108) | SCRUM-108 — Tạo hai Bug và cập nhật báo cáo kiểm thử | 16/12/2026, giờ truy cập AI chưa xác nhận | [Báo cáo 9 ca](../test/test-report.md), [SCRUM-138](https://wikicook.atlassian.net/browse/SCRUM-138), [SCRUM-139](https://wikicook.atlassian.net/browse/SCRUM-139), [badge](../test/evidence/scrum-108-2026-12-16/100-03-mod-recheck.png) và [audit ở 360 px](../test/evidence/scrum-108-2026-12-16/100-ux-audit-logs.png). |
 | [AI-109](#ai-109) | SCRUM-108 — Kiểm tra minh chứng và rà soát PR #184, #192, #189 | 17/12/2026, giờ truy cập AI chưa xác nhận | [Báo cáo](../test/test-report.md), [SHA-256](../test/evidence/scrum-108-2026-12-16/SHA256SUMS), [#184](https://github.com/ThanhDu14/WikiCook/pull/184), [review #192](https://github.com/ThanhDu14/WikiCook/pull/192#pullrequestreview-6386116170), [#189](https://github.com/ThanhDu14/WikiCook/pull/189) |
 | [AI-110](#ai-110) | PR #195 — Rà soát và sửa triển khai AWS | 17/12/2026, giờ truy cập AI chưa xác nhận | [Sửa script](https://github.com/ThanhDu14/WikiCook/commit/33dc432), [review](https://github.com/ThanhDu14/WikiCook/pull/195#pullrequestreview-6394005993), [merge](https://github.com/ThanhDu14/WikiCook/commit/775b976) |
+| [AI-111](#ai-111) | SCRUM-111 — Kiểm tra ba luồng demo trước RC | 18/12/2026, giờ truy cập AI chưa xác nhận | [Bản main](https://github.com/ThanhDu14/WikiCook/commit/775b976), [Báo cáo chạy thử](https://github.com/ThanhDu14/WikiCook/blob/64705ed/docs/management/reports/sprint-05/scrum-111-pre-rc-2026-12-18.md) |
+| [AI-112](#ai-112) | SCRUM-140 và SCRUM-141 — Lọc món và khẩu phần nhập | 18/12/2026, giờ truy cập AI chưa xác nhận | [Lọc món](https://github.com/ThanhDu14/WikiCook/commit/9b80aab), [khẩu phần](https://github.com/ThanhDu14/WikiCook/commit/7057124), [kịch bản và kết quả](https://github.com/ThanhDu14/WikiCook/commit/64705ed) |
 
 ---
 
@@ -4557,6 +4561,34 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 | 5. Nội dung do AI tạo/sửa | Codex tái hiện thông báo thành công sai khi rollback bằng mô phỏng, sửa 2 script, 2 tệp output Terraform và README. Codex chạy Terraform 1.12.2 fmt và validate ba cấu hình, ShellCheck, Bash syntax và 15 tình huống giả lập đạt, sau đó approve và merge #195. Mô phỏng migration chỉ kiểm tra điều kiện trước dump. Không chạy AWS apply, nhập dữ liệu thật hay xác nhận hệ thống live. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu rà soát, chọn sửa cả ba vấn đề và cho phép approve, merge khi đạt. Chưa xác nhận Hưng tự kiểm thử hoặc triển khai AWS. |
 | 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Sửa script](https://github.com/ThanhDu14/WikiCook/commit/33dc432), [review](https://github.com/ThanhDu14/WikiCook/pull/195#pullrequestreview-6394005993), [merge](https://github.com/ThanhDu14/WikiCook/commit/775b976). |
+
+<a id="ai-111"></a>
+
+## Mục 111 — SCRUM-111 — Kiểm tra ba luồng demo trước RC (18/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 18/12/2026, giờ truy cập AI chưa xác nhận. |
+| 3. Prompt / yêu cầu đầu vào | “Tiến hành bước 1 theo đề xuất nhé, dựng Docker cô lập từ main mới nhất, giữ nguyên dataset và database hiện có, kiểm tra cả 3 luồng demo và cập nhật kịch bản nếu cần.” |
+| 4. Mục đích sử dụng AI | Kiểm tra kịch bản SCRUM-111 trên bản sao trước RC. |
+| 5. Nội dung do AI tạo/sửa | Codex dựng Docker riêng, chạy Chromium với AI mock, cập nhật kịch bản và báo cáo. Luồng đăng bài và nấu ăn đạt. Luồng thực đơn có món mặn trong gợi ý ăn chay và nhãn khẩu phần chưa đổi sau khi nhập. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu cô lập Docker và giữ dữ liệu gốc. Chưa xác nhận Hưng tự chạy hoặc duyệt kết quả. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Bản main](https://github.com/ThanhDu14/WikiCook/commit/775b976), [Báo cáo chạy thử](https://github.com/ThanhDu14/WikiCook/blob/64705ed/docs/management/reports/sprint-05/scrum-111-pre-rc-2026-12-18.md). |
+
+<a id="ai-112"></a>
+
+## Mục 112 — SCRUM-140 và SCRUM-141 — Lọc món và khẩu phần nhập (18/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 18/12/2026, giờ truy cập AI chưa xác nhận. |
+| 3. Prompt / yêu cầu đầu vào | “Tiến hành theo đề xuất nhé, tạo Jira Bug và xử lý cả 2 lỗi trên, kiểm tra lại nếu ổn thì push và mở PR luôn nhé” |
+| 4. Mục đích sử dụng AI | Khắc phục hai lỗi ghi nhận trong SCRUM-111. |
+| 5. Nội dung do AI tạo/sửa | Codex tạo Bug, sửa SQL, API và giao diện, thêm V507–508 và kiểm thử hồi quy. Kiểm tra lại bằng Chromium trên Docker cô lập với AI mock, xác nhận ba món phù hợp và nhãn 4,5 hoặc 6 người sau tải lại. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu lập hai Bug, sửa, kiểm tra rồi mở PR nếu đạt. Chưa xác nhận Hưng tự kiểm thử. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Lọc món](https://github.com/ThanhDu14/WikiCook/commit/9b80aab), [khẩu phần](https://github.com/ThanhDu14/WikiCook/commit/7057124), [kịch bản và kết quả](https://github.com/ThanhDu14/WikiCook/commit/64705ed). |
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 
