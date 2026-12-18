@@ -139,6 +139,7 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-120](#ai-120) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-120, không kèm lịch sử chat | Hưng chỉ định người review và điều kiện merge. Chưa xác nhận Hưng tự kiểm tra CI. | SCRUM-94/103/113/115 — Đồng bộ AI-119 và kiểm tra điều kiện tích hợp |
 | [AI-121](#ai-121) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-121, không kèm lịch sử chat | Hưng yêu cầu push AI-120 và xác định việc có thể chủ động làm. Chưa xác nhận Hưng tự kiểm tra CI. | SCRUM-113/115 — Đồng bộ AI-120 và rà soát PR, công việc trước RC |
 | [AI-122](#ai-122) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-122, không kèm lịch sử chat | Hưng chỉ định phạm vi, Docker cô lập, giữ dữ liệu và AI mock. Chưa xác nhận Hưng tự chạy hoặc duyệt bản phản tư. | SCRUM-94/103/112/115/117 — Tổng duyệt sáu PR, kiểm thử mock và kiểm tra gói PA5 |
+| [AI-123](#ai-123) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-123, không kèm lịch sử chat | Hưng giới hạn phạm vi ở timeout, yêu cầu mock, chỉ định người nhận và mục tiêu đóng task. Chưa xác nhận Hưng tự chạy lại. | SCRUM-103/115 — Sửa timeout tạo thực đơn và điều phối chốt RC |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -270,6 +271,7 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-120](#ai-120) | SCRUM-94/103/113/115 — Đồng bộ AI-119 và kiểm tra điều kiện tích hợp | 19/12/2026, giờ truy cập AI chưa xác nhận | [AI-119](https://github.com/ThanhDu14/WikiCook/commit/85167c3), [yêu cầu review #202](https://github.com/ThanhDu14/WikiCook/pull/202#issuecomment-7847616570), [CI #202](https://github.com/ThanhDu14/WikiCook/actions/runs/50345000139), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199) |
 | [AI-121](#ai-121) | SCRUM-113/115 — Đồng bộ AI-120 và rà soát PR, công việc trước RC | 19/12/2026, giờ truy cập AI chưa xác nhận | [AI-120](https://github.com/ThanhDu14/WikiCook/commit/cffe20fba1fe7d7a72e13b9419897aea096de0f7), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199), [CI #200](https://github.com/ThanhDu14/WikiCook/actions/runs/50317082139) |
 | [AI-122](#ai-122) | SCRUM-94/103/112/115/117 — Tổng duyệt sáu PR, kiểm thử mock và kiểm tra gói PA5 | 19/12/2026, giờ truy cập AI chưa xác nhận | [AI-121](https://github.com/ThanhDu14/WikiCook/commit/cdf97a5), [#202](https://github.com/ThanhDu14/WikiCook/pull/202), bản ghép cục bộ 415eb44, bản nháp badfcac và output/pdf/AUDIT-19.md cục bộ |
+| [AI-123](#ai-123) | SCRUM-103/115 — Sửa timeout tạo thực đơn và điều phối chốt RC | 19/12/2026, giờ truy cập AI chưa xác nhận | [Bình luận #196](https://github.com/ThanhDu14/WikiCook/pull/196#issuecomment-7848125411), commit cục bộ cfcc341, wc-timeout19/shots/browser-results.json và PA5-ke-hoach-chot-RC.md |
 
 ---
 
@@ -4749,6 +4751,20 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 | 5. Nội dung do AI tạo/sửa | Codex push AI-121, ghép thử #196–199, #201–202, kiểm tra cài mới và nâng cấp, chạy 30 test nháp và 4 ca trình duyệt hẹp, kiểm thử mock mở rộng (6/7 qua, timeout 504 qua khi thử Nginx 90 giây), phát hiện ô hẹn giờ hẹp và thiếu ảnh từng bước. Tạo hai bản vá thử, đối chiếu 79 PDF, log nhóm và 11 task, soạn bản phản tư nháp. Chưa nghiệm thu RC hoặc AI thật. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng chỉ định phạm vi, Docker cô lập, giữ dữ liệu và AI mock. Chưa xác nhận Hưng tự chạy hoặc duyệt bản phản tư. |
 | 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [AI-121](https://github.com/ThanhDu14/WikiCook/commit/cdf97a5), [#202](https://github.com/ThanhDu14/WikiCook/pull/202), bản ghép cục bộ 415eb44, bản nháp badfcac và output/pdf/AUDIT-19.md cục bộ. |
+
+<a id="ai-123"></a>
+
+## Mục 123 — SCRUM-103/115 — Sửa timeout tạo thực đơn và điều phối chốt RC (19/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, giờ truy cập AI chưa xác nhận. |
+| 3. Prompt / yêu cầu đầu vào | “Tiến độ hiện tại của PA5 ra sao rồi , và tại sao tôi càng làm thì càng nhiều việc cần xử lý vậy??” và “Tiến hành theo đề xuất nhé, chỉ xử lý lỗi timeout AI, kiểm thử bằng mock thôi. Tag Duy, Chung và Dự nhờ ưu tiên review các PR của tôi để sớm chốt RC, từ giờ tập trung đóng các task hiện có nhé, đưa ra 1 file md plan cho từng thành viên trong nhóm nói họ cần giải quyết những gì nehs” |
+| 4. Mục đích sử dụng AI | Tập trung vào việc đang mở và tránh 504 khi dịch vụ trả thực đơn dự phòng. |
+| 5. Nội dung do AI tạo/sửa | Codex đối chiếu Jira và GitHub, tag ba người trên #196, lập kế hoạch năm thành viên và đặt timeout 90 giây cho API tạo thực đơn. Lần đầu lỗi 404, bổ sung proxy_pass rồi chạy lại TC-UC-031-01-07 với mock trong Docker riêng. HTTP 200 sau 60,30 giây, AUTO_NO_AI, không trừ lượt, phản hồi muộn không thay thế kết quả. Chưa nghiệm thu RC. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng giới hạn phạm vi ở timeout, yêu cầu mock, chỉ định người nhận và mục tiêu đóng task. Chưa xác nhận Hưng tự chạy lại. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Bình luận #196](https://github.com/ThanhDu14/WikiCook/pull/196#issuecomment-7848125411), commit cục bộ cfcc341, wc-timeout19/shots/browser-results.json và PA5-ke-hoach-chot-RC.md. |
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 
