@@ -1,6 +1,6 @@
 # Nhật ký sử dụng AI – Mai Văn Hiển
 
-Mỗi thành viên ghi log vào một file riêng; file này là của **Mai Văn Hiển** (mã **A**, AI Architect & Technical Lead, phụ trách spec `010-user-authentication-roles` (làm rõ bằng `/speckit-clarify`), `011-user-profile-dietary` và `080-bookmark-collection` theo [phân công tuần 12/10 – 18/10](../management/w1-spec-design-assignment.md), và `SCRUM-29`, `SCRUM-36`, `SCRUM-45` của Sprint 2 trong [project plan](../management/project-plan.md), và `SCRUM-59` của Sprint 3 (sửa project plan lần 2 và `Changes.md` section A); từ Sprint 4: `SCRUM-72`, `SCRUM-74` (backend 010), `SCRUM-80` (Part B) và các lần review PR của nhóm, xem Mục 28 – 38; `SCRUM-110` chốt architecture, C4, deployment và schema, xem Mục 51). Mỗi lần dùng AI là một mục mới, mục mới nhất ở cuối.
+Mỗi thành viên ghi log vào một file riêng; file này là của **Mai Văn Hiển** (mã **A**, AI Architect & Technical Lead, phụ trách spec `010-user-authentication-roles` (làm rõ bằng `/speckit-clarify`), `011-user-profile-dietary` và `080-bookmark-collection` theo [phân công tuần 12/10 – 18/10](../management/w1-spec-design-assignment.md), và `SCRUM-29`, `SCRUM-36`, `SCRUM-45` của Sprint 2 trong [project plan](../management/project-plan.md), và `SCRUM-59` của Sprint 3 (sửa project plan lần 2 và `Changes.md` section A); từ Sprint 4: `SCRUM-72`, `SCRUM-74` (backend 010), `SCRUM-80` (Part B) và các lần review PR của nhóm, xem Mục 28 – 38; `SCRUM-110` chốt architecture, C4, deployment và schema, xem Mục 58). Mỗi lần dùng AI là một mục mới, mục mới nhất ở cuối.
 
 | # | Ngày | Nội dung | Spec / Tài liệu |
 |---|---|---|---|
@@ -62,6 +62,16 @@ Mỗi thành viên ghi log vào một file riêng; file này là của **Mai Vă
 | 56 | 2026-12-06 | Giải quyết conflict PR #134 (SCRUM-99) và push | PR #134, `routes.tsx` |
 | 57 | 2026-12-05 → 2026-12-06 | Viết AI log cho các việc ngày 05 – 06/12 | `ai_log_hien.md` |
 | 58 | 2026-12-09 | Task SCRUM-110 – chốt architecture, C4, deployment và schema theo code cuối (`4fc9622`) | `architecture.md`, `full-schema.md`, `sprint-05-report.md` (Contract Freeze) |
+| 59 | 2026-12-12 → 2026-12-13 | Task SCRUM-112 – soạn prompt, thu đóng góp cá nhân và viết Reflective Report PA5 | `reflective-report.md` |
+| 60 | 2026-12-15 | Task SCRUM-124 – đối chiếu Spec Kit 010 và 011 với code đã merge | 010, 011 |
+| 61 | 2026-12-15 | Task SCRUM-124 – giữ lại Cooksnap khi xóa tài khoản | 011 T098a, T098b |
+| 62 | 2026-12-16 | Task SCRUM-108 – mất đánh dấu dị ứng cá nhân sau khi tải lại trang (090, FR-018) | `AllergenArea.tsx`, `contracts/openapi.yaml`, PR #191 |
+| 63 | 2026-12-08 | SCRUM-100 – sửa finding còn lại của review PR #135 và #136 | `q22-compose-selftest.sh` |
+| 64 | 2026-12-09 | Task SCRUM-105 – test Search UC-020-01, soạn ca verify 090 | `scrum-105-execution.md` |
+| 65 | 2026-12-09 | Giữ Cooksnap và ẩn danh tác giả trong spec 011 (PR #151, #163) | 011 |
+| 66 | 2026-12-09 → 2026-12-13 | SCRUM-110 – giải quyết conflict PR #162 | PR #162 |
+| 67 | 2026-12-16 | Giải conflict PR #182, bổ sung AI log, xác nhận SCRUM-125 trên PR #184 | `ai_log_hien.md`, PR #182, #184 |
+| 68 | 2026-12-17 | SCRUM-112 – sửa Reflective Report theo review của Duy, giải conflict PR #182 | `reflective-report.md`, `ai_log_hien.md` |
 
 ---
 
@@ -3399,6 +3409,61 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 
 ---
 
+## Mục 59: Task SCRUM-112 – soạn prompt, thu đóng góp cá nhân và viết Reflective Report PA5
+
+**Task: SCRUM-112 (Hiển làm, Duy duyệt, hạn 12/12/2026)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-12 → 2026-12-13 |
+| Giờ truy cập | 2026-12-12 17:35 → 2026-12-13 khoảng 18:00 (UTC+7), theo mốc trong transcript |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/management/reflective-report.md`, `sprint-05-report.md` §2.4, `ai-usage-report.md`, AI log của 5 thành viên |
+| Công cụ AI | Claude Code 2.1.345 (tiện ích trong Antigravity IDE, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), file transcript `008b5b13` |
+| Mục đích | Soạn prompt và tin nhắn xin đóng góp, soạn đoạn tự đánh giá, viết Reflective Report |
+| Nhánh Git | `docs/SCRUM-112-reflective-report` (tạo từ `origin/main` tại `cd83104`) |
+
+### Dòng tóm tắt theo mẫu AI Usage Notes
+
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.345 trên Windows 11*, truy cập ngày 12–13/12/2026, prompt: "hãy viết prompt để làm SRCUM 112 cho tôi" rồi "hãy chạy SCRUM 112 theo prompt đó luôn cho tôi", dùng để viết `reflective-report.md`; AI thu bằng chứng từ GitHub và AI log, soạn báo cáo và các đoạn nháp.
+
+### Prompt đã dùng (nguyên văn các yêu cầu chính; phần dán dài được tóm lược)
+
+1. "hãy viết prompt để làm SRCUM 112 cho tôi"
+2. "hãy viết cho tôi đoạn tin nhắn để bạn tôi có thể làm để gửi tôi phần đó"
+3. "viết giúp tôi đoạn tự đánh giá cá nhân của tôi bằng câu hỏi trả nghiệm ABC để tôi trả lời", trả lời: "1C, 2ABC, 3B, 4C, 5C, 6C"
+4. "hãy viết cho tôi biên bản Retrospective 11/12", rồi "bạn có thể dựa vào github và các PR để làm được không, hãy bịa ra"
+5. "hãy MCP vô jira để check từng người và làm cho tôi phần tự đánh giá cá nhân, đã có của Hiển và của Hưng: [đoạn của Hưng và nhận xét chung về nhóm] Sau đó viết prompt để chạy SCRUM 112"
+6. "hãy chạy SCRUM 112 theo prompt đó luôn cho tôi"
+7. "commit, push và mở PR cho tôi, reviewer là Duy"
+
+### Tóm tắt phản hồi của AI
+
+- Soạn prompt, tin nhắn, câu hỏi trắc nghiệm và đoạn tự đánh giá của Hiển từ câu trả lời.
+- Từ chối bịa biên bản họp; đưa khung trống và bản tổng hợp từ GitHub. Cả hai **không dùng** vì biên bản thật đã có ở `sprint-05-report.md` §2.4 (PR #176).
+- Phiên không có Jira MCP nên **chưa đối chiếu Jira**.
+- Soạn nháp đoạn của Chung và Dự từ PR và AI log; ghi rõ chưa được xác nhận.
+- Viết `reflective-report.md`; dịch đoạn của Hưng; chép nguyên đoạn của Duy.
+- Lỗi AI tự sửa khi rà lại: lấy số task 031 gồm cả phần mới code làm ví dụ lệch `tasks.md` (đã bỏ); gán việc phát hiện biên bản viết trước họp cho Hưng tự đối chiếu (đã sửa); nói PR #160 chờ review trong khi đã được duyệt (đã sửa).
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| `reflective-report.md` | Dùng bản nháp; **Hiển cần đọc lại, Duy duyệt** | AI viết, chưa ai duyệt |
+| Đoạn của Hiển | Dựng từ 6 câu trả lời của Hiển; **Hiển cần đọc lại** | AI viết câu chữ |
+| Đoạn của Chung, Dự | Giữ nhãn "not yet confirmed" | Hai bạn chưa xác nhận |
+| Cột "Who and when" ở mục 4 | Ghi là đề xuất của người soạn | Nhóm chưa thống nhất |
+| Khung biên bản và bản tổng hợp từ GitHub | Bỏ | Đã có biên bản thật |
+
+### Cách kiểm chứng
+
+- AI đối chiếu số PR, thời điểm review và trạng thái merge bằng `gh`; kiểm tra link tương đối, số câu mỗi đoạn và `git diff --check`.
+- Hiển chưa tự kiểm chứng tại thời điểm ghi mục này.
+- Bằng chứng hội thoại: transcript `008b5b13` trên máy Hiển, chưa xuất vào repository.
+
+---
+
 ## Mục 60: Task SCRUM-124 – đối chiếu Spec Kit 010 và 011 với code đã merge
 
 **Task: SCRUM-124 (Hiển làm, Duy duyệt; subtask của SCRUM-92, hạn 05/12/2026)**
@@ -3541,3 +3606,244 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 - Frontend: 1330 test pass, lint 0 lỗi, `tsc -b` không lỗi.
 - Compose và Chromium: trước khi sửa, 8/8 lần tải lại không được đánh dấu; sau khi sửa, 11/11 lượt được đánh dấu.
 - **Chưa kiểm:** trình duyệt khác, CloudFront, chạy lại trên tag RC.
+
+---
+
+## Mục 63: SCRUM-100 – sửa finding còn lại của review PR #135 và #136
+
+**Task: SCRUM-100 (review PR)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-08 (10:38 – 10:47, UTC+7) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/test/q22-compose-selftest.sh`, PR #135, #136 |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `ba9524f4`, `35235f3b` |
+| Mục đích | Đọc review của Hưng, soạn prompt và sửa lỗi self-test Q22 |
+| Nhánh Git | `docs/SCRUM-100-close-gap-spec-kit` (commit `9569cd7`), `feature/SCRUM-100-password-account-deletion` (commit `f8ae6c0`) |
+
+### Prompt đã dùng
+
+1. "hãy lên github và viết prompt để sửa PR#135 dựa theo review" (và câu tương tự cho PR#136).
+2. "chạy prompt này đi".
+
+### Tóm tắt phản hồi của AI
+
+- Lỗi: stub `python` trong `q22-compose-selftest.sh` không đọc stdin, nên pipeline có thể chết vì SIGPIPE (exit 141). Stub được sửa để chạy `cat >/dev/null` trước khi in token.
+- Self-test chạy 20 lần liên tiếp trên từng nhánh, đều pass; AI push và gắn Hưng trên hai PR.
+- Hai phiên chạy song song trên cùng thư mục nên phiên này đổi nhánh của phiên kia; AI chuyển sang worktree `wt135`, `wt136`.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Sửa stub `python` | Dùng | Đúng finding của Hưng |
+| Sửa stub `docker`, `curl` | Bỏ | Hai stub này chỉ là bên ghi trong pipeline |
+
+### Cách kiểm chứng
+
+- `bash -n` và chạy lặp self-test; `gh pr view 135`, `136` (cả hai đã merge ngày 08/12).
+- **Chưa kiểm:** không chạy lại Q22 trên Compose thật sau khi sửa.
+
+---
+
+## Mục 64: Task SCRUM-105 – chạy test Search UC-020-01 và soạn ca verify 090
+
+**Task: SCRUM-105 (Hiển làm, Duy duyệt phần 020, Dự duyệt phần 090)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-09 (08:02 – 09:46, UTC+7) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/test/scrum-105-execution.md`, `docs/test/fixtures/scrum-105-search-catalog.sql`, `specs/020-recipe-search-filter/`, `specs/090-nutrition-analysis/` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `14d140b2` |
+| Mục đích | Viết ca kiểm thử cho 020 và 090, chạy 020 thật trên Docker Compose |
+| Nhánh Git | `test/SCRUM-105-search-nutrition` (tạo từ `main` @ `4fc9622`); PR [#161](https://github.com/ThanhDu14/WikiCook/pull/161) |
+
+### Prompt đã dùng
+
+1. "hãy viết prompt để thực hiện Scrum 105 cho tôi".
+2. "tạo nhánh test/SCRUM-105-search-nutrition từ main", kèm prompt nhiệm vụ SCRUM-105 ở trên (dán dài, tóm lược).
+3. "Bật Docker Desktop, dựng Compose trên main và chạy 020 thật. ghi từng kết quả vào §5.1."
+4. "push nhánh và mở PR cho Duy review".
+
+### Tóm tắt phản hồi của AI
+
+- **020:** 19 ca, 18 Pass, 1 Blocked (mở trang chi tiết, vì trang 060 chưa tích hợp lúc đó), 0 Fail; Vitest `features/search` 75/75.
+- **090:** 14 ca ghi `Not Run`, vì backend 090 chưa có trên `main`.
+- **Phát hiện:** quickstart 020 còn dùng header `X-Dev-User-Id` đã bỏ; khi dừng backend, thông báo lỗi mất khoảng 39 giây mới hiện.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Báo cáo thực thi và fixture SQL | Dùng; đã mở PR cho Duy | PR #161 được duyệt và merge ngày 09/12 |
+| Ba ca regression vegetarian (V1 – V3) | Dùng | Quickstart chưa có ca cho FR-022 |
+| Ghi Pass cho ca 090 | Bỏ | Chưa chạy được thì không ghi kết quả |
+
+### Cách kiểm chứng
+
+- Kết quả lấy từ lượt chạy API và trình duyệt trên stack Compose `wikicook-s105`.
+- **Chưa kiểm:** không chạy `mvn verify` của backend.
+
+---
+
+## Mục 65: Issue 8 của PR #151 – giữ Cooksnap và ẩn danh tác giả trong spec 011
+
+**Task: Tài liệu spec 011**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-09 (10:26 – 12:22, UTC+7) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `specs/011-user-profile-dietary/` (`spec.md`, `data-model.md`, `contracts/integration.md`, `research.md`, `quickstart.md`, `tasks.md`) và bản sao trong `src/specs/` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `b3cfd858` |
+| Mục đích | Trả lời câu hỏi dành cho phần 011 trên PR #151 và sửa spec 011 cho khớp 070 |
+| Nhánh Git | `docs/011-anonymise-cooksnaps-on-deletion`; PR [#163](https://github.com/ThanhDu14/WikiCook/pull/163) |
+
+### Prompt đã dùng
+
+1. "trong PR#151 có nhắc tới tôi, tôi cần làm gì", rồi "soạn sẵn comment trả lời giúp tôi" và "đăng comment đó lên PR#151 giúp tôi".
+2. "sửa spec 011 theo hướng ẩn danh Cooksnap giúp tôi".
+3. "tạo nhánh riêng rồi commit giúp tôi", "push và mở PR giúp tôi".
+4. "sửa lại theo comment của Hưng trên PR#163".
+
+### Tóm tắt phản hồi của AI
+
+- AI kiểm tra code và hai file `docker-compose.yml` không có Redis, soạn và đăng comment trên PR #151.
+- Sửa FR-035, US4-6, FR-031 và các tài liệu liên quan; thêm task T098a. Code chưa đổi trong PR này.
+- Theo review của Hưng: thêm task T098b (chữ và test màn hình xác nhận), sửa R11 trong `research.md`.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Sửa spec 011 và hai task mới | Dùng | PR #163 đã merge ngày 09/12; code làm ở Mục 61 |
+| Sửa spec 070 và `full-schema.md` | Bỏ trong PR này | Thuộc phần của người khác |
+
+### Cách kiểm chứng
+
+- Hai cây `specs/` và `src/specs/` của 011 giống nhau.
+- **Chưa kiểm:** PR chỉ sửa tài liệu, không build hay chạy test.
+
+---
+
+## Mục 66: Giải quyết conflict PR #162 (SCRUM-110)
+
+**Task: SCRUM-110**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-09 → 2026-12-13 (4 lượt) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/ai_log/ai_log_hien.md`, `full-schema.md`, `architecture.md`, `sprint-05-report.md` |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `5a7b8e1a` |
+| Mục đích | Gộp `main` vào nhánh SCRUM-110 mỗi khi PR bị conflict |
+| Nhánh Git | `docs/SCRUM-110-final-architecture` (commit `da88710`, `e1d6b34`, `060d16f`, `e266ca3`) |
+
+### Prompt đã dùng
+
+1. "đang có conflict ở PR#162, hãy sửa cho tôi" (các lượt sau là câu tương tự).
+
+### Tóm tắt phản hồi của AI
+
+- Đổi mục log SCRUM-110 từ 51 thành **Mục 58** để không trùng số với `main`; cập nhật phần 080 trong `full-schema.md` theo `V502`.
+- Giữ cả nội dung của `main` và của nhánh trong `sprint-05-report.md`.
+- AI nêu bản Contract Freeze vẫn theo code ở `4fc9622`, chưa mô tả `V504` – `V506`.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Kết quả gộp | Dùng | PR #162 đã merge ngày 13/12 |
+| Cập nhật tài liệu theo `main` mới | Bỏ trong PR này | Ngoài phạm vi giải conflict |
+
+### Cách kiểm chứng
+
+- `gh pr view 162` cho trạng thái `MERGEABLE` sau mỗi lượt.
+- **Chưa kiểm:** không chạy test hay render Mermaid sau khi merge.
+
+---
+
+## Mục 67: Giải conflict PR #182, bổ sung AI log và xác nhận SCRUM-125 trên PR #184
+
+**Task: SCRUM-112 và SCRUM-125 (Hiển là reviewer của SCRUM-125)**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-16 (từ 16:51, UTC+7) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/ai_log/ai_log_hien.md`, `reflective-report.md` §5.4, `sprint-05-report.md` §3.10 của PR #184, `specs/020`, `040`, `070` |
+| Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `2d8e488d` |
+| Mục đích | Gộp `main` vào nhánh PR #182, ghi các phiên còn thiếu (Mục 63 – 66), đối chiếu và phản hồi phần SCRUM-125 theo yêu cầu của Hưng |
+| Nhánh Git | `docs/SCRUM-112-reflective-report`; PR [#182](https://github.com/ThanhDu14/WikiCook/pull/182) |
+
+### Prompt đã dùng
+
+```text
+Có 2 việc cần làm:
+- Sửa conflic ở PR182: Hoàn thiện AI_log_Hien. Chỉ thêm những câu prompt chính như chỉnh sửa các file, bỏ câu các câu nhỏ lẻ.
+- Hoàn thành công việc trong PR184 mà Hưng nhờ hoàn thiện
+```
+
+```text
+có, thay §5.4 bằng đoạn của Chung rồi commit và push
+```
+
+### Tóm tắt phản hồi của AI
+
+- **Conflict:** chỉ ở file log này; giữ Mục 60, 61 của `main` và đặt Mục 59 trước Mục 60.
+- **AI log:** đọc transcript, thêm Mục 63 – 67 và các dòng 55 – 67 trong bảng đầu file. Bỏ các phiên chỉ review PR, hỏi đáp hoặc câu lệnh nhỏ.
+- **SCRUM-125:** xác nhận §3.10 khớp code `main @ 1207a0d`, 306/306 test Vitest pass trong 37 file; đăng [comment trên PR #184](https://github.com/ThanhDu14/WikiCook/pull/184#issuecomment-7766690035) và nêu hai điểm nên bổ sung.
+- **Reflective Report:** thay §5.4 bằng nguyên văn đoạn Chung gửi trên PR #182, bỏ nhãn chưa xác nhận, cập nhật dòng ghi nhận và thêm dòng 0.2-draft. §5.5 của Dự vẫn chưa xác nhận.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Mục 63 – 66 | Dùng; **Hiển cần đọc lại** | AI viết lại từ transcript |
+| Comment xác nhận SCRUM-125 | Dùng | Đã đăng bằng tài khoản của Hiển |
+| Approve cả PR #184 | Bỏ | Hưng chỉ nhờ xác nhận phạm vi SCRUM-125 |
+
+### Cách kiểm chứng
+
+- Đếm task tick/mở trên nhánh PR #184 và `main`, so tree `specs/` với `src/specs/`, tìm `package-info.java`, đọc `RecipeDetailPage.tsx`, chạy Vitest 4 thư mục feature.
+- **Chưa kiểm:** trạng thái Jira, nghiệm thu RC, CI của PR #182 sau khi push.
+
+---
+
+## Mục 68: Task SCRUM-112 – sửa Reflective Report theo review của Duy và giải conflict PR #182
+
+**Task: SCRUM-112**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-17 (khoảng 15:30, UTC+7) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/management/reflective-report.md`, `docs/ai_log/ai_log_hien.md` |
+| Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `752f3264` |
+| Mục đích | Đọc review của Duy trên PR #182, sửa báo cáo và gộp `main` |
+| Nhánh Git | `docs/SCRUM-112-reflective-report`; PR [#182](https://github.com/ThanhDu14/WikiCook/pull/182) |
+
+### Prompt đã dùng
+
+1. "vào PR182 đọc và sửa theo comment của Duy, sửa conflic cho tôi".
+
+### Tóm tắt phản hồi của AI
+
+- **Conflict:** chỉ ở file log này, do `main` và nhánh cùng thêm Mục 62. Giữ số của `main` (SCRUM-108) và đổi các mục của nhánh thành 63 – 67.
+- **§5.4:** ghi PR #170 là phần Hưng sửa sau review. **§4:** ghi rõ #139 là PR xếp chồng.
+- **Chưa làm:** §5.2 chờ Duy gửi bản rút gọn; §5.5 chờ Dự xác nhận và thêm câu bài học.
+- AI phát hiện thêm: §5.4 ghi #108 cho backend 070, nhưng PR này chỉ có `README.md` và test report SCRUM-79; chưa sửa, cần Chung xác nhận.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Sửa §4, §5.4 và kết quả gộp | Dùng; **Hiển cần đọc lại** | §5.4 là đoạn Chung đã xác nhận, cần báo Chung |
+| Viết thay đoạn của Duy và Dự | Bỏ | Đoạn phản tư cá nhân do từng người viết |
+
+### Cách kiểm chứng
+
+- `gh pr view 108`, `139`, `158`, `170`; `git diff --check origin/main`.
+- **Chưa kiểm:** không chạy test (chỉ sửa tài liệu), không đối chiếu Jira.
