@@ -72,6 +72,7 @@ Mỗi thành viên ghi log vào một file riêng; file này là của **Mai Vă
 | 66 | 2026-12-09 → 2026-12-13 | SCRUM-110 – giải quyết conflict PR #162 | PR #162 |
 | 67 | 2026-12-16 | Giải conflict PR #182, bổ sung AI log, xác nhận SCRUM-125 trên PR #184 | `ai_log_hien.md`, PR #182, #184 |
 | 68 | 2026-12-17 | SCRUM-112 – sửa Reflective Report theo review của Duy, giải conflict PR #182 | `reflective-report.md`, `ai_log_hien.md` |
+| 69 | 2026-12-19 | SCRUM-105 – cập nhật bản bàn giao bằng chứng UC-020 theo `main @ bfda59a` | `uc-020-handoff.md` |
 
 ---
 
@@ -3847,3 +3848,39 @@ có, thay §5.4 bằng đoạn của Chung rồi commit và push
 
 - `gh pr view 108`, `139`, `158`, `170`; `git diff --check origin/main`.
 - **Chưa kiểm:** không chạy test (chỉ sửa tài liệu), không đối chiếu Jira.
+
+## Mục 69: Task SCRUM-105 – cập nhật bản bàn giao bằng chứng UC-020 theo `main` mới
+
+**Task: SCRUM-105**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-19 (UTC+7) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/test/uc-020-handoff.md`, `docs/test/scrum-105-execution.md` |
+| Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`) |
+| Mục đích | Cập nhật bản bàn giao UC-020 cho Chung sau khi #196–#203 và #182 đã merge |
+| Nhánh Git | `docs/SCRUM-105-uc-020-handoff` |
+
+### Prompt đã dùng
+
+1. "cập nhật uc-020-handoff theo main mới rồi tạo PR".
+
+### Tóm tắt phản hồi của AI
+
+- Xác nhận `origin/main` là `bfda59a`, cách `4fc9622` 323 commit. #196, #197, #198, #199, #201, #202 và #203 đã merge ngày 19/12.
+- Sửa §3.1: trước đây bảng ghi các PR là OPEN. Nay chỉ #196 đụng luồng tìm kiếm (`DietRuleSql`, `V507`), nên V1, V2 là bắt buộc chạy lại.
+- Từ `0211428` đến `bfda59a` không có thay đổi nào ở `search/` hay `features/search`. `Keyword`, `V204` và `RecipeSearchIndexFacade` vẫn không đổi so với `4fc9622`.
+- Sửa §4 và comment cho Chung theo SHA mới. Không ca nào được chạy lại, nên kết quả vẫn là của bản `4fc9622`.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Bảng PR, số commit, bảng ID cần chạy lại, comment cho Chung | Dùng; **Hiển cần đọc lại** | Số liệu lấy từ `git` và `gh` ngày 19/12 |
+| Kết quả Pass/Blocked của 12 ID | Giữ nguyên | Không chạy lại ca nào |
+
+### Cách kiểm chứng
+
+- `git rev-list --count`, `git diff --stat 4fc9622 origin/main`, `git diff 0211428 origin/main`, `gh pr view <số> --json files`.
+- **Chưa kiểm:** không chạy lại ca tìm kiếm nào, không chạy test, không đối chiếu Jira. Chưa kiểm mỗi công thức trong fixture có ít nhất một nguyên liệu.
