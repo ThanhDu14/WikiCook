@@ -44,6 +44,8 @@ class ReleaseTest(unittest.TestCase):
         del data['02']['aiMode']
         data['14']['noKeyInAssets'] = False
         self.assertEqual(evaluate(data), {'02':'Blocked','14':'Fail'})
+        data['02'] = None
+        self.assertEqual(evaluate(data)['02'], 'Blocked')
 
 
 if __name__ == '__main__':

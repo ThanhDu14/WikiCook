@@ -19,7 +19,7 @@ def evaluate(data):
         return {case: 'Blocked' for case in CHECKS}
     result = {}
     for case, fields in CHECKS.items():
-        findings = [data.get(case, {}).get(field) for field in fields]
+        findings = [(data.get(case) or {}).get(field) for field in fields]
         if any(value is False for value in findings):
             result[case] = 'Fail'
         elif all(value is True for value in findings):
