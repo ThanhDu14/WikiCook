@@ -1,0 +1,18 @@
+POST /recipes/1/reports 201 
+{'reportId': 4, 'targetType': 'RECIPE', 'targetId': 1, 'status': 'OPEN', 'createdAt': '2026-12-16T12:07:51.909078077Z'}
+GET /admin/reports 200 
+{'items': [{'reportId': 1, 'targetType': 'RECIPE', 'targetId': 6, 'targetSnippet': 'Canh cua kiểm thử báo cáo SU108', 'reason': 'SPAM', 'reporterDisplayName': 'member su108', 'createdAt': '2026-12-16T12:06:53.601460Z', 'openReportCount': 1, 'autoQuarantined': False}, {'reportId': 2, 'targetType': 'COOKSNAP', 'targetId': 1, 'targetSnippet': 'Ảnh Cooksnap #1',
+POST /admin/reports/4/resolve 200 
+{'reportId': 4, 'targetType': 'RECIPE', 'targetId': 1, 'reportStatus': 'RESOLVED', 'batchResolvedCount': 1, 'handledAt': '2026-12-16T12:07:59.893817045Z'}
+GET /collections/1/recipes 200 
+{'collection': {'id': 1, 'name': 'Đã lưu', 'isDefault': True, 'recipeCount': 1, 'unavailableCount': 1, 'full': False, 'updatedAt': '2026-12-16T12:07:52.360340Z', 'previewImageUrls': [], 'containsRecipe': None}, 'items': [{'recipeId': 1, 'available': False, 'title': 'Canh bí SU108', 'addedAt': '2026-12-16T12:07:21.838537Z', 'coverImageUrl': None, 'totalTimeMinutes': None, 'difficulty': None, 'ratingAvg': None, 'reviewCount': None}], 'page': 1, 'size': 20, 'totalItems': 1, 'totalPages': 1}
+ id |  status   
+----+-----------
+  1 | ARCHIVED
+  2 | PUBLISHED
+  3 | PUBLISHED
+  4 | PENDING
+  5 | PUBLISHED
+  6 | PUBLISHED
+(6 rows)
+
