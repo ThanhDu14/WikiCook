@@ -143,6 +143,7 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-124](#ai-124) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-124, không kèm lịch sử chat | Hưng yêu cầu mở PR, push hai bản ghi và giải thích số issue. Chưa xác nhận Hưng tự đối chiếu Jira. | SCRUM-103/113 — Mở PR timeout, cập nhật Bug Bash và đối chiếu phạm vi sprint |
 | [AI-125](#ai-125) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-125, không kèm lịch sử chat | Hưng xác định 13 bug và yêu cầu giữ nguyên người phụ trách, trạng thái. Chưa xác nhận Hưng tự kiểm tra lại. | SCRUM-115/113 — Gán 13 bug vào sprint PA5 và cập nhật Sprint Report |
 | [AI-126](#ai-126) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-126, không kèm lịch sử chat | Hưng yêu cầu rà soát và cho phép duyệt, merge #200. Chưa xác nhận Hưng tự chạy kiểm thử. | SCRUM-131–134 — Rà soát cập nhật, duyệt và merge #200 |
+| [AI-127](#ai-127) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-127, không kèm lịch sử chat | Hưng yêu cầu push hai bản ghi, chỉ merge khi đủ điều kiện và rà soát các PR. Chưa xác nhận Hưng tự kiểm tra. | SCRUM-113/115 — Đồng bộ AI-125, AI-126 và rà soát PR sau #200 |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -278,6 +279,7 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-124](#ai-124) | SCRUM-103/113 — Mở PR timeout, cập nhật Bug Bash và đối chiếu phạm vi sprint | 19/12/2026, giờ truy cập AI chưa xác nhận | [#203](https://github.com/ThanhDu14/WikiCook/pull/203), [#198](https://github.com/ThanhDu14/WikiCook/pull/198), [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92) |
 | [AI-125](#ai-125) | SCRUM-115/113 — Gán 13 bug vào sprint PA5 và cập nhật Sprint Report | 19/12/2026, giờ truy cập AI chưa xác nhận | [Sprint Report](https://github.com/ThanhDu14/WikiCook/commit/a06f453), [AI-124](https://github.com/ThanhDu14/WikiCook/commit/4f4b31a) |
 | [AI-126](#ai-126) | SCRUM-131–134 — Rà soát cập nhật, duyệt và merge #200 | 19/12/2026, giờ truy cập AI chưa xác nhận | [Review](https://github.com/ThanhDu14/WikiCook/pull/200#pullrequestreview-6421817343), [merge](https://github.com/ThanhDu14/WikiCook/commit/0a5dbd5) |
+| [AI-127](#ai-127) | SCRUM-113/115 — Đồng bộ AI-125, AI-126 và rà soát PR sau #200 | 19/12/2026, giờ truy cập AI chưa xác nhận | [AI-126](https://github.com/ThanhDu14/WikiCook/commit/4d64cb0), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199) |
 
 ---
 
@@ -4813,6 +4815,20 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 | 5. Nội dung do AI tạo/sửa | Codex rà soát cập nhật #182 và #200, kiểm tra diff ae344db và log CI (29 test tích hợp và 17 test giao diện liên quan đều qua). Không sửa mã. Duyệt và merge #200, xác minh main 0a5dbd5. Chưa nghiệm thu trên RC. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu rà soát và cho phép duyệt, merge #200. Chưa xác nhận Hưng tự chạy kiểm thử. |
 | 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Review](https://github.com/ThanhDu14/WikiCook/pull/200#pullrequestreview-6421817343), [merge](https://github.com/ThanhDu14/WikiCook/commit/0a5dbd5). |
+
+<a id="ai-127"></a>
+
+## Mục 127 — SCRUM-113/115 — Đồng bộ AI-125, AI-126 và rà soát PR sau #200 (19/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, giờ truy cập AI chưa xác nhận. |
+| 3. Prompt / yêu cầu đầu vào | “Push AI-125 và AI-126 lên nhánh Bug Bash luôn nhé, kiểm tra lại PR #196 nếu đủ điều kiện thì merge và xử lý conflict #199 luôn, rà soát các PR còn lại xem có PR nào sẵn sàng merge chưa” |
+| 4. Mục đích sử dụng AI | Kiểm tra điều kiện merge và xung đột sau #200. |
+| 5. Nội dung do AI tạo/sửa | Codex push AI-125 và AI-126 lên #198. Cả 9 PR bị chặn, #196 qua hai check nhưng chưa có approval. So 36 cặp bằng git merge-tree, chỉ #196 và #199 xung đột. Kiểm tra lại bản vá kịch bản cục bộ. Chưa merge hoặc sửa #199 trên GitHub. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu push hai bản ghi, chỉ merge khi đủ điều kiện và rà soát các PR. Chưa xác nhận Hưng tự kiểm tra. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [AI-126](https://github.com/ThanhDu14/WikiCook/commit/4d64cb0), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199). |
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 
