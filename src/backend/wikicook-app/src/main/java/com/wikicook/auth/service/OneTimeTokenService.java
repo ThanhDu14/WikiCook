@@ -117,14 +117,15 @@ public class OneTimeTokenService {
 
     /**
      * True when the token is the one used most recently by its user for this purpose. A token replaced by a newer one
-     * is marked used when the newer one is issued, so it always has an earlier {@code used_at} than the link that was
-     * finally consumed.
+     * is marked used when the newer one is issued, so it never ranks after the link that was finally consumed by
+     * ({@code used_at}, {@code id}); the id breaks a tie when both were written at the same instant.
      */
     @Transactional(readOnly = true)
     public boolean isLastUsed(String token, long userId, TokenPurpose purpose) {
         Boolean last = jdbc.queryForObject("""
-                SELECT t.used_at IS NOT NULL AND t.used_at >= (
-                    SELECT MAX(o.used_at) FROM one_time_tokens o WHERE o.user_id = t.user_id AND o.purpose = t.purpose)
+                SELECT t.used_at IS NOT NULL AND NOT EXISTS (
+                    SELECT 1 FROM one_time_tokens o WHERE o.user_id = t.user_id AND o.purpose = t.purpose
+                        AND o.used_at IS NOT NULL AND (o.used_at, o.id) > (t.used_at, t.id))
                 FROM one_time_tokens t WHERE t.token_hash = ? AND t.purpose = ? AND t.user_id = ?
                 """, Boolean.class, SessionService.hash(token), purpose.name(), userId);
         return Boolean.TRUE.equals(last);
