@@ -12,6 +12,7 @@
 | 16/12/2026 | 0.2-draft | Mai Văn Hiển, with Claude Code | Replaced §5.4 with the paragraph Chung confirmed on [#182](https://github.com/ThanhDu14/WikiCook/pull/182#issuecomment-7741019418). Updated the status of PR #162 in §5.3. Dự's paragraph is not yet confirmed. |
 | 17/12/2026 | 0.3-draft | Mai Văn Hiển, with Claude Code | After Duy's review of [#182](https://github.com/ThanhDu14/WikiCook/pull/182): attributed PR #170 to Hưng in §5.4 and noted in §4 that #139 was a stacked pull request. Duy's shorter §5.2 and Dự's confirmation of §5.5 are still pending. |
 | 18/12/2026 | 0.4-draft | Mai Văn Hiển, with Claude Code | Replaced §5.2 with the shorter paragraph, including the lesson learned, that Duy supplied on [#182](https://github.com/ThanhDu14/WikiCook/pull/182). Dự's confirmation of §5.5 is still pending. |
+| 19/12/2026 | 0.5-draft | Mai Văn Hiển, with Claude Code | Checked each point of Duy's Changes Requested review of [#182](https://github.com/ThanhDu14/WikiCook/pull/182) (16/12/2026) against the report. The attribution of #170 (§5.4), the stacked pull request #139 (§4), the note on proposed owners (§4) and Duy's shorter §5.2 are in place. Still open: Dự's confirmation of §5.5, and the "pending" reviewer lines until Duy reviews again. |
 
 ## Scope and Sources
 *Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
