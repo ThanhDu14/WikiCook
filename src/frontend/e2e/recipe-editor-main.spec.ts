@@ -69,7 +69,10 @@ test('main backend: draft, verification gate, cover, recovery, My Recipes, submi
   await page.getByLabel('Tên công thức').fill('Canh chỉnh khi mất mạng');
   await page.getByRole('button', { name: 'Lưu nháp', exact: true }).click();
   await expect.poll(() => page.evaluate(() => Object.values(localStorage).some(value => value.includes('Canh chỉnh khi mất mạng')))).toBe(true);
+  const sync = page.waitForResponse(r => r.url().endsWith(`/recipes/${draft.id}/draft`) && r.request().method() === 'PUT');
   await page.context().setOffline(false);
+  expect((await sync).status()).toBe(200);
+  await expect(page.getByText(/Đã lưu lúc/)).toBeVisible();
   await page.reload();
   await expect(page.getByLabel('Tên công thức')).toHaveValue('Canh chỉnh khi mất mạng');
   await page.getByRole('button', { name: 'Lưu nháp', exact: true }).click();
