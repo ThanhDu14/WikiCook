@@ -193,6 +193,24 @@ class EmailVerificationIT extends AbstractPostgresIT {
     }
 
     @Test
+    @DisplayName("AF 1.12 (SCRUM-133): after verifying, the used link is ALREADY_VERIFIED but a replaced link is TOKEN_INVALID")
+    void replacedLinkStaysInvalidAfterVerification() throws Exception {
+        String email = AuthTestSupport.uniqueEmail();
+        String first = registerAndGetToken(email);
+        assertThat(resendByEmail(email).getStatus()).isEqualTo(202);
+        String second = nextToken(email, 2);
+
+        assertThat(confirm(second).getStatus()).isEqualTo(200);
+
+        MockHttpServletResponse used = confirm(second);
+        assertThat(used.getStatus()).isEqualTo(200);
+        assertThat(body(used).get("status").asText()).isEqualTo("ALREADY_VERIFIED");
+        MockHttpServletResponse replaced = confirm(first);
+        assertThat(replaced.getStatus()).isEqualTo(410);
+        assertThat(body(replaced).get("code").asText()).isEqualTo("TOKEN_INVALID");
+    }
+
+    @Test
     @DisplayName("FR-005: resending does not extend the 7 day mark, created_at is untouched")
     void resendDoesNotChangeTheCreationTime() throws Exception {
         String email = AuthTestSupport.uniqueEmail();

@@ -58,7 +58,9 @@ public class EmailVerificationService {
             case USED -> {
                 boolean verified = users.findById(consumption.userId()).map(UserAccount::isEmailVerified)
                         .orElse(false);
-                if (verified) {
+                // only the link that verified the account answers ALREADY_VERIFIED (AF 1.12); one replaced by a
+                // newer link is not valid, even after the account is verified
+                if (verified && tokens.isLastUsed(token, consumption.userId(), TokenPurpose.EMAIL_VERIFICATION)) {
                     return new VerificationResult(Status.ALREADY_VERIFIED);
                 }
                 throw AuthException.tokenInvalid();

@@ -37,7 +37,7 @@ export function VerifyEmailPage() {
     request.current ??= authApi.confirmVerification(value);
     request.current
       .then((result) => !cancelled && setPhase(result.status === 'VERIFIED' ? 'verified' : 'already'))
-      .catch((error) => !cancelled && setPhase(problemCode(error) === 'TOKEN_EXPIRED' || problemCode(error) === 'TOKEN_INVALID' ? 'expired' : 'missing'));
+      .catch((error) => !cancelled && setPhase(problemCode(error) === 'TOKEN_EXPIRED' ? 'expired' : 'missing'));
     return () => {
       cancelled = true;
     };
