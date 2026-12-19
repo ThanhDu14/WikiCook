@@ -3,7 +3,7 @@
 
 Initial audit: 05/12/2026 (ICT), main bfd930f. Rechecked: 07/12/2026, main 209e376. This is a source review and closeout checklist; it does not certify final-product consistency or a meeting that has not happened. Reviewer: Chung.
 
-> **Current disposition:** see the 16/12 update in [Current-State Follow-up — 14/12/2026](#current-state-follow-up--14122026). Earlier findings, statuses and unchecked actions (05/12, 07/12 and 09/12) retain their original dates; this note does not rewrite or retroactively approve them.
+> **18 December update** — [Current review and remaining work](#management-review-on-18-december-2026). Earlier findings and checkboxes describe the dates on which they were recorded.
 
 ## Findings and Changes
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -156,3 +156,40 @@ The earlier merge-only actions for #135/#136 and initial draft #140 are supersed
   - [ ] **Testing & CI gates:** `SCRUM-103` live cases `TC-UC-031-01-02` & `14` await authorized local `WIKICOOK_AI_API_KEY`; `docs/test/test-report.md` (`SCRUM-108`) is not yet on `main`; frontend CI run `49097496010` on `ae989e48` failed 1 timer test (`CheckEmailPage.test.tsx`, 1325/1326) and must be confirmed green on the RC.
   - [ ] **RC tag, rehearsals & final QA:** remote still has only `v0.8.0-beta.1`; Rehearsals 1–3 (`SCRUM-111`) are not run; `T042` (060 BE clean-DB RC quickstart) remains open; `architecture.md` lines 204 & 927 still name `gemini-3.5-flash`; final `PA5-Group05.zip` (33 MB vs potential 20 MB upload cap) awaits RC rebuild (`SCRUM-117`) and Chung's QA Audit (`SCRUM-116`).
   - [ ] **Reviewer sign-off:** Trần Nguyễn Công Chung (`itzchugnn`) explicitly reviews and approves `SCRUM-115` (including `sprint-05-report.md` §2.4, `project-plan.md` v2.3-draft and this audit).
+
+## Management review on 18 December 2026
+*Performed by: Codex at the request of Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (pending for this draft) | Edited by: Codex*
+
+**[SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) remains In Progress.** [Chung](https://github.com/ThanhDu14/WikiCook/pull/184#pullrequestreview-6408825796) and [Duy](https://github.com/ThanhDu14/WikiCook/pull/184#pullrequestreview-6408909480) approved [#184](https://github.com/ThanhDu14/WikiCook/pull/184), merged at [0975879](https://github.com/ThanhDu14/WikiCook/commit/09758790f28fe2f2ca7580bcb8c7fe1938f54fee). This supersedes the prior pending-review notes for Project Plan 2.4-draft and Sprint 05 Report 0.20-draft. Their approval does not extend to this new draft.
+
+| Check | Finding | Evidence or remaining action |
+| --- | --- | --- |
+| Ceremony and audit | Recorded | [Sprint 05 Report](sprint-05-report.md) §§2.3–2.4 record the full 11 December session, five attendees and both retrospectives. Preserve the original PA1–PA4 records and the four [board and backlog captures](../../../assets/jira/sprint-05/). |
+| Reconciliation | Done | [§3.11](sprint-05-report.md#311-reconciliation-on-18-december-2026) records all five children and [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92) as Done. No mirror differences at this SHA. |
+| Delivery and risks | Draft updated | [Project Plan 2.5-draft §9](../../project-plan.md#9-release-readiness-on-18-december-2026) covers ten groups, owners, build sequence and risk responses. |
+| Test evidence | Partial | [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#197](https://github.com/ThanhDu14/WikiCook/pull/197) and [#198](https://github.com/ThanhDu14/WikiCook/pull/198) remain outside main. [RC checklist](../../../test/scrum-94-103-rc-checklist.md) separates the two live checks, upgrade and fresh-install results. |
+
+**Update on 19 December 2026.** [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#197](https://github.com/ThanhDu14/WikiCook/pull/197), [#198](https://github.com/ThanhDu14/WikiCook/pull/198), [#201](https://github.com/ThanhDu14/WikiCook/pull/201), [#202](https://github.com/ThanhDu14/WikiCook/pull/202) and [#203](https://github.com/ThanhDu14/WikiCook/pull/203) are now merged into `main`, and [#193](https://github.com/ThanhDu14/WikiCook/pull/193) has also merged. [#182](https://github.com/ThanhDu14/WikiCook/pull/182) is still waiting for Dự's §5.5. The statuses recorded above on 18 December stay unchanged. RC verification still needs the published tag.
+
+**Before final review**
+
+- [ ] Record the accepted tag, SHA, migration results and unresolved defects from Dự and Chung. Reconcile branch results with the exact release build.
+- [ ] Update the final Jira snapshot, test totals and rehearsal outcomes with dated evidence. Record remaining gaps explicitly. Cross-check the package and QA status with [SCRUM-117](https://wikicook.atlassian.net/browse/SCRUM-117) and [SCRUM-116](https://wikicook.atlassian.net/browse/SCRUM-116).
+- [ ] Update the plan, sprint report and audit together. Keep earlier dates intact and ask Chung to review the final revision before moving [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) to Done.
+
+## Integration and print checks on 18 December 2026
+*Performed by: Codex at Lê Quốc Hưng’s request | Reviewed by: Trần Nguyễn Công Chung, pending | Edited by: Codex*
+
+The [pre-RC run](../../../test/pa5-integration-2026-12-18.md) covered fresh installation, a synthetic PA4 upgrade, three demo segments and planner regression. Retain the RC and reviewer gates above.
+
+- **History and attribution.** Keep original PA1–PA4 dates, forecasts, meeting participants and pending reviews. The week 6–10 roadmap already labels its estimates as historical. The three weekly assignments use Vietnamese attribution. The SCRUM-99 notes and the SCRUM-99/100 PR drafts use different bylines. Confirm the scope of these working notes with the package owner before submission. Do not infer human approval from a draft.
+- **References.** Five heading-based AI log links in the Sprint 02 and 03 reports were fragile after title changes. They now point to explicit AI-001, 003, 017, 018 and 019 anchors. The linked entries and meeting records are unchanged. The check covered local Markdown targets and anchors. It did not authenticate to external sites.
+- **PDF rehearsal on [9b81ff9](https://github.com/ThanhDu14/WikiCook/commit/9b81ff9).** All 28 management Markdown files and the RC checklist exported. The original 457 pages contained 371 machine-local link annotations, an isolated “Rules” label in the demo script and a page with only a separator and footer in the week 5 assignment. A separate preview converted local targets to repository URLs, kept the label with its list and removed trailing separators from wide sections. All 455 preview pages rendered with no machine-local links, near-empty pages, replacement characters, out-of-bounds words or horizontal overflow reported. The four main documents were sampled visually. This trial predates the local review edits.
+- **Release action.** Repeat the link conversion and page checks on the accepted source before creating the final ZIP. The standard package exporter has not been changed by this rehearsal. Keep the private stack, logins, raw browser artifacts and data copies out of the package.
+
+### Follow-up after the use-case merge
+*Performed and edited by Codex at Lê Quốc Hưng’s request on 18 December 2026. Chung’s review is pending.*
+
+The [Sprint 05 Report §3.11](sprint-05-report.md#311-reconciliation-on-18-december-2026) and [Project Plan §9](../../project-plan.md#9-release-readiness-on-18-december-2026) now distinguish the merged [#194](https://github.com/ThanhDu14/WikiCook/pull/194) from eight open PRs. Jira SCRUM-91 through SCRUM-141 cover 51 issues. The 27 original tasks still match all four status rows. Eleven retrospective and reconciliation issues are Done. The 13 Bugs include 11 To Do and two In Review. Keep the historical meeting templates and contract-freeze open items dated as recorded.
+
+The [#201 rehearsal](https://github.com/ThanhDu14/WikiCook/pull/201) at b3aea52 exported 72 PDFs with 1,429 pages and no file links. Repeat on the signed-off source. Release evidence still needs the actual tag, reviewer decisions, test totals and final package.

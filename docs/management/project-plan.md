@@ -4,14 +4,14 @@
 **Project Name:** WikiCook — Intelligent Culinary & Meal Planning Ecosystem
 **Team:** Group 05
 **Process Model:** Agile Scrum (5 Sprints, replacing the classic RUP lifecycle phases of the `rup_sdpln_sp.dot` template)
-**Document Version:** 2.4-draft (16/12 SCRUM-115 follow-up)
-**Date:** December 16, 2026 (main `9153e21`, pre-RC)
+**Document Version:** 2.5-draft (18/12 SCRUM-115 follow-up)
+**Date:** December 18, 2026 (main `0975879`, pre-RC)
 
 > **PA5 control note (05/12/2026, SCRUM-115):** Section 6 supersedes the old Sprint 4/5 estimates, release dates, role names and demo assumptions elsewhere in this historical plan. Sections 1–5 retain the decisions and estimates recorded for PA2/PA3. Section 6 is a progress draft, not a final release sign-off.
 
 > **Historical reference (09/12/2026):** [Section 7](#7-pa5-current-status-and-outstanding-acceptance--09122026-scrum-115) updated the 05–07/12 progress snapshot in Section 6 (approved and merged via PR #165 at `fd05e02`).
 
-> **Current reference (16/12/2026).** See the dated follow-up in [Section 8](#8-pa5-pre-rc-closeout-status--14122026-scrum-115). Chung’s review is pending.
+> **Current as of 18 December 2026.** Use [Section 9](#9-release-readiness-on-18-december-2026) for decisions. Sections 6–8 retain the evidence and open items recorded at the time.
 
 > **Previous reference (14/12/2026):** [Section 8](#8-pa5-pre-rc-closeout-status--14122026-scrum-115) updates the 09/12 snapshot in Section 7 to `main @ 4ff7481` after all ten functional groups merged. Earlier sections remain historical; review by Trần Nguyễn Công Chung (`itzchugnn`) is pending for this v2.3-draft.
 
@@ -55,6 +55,7 @@
 | **09/12/2026** | `v2.2-draft` | Added Section 7 with main 4fc9622, live Jira/PR read-back, merged fixes, separate pending-review retests and current risks. Preserved Sections 1–6 and meeting history; no 11/12 Review/Retrospective outcome or final RC/ZIP approval. | Lê Quốc Hưng (`LqHung06`), with Codex assistance; approved & merged via PR #165 (`fd05e02`) |
 | **14/12/2026** | `v2.3-draft` | Added Section 8 on `main @ 4ff7481`: actual Sprint 5 ceremony schedule (including 11/12 Standup 02 + Review/Retrospective), all 10 functional groups merged, post-09/12 PR inventory, RC/CI/package readiness, 5-sprint residual risk matrix and remaining acceptance gates. Preserved Sections 1–7 verbatim. | Lê Quốc Hưng (`LqHung06`), with Antigravity assistance; reviewer Trần Nguyễn Công Chung pending |
 | **16/12/2026** | `v2.4-draft` | Updated Section 8 with the SCRUM-125 decision, T030 merge, countdown fix and remaining acceptance checks. | Lê Quốc Hưng (`LqHung06`) with Codex, Trần Nguyễn Công Chung review pending |
+| **18/12/2026** | `v2.5-draft` | Updated the release plan and ten functional groups after management approval and reconciliation. | Lê Quốc Hưng with Codex, Chung review pending |
 
 ---
 
@@ -750,6 +751,7 @@ No Jira task in Sprint 2 or subsequent sprints may be transitioned to the **DONE
 | **`v2.2-draft`** | 09/12/2026 | Lê Quốc Hưng (`LqHung06`), with Codex assistance | Nguyễn Thành Dự & Trần Nguyễn Công Chung (PR #165, merged `fd05e02` on 13/12/2026) | Added the Section 7 snapshot at `4fc9622` covering Jira, PRs, merged fixes, pending retests and risks. Preserved Sections 1–6 and meeting history. No 11/12 Review or Retrospective outcome or final RC/ZIP approval was recorded. |
 | **`v2.3-draft`** | 14/12/2026 | Lê Quốc Hưng (`LqHung06`), with Antigravity assistance | Trần Nguyễn Công Chung (pending) | Added Section 8 on `main @ 4ff7481` reflecting all ten merged feature groups, post-09/12 PRs (#119–#181), actual 11/12 Review/Retrospective record, RC/package/CI readiness, 5-sprint risk posture and remaining closeout gates. Preserved Sections 1–7 verbatim. |
 | **`v2.4-draft`** | 16/12/2026 | Lê Quốc Hưng (`LqHung06`) with Codex | Trần Nguyễn Công Chung (pending) | Added a dated Section 8 follow-up on SCRUM-125 and pre-RC checks. |
+| **`v2.5-draft`** | 18/12/2026 | Lê Quốc Hưng with Codex | Trần Nguyễn Công Chung (pending) | Section 9 and RC acceptance checklist. |
 
 
 ## 6. PA5 Operating Plan and Closeout Draft (SCRUM-115)
@@ -984,3 +986,38 @@ All ten functional groups (`010`–`100`) are now merged on `main @ 4ff7481`, an
 - [ ] Merge open PRs (#160, #182, #183, and this PR), resolve `test-report.md` (`SCRUM-108`) and `SCRUM-103` live cases 02/14, and tag the accepted RC.
 - [ ] Complete Rehearsals 1–3 (`SCRUM-111`), rebuild `PA5-Group05.zip` from the RC tag (`SCRUM-117`) and pass `SCRUM-116` QA Audit.
 - [ ] Obtain Trần Nguyễn Công Chung's explicit approval of `SCRUM-115` (including §2.4, Project Plan v2.3+ and management audit) before moving `SCRUM-115` to Done.
+
+## 9. Release readiness on 18 December 2026
+*Performed by: Codex at the request of Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (pending for this draft) | Edited by: Codex*
+
+**Decision — keep the build in pre-RC testing.** The latest remote tag is `v0.8.0-beta.1`. No `v1.0.0-rc.N` exists. [Chung](https://github.com/ThanhDu14/WikiCook/pull/184#pullrequestreview-6408825796) and [Duy](https://github.com/ThanhDu14/WikiCook/pull/184#pullrequestreview-6408909480) approved the preceding draft in [#184](https://github.com/ThanhDu14/WikiCook/pull/184). Its merge at [0975879](https://github.com/ThanhDu14/WikiCook/commit/09758790f28fe2f2ca7580bcb8c7fe1938f54fee) closed the review of that revision. [Sprint 05 Report §3.11](reports/sprint-05/sprint-05-report.md#311-reconciliation-on-18-december-2026) records the Jira outcome and the new review queue.
+
+**Release dependencies.** At [0211428](https://github.com/ThanhDu14/WikiCook/commit/021142876b5a60c560bfdd348a96f193257b9e25), the use-case update [#194](https://github.com/ThanhDu14/WikiCook/pull/194) has merged. Check the verification-link failure on [#200](https://github.com/ThanhDu14/WikiCook/pull/200) before including the registration fixes. SCRUM-140 and SCRUM-141 are In Review. Verify both on the selected commit and review the demo changes in [#199](https://github.com/ThanhDu14/WikiCook/pull/199) after [#196](https://github.com/ThanhDu14/WikiCook/pull/196). Dự should check [#201](https://github.com/ThanhDu14/WikiCook/pull/201) before exporting release PDFs.
+
+**Update on 19 December 2026.** [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#197](https://github.com/ThanhDu14/WikiCook/pull/197), [#198](https://github.com/ThanhDu14/WikiCook/pull/198), [#201](https://github.com/ThanhDu14/WikiCook/pull/201), [#202](https://github.com/ThanhDu14/WikiCook/pull/202) and [#203](https://github.com/ThanhDu14/WikiCook/pull/203) are now merged into `main`, and [#193](https://github.com/ThanhDu14/WikiCook/pull/193) has also merged. [#182](https://github.com/ThanhDu14/WikiCook/pull/182) is still waiting for Dự's §5.5. The statuses recorded above on 18 December stay unchanged. RC verification still needs the published tag.
+
+**Build plan.** Dự owns [SCRUM-101](https://wikicook.atlassian.net/browse/SCRUM-101). Confirm the release scope and freeze, identify the exact commit including accepted fixes, verify the root Compose stack on a fresh database and an isolated PA4 upgrade, then publish the agreed tag and SHA. Hưng records results against that tag in the [RC checklist](../test/scrum-94-103-rc-checklist.md). For a subsequent fix, record the next tag, preserve the first outcome and repeat affected tests. Chung consolidates test results and open defects under [SCRUM-108](https://wikicook.atlassian.net/browse/SCRUM-108). Dự and Chung use the verified build for packaging and QA under [SCRUM-117](https://wikicook.atlassian.net/browse/SCRUM-117) and [SCRUM-116](https://wikicook.atlassian.net/browse/SCRUM-116).
+
+| Group | Evidence available on 18 December | What to verify on the candidate |
+| --- | --- | --- |
+| 010 / 011 | [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124) closed the reconciliation. [SCRUM-100](https://wikicook.atlassian.net/browse/SCRUM-100) is Done. | Verify registration, sign-in, profile defaults and account isolation with synthetic members. |
+| 020 | [#189](https://github.com/ThanhDu14/WikiCook/pull/189) merged search changes. [SCRUM-105](https://wikicook.atlassian.net/browse/SCRUM-105) is Done. | Check search after publication, profile filters and responsive results. |
+| 030 / 031 | [SCRUM-126](https://wikicook.atlassian.net/browse/SCRUM-126) is Done. 12 of 14 early cases passed. [#196](https://github.com/ThanhDu14/WikiCook/pull/196) proposes stricter ingredient filtering. | Dự and Hưng confirm diet filtering and live cases 02 and 14. |
+| 040 | [#196](https://github.com/ThanhDu14/WikiCook/pull/196) fixes the serving label and decimal storage on its branch. | Import 4.5 and 6 servings from a plan for 3, reload and compare quantities and the unchanged plan. |
+| 050 | [SCRUM-106](https://wikicook.atlassian.net/browse/SCRUM-106) remains In Progress. | Chung records physical device, timer and wake-lock results separately from desktop smoke checks. |
+| 060 | [#183](https://github.com/ThanhDu14/WikiCook/pull/183) settled draft retention. [#197](https://github.com/ThanhDu14/WikiCook/pull/197) contains pre-RC evidence. | Verify the browser journeys and obtain the backend T042 quickstart results. |
+| 070 | [#190](https://github.com/ThanhDu14/WikiCook/pull/190) merged review validation changes. [SCRUM-107](https://wikicook.atlassian.net/browse/SCRUM-107) remains In Progress. | Check rating, Cooksnap, access control and removal from public results after moderation. |
+| 080 | [SCRUM-99](https://wikicook.atlassian.net/browse/SCRUM-99) is Done. [#198](https://github.com/ThanhDu14/WikiCook/pull/198) reports four passing smoke checks. | Check bookmark persistence and archived recipes on the tagged build. |
+| 090 | [#191](https://github.com/ThanhDu14/WikiCook/pull/191) merged the allergen warning fix. | Check warnings after reload and distinguish missing nutrition data from an estimate. |
+| 100 | [#198](https://github.com/ThanhDu14/WikiCook/pull/198) reports five passing smoke checks and two additional findings. | Retest moderator counts and narrow admin tables against [SCRUM-138](https://wikicook.atlassian.net/browse/SCRUM-138) and [SCRUM-139](https://wikicook.atlassian.net/browse/SCRUM-139). |
+
+**Residual risks after five sprints**
+
+| Risk | Likelihood / impact | Owner and response |
+| --- | --- | --- |
+| A feature branch differs from the tagged build | Medium / High | Dự records the tag and migration history. Hưng checks whether [#196](https://github.com/ThanhDu14/WikiCook/pull/196) and [#197](https://github.com/ThanhDu14/WikiCook/pull/197) are present before using their results. |
+| Unclassified ingredients produce unsafe or insufficient suggestions | High / High | Dự and Hưng retest [SCRUM-140](https://wikicook.atlassian.net/browse/SCRUM-140) with negative controls and too few candidates. Reject unsuitable suggestions during the demo. |
+| Live quota or redacted observations are unavailable | Medium / High | Hưng keeps the affected live checks Blocked and coordinates provider access with Dự. |
+| Management documents describe an older build | High / Medium | Hưng reconciles Jira, the test ledger, rehearsal results and package SHA before seeking Chung’s final review. |
+
+The risk ratings are planning estimates for this draft. The 11 December meeting record remains unchanged. Duy still coordinates three timed team rehearsals under [SCRUM-111](https://wikicook.atlassian.net/browse/SCRUM-111). The single-operator checks in [#196](https://github.com/ThanhDu14/WikiCook/pull/196) do not count toward them.

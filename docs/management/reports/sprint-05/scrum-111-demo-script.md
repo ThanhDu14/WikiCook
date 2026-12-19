@@ -102,9 +102,9 @@ All steps as `planner`.
 
 | Step | Account | Click path | Expected result |
 | --- | --- | --- | --- |
-| 1 | `cook` | Open the published recipe → “Bắt đầu nấu” → “Bước tiếp theo” → “1 phút (Theo công thức)” → “Tạm dừng” → “Tiếp tục” → “+1 phút” | Countdown resumes. Press “Hoàn thành nấu ăn” → “Hủy tất cả và thoát” while the timer runs. Reopen the bookmarked recipe if redirected to shopping. |
+| 1 | `cook` | Open the published recipe → “Bắt đầu nấu” → “Bước tiếp theo” → “1 phút (Theo công thức)” (starts immediately) → “Tạm dừng” → “Tiếp tục” → “+1 phút” | Countdown resumes. Press “Hoàn thành nấu ăn” → “Hủy tất cả và thoát” while the timer runs. Reopen the bookmarked recipe if redirected to shopping. |
 | 2 | `cook` | Back on `/recipes/:id` → section “Đánh giá và Cooksnap” → “Viết đánh giá”: stars, “Nhận xét” (≥ 10 ký tự), “Ảnh Cooksnap” → “Thêm ảnh” → “Gửi đánh giá” | “Đã gửi đánh giá. Cảm ơn bạn đã chia sẻ!”; rating summary updates |
-| 3 | `planner` (another account) | Same recipe → review card “Báo cáo” → dialog “Báo cáo đánh giá”: “Lý do báo cáo” = Spam / quảng cáo → “Gửi báo cáo” | “Cảm ơn bạn đã báo cáo. Chúng tôi sẽ xem xét.” |
+| 3 | `planner` (another account) | Same recipe → another member’s review card → “Báo cáo” → dialog “Báo cáo đánh giá”: “Lý do báo cáo” = Spam / quảng cáo → “Gửi báo cáo” | “Cảm ơn bạn đã báo cáo. Chúng tôi sẽ xem xét.” |
 | 4 | `moderator` | `/admin` → “Xử lý báo cáo” (`/admin/reports`) → row → “Xem” (`/admin/reports/:id`) → “Xử lý” = “Ẩn nội dung”, “Ghi chú xử lý / lý do” → “Xác nhận xử lý” | “Đã xử lý xong …” |
 | 5 | `guest` or `cook` | Reload `/recipes/:id` | The review is no longer listed and the average/count are recomputed (hidden reviews are excluded: `ReviewStatus.HIDDEN`) |
 
@@ -171,3 +171,4 @@ Fill one row after each timed team rehearsal; leave rows blank until a rehearsal
 | 13/12/2026 | Lê Quốc Hưng | Corrected shopping sync, weekly import and AI demo fallbacks |
 | 16/12/2026 | Nguyễn Đức Duy | Rewritten to the agreed 15-minute structure (5 segments, live demo, no slides); presenters reset to TBD; click paths verified on `main @ 9153e21`; data preparation (import, embeddings, allergen mapping, AI key/fallback) added; rehearsal log reset to three empty rows; known gaps listed |
 | 18/12/2026 | Lê Quốc Hưng with Codex | Pre-RC browser check on 775b976. Updated wizard, diet fallback, shopping, timer and report steps. |
+| 18/12/2026 | Codex at Lê Quốc Hưng’s request | Verified the preset timer and direct report buttons on the isolated build. Corrected §3.4 steps 1 and 3. Team rehearsal log unchanged. |
