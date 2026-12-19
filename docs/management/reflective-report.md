@@ -1,10 +1,10 @@
 # PA5 Reflective Report — WikiCook, Group 05
-*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance, with Codex edits for v0.7*
+*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), approved 19/12/2026 | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance, with Codex edits for v0.7*
 
 **Jira:** [SCRUM-112](https://wikicook.atlassian.net/browse/SCRUM-112). **Source baseline:** `main @ cd83104`, read on 13/12/2026.
 
 ## Revision History
-*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
+*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), approved 19/12/2026 | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
 
 | Date | Version | Author | Change |
 | --- | --- | --- | --- |
@@ -16,26 +16,27 @@
 | 19/12/2026 | 0.6-draft | Mai Văn Hiển, with Claude Code | Redrafted §5.1, §5.3, §5.4 and §5.5 from repository evidence (pull requests, reviews and AI logs; AI log counts on `main @ 9153e21`, 16/12/2026, as in [#193](https://github.com/ThanhDu14/WikiCook/pull/193)). The target was 120 to 180 words per redrafted paragraph, including a lesson. Hưng, Chung and Dự must confirm their paragraphs again, and Dự's lesson is left as a placeholder. §5.2 is unchanged. |
 | 19/12/2026 | 0.7-draft | Codex at Lê Quốc Hưng’s request | Checked the meeting record and the AI count, restored [Chung’s contribution](https://github.com/ThanhDu14/WikiCook/pull/182#issuecomment-7741019418) with the attribution correction for #170, and separated the proposed integration check from Dự’s personal reflection. |
 | 19/12/2026 | 0.8-draft | Lê Quốc Hưng, with Codex assistance | Hưng confirmed §5.1 and updated the count to 81 pull requests reviewed. The AI log count remains at 100 entries as of 16 December (`9153e21`). |
+| 19/12/2026 | 0.9-draft | Nguyễn Đức Duy | Duy approved the report on [#182](https://github.com/ThanhDu14/WikiCook/pull/182). All points of the 16/12 review are resolved except §5.5, which is merged as a labelled draft. Dự still has to confirm it and add his own lesson in a follow-up PR. |
 
 ## Scope and Sources
-*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
+*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), approved 19/12/2026 | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
 
 This report covers PA1–PA5. All five members attended the [11 December session](reports/sprint-05/sprint-05-report.md) from 19:15 to 21:30 ICT. The session included Standup 02, the Sprint Review and the Retrospective. The team recorded one time range for the whole call. The report also draws on members’ remarks, pull requests, Spec Kit artifacts and AI logs. The compiler did not cross-check Jira statuses.
 
 As a measure of review activity, pull requests #124–#181 number 58: 55 were merged and 3 were still open on 13 December, and 17 received at least one "Changes requested" review.
 
 ## 1. Team Experience
-*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance, with Codex edits for v0.7*
+*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), approved 19/12/2026 | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance, with Codex edits for v0.7*
 
 ### 1.1. What Went Well
-*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
+*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), approved 19/12/2026 | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
 
 - **Members owned their features and helped each other.** Work from all five members came together in the three demo flows of the [demo script](reports/sprint-05/scrum-111-demo-script.md): contribution and moderation, meal preparation, and cooking and feedback.
 - **Peer review found real problems before merge.** The PA4 test report ([#108](https://github.com/ThanhDu14/WikiCook/pull/108), SCRUM-79) received three change requests from two reviewers before both approved it. On nutrition analysis ([#143](https://github.com/ThanhDu14/WikiCook/pull/143)), review found that background work could start before the database commit and that an allergen test was asynchronous; both were addressed before merge.
 - **Integration testing found what unit work had missed.** The Compose run in [#132](https://github.com/ThanhDu14/WikiCook/pull/132) showed that uploaded recipe images returned `401` on the admin screens. It was logged as SCRUM-129 and fixed in [#157](https://github.com/ThanhDu14/WikiCook/pull/157).
 
 ### 1.2. What Was Difficult
-*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
+*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), approved 19/12/2026 | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
 
 - **Stacked pull requests lost work once.** [#112](https://github.com/ThanhDu14/WikiCook/pull/112) (deployment diagram, SCRUM-83) was merged into the branch of #111 seconds after #111 had been merged, so GitHub showed "merged" while the section was missing from `main`. [#115](https://github.com/ThanhDu14/WikiCook/pull/115) brought the commit back.
 - **Reviews and revisions took longer than expected.** [#124](https://github.com/ThanhDu14/WikiCook/pull/124) got its first review about three days after it was opened and [#134](https://github.com/ThanhDu14/WikiCook/pull/134) about four days after. On 13/12, [#160](https://github.com/ThanhDu14/WikiCook/pull/160) (opened 08/12) was approved but not yet merged, and [#165](https://github.com/ThanhDu14/WikiCook/pull/165) (opened 09/12) still had changes requested.
@@ -44,17 +45,17 @@ As a measure of review activity, pull requests #124–#181 number 58: 55 were me
 - **Jira lagged behind the code, and some code came before its ticket.** Six retroactive issues (SCRUM-118 to SCRUM-123) had to be created on 03/12 to record earlier work ([Sprint 05 report, §3](reports/sprint-05/sprint-05-report.md)).
 
 ## 2. Spec Kit Experience
-*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
+*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), approved 19/12/2026 | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
 
 ### 2.1. Benefits Compared with Our Usual Way of Working
-*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
+*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), approved 19/12/2026 | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
 
 - **Questions were answered before code was written.** The clarification sessions of [spec 010](../../specs/010-user-authentication-roles/spec.md) (18/10 and 06/11) settled rules that cross features, such as when a suspension takes effect and what happens to data of an unverified account. One answer required spec 100 to change.
 - **The order of work was traceable.** For 010, the specification came first, then plan, data model, contracts and tasks ([#84](https://github.com/ThanhDu14/WikiCook/pull/84), merged 12/11), then the backend ([#89](https://github.com/ThanhDu14/WikiCook/pull/89), merged 16/11).
 - **Specifications gave testers a reference.** The PA5 test suites reviewed existing tests against the specs and marked each expectation as reviewed, refined or added ([test cases](../test/test-cases.md), for example §5.4 and §8.4).
 
 ### 2.2. Limitations
-*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
+*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), approved 19/12/2026 | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
 
 - **`tasks.md` does not follow the code by itself.** Reconciling 060 raised its completed tasks from 10 to 31 of 42 without any code change ([#154](https://github.com/ThanhDu14/WikiCook/pull/154)).
 - **Task and status text could be wrong.** While reconciling 020, four test names listed in tasks did not exist ([#131](https://github.com/ThanhDu14/WikiCook/pull/131); [Duy's AI log](../ai_log/ai_log_duy.md)). The 010 review also found a task marked done although the link it names was missing ([test cases](../test/test-cases.md), §5.4).
@@ -62,19 +63,19 @@ As a measure of review activity, pull requests #124–#181 number 58: 55 were me
 - **Keeping documents aligned cost time.** The `src/specs/` mirror had to be resynchronised; 030 and 031 each had eight differing files before [#179](https://github.com/ThanhDu14/WikiCook/pull/179).
 
 ## 3. AI Tools Usage
-*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance, with Codex edits for v0.7*
+*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), approved 19/12/2026 | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance, with Codex edits for v0.7*
 
 The team used AI both inside the product (meal planning and nutrition estimates) and as a development tool: Claude Code, Codex and Google Antigravity for specifications, code, tests, documents and reviews. The [AI usage report](reports/sprint-05/ai-usage-report.md) counted 184 entries on 8 December. Its [16 December snapshot](https://github.com/ThanhDu14/WikiCook/pull/193) covers 264 entries across the five members, including 94 for PA5.
 
 ### 3.1. Where It Was Effective
-*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
+*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), approved 19/12/2026 | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
 
 - It sped up implementation, testing and documentation.
 - It helped to cross-check large bodies of text against the repository, for example the task reconciliation in [#131](https://github.com/ThanhDu14/WikiCook/pull/131), [#154](https://github.com/ThanhDu14/WikiCook/pull/154) and [#179](https://github.com/ThanhDu14/WikiCook/pull/179).
 - Splitting work into phases, with a human check between them, kept decisions with the members (see the [AI usage report](reports/sprint-05/ai-usage-report.md), §7).
 
 ### 3.2. Where It Failed, and How We Caught It
-*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
+*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), approved 19/12/2026 | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
 
 | What the AI produced | How it was caught | Evidence |
 | --- | --- | --- |
@@ -85,7 +86,7 @@ The team used AI both inside the product (meal planning and nutrition estimates)
 The common lesson is that AI output is a draft until it is checked against a source: code, a run, a reviewer or the person who was present. The checks were not equally deep. Some members ran tests themselves, while others relied on test results run by the AI tool plus peer review and CI. Live AI behaviour was also limited by provider access and quota.
 
 ## 4. SDLC Feedback
-*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
+*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), approved 19/12/2026 | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
 
 At the retrospective the team agreed to set a daily review window, arrange backup reviewers, keep pull requests small and synchronise with `main` regularly. No hour or backup roster was recorded. The owners and timings below are the compiler's proposals and are not yet agreed by the team.
 
@@ -100,10 +101,10 @@ At the retrospective the team agreed to set a daily review window, arrange backu
 | Spec Kit files drifted from the code. | Tick `tasks.md` and sync the mirror in the same pull request as the code; let CI fail on mirror differences. | Feature author; DevOps adds the check |
 
 ## 5. Individual Contributions
-*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
+*Performed by: Mai Văn Hiển (MaiHien3507), with Claude Code drafting assistance | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), approved 19/12/2026 | Edited by: Mai Văn Hiển (MaiHien3507), with Claude Code assistance*
 
 ### 5.1. Lê Quốc Hưng
-*Performed by: Lê Quốc Hưng (LqHung06), from his Vietnamese text translated by Claude Code; redrafted by Claude Code from repository evidence, confirmed by Hưng on 19/12/2026 | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507), with Codex edits for v0.7 and v0.8*
+*Performed by: Lê Quốc Hưng (LqHung06), from his Vietnamese text translated by Claude Code; redrafted by Claude Code from repository evidence, confirmed by Hưng on 19/12/2026 | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), approved 19/12/2026 | Edited by: Mai Văn Hiển (MaiHien3507), with Codex edits for v0.7 and v0.8*
 
 As Project Manager and Scrum Master, I consolidated the team’s notes from the 11 December session (SCRUM-114 and SCRUM-115). PR #176 recorded Standup 02 and the retrospective, and PR #184 updated the Project Plan and Sprint Report. On the product side I built the recipe wizard, draft recovery and My Recipes (SCRUM-94, PR #128, merged 06/12 after Duy's change request of 04/12), and I reviewed 81 pull requests by other members (GitHub search, 19/12/2026). I used Codex and Google Antigravity CLI; my AI log has 100 entries (counted on main @ 9153e21, 16/12/2026, as in #193). The mistake I remember most is the shopping-list tick bug fixed in PR #175, merged 12/12: my own web demo run showed checked ingredients surviving a reload, yet Codex reproduced the loss in another session. I asked Codex to fix it and retest it in the browser, and I did not rerun the check myself. Next time I will test persistence after a reload and across sign-in sessions before I call a feature done.
 
@@ -113,12 +114,12 @@ As Project Manager and Scrum Master, I consolidated the team’s notes from the 
 As Product Owner and Requirements Lead in Sprint 5, I kept the Vision, Proposal and use-case documents in line with the delivered system (SCRUM-109, PR #151, #194) and reconciled the Spec Kit artifacts for 020, 040/070 and 060 (PR #131, #154, #156). I also built the 060 recipe submission backend (PR #129), connected Cooking Mode to the live recipe API (PR #150), checked the Admin moderation integration on Docker Compose (PR #132), and ran 24 manual test cases for UC-010-01 (PR #130, #152: 18 Pass, 5 Fail, 1 Blocked, Bugs SCRUM-130 to SCRUM-134). Claude Code and Google Antigravity helped with drafting, scaffolding and cross-checks, as recorded in `ai_log_duy.md`, while I made the scope decisions and verified the results against the repository and the Compose stack. My main difficulty was that documents went out of date while they were in review: PR #194 described #189 to #191 as open after they had merged, and the registration tests found five failures only in the last week. Next time I will check documents against the latest `main` just before asking for review, and run each feature's acceptance tests as soon as it merges instead of at the end of the sprint.
 
 ### 5.3. Mai Văn Hiển
-*Performed by: Mai Văn Hiển (MaiHien3507), redrafted by Claude Code from Hiển's answers, his AI log and repository evidence | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Mai Văn Hiển (MaiHien3507)*
+*Performed by: Mai Văn Hiển (MaiHien3507), redrafted by Claude Code from Hiển's answers, his AI log and repository evidence | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), approved 19/12/2026 | Edited by: Mai Văn Hiển (MaiHien3507)*
 
 I owned the architecture and security-hardening track. On architecture I finalised the C4 diagrams, deployment view and database schema (SCRUM-80, SCRUM-81 and SCRUM-110; PR #106 and PR #162, merged 19/11 and 13/12). For SCRUM-100 I delivered password change, account closure, a Content-Security-Policy and scheduled end of suspensions (PR #136 to #139). I also reconciled the 010/011 Spec Kit (SCRUM-124, PR #186 and #187), fixed the allergen highlight lost after a reload (SCRUM-108, PR #191) and compiled this report (SCRUM-112). Claude Code did most of the writing and coding (60 AI log entries, counted on main @ 9153e21, 16/12/2026, as in #193); I read its diffs and compared them with the specifications. It still erred: in SCRUM-110 it counted 9 controllers where 7 have mappings, and in PR #191 the frontend tests passed while the real browser still failed, until a second cause, a missing `Vary: Authorization` header, turned up. Next time I will run more tests myself and read the code before relying on AI.
 
 ### 5.4. Trần Nguyễn Công Chung
-*Performed by: Trần Nguyễn Công Chung (itzchugnn), using his [confirmed wording](https://github.com/ThanhDu14/WikiCook/pull/182#issuecomment-7741019418) with the #170 correction | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), pending | Edited by: Codex at Lê Quốc Hưng’s request*
+*Performed by: Trần Nguyễn Công Chung (itzchugnn), using his [confirmed wording](https://github.com/ThanhDu14/WikiCook/pull/182#issuecomment-7741019418) with the #170 correction | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), approved 19/12/2026 | Edited by: Codex at Lê Quốc Hưng’s request*
 
 As QA Lead and feature developer, I delivered the Reviews and Cooksnap backend (070, PR #93, #108) and the Admin and Moderation module (100, PR #123), fixed the admin media URL bug (SCRUM-129, PR #157), upgraded the PA5 Test Plan (SCRUM-102, PR #158), authored 15 manual test cases for Cooking Mode (SCRUM-106, PR #159), and reconciled the 070 backend Spec Kit and mirror (SCRUM-128, PR #160). I used Google Antigravity to assist with Spec Kit authoring, code/test scaffolding, and documentation drafts, while I verified outputs directly against the source code, Vitest/Maven test suites, Docker Compose, and GitHub Actions CI. My biggest difficulty was handling repeated review rounds and merge conflicts on shared files—PR #159 went through three change-request rounds over executable SQL fixtures and HTTP media probes, and parallel branches repeatedly conflicted in `ai_log_chung.md`. I resolved these issues by checking the actual database schema, Spring Security route rules, and frontend test suite before updating fixtures, switching probes from `HEAD` to `GET`, and synchronizing branches against `main` before merging. Next time, I would verify every test command, fixture, and shared-document baseline against a live local Compose stack before opening a pull request, and keep documentation PRs smaller to reduce review cycles and log conflicts.
 
