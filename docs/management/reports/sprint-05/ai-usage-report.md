@@ -1,10 +1,9 @@
 # SCRUM-113 — Final AI Usage Report (PA1–PA5)
-
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
-**Date:** 16/12/2026 (UTC+7). **Baseline:** `main @ 9153e21ac7fb323988981a3227ba8ae690c7e20c` (merge of PR #183, 16/12/2026 16:56). **Status:** final numbers for review.
+**Date:** 16/12/2026 (UTC+7). **Baseline:** `main @ 9153e21ac7fb323988981a3227ba8ae690c7e20c` (merge of PR #183, 16/12/2026 16:56). **Status:** historical count for review. Recount at the release commit before packaging.
 
-> **Numbers are a snapshot of `main @ 9153e21`.** Five PRs were still open at that time: #182, #184, #189, #190 and #191. All five add AI log entries (15 in total, listed in Appendix B) and #190/#191 may change before merge. These entries are **not** counted in the totals. If they merge before the package freeze, the totals in §3 and §4 grow by the numbers in the "Pending" column.
+> **Snapshot of `main @ 9153e21`.** At the cutoff, five open PRs (#182, #184, #189, #190 and #191) contained 15 additional entries. Appendix B lists them separately. For the release, recount the merged logs by member and reclassify the tools in §4. The pending column in §3 counts entries, and one entry can name several tool families.
 
 ## Document Responsibility and Revision History
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -13,6 +12,7 @@
 |---|---|---|---|
 | 08/12/2026 | 0.1 | First compilation from the five AI logs on `main @ d580fbb`, with pending entries on open PRs listed separately. Companion compliance check: [ai-log-check.md](ai-log-check.md). | [SCRUM-113](https://wikicook.atlassian.net/browse/SCRUM-113) |
 | 16/12/2026 | 0.2 | Final recount on `main @ 9153e21` (184 → 264 entries). Hưng's log renumbered to Mục 1–100 by PR #155, so his rows are re-listed. Added §6.2 (what the AI executed vs what the member checked), §8 (five-member log check with per-member gaps and the status of every v0.1 finding) and the open-PR note above. Appendix A regenerated; Appendix B now lists the entries on PRs #182, #184, #189, #190 and #191. | [SCRUM-113](https://wikicook.atlassian.net/browse/SCRUM-113) |
+| 19/12/2026 | 0.2.1 | Codex, at Lê Quốc Hưng’s request, clarified the counting cutoff and how to recount pending entries at release. All historical totals remain unchanged. | [SCRUM-113](https://wikicook.atlassian.net/browse/SCRUM-113) |
 
 ## 1. Scope and sources
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -40,7 +40,7 @@ The logs were read only; none was modified. Gaps are reported as findings for ea
    - *Antigravity (model not stated)*: the tool field names Google Antigravity but no model (Chung Mục 17–20, Hưng Mục 100).
    - An entry naming two families is counted under both. Dự Mục 21 mentions `gemini-embedding-001` only as the API the application calls, so it is not counted as Gemini.
 3. **SDLC phase:** v0.1 phases are kept for every entry whose title is unchanged. New entries get a phase from the same keyword rules as v0.1 (docs/management → review fix-ups → testing/QA/peer review → design → implementation → requirements → docs). 22 new titles were reassigned by hand where a keyword misled the rule (for example "đồng bộ" in Hưng Mục 93 is code, not docs). Appendix A lists every entry with its phase. Phase counts are approximate by nature; entry counts are exact.
-4. **PA5 period:** entries whose first access date is on or after 30/11/2026 (Sprint 5 Planning). Late entries keep their original session date, so Dự's late Mục 35–39 (24–26/11) count as PA4.
+4. **PA5 period:** entries whose first access date is on or after 30/11/2026 (the scheduled planning date). The [Sprint 5 meeting record](sprint-05-report.md) gives 01/12/2026 as the actual meeting date. This report retains the scheduled date as its counting cutoff. Late entries keep their original session date, so Dự's late Mục 35–39 (24–26/11) count as PA4.
 5. **Required fields:** checked against the seven items of `AI Usage Guidelines.pdf` §5 as quoted in the log headers. "Present" means the entry has a field or section for it; §8 notes where the field exists but says the information is not available.
 
 ## 3. Entries per member and phase (on `main @ 9153e21`)
@@ -63,7 +63,6 @@ What changed since v0.1 and what the distribution shows:
 - **Testing doubled (18 → 36).** PA5 added test plans, manual test-case suites and executions (SCRUM-102–107), plus PR reviews.
 
 ### 3.1. PA5 tasks covered by each member's log
-
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 | Member | PA5 Jira tasks owned (Sprint 05 report §1, §3.4) | With an entry on `main` | No entry on `main` | PA5 PRs cited in the entries |
@@ -80,7 +79,6 @@ A task without an entry is not proof of a missing log: the owner may not have us
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 ### 4.1. Entries per model family
-
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 | Member | Claude | Gemini / Antigravity | OpenAI | Antigravity, model not stated | Model or model version not named |
@@ -95,7 +93,6 @@ A task without an entry is not proof of a missing log: the owner may not have us
 Rows can add up to more than the member's entry count, because an entry naming two families is counted under both (Duy 18, 19, 22, 25; Hưng 25, 39, 77). "Model or version not named": Hưng 19–23 and 25 (Gemini/GPT without a version), Hưng 79–100 (Codex or Antigravity, model "chưa được Hưng xác nhận"); Chung 17–20 (no model) and 21–23 ("Gemini" without a version).
 
 ### 4.2. Tools as recorded in each log
-
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 | Member | Tools, versions and platforms recorded |
@@ -121,7 +118,6 @@ Rows can add up to more than the member's entry count, because an entry naming t
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 ### 6.1. Recurring practices
-
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 All five logs keep AI output apart from what the student decided. Their own labels are "Nội dung do AI tạo" / "Tóm tắt phản hồi của AI" for the AI part and "Phần sinh viên tự quyết định và chỉnh sửa", "Phần đã sử dụng / chỉnh sửa / bỏ", "Sự can thiệp chuyên môn & Kiểm chứng" or Hưng's field 6 for the student part. The practices that recur:
@@ -133,7 +129,6 @@ All five logs keep AI output apart from what the student decided. Their own labe
 - **Mirror and link checks:** `diff -r` / `git diff --no-index` between `specs/` and `src/specs/` (Duy 28, 36; Hiển 55, 60; Chung 22).
 
 ### 6.2. What the AI executed vs what the member checked
-
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 The Guidelines ask for the student's own verification. A test result in an entry can come from the member or from the agent running the command. The table separates the two, as the logs state it.
@@ -179,7 +174,6 @@ Take-away: Hưng's log is the only one that states, entry by entry, who ran each
 This section refreshes the v0.1 check in [ai-log-check.md](ai-log-check.md). The criteria (C1–C11) are unchanged. Findings are for each owner to fix in their own log; this report changes no log.
 
 ### 8.1. Required fields per member
-
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 Counts are entries that have the field or section. "Prompt / AI output / Decision / Verification" are the four content fields; the last three columns are the metadata fields that most often fail.
@@ -193,7 +187,6 @@ Counts are entries that have the field or section. "Prompt / AI output / Decisio
 | Chung | 23 (Mục 1–23; index 23 rows) | 20 | 15 separate | 15 separate | 20 | 16 | 11 | 0 |
 
 ### 8.2. Gaps per member (findings, not fixes)
-
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 **Hưng** (`ai_log_hung.md`)
@@ -233,7 +226,6 @@ Counts are entries that have the field or section. "Prompt / AI output / Decisio
 - Pending: Mục 24–26 on #190 (SCRUM-135–137).
 
 ### 8.3. Status of the v0.1 findings
-
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 | v0.1 finding | Status at `9153e21` |
