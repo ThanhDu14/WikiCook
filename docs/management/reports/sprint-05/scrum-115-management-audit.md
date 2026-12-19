@@ -169,6 +169,8 @@ The earlier merge-only actions for #135/#136 and initial draft #140 are supersed
 | Delivery and risks | Draft updated | [Project Plan 2.5-draft §9](../../project-plan.md#9-release-readiness-on-18-december-2026) covers ten groups, owners, build sequence and risk responses. |
 | Test evidence | Partial | [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#197](https://github.com/ThanhDu14/WikiCook/pull/197) and [#198](https://github.com/ThanhDu14/WikiCook/pull/198) remain outside main. [RC checklist](../../../test/scrum-94-103-rc-checklist.md) separates the two live checks, upgrade and fresh-install results. |
 
+**Update on 19 December 2026.** [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#197](https://github.com/ThanhDu14/WikiCook/pull/197), [#198](https://github.com/ThanhDu14/WikiCook/pull/198), [#201](https://github.com/ThanhDu14/WikiCook/pull/201), [#202](https://github.com/ThanhDu14/WikiCook/pull/202) and [#203](https://github.com/ThanhDu14/WikiCook/pull/203) are now merged into `main`, and [#193](https://github.com/ThanhDu14/WikiCook/pull/193) has also merged. [#182](https://github.com/ThanhDu14/WikiCook/pull/182) is still waiting for Dự's §5.5. The statuses recorded above on 18 December stay unchanged. RC verification still needs the published tag.
+
 **Before final review**
 
 - [ ] Record the accepted tag, SHA, migration results and unresolved defects from Dự and Chung. Reconcile branch results with the exact release build.

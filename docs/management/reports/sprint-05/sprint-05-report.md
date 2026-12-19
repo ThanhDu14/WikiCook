@@ -715,6 +715,8 @@ Chung merged [#184](https://github.com/ThanhDu14/WikiCook/pull/184) at 18:41 ICT
 | [#200](https://github.com/ThanhDu14/WikiCook/pull/200) | [Backend CI](https://github.com/ThanhDu14/WikiCook/actions/runs/50317082139/job/155209856043) returned 200 instead of 410 for a replaced verification link. | Hiển investigates and reruns verification before integration. |
 | [#201](https://github.com/ThanhDu14/WikiCook/pull/201) | The PDF export change awaits Duy and Dự. | Rebuild the package from the accepted tag. |
 
+**Update on 19 December 2026.** [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#197](https://github.com/ThanhDu14/WikiCook/pull/197), [#198](https://github.com/ThanhDu14/WikiCook/pull/198), [#201](https://github.com/ThanhDu14/WikiCook/pull/201), [#202](https://github.com/ThanhDu14/WikiCook/pull/202) and [#203](https://github.com/ThanhDu14/WikiCook/pull/203) are now merged into `main`, and [#193](https://github.com/ThanhDu14/WikiCook/pull/193) has also merged. [#182](https://github.com/ThanhDu14/WikiCook/pull/182) is still waiting for Dự's §5.5. The statuses recorded above on 18 December stay unchanged. RC verification still needs the published tag.
+
 At the later 18 December check, Jira showed 13 Bugs. SCRUM-129 through SCRUM-139 were To Do, including Chung’s SCRUM-138 and SCRUM-139. Hưng’s SCRUM-140 and SCRUM-141 were In Review. Keep the original observations and record retests separately. The [management audit](scrum-115-management-audit.md#management-review-on-18-december-2026) tracks the remaining work for [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115).
 
 ## 4. Contract Freeze Record (Gate 1) — `SCRUM-110`
