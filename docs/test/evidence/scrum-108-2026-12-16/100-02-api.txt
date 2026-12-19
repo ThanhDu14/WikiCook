@@ -1,0 +1,12 @@
+GET /admin/moderation/recipes/4 200 
+POST /admin/moderation/recipes/4/approve 403 {'type': 'https://wikicook.com/errors/self-moderation-forbidden', 'title': 'Forbidden', 'status': 403, 'detail': 'Kiểm duyệt viên không được phép tự duyệt hoặc từ chối cô
+{'type': 'https://wikicook.com/errors/self-moderation-forbidden', 'title': 'Forbidden', 'status': 403, 'detail': 'Kiểm duyệt viên không được
+GET /admin/moderation/recipes/5 200 
+POST /admin/moderation/recipes/5/approve 200 
+{'recipeId': 5, 'newStatus': 'PUBLISHED', 'newVersion': 3, 'decidedAt': '2026-12-16T12:07:14.474844583Z'}
+POST /admin/moderation/recipes/5/approve 409 {'type': 'https://wikicook.com/errors/concurrent-moderation-conflict', 'title': 'Conflict', 'status': 409, 'detail': 'Nội dung này đã được xử lý bởi Moderator khác. Vui l
+{'type': 'https://wikicook.com/errors/concurrent-moderation-conflict', 'title': 'Conflict', 'status': 409, 'detail': 'Nội dung này đã được x
+GET /admin/ingredient-proposals 200 
+{'items': [{'id': 1, 'proposedName': 'rau smoke su108', 'nearestMatch': None, 'recipes': [{'id': 1, 'title': 'Canh bí SU108', 'status': 'PUBLISHED'}, {'id': 2, 'title': 'Canh rau SU108', 'status': 'PUBLISHED'}, {'id': 3, 'title': 'Canh cải SU108', 'status': 'PUBLISHED'}, {'id': 5, 'title': 'Canh sen
+GET /admin/dashboard 200 
+{'publishedRecipes': 5, 'publishedRecipesThisWeek': 5, 'pendingRecipes': 1, 'oldestPendingSubmittedAt': '2026-12-16T12:06:44.070100Z', 'totalUsers': 5, 'newUsersThisWeek': 5, 'openReports': 3, 'activeUsers7d': 5, 'totalReviewsAndCooksnaps': 3, 'platformAverageRating': 4.5, 'proposedIngredients': 2, 

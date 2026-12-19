@@ -1084,7 +1084,7 @@ Indexes:
 | `recipe_title_snapshot` | `VARCHAR(100)` | NO |  |  |
 | `contributed_quantity` | `NUMERIC(10,3)` | yes |  |  |
 | `unit_id` | `BIGINT` | yes |  | FK to `units` ON DELETE RESTRICT |
-| `scaled_servings` | `INTEGER` | NO | 1 |  |
+| `scaled_servings` | `NUMERIC` | NO | 1 | Servings at import, including fractional overrides (V508). |
 | `created_at` | `TIMESTAMPTZ` | NO | now() |  |
 
 Indexes:

@@ -1,0 +1,375 @@
+2026-12-16T12:06:47.174Z 100-01-member-home http://127.0.0.1:13108/access-denied 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức MS Bạn không có quyền xem trang này Trang này dành cho kiểm duyệt viên và quả
+2026-12-16T12:06:48.934Z 100-01-contrib-home http://127.0.0.1:13108/access-denied 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức CS Bạn không có quyền xem trang này Trang này dành cho kiểm duyệt viên và quả
+2026-12-16T12:06:50.093Z mod GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:06:50.103Z mod GET /api/v1/admin/moderation/recipes 200 application/json
+2026-12-16T12:06:50.114Z mod GET /api/v1/media/61763854-0d19-4303-b32a-ccd94c9ce092.png 200 image/png
+2026-12-16T12:06:50.114Z mod GET /api/v1/media/f5630d3e-3fd1-44cb-902f-788af34f5d69.png 200 image/png
+2026-12-16T12:06:50.772Z 100-01-mod-moderation http://127.0.0.1:13108/admin/moderation 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 2 Xử lý báo cáo Nguyên liệu đề xuất 2 Người dùng mod su108 · MODERATOR Về trang công khai Hàng đợi duyệt 2 côn
+2026-12-16T12:06:50.975Z mod GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:06:50.980Z mod GET /api/v1/admin/reports 200 application/json
+2026-12-16T12:06:51.913Z 100-01-mod-reports http://127.0.0.1:13108/admin/reports 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 2 Xử lý báo cáo Nguyên liệu đề xuất 2 Người dùng mod su108 · MODERATOR Về trang công khai Xử lý báo cáo 0 báo 
+2026-12-16T12:06:52.141Z mod GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:06:52.146Z mod GET /api/v1/admin/taxonomies/lookups 200 application/json
+2026-12-16T12:06:52.198Z mod GET /api/v1/admin/ingredient-proposals 200 application/json
+2026-12-16T12:06:52.760Z member GET /api/v1/recipes/1 200 application/json
+2026-12-16T12:06:52.865Z member GET /api/v1/media/c7698c01-677d-4f2e-8b44-45a544c16e2b.png 200 image/png
+2026-12-16T12:06:52.929Z member GET /api/v1/recipes/1/allergens 200 application/json
+2026-12-16T12:06:52.938Z member GET /api/v1/recipes/1/nutrition 200 application/json
+2026-12-16T12:06:52.944Z member GET /api/v1/saved-recipes/status 200 application/json
+2026-12-16T12:06:52.954Z 100-01-mod-ingredient-proposals http://127.0.0.1:13108/admin/ingredient-proposals 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 2 Xử lý báo cáo Nguyên liệu đề xuất 2 Người dùng mod su108 · MODERATOR Về trang công khai Nguyên liệu đề xuất 
+2026-12-16T12:06:53.127Z member GET /api/v1/recipes/1/reviews 200 application/json
+2026-12-16T12:06:53.202Z mod GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:06:53.239Z mod GET /api/v1/admin/users 200 application/json
+2026-12-16T12:06:53.789Z member PUT /api/v1/saved-recipes/1 200 application/json
+2026-12-16T12:06:53.940Z member GET /api/v1/recipes/1 200 application/json
+2026-12-16T12:06:53.952Z 100-01-mod-users http://127.0.0.1:13108/admin/users 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 3 Xử lý báo cáo Nguyên liệu đề xuất 2 Người dùng mod su108 · MODERATOR Về trang công khai Người dùng Tất cả va
+2026-12-16T12:06:53.964Z member GET /api/v1/media/c7698c01-677d-4f2e-8b44-45a544c16e2b.png 200 image/png
+2026-12-16T12:06:54.044Z member GET /api/v1/recipes/1/allergens 200 application/json
+2026-12-16T12:06:54.044Z member GET /api/v1/recipes/1/nutrition 200 application/json
+2026-12-16T12:06:54.044Z member GET /api/v1/recipes/1/reviews 200 application/json
+2026-12-16T12:06:54.065Z member GET /api/v1/saved-recipes/status 200 application/json
+2026-12-16T12:06:54.123Z mod GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:06:54.769Z 100-01-mod-taxonomy http://127.0.0.1:13108/access-denied 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Quản trị Viết công thức MS Bạn không có quyền xem trang này Trang này dành cho kiểm duyệt vi
+2026-12-16T12:06:54.780Z 080-01-reloaded http://127.0.0.1:13108/recipes/1 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức MS Khám phá Canh SU108 Canh bí SU108 CANH SU108 · VIỆT NAM Canh bí SU108 30 p
+2026-12-16T12:06:55.083Z member GET /api/v1/recipes/1 200 application/json
+2026-12-16T12:06:55.092Z member GET /api/v1/media/c7698c01-677d-4f2e-8b44-45a544c16e2b.png 200 image/png
+2026-12-16T12:06:55.182Z member GET /api/v1/recipes/1/allergens 200 application/json
+2026-12-16T12:06:55.185Z member GET /api/v1/recipes/1/nutrition 200 application/json
+2026-12-16T12:06:55.198Z member GET /api/v1/recipes/1/reviews 200 application/json
+2026-12-16T12:06:55.245Z member GET /api/v1/saved-recipes/status 200 application/json
+2026-12-16T12:06:55.895Z 080-01-unsaved http://127.0.0.1:13108/recipes/1 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức MS Khám phá Canh SU108 Canh bí SU108 CANH SU108 · VIỆT NAM Canh bí SU108 30 p
+2026-12-16T12:06:55.972Z member GET /api/v1/collections 200 application/json
+2026-12-16T12:06:56.247Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:06:56.258Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:06:56.878Z 100-01-admin-home http://127.0.0.1:13108/admin 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 2 Xử lý báo cáo 3 Nguyên liệu đề xuất 2 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:06:56.954Z admin GET /api/v1/admin/moderation/recipes 200 application/json
+2026-12-16T12:06:56.961Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:06:56.979Z admin GET /api/v1/media/f5630d3e-3fd1-44cb-902f-788af34f5d69.png 200 image/png
+2026-12-16T12:06:56.981Z admin GET /api/v1/media/61763854-0d19-4303-b32a-ccd94c9ce092.png 200 image/png
+2026-12-16T12:06:57.629Z 100-01-admin-moderation http://127.0.0.1:13108/admin/moderation 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 2 Xử lý báo cáo 3 Nguyên liệu đề xuất 2 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:06:57.687Z 100-02-list http://127.0.0.1:13108/admin/moderation 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 2 Xử lý báo cáo 3 Nguyên liệu đề xuất 2 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:06:57.840Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:06:57.847Z admin GET /api/v1/admin/moderation/recipes/4 200 application/json
+2026-12-16T12:06:57.847Z admin GET /api/v1/media/f5630d3e-3fd1-44cb-902f-788af34f5d69.png 200 image/png
+2026-12-16T12:06:58.486Z 100-02-own http://127.0.0.1:13108/admin/moderation/4 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 2 Xử lý báo cáo 3 Nguyên liệu đề xuất 2 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:06:58.573Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:06:58.582Z admin GET /api/v1/admin/moderation/recipes/5 200 application/json
+2026-12-16T12:06:58.585Z admin GET /api/v1/media/61763854-0d19-4303-b32a-ccd94c9ce092.png 200 image/png
+2026-12-16T12:06:59.234Z 100-02-other http://127.0.0.1:13108/admin/moderation/5 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 2 Xử lý báo cáo 3 Nguyên liệu đề xuất 2 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:06:59.285Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:06:59.290Z admin GET /api/v1/admin/reports 200 application/json
+2026-12-16T12:06:59.852Z 100-01-admin-reports http://127.0.0.1:13108/admin/reports 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 2 Xử lý báo cáo 3 Nguyên liệu đề xuất 2 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:06:59.925Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:06:59.926Z admin GET /api/v1/admin/taxonomies/lookups 200 application/json
+2026-12-16T12:06:59.930Z admin GET /api/v1/admin/ingredient-proposals 200 application/json
+2026-12-16T12:07:00.524Z 100-01-admin-ingredient-proposals http://127.0.0.1:13108/admin/ingredient-proposals 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 2 Xử lý báo cáo 3 Nguyên liệu đề xuất 2 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:07:00.594Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:07:00.595Z admin GET /api/v1/admin/users 200 application/json
+2026-12-16T12:07:01.204Z 100-01-admin-users http://127.0.0.1:13108/admin/users 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 2 Xử lý báo cáo 3 Nguyên liệu đề xuất 2 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:07:01.330Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:07:01.341Z admin GET /api/v1/admin/taxonomies/lookups 200 application/json
+2026-12-16T12:07:01.368Z admin GET /api/v1/admin/taxonomies/categories 200 application/json
+2026-12-16T12:07:01.945Z 100-01-admin-taxonomy http://127.0.0.1:13108/admin/taxonomy 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 2 Xử lý báo cáo 3 Nguyên liệu đề xuất 2 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:07:02.024Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:07:02.030Z admin GET /api/v1/admin/featured-recipes 200 application/json
+2026-12-16T12:07:02.601Z 100-01-admin-featured http://127.0.0.1:13108/admin/featured 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 2 Xử lý báo cáo 3 Nguyên liệu đề xuất 2 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:07:02.663Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:07:02.674Z admin GET /api/v1/admin/nutrition 200 application/json
+2026-12-16T12:07:03.252Z 100-01-admin-nutrition http://127.0.0.1:13108/admin/nutrition 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 2 Xử lý báo cáo 3 Nguyên liệu đề xuất 2 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:07:03.317Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:07:03.326Z admin GET /api/v1/admin/audit-logs 200 application/json
+2026-12-16T12:07:03.342Z admin GET /api/v1/admin/users/actors 200 application/json
+2026-12-16T12:07:03.970Z 100-01-admin-audit-logs http://127.0.0.1:13108/admin/audit-logs 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 2 Xử lý báo cáo 3 Nguyên liệu đề xuất 2 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:07:06.314Z member POST /api/v1/collections 201 application/json
+2026-12-16T12:07:12.879Z 080-02-duplicate http://127.0.0.1:13108/recipes/1 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức MS Khám phá Canh SU108 Canh bí SU108 CANH SU108 · VIỆT NAM Canh bí SU108 30 p
+2026-12-16T12:07:21.638Z member POST /api/v1/collections 409 application/problem+json
+2026-12-16T12:07:21.780Z 080-02-duplicate http://127.0.0.1:13108/recipes/1 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức MS Khám phá Canh SU108 Canh bí SU108 CANH SU108 · VIỆT NAM Canh bí SU108 30 p
+2026-12-16T12:07:21.851Z member PUT /api/v1/saved-recipes/1/collections 200 application/json
+2026-12-16T12:07:21.928Z member GET /api/v1/collections 200 application/json
+2026-12-16T12:07:22.513Z 080-02-counts http://127.0.0.1:13108/saved 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức MS Bộ sưu tập của tôi Tạo bộ sưu tập Đã lưu 1 công thức Weekend Meals 1 công 
+2026-12-16T12:07:30.698Z member GET /api/v1/collections/2/recipes 200 application/json
+2026-12-16T12:07:30.705Z 080-02-contents http://127.0.0.1:13108/saved/2 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức MS Bộ sưu tập của tôi › Weekend Meals Weekend Meals 1 công thức Sắp xếp Mới t
+2026-12-16T12:07:30.763Z member GET /api/v1/collections 200 application/json
+2026-12-16T12:07:30.997Z admin GET /api/v1/admin/featured-recipes 200 application/json
+2026-12-16T12:07:30.999Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:07:31.569Z 100-04-featured http://127.0.0.1:13108/admin/featured 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 2 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:07:31.624Z member PATCH /api/v1/collections/2 200 application/json
+2026-12-16T12:07:31.641Z admin GET /api/v1/admin/taxonomies/lookups 200 application/json
+2026-12-16T12:07:31.643Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:07:31.648Z admin GET /api/v1/admin/ingredient-proposals 200 application/json
+2026-12-16T12:07:31.655Z member GET /api/v1/collections 200 application/json
+2026-12-16T12:07:31.756Z member GET /api/v1/collections 200 application/json
+2026-12-16T12:07:32.236Z 100-04-before http://127.0.0.1:13108/admin/ingredient-proposals 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 2 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:07:32.347Z 080-03-renamed http://127.0.0.1:13108/saved 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức MS Bộ sưu tập của tôi Tạo bộ sưu tập Đã lưu 1 công thức Cuối tuần SU108 1 côn
+2026-12-16T12:07:32.684Z member GET /api/v1/collections 200 application/json
+2026-12-16T12:07:33.267Z 080-03-deleted http://127.0.0.1:13108/saved 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức MS Bộ sưu tập của tôi Tạo bộ sưu tập Đã lưu 1 công thức Wiki Cook Công thức n
+2026-12-16T12:07:50.629Z member GET /api/v1/collections/1/recipes 200 application/json
+2026-12-16T12:07:50.640Z 080-03-favorites http://127.0.0.1:13108/saved/1 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức MS Bộ sưu tập của tôi › Đã lưu Đã lưu 1 công thức Sắp xếp Mới thêm Tên A–Z Ca
+2026-12-16T12:07:50.708Z member GET /api/v1/recipes/2 200 application/json
+2026-12-16T12:07:50.734Z member GET /api/v1/recipes/2/allergens 200 application/json
+2026-12-16T12:07:50.760Z member GET /api/v1/recipes/2/nutrition 200 application/json
+2026-12-16T12:07:50.762Z member GET /api/v1/media/1d5c3d99-510c-481b-90be-82b05431a32b.png 200 image/png
+2026-12-16T12:07:50.778Z member GET /api/v1/recipes/2/reviews 200 application/json
+2026-12-16T12:07:50.779Z member GET /api/v1/saved-recipes/status 200 application/json
+2026-12-16T12:07:50.878Z admin GET /api/v1/admin/taxonomies/lookups 200 application/json
+2026-12-16T12:07:50.880Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:07:50.881Z admin GET /api/v1/admin/ingredient-proposals 200 application/json
+2026-12-16T12:07:51.395Z member PUT /api/v1/saved-recipes/2 200 application/json
+2026-12-16T12:07:51.511Z 080-01-save2 http://127.0.0.1:13108/recipes/2 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức MS Khám phá Canh SU108 Canh rau SU108 CANH SU108 · VIỆT NAM Canh rau SU108 30
+2026-12-16T12:07:51.527Z 100-04-after http://127.0.0.1:13108/admin/ingredient-proposals 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:07:51.645Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:07:51.647Z admin GET /api/v1/admin/moderation/recipes 200 application/json
+2026-12-16T12:07:51.653Z member GET /api/v1/recipes/2 200 application/json
+2026-12-16T12:07:51.663Z admin GET /api/v1/media/f5630d3e-3fd1-44cb-902f-788af34f5d69.png 200 image/png
+2026-12-16T12:07:51.681Z member GET /api/v1/media/1d5c3d99-510c-481b-90be-82b05431a32b.png 200 image/png
+2026-12-16T12:07:51.703Z member GET /api/v1/recipes/2/allergens 200 application/json
+2026-12-16T12:07:51.708Z member GET /api/v1/recipes/2/nutrition 200 application/json
+2026-12-16T12:07:51.709Z member GET /api/v1/recipes/2/reviews 200 application/json
+2026-12-16T12:07:51.709Z member GET /api/v1/saved-recipes/status 200 application/json
+2026-12-16T12:07:52.266Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:07:52.267Z admin GET /api/v1/admin/moderation/recipes/4 200 application/json
+2026-12-16T12:07:52.273Z admin GET /api/v1/media/f5630d3e-3fd1-44cb-902f-788af34f5d69.png 200 image/png
+2026-12-16T12:07:52.335Z 080-01-persist2 http://127.0.0.1:13108/recipes/2 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức MS Khám phá Canh SU108 Canh rau SU108 CANH SU108 · VIỆT NAM Canh rau SU108 30
+2026-12-16T12:07:52.387Z member DELETE /api/v1/saved-recipes/2 200 application/json
+2026-12-16T12:07:52.484Z 080-01-remove2 http://127.0.0.1:13108/recipes/2 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức MS Khám phá Canh SU108 Canh rau SU108 CANH SU108 · VIỆT NAM Canh rau SU108 30
+2026-12-16T12:07:52.537Z member GET /api/v1/recipes/2 200 application/json
+2026-12-16T12:07:52.562Z member GET /api/v1/media/1d5c3d99-510c-481b-90be-82b05431a32b.png 200 image/png
+2026-12-16T12:07:52.586Z member GET /api/v1/recipes/2/allergens 200 application/json
+2026-12-16T12:07:52.591Z member GET /api/v1/recipes/2/nutrition 200 application/json
+2026-12-16T12:07:52.609Z member GET /api/v1/saved-recipes/status 200 application/json
+2026-12-16T12:07:52.610Z member GET /api/v1/recipes/2/reviews 200 application/json
+2026-12-16T12:07:53.248Z 080-01-final2 http://127.0.0.1:13108/recipes/2 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức MS Khám phá Canh SU108 Canh rau SU108 CANH SU108 · VIỆT NAM Canh rau SU108 30
+2026-12-16T12:08:05.040Z member GET /api/v1/collections/1/recipes 200 application/json
+2026-12-16T12:08:05.612Z 080-04-archived http://127.0.0.1:13108/saved/1 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức MS Bộ sưu tập của tôi › Đã lưu Đã lưu 1 công thức Sắp xếp Mới thêm Tên A–Z 1 
+2026-12-16T12:08:06.140Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:06.145Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:06.715Z 100-05-kpi http://127.0.0.1:13108/admin 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:06.773Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:06.774Z admin GET /api/v1/admin/audit-logs 200 application/json
+2026-12-16T12:08:06.788Z admin GET /api/v1/admin/users/actors 200 application/json
+2026-12-16T12:08:07.433Z 100-05-audit http://127.0.0.1:13108/admin/audit-logs 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:07.536Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:07.542Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:08.129Z 100-mobile-dashboard http://127.0.0.1:13108/admin 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:08.203Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:08.212Z admin GET /api/v1/admin/audit-logs 200 application/json
+2026-12-16T12:08:08.225Z admin GET /api/v1/admin/users/actors 200 application/json
+2026-12-16T12:08:08.909Z 100-mobile-audit-logs http://127.0.0.1:13108/admin/audit-logs 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:08.972Z admin GET /api/v1/admin/featured-recipes 200 application/json
+2026-12-16T12:08:08.972Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:09.558Z 100-mobile-featured http://127.0.0.1:13108/admin/featured 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:09.635Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:09.641Z admin GET /api/v1/admin/moderation/recipes 200 application/json
+2026-12-16T12:08:09.645Z admin GET /api/v1/media/f5630d3e-3fd1-44cb-902f-788af34f5d69.png 200 image/png
+2026-12-16T12:08:10.219Z 100-mobile-moderation http://127.0.0.1:13108/admin/moderation 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:10.274Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:10.279Z admin GET /api/v1/admin/reports 200 application/json
+2026-12-16T12:08:10.868Z 100-mobile-reports http://127.0.0.1:13108/admin/reports 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:10.930Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:10.933Z admin GET /api/v1/admin/users 200 application/json
+2026-12-16T12:08:11.527Z 100-mobile-users http://127.0.0.1:13108/admin/users 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:11.582Z admin GET /api/v1/admin/taxonomies/lookups 200 application/json
+2026-12-16T12:08:11.592Z admin GET /api/v1/admin/taxonomies/categories 200 application/json
+2026-12-16T12:08:11.592Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:12.143Z 100-mobile-taxonomy http://127.0.0.1:13108/admin/taxonomy 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:12.196Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:12.197Z admin GET /api/v1/admin/taxonomies/lookups 200 application/json
+2026-12-16T12:08:12.199Z admin GET /api/v1/admin/ingredient-proposals 200 application/json
+2026-12-16T12:08:12.768Z 100-mobile-ingredient-proposals http://127.0.0.1:13108/admin/ingredient-proposals 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:12.831Z admin GET /api/v1/admin/nutrition 200 application/json
+2026-12-16T12:08:12.832Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:13.413Z 100-mobile-nutrition http://127.0.0.1:13108/admin/nutrition 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:30.931Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:30.946Z admin GET /api/v1/admin/audit-logs 200 application/json
+2026-12-16T12:08:30.960Z admin GET /api/v1/admin/users/actors 200 application/json
+2026-12-16T12:08:31.512Z UX audit-logs [[43,382,"16/12 19:08"],[45,382,"Administrator"],[43,382,"SIGN_IN_SUCCEED"],[43,382,"USER #1"],[45,382,"sessionId: 37"],[122,382,"Chi tiết"]]
+2026-12-16T12:08:31.574Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:31.574Z admin GET /api/v1/admin/users 200 application/json
+2026-12-16T12:08:32.133Z UX users [[46,265,"contrib su108"],[46,265,"c***@smoke.loca"],[45,265,"Contributor"],[122,265,"Hoạt động"],[43,265,"0"]]
+2026-12-16T12:08:32.219Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:32.228Z admin GET /api/v1/admin/reports 200 application/json
+2026-12-16T12:08:32.798Z UX reports [[43,505,"1"],[109,505,"Công thức"],[45,505,"Canh cua kiểm t"],[45,505,"Spam / quảng cá"],[45,505,"member su108"],[42,505,"1 phút"],[99,505,"Xem"]]
+2026-12-16T12:08:32.854Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:32.857Z admin GET /api/v1/admin/featured-recipes 200 application/json
+2026-12-16T12:08:33.412Z UX featured [[42,265,"1"],[43,265,"Canh cải SU108"],[42,265,"author su108"],[45,265,"★ 0 (0)"],[42,265,"16/12/2026"],[288,265,"Lên\nXuống\nGỡ gh"]]
+2026-12-16T12:08:33.491Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:33.495Z admin GET /api/v1/admin/ingredient-proposals 200 application/json
+2026-12-16T12:08:33.496Z admin GET /api/v1/admin/taxonomies/lookups 200 application/json
+2026-12-16T12:08:34.051Z UX ingredient-proposals [[46,325,"rau smoke su108"],[44,325,"Rau bí SU108 (5"],[45,325,"Canh nấm SU108"],[45,325,"Administrator"],[366,325,"Gộp vào có sẵn\n"]]
+2026-12-16T12:08:34.142Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:34.147Z admin GET /api/v1/admin/nutrition 200 application/json
+2026-12-16T12:08:34.696Z UX nutrition [[56,465,"Canh cải SU108"],[46,465,"Thất bại"],[49,465,"—"],[49,465,"19:06 16/12/202"],[127,465,"Tính lại\nẨn\nLịc"]]
+2026-12-16T12:08:34.769Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:34.771Z admin GET /api/v1/admin/audit-logs 200 application/json
+2026-12-16T12:08:34.795Z admin GET /api/v1/admin/users/actors 200 application/json
+2026-12-16T12:08:36.558Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:36.564Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:37.148Z 100-768-dashboard http://127.0.0.1:13108/admin 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:37.168Z TABLE 768  [366,136,90,143] 45
+2026-12-16T12:08:37.234Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:37.237Z admin GET /api/v1/admin/moderation/recipes 200 application/json
+2026-12-16T12:08:37.241Z admin GET /api/v1/media/f5630d3e-3fd1-44cb-902f-788af34f5d69.png 200 image/png
+2026-12-16T12:08:37.728Z mod GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:37.729Z mod GET /api/v1/admin/reports 200 application/json
+2026-12-16T12:08:37.805Z 100-768-moderation http://127.0.0.1:13108/admin/moderation 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:37.824Z TABLE 768 /moderation [46,305,95,76,60,154] 91
+2026-12-16T12:08:37.894Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:37.898Z admin GET /api/v1/admin/reports 200 application/json
+2026-12-16T12:08:38.311Z 100-03-mod-recheck http://127.0.0.1:13108/admin/reports 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng mod su108 · MODERATOR Về trang công khai Xử lý báo cáo 2 bá
+2026-12-16T12:08:38.473Z 100-768-reports http://127.0.0.1:13108/admin/reports 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:38.491Z TABLE 768 /reports [43,109,191,120,112,61,99] 85
+2026-12-16T12:08:38.562Z admin GET /api/v1/admin/taxonomies/lookups 200 application/json
+2026-12-16T12:08:38.567Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:38.567Z admin GET /api/v1/admin/ingredient-proposals 200 application/json
+2026-12-16T12:08:39.122Z 100-768-ingredient-proposals http://127.0.0.1:13108/admin/ingredient-proposals 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:39.150Z TABLE 768 /ingredient-proposals [90,95,98,86,366] 85
+2026-12-16T12:08:39.244Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:39.247Z admin GET /api/v1/admin/users 200 application/json
+2026-12-16T12:08:39.828Z 100-768-users http://127.0.0.1:13108/admin/users 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:39.848Z TABLE 768 /users [76,86,73,122,69] 85
+2026-12-16T12:08:39.912Z admin GET /api/v1/admin/taxonomies/lookups 200 application/json
+2026-12-16T12:08:39.917Z admin GET /api/v1/admin/taxonomies/categories 200 application/json
+2026-12-16T12:08:39.917Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:40.492Z 100-768-taxonomy http://127.0.0.1:13108/admin/taxonomy 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:40.518Z TABLE 768 /taxonomy [180,166,125,122,296] 69
+2026-12-16T12:08:40.592Z admin GET /api/v1/admin/featured-recipes 200 application/json
+2026-12-16T12:08:40.594Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:41.179Z 100-768-featured http://127.0.0.1:13108/admin/featured 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:41.198Z TABLE 768 /featured [71,111,94,82,89,288] 69
+2026-12-16T12:08:41.281Z admin GET /api/v1/admin/nutrition 200 application/json
+2026-12-16T12:08:41.281Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:41.839Z 100-768-nutrition http://127.0.0.1:13108/admin/nutrition 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:41.859Z TABLE 768 /nutrition [180,88,115,136,216] 121
+2026-12-16T12:08:41.928Z admin GET /api/v1/admin/audit-logs 200 application/json
+2026-12-16T12:08:41.932Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:41.936Z admin GET /api/v1/admin/users/actors 200 application/json
+2026-12-16T12:08:42.590Z 100-768-audit-logs http://127.0.0.1:13108/admin/audit-logs 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:42.612Z TABLE 768 /audit-logs [66,84,122,76,266,122] 105
+2026-12-16T12:08:42.686Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:42.693Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:43.300Z 100-1024-dashboard http://127.0.0.1:13108/admin 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:43.319Z TABLE 1024  [358,133,88,140] 45
+2026-12-16T12:08:43.385Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:43.385Z admin GET /api/v1/admin/moderation/recipes 200 application/json
+2026-12-16T12:08:43.389Z admin GET /api/v1/media/f5630d3e-3fd1-44cb-902f-788af34f5d69.png 200 image/png
+2026-12-16T12:08:43.959Z 100-1024-moderation http://127.0.0.1:13108/admin/moderation 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:43.980Z TABLE 1024 /moderation [46,296,91,74,59,154] 91
+2026-12-16T12:08:44.055Z admin GET /api/v1/admin/reports 200 application/json
+2026-12-16T12:08:44.058Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:44.605Z member GET /api/v1/recipes/2 200 application/json
+2026-12-16T12:08:44.622Z member GET /api/v1/recipes/2/allergens 200 application/json
+2026-12-16T12:08:44.634Z member GET /api/v1/media/1d5c3d99-510c-481b-90be-82b05431a32b.png 200 image/png
+2026-12-16T12:08:44.635Z member GET /api/v1/recipes/2/nutrition 200 application/json
+2026-12-16T12:08:44.643Z member GET /api/v1/saved-recipes/status 200 application/json
+2026-12-16T12:08:44.653Z member GET /api/v1/recipes/2/reviews 200 application/json
+2026-12-16T12:08:44.689Z 100-1024-reports http://127.0.0.1:13108/admin/reports 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:44.749Z TABLE 1024 /reports [43,109,183,116,108,60,99] 85
+2026-12-16T12:08:44.835Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:44.840Z admin GET /api/v1/admin/taxonomies/lookups 200 application/json
+2026-12-16T12:08:44.843Z admin GET /api/v1/admin/ingredient-proposals 200 application/json
+2026-12-16T12:08:45.261Z member PUT /api/v1/saved-recipes/2 200 application/json
+2026-12-16T12:08:45.398Z 080-01-save-confirm http://127.0.0.1:13108/recipes/2 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức MS Khám phá Canh SU108 Canh rau SU108 CANH SU108 · VIỆT NAM Canh rau SU108 30
+2026-12-16T12:08:45.422Z 100-1024-ingredient-proposals http://127.0.0.1:13108/admin/ingredient-proposals 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:45.455Z TABLE 1024 /ingredient-proposals [86,91,93,83,366] 85
+2026-12-16T12:08:45.470Z member GET /api/v1/collections/1/recipes 200 application/json
+2026-12-16T12:08:45.523Z admin GET /api/v1/admin/users 200 application/json
+2026-12-16T12:08:45.524Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:46.104Z member GET /api/v1/collections/1/recipes 200 application/json
+2026-12-16T12:08:46.170Z 100-1024-users http://127.0.0.1:13108/admin/users 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:46.192Z TABLE 1024 /users [74,83,71,122,67] 85
+2026-12-16T12:08:46.256Z admin GET /api/v1/admin/taxonomies/lookups 200 application/json
+2026-12-16T12:08:46.257Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:46.258Z admin GET /api/v1/admin/taxonomies/categories 200 application/json
+2026-12-16T12:08:46.705Z 080-01-default http://127.0.0.1:13108/saved/1 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức MS Bộ sưu tập của tôi › Đã lưu Đã lưu 2 công thức Sắp xếp Mới thêm Tên A–Z 1 
+2026-12-16T12:08:46.752Z member GET /api/v1/recipes/2 200 application/json
+2026-12-16T12:08:46.762Z member GET /api/v1/recipes/2/allergens 200 application/json
+2026-12-16T12:08:46.764Z member GET /api/v1/recipes/2/nutrition 200 application/json
+2026-12-16T12:08:46.767Z member GET /api/v1/media/1d5c3d99-510c-481b-90be-82b05431a32b.png 200 image/png
+2026-12-16T12:08:46.784Z member GET /api/v1/recipes/2/reviews 200 application/json
+2026-12-16T12:08:46.799Z member GET /api/v1/saved-recipes/status 200 application/json
+2026-12-16T12:08:46.857Z 100-1024-taxonomy http://127.0.0.1:13108/admin/taxonomy 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:46.879Z TABLE 1024 /taxonomy [180,166,125,122,296] 69
+2026-12-16T12:08:46.938Z admin GET /api/v1/admin/featured-recipes 200 application/json
+2026-12-16T12:08:46.939Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:47.369Z member DELETE /api/v1/saved-recipes/2 200 application/json
+2026-12-16T12:08:47.498Z 080-01-remove-confirm http://127.0.0.1:13108/recipes/2 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức MS Khám phá Canh SU108 Canh rau SU108 CANH SU108 · VIỆT NAM Canh rau SU108 30
+2026-12-16T12:08:47.532Z 100-1024-featured http://127.0.0.1:13108/admin/featured 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:47.575Z member GET /api/v1/collections/1/recipes 200 application/json
+2026-12-16T12:08:47.582Z TABLE 1024 /featured [69,106,90,80,86,288] 69
+2026-12-16T12:08:47.668Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:47.676Z admin GET /api/v1/admin/nutrition 200 application/json
+2026-12-16T12:08:48.144Z member GET /api/v1/collections/1/recipes 200 application/json
+2026-12-16T12:08:48.261Z 100-1024-nutrition http://127.0.0.1:13108/admin/nutrition 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:48.280Z TABLE 1024 /nutrition [175,86,112,133,212] 121
+2026-12-16T12:08:48.346Z admin GET /api/v1/admin/audit-logs 200 application/json
+2026-12-16T12:08:48.351Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:08:48.360Z admin GET /api/v1/admin/users/actors 200 application/json
+2026-12-16T12:08:48.735Z 080-01-default-after http://127.0.0.1:13108/saved/1 0 Bỏ qua đến nội dung chính Wiki Cook Khám phá Thực đơn Đi chợ Đã lưu Viết công thức MS Bộ sưu tập của tôi › Đã lưu Đã lưu 1 công thức Sắp xếp Mới thêm Tên A–Z 1 
+2026-12-16T12:08:49.037Z 100-1024-audit-logs http://127.0.0.1:13108/admin/audit-logs 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:08:49.061Z TABLE 1024 /audit-logs [65,83,119,74,257,122] 105
+2026-12-16T12:09:00.471Z NAV /admin http://127.0.0.1:13108/admin Bảng điều khiển
+2026-12-16T12:09:00.477Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:00.486Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:00.536Z NAV /admin/moderation http://127.0.0.1:13108/admin/moderation Hàng đợi duyệt
+2026-12-16T12:09:00.546Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:00.557Z admin GET /api/v1/admin/moderation/recipes 200 application/json
+2026-12-16T12:09:00.566Z admin GET /api/v1/media/f5630d3e-3fd1-44cb-902f-788af34f5d69.png 200 image/png
+2026-12-16T12:09:00.574Z NAV /admin/reports http://127.0.0.1:13108/admin/reports Hàng đợi duyệt
+2026-12-16T12:09:00.592Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:00.594Z admin GET /api/v1/admin/reports 200 application/json
+2026-12-16T12:09:00.640Z NAV /admin/ingredient-proposals http://127.0.0.1:13108/admin/ingredient-proposals Xử lý báo cáo
+2026-12-16T12:09:00.661Z admin GET /api/v1/admin/ingredient-proposals 200 application/json
+2026-12-16T12:09:00.662Z admin GET /api/v1/admin/taxonomies/lookups 200 application/json
+2026-12-16T12:09:00.663Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:00.690Z NAV /admin/users http://127.0.0.1:13108/admin/users Nguyên liệu đề xuất
+2026-12-16T12:09:00.708Z admin GET /api/v1/admin/users 200 application/json
+2026-12-16T12:09:00.708Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:00.737Z NAV /admin/taxonomy http://127.0.0.1:13108/admin/taxonomy Người dùng
+2026-12-16T12:09:00.747Z scroll [["TABLE",427,427,"hidden"],["DIV",427,427,"auto"],["DIV",427,427,"visible"],["DIV",736,736,"visible"],["SECTION",736,736,"visible"],["MAIN",768,768,"visible"],["DIV",768,768,"visible"],["DIV",768,768,"visible"],["DIV",768,768,"visible"],["BODY",768,768,"visible"],["HTML",768,768,"visible"]]
+2026-12-16T12:09:00.768Z admin GET /api/v1/admin/taxonomies/lookups 200 application/json
+2026-12-16T12:09:00.768Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:00.769Z admin GET /api/v1/admin/taxonomies/categories 200 application/json
+2026-12-16T12:09:00.806Z NAV /admin/featured http://127.0.0.1:13108/admin/featured Danh mục
+2026-12-16T12:09:00.825Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:00.827Z admin GET /api/v1/admin/featured-recipes 200 application/json
+2026-12-16T12:09:00.859Z NAV /admin/nutrition http://127.0.0.1:13108/admin/nutrition Công thức nổi bật
+2026-12-16T12:09:00.882Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:00.882Z admin GET /api/v1/admin/nutrition 200 application/json
+2026-12-16T12:09:00.938Z NAV /admin/audit-logs http://127.0.0.1:13108/admin/audit-logs Ước tính dinh dưỡng
+2026-12-16T12:09:00.970Z audit buttons ["Lọc","Đặt lại"]
+2026-12-16T12:09:00.971Z admin GET /api/v1/admin/audit-logs 200 application/json
+2026-12-16T12:09:00.973Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:01.007Z admin GET /api/v1/admin/users/actors 200 application/json
+2026-12-16T12:09:01.300Z 100-05-readonly http://127.0.0.1:13108/admin/audit-logs 0 Wiki Cook QUẢN TRỊ Bảng điều khiển Hàng đợi duyệt 1 Xử lý báo cáo 3 Nguyên liệu đề xuất 1 Người dùng Danh mục Nổi bật Ước tính dinh dưỡng Nhật ký kiểm toán Admi
+2026-12-16T12:09:01.305Z audit detail controls ["Lọc","Đặt lại","Chi tiết","Trang trước","Trang sau","Đóng"]
+2026-12-16T12:09:09.608Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:09.619Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:09.637Z SIDEBAR /admin http://127.0.0.1:13108/admin Bảng điều khiển
+2026-12-16T12:09:09.718Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:09.723Z admin GET /api/v1/admin/moderation/recipes 200 application/json
+2026-12-16T12:09:09.732Z SIDEBAR /admin/moderation http://127.0.0.1:13108/admin/moderation Hàng đợi duyệt
+2026-12-16T12:09:09.806Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:09.806Z admin GET /api/v1/admin/reports 200 application/json
+2026-12-16T12:09:09.813Z SIDEBAR /admin/reports http://127.0.0.1:13108/admin/reports Xử lý báo cáo
+2026-12-16T12:09:09.889Z admin GET /api/v1/admin/taxonomies/lookups 200 application/json
+2026-12-16T12:09:09.891Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:09.891Z admin GET /api/v1/admin/ingredient-proposals 200 application/json
+2026-12-16T12:09:09.899Z SIDEBAR /admin/ingredient-proposals http://127.0.0.1:13108/admin/ingredient-proposals Nguyên liệu đề xuất
+2026-12-16T12:09:09.971Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:09.971Z admin GET /api/v1/admin/users 200 application/json
+2026-12-16T12:09:09.975Z SIDEBAR /admin/users http://127.0.0.1:13108/admin/users Người dùng
+2026-12-16T12:09:10.047Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:10.047Z admin GET /api/v1/admin/taxonomies/lookups 200 application/json
+2026-12-16T12:09:10.053Z admin GET /api/v1/admin/taxonomies/categories 200 application/json
+2026-12-16T12:09:10.061Z SIDEBAR /admin/taxonomy http://127.0.0.1:13108/admin/taxonomy Danh mục
+2026-12-16T12:09:10.072Z taxonomyScroll [889,736,"auto"]
+2026-12-16T12:09:10.148Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:10.151Z admin GET /api/v1/admin/featured-recipes 200 application/json
+2026-12-16T12:09:10.155Z SIDEBAR /admin/featured http://127.0.0.1:13108/admin/featured Công thức nổi bật
+2026-12-16T12:09:10.241Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:10.244Z admin GET /api/v1/admin/nutrition 200 application/json
+2026-12-16T12:09:10.265Z SIDEBAR /admin/nutrition http://127.0.0.1:13108/admin/nutrition Ước tính dinh dưỡng
+2026-12-16T12:09:10.324Z admin GET /api/v1/admin/audit-logs 200 application/json
+2026-12-16T12:09:10.325Z admin GET /api/v1/admin/dashboard 200 application/json
+2026-12-16T12:09:10.333Z admin GET /api/v1/admin/users/actors 200 application/json
+2026-12-16T12:09:10.343Z SIDEBAR /admin/audit-logs http://127.0.0.1:13108/admin/audit-logs Nhật ký kiểm toán

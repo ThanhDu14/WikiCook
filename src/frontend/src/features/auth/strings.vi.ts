@@ -51,6 +51,8 @@ export const strings = {
     loginLink: 'Đăng nhập',
     emailTaken: 'Email này đã được đăng ký.',
     emailTakenHint: 'Hãy đăng nhập bằng email này.',
+    or: 'hoặc',
+    resetLink: 'Đặt lại mật khẩu',
     refused: 'Không thể tạo tài khoản với email này.',
     passwordNotMet: 'Mật khẩu chưa đạt yêu cầu',
     ruleLength: 'Ít nhất 8 ký tự',

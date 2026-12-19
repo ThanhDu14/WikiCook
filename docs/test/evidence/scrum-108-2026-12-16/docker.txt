@@ -1,0 +1,4 @@
+app bash108-app:9153e21 healthy
+db pgvector/pgvector:pg16 healthy
+mailpit axllent/mailpit healthy
+web bash108-web:9153e21 healthy

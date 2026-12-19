@@ -1,0 +1,10 @@
+GET /admin/dashboard 200 
+{'publishedRecipes': 4, 'publishedRecipesThisWeek': 4, 'pendingRecipes': 1, 'totalUsers': 5, 'newUsersThisWeek': 5, 'openReports': 3, 'activeUsers7d': 5, 'totalReviewsAndCooksnaps': 3, 'platformAverageRating': 4.5, 'proposedIngredients': 1}
+GET /admin/audit-logs?size=100&page=0 200 
+dict_keys(['content', 'page', 'size', 'hasNext'])
+51 False Counter({'SIGN_IN_SUCCEEDED': 37, 'RECIPE_APPROVED': 5, 'RECIPE_FEATURED': 3, 'ROLE_CHANGED': 2, 'REPORT_RESOLVED': 1, 'RECIPE_ARCHIVED': 1, 'INGREDIENT_PROPOSAL_APPROVED': 1, 'TAXONOMY_CREATED': 1})
+email 0
+name 0
+ip 51
+session 37
+details keys ['afterStatus', 'aisleCategoryId', 'allergenIds', 'beforeStatus', 'from', 'kind', 'operation', 'orderedRecipeIds', 'position', 'previousPosition', 'reason', 'resolution', 'resolvedReportCount', 'revisionId', 'sessionId', 'slug', 'to']

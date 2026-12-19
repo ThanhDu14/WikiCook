@@ -229,13 +229,22 @@ class MealPlanImportIT extends AbstractPostgresIT {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"weekStart":"%s","mode":"MERGE","excludedIngredientIds":[%d],
-                                 "servingOverrides":[{"mealPlanItemId":%d,"targetServings":4}]}
+                                 "servingOverrides":[{"mealPlanItemId":%d,"targetServings":4.5}]}
                                 """.formatted(WEEK, chicken, gaXaoItem)))
                 .andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
         JsonNode list = json.readTree(body);
 
         assertThat(items(list)).noneMatch(i -> i.path("ingredientId").asLong() == chicken);
-        assertThat(item(list, onion).path("displayQuantity").decimalValue()).isEqualByComparingTo("400"); // 200 + 200
+        assertThat(item(list, onion).path("displayQuantity").decimalValue()).isEqualByComparingTo("425"); // 200 + 225
+
+        String reloaded = mvc.perform(get("/api/v1/shopping-lists/active").header(HeaderCurrentUser.HEADER, user))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        JsonNode active = json.readTree(reloaded);
+        assertThat(active.path("mealSlots").path(String.valueOf(gaXaoItem)).path("servings").asInt()).isEqualTo(2);
+        assertThat(java.util.stream.StreamSupport.stream(item(active, onion).path("sources").spliterator(), false)).anySatisfy(source -> {
+            assertThat(source.path("mealPlanItemId").asLong()).isEqualTo(gaXaoItem);
+            assertThat(source.path("scaledServings").decimalValue()).isEqualByComparingTo("4.5");
+        });
     }
 }

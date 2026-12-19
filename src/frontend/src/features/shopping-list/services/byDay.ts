@@ -75,7 +75,7 @@ export function groupByDay(list: ShoppingList): PlanGroup[] {
           key,
           title: first.recipeTitleSnapshot ?? 'Món ăn',
           ...(cover ? { coverUrl: cover } : {}),
-          ...(slot ? { slot, meal: slot.meal, servings: slot.servings } : {}),
+          ...(slot ? { slot, meal: slot.meal, servings: first.scaledServings ?? slot.servings } : {}),
           entries: [],
           order: seen++,
         };

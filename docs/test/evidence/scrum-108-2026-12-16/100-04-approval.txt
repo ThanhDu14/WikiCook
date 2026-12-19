@@ -1,0 +1,7 @@
+4 403 SELF_MODERATION_FORBIDDEN
+5 409 MODERATION_CONFLICT
+TAXONOMY_IN_USE
+POST /admin/ingredient-proposals/1/approve 200 
+{'id': 1, 'taxonomyKind': 'INGREDIENT', 'name': 'Rau bí SU108', 'slug': None, 'subKind': 'PLANT', 'aisleCategoryId': None, 'aisleCategoryName': None, 'allergens
+GET /admin/taxonomies/ingredients?query=SU108 200 
+{'items': [{'id': 1, 'taxonomyKind': 'INGREDIENT', 'name': 'Rau bí SU108', 'slug': None, 'subKind': 'PLANT', 'aisleCategoryId': None, 'aisleCategoryName': None, 'allergen

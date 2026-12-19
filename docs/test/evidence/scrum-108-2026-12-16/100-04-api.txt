@@ -1,0 +1,10 @@
+POST /admin/featured-recipes 200 
+[{'recipeId': 2, 'position': 1, 'title': 'Canh rau SU108', 'authorDisplayName': 'author su108', 'coverImageUrl': '/api/v1/med
+POST /admin/featured-recipes 200 
+[{'recipeId': 2, 'position': 1, 'title': 'Canh rau SU108', 'authorDisplayName': 'author su108', 'coverImageUrl': '/api/v1/med
+PUT /admin/featured-recipes/order 200 
+reordered [{'recipeId': 3, 'position': 1, 'title': 'Canh cải SU108', 'authorDisplayName': 'author su108', 'coverImageUrl': '/api/v
+GET /recipes/featured 200 
+public {'items': [{'id': 3, 'title': 'Canh cải SU108', 'coverImageUrl': '/api/v1/media/77a48005-5a7f-42c7-ba5c-b495b9c35fe1.png', 'totalTimeMinutes': 30, 'difficulty': 'EASY', 'ratingAvg': None, 'reviewCount': 0, 'cuisine': 'Việt Nam', 'conflicts': [], 'kcal': None}, {'id': 2, 'title': 'Canh rau SU108', 'coverImageUrl': '/api/v1/media/1d5c3d99-510c-481b-90be-82b05431a32b.png', 'totalTimeMinutes': 30, 'difficulty': 'EASY', 'ratingAvg': None, 'reviewCount': 0, 'cuisine': 'Việt Nam', '
+GET /recipes/editor/options 200 
+DELETE /admin/taxonomies/categories/1 422 {'type': 'https://wikicook.com/errors/taxonomy-in-use', 'title': 'Unprocessable Entity', 'status': 422, 'detail': 'Không thể xóa vì đang được sử dụng bởi 6 công thức.', '

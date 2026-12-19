@@ -1,0 +1,10 @@
+member
+GET /admin/moderation/recipes 403 {'type': 'about:blank', 'title': 'Forbidden', 'status': 403, 'detail': 'You are not allowed to do this', 'instance': '/api/v1/admin/moderation/recipes', 'code': 'ACCESS_D
+GET /admin/dashboard 403 {'type': 'about:blank', 'title': 'Forbidden', 'status': 403, 'detail': 'You are not allowed to do this', 'instance': '/api/v1/admin/dashboard', 'code': 'ACCESS_DENIED'}
+contrib
+GET /admin/moderation/recipes 403 {'type': 'about:blank', 'title': 'Forbidden', 'status': 403, 'detail': 'You are not allowed to do this', 'instance': '/api/v1/admin/moderation/recipes', 'code': 'ACCESS_D
+GET /admin/dashboard 403 {'type': 'about:blank', 'title': 'Forbidden', 'status': 403, 'detail': 'You are not allowed to do this', 'instance': '/api/v1/admin/dashboard', 'code': 'ACCESS_DENIED'}
+mod
+GET /admin/taxonomies/categories 403 {'type': 'about:blank', 'title': 'Forbidden', 'status': 403, 'detail': 'You are not allowed to do this', 'instance': '/api/v1/admin/taxonomies/categories', 'code': 'ACCES
+GET /admin/audit-logs 403 {'type': 'about:blank', 'title': 'Forbidden', 'status': 403, 'detail': 'You are not allowed to do this', 'instance': '/api/v1/admin/audit-logs', 'code': 'ACCESS_DENIED'}
+GET /admin/featured-recipes 403 {'type': 'about:blank', 'title': 'Forbidden', 'status': 403, 'detail': 'You are not allowed to do this', 'instance': '/api/v1/admin/featured-recipes', 'code': 'ACCESS_DEN

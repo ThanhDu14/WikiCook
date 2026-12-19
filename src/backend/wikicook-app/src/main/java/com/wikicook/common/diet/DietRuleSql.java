@@ -30,9 +30,9 @@ public final class DietRuleSql {
     public static Set<String> forbiddenKinds(DietType dietType) {
         return switch (dietType) {
             case NONE -> Set.of();
-            case VEGETARIAN -> Set.of("MEAT", "SEAFOOD");
-            case VEGAN -> Set.of("MEAT", "SEAFOOD", "EGG", "DAIRY", "HONEY");
-            case PESCATARIAN -> Set.of("MEAT");
+            case VEGETARIAN -> Set.of("OTHER", "MEAT", "SEAFOOD");
+            case VEGAN -> Set.of("OTHER", "MEAT", "SEAFOOD", "EGG", "DAIRY", "HONEY");
+            case PESCATARIAN -> Set.of("OTHER", "MEAT");
         };
     }
 
@@ -41,6 +41,9 @@ public final class DietRuleSql {
      * PESCATARIAN, else NONE. Shown on slots and drafts (030 {@code PlanItem.dietType}, 031 FR-009a).
      */
     public static DietType dietTypeOf(Set<String> kinds) {
+        if (kinds.isEmpty()) {
+            return DietType.NONE;
+        }
         for (DietType diet : new DietType[] {DietType.VEGAN, DietType.VEGETARIAN, DietType.PESCATARIAN}) {
             if (kinds.stream().noneMatch(forbiddenKinds(diet)::contains)) {
                 return diet;
@@ -73,9 +76,10 @@ public final class DietRuleSql {
         }
         Set<String> kinds = forbiddenKinds(restrictions.dietType());
         if (!kinds.isEmpty()) {
+            conditions.add("EXISTS (SELECT 1 FROM recipe_ingredients ri WHERE ri.recipe_id = " + recipeIdColumn + ")");
             conditions.add("""
                     NOT EXISTS (SELECT 1 FROM recipe_ingredients dri
-                                  JOIN ingredients di ON di.id = dri.ingredient_id
+                                  JOIN diet_ingredients di ON di.id = dri.ingredient_id
                                  WHERE dri.recipe_id = %s AND di.kind IN (:%s))"""
                     .formatted(recipeIdColumn, FORBIDDEN_KINDS));
             params.put(FORBIDDEN_KINDS, kinds);

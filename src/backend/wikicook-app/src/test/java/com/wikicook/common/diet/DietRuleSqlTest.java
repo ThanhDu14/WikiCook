@@ -27,13 +27,13 @@ class DietRuleSqlTest {
                 .contains(":dietForbiddenKinds");
         assertThat(clause.params()).containsEntry("dietAllergenIds", Set.of(4242L))
                 .containsEntry("dietExcludedIngredientIds", Set.of(9191L))
-                .containsEntry("dietForbiddenKinds", Set.of("MEAT", "SEAFOOD", "EGG", "DAIRY", "HONEY"));
+                .containsEntry("dietForbiddenKinds", Set.of("OTHER", "MEAT", "SEAFOOD", "EGG", "DAIRY", "HONEY"));
     }
 
     @Test
     void forbiddenKindsPerDiet() {
         assertThat(DietRuleSql.forbiddenKinds(DietType.NONE)).isEmpty();
-        assertThat(DietRuleSql.forbiddenKinds(DietType.VEGETARIAN)).containsExactlyInAnyOrder("MEAT", "SEAFOOD");
-        assertThat(DietRuleSql.forbiddenKinds(DietType.PESCATARIAN)).containsExactly("MEAT");
+        assertThat(DietRuleSql.forbiddenKinds(DietType.VEGETARIAN)).containsExactlyInAnyOrder("OTHER", "MEAT", "SEAFOOD");
+        assertThat(DietRuleSql.forbiddenKinds(DietType.PESCATARIAN)).containsExactlyInAnyOrder("OTHER", "MEAT");
     }
 }

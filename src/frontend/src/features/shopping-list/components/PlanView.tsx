@@ -54,7 +54,7 @@ function DishCard({ dish, ...row }: RowProps & { dish: PlanDish }) {
   const [coverFailed, setCoverFailed] = useState(false);
   const left = dish.entries.filter((e) => !row.isItemChecked(e.item)).length;
   const done = left === 0;
-  const meta = [dish.meal && MEAL_NAMES[dish.meal], dish.servings && `${dish.servings} người`].filter(Boolean).join(' · ');
+  const meta = [dish.meal && MEAL_NAMES[dish.meal], dish.servings && `${dish.servings.toLocaleString('vi-VN')} người`].filter(Boolean).join(' · ');
   return (
     <section className={`sl-dish${done ? ' is-done' : ''}`} aria-label={dish.title}>
       <button type="button" className="sl-dish__head" aria-expanded={open} onClick={() => setOpen(!open)}>

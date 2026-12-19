@@ -132,6 +132,10 @@ export function RegisterPage() {
               {strings.register.emailTakenHint}{' '}
               <Link className="wk-link" to={loginLink}>
                 {strings.register.loginLink}
+              </Link>{' '}
+              {strings.register.or}{' '}
+              <Link className="wk-link" to="/forgot-password">
+                {strings.register.resetLink}
               </Link>
             </p>
           ) : null}

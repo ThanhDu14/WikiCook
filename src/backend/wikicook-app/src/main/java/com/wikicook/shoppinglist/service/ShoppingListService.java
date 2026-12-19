@@ -370,7 +370,7 @@ public class ShoppingListService {
                         s.getMealPlanItemId(),
                         s.getRecipeTitleSnapshot(),
                         s.getContributedQuantity(),
-                        resolveUnitName(s.getUnitId(), s.getUnitName())
+                        resolveUnitName(s.getUnitId(), s.getUnitName()), s.getScaledServings()
                 ))
                 .collect(Collectors.toList());
     }
@@ -471,7 +471,7 @@ public class ShoppingListService {
                             s.getMealPlanItemId(),
                             s.getRecipeTitleSnapshot(),
                             s.getContributedQuantity(),
-                            resolveUnitName(s.getUnitId(), s.getUnitName())
+                            resolveUnitName(s.getUnitId(), s.getUnitName()), s.getScaledServings()
                     ))
                     .collect(Collectors.toList());
         }

@@ -56,6 +56,15 @@ describe('VerifyEmailPage (spec 010 T087)', () => {
     expect(await screen.findByRole('heading', { name: 'Email đã được xác minh trước đó' })).toBeInTheDocument();
   });
 
+  it('a tampered or replaced link (410 TOKEN_INVALID) says it is not valid, not that it expired (SCRUM-132)', async () => {
+    server.use(http.post('/api/v1/auth/verification/confirm', () => problem(410, 'TOKEN_INVALID')));
+    renderPage();
+
+    expect(await screen.findByRole('heading', { name: 'Link xác minh không hợp lệ' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Link đã hết hạn' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Gửi link mới' })).not.toBeInTheDocument();
+  });
+
   it('an expired link offers a new one, and mentions the 7-day deletion (AF 1.11)', async () => {
     const user = userEvent.setup();
     let resent: unknown;
