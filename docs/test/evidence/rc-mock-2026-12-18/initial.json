@@ -1,0 +1,58 @@
+{
+  "tag": null,
+  "sha": "b9998af6d7ef1ede5fe7d378773c9c5b1da17e7a",
+  "ai": "mock",
+  "live02": "Blocked",
+  "live14": "Blocked",
+  "fresh": {
+    "status": "Pass",
+    "project": "wcqa5063ff8684e466a3",
+    "after": "508",
+    "mock": {
+      "SCRUM140": "422 then two eligible recipes",
+      "SCRUM141": [
+        {
+          "servings": 4.5,
+          "quantity": 225,
+          "planned": 3
+        },
+        {
+          "servings": 6,
+          "quantity": 300,
+          "planned": 3
+        }
+      ]
+    },
+    "editor": 4
+  },
+  "upgrade": {
+    "status": "Pass",
+    "project": "wcqaa239ace885a2f749",
+    "before": "501",
+    "after": "508",
+    "mock": {
+      "SCRUM140": "422 then two eligible recipes",
+      "SCRUM141": [
+        {
+          "servings": 4.5,
+          "quantity": 225,
+          "planned": 3
+        },
+        {
+          "servings": 6,
+          "quantity": 300,
+          "planned": 3
+        }
+      ]
+    },
+    "preserved": true
+  },
+  "source": "Rehearsal only",
+  "harness": "021142876b5a60c560bfdd348a96f193257b9e25",
+  "localChanges": true,
+  "includes196Head": true,
+  "images": {
+    "app": "sha256:bd8691a681769a55576f9e0b2083141d523f4d6a82cbc6e296614ec154ab73f9",
+    "web": "sha256:dd0611043d4ab39d6217964da11b49b408547fa50714205526e37e64cf2e1d2f"
+  }
+}

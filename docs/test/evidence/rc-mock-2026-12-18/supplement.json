@@ -1,0 +1,188 @@
+{
+  "applicationTree": "3ab712b5a3a0f5ef7208212cc76efbd82bb6abea",
+  "ai": "built-in mock",
+  "unit": {
+    "com.wikicook.aiplanner.service.GenerationServiceFallbackTest": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.wikicook.shoppinglist.controller.ShoppingListControllerTest": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.wikicook.aiplanner.repository.RecipeCardQueryTest": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.wikicook.aiplanner.service.GenerationServiceRetryTest": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.wikicook.aiplanner.service.RepeatAvoiderTest": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.wikicook.aiplanner.service.DraftValidatorTest": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.wikicook.shoppinglist.service.ShoppingListServiceTest": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.wikicook.mealplan.service.ServingsPolicyTest": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.wikicook.aiplanner.service.ConfirmServiceTest": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.wikicook.aiplanner.service.SlotRerankerTest": {
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.wikicook.shoppinglist.service.MealPlanImportServiceTest": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.wikicook.aiplanner.dto.GenerateRequestValidationTest": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.wikicook.aiplanner.service.CandidateServiceTest": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.wikicook.aiplanner.service.GenerationServiceTest": {
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.wikicook.aiplanner.service.GenerationOptionsServiceTest": {
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.wikicook.shoppinglist.service.IngredientAggregationServiceTest": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.wikicook.aiplanner.service.DraftAlternativesBuilderTest": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.wikicook.aiplanner.service.BackupPlannerTest": {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.wikicook.common.diet.DietRuleSqlTest": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "planner": {
+    "browser-results": [
+      {
+        "id": "TC-UC-031-01-01",
+        "status": "Pass",
+        "actual": {
+          "remaining": 5,
+          "emptySlots": 20,
+          "defaults": "vegetarian, allergy/exclusion/cuisine=1 each, servings=4, maxMinutes=45; existing Monday lunch excluded"
+        }
+      },
+      {
+        "id": "TC-UC-031-01-03",
+        "status": "Pass",
+        "actual": {
+          "generationRequests": 0,
+          "servings": "Stepper stops at 1 and 20; invalid 0/21 cannot be entered",
+          "maxMinutes9": "inline error, generation disabled"
+        }
+      },
+      {
+        "id": "TC-UC-031-01-05",
+        "status": "Pass",
+        "actual": {
+          "http": 422,
+          "code": "NOT_ENOUGH_RECIPES",
+          "calledLlm": false,
+          "allowanceUnchanged": true,
+          "selectionsRestored": true,
+          "retryItems": [
+            1,
+            2
+          ],
+          "fixture": "Fresh isolated small catalogue: exactly two eligible breakfasts"
+        }
+      }
+    ],
+    "unknown": [
+      {
+        "id": "TC-UC-031-01-05",
+        "status": "Pass",
+        "actual": {
+          "http": 422,
+          "code": "NOT_ENOUGH_RECIPES",
+          "calledLlm": false,
+          "allowanceUnchanged": true,
+          "selectionsRestored": true,
+          "retryItems": [
+            2,
+            1
+          ],
+          "fixture": "Fresh isolated small catalogue: exactly two eligible breakfasts"
+        }
+      }
+    ],
+    "persist": [
+      {
+        "id": "TC-UC-031-01-12",
+        "status": "Pass",
+        "actual": {
+          "unconfirmedLostAfterReload": true,
+          "confirmedPersistedDishes": 3,
+          "originalManualLunchUnchanged": true,
+          "rows": "1|BREAKFAST|AUTO|4\n1|LUNCH|MANUAL|4\n2|BREAKFAST|AUTO|4"
+        }
+      }
+    ]
+  }
+}
