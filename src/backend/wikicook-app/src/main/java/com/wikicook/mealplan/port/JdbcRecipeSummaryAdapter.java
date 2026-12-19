@@ -31,7 +31,7 @@ public class JdbcRecipeSummaryAdapter implements RecipeSummaryPort {
                        (SELECT COALESCE(m.external_url, '/api/v1/media/' || m.storage_key) FROM recipe_media m
                          WHERE m.recipe_id = r.id AND m.role = 'COVER') AS cover_url,
                        ARRAY(SELECT DISTINCT i.kind FROM recipe_ingredients ri
-                               JOIN ingredients i ON i.id = ri.ingredient_id
+                               JOIN diet_ingredients i ON i.id = ri.ingredient_id
                               WHERE ri.recipe_id = r.id) AS kinds
                   FROM recipes r
                  WHERE r.id IN (:ids)

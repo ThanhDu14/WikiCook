@@ -289,6 +289,15 @@ describe('ChecklistScreen (SL-01 / SL-02)', () => {
     });
   };
 
+  it.each([[6, '6'], [4.5, '4,5']] as const)('shows imported %s servings over the current plan', async (count, label) => {
+    const list = planned();
+    list.aisleGroups[0].items[0].sources[0].scaledServings = count;
+    setup(list);
+    const monday = await screen.findByRole('region', { name: 'Thứ Hai' });
+    expect(monday).toHaveTextContent(`Bữa trưa · ${label} người`);
+    expect(screen.getByRole('region', { name: 'Thứ Ba' })).toHaveTextContent('Bữa tối · 2 người');
+  });
+
   it('groups the dishes of the plan by day, with a tab per day and the recipe photo on its dish', async () => {
     const user = setup(planned());
 

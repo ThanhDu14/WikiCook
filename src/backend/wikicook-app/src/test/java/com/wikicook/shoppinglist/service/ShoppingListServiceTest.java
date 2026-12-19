@@ -277,7 +277,7 @@ class ShoppingListServiceTest {
         ShoppingList activeList = new ShoppingList(userId, "Active List");
         UUID itemUuid = UUID.randomUUID();
         ShoppingListItem item = new ShoppingListItem(activeList, itemUuid, 1L, "Thịt bò", new BigDecimal("1"), 1L, "kg", 2L);
-        ShoppingListItemSource source = new ShoppingListItemSource(item, 10L, null, "Bò kho", new BigDecimal("600"), 1L, "g", 4);
+        ShoppingListItemSource source = new ShoppingListItemSource(item, 10L, null, "Bò kho", new BigDecimal("600"), 1L, "g", BigDecimal.valueOf(4));
         item.addSource(source);
 
         when(shoppingListItemRepository.findByClientUuid(itemUuid)).thenReturn(Optional.of(item));

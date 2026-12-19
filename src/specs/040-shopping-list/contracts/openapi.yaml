@@ -538,6 +538,7 @@ components:
         - recipeTitleSnapshot
         - contributedQuantity
         - unitName
+        - scaledServings
       properties:
         sourceId:
           type: integer
@@ -553,6 +554,10 @@ components:
         recipeTitleSnapshot:
           type: string
           example: "Thịt kho tàu"
+        scaledServings:
+          type: number
+          description: Servings used when importing this source, independent of later plan edits.
+          example: 4.5
         contributedQuantity:
           type: number
           format: double

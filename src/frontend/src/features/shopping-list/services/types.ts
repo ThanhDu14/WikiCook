@@ -2,6 +2,7 @@
 
 export interface ItemProvenance {
   sourceId: number;
+  scaledServings?: number;
   recipeId: number | null;
   mealPlanItemId: number | null;
   recipeTitleSnapshot: string | null;

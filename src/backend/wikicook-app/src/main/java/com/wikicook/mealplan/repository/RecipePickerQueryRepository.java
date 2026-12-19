@@ -73,7 +73,7 @@ public class RecipePickerQueryRepository {
         Set<String> forbidden = DietRuleSql.forbiddenKinds(c.restrictions().dietType());
         if (!forbidden.isEmpty()) {
             dietLabels = """
-                    ARRAY(SELECT DISTINCT i.name FROM recipe_ingredients ri JOIN ingredients i ON i.id = ri.ingredient_id
+                    ARRAY(SELECT DISTINCT i.name FROM recipe_ingredients ri JOIN diet_ingredients i ON i.id = ri.ingredient_id
                            WHERE ri.recipe_id = r.id AND i.kind IN (:forbiddenKinds) ORDER BY 1)""";
             params.addValue("forbiddenKinds", forbidden);
         }

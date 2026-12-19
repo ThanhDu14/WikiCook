@@ -122,7 +122,7 @@ public class IngredientAggregationService {
                         scaledQty,
                         ingredient.unitId(),
                         ingredient.unitName(),
-                        servings.intValue()
+                        servings
                 );
                 existingItem.addSource(source);
             } else {
@@ -153,7 +153,7 @@ public class IngredientAggregationService {
                         scaledQty,
                         ingredient.unitId(),
                         ingredient.unitName(),
-                        servings.intValue()
+                        servings
                 );
                 newItem.addSource(source);
 

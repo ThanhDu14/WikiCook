@@ -8,5 +8,6 @@ public record ItemProvenanceDto(
     Long mealPlanItemId,
     String recipeTitleSnapshot,
     BigDecimal contributedQuantity,
-    String unitName
+    String unitName,
+    BigDecimal scaledServings
 ) {}

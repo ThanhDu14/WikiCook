@@ -35,7 +35,7 @@ public class ShoppingListItemSource {
     private String unitName;
 
     @Column(name = "scaled_servings", nullable = false)
-    private Integer scaledServings = 1;
+    private BigDecimal scaledServings = BigDecimal.ONE;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt = Instant.now();
@@ -44,7 +44,7 @@ public class ShoppingListItemSource {
 
     public ShoppingListItemSource(ShoppingListItem shoppingListItem, Long recipeId, Long mealPlanItemId,
                                   String recipeTitleSnapshot, BigDecimal contributedQuantity, Long unitId, String unitName,
-                                  Integer scaledServings) {
+                                  BigDecimal scaledServings) {
         this.shoppingListItem = shoppingListItem;
         this.recipeId = recipeId;
         this.mealPlanItemId = mealPlanItemId;
@@ -52,7 +52,7 @@ public class ShoppingListItemSource {
         this.contributedQuantity = contributedQuantity;
         this.unitId = unitId;
         this.unitName = unitName;
-        this.scaledServings = scaledServings != null ? scaledServings : 1;
+        this.scaledServings = scaledServings != null ? scaledServings : BigDecimal.ONE;
         this.createdAt = Instant.now();
     }
 
@@ -80,8 +80,8 @@ public class ShoppingListItemSource {
     public String getUnitName() { return unitName; }
     public void setUnitName(String unitName) { this.unitName = unitName; }
 
-    public Integer getScaledServings() { return scaledServings; }
-    public void setScaledServings(Integer scaledServings) { this.scaledServings = scaledServings; }
+    public BigDecimal getScaledServings() { return scaledServings; }
+    public void setScaledServings(BigDecimal scaledServings) { this.scaledServings = scaledServings; }
 
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
