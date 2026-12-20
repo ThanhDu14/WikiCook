@@ -138,16 +138,20 @@ The [sprint query](https://wikicook.atlassian.net/issues/?jql=project%20%3D%20SC
 ### 1.5. Sprint counts on 20 December 2026
 *Performed and edited by Codex at Lê Quốc Hưng’s request. Review by Trần Nguyễn Công Chung is pending.*
 
-All 13 bugs are Done. Of the [46 items in Sprint 38](https://wikicook.atlassian.net/issues/?jql=project%3DSCRUM%20AND%20sprint%3D38%20ORDER%20BY%20key), 26 are Done and 20 planned tasks remain open. The original commitment remains 27 tasks.
+All 13 bugs are Done. Of the [46 items in Sprint 38](https://wikicook.atlassian.net/issues/?jql=project%3DSCRUM%20AND%20sprint%3D38%20ORDER%20BY%20key), 29 are Done and 17 planned tasks remain open. The original commitment remains 27 tasks.
 
 | Scope | To Do | In Progress | In Review | Done | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Planned tasks (91–117) | 1 | 12 | 7 | 7 | 27 |
+| Planned tasks (91–117) | 1 | 12 | 4 | 10 | 27 |
 | Retrospective records (118–123) | 0 | 0 | 0 | 6 | 6 |
 | Bugs (129–141) | 0 | 0 | 0 | 13 | 13 |
-| **Sprint 38** | **1** | **12** | **7** | **26** | **46** |
+| **Sprint 38** | **1** | **12** | **4** | **29** | **46** |
 
-Including the five completed [SCRUM-92 subtasks](https://wikicook.atlassian.net/issues/?jql=parent%3DSCRUM-92) gives 31 Done out of 51 records. The [audit](scrum-115-management-audit.md#bug-closure-on-20-december-2026) distinguishes Jira closure from tests run on the current build.
+![Sprint 38 issue counts from Jira on 20 December](../../../assets/jira/sprint-05/status-2026-12-20.png)
+
+Codex generated this chart from the [issue-level export](../../../assets/jira/sprint-05/status-2026-12-20.csv) using JQL `(sprint = 38 OR parent = SCRUM-92) ORDER BY key`. The original board screenshots remain historical. The three closures since the earlier count of 26 are documented in [§3.12](#312-integration-and-retests-on-20-december-2026).
+
+Including the five completed [SCRUM-92 subtasks](https://wikicook.atlassian.net/issues/?jql=parent%3DSCRUM-92) gives 34 Done out of 51 records. The [audit](scrum-115-management-audit.md#bug-closure-on-20-december-2026) distinguishes Jira closure from tests run on the current build.
 
 ## 2. Scrum Meetings
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (§2.3) and Trần Nguyễn Công Chung (§2.4), pending for this revision | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -747,12 +751,13 @@ Both [backend CI](https://github.com/ThanhDu14/WikiCook/actions/runs/50602687748
 | Management, AI usage and reflection | [#199](https://github.com/ThanhDu14/WikiCook/pull/199) (`a0c6072`), [#193](https://github.com/ThanhDu14/WikiCook/pull/193) (`ae9a856`), [#182](https://github.com/ThanhDu14/WikiCook/pull/182) (`bfda59a`) |
 | PDF export | [#201](https://github.com/ThanhDu14/WikiCook/pull/201) (`765ef50`) |
 
-[#204](https://github.com/ThanhDu14/WikiCook/pull/204) remained open for the search test handoff and AI log. The merged [reflection](../../reflective-report.md) still labels §5.5 as awaiting Dự’s own lesson and confirmation.
+[#204](https://github.com/ThanhDu14/WikiCook/pull/204) merged at `effe12bf` after the test run. This documentation update records seven full passes, four partial passes and one blocked search case on `4fc9622`. All require RC verification. The merged [reflection](../../reflective-report.md) still labels §5.5 as awaiting Dự’s own lesson and confirmation.
 
 Codex ran the following checks with isolated Docker Compose projects, synthetic accounts and mock AI. The 369 Vitest passes comprise 156 Recipe Editor, 88 AI Planner and 125 Meal Planner tests. These counts are separate from manual test IDs and browser runs.
 
-- **[SCRUM-94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10152) · In Review.** Chromium passed 5 workflow and 3 recovery checks on each installation, fresh and upgraded from PA4 V501 to V508. Two further checks used a simulated API. The 360 px viewport was emulated. All 12 [quickstart](../../../../specs/060-recipe-editor/quickstart.md) API steps passed on the fresh stack after correcting missing arrays in the test request and reusing the fixture with the existing source URL. T042 still needs Duy’s RC results and backend coverage.
-- **[SCRUM-103](https://wikicook.atlassian.net/browse/SCRUM-103?focusedCommentId=10153) · In Progress.** UC-031-01 had 12 Pass, 0 Fail and 2 Blocked. Cases 01 and 03–13 passed. Case 04 used a fixed test clock. A test-only mock simulated provider responses. In case 07 Nginx returned HTTP 200 after 60.137 seconds. The fallback remained visible after the late response and the allowance stayed unchanged. Cases 02 and 14 require live provider evidence. No external AI calls were made.
+- **[SCRUM-94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10157) · Done.** The [frontend run](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10152) covers the editor. RC regression and Duy’s backend T042 remain separate. Chromium passed 5 workflow and 3 recovery checks on each installation, fresh and upgraded from PA4 V501 to V508. Two further checks used a simulated API. The 360 px viewport was emulated. All 12 [quickstart](../../../../specs/060-recipe-editor/quickstart.md) API steps passed on the fresh stack after correcting missing arrays in the test request and reusing the fixture with the existing source URL. T042 still needs Duy’s RC results and backend coverage.
+- **[SCRUM-95](https://wikicook.atlassian.net/browse/SCRUM-95?focusedCommentId=10155) and [SCRUM-96](https://wikicook.atlassian.net/browse/SCRUM-96?focusedCommentId=10156) · Done.** The same 42 moderation checks passed on each installation. Flyway applied V503 on both. On upgrade, the tenth report hid a review and dismissal restored its four-star rating without changing the recipe version. Chromium opened the queue, resubmission, reports and recipe detail from search. A separate Vitest run passed 176 tests across admin, detail, reviews and nutrition.
+- **[SCRUM-103](https://wikicook.atlassian.net/browse/SCRUM-103?focusedCommentId=10153) · In Progress.** The [UC-031-01 execution log](../../../test/test-cases.md#442-pre-rc-execution-on-20-december-2026) records 12 Pass, 0 Fail and 2 Blocked. Cases 01 and 03–13 passed. Case 04 used a fixed test clock. A test-only mock simulated provider responses. In case 07 Nginx returned HTTP 200 after 60.137 seconds. The fallback remained visible after the late response and the allowance stayed unchanged. Cases 02 and 14 require live provider evidence. No external AI calls were made.
 
 Dự owns the release decision under [SCRUM-101](https://wikicook.atlassian.net/browse/SCRUM-101). Repeat affected checks on the published tag and record them separately in the [RC checklist](../../../test/scrum-94-103-rc-checklist.md).
 

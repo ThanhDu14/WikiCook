@@ -211,3 +211,16 @@ Jira showed [13 of 13 bugs Done](https://wikicook.atlassian.net/issues/?jql=proj
 | Hưng · [SCRUM-140](https://wikicook.atlassian.net/browse/SCRUM-140?focusedCommentId=10150), [SCRUM-141](https://wikicook.atlassian.net/browse/SCRUM-141?focusedCommentId=10151) | [#196](https://github.com/ThanhDu14/WikiCook/pull/196) | The vegetarian filter excluded all three unclassified ingredients. The unrestricted control retained them. Shopping imports displayed 4.5 and 6 servings after reload while the plan retained 3. |
 
 The [Sprint Report](sprint-05-report.md#312-integration-and-retests-on-20-december-2026) records the editor and planner results. [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) remains In Progress pending review of the meeting evidence, the release record, QA totals and final package. The Jira counts describe 20 December and do not establish attendance or decisions on 11 December.
+
+### Acceptance follow-up on 20 December 2026
+*Compiled by Codex for Lê Quốc Hưng. Chung’s review is pending.*
+
+The [Jira export](../../../assets/jira/sprint-05/status-2026-12-20.csv) records 29 of 46 direct issues Done, up from 26. The five completed SCRUM-92 subtasks bring the total to 34 of 51. The earlier figures describe the first check that day.
+
+| Accepted scope on `fce8a54` | Evidence | Remaining work |
+| --- | --- | --- |
+| [SCRUM-94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10157) | Editor Vitest 156/156 and browser 8/8 on each installation | Repeat on RC. Duy owns backend T042. |
+| [SCRUM-95](https://wikicook.atlassian.net/browse/SCRUM-95?focusedCommentId=10155) | Clean install and upgrade, moderation, review quarantine and restoration | Retain both migration results for comparison. |
+| [SCRUM-96](https://wikicook.atlassian.net/browse/SCRUM-96?focusedCommentId=10156) | Same 42/42 smoke checks on both stacks plus Chromium UI checks | Count the shared suite once per installation. |
+
+[SCRUM-103](../../../test/test-cases.md#442-pre-rc-execution-on-20-december-2026) remains In Progress with two live cases blocked. [PR #204](https://github.com/ThanhDu14/WikiCook/pull/204) merged the search evidence handoff only. Retain the 11 December minutes and collect final RC, QA and package evidence separately.

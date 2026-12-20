@@ -1027,11 +1027,11 @@ The risk ratings are planning estimates for this draft. The 11 December meeting 
 ## 10. Release checks on 20 December 2026
 *Performed and edited by Codex at Lê Quốc Hưng’s request. Review by Trần Nguyễn Công Chung is pending.*
 
-**Pre-RC build [`fce8a54`](https://github.com/ThanhDu14/WikiCook/commit/fce8a54c2bce8a6ab182ed1c46e71324d7a18d1b).** Both CI workflows passed. All 13 Jira bugs are Done. [Sprint Report §3.12](reports/sprint-05/sprint-05-report.md#312-integration-and-retests-on-20-december-2026) lists the merged PRs and test evidence. The only open PR, [#204](https://github.com/ThanhDu14/WikiCook/pull/204), changes documentation. No RC tag had been published at this check.
+**Pre-RC build [`fce8a54`](https://github.com/ThanhDu14/WikiCook/commit/fce8a54c2bce8a6ab182ed1c46e71324d7a18d1b).** Both CI workflows passed. All 13 Jira bugs are Done. [Sprint Report §3.12](reports/sprint-05/sprint-05-report.md#312-integration-and-retests-on-20-december-2026) lists the merged PRs and test evidence. After testing, [#204](https://github.com/ThanhDu14/WikiCook/pull/204) merged documentation at `effe12bf`. Jira now lists [29 of 46 issues Done](reports/sprint-05/sprint-05-report.md#15-sprint-counts-on-20-december-2026), including SCRUM-94, 95 and 96. No RC tag had been published at this check.
 
 | Decision | Evidence and next action |
 | --- | --- |
 | Installation and upgrade | Codex ran the root Compose configuration with isolated networks, loopback ports and images built from the selected SHA. All four services were healthy on a clean install. Flyway reached V508 with zero failures. A separate upgrade from `v0.8.0-beta.1` V501 to V508 preserved the synthetic plan owner and week. |
 | Release scope · Dự | Confirm the freeze, demo handoffs and outstanding performance evidence with the team. Record the selected SHA, tag, image IDs, fixture version and AI mode in [SCRUM-101](https://wikicook.atlassian.net/browse/SCRUM-101). |
-| Acceptance · Hưng and Duy | Record the editor checks and T042 coverage on the accepted RC. The planner passed 12 of 14 cases in pre-RC testing. Keep 02 and 14 Blocked until authorized live evidence exists. |
+| Acceptance · Hưng and Duy | Hưng will repeat the editor checks on the accepted RC. Duy will record backend T042 coverage separately. The planner passed 12 of 14 cases in pre-RC testing. Keep 02 and 14 Blocked until authorized live evidence exists. |
 | Closeout · Hưng, Chung and Dự | Reconcile [bug retests](reports/sprint-05/scrum-115-management-audit.md#bug-closure-on-20-december-2026) with the test report. Record actual rehearsals separately, verify the release package and complete the SCRUM-115 review. |
