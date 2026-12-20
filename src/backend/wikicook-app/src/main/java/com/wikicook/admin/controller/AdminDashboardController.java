@@ -2,6 +2,7 @@ package com.wikicook.admin.controller;
 
 import com.wikicook.admin.dto.DashboardMetricsDto;
 import com.wikicook.admin.service.AdminDashboardService;
+import com.wikicook.common.security.CurrentAccount;
 import com.wikicook.common.security.ModeratorOnly;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -19,14 +20,18 @@ import org.springframework.web.bind.annotation.RestController;
 public class AdminDashboardController {
 
     private final AdminDashboardService dashboardService;
+    private final CurrentAccount currentAccount;
 
-    public AdminDashboardController(AdminDashboardService dashboardService) {
+    public AdminDashboardController(
+            AdminDashboardService dashboardService,
+            CurrentAccount currentAccount) {
         this.dashboardService = dashboardService;
+        this.currentAccount = currentAccount;
     }
 
     @Operation(summary = "Lấy số liệu thống kê tổng quan hệ thống (AD01)")
     @GetMapping
     public DashboardMetricsDto getDashboardMetrics() {
-        return dashboardService.getMetrics();
+        return dashboardService.getMetrics(currentAccount.role());
     }
 }

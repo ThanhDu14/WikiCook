@@ -48,9 +48,6 @@ public class AdminDashboardRepository {
                           FROM users
                          WHERE is_system = false
                            AND created_at >= now() - interval '7 days') AS new_users_week,
-                       (SELECT COUNT(*)
-                          FROM reports
-                         WHERE status = 'OPEN') AS open_reports,
                        (SELECT COUNT(DISTINCT u.id)
                           FROM users u
                           LEFT JOIN user_sessions us ON us.user_id = u.id
@@ -75,7 +72,6 @@ public class AdminDashboardRepository {
                     oldestTs != null ? oldestTs.toInstant() : null,
                     rs.getLong("total_users"),
                     rs.getLong("new_users_week"),
-                    rs.getLong("open_reports"),
                     rs.getLong("active_users_7d"),
                     rs.getLong("total_reviews_cooksnaps"),
                     avgRating != null ? avgRating : new BigDecimal("0.00"),
@@ -112,7 +108,6 @@ public class AdminDashboardRepository {
             Instant oldestPendingSubmittedAt,
             long totalUsers,
             long newUsersThisWeek,
-            long openReports,
             long activeUsers7d,
             long totalReviewsAndCooksnaps,
             BigDecimal platformAverageRating,
