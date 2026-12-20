@@ -231,8 +231,8 @@ export function AdminAuditLogsPage() {
         </div>
       ) : data ? (
         <>
-          <div style={{ overflowX: 'auto' }}>
-            <table className="sx-table">
+          <div className="admin-table-scroll" style={{ overflowX: 'auto' }}>
+            <table className="sx-table" style={{ minWidth: 760 }}>
               <thead>
                 <tr>
                   <th>{strings.audit.columns.at}</th>

@@ -7,6 +7,8 @@ import com.wikicook.admin.dto.DashboardMetricsDto;
 import com.wikicook.admin.dto.PopularRecipeRowDto;
 import com.wikicook.admin.repository.AdminDashboardRepository;
 import com.wikicook.admin.repository.AdminDashboardRepository.ScalarKpiSnapshot;
+import com.wikicook.admin.repository.AdminReportQueryRepository;
+import com.wikicook.common.security.Role;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
@@ -23,11 +25,14 @@ class AdminDashboardServiceTest {
     @Mock
     private AdminDashboardRepository repository;
 
+    @Mock
+    private AdminReportQueryRepository reportQueryRepository;
+
     private AdminDashboardService service;
 
     @BeforeEach
     void setUp() {
-        service = new AdminDashboardService(repository);
+        service = new AdminDashboardService(repository, reportQueryRepository);
     }
 
     @Test
@@ -41,7 +46,6 @@ class AdminDashboardServiceTest {
                 oldestPending,
                 520L,
                 18L,
-                3L,
                 87L,
                 410L,
                 new BigDecimal("4.65"),
@@ -52,8 +56,9 @@ class AdminDashboardServiceTest {
 
         when(repository.loadScalarKpis()).thenReturn(kpi);
         when(repository.loadTopPopularRecipes(5)).thenReturn(popular);
+        when(reportQueryRepository.countOpenReportQueue(null, null, true)).thenReturn(3L);
 
-        DashboardMetricsDto result = service.getMetrics();
+        DashboardMetricsDto result = service.getMetrics(Role.ADMINISTRATOR);
 
         assertThat(result.publishedRecipes()).isEqualTo(142L);
         assertThat(result.publishedRecipesThisWeek()).isEqualTo(9L);
@@ -71,17 +76,46 @@ class AdminDashboardServiceTest {
     }
 
     @Test
+    @DisplayName("SCRUM-138: openReports for a Moderator counts only the report queue the Moderator can open")
+    void openReportsForModeratorExcludesStaffReports() {
+        when(repository.loadScalarKpis()).thenReturn(emptySnapshot());
+        when(repository.loadTopPopularRecipes(5)).thenReturn(List.of());
+        when(reportQueryRepository.countOpenReportQueue(null, null, false)).thenReturn(2L);
+
+        DashboardMetricsDto result = service.getMetrics(Role.MODERATOR);
+
+        assertThat(result.openReports()).isEqualTo(2L);
+    }
+
+    @Test
+    @DisplayName("SCRUM-138: openReports for an Administrator counts the full report queue including Staff reports")
+    void openReportsForAdministratorIncludesStaffReports() {
+        when(repository.loadScalarKpis()).thenReturn(emptySnapshot());
+        when(repository.loadTopPopularRecipes(5)).thenReturn(List.of());
+        when(reportQueryRepository.countOpenReportQueue(null, null, true)).thenReturn(3L);
+
+        DashboardMetricsDto result = service.getMetrics(Role.ADMINISTRATOR);
+
+        assertThat(result.openReports()).isEqualTo(3L);
+    }
+
+    @Test
     @DisplayName("getMetrics defaults null platformAverageRating and null popularRecipes safely on empty platform")
     void getMetricsHandlesEmptyPlatformSafely() {
-        ScalarKpiSnapshot emptyKpi = new ScalarKpiSnapshot(
-                0L, 0L, 0L, null, 0L, 0L, 0L, 0L, 0L, null, 0L);
-        when(repository.loadScalarKpis()).thenReturn(emptyKpi);
+        when(repository.loadScalarKpis()).thenReturn(
+                new ScalarKpiSnapshot(0L, 0L, 0L, null, 0L, 0L, 0L, 0L, null, 0L));
         when(repository.loadTopPopularRecipes(5)).thenReturn(null);
+        when(reportQueryRepository.countOpenReportQueue(null, null, false)).thenReturn(0L);
 
-        DashboardMetricsDto result = service.getMetrics();
+        DashboardMetricsDto result = service.getMetrics(Role.MODERATOR);
 
         assertThat(result.oldestPendingSubmittedAt()).isNull();
         assertThat(result.platformAverageRating()).isEqualByComparingTo("0.00");
         assertThat(result.popularRecipes()).isEmpty();
+        assertThat(result.openReports()).isZero();
+    }
+
+    private static ScalarKpiSnapshot emptySnapshot() {
+        return new ScalarKpiSnapshot(0L, 0L, 0L, null, 0L, 0L, 0L, 0L, new BigDecimal("0.00"), 0L);
     }
 }
