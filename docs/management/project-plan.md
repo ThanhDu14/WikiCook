@@ -4,14 +4,14 @@
 **Project Name:** WikiCook — Intelligent Culinary & Meal Planning Ecosystem
 **Team:** Group 05
 **Process Model:** Agile Scrum (5 Sprints, replacing the classic RUP lifecycle phases of the `rup_sdpln_sp.dot` template)
-**Document Version:** 2.5-draft (18/12 SCRUM-115 follow-up)
-**Date:** December 18, 2026 (main `0975879`, pre-RC)
+**Document Version:** 2.6-draft (20/12 SCRUM-115 follow-up)
+**Date:** December 20, 2026 (main `fce8a54`, pre-RC)
 
 > **PA5 control note (05/12/2026, SCRUM-115):** Section 6 supersedes the old Sprint 4/5 estimates, release dates, role names and demo assumptions elsewhere in this historical plan. Sections 1–5 retain the decisions and estimates recorded for PA2/PA3. Section 6 is a progress draft, not a final release sign-off.
 
 > **Historical reference (09/12/2026):** [Section 7](#7-pa5-current-status-and-outstanding-acceptance--09122026-scrum-115) updated the 05–07/12 progress snapshot in Section 6 (approved and merged via PR #165 at `fd05e02`).
 
-> **Current as of 18 December 2026.** Use [Section 9](#9-release-readiness-on-18-december-2026) for decisions. Sections 6–8 retain the evidence and open items recorded at the time.
+> **Current as of 20 December 2026.** [Section 10](#10-release-checks-on-20-december-2026) records the latest checks. Earlier sections preserve the evidence and decisions available on those dates.
 
 > **Previous reference (14/12/2026):** [Section 8](#8-pa5-pre-rc-closeout-status--14122026-scrum-115) updates the 09/12 snapshot in Section 7 to `main @ 4ff7481` after all ten functional groups merged. Earlier sections remain historical; review by Trần Nguyễn Công Chung (`itzchugnn`) is pending for this v2.3-draft.
 
@@ -56,6 +56,7 @@
 | **14/12/2026** | `v2.3-draft` | Added Section 8 on `main @ 4ff7481`: actual Sprint 5 ceremony schedule (including 11/12 Standup 02 + Review/Retrospective), all 10 functional groups merged, post-09/12 PR inventory, RC/CI/package readiness, 5-sprint residual risk matrix and remaining acceptance gates. Preserved Sections 1–7 verbatim. | Lê Quốc Hưng (`LqHung06`), with Antigravity assistance; reviewer Trần Nguyễn Công Chung pending |
 | **16/12/2026** | `v2.4-draft` | Updated Section 8 with the SCRUM-125 decision, T030 merge, countdown fix and remaining acceptance checks. | Lê Quốc Hưng (`LqHung06`) with Codex, Trần Nguyễn Công Chung review pending |
 | **18/12/2026** | `v2.5-draft` | Updated the release plan and ten functional groups after management approval and reconciliation. | Lê Quốc Hưng with Codex, Chung review pending |
+| **20/12/2026** | `v2.6-draft` | Recorded bug closures, build checks and remaining release decisions. | Codex for Lê Quốc Hưng, Chung review pending |
 
 ---
 
@@ -752,6 +753,7 @@ No Jira task in Sprint 2 or subsequent sprints may be transitioned to the **DONE
 | **`v2.3-draft`** | 14/12/2026 | Lê Quốc Hưng (`LqHung06`), with Antigravity assistance | Trần Nguyễn Công Chung (pending) | Added Section 8 on `main @ 4ff7481` reflecting all ten merged feature groups, post-09/12 PRs (#119–#181), actual 11/12 Review/Retrospective record, RC/package/CI readiness, 5-sprint risk posture and remaining closeout gates. Preserved Sections 1–7 verbatim. |
 | **`v2.4-draft`** | 16/12/2026 | Lê Quốc Hưng (`LqHung06`) with Codex | Trần Nguyễn Công Chung (pending) | Added a dated Section 8 follow-up on SCRUM-125 and pre-RC checks. |
 | **`v2.5-draft`** | 18/12/2026 | Lê Quốc Hưng with Codex | Trần Nguyễn Công Chung (pending) | Section 9 and RC acceptance checklist. |
+| **`v2.6-draft`** | 20/12/2026 | Codex for Lê Quốc Hưng | Trần Nguyễn Công Chung (pending) | Section 10, pre-RC verification. |
 
 
 ## 6. PA5 Operating Plan and Closeout Draft (SCRUM-115)
@@ -1021,3 +1023,15 @@ All ten functional groups (`010`–`100`) are now merged on `main @ 4ff7481`, an
 | Management documents describe an older build | High / Medium | Hưng reconciles Jira, the test ledger, rehearsal results and package SHA before seeking Chung’s final review. |
 
 The risk ratings are planning estimates for this draft. The 11 December meeting record remains unchanged. Duy still coordinates three timed team rehearsals under [SCRUM-111](https://wikicook.atlassian.net/browse/SCRUM-111). The single-operator checks in [#196](https://github.com/ThanhDu14/WikiCook/pull/196) do not count toward them.
+
+## 10. Release checks on 20 December 2026
+*Performed and edited by Codex at Lê Quốc Hưng’s request. Review by Trần Nguyễn Công Chung is pending.*
+
+**Pre-RC build [`fce8a54`](https://github.com/ThanhDu14/WikiCook/commit/fce8a54c2bce8a6ab182ed1c46e71324d7a18d1b).** Both CI workflows passed. All 13 Jira bugs are Done. [Sprint Report §3.12](reports/sprint-05/sprint-05-report.md#312-integration-and-retests-on-20-december-2026) lists the merged PRs and test evidence. After testing, [#204](https://github.com/ThanhDu14/WikiCook/pull/204) merged documentation at `effe12bf`. Jira now lists [29 of 46 issues Done](reports/sprint-05/sprint-05-report.md#15-sprint-counts-on-20-december-2026), including SCRUM-94, 95 and 96. No RC tag had been published at this check.
+
+| Decision | Evidence and next action |
+| --- | --- |
+| Installation and upgrade | Codex ran the root Compose configuration with isolated networks, loopback ports and images built from the selected SHA. All four services were healthy on a clean install. Flyway reached V508 with zero failures. A separate upgrade from `v0.8.0-beta.1` V501 to V508 preserved the synthetic plan owner and week. |
+| Release scope · Dự | Confirm the freeze, demo handoffs and outstanding performance evidence with the team. Record the selected SHA, tag, image IDs, fixture version and AI mode in [SCRUM-101](https://wikicook.atlassian.net/browse/SCRUM-101). |
+| Acceptance · Hưng and Duy | Hưng will repeat the editor checks on the accepted RC. Duy will record backend T042 coverage separately. The planner passed 12 of 14 cases in pre-RC testing. Keep 02 and 14 Blocked until authorized live evidence exists. |
+| Closeout · Hưng, Chung and Dự | Reconcile [bug retests](reports/sprint-05/scrum-115-management-audit.md#bug-closure-on-20-december-2026) with the test report. Record actual rehearsals separately, verify the release package and complete the SCRUM-115 review. |

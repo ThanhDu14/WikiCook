@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-20",
+  "source": "fce8a54",
+  "week": "2026-12-21",
+  "execution": "Chromium browser-assisted; real frontend/API/database; local deterministic provider stub; not live AI or final RC",
+  "results": [
+    {
+      "id": "TC-UC-031-01-01",
+      "status": "Pass",
+      "actual": {
+        "remaining": 5,
+        "emptySlots": 20,
+        "defaults": "vegetarian, allergy/exclusion/cuisine=1 each, servings=4, maxMinutes=45; existing Monday lunch excluded"
+      }
+    },
+    {
+      "id": "TC-UC-031-01-03",
+      "status": "Pass",
+      "actual": {
+        "generationRequests": 0,
+        "servings": "Stepper stops at 1 and 20; invalid 0/21 cannot be entered",
+        "maxMinutes9": "inline error, generation disabled"
+      }
+    },
+    {
+      "id": "TC-UC-031-01-06",
+      "status": "Pass",
+      "actual": {
+        "http": 200,
+        "mode": "AUTO",
+        "notice": "AUTO_NO_AI",
+        "items": [
+          {
+            "recipeId": 16,
+            "day": "MONDAY",
+            "meal": "BREAKFAST"
+          },
+          {
+            "recipeId": 15,
+            "day": "TUESDAY",
+            "meal": "BREAKFAST"
+          },
+          {
+            "recipeId": 14,
+            "day": "WEDNESDAY",
+            "meal": "BREAKFAST"
+          }
+        ],
+        "chooseSlots": [],
+        "allowanceBefore": 5,
+        "allowanceAfter": 5,
+        "stub": {
+          "generateCalls": 1,
+          "candidateIds": []
+        }
+      }
+    },
+    {
+      "id": "TC-UC-031-01-08",
+      "status": "Pass",
+      "actual": {
+        "http": 200,
+        "mode": "AUTO",
+        "notice": "AUTO_NO_AI",
+        "items": [
+          {
+            "recipeId": 14,
+            "day": "MONDAY",
+            "meal": "BREAKFAST"
+          },
+          {
+            "recipeId": 16,
+            "day": "TUESDAY",
+            "meal": "BREAKFAST"
+          },
+          {
+            "recipeId": 15,
+            "day": "WEDNESDAY",
+            "meal": "BREAKFAST"
+          }
+        ],
+        "chooseSlots": [],
+        "allowanceBefore": 5,
+        "allowanceAfter": 5,
+        "stub": {
+          "generateCalls": 2,
+          "candidateIds": []
+        }
+      }
+    },
+    {
+      "id": "TC-UC-031-01-09",
+      "status": "Pass",
+      "actual": {
+        "http": 200,
+        "mode": "AI",
+        "notice": null,
+        "items": [
+          {
+            "recipeId": 14,
+            "day": "MONDAY",
+            "meal": "BREAKFAST"
+          }
+        ],
+        "chooseSlots": [
+          {
+            "day": "TUESDAY",
+            "meal": "BREAKFAST"
+          },
+          {
+            "day": "WEDNESDAY",
+            "meal": "BREAKFAST"
+          }
+        ],
+        "allowanceBefore": 5,
+        "allowanceAfter": 4,
+        "stub": {
+          "generateCalls": 1,
+          "candidateIds": [
+            14,
+            16,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "id": "TC-UC-031-01-07",
+      "status": "Pass",
+      "actual": {
+        "elapsedMs": 60137,
+        "mode": "AUTO",
+        "notice": "AUTO_NO_AI",
+        "allowanceUnchanged": true,
+        "lateResponseDidNotReplace": true
+      }
+    },
+    {
+      "id": "TC-UC-031-01-12",
+      "status": "Pass",
+      "actual": {
+        "unconfirmedLostAfterReload": true,
+        "confirmedPersistedDishes": 4,
+        "originalManualLunchUnchanged": true,
+        "rows": "1|BREAKFAST|AI|4\n1|LUNCH|MANUAL|4\n2|BREAKFAST|AI|4\n3|BREAKFAST|AI|4"
+      }
+    },
+    {
+      "id": "TC-UC-031-01-13",
+      "status": "Pass",
+      "actual": {
+        "newRecipeId": 27,
+        "submit": "PENDING",
+        "approval": "PUBLISHED via real Admin endpoint",
+        "embeddingEventObserved": true,
+        "maxMinutes10OnlyCandidate": true,
+        "unpublishedCounterpartExcluded": true,
+        "suppliedCandidateIds": [
+          27
+        ],
+        "generatedRecipeIds": [
+          27
+        ],
+        "publishedStatus": "PUBLISHED",
+        "sourceMode": "real API/database; local provider stub; catalogue meal flags configured as fixture before publication"
+      }
+    },
+    {
+      "id": "TC-UC-031-01-11",
+      "status": "Pass",
+      "actual": {
+        "remaining": 0,
+        "nextAvailableAt": "2026-12-20T09:53:06.457639Z",
+        "manualThursdayLunchPersisted": true,
+        "quotaUnchangedByManualEdit": true,
+        "conditioning": "Real local-stub AI generation requests fill the five-count rolling window"
+      }
+    }
+  ]
+}

@@ -3,6 +3,8 @@
 
 Initial audit: 05/12/2026 (ICT), main bfd930f. Rechecked: 07/12/2026, main 209e376. This is a source review and closeout checklist; it does not certify final-product consistency or a meeting that has not happened. Reviewer: Chung.
 
+> **20 December update** — [Bug closure and remaining checks](#bug-closure-on-20-december-2026).
+
 > **18 December update** — [Current review and remaining work](#management-review-on-18-december-2026). Earlier findings and checkboxes describe the dates on which they were recorded.
 
 ## Findings and Changes
@@ -193,3 +195,32 @@ The [pre-RC run](../../../test/pa5-integration-2026-12-18.md) covered fresh inst
 The [Sprint 05 Report §3.11](sprint-05-report.md#311-reconciliation-on-18-december-2026) and [Project Plan §9](../../project-plan.md#9-release-readiness-on-18-december-2026) now distinguish the merged [#194](https://github.com/ThanhDu14/WikiCook/pull/194) from eight open PRs. Jira SCRUM-91 through SCRUM-141 cover 51 issues. The 27 original tasks still match all four status rows. Eleven retrospective and reconciliation issues are Done. The 13 Bugs include 11 To Do and two In Review. Keep the historical meeting templates and contract-freeze open items dated as recorded.
 
 The [#201 rehearsal](https://github.com/ThanhDu14/WikiCook/pull/201) at b3aea52 exported 72 PDFs with 1,429 pages and no file links. Repeat on the signed-off source. Release evidence still needs the actual tag, reviewer decisions, test totals and final package.
+
+## Bug closure on 20 December 2026
+*Performed and edited by Codex at Lê Quốc Hưng’s request. Review by Trần Nguyễn Công Chung is pending.*
+
+Jira showed [13 of 13 bugs Done](https://wikicook.atlassian.net/issues/?jql=project%3DSCRUM%20AND%20sprint%3D38%20AND%20issuetype%3DBug). Codex retested nine on [`fce8a54`](https://github.com/ThanhDu14/WikiCook/commit/fce8a54c2bce8a6ab182ed1c46e71324d7a18d1b). The other four are reported from Jira and the merged fix. The original failure records remain in place.
+
+| Assignee and evidence | Fix | Verified outcome |
+| --- | --- | --- |
+| Chung · [SCRUM-129](https://wikicook.atlassian.net/browse/SCRUM-129?focusedCommentId=10143) | [#157](https://github.com/ThanhDu14/WikiCook/pull/157) | All three moderation and report image URLs returned 200 with image content. |
+| Chung · [SCRUM-130](https://wikicook.atlassian.net/browse/SCRUM-130?focusedCommentId=10144) | [#188](https://github.com/ThanhDu14/WikiCook/pull/188) | Unverified accounts received 403 with and without Cooksnap. Verified controls received 201. |
+| Hiển · [SCRUM-131–134](https://wikicook.atlassian.net/issues/?jql=key%20in%20%28SCRUM-131%2CSCRUM-132%2CSCRUM-133%2CSCRUM-134%29) | [#200](https://github.com/ThanhDu14/WikiCook/pull/200) | All four registration and verification issues were Done in Jira. This round did not rerun those four cases. |
+| Chung · [SCRUM-135](https://wikicook.atlassian.net/browse/SCRUM-135?focusedCommentId=10145), [SCRUM-136](https://wikicook.atlassian.net/browse/SCRUM-136?focusedCommentId=10146), [SCRUM-137](https://wikicook.atlassian.net/browse/SCRUM-137?focusedCommentId=10147) | [#190](https://github.com/ThanhDu14/WikiCook/pull/190) | Short trimmed comments returned 400. Attempts 6–8 returned 429. All three invalid fields produced the expected validation details. |
+| Chung · [SCRUM-138](https://wikicook.atlassian.net/browse/SCRUM-138?focusedCommentId=10148), [SCRUM-139](https://wikicook.atlassian.net/browse/SCRUM-139?focusedCommentId=10149) | [#205](https://github.com/ThanhDu14/WikiCook/pull/205) | Badge and queue counts matched after reload (Moderator 2, Admin 3). Both tables stayed readable at 360, 768 and 1024 px. |
+| Hưng · [SCRUM-140](https://wikicook.atlassian.net/browse/SCRUM-140?focusedCommentId=10150), [SCRUM-141](https://wikicook.atlassian.net/browse/SCRUM-141?focusedCommentId=10151) | [#196](https://github.com/ThanhDu14/WikiCook/pull/196) | The vegetarian filter excluded all three unclassified ingredients. The unrestricted control retained them. Shopping imports displayed 4.5 and 6 servings after reload while the plan retained 3. |
+
+The [Sprint Report](sprint-05-report.md#312-integration-and-retests-on-20-december-2026) records the editor and planner results. [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) remains In Progress pending review of the meeting evidence, the release record, QA totals and final package. The Jira counts describe 20 December and do not establish attendance or decisions on 11 December.
+
+### Acceptance follow-up on 20 December 2026
+*Compiled by Codex for Lê Quốc Hưng. Chung’s review is pending.*
+
+The [Jira export](../../../assets/jira/sprint-05/status-2026-12-20.csv) records 29 of 46 direct issues Done, up from 26. The five completed SCRUM-92 subtasks bring the total to 34 of 51. The earlier figures describe the first check that day.
+
+| Accepted scope on `fce8a54` | Evidence | Remaining work |
+| --- | --- | --- |
+| [SCRUM-94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10157) | Editor Vitest 156/156 and browser 8/8 on each installation | Repeat on RC. Duy owns backend T042. |
+| [SCRUM-95](https://wikicook.atlassian.net/browse/SCRUM-95?focusedCommentId=10155) | Clean install and upgrade, moderation, review quarantine and restoration | Retain both migration results for comparison. |
+| [SCRUM-96](https://wikicook.atlassian.net/browse/SCRUM-96?focusedCommentId=10156) | Same 42/42 smoke checks on both stacks plus Chromium UI checks | Count the shared suite once per installation. |
+
+[SCRUM-103](../../../test/test-cases.md#442-pre-rc-execution-on-20-december-2026) remains In Progress with two live cases blocked. [PR #204](https://github.com/ThanhDu14/WikiCook/pull/204) merged the search evidence handoff only. Retain the 11 December minutes and collect final RC, QA and package evidence separately.

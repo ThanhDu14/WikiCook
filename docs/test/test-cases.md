@@ -156,6 +156,31 @@ Executed by Codex at Hưng's request; independent student rerun not confirmed. R
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | TC-UC-031-01-04 | 09/12/2026 | main `4fc9622464831208b423b7f9aecd594978723aa3` + external test-only fixed Clock | Disposable API/nginx/DB; base fixture; Chromium; backend/browser 11:00 ICT Wed 09/12 | Built-in mock; output AUTO / AUTO_NO_AI | Pass | 14 eligible slots; no past-day chips; past day / elapsed breakfast / previous week rejected with 422, no quota loss; UI creates only Wed lunch+dinner; previous week has no AI entry | [Report and artifacts](scrum-103-case04-2026-12-09.md) | — | Case 04 Blocked 07/12, build `209e376`, PR #146 |
 
+### 4.4.2. Pre-RC execution on 20 December 2026
+
+Codex ran the checks for Lê Quốc Hưng on [main fce8a54](https://github.com/ThanhDu14/WikiCook/commit/fce8a54c2bce8a6ab182ed1c46e71324d7a18d1b). The [Jira record](https://wikicook.atlassian.net/browse/SCRUM-103?focusedCommentId=10153) reports **12 Pass, 0 Fail, 2 Blocked**. The original execution rows remain above. No new Jira bug arose from this run.
+
+The runs used isolated Docker Compose stacks, synthetic accounts, Chromium, the application API and database. Base and small fixtures used the week of 21 December and a local provider stub. Case 04 used a fixed test clock. An AI response mode in these artifacts describes the application path with a stub. No live provider was contacted.
+
+| Test case ID | Date | SHA | Fixture | AI mode | Status | Actual result | Evidence | Bug | Retest of |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| TC-UC-031-01-01 | 20/12/2026 | `fce8a54` | base | Mock | Pass | 20 empty slots, 5 uses left. The dialog kept vegetarian preferences, 4 servings and 45 minutes, excluding the manual Monday lunch. | [base](evidence/scrum-103-2026-12-20/base.json) | — | §4.4 |
+| TC-UC-031-01-02 | 20/12/2026 | `fce8a54` | Preflight | Live required | Blocked | No live generation. A provider response is needed to verify accepted picks against the catalogue and constraints. | [Prerequisites](scrum-103-live-preflight-2026-12-18.md) | — | §4.4 |
+| TC-UC-031-01-03 | 20/12/2026 | `fce8a54` | base | Mock | Pass | Servings stopped at 1 and 20. A 9-minute limit disabled generation with an inline error. No generation request. | [base](evidence/scrum-103-2026-12-20/base.json) | — | §4.4 |
+| TC-UC-031-01-04 | 20/12/2026 | `fce8a54` | clock | Mock | Pass | At simulated 11:00 ICT on 9 December, 14 slots remained. Three invalid time selections returned 422 with 5 uses left. Only Wednesday lunch and dinner entered the draft. | [clock](evidence/scrum-103-2026-12-20/clock.json) | — | §4.4.1 |
+| TC-UC-031-01-05 | 20/12/2026 | `fce8a54` | small | Mock | Pass | Two eligible breakfasts. HTTP 422 NOT_ENOUGH_RECIPES with no model call or quota change. The retry kept selections and returned recipes 14 and 15. | [small](evidence/scrum-103-2026-12-20/small.json) | — | §4.4 |
+| TC-UC-031-01-06 | 20/12/2026 | `fce8a54` | base | Mock | Pass | One stub call. HTTP 200 AUTO_NO_AI supplied three breakfasts and kept all 5 uses. | [base](evidence/scrum-103-2026-12-20/base.json) | — | §4.4 |
+| TC-UC-031-01-07 | 20/12/2026 | `fce8a54` | base | Mock | Pass | Nginx returned HTTP 200 after 60.137 s. AUTO_NO_AI remained after the late reply. No use deducted. | [base](evidence/scrum-103-2026-12-20/base.json) | — | §4.4 |
+| TC-UC-031-01-08 | 20/12/2026 | `fce8a54` | base | Mock | Pass | Two stub calls. HTTP 200 AUTO_NO_AI filled three breakfasts with distinct recipes. Allowance stayed at 5. | [base](evidence/scrum-103-2026-12-20/base.json) | — | §4.4 |
+| TC-UC-031-01-09 | 20/12/2026 | `fce8a54` | base | Mock | Pass | The stub produced one accepted Monday pick (14). Tuesday and Wednesday remained selectable. Allowance fell from 5 to 4. | [base](evidence/scrum-103-2026-12-20/base.json) | — | §4.4 |
+| TC-UC-031-01-10 | 20/12/2026 | `fce8a54` | small | Mock | Pass | 70 temporary quota rows triggered AI_DAILY_CAP. AUTO made zero generation calls and kept 5 uses. Fixture rows removed. | [small](evidence/scrum-103-2026-12-20/small.json) | — | §4.4 |
+| TC-UC-031-01-11 | 20/12/2026 | `fce8a54` | base | Mock | Pass | Five requests exhausted the rolling allowance. Manual Thursday lunch persisted without changing the zero balance. | [base](evidence/scrum-103-2026-12-20/base.json) | — | §4.4 |
+| TC-UC-031-01-12 | 20/12/2026 | `fce8a54` | base | Mock | Pass | Reload discarded the unconfirmed draft. After confirmation, three breakfasts and the original manual lunch persisted. | [base](evidence/scrum-103-2026-12-20/base.json) | — | §4.4 |
+| TC-UC-031-01-13 | 20/12/2026 | `fce8a54` | base | Mock | Pass | Admin approval published recipe 27 and triggered embedding. Only 27 reached the stub and draft under the 10-minute limit. The unpublished counterpart stayed out. | [base](evidence/scrum-103-2026-12-20/base.json) | — | §4.4 |
+| TC-UC-031-01-14 | 20/12/2026 | `fce8a54` | Preflight | Live required | Blocked | No live traffic. Production asset checks and authorized observation of provider requests remain outstanding. | [Prerequisites](scrum-103-live-preflight-2026-12-18.md) | — | §4.4 |
+
+Repeat on the [accepted RC](scrum-94-103-rc-checklist.md) and request Dự’s review of the new evidence. Keep 02 and 14 blocked until authorized live checks are complete.
+
 ## 5. PA5 Manual Cases: UC-010-01 — Register Account & Verify Email (SCRUM-104)
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
