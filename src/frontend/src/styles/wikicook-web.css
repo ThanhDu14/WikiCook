@@ -194,9 +194,10 @@
 }
 
 /* Admin uses a compact, horizontally scrollable navigation on phones/tablets. */
-.admin-layout .sx-main>*,.admin-recipe-grid>*{min-width:0}
+.admin-layout .sx-main>*,.admin-recipe-grid>*,.admin-users-grid>*{min-width:0}
 .admin-layout .sx-main{overflow-wrap:anywhere}
 .admin-recipe-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+.admin-users-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}
 .admin-layout .sx-main .sx-row>div{min-width:0}
 .admin-layout .sx-main .wk-icon-btn{flex-shrink:0}
 @media (max-width:900px){
@@ -211,14 +212,15 @@
   .admin-layout__account p{overflow-wrap:anywhere;padding:0!important}
   .admin-layout .sx-main{padding:var(--space-4)}
   .admin-layout .sx-main h1{font:var(--text-h2)}
-  .admin-recipe-grid{grid-template-columns:minmax(0,1fr)}
+  .admin-recipe-grid,.admin-users-grid{grid-template-columns:minmax(0,1fr)}
 }
 
 /* Keep taxonomy columns readable; scroll the table rather than splitting headers into letters. */
-.admin-taxonomy-table-scroll{min-width:0;overflow-x:auto}
-.admin-taxonomy-table-scroll .sx-table{min-width:760px;overflow-wrap:normal}
-.admin-taxonomy-table-scroll .sx-table th{white-space:nowrap}
+.admin-taxonomy-table-scroll,.admin-table-scroll{min-width:0;overflow-x:auto}
+.admin-taxonomy-table-scroll .sx-table,.admin-table-scroll .sx-table{min-width:720px;overflow-wrap:normal}
+.admin-taxonomy-table-scroll .sx-table th,.admin-table-scroll .sx-table th{white-space:nowrap}
 .admin-taxonomy-table-scroll .sx-table td:first-child{min-width:180px;overflow-wrap:anywhere}
+.admin-table-scroll .sx-table td{overflow-wrap:normal}
 /* Pagination as buttons (W-SR02): same look as the design-system links, short run with gaps. */
 .wx-pagination{margin-top:var(--space-6)}
 .wk-pagination button{display:grid;place-items:center;min-width:var(--touch-sm);height:var(--touch-sm);padding:0 var(--space-2);border:0;border-radius:var(--radius-pill);background:none;color:var(--color-ink);font:inherit;font-weight:500;cursor:pointer}

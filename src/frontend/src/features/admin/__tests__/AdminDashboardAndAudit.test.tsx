@@ -107,6 +107,12 @@ describe('AdminDashboardPage (AD01) & AdminAuditLogsPage (AD10)', () => {
     expect(screen.getByText('Người dùng đã xóa')).toBeInTheDocument();
     expect(screen.getByText('Chỉ đọc. Không thể sửa hay xóa.')).toBeInTheDocument();
 
+    const auditTable = screen.getByRole('table');
+    const scrollWrapper = auditTable.closest('.admin-table-scroll') as HTMLElement | null;
+    expect(scrollWrapper).not.toBeNull();
+    expect(scrollWrapper?.style.overflowX).toBe('auto');
+    expect(auditTable.style.minWidth).toBe('760px');
+
     // Open JSON detail modal
     const detailBtns = screen.getAllByRole('button', { name: 'Chi tiết' });
     await user.click(detailBtns[1]);

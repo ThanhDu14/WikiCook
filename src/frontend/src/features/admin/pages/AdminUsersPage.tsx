@@ -273,7 +273,7 @@ export function AdminUsersPage() {
         </Banner>
       ) : null}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.5fr) minmax(0, 1fr)', gap: '24px' }}>
+      <div className="admin-users-grid">
         <div className="sx-stack">
           {loading ? (
             <p role="status" className="wk-muted">
@@ -285,8 +285,8 @@ export function AdminUsersPage() {
             </div>
           ) : data ? (
             <>
-              <div style={{ overflowX: 'auto' }}>
-                <table className="sx-table">
+              <div className="admin-table-scroll" style={{ overflowX: 'auto' }}>
+                <table className="sx-table" style={{ minWidth: 680 }}>
                   <thead>
                     <tr>
                       <th>{strings.users.columns.name}</th>

@@ -84,6 +84,13 @@ describe('AdminUsersPage (AD07)', () => {
     await screen.findByRole('button', { name: 'Khách lạ' });
     expect(screen.getByText('k***@mail.com')).toBeInTheDocument();
 
+    const usersTable = screen.getByRole('table');
+    const scrollWrapper = usersTable.closest('.admin-table-scroll') as HTMLElement | null;
+    expect(scrollWrapper).not.toBeNull();
+    expect(scrollWrapper?.style.overflowX).toBe('auto');
+    expect(usersTable.style.minWidth).toBe('680px');
+    expect(usersTable.closest('.admin-users-grid')).not.toBeNull();
+
     // Debounce check: typing quickly results in single debounced query after >= 300ms
     await user.type(screen.getByRole('textbox', { name: 'Tìm người dùng' }), 'kh');
     await waitFor(() => expect(seenQueries).toContain('kh'), { timeout: 1500 });
