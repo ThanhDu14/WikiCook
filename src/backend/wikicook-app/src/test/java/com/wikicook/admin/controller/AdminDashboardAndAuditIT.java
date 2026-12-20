@@ -135,6 +135,52 @@ class AdminDashboardAndAuditIT extends AbstractPostgresIT {
     }
 
     @Test
+    @DisplayName("SCRUM-138: dashboard openReports matches the report queue each role can open (Moderator excludes Staff reports)")
+    void openReportsBadgeMatchesRoleScopedReportQueue() throws Exception {
+        String token = UUID.randomUUID().toString().substring(0, 6);
+        long memberRecipeId = seedPublishedRecipe(member.userId(), "Bánh xèo " + token);
+        long staffRecipeId = seedPublishedRecipe(moderator.userId(), "Bánh khọt của Moderator " + token);
+
+        jdbc.update("INSERT INTO reports (reporter_id, recipe_id, reason, status) VALUES (?, ?, 'SPAM', 'OPEN')",
+                admin.userId(), memberRecipeId);
+        jdbc.update("INSERT INTO reports (reporter_id, recipe_id, reason, status) VALUES (?, ?, 'COPYRIGHT', 'OPEN')",
+                member.userId(), staffRecipeId);
+
+        long moderatorBadge = dashboardOpenReports(moderator);
+        long moderatorQueue = reportQueueTotal(moderator);
+        long adminBadge = dashboardOpenReports(admin);
+        long adminQueue = reportQueueTotal(admin);
+
+        assertThat(moderatorBadge).isEqualTo(moderatorQueue);
+        assertThat(adminBadge).isEqualTo(adminQueue);
+        assertThat(adminBadge - moderatorBadge).isGreaterThanOrEqualTo(1L);
+    }
+
+    private long seedPublishedRecipe(long authorId, String title) {
+        return jdbc.queryForObject("""
+                INSERT INTO recipes (
+                    author_id, title, cuisine_id, category_id, difficulty,
+                    prep_time_minutes, cook_time_minutes, servings, status, submitted_at, published_at
+                ) VALUES (?, ?, ?, ?, 'EASY', 10, 20, 2, 'PUBLISHED', now(), now())
+                RETURNING id
+                """, Long.class, authorId, title, cuisineId, categoryId);
+    }
+
+    private long dashboardOpenReports(SignedIn caller) throws Exception {
+        String body = mvc.perform(get("/api/v1/admin/dashboard").header("Authorization", caller.bearer()))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        return json.readTree(body).get("openReports").asLong();
+    }
+
+    private long reportQueueTotal(SignedIn caller) throws Exception {
+        String body = mvc.perform(get("/api/v1/admin/reports").param("size", "1").header("Authorization", caller.bearer()))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        return json.readTree(body).get("totalElements").asLong();
+    }
+
+    @Test
     @DisplayName("GET /api/v1/admin/audit-logs (@AdministratorOnly) filters by actorId & targetType in < 1000ms with 0% PII, paired with /admin/users/actors")
     void auditLogFiltersEnforceZeroPiiAndDecoupledActorLookupHandlesDeletedUsers() throws Exception {
         // Moderator is strictly forbidden (403) on both /admin/audit-logs and /admin/users/actors
