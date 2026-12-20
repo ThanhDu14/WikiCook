@@ -3,10 +3,10 @@
 
 - **Course** CS300 / CSC13002 — Introduction to Software Engineering
 - **Assignment** PA5-2026, Group 05
-- **Version** 0.22-draft — 19/12/2026. The last approved version is in [#184](https://github.com/ThanhDu14/WikiCook/pull/184). Review of this update is pending.
+- **Version** 0.23-draft — 20/12/2026. The previous draft merged in [#199](https://github.com/ThanhDu14/WikiCook/pull/199). Chung’s review of this update is pending.
 - **Reading guide** — §1 and §2.1 retain the planning baseline. §2.2 records Standup 01. §2.3 and §2.4 cover the shared session on 11 December. The original Standup 02 preparation follows §2.4 for historical reference.
 
-- **Current status** — [§1.4](#14-sprint-scope-on-19-december-2026) records the latest sprint membership and counts. [§3.11](#311-reconciliation-on-18-december-2026) supersedes the dated Jira and review statuses in §§3.1–3.10. The original meeting records and test failures are preserved.
+- **Current status** — [§1.5](#15-sprint-counts-on-20-december-2026) gives the latest Jira totals. [§3.12](#312-integration-and-retests-on-20-december-2026) records the merged changes and pre-RC tests. Earlier entries retain the original failures and meeting records.
 
 ## Document Responsibility and Revision History
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (SCRUM-114) and Trần Nguyễn Công Chung (SCRUM-115), pending for this revision | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -36,6 +36,7 @@
 | 16/12/2026 | 0.20-draft | Recorded the reviewer’s decision on SCRUM-125 and the remaining dependency for SCRUM-92. | [SCRUM-125](https://wikicook.atlassian.net/browse/SCRUM-125), [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124) |
 | 18/12/2026 | 0.21-draft | Recorded the closure of [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92), approval of [#184](https://github.com/ThanhDu14/WikiCook/pull/184), current test evidence and remaining RC work. | [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) |
 | 19/12/2026 | 0.22-draft | Recorded the addition of 13 existing bugs to Sprint 38 in §1.4 and verified assignees and statuses. | [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) |
+| 20/12/2026 | 0.23-draft | Reconciled 13 closed bugs, merged PRs and pre-RC checks at `fce8a54` in §§1.5 and 3.12. | [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) |
 
 ## 1. Sprint 05 Overview and Jira Backlog
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT, pending) | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -133,6 +134,20 @@ On 19 December, Codex moved [13 existing bugs](https://wikicook.atlassian.net/is
 | **Sprint 38** | 12 | 12 | 9 | 13 | 46 |
 
 The [sprint query](https://wikicook.atlassian.net/issues/?jql=project%20%3D%20SCRUM%20AND%20sprint%20%3D%2038%20ORDER%20BY%20key) returned 33 tasks and 13 bugs. Counting the five completed [SCRUM-92 subtasks](https://wikicook.atlassian.net/issues/?jql=parent%20%3D%20SCRUM-92%20ORDER%20BY%20key) separately brings the reconciliation total to 51 records, including 18 Done. Codex compared the assignee account ID and status ID for each bug before and after the move. All 13 pairs matched.
+
+### 1.5. Sprint counts on 20 December 2026
+*Performed and edited by Codex at Lê Quốc Hưng’s request. Review by Trần Nguyễn Công Chung is pending.*
+
+All 13 bugs are Done. Of the [46 items in Sprint 38](https://wikicook.atlassian.net/issues/?jql=project%3DSCRUM%20AND%20sprint%3D38%20ORDER%20BY%20key), 26 are Done and 20 planned tasks remain open. The original commitment remains 27 tasks.
+
+| Scope | To Do | In Progress | In Review | Done | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Planned tasks (91–117) | 1 | 12 | 7 | 7 | 27 |
+| Retrospective records (118–123) | 0 | 0 | 0 | 6 | 6 |
+| Bugs (129–141) | 0 | 0 | 0 | 13 | 13 |
+| **Sprint 38** | **1** | **12** | **7** | **26** | **46** |
+
+Including the five completed [SCRUM-92 subtasks](https://wikicook.atlassian.net/issues/?jql=parent%3DSCRUM-92) gives 31 Done out of 51 records. The [audit](scrum-115-management-audit.md#bug-closure-on-20-december-2026) distinguishes Jira closure from tests run on the current build.
 
 ## 2. Scrum Meetings
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Đức Duy (§2.3) and Trần Nguyễn Công Chung (§2.4), pending for this revision | Edited by: Lê Quốc Hưng (LqHung06)*
@@ -718,6 +733,28 @@ Chung merged [#184](https://github.com/ThanhDu14/WikiCook/pull/184) at 18:41 ICT
 **Update on 19 December 2026.** [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#197](https://github.com/ThanhDu14/WikiCook/pull/197), [#198](https://github.com/ThanhDu14/WikiCook/pull/198), [#201](https://github.com/ThanhDu14/WikiCook/pull/201), [#202](https://github.com/ThanhDu14/WikiCook/pull/202) and [#203](https://github.com/ThanhDu14/WikiCook/pull/203) are now merged into `main`, and [#193](https://github.com/ThanhDu14/WikiCook/pull/193) has also merged. [#182](https://github.com/ThanhDu14/WikiCook/pull/182) is still waiting for Dự's §5.5. The statuses recorded above on 18 December stay unchanged. RC verification still needs the published tag.
 
 At the later 18 December check, Jira showed 13 Bugs. SCRUM-129 through SCRUM-139 were To Do, including Chung’s SCRUM-138 and SCRUM-139. Hưng’s SCRUM-140 and SCRUM-141 were In Review. Keep the original observations and record retests separately. The [management audit](scrum-115-management-audit.md#management-review-on-18-december-2026) tracks the remaining work for [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115).
+
+### 3.12. Integration and retests on 20 December 2026
+*Performed and edited by Codex at Lê Quốc Hưng’s request. Review by Trần Nguyễn Công Chung is pending.*
+
+Both [backend CI](https://github.com/ThanhDu14/WikiCook/actions/runs/50602687748) and [frontend CI](https://github.com/ThanhDu14/WikiCook/actions/runs/50602687741) passed on [`fce8a54`](https://github.com/ThanhDu14/WikiCook/commit/fce8a54c2bce8a6ab182ed1c46e71324d7a18d1b). The remote still listed only `v0.8.0-beta.1`. The following changes are on main.
+
+| Area | Merged PRs and commits |
+| --- | --- |
+| Registration and demo fixes | [#200](https://github.com/ThanhDu14/WikiCook/pull/200) (`0a5dbd5`), [#196](https://github.com/ThanhDu14/WikiCook/pull/196) (`9e90683`), [#203](https://github.com/ThanhDu14/WikiCook/pull/203) (`eec319f`) |
+| Admin report counts and narrow tables | [#205](https://github.com/ThanhDu14/WikiCook/pull/205) (`fce8a54`) |
+| Editor, planner and Bug Bash evidence | [#197](https://github.com/ThanhDu14/WikiCook/pull/197) (`210e9a3`), [#202](https://github.com/ThanhDu14/WikiCook/pull/202) (`6034796`), [#198](https://github.com/ThanhDu14/WikiCook/pull/198) (`01bd375`) |
+| Management, AI usage and reflection | [#199](https://github.com/ThanhDu14/WikiCook/pull/199) (`a0c6072`), [#193](https://github.com/ThanhDu14/WikiCook/pull/193) (`ae9a856`), [#182](https://github.com/ThanhDu14/WikiCook/pull/182) (`bfda59a`) |
+| PDF export | [#201](https://github.com/ThanhDu14/WikiCook/pull/201) (`765ef50`) |
+
+[#204](https://github.com/ThanhDu14/WikiCook/pull/204) remained open for the search test handoff and AI log. The merged [reflection](../../reflective-report.md) still labels §5.5 as awaiting Dự’s own lesson and confirmation.
+
+Codex ran the following checks with isolated Docker Compose projects, synthetic accounts and mock AI. The 369 Vitest passes comprise 156 Recipe Editor, 88 AI Planner and 125 Meal Planner tests. These counts are separate from manual test IDs and browser runs.
+
+- **[SCRUM-94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10152) · In Review.** Chromium passed 5 workflow and 3 recovery checks on each installation, fresh and upgraded from PA4 V501 to V508. Two further checks used a simulated API. The 360 px viewport was emulated. All 12 [quickstart](../../../../specs/060-recipe-editor/quickstart.md) API steps passed on the fresh stack after correcting missing arrays in the test request and reusing the fixture with the existing source URL. T042 still needs Duy’s RC results and backend coverage.
+- **[SCRUM-103](https://wikicook.atlassian.net/browse/SCRUM-103?focusedCommentId=10153) · In Progress.** UC-031-01 had 12 Pass, 0 Fail and 2 Blocked. Cases 01 and 03–13 passed. Case 04 used a fixed test clock. A test-only mock simulated provider responses. In case 07 Nginx returned HTTP 200 after 60.137 seconds. The fallback remained visible after the late response and the allowance stayed unchanged. Cases 02 and 14 require live provider evidence. No external AI calls were made.
+
+Dự owns the release decision under [SCRUM-101](https://wikicook.atlassian.net/browse/SCRUM-101). Repeat affected checks on the published tag and record them separately in the [RC checklist](../../../test/scrum-94-103-rc-checklist.md).
 
 ## 4. Contract Freeze Record (Gate 1) — `SCRUM-110`
 *Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14), pending | Edited by: Lê Quốc Hưng (LqHung06) owns this report; section added for `SCRUM-110`*
