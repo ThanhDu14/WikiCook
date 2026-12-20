@@ -30,7 +30,7 @@ Bản chạy: `4fc9622` (09/12/2026). Công cụ: script HTTP (API) và Chromium
 | TC-UC-020-01-11 | Công thức 45 (PENDING): `q=xeo` trả 0. Admin `POST /admin/moderation/recipes/45/approve` (`expectedVersion=0`) trả 200 `PUBLISHED`. Sau đó `q=xeo` và `q=BÁNH XÈO` trả id 45, `search_vector` đã có, không cần reindex. | Pass | API `moderate` | — |
 | TC-UC-020-01-12 | Member dị ứng PEANUT (hồ sơ thật, JWT): `q=dau phong` ẩn "Gỏi đậu phộng" (`hiddenCount=1`, `applied=true`). `showHidden=true` trả lại kèm `conflicts=[{ALLERGEN, Đậu phộng}]`. Khách thấy cả hai, `profileAvailable=false`. **Chưa quan sát** thông báo "Đã ẩn N món" trên UI (N4). | Pass (một phần: chỉ API) | API `profile` | — |
 
-Tổng: 11 Pass, 1 Blocked, 0 Fail, 0 "chưa có bằng chứng". Cả 12 ID đều có dòng kết quả. Riêng 05, 06, 08 và 12 chỉ Pass ở phần API, như cột kết quả đã ghi.
+Tổng: 7 Pass đầy đủ (01, 02, 03, 04, 07, 09, 11), 4 Pass một phần (05, 06, 08, 12), 1 Blocked (10), 0 Fail, 0 "chưa có bằng chứng". Cả 12 ID đều có dòng kết quả. Bốn ca Pass một phần chỉ có kết quả ở phần API; phần UI của 05, 06, 12 và thứ tự `TOP_RATED` của 08 chưa được kiểm, nên không tính là Pass đầy đủ.
 
 Các ca phụ, không nằm trong 12 ID: `V1`, `V2`, `V3` (bộ lọc chay) và `A1`–`A4` (trợ năng, offline) đều Pass cùng bản chạy `4fc9622`. `A3` chỉ kiểm tra DOM và accessibility name, không dùng screen reader. `A4` hiện lỗi sau khoảng 39 giây (N2, chờ Duy quyết định).
 
@@ -41,7 +41,7 @@ Các ca phụ, không nằm trong 12 ID: `V1`, `V2`, `V3` (bộ lọc chay) và 
 
 ### 3.1. Các PR mở lúc soạn lần trước: nay đều đã vào `main`
 
-#196, #197, #198, #199, #201, #202 và #203 đều đã merge ngày 19/12/2026 (kiểm bằng `gh pr list --state merged` và `gh pr view <số> --json files`). Không còn PR nào mở.
+#196, #197, #198, #199, #201, #202 và #203 đều đã merge ngày 19/12/2026 (kiểm bằng `gh pr list --state merged` và `gh pr view <số> --json files`). Không còn PR nào mở, trừ chính PR #204 chứa tài liệu này.
 
 | PR | Có đụng luồng tìm kiếm? | Cơ sở |
 | --- | --- | --- |
@@ -92,6 +92,6 @@ Không ID nào được coi là còn hiệu lực cho RC cho đến khi chạy l
 > **UC-020-01 (SCRUM-105): bằng chứng cũ và phần cần chạy lại**
 > - **Task:** SCRUM-105, UC-020-01 tìm kiếm theo từ khóa (12 ID + V1–V3 + A1–A4).
 > - **PR/SHA:** PR #161 (merge `abe0da8`); bằng chứng chạy trên `main @ 4fc9622` ngày 09/12/2026. `origin/main` hiện tại là `bfda59a` (cách 323 commit). #196, #197, #198, #199, #201, #202, #203 đã merge ngày 19/12.
-> - **Kết quả:** 11 Pass, 1 Blocked (`-10`, lúc đó chưa có trang chi tiết), 0 Fail, không Bug. Các ca 05, 06, 08, 12 chỉ Pass phần API. Trong các PR ngày 19/12 chỉ #196 đụng luồng tìm kiếm (`DietRuleSql`, `V507`): cần chạy lại V1, V2 và nên chạy 12. Các PR còn lại không đụng. Ngoài ra `main` đã thay đổi lớn từ 16/12 (UI tìm kiếm làm lại, 21 mục/trang, bộ lọc calo, trang chi tiết), nên cần chạy lại 08, 09, 10, 11, A1–A4 và phần UI của 05–07, 12. Chưa ca nào được chạy lại, nên chưa ID nào được tính là còn hiệu lực cho RC.
+> - **Kết quả:** 7 Pass đầy đủ, 4 Pass một phần (05, 06, 08, 12: chỉ có phần API), 1 Blocked (`-10`, lúc đó chưa có trang chi tiết), 0 Fail, không Bug. Trong các PR ngày 19/12 chỉ #196 đụng luồng tìm kiếm (`DietRuleSql`, `V507`): cần chạy lại V1, V2 và nên chạy 12. Các PR còn lại không đụng. Ngoài ra `main` đã thay đổi lớn từ 16/12 (UI tìm kiếm làm lại, 21 mục/trang, bộ lọc calo, trang chi tiết), nên cần chạy lại 08, 09, 10, 11, A1–A4 và phần UI của 05–07, 12. Chưa ca nào được chạy lại, nên chưa ID nào được tính là còn hiệu lực cho RC.
 > - **Bằng chứng:** [docs/test/scrum-105-execution.md](scrum-105-execution.md) §5.1 và [docs/test/uc-020-handoff.md](uc-020-handoff.md). Chưa có file bằng chứng trong repo: script không được commit, ảnh chụp giữ cục bộ trên máy Hiển.
-> - **Còn chờ ai:** Dự công bố tag/SHA RC; Duy review UC-020 (chưa review) và quyết định N2 (lỗi hiện sau khoảng 39 giây); người chạy lại các ID trên SHA RC, kèm bằng chứng commit vào `docs/test/evidence/`.
+> - **Còn chờ ai:** Dự công bố tag/SHA RC; Duy review UC-020 (chưa review) và quyết định N2 (lỗi hiện sau khoảng 39 giây); Hiển (MaiHien3507) chạy lại các ID trên SHA RC sau khi Dự công bố tag/SHA, kèm bằng chứng commit vào `docs/test/evidence/`, rồi báo kết quả cho Chung.
