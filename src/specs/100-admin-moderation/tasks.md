@@ -235,6 +235,11 @@
 - [x] T083 Validate end-to-end workflows and manual scenarios (`TC-MAN-100-01`..`03` and 0% PII in `audit_logs.details`) against `specs/100-admin-moderation/quickstart.md`
 - [x] T084 Synchronize `specs/100-admin-moderation/` to `src/specs/100-admin-moderation/` and assert zero differences (`git diff --no-index specs/100-admin-moderation src/specs/100-admin-moderation`)
 
+### Post-Merge QA Follow-up Fixes (`SCRUM-138`, `SCRUM-139`)
+
+- [x] T085 (`SCRUM-138`) Scope `GET /api/v1/admin/dashboard` `openReports` to the caller's viewable report queue via `AdminReportQueryRepository.countOpenReportQueue(null, null, callerRole == Role.ADMINISTRATOR)` in `AdminDashboardService.getMetrics(Role)` and `AdminDashboardController` (removing the unscoped `open_reports` subquery from `AdminDashboardRepository.ScalarKpiSnapshot`, keeping `DashboardMetricsDto` contract unchanged); verified with `AdminDashboardServiceTest` (4/4) and `ReportModerationServiceTest` (10/10) plus `AdminDashboardAndAuditIT` integration test coverage.
+- [x] T086 (`SCRUM-139`) Wrap `AdminAuditLogsPage.tsx` and `AdminUsersPage.tsx` tables in `.admin-table-scroll` (`overflowX: 'auto'`, `min-width` on `.sx-table`, `white-space: nowrap` on `th`, `overflow-wrap: normal` on `td`) and switch `AdminUsersPage.tsx` to `.admin-users-grid` (stacking below `900px`) in `src/frontend/src/styles/wikicook-web.css` so narrow viewports (`360px`–`1024px`) scroll horizontally instead of breaking headers/cells into single characters; verified with `npm run lint` (0 errors), `npx vitest run src/features/admin` (16/16), and `npm run build`.
+
 ---
 
 ## Dependencies & Execution Order

@@ -30,6 +30,7 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 24 | 2026-12-16 | Sửa lỗi kiểm tra độ dài chuỗi đệm khoảng trắng `G-070-01-01` / `TC-UC-070-01-05` (`SCRUM-135`) theo 3 commit TDD: trim `comment` và `substitutionTip` trước Bean Validation và khi lưu DB, thống nhất JSON với multipart, xác nhận xanh `29/29` unit test và đồng bộ mirror `tasks.md` | `com.wikicook.review.{dto,controller}`, `specs/070-review-cooksnap/tasks.md`, `src/specs/070-review-cooksnap/tasks.md`, `docs/ai_log/ai_log_chung.md` |
 | 25 | 2026-12-16 | Sửa lỗi giả mạo `X-Forwarded-For` vượt rate limit `G-070-01-03` / `TC-UC-070-01-15` (`SCRUM-136`) theo 3 commit TDD: khóa `RateLimitingService` theo `userId`, bỏ tự cắt `X-Forwarded-For` trong `ReviewController.resolveClientIp`, xác nhận xanh `17/17` unit test và đồng bộ mirror `tasks.md` | `com.wikicook.review.{service,controller}`, `specs/070-review-cooksnap/tasks.md`, `src/specs/070-review-cooksnap/tasks.md`, `docs/ai_log/ai_log_chung.md` |
 | 26 | 2026-12-16 | Sửa hợp đồng lỗi `400 BadRequest` (`G-070-01-04` / `TC-UC-070-01-19`, `SCRUM-137`) theo 3 commit TDD: khóa scope `ReviewExceptionHandler` theo `ReviewController`, trả RFC 7807 `validation-error` + `invalidParams` cho cả JSON & multipart (giữ `cooksnap-processing-error` cho lỗi ảnh), xác nhận `44/44` PASS (0 regression `auth`/`admin`) và đồng bộ mirror `tasks.md` | `com.wikicook.review.{controller,exception}`, `specs/070-review-cooksnap/tasks.md`, `src/specs/070-review-cooksnap/tasks.md`, `docs/ai_log/ai_log_chung.md` |
+| 27 | 2026-12-19 – 2026-12-20 | Sửa lỗi badge `openReports` lệch hàng đợi theo quyền (`SCRUM-138`) và bảng quản trị vỡ chữ trên màn hình hẹp (`SCRUM-139`) theo quy trình TDD (`a251c3a5` → `aadab296` → `6df2969`), xác nhận `AdminDashboardServiceTest` (4/4), `ReportModerationServiceTest` (10/10), ESLint (0 errors), Vitest `admin` (16/16), Vite build, và đồng bộ mirror Spec Kit `100` 0-diff | `com.wikicook.admin`, `src/frontend/src/features/admin/`, `src/frontend/src/styles/wikicook-web.css`, `specs/100-admin-moderation/tasks.md`, `src/specs/100-admin-moderation/tasks.md`, `docs/ai_log/ai_log_chung.md` |
 
 ---
 
@@ -1541,3 +1542,64 @@ Prompt 2 (2026-12-16 — Chốt phạm vi cả 2 vế JSON + Multipart & triển
 - **Production code (`6` file):** `CreateReviewRequest.java`, `UpdateReviewRequest.java`, `RateLimitingService.java`, `ReviewValidationException.java`, `ReviewExceptionHandler.java`, `ReviewController.java`.
 - **Unit & Integration tests:** `ReviewControllerTest` (`19/19`), `ReviewServiceTest` (`16/16`), `RateLimitingServiceTest` (`3/3`), `AuthExceptionHandlerTest` (`13/13`), `AdminExceptionHandlerTest` (`12/12`) — 100% PASS, 0 cross-module regression; kèm `ReviewControllerIT` coverage cho `SCRUM-136`.
 - **Tài liệu & Mirror (`3` file):** `specs/070-review-cooksnap/tasks.md` ↔ `src/specs/070-review-cooksnap/tasks.md` (`0` khác biệt) và `docs/ai_log/ai_log_chung.md` (Mục lục & `Mục 24`, `Mục 25`, `Mục 26`).
+
+---
+
+## Mục 27: Sửa lỗi badge `openReports` theo quyền (`SCRUM-138`) và bảng quản trị responsive trên màn hình hẹp (`SCRUM-139`)
+
+### 27.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 27** \| **Ngày thực hiện:** 2026-12-19 – 2026-12-20 (19/12 21:55–22:06 & 20/12 15:11–15:22 ICT) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | [SCRUM-138](https://wikicook.atlassian.net/browse/SCRUM-138) (Medium — `GET /api/v1/admin/dashboard` trả `openReports` toàn hệ thống thay vì theo quyền hàng đợi của Moderator/Administrator trong `AdminReportQueryRepository.countOpenReportQueue`) và [SCRUM-139](https://wikicook.atlassian.net/browse/SCRUM-139) (Low, xử lý luôn trong phạm vi Spec 100 `NFR-005` ≥ 768 px — bảng `AdminAuditLogsPage` và `AdminUsersPage` ngắt chữ từng ký tự ở 360 px và 1024 px) |
+| **Tài liệu & Mã nguồn liên quan** | `specs/100-admin-moderation/tasks.md`, `src/specs/100-admin-moderation/tasks.md`, `src/backend/wikicook-app/src/main/java/com/wikicook/admin/{controller/AdminDashboardController.java,service/AdminDashboardService.java,repository/AdminDashboardRepository.java}`, `src/backend/wikicook-app/src/test/java/com/wikicook/admin/{service/AdminDashboardServiceTest.java,controller/AdminDashboardAndAuditIT.java}`, `src/frontend/src/styles/wikicook-web.css`, `src/frontend/src/features/admin/pages/{AdminAuditLogsPage.tsx,AdminUsersPage.tsx}`, `src/frontend/src/features/admin/__tests__/{AdminDashboardAndAudit.test.tsx,AdminUsersPage.test.tsx}` |
+| **Công cụ AI & Model** | Google Antigravity (Gemini), IntelliJ IDEA, Vite / Vitest / ESLint, Git CLI |
+| **Mục đích làm việc** | Khắc phục 2 bug phát hiện trong PR `#198` (`docs/test/evidence/scrum-108-2026-12-16/`) trước khi cắt tag RC (`SCRUM-101`): đồng bộ số `openReports` trên sidebar với hàng đợi báo cáo theo vai trò người gọi mà không thay đổi contract `DashboardMetricsDto`, đồng thời bọc cuộn ngang + đặt `min-width` và responsive grid cho bảng Audit Logs / Users, theo đúng 4 commit (`C15` → `C18`). |
+| **Nhánh Git** | `fix/SCRUM-138-139-admin-badge-table` (tạo từ `main @ 01bd375`) |
+| **Minh chứng (Evidence)** | Commit C15 (`a251c3a5`): sinh viên tự chạy build trên IntelliJ xác nhận RED (8 lỗi biên dịch tại `AdminDashboardServiceTest.java` khớp thiết kế); Commit C16 (`aadab296`): sinh viên tự chạy test trên IntelliJ xác nhận GREEN `14/14` (`AdminDashboardServiceTest` 4/4, `ReportModerationServiceTest` 10/10); Commit C17 (`6df2969`): sinh viên tự chạy trong `src/frontend` xác nhận `npm run lint` (`0` errors, `4` pre-existing warnings ngoài `admin`), `npx vitest run src/features/admin` (`6/6` files, `16/16` tests PASS), và `npm run build` (`tsc -b && vite build` thành công trong `3.60s`); Commit C18: `git diff --no-index specs/100-admin-moderation src/specs/100-admin-moderation` exit `0`. Ghi chú: các test integration `AdminDashboardAndAuditIT` và retest thực tế trên Docker Compose sẽ chạy lại trên tag RC ở Giai đoạn C. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini)**, truy cập ngày 19/12/2026 (21:55–22:06 ICT) & 20/12/2026 (15:11–15:22 ICT); prompt: Giai đoạn B1 — đọc `.local/m.md`, kiểm tra 2 file test C15 đã viết sẵn (`AdminDashboardServiceTest`, `AdminDashboardAndAuditIT`) trước khi commit RED `a251c3a5`, triển khai sửa `AdminDashboardRepository`/`AdminDashboardService`/`AdminDashboardController` theo thiết kế chốt cho `SCRUM-138` (C16 `aadab296`), áp dụng `.admin-table-scroll` và `.admin-users-grid` cho `AdminAuditLogsPage` & `AdminUsersPage` kèm Vitest DOM checks cho `SCRUM-139` (C17 `6df2969`), và ghi nhận `tasks.md` + đồng bộ mirror 0-diff + `Mục 27` (C18); AI hỗ trợ đối chiếu `AdminReportQueryRepository.countOpenReportQueue`, sửa 3 file backend, 3 file frontend/CSS + 2 file Vitest, và cập nhật tài liệu; sinh viên trực tiếp kiểm tra build RED trên IntelliJ, tự chạy `AdminDashboardServiceTest` (4/4) & `ReportModerationServiceTest` (10/10), tự chạy `npm run lint` (0 errors), `npx vitest run src/features/admin` (16/16), `npm run build`, kiểm mirror 0-diff và trực tiếp commit/push mở PR cho `@ThanhDu14`.
+
+---
+
+### 27.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2026-12-19 21:57 ICT — Khởi động Giai đoạn B1 & kiểm tra C15):
+"[GIAI ĐOẠN B1 — Jira SCRUM-138 (Medium) + SCRUM-139 (Low, quyết định sửa luôn)]
+Kết quả chạy `git status -s` trước khi làm: M AdminDashboardAndAuditIT.java, M AdminDashboardServiceTest.java.
+Thiết kế đã chốt cho SCRUM-138: AdminDashboardService nhận thêm AdminReportQueryRepository; getMetrics(Role callerRole) lấy openReports = reportQueryRepository.countOpenReportQueue(null, null, callerRole == Role.ADMINISTRATOR); bỏ subquery open_reports khỏi ScalarKpiSnapshot (10 trường); AdminDashboardController inject CurrentAccount; không đổi DashboardMetricsDto / openapi.yaml.
+Dừng sau mỗi commit để tôi chạy test và commit: C15 (đã viết, kiểm tra khớp thiết kế) → C16 fix(admin) → C17 fix(admin-ui) → C18 docs(100) + Mục 27 + soạn PR."
+
+Prompt 2 (2026-12-19 22:06 → 2026-12-20 15:20 ICT — Chuỗi phản hồi kết quả chạy & chuyển commit):
+"[Gửi kết quả build failed trên IntelliJ với 8 lỗi biên dịch tại AdminDashboardServiceTest.java] → commit a251c3a5"
+"Hãy tiến hành sửa các file Service, Repository, Controller để hoàn thiện C16"
+"[Gửi kết quả chạy IntelliJ PASS: AdminDashboardServiceTest 4/4, ReportModerationServiceTest 10/10] → commit aadab296"
+"tiếp tục với C17"
+"[Gửi kết quả chạy trong src/frontend: npm run build xanh (3.60s), npm run lint 0 errors, npx vitest run src/features/admin 6 files / 16 tests PASS] → commit 6df2969"
+```
+
+---
+
+### 27.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- **Commit C16 (`aadab296`):** Cập nhật `AdminDashboardRepository.java` (bỏ subquery `open_reports` và trường `openReports` khỏi `ScalarKpiSnapshot`), `AdminDashboardService.java` (inject `AdminReportQueryRepository`, đổi `getMetrics(Role callerRole)`), và `AdminDashboardController.java` (inject `CurrentAccount`, truyền `currentAccount.role()`).
+- **Commit C17 (`6df2969`):** Cập nhật `wikicook-web.css` (thêm `.admin-table-scroll` và `.admin-users-grid` với `@media (max-width:900px)`), `AdminAuditLogsPage.tsx` (bọc `.admin-table-scroll`, `minWidth: 760`), `AdminUsersPage.tsx` (dùng `.admin-users-grid`, bọc `.admin-table-scroll`, `minWidth: 680`), và bổ sung assertion DOM trong `AdminDashboardAndAudit.test.tsx`, `AdminUsersPage.test.tsx`.
+- **Commit C18:** Bổ sung `T085`–`T086` trong `specs/100-admin-moderation/tasks.md`, đồng bộ sang `src/specs/100-admin-moderation/tasks.md`, cập nhật Mục lục và `Mục 27` trong `docs/ai_log/ai_log_chung.md`, và soạn tiêu đề/mô tả PR.
+
+---
+
+### 27.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+
+| Hạng mục kiểm soát | Quyết định của sinh viên | Phân tích lý do kỹ thuật & Xác minh thực tế |
+|---|---|---|
+| **Tách bạch commit RED (`a251c3a5`) trước khi sửa code (`aadab296`)** | **Bắt buộc** chạy build RED trên IntelliJ và commit riêng C15 trước khi cho phép sửa C16 | Đảm bảo bằng chứng TDD trung thực; kiểm tra `git grep` xác nhận không còn lời gọi `getMetrics()` không tham số hay `ScalarKpiSnapshot` 11 trường; giữ nguyên `DashboardMetricsDto` để không phá vỡ contract Frontend. |
+| **Xử lý căn nguyên ngắt chữ ở `AdminAuditLogsPage` & `AdminUsersPage`** | **Duyệt** chuẩn hóa `.admin-table-scroll` + `.admin-users-grid` theo pattern `.admin-taxonomy-table-scroll` | Phát hiện `.admin-layout .sx-main` đặt `overflow-wrap: anywhere` khiến mọi `.sx-table` không có `min-width` và `overflow-wrap: normal` bị bẻ từng ký tự trên màn hình hẹp (`360px` và `1024px` khi `1.5fr 1fr` chia đôi vùng bảng); giải pháp dùng chung CSS class giữ nguyên bố cục desktop. |
+| **Kiểm chứng thực tế đầy đủ từng cổng (Backend & Frontend)** | **Tự chạy** IntelliJ Unit Tests (`14/14`), ESLint (`0` errors), Vitest (`16/16`), Vite build (`3.60s`), và kiểm mirror `0`-diff | Không suy diễn kết quả pass từ compile hay từ chạy một phần; các test integration Testcontainers và kiểm thử giao diện thực tế trên trình duyệt (`360/768/1024 px`) sẽ được retest và chụp bằng chứng trên tag RC ở Giai đoạn C. |
+
+#### Kết quả nghiệm thu cuối nhánh `fix/SCRUM-138-139-admin-badge-table` (Giai đoạn B1: `SCRUM-138` + `SCRUM-139`)
+- **Production code:** `AdminDashboardRepository.java`, `AdminDashboardService.java`, `AdminDashboardController.java` (BE); `wikicook-web.css`, `AdminAuditLogsPage.tsx`, `AdminUsersPage.tsx` (FE).
+- **Tests:** `AdminDashboardServiceTest` (`4/4` PASS), `ReportModerationServiceTest` (`10/10` PASS), `AdminDashboardAndAuditIT` (bổ sung `openReportsBadgeMatchesRoleScopedReportQueue`), Vitest `src/features/admin` (`6/6` files, `16/16` tests PASS), `npm run lint` (`0` errors), `npm run build` (`tsc -b && vite build` PASS).
+- **Tài liệu & Mirror:** `specs/100-admin-moderation/tasks.md` ↔ `src/specs/100-admin-moderation/tasks.md` (`0` khác biệt) và `docs/ai_log/ai_log_chung.md` (Mục lục dòng `27` + `Mục 27`).
