@@ -1,0 +1,74 @@
+{
+  "tag": null,
+  "sha": "a94c8c16b855bbebb2e6136984a4e8bf6dbb9404",
+  "ai": "mock",
+  "live02": "Blocked",
+  "live14": "Blocked",
+  "fresh": {
+    "status": "Pass",
+    "project": "wcqa66673b42d3e4fb97",
+    "after": "508",
+    "mock": {
+      "rehearsal02": "AUTO only",
+      "constraints14": "no synthetic name/email or listed identity fields",
+      "daily": "AI_DAILY_CAP",
+      "hourly": [
+        5,
+        0,
+        5
+      ],
+      "SCRUM140": "422 then two eligible recipes",
+      "SCRUM141": [
+        {
+          "servings": 4.5,
+          "quantity": 225,
+          "planned": 3
+        },
+        {
+          "servings": 6,
+          "quantity": 300,
+          "planned": 3
+        }
+      ]
+    },
+    "editor": 4
+  },
+  "upgrade": {
+    "status": "Pass",
+    "project": "wcqa98a03977bf75bf1c",
+    "before": "501",
+    "after": "508",
+    "mock": {
+      "rehearsal02": "AUTO only",
+      "constraints14": "no synthetic name/email or listed identity fields",
+      "daily": "AI_DAILY_CAP",
+      "hourly": [
+        5,
+        0,
+        5
+      ],
+      "SCRUM140": "422 then two eligible recipes",
+      "SCRUM141": [
+        {
+          "servings": 4.5,
+          "quantity": 225,
+          "planned": 3
+        },
+        {
+          "servings": 6,
+          "quantity": 300,
+          "planned": 3
+        }
+      ]
+    },
+    "preserved": true
+  },
+  "source": "Rehearsal only",
+  "harness": "a94c8c16b855bbebb2e6136984a4e8bf6dbb9404",
+  "localChanges": false,
+  "includes196Head": true,
+  "images": {
+    "app": "sha256:fd3ea1afb8c9d5bcf43818f5185cce76453d2442a52952b92f9c54a56a4ae300",
+    "web": "sha256:b65560a41cb1813affa441d95aafb4520d3c0efd6666429b1e5410bde373edb7"
+  }
+}
