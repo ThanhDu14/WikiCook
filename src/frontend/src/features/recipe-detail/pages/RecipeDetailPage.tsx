@@ -43,8 +43,10 @@ export function RecipeDetailPage() {
   const recipeId = Number(id);
   const location = useLocation();
   const navigate = useNavigate();
-  const [completedId] = useState<string | undefined>(() => location.state?.cookedRecipeId);
+  const [completedId, setCompletedId] = useState<string | undefined>(() => location.state?.cookedRecipeId);
   const justCooked = completedId !== undefined && completedId === id;
+  // The page stays mounted across recipes: once another recipe is shown, coming back must not invite again.
+  if (completedId !== undefined && completedId !== id) setCompletedId(undefined);
 
   useEffect(() => {
     // Consume the handoff so reload and Back cannot repeat the invitation.
