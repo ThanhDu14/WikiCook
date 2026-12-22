@@ -63,6 +63,11 @@ export class SpeechAdapter {
     return !!getRecognitionConstructor();
   }
 
+  public get micBlockReason(): string | null {
+    if (!this.isSupported()) return COOKING_VI.micUnsupported;
+    return this.permissionDenied ? COOKING_VI.micPermissionDenied : null;
+  }
+
   public isListening(): boolean {
     return this.listening;
   }
@@ -131,7 +136,10 @@ export class SpeechAdapter {
     }
 
     const Constructor = getRecognitionConstructor();
-    if (!Constructor || this.permissionDenied) return false;
+    if (!Constructor || this.permissionDenied) {
+      this.callbacks.onError?.(this.permissionDenied ? COOKING_VI.micPermissionDenied : COOKING_VI.micUnsupported);
+      return false;
+    }
     if (this.listening) return true;
 
     try {
@@ -158,7 +166,7 @@ export class SpeechAdapter {
         }
         this.stopListening();
         if (error === 'network') this.callbacks.onOffline?.(COOKING_VI.voiceOfflineNotice);
-        else this.callbacks.onError?.(error);
+        else this.callbacks.onError?.(this.micBlockReason ?? error);
       };
       recognition.onend = () => {
         if (this.recognition === recognition) this.stopListening();
@@ -173,7 +181,7 @@ export class SpeechAdapter {
         this.permissionDenied = true;
       }
       this.stopListening();
-      this.callbacks.onError?.(error instanceof Error ? error.message : String(error));
+      this.callbacks.onError?.(this.micBlockReason ?? (error instanceof Error ? error.message : String(error)));
       return false;
     }
   }
@@ -265,6 +273,7 @@ export class SpeechAdapter {
   }
 
   public cleanup(): void {
+    this.permissionDenied = false;
     this.stopListening();
     this.clearPendingSpeech?.();
     this.activeSynth?.cancel();

@@ -8,7 +8,7 @@ const router = createBrowserRouter(routes, { future: routerFuture });
 export function App() {
   return (
     <AuthProvider>
-      <CookingRuntimeProvider>
+      <CookingRuntimeProvider navigateToCooking={(url) => void router.navigate(url)}>
         <RouterProvider router={router} future={{ v7_startTransition: true }} />
       </CookingRuntimeProvider>
     </AuthProvider>

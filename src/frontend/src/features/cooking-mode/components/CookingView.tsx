@@ -46,6 +46,18 @@ export function CookingView({
   const [voiceTimer, setVoiceTimer] = useState<{ durationSeconds: number; label: string } | null>(null);
   const [voiceTimerNotice, setVoiceTimerNotice] = useState<string | null>(null);
   const [showCompletionBanner, setShowCompletionBanner] = useState<boolean>(false);
+  const [micBlock, setMicBlock] = useState(() => sharedSpeechAdapter.micBlockReason);
+  const [offline, setOffline] = useState(() => !navigator.onLine);
+  useEffect(() => {
+    const update = () => setOffline(!navigator.onLine);
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return () => {
+      window.removeEventListener('online', update);
+      window.removeEventListener('offline', update);
+    };
+  }, []);
+  const micNotice = micBlock ?? (offline ? COOKING_VI.voiceOfflineNotice : null);
   const [isListening, setIsListening] = useState<boolean>(false);
   const [voiceNotice, setVoiceNotice] = useState<string | null>(null);
   const [resumableEnvelope, setResumableEnvelope] = useState<StorageEnvelopeV1 | null>(null);
@@ -163,7 +175,11 @@ export function CookingView({
         },
         onIdleTimeout: () => setIsListening(false),
         onStopped: () => setIsListening(false),
-        onError: (message) => { setVoiceNotice(message); setIsListening(false); },
+        onError: (message) => {
+          setMicBlock(sharedSpeechAdapter.micBlockReason);
+          setVoiceNotice(sharedSpeechAdapter.micBlockReason ? null : message);
+          setIsListening(false);
+        },
         onUnsupportedTts: (msg) => {
           setVoiceNotice(msg);
           setTimeout(() => setVoiceNotice(null), 4000);
@@ -385,7 +401,9 @@ export function CookingView({
           <button
             type="button"
             aria-label={isListening ? COOKING_VI.listeningActive : COOKING_VI.tapToSpeak}
-            title={isListening ? COOKING_VI.listeningActive : COOKING_VI.tapToSpeak}
+            disabled={!!micNotice}
+            title={micNotice ?? (isListening ? COOKING_VI.listeningActive : COOKING_VI.tapToSpeak)}
+            aria-describedby={micNotice ? 'cooking-mic-notice' : undefined}
             onClick={toggleVoiceListening}
             className={`flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium transition active:scale-95 ${
               isListening
@@ -474,7 +492,12 @@ export function CookingView({
       )}
 
       {/* Voice Recognition Notification Banner */}
-      {voiceNotice && (
+      {micNotice && (
+        <p id="cooking-mic-notice" role="status" className="bg-amber-50 px-4 py-2 text-center text-sm text-amber-900">
+          {micNotice}
+        </p>
+      )}
+      {voiceNotice && voiceNotice !== micNotice && (
         <div className="bg-purple-100 px-4 py-2.5 text-center text-xs sm:text-sm font-semibold text-purple-900 [.theme-high-contrast-dark_&]:bg-purple-950 [.theme-high-contrast-dark_&]:text-purple-200">
           <span>🎙️</span> <span>{voiceNotice}</span>
         </div>

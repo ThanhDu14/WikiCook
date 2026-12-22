@@ -96,7 +96,7 @@ export function TimerDrawer({
 
                     {isUnacknowledgedExpired && (
                       <span className="rounded-md bg-red-100 px-2 py-0.5 text-xs font-bold text-red-700 [.theme-high-contrast-dark_&]:bg-red-900 [.theme-high-contrast-dark_&]:text-red-200">
-                        Quá giờ {formatTimerDisplay(overdueSeconds)}
+                        {COOKING_VI.overdueMinutes(Math.floor(overdueSeconds / 60))} ({formatTimerDisplay(overdueSeconds)})
                       </span>
                     )}
 

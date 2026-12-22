@@ -148,6 +148,10 @@ export class CookingRuntimeManager {
   public selectSession(recipeId: RecipeId): boolean {
     const selected = this.sessions.get(recipeId);
     if (!selected || this.readOnlyRecipes.has(recipeId)) return false;
+    const previous = this.getActiveSession();
+    if (previous && previous.recipeId !== recipeId && previous.phase === 'COOKING') {
+      this.sessions.set(previous.recipeId, sessionReducer(previous, { type: 'SET_PHASE', phase: 'BACKGROUND' }));
+    }
     if (selected.phase === 'BACKGROUND') {
       this.sessions.set(recipeId, sessionReducer(selected, { type: 'SET_PHASE', phase: 'COOKING' }));
     }

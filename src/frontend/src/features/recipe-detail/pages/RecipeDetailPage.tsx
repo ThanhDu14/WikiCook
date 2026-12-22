@@ -1,6 +1,8 @@
 import { detailText } from '../strings.vi';
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { fullscreenAdapter, getAudioSynth } from '@/features/cooking-mode/adapters/browserCapabilities';
+import { COOKING_VI } from '@/features/cooking-mode/i18n/vi';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { NotFoundPage } from '@/app/NotFoundPage';
 import { RecipeSaveControl } from '@/features/collections/components/RecipeSaveControl';
 import { AiDietLabels, AllergenArea, AllergenCheck, NutritionBlock } from '@/features/nutrition';
@@ -39,6 +41,19 @@ function Cover({ recipe, title }: { recipe: RecipeDetail; title: string }) {
 export function RecipeDetailPage() {
   const { id } = useParams();
   const recipeId = Number(id);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [completedId, setCompletedId] = useState<string | undefined>(() => location.state?.cookedRecipeId);
+  const justCooked = completedId !== undefined && completedId === id;
+  // The page stays mounted across recipes: once another recipe is shown, coming back must not invite again.
+  if (completedId !== undefined && completedId !== id) setCompletedId(undefined);
+
+  useEffect(() => {
+    // Consume the handoff so reload and Back cannot repeat the invitation.
+    if (location.state?.cookedRecipeId === id && id) {
+      void navigate(location.pathname, { replace: true, state: null });
+    }
+  }, [id, location, navigate]);
   const valid = Number.isInteger(recipeId) && recipeId > 0;
   // The state remembers which recipe it belongs to: right after the route changes, the old recipe is not shown.
   const [loaded, setLoaded] = useState<{ recipeId: number; state: State } | null>(null);
@@ -149,6 +164,7 @@ export function RecipeDetailPage() {
   return (
     // keyed by recipe: moving to another recipe starts its blocks (servings, reviews) afresh
     <div key={recipe.id} className="sx-stack wx-detail" style={{ gap: 32 }}>
+      {justCooked && <p role="status" className="wk-banner wk-banner--success">{COOKING_VI.completionBanner}</p>}
       <nav className="wx-crumbs" aria-label={detailText.breadcrumb}>
         <Link to="/">{detailText.explore}</Link>
         {recipe.category && <Link to={`/search?category=${recipe.category.slug}`}>{recipe.category.name}</Link>}
@@ -187,7 +203,16 @@ export function RecipeDetailPage() {
           <div className="sx-row wx-detail__actions">
             {/* 050 cooking mode: it opens only published recipes, so a draft gets no dead link */}
             {recipe.status === 'PUBLISHED' && (
-              <Link className="wk-btn wk-btn--primary" to={`/cooking/${recipe.id}`}>
+              <Link
+                className="wk-btn wk-btn--primary"
+                to={`/cooking/${recipe.id}`}
+                onClick={(event) => {
+                  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  // Both requests need the original user gesture, before route loading.
+                  void getAudioSynth().unlock();
+                  if (!fullscreenAdapter.isFullscreen()) void fullscreenAdapter.request();
+                }}
+              >
                 {detailText.startCooking}
               </Link>
             )}
@@ -292,7 +317,7 @@ export function RecipeDetailPage() {
           <h2 id="reviews-heading" className="wk-h2">
             {detailText.reviews}
           </h2>
-          <ReviewSection recipeId={recipe.id} recipeTitle={title} isRecipeAuthor={recipe.isOwner} />
+          <ReviewSection justCooked={justCooked} recipeId={recipe.id} recipeTitle={title} isRecipeAuthor={recipe.isOwner} />
         </section>
       </BlockSlot>
     </div>

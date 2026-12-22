@@ -79,6 +79,7 @@ describe('cookingRuntime (T017)', () => {
     runtime.startSession({ ...mockPhoBoSnapshot, recipeId: 'second' }, BASE_NOW);
     expect(runtime.selectSession(first.recipeId)).toBe(true);
     expect(runtime.getActiveSession()?.recipeId).toBe(first.recipeId);
+    expect(runtime.getSessions().find(s => s.recipeId === 'second')?.phase).toBe('BACKGROUND');
     expect(runtime.selectSession('missing')).toBe(false);
     runtime.deactivateSession();
     expect(runtime.getActiveSession()).toBeNull();

@@ -1,3 +1,4 @@
+import { COOKING_VI } from '../i18n/vi';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SpeechAdapter } from '../adapters/speechAdapter';
 
@@ -82,6 +83,7 @@ describe('browser speech lifecycle', () => {
     const onError = vi.fn();
     adapter.startListening({ onError });
     latest().onerror?.({ error: 'not-allowed' });
+    expect(onError).toHaveBeenCalledWith(COOKING_VI.micPermissionDenied);
     expect(adapter.isListening()).toBe(false);
     expect(onError).toHaveBeenCalledOnce();
     expect(adapter.startListening()).toBe(false);

@@ -140,7 +140,7 @@ describe('TimerControls & TimerDrawer (T030 - US3)', () => {
       />,
     );
 
-    expect(screen.getByText('Quá giờ 02:00')).toBeDefined();
+    expect(screen.getByText('Đã quá hạn 2 phút (02:00)')).toBeDefined();
 
     const ackBtn = screen.getByText(COOKING_VI.timerCompleted);
     fireEvent.click(ackBtn);
