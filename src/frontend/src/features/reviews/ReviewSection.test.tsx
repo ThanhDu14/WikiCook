@@ -304,3 +304,36 @@ describe('ReviewSection (integration point for the 060 recipe page)', () => {
     });
   });
 });
+
+describe('post-cooking invitation', () => {
+  it.each([true, false])('opens the right composer for a returning reviewer (%s)', async (existing) => {
+    server.use(listHandler(existing ? makeList({ items: [makeReview({ isOwner: true })] }) : emptyList()));
+    renderSection({ justCooked: true });
+    await userEvent.click(await screen.findByText(existing ? 'Cập nhật đánh giá' : 'Viết đánh giá & Chụp Cooksnap'));
+    expect(await screen.findByRole('dialog', { name: existing ? 'Chỉnh sửa đánh giá' : 'Viết đánh giá' })).toBeInTheDocument();
+  });
+  it('checks later pages only on acceptance and opens an older review for editing', async () => {
+    const requests: URL[] = [];
+    server.use(listHandler(() => makeList({
+      items: [makeReview({ isOwner: requests.length === 2 })], totalPages: 2, totalElements: 11,
+    }), requests));
+    renderSection({ justCooked: true });
+    const accept = await screen.findByText('Viết đánh giá & Chụp Cooksnap');
+    expect(requests).toHaveLength(1);
+    await userEvent.click(accept);
+    expect(await screen.findByRole('dialog', { name: 'Chỉnh sửa đánh giá' })).toBeInTheDocument();
+    expect(requests[1].searchParams.get('page')).toBe('1');
+  });
+  it('does not invite a recipe author to self-review', async () => {
+    server.use(listHandler(emptyList()));
+    renderSection({ justCooked: true, isRecipeAuthor: true });
+    await screen.findByText(/tác giả công thức/i);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+  it('dismisses without opening a composer', async () => {
+    server.use(listHandler(emptyList()));
+    renderSection({ justCooked: true });
+    await userEvent.click(await screen.findByText('Để sau'));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+});

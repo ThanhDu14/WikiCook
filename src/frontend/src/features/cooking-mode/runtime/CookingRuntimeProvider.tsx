@@ -23,11 +23,14 @@ const CookingRuntimeContext = createContext<CookingRuntimeContextValue | null>(n
 export interface CookingRuntimeProviderProps {
   children: React.ReactNode;
   customRuntime?: CookingRuntimeManager;
+  /** The provider lives above RouterProvider, so the app supplies SPA navigation. */
+  navigateToCooking?: (url: string) => void;
 }
 
 export function CookingRuntimeProvider({
   children,
   customRuntime,
+  navigateToCooking,
 }: CookingRuntimeProviderProps): React.ReactElement {
   const runtime = customRuntime || sharedCookingRuntime;
   const [session, setSession] = useState<CookingSession | null>(runtime.getActiveSession());
@@ -71,8 +74,9 @@ export function CookingRuntimeProvider({
     };
   }, [runtime]);
 
-  const handleReturnFromBackground = (recipeId: string) => {
-    if (typeof window !== 'undefined') window.location.assign(`/cooking/${encodeURIComponent(recipeId)}`);
+  const handleReturnFromBackground = (sessionId: string) => {
+    const target = backgroundSessions.find((item) => item.sessionId === sessionId);
+    if (target) navigateToCooking?.(`/cooking/${encodeURIComponent(target.recipeId)}`);
   };
 
   const backgroundRecipeIds = backgroundSessions.map((item) => item.recipeId).join(',');
@@ -116,7 +120,7 @@ export function CookingRuntimeProvider({
         <BackgroundTimerWidget
           visible={true}
           timers={backgroundSessions.flatMap((item) => item.timers)}
-          onReturnToCooking={() => handleReturnFromBackground(backgroundSessions[0].recipeId)}
+          onReturnToCooking={handleReturnFromBackground}
           onDismiss={handleDismissBackground}
         />
       )}

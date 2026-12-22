@@ -1,5 +1,7 @@
 export const COOKING_VI = {
   // Navigation & View
+  invalidRecipe: 'Dữ liệu công thức không đầy đủ để bắt đầu nấu. Vui lòng thử lại sau.',
+  micUnsupported: 'Trình duyệt không hỗ trợ nhận diện giọng nói. Bạn có thể dùng phím hoặc nút chuyển bước.',
   startCooking: 'Bắt đầu nấu',
   nextStep: 'Bước tiếp theo',
   prevStep: 'Bước trước',

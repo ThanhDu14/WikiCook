@@ -7,7 +7,7 @@ export interface BackgroundTimerWidgetProps {
   visible: boolean;
   timers: KitchenTimer[];
   now?: EpochMs;
-  onReturnToCooking: () => void;
+  onReturnToCooking: (sessionId: string) => void;
   onDismiss: () => void;
 }
 
@@ -88,7 +88,7 @@ export function BackgroundTimerWidget({
 
         <button
           type="button"
-          onClick={onReturnToCooking}
+          onClick={() => onReturnToCooking(primaryTimer.sessionId)}
           className="min-h-[44px] rounded-xl bg-orange-600 px-3.5 py-2 text-xs font-bold text-white shadow hover:bg-orange-700 active:scale-95 transition"
         >
           {COOKING_VI.returnToCooking}

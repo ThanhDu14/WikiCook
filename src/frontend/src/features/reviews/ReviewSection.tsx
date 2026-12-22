@@ -4,6 +4,7 @@ import { AuthContext } from '@/features/auth/authContext';
 import { CooksnapLightbox } from './components/CooksnapLightbox';
 import { DeleteConfirm } from './components/DeleteConfirm';
 import { Icon } from './components/Icon';
+import { CookingReviewPrompt } from './components/CookingReviewPrompt';
 import { RatingBreakdown } from './components/RatingBreakdown';
 import { ReportDialog } from './components/ReportDialog';
 import { ReviewForm } from './components/ReviewForm';
@@ -21,9 +22,11 @@ export interface ReviewSectionProps {
   recipeTitle?: string;
   /** The author may read the reviews of their recipe but not rate it (US1-AS7, FR-003). */
   isRecipeAuthor?: boolean;
+  justCooked?: boolean;
 }
 
 type Dialog =
+  | { kind: 'invite' }
   | { kind: 'write' }
   | { kind: 'edit'; review: Review }
   | { kind: 'delete'; review: Review }
@@ -42,13 +45,15 @@ function useIsGuest(): boolean {
  * aside, the list in the main column, and every dialog (write/edit, delete, report, lightbox, sign-in) opened from
  * here. Guests can read and open photos; writing, voting and reporting ask them to sign in first (FR-017).
  */
-export function ReviewSection({ recipeId, recipeTitle, isRecipeAuthor = false }: ReviewSectionProps) {
+export function ReviewSection({ recipeId, recipeTitle, isRecipeAuthor = false, justCooked = false }: ReviewSectionProps) {
   const reviews = useReviews(recipeId);
   const actions = useReviewActions(recipeId);
   const isGuest = useIsGuest();
   const navigate = useNavigate();
   const location = useLocation();
-  const [dialog, setDialog] = useState<Dialog | null>(null);
+  const [dialog, setDialog] = useState<Dialog | null>(
+    justCooked && !isRecipeAuthor && !isGuest ? { kind: 'invite' } : null,
+  );
   const [notice, setNotice] = useState<string | null>(null);
   const [newReviewId, setNewReviewId] = useState<number | null>(null);
 
@@ -58,6 +63,9 @@ export function ReviewSection({ recipeId, recipeTitle, isRecipeAuthor = false }:
     onUnauthenticated: () => askSignIn(strings.signIn.voteTitle),
   });
 
+  const acceptCookingPrompt = useCallback((review?: Review) => {
+    setDialog(review ? { kind: 'edit', review } : { kind: 'write' });
+  }, []);
   const close = () => setDialog(null);
   const done = (message: string) => {
     setDialog(null);
@@ -196,6 +204,15 @@ export function ReviewSection({ recipeId, recipeTitle, isRecipeAuthor = false }:
         {main}
       </div>
 
+      {dialog?.kind === 'invite' && !isGuest && !isRecipeAuthor && data && !loading && !error && (
+        <CookingReviewPrompt
+          recipeId={recipeId}
+          title={recipeTitle}
+          page={data}
+          onClose={close}
+          onAccept={acceptCookingPrompt}
+        />
+      )}
       {dialog?.kind === 'write' && (
         <ReviewForm
           recipeTitle={recipeTitle}

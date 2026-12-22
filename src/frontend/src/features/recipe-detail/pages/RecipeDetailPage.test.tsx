@@ -1,3 +1,4 @@
+import { fullscreenAdapter, getAudioSynth } from '@/features/cooking-mode/adapters/browserCapabilities';
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
@@ -473,4 +474,31 @@ describe('RecipeDetailPage 090 nutrition and allergens (T088, W-NU02)', () => {
     expect(screen.queryByRole('region', { name: 'Dinh dưỡng' })).not.toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'Chất gây dị ứng' })).not.toBeInTheDocument();
   });
+});
+
+it('requests audio and fullscreen during the launch click and still enters if refused', async () => {
+  server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe())));
+  const audio = vi.spyOn(getAudioSynth(), 'unlock').mockResolvedValue(false);
+  const fullscreen = vi.spyOn(fullscreenAdapter, 'request').mockResolvedValue(false);
+  const router = createMemoryRouter([
+    { path: '/recipes/:id', element: <RecipeDetailPage /> },
+    { path: '/cooking/:id', element: <p>Cooking</p> },
+  ], { initialEntries: ['/recipes/101'] });
+  render(<AuthContext.Provider value={guest}><RouterProvider router={router} /></AuthContext.Provider>);
+  await userEvent.click(await screen.findByRole('link', { name: 'Bắt đầu nấu' }));
+  expect(audio).toHaveBeenCalledOnce();
+  expect(fullscreen).toHaveBeenCalledOnce();
+  expect(router.state.location.pathname).toBe('/cooking/101');
+  vi.restoreAllMocks();
+});
+
+it('consumes completion state once and shows a banner without asking a guest to review', async () => {
+  server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe())));
+  const router = createMemoryRouter([{ path: '/recipes/:id', element: <RecipeDetailPage /> }], {
+    initialEntries: [{ pathname: '/recipes/101', state: { cookedRecipeId: '101' } }],
+  });
+  render(<AuthContext.Provider value={guest}><RouterProvider router={router} /></AuthContext.Provider>);
+  expect(await screen.findByText('Chúc mừng bạn đã hoàn thành món ăn!')).toBeInTheDocument();
+  expect(router.state.location.state?.cookedRecipeId).toBeUndefined();
+  expect(screen.queryByText('Để sau')).not.toBeInTheDocument();
 });
