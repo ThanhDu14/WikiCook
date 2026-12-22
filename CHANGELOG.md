@@ -4,7 +4,7 @@ All notable changes to WikiCook are recorded here, following [Keep a Changelog](
 
 ## [1.0.0-rc.1] — 21/12/2026
 
-**Build:** `Build v1.0 RC`. The tag is created only after the Go/No-Go in [SCRUM-101](https://wikicook.atlassian.net/browse/SCRUM-101). Release record: [SCRUM-101 RC 1](docs/test/scrum-101-rc1-2026-12-21.md).
+**Build:** `Build v1.0 RC`. 21/12/2026 is the rehearsal date. The release is pending PO sign-off and a Go decision in [SCRUM-101](https://wikicook.atlassian.net/browse/SCRUM-101). Release record: [SCRUM-101 RC 1](docs/test/scrum-101-rc1-2026-12-21.md).
 
 - **Rehearsed commit:** [`a94c8c1`](https://github.com/ThanhDu14/WikiCook/commit/a94c8c16b855bbebb2e6136984a4e8bf6dbb9404). Since the pre-RC run on `fce8a54` only `docs/` changed, so its application code is the code tested on 20/12. It does not contain this changelog.
 - **Tagged commit:** the `main` commit chosen after #207 is merged, so its SHA differs from `a94c8c1`. Read it with `git rev-parse "v1.0.0-rc.1^{commit}"`; the changes since `a94c8c1` are checked before tagging (release record §4).
@@ -46,7 +46,7 @@ All notable changes to WikiCook are recorded here, following [Keep a Changelog](
 - RC rehearsal on `a94c8c1` (21/12, `rc-check.py --rehearsal`, mock AI): **fresh install Pass**, **PA4 upgrade Pass**.
 - Pre-RC on `fce8a54` (20/12): Vitest 369 passed (editor 156, AI planner 88, meal planner 125) plus 176 (admin, detail, reviews, nutrition); moderation smoke 42/42 on each stack; UC-031-01 12 Pass / 0 Fail / 2 Blocked.
 - Jira: 13/13 bugs Done (SCRUM-129–141). SCRUM-129, 130 and 135–141 were retested on `fce8a54`; SCRUM-131–134 were not rerun there. No open S1/S2 defect is known.
-- Test summary per use case, with the SHA of each run: Test Owner comment of 22/12 in [SCRUM-101](https://wikicook.atlassian.net/browse/SCRUM-101).
+- Test summary per use case, with the SHA of each run: [Test Owner summary of 22/12 on SCRUM-101](https://wikicook.atlassian.net/browse/SCRUM-101?focusedCommentId=10158).
 
 ### Known issues
 The first four items are open `v1.0 RC` gates in Project Plan §4.4.2.
@@ -57,7 +57,7 @@ The first four items are open `v1.0 RC` gates in Project Plan §4.4.2.
 - **Offline mode only partly verified:** there is evidence for the meal planner (030), the AI planner (031) and nutrition case N16 (090). Case N29 (browser network off) has not been run, and the rehearsal used mock AI, not offline mode.
 - UC-050-01 (F-05): 15/15 cases Not Run.
 - TC-UC-031-01-02 and -14 stay **Blocked** until a live AI run is authorized (S3, test gap, not a defect).
-- The full checklist in [scrum-94-103-rc-checklist.md](docs/test/scrum-94-103-rc-checklist.md) and the two D1–D10 demo dry runs must still be run on this tag.
+- Before tagging, complete two consecutive D1–D10 dry runs on the same candidate SHA and record the results for sign-off. After tagging, run the [RC regression checklist](docs/test/scrum-94-103-rc-checklist.md) on that exact SHA.
 - No physical-device test; the 360 px checks use Chromium emulation.
 
 ### Rollback
