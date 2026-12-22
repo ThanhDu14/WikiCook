@@ -53,6 +53,7 @@ Mỗi thành viên ghi log vào một file riêng; file này là của **Nguyễ
 | 35 | 2026-12-08, 18:20 – 18:30 | Đồng bộ Spec Kit 060 với code trên main (PR #154) và sửa đơn vị nguyên liệu trong Cooking Mode theo review PR #150 | 060 Spec Kit, 050 frontend |
 | 36 | 2026-12-13, 17:09 – 17:30 | Đối soát việc PA5 cuối kỳ: review PR #176 (§2.3) và hậu kiểm PR #179; cập nhật `scrum-111-demo-script.md` theo `main @ d5f3210`; soạn `duy-pa5-contribution.md` (`SCRUM-111`, `SCRUM-112`, `SCRUM-113`, `SCRUM-114`, `SCRUM-126`) | Demo script, Reflection PA5, AI log |
 | 37 | 2026-12-16, 23:10 – 23:50 | Điều phối 7 agent: review #182/#184, xác nhận SCRUM-124, smoke trước RC, đối chiếu API 060/100, PR #192/#193/#194 | Kiểm thử, tài liệu PA5, review |
+| 38 | 2026-12-22, 15:05 – 15:50 | Xác nhận phạm vi PO cho `v1.0.0-rc.1`: đối chiếu F-01–F-10 với D1–D10, kế hoạch hai lượt tổng duyệt, comment PR #207 và Jira `SCRUM-101` | Project Plan §4.4, demo script, release RC |
 
 ---
 
@@ -2196,3 +2197,48 @@ Yêu cầu:
 - Đọc comment SCRUM-124 trên Jira, đối chiếu con số 172/213 và 133/157 với báo cáo của Hưng.
 - Xem `smoke-pre-rc-2026-12-16/results.md` và ảnh bằng chứng của từng ca; kiểm tra ca Fail trùng mô tả của SCRUM-131..134.
 - Đối chiếu bảng phân công module trong `docs/management/w6-w10-weekly-plan.md` trước khi đăng comment PO.
+
+## Mục 38: Xác nhận phạm vi PO cho `v1.0.0-rc.1`: đối chiếu F-01–F-10 với D1–D10 và lập kế hoạch hai lượt tổng duyệt (`SCRUM-101`, PR #207)
+
+| Trường | Nội dung |
+|---|---|
+| Thời gian truy cập | 2026-12-22, 15:05 – 15:50 (giờ Việt Nam, UTC+7) |
+| Người thực hiện | Nguyễn Đức Duy |
+| Tài liệu liên quan | PR #207 (`CHANGELOG.md`, `docs/test/scrum-101-rc1-2026-12-21.md`); Project Plan §4.4.2, §4.4.5, §4.4.7; `docs/management/reports/sprint-05/scrum-111-demo-script.md`; Test Summary của Chung trên Jira `SCRUM-101` (comment 10158) |
+| Công cụ AI, phiên bản, nền tảng | Claude Code 2.1.351 (Claude Opus 5.5) trong Antigravity IDE trên Windows 11 |
+| Mục đích | Làm phần việc PO mà Hưng giao trên PR #207: xác nhận 10 tính năng so với 10 kịch bản demo, lập kế hoạch hai lượt tổng duyệt liên tiếp và ghi lên `SCRUM-101` mục nào đủ bằng chứng, mục nào còn chờ |
+| Nhánh Git | Không sửa code; comment trên PR #207 và Jira `SCRUM-101`; mục log này ở nhánh `docs/ai-log-duy-38` |
+| Lịch sử chat (bằng chứng) | Phiên Claude Code `7612f276-e18c-41d1-a432-93c578053cf1` (cung cấp khi được yêu cầu) |
+
+### Prompt đã dùng
+
+```text
+1. Bối cảnh: mình là Duy (PO, WikiCook). Hưng đã góp ý trên PR #207 (CHANGELOG và biên bản RC v1.0.0-rc.1 của Dự) và chưa chốt Go. Phần của mình: đối chiếu F-01–F-10 với kịch bản D1–D10 trong Project Plan §4.4.5, cập nhật kế hoạch hai lượt tổng duyệt liên tiếp, và ghi lên SCRUM-101 mục nào đã đủ bằng chứng, mục nào còn chờ trước khi PO ký duyệt. Bật luôn chế độ trực PR ("pr tool").
+   Yêu cầu: đọc PR #207, góp ý của Hưng và Chung, Test Summary của Chung trên SCRUM-101, kịch bản demo SCRUM-111 và code trên main; với mỗi tính năng ghi kịch bản demo nào đang phủ, bằng chứng test nào có (kèm SHA), còn thiếu gì.
+   Ràng buộc: không ký duyệt PO khi chưa có hai lượt tổng duyệt; không cộng kết quả của nhiều SHA; kiểm tra trên code xem tính năng có thật không (tìm theo nguyên liệu, khoá tài khoản, giọng nói, nhiều timer) thay vì đoán; soạn bản nháp cho mình xem trước, chưa đăng.
+   Kết quả mong muốn: bảng F/D/bằng chứng/còn thiếu và bảng kế hoạch hai lượt, viết tiếng Việt theo giọng của nhóm.
+
+2. Đồng ý lịch lượt 1 ngày 23/12, lượt 2 sáng 24/12 cùng SHA, Go/No-Go chiều 24/12: đăng bản nháp lên PR #207 và Jira SCRUM-101, rồi ghi AI log cho phiên này và commit, push.
+```
+
+### Nội dung do AI tạo
+
+- Đọc PR #207, hai comment của Hưng và Chung, Test Summary trên `SCRUM-101` và Project Plan §4.4.2–§4.4.7.
+- Kiểm tra code trên `main @ a94c8c1`: API tìm kiếm chỉ có từ khoá và các bộ lọc thời gian, độ khó, kcal (không lọc theo nguyên liệu); có đếm số lần đăng nhập sai và khoá tài khoản; Cooking Mode có giọng nói và nhiều timer; hồ sơ ăn uống không có giới hạn kcal; danh sách đi chợ nhóm theo món.
+- Soạn bảng F-01–F-10 so với D1–D10: F-06, F-08, F-10 đủ bằng chứng (chỉ chạy lại trên tag); F-01–F-05 còn thiếu, gồm kịch bản chưa có đăng ký/`403`/khoá tài khoản (D1), tìm theo nguyên liệu (D2), 7 ngày + đổi món + `offline` (D3), giọng nói và 2 timer (D5), và UC-050-01 15/15 Not Run.
+- Soạn kế hoạch: chuẩn bị 22/12, lượt 1 ngày 23/12, lượt 2 sáng 24/12 cùng SHA trên máy dự phòng có một đoạn `offline`, Go/No-Go chiều 24/12; nếu ra `rc.2` thì chạy lại cả hai lượt.
+- Đăng comment trên PR #207 và comment 10159 trên Jira `SCRUM-101` sau khi Duy đồng ý.
+
+### Phần sinh viên tự quyết định và chỉnh sửa
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Ký duyệt PO | Chưa ký, chỉ xác nhận phạm vi | §4.4.2 yêu cầu D1–D10 đạt trong 2 lượt tổng duyệt liên tiếp, chưa có lượt nào |
+| Lịch tổng duyệt | Đồng ý 23/12 và sáng 24/12, Go/No-Go chiều 24/12 | Lượt 1 ngày 20/12 theo kế hoạch đã trễ; vẫn kịp trước demo 25/12 |
+| Phần kịch bản còn thiếu | Duy tự bổ sung D1, D2, D3, D5 vào kịch bản SCRUM-111 bằng PR riêng | Kịch bản demo do Duy phụ trách |
+
+### Cách sinh viên kiểm chứng
+
+- Đọc lại bảng trên PR #207 và đối chiếu từng con số với comment 10158 của Chung trên `SCRUM-101`.
+- Mở `SearchCriteriaParser.java` và thư mục `cooking-mode` trên main để xác nhận nhận xét về tìm kiếm, giọng nói và timer.
+- Đối chiếu bảng kế hoạch với Project Plan §4.4.7 (ngày, người phụ trách, máy dự phòng, chế độ `offline`).
