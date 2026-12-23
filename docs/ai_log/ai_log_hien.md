@@ -3884,3 +3884,41 @@ có, thay §5.4 bằng đoạn của Chung rồi commit và push
 
 - `git rev-list --count`, `git diff --stat 4fc9622 origin/main`, `git diff 0211428 origin/main`, `gh pr view <số> --json files`.
 - **Chưa kiểm:** không chạy lại ca tìm kiếm nào, không chạy test, không đối chiếu Jira. Chưa kiểm mỗi công thức trong fixture có ít nhất một nguyên liệu.
+
+---
+
+## Mục 70: Chuẩn bị tổng duyệt 23–24/12 – chạy lại UC-020 trên RC, máy dự phòng và phần trình bày kiến trúc
+
+**Task: SCRUM-105, SCRUM-101, SCRUM-111**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-23 (UTC+7) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/test/scrum-105-rc-retest-2026-12-23.md`, `docs/test/standby-machine-guide.md`, `docs/management/reports/sprint-05/scrum-111-architecture-talk.md` |
+| Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Opus 5.6 (`claude-opus-5-6`) |
+| Mục đích | Làm ba việc Hưng giao cho Hiển trước tổng duyệt: kiểm tra lại tìm kiếm, hỗ trợ máy dự phòng, chuẩn bị phần kiến trúc |
+
+### Prompt đã dùng
+
+1. Ảnh chụp tin nhắn phân công của nhóm, kèm "tôi là Hiển, hãy làm việc trên cho tôi".
+
+### Tóm tắt phản hồi của AI
+
+- Dựng RC `84f1c173` trong worktree và Compose project riêng, chạy lại 12 ID và 7 ca phụ của UC-020: 16 Pass, 3 Fail (`06`, `12`, `A4`), 0 Blocked.
+- Tìm thấy 4 lỗi B1–B4. Nặng nhất là B1: tải lại trang tìm kiếm làm mất bộ lọc dị ứng. Không sửa mã, vì hai lượt tổng duyệt phải dùng cùng SHA.
+- Dựng thử máy dự phòng với kho công thức thật. Phát hiện `import.sh` không dựng `search_vector`, `import-embeddings.sh` lỗi trên Git Bash và kho không có liên kết dị ứng; ghi cách xử lý vào hướng dẫn.
+- Soạn lời nói 2:30 và sơ đồ cho phần kiến trúc, liệt kê các điểm `architecture.md` đang lệch với RC.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Ba tài liệu, script và bằng chứng | **Hiển cần đọc lại** trước khi mở PR | Chưa ai review |
+| Kết quả lượt chạy đầu | Bỏ, chạy lại trên database mới | Script đọc sai tên trường ở ca `10` và chỉ thử ca `12` bằng cách mở URL |
+
+### Cách kiểm chứng
+
+- `docs/test/evidence/scrum-105-rc-2026-12-23/` (`results.json`, script, ảnh); `npx vitest run src/features/search`: 87/87.
+- Các lệnh dựng chỉ mục, gắn dị ứng, lưu và khôi phục trong hướng dẫn đã chạy thật trên stack dự phòng.
+- **Chưa kiểm:** chưa bấm giờ lời nói, chưa chạy trọn D1–D10 trên máy dự phòng, không chạy lại `mvn verify`, chưa đối chiếu Jira.
