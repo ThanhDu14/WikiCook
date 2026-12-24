@@ -155,6 +155,7 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-136](#ai-136) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 20/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-136, không kèm lịch sử chat | Hưng cho phép review và merge khi đủ điều kiện. Chưa ghi nhận Hưng tự kiểm tra hoặc Duy nghiệm thu các ca trên RC. | Bổ sung 20/12/2026, chưa xác nhận riêng. |
 | [AI-137](#ai-137) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 20/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-137, không kèm lịch sử chat | Hưng yêu cầu cập nhật và push. Chưa ghi nhận Hưng tự xác minh bản thảo hoặc Chung duyệt bản cập nhật. | Bổ sung 20/12/2026, chưa xác nhận riêng. |
 | [AI-138](#ai-138) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 22/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-138, không kèm lịch sử chat | Hưng cung cấp kết quả rà soát của Chung, chọn sáu mục cần sửa và yêu cầu Duy review. Chưa ghi nhận Hưng tự chạy lại hoặc Duy duyệt. | Bổ sung 22/12/2026, chưa xác nhận riêng. |
+| [AI-139](#ai-139) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 23/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-139, không kèm lịch sử chat | Hưng yêu cầu sửa SCRUM-148 và nhờ Duy review sau khi Chung báo lỗi trong #211. Chưa ghi nhận Hưng tự chạy lại hoặc Duy duyệt. | Bổ sung 23/12/2026, chưa xác nhận riêng. |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -302,6 +303,7 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-136](#ai-136) | SCRUM-105 — Review và merge tài liệu bàn giao UC-020 | 20/12/2026, giờ truy cập AI chưa xác nhận | [PR #204](https://github.com/ThanhDu14/WikiCook/pull/204), [nguồn §5.1](../test/scrum-105-execution.md) |
 | [AI-137](#ai-137) | SCRUM-115/103 — Đồng bộ tình trạng sprint và Execution Log | 20/12/2026, giờ truy cập AI chưa xác nhận | [PR #206](https://github.com/ThanhDu14/WikiCook/pull/206), [Execution Log](../test/test-cases.md#442-pre-rc-execution-on-20-december-2026) |
 | [AI-138](#ai-138) | SCRUM-106 — Sửa G-050-02 đến G-050-07 và kiểm thử hồi quy | 22/12/2026, giờ truy cập AI chưa xác nhận | [Kết quả kiểm thử](../test/scrum-106-cooking-gaps-2026-12-22.md) |
+| [AI-139](#ai-139) | SCRUM-148 — Sửa độ tương phản của hộp thoại tiếp tục nấu | 23/12/2026, giờ truy cập AI chưa xác nhận | [Mã nguồn và test](https://github.com/ThanhDu14/WikiCook/commit/d216a9fbd1403c24acc626373243cdac7bbdc6be), [Trước khi sửa](../test/evidence/scrum-148-2026-12-23/dark-before.png), [sau khi sửa](../test/evidence/scrum-148-2026-12-23/dark-after.png), [chế độ sáng](../test/evidence/scrum-148-2026-12-23/light-after.png) |
 
 ---
 
@@ -5005,6 +5007,20 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 | 5. Nội dung do AI tạo/sửa | Codex bổ sung test và sửa luồng thoát, hoàn thành và mời đánh giá, toàn màn hình và âm thanh, thông báo quá hạn, trạng thái micro, điều hướng phiên nền và lỗi dữ liệu. Codex chạy 1.353/1.353 test frontend đạt, lint, build và kiểm tra Chromium với Docker cô lập, dữ liệu giả, AI mock. Lỗi từ chối micro được mô phỏng. Codex soạn báo cáo, AI log và nội dung PR. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng cung cấp kết quả rà soát của Chung, chọn sáu mục cần sửa và yêu cầu Duy review. Chưa ghi nhận Hưng tự chạy lại hoặc Duy duyệt. Các phép đo trên thiết bị thật và kết quả kiểm thử thủ công của SCRUM-106 vẫn cần xác nhận riêng. |
 | 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Mã nguồn và test](https://github.com/ThanhDu14/WikiCook/commit/e4014df16cfe96b18e9399238aeaf10ab064148f), [Kết quả kiểm thử](../test/scrum-106-cooking-gaps-2026-12-22.md). |
+
+<a id="ai-139"></a>
+
+## Mục 139 — SCRUM-148 — Sửa độ tương phản của hộp thoại tiếp tục nấu (23/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 23/12/2026, giờ truy cập AI chưa xác nhận. Bổ sung ngày 23/12/2026. |
+| 3. Prompt / yêu cầu đầu vào | Nguyên văn. “Bạn fix giúp mình SCRUM-148 trên main mới nhất nhé, chạy regression, cập nhật AI log rồi push và mở PR nhờ Duy review luôn.” |
+| 4. Mục đích sử dụng AI | Khắc phục chữ trắng trên nền trắng khi tải lại trang đang nấu với hệ điều hành ở chế độ tối. |
+| 5. Nội dung do AI tạo/sửa | Codex tái hiện trên main 9df924de, sửa màu tiêu đề và mô tả trong ResumeSessionDialog theo bảng màu WikiCook, thêm test Playwright và soạn nội dung PR. Hai ca tối thất bại trước sửa. Sau sửa, 4/4 ca sáng và tối trên Chromium desktop và điện thoại giả lập đạt, gồm kiểm tra độ tương phản, tiếp tục bước 3 và bắt đầu lại bước 1. Tiêu đề ở chế độ tối tăng từ 1:1 lên 15,31:1, mô tả từ 1,49:1 lên 6,19:1. Vitest đạt 1.354/1.354, build thành công, lint có 4 cảnh báo và 0 lỗi. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu sửa SCRUM-148 và nhờ Duy review sau khi Chung báo lỗi trong #211. Chưa ghi nhận Hưng tự chạy lại hoặc Duy duyệt. Kiểm thử do Codex thực hiện với API mô phỏng và dữ liệu giả, chưa xác nhận trên điện thoại thật. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Mã nguồn và test](https://github.com/ThanhDu14/WikiCook/commit/d216a9fbd1403c24acc626373243cdac7bbdc6be). Ảnh giao diện do Codex chụp bằng Chromium gồm [Trước khi sửa](../test/evidence/scrum-148-2026-12-23/dark-before.png), [sau khi sửa](../test/evidence/scrum-148-2026-12-23/dark-after.png), [chế độ sáng](../test/evidence/scrum-148-2026-12-23/light-after.png). |
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 

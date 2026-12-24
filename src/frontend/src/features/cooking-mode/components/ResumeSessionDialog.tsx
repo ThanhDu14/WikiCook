@@ -30,12 +30,12 @@ export function ResumeSessionDialog({
       aria-labelledby="resume-dialog-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
     >
-      <div className="wk-dialog w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl dark:bg-stone-900 dark:text-white">
-        <h2 id="resume-dialog-title" className="text-xl font-bold text-stone-900 dark:text-white">
+      <div className="wk-dialog w-full max-w-md rounded-2xl p-6 shadow-2xl text-ink">
+        <h2 id="resume-dialog-title" className="text-xl font-bold">
           {COOKING_VI.resumeModalTitle(stepNumber)}
         </h2>
 
-        <p className="mt-3 text-sm text-stone-600 dark:text-stone-300">
+        <p className="mt-3 text-sm text-ink-muted">
           Bạn có muốn tiếp tục tiến trình nấu hiện tại hoặc bắt đầu lại từ bước đầu tiên?
         </p>
 
