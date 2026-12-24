@@ -56,6 +56,8 @@ export function useRecipeSearch(state: SearchState): UseRecipeSearchResult {
         if (controller.signal.aborted || currentRequestId !== requestIdRef.current) {
           return;
         }
+        // Previous results are only useful while waiting, never after a failed request.
+        setData(null);
         setError(err instanceof Error ? err : new Error(String(err)));
         setLoadedKey(currentKey);
       });
@@ -68,7 +70,7 @@ export function useRecipeSearch(state: SearchState): UseRecipeSearchResult {
   return {
     data,
     loading,
-    error,
+    error: loading ? null : error,
     retry,
   };
 }

@@ -28,6 +28,7 @@ export const strings = {
 
   search: {
     title: 'Kết quả',
+    keywordTruncated: 'Chỉ 100 ký tự đầu tiên của từ khóa được dùng để tìm kiếm.',
     searchPlaceholder: 'Tìm món, nguyên liệu…',
     searchAriaLabel: 'Tìm kiếm',
     backAriaLabel: 'Quay lại',
