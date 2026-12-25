@@ -51,7 +51,7 @@
 | **08/12/2026** | `v3.0` | Final Edition (`SCRUM-109`), checked against the final product on `main` at `d580fbb` (backend controllers, frontend routes, Spec Kit `tasks.md`) and mirrored on Use-Case Model `v3.0`. **Added:** Section 0 with the implementation status of all 68 use cases (45 Implemented, 8 Partial, 8 In progress in open PRs #134 and #143, 7 Not built) and a *Final status (v3.0)* note under every use case that is not fully implemented or whose flow changed. **Corrected to the code:** `UC-060-01` / `UC-060-03` / `UC-060-04` (submit needs a verified e-mail, `403 EMAIL_NOT_VERIFIED`; the recipe stays `PENDING` until a Moderator decides; resubmission from `REVISION_REQUESTED`; withdraw; `409`/`422`/`429` codes; limit of 10 submissions per rolling 24 hours; step photos, copy, delete, archive and restore not built); `UC-011-03` / `UC-011-04` (implemented in PR #136; a Google-only account re-authenticates with a one-time e-mail link, PR #139, instead of Google `intent=reauth`); `UC-070-08` and `UC-100-02` (Moderator hide and restore implemented, `[OQ-070-18]` closed); `UC-060-07` / `UC-100-01` (separate ingredient-proposal queue). No use case added, removed or renumbered; flows of use cases that are not built are kept as the approved specification. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 | **16/12/2026** | `v3.1` | Final sync (`SCRUM-109`) with `main` at `9153e21`, mirrored on Use-Case Model `v3.1`. **Section 0** now traces every use case to its screen, its API and its test evidence with the last recorded result, and lists the gaps (Section 0.1). **Status changed:** PR #119, #134, #143 and #150 are merged, so `UC-020-06`, `UC-030-02`, `UC-030-05`, `UC-040-02`, `UC-050-01`, `UC-080-01` – `04` and `UC-090-01` – `05` are Implemented and `UC-040-05` is Partial; *Not built* is renamed *Deferred* (59 Implemented, 4 Partial, 5 Deferred). A *Final status (v3.1)* line is added under each use case whose status changed. **Corrected to the code:** `UC-011-04` keeps a deleted account's Cooksnaps anonymously (spec `011` FR-031, FR-035 of 09/12/2026; PR #187) and re-authenticates a Google-only account by e-mail link; `UC-070-01` AF 1.11 is enforced (PR #188, `SCRUM-130`) and the deleted author is shown as "Người dùng đã xóa" (`[OQ-070-10]`, `[OQ-070-14]` and the Cooksnap part of `[OQ-011-07]` resolved); `UC-100-03`: lifting a suspension or ban is Administrator-only, the error codes are `ACCESS_DENIED` and `SUSPENSION_LIMIT_EXCEEDED`, sessions are revoked in the database (no Redis); `UC-100-01` AF 1.4b (moderator presence) is deferred and `[OQ-100-03]` closed. No use case added, removed or renumbered. The `v3.0` row was approved and merged on GitHub by Nguyễn Thành Dự on 09/12/2026 (PR #151); no review by Trần Nguyễn Công Chung is recorded there. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 | **18/12/2026** | `v3.1.1` | Re-checked on `main` at `775b976` after Hiển's review of PR #194: #189, #190 and #191 are merged (Section 0.1, `UC-090-04`); the checklist has two views, by dish and by aisle (PR #189), and the copy item is "Sao chép" in the options menu (`UC-040-03`, `UC-040-05`); the 090 quickstart N1 – N29 was run on 16/12 (`UC-090-01`); the four `TC` §8 Fail rows are fixed by PR #188 and #190, retest not yet recorded (`UC-070-01`, `[OQ-070-12]`); `UC-100-03` AF 3.5 and the AI-planner cancel endpoint are clarified. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
-| **25/12/2026** | `v3.2` | Release-candidate sync (`SCRUM-109`) with the RC candidate `89d5e8e` (no tag yet), after the pull requests #196 – #214, mirrored on Use-Case Model `v3.2`. **Status changed:** `UC-070-06` is Implemented (PR #209); totals are 60 Implemented, 4 Partial, 4 Deferred. **Section 0:** test evidence replaced by the latest committed run with its build; Section 0.1 lists the fixes that still wait for a formal rerun. **Notes added** where the code changed or differs: `UC-010-01`, `UC-011-05`, `UC-020-03`, `UC-031-01`, `UC-040-02`, `UC-050-01`, `UC-070-06`, `UC-100-06`, `[OQ-070-17]`, `[OQ-100-01]`. An attribution line is added under the sub-section headers that had none. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
+| **25/12/2026** | `v3.2` | Release-candidate sync (`SCRUM-109`) with the RC candidate `89d5e8e` (no tag yet), after the pull requests #196 – #214, mirrored on Use-Case Model `v3.2`. **Status changed:** `UC-070-06` is Implemented (PR #209); totals are 60 Implemented, 4 Partial, 4 Deferred. **Section 0:** test evidence replaced by the latest committed run with its build; Section 0.1 lists the fixes that still wait for a formal rerun. **Notes added** where the code changed or differs: `UC-010-01`, `UC-011-05`, `UC-020-03`, `UC-031-01`, `UC-040-02`, `UC-050-01`, `UC-070-06`, `UC-100-06`, `[OQ-070-17]`, `[OQ-100-01]`. **Product Owner decisions (25/12/2026):** the prompt on the Recipe Detail page and no prompt for a Guest are accepted (`UC-070-06`, `[OQ-070-17]` closed); `UC-100-06` AF 6.2 follows the product; the purge of unverified accounts and the search rate limit are deferred. An attribution line is added under the sub-section headers that had none. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 
 > [!NOTE]
 > **Review record, Sections 9, 10 and 12 (`v2.0`, `SCRUM-71`).** Reviewer: Trần Nguyễn Công Chung (`itzchugnn`), 20–21/11/2026, PR #109. Written down by Lê Quốc Hưng from the reviewer's notes on PR #109 and checked again against `main` at `84844a6` (21/11/2026); four details of those notes are corrected here.
@@ -162,7 +162,7 @@ The specifications in Sections 1 – 17 keep the approved behaviour of each use 
 - **Use cases with no recorded run:** `UC-010-05`, `UC-030-02`, `UC-031-06`, `UC-040-05`, `UC-070-03`, `UC-070-04`, `UC-070-07`; `UC-010-02` – `UC-010-04` have test cases in `TC` §2 but no run. Their evidence is the automated tests of the Spec Kit `tasks.md`.
 - **No FR-to-test matrix** for `020`, `030`, `031`, `040`, `050`, `060`, `070`, `080` and `100`; the traceability matrices of Sections 3, 8 and 17 trace FR and user stories to use cases, not to tests.
 - **Fixed, formal rerun pending:** `TC` §5 cases 04, 09, 13, 18 (`SCRUM-131` – `134`, PR #200) and `TC` §6.5 cases 01, 08, 10, 11, 13, 15 (`SCRUM-142` – `147`, PR #209). Their rows in `test-cases.md` still read Fail.
-- **Not built, test blocked:** `TC` §5 case 22, the deletion of accounts still unverified after 7 days (`010` FR-005, Vision NFR-PRV-07).
+- **Not built, test blocked:** `TC` §5 case 22, the deletion of accounts still unverified after 7 days (`010` FR-005, Vision NFR-PRV-07). Deferred as a known limitation (Product Owner, 25/12/2026), like the search rate limit (`UC-020-01` AF 1.7, Vision NFR-SEC-15), which is not built either.
 - **Pull requests merged after `775b976` (`v3.1.1`):** #196 (unclassified ingredients, imported servings), #200 (`010` registration and verification), #203 (planner timeout in nginx), #205 (moderation badge and tables), #209 and #212 (Cooking Mode and the review prompt), #213 and #214 (search and home page after a reload). Only #209 changes the status of a use case (`UC-070-06`). The other merged pull requests up to #214 change documents, tests or tools only.
 
 ---
@@ -1222,7 +1222,7 @@ Lets any visitor type the name of a dish or an ingredient and immediately see ma
     1. The system ignores duplicate submissions of the same search.
     2. When a newer search has started, the system discards any older response that arrives later (FR-026).
   - *Outcome:* The displayed results always belong to the latest search.
-- **AF 1.7: Search Rate Limit Exceeded:**
+- **AF 1.7: Search Rate Limit Exceeded:** *(v3.2: not built, deferred by the Product Owner on 25/12/2026)*
   - *Trigger:* A single client sends more than 60 searches per minute (NFR-007).
   - *Steps:*
     1. The system refuses further searches for the rest of the window.
@@ -2353,7 +2353,7 @@ When the ingredient the author needs is not in the shared catalogue, the author 
 ### UC-010-01: Register Account & Verify Email
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
-> **Final status (v3.2, `SCRUM-109`, 25/12/2026):** **Implemented.** Since PR #200 registering an address that already has an account offers a password reset link, an invalid verification link is told apart from an expired one, only a link that was already used answers `ALREADY_VERIFIED` (a replaced link answers `410 TOKEN_INVALID`), and the display-name limit counts 50 characters as the user sees them. The deletion of accounts still unverified after 7 days (`010` FR-005) is not built.
+> **Final status (v3.2, `SCRUM-109`, 25/12/2026):** **Implemented.** Since PR #200 registering an address that already has an account offers a password reset link, an invalid verification link is told apart from an expired one, only a link that was already used answers `ALREADY_VERIFIED` (a replaced link answers `410 TOKEN_INVALID`), and the display-name limit counts 50 characters as the user sees them. The deletion of accounts still unverified after 7 days (`010` FR-005) is not built; the Product Owner deferred it on 25/12/2026.
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-010-01`
@@ -5015,7 +5015,7 @@ Lets a signed-in user report a review or a Cooksnap photo of someone else with o
 >
 > **Final status (v3.1, `SCRUM-109`, 16/12/2026):** **Deferred.** Unchanged on `main`: `CookingView` still offers `onHandoffToReview`, and no page passes it.
 >
-> **Final status (v3.2, `SCRUM-109`, 25/12/2026):** **Implemented** (PR #209, merged 22/12/2026). After "Hoàn thành nấu ăn" the cook lands on `/recipes/:id`, which shows the completion banner and, once, the prompt of Step 2. **Difference from the flow below:** the prompt opens on the Recipe Detail page, not on the completion screen `CK09-Finished`. The author of the recipe gets no prompt (AF 6.3), and a Guest sees the banner only (AF 6.4).
+> **Final status (v3.2, `SCRUM-109`, 25/12/2026):** **Implemented** (PR #209, merged 22/12/2026). After "Hoàn thành nấu ăn" the cook lands on `/recipes/:id`, which shows the completion banner and, once, the prompt of Step 2. **Difference from the flow below:** the prompt opens on the Recipe Detail page, not on the completion screen `CK09-Finished`. The author of the recipe gets no prompt (AF 6.3), and a Guest sees the banner only (AF 6.4). The Product Owner accepted this behaviour on 25/12/2026.
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-070-06`
@@ -5053,7 +5053,7 @@ When a signed-in cook finishes the last step in Cooking Mode, a prompt invites t
 - **AF 6.4: Actor Is Not Signed In:**
   - *Trigger:* At Step 1, a Guest finishes cooking.
   - *Steps:*
-    1. Spec 070 defines the prompt only for a signed-in user (US6 AS1); no prompt is described for a Guest (`[OQ-070-17]`).
+    1. Spec 070 defines the prompt only for a signed-in user (US6 AS1); no prompt is described for a Guest. *(v3.2)* The Guest sees the completion banner without a prompt (`[OQ-070-17]`, closed).
 
 #### 7. Postconditions
 - **Accepted:** The postconditions of `UC-070-01` or `UC-070-03` apply.
@@ -5272,7 +5272,7 @@ Keeps the cached rating summary of a recipe — `recipes.rating_avg` (average of
 12. **`[OQ-070-14]` Author Name of a Deleted Account:** `FR-019` says "Người dùng đã xóa"; the code returns "Thành viên WikiCook" with `isDeleted = true` (`UC-070-04` AF 4.3). ~~**Open**~~ **Resolved** *(v3.1)*: the code returns "Người dùng đã xóa"; the Cooksnaps of a deleted user are kept (PR #187, `[OQ-011-07]`).
 13. **`[OQ-070-15]` Reviews of an Unknown Recipe:** contract `GET /recipes/{recipeId}/reviews` answers `404`; the code answers `200` with an empty list (`UC-070-04` AF 4.7). **Open**.
 14. **`[OQ-070-16]` Summary and Photo Filter:** `FR-014` asks for the total number of Cooksnaps in the summary (missing in contract and code); `FR-013` / the contract filter on **visible** Cooksnaps, the code counts any Cooksnap row. **Open**.
-15. **`[OQ-070-17]` Post-Cooking Prompt for a Guest:** spec 070 US6 defines the prompt only for signed-in users; nothing is defined for a Guest who finishes cooking (`UC-070-06` AF 6.4). **Open** *(v3.2: the product shows a Guest the completion banner without a prompt, PR #209; Product Owner confirmation pending)*.
+15. **`[OQ-070-17]` Post-Cooking Prompt for a Guest:** spec 070 US6 defines the prompt only for signed-in users; nothing is defined for a Guest who finishes cooking (`UC-070-06` AF 6.4). **Closed** *(v3.2)*: the product shows a Guest the completion banner without a prompt (PR #209), accepted by the Product Owner on 25/12/2026.
 16. **`[OQ-070-18]` Moderator Hide and Restore:** `UC-070-08` is included by `UC-100-02`, but the review module on `main` has no Moderator hide or restore endpoint yet (spec 100). ~~**Open**~~ **Resolved** *(v3.0, 08/12/2026)*: spec 100 (PR #123) hides and restores reviews and Cooksnaps through `POST /api/v1/admin/reports/{reportId}/resolve` and recalculates the rating summary.
 
 #### 12.3.2. Domain Assumptions Reaffirmed
@@ -5763,7 +5763,7 @@ Provides system observability and governance accountability. The dashboard displ
   - *Trigger:* Moderator tries to access `/admin/audit`.
   - *Steps:*
     1. Link is hidden in sidebar.
-    2. Direct URL access redirects to `/admin/dashboard` with toast: *"Bạn không có quyền truy cập nhật ký kiểm toán."*. *(v3.2, difference: the product opens the access-denied page `/access-denied` instead, and the API answers `403 ACCESS_DENIED`; Product Owner decision pending.)*
+    2. Direct URL access opens the access-denied page `/access-denied`, and the API answers `403 ACCESS_DENIED`. *(v3.2: replaces the redirect to the dashboard with a toast; Product Owner decision of 25/12/2026.)*
 
 #### 7. Postconditions
 - **Database:** Read-only query; no changes to data.

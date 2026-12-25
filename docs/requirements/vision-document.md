@@ -45,7 +45,7 @@
 | **08/12/2026** | `v3.0` | Final Edition (`SCRUM-109`): aligned with the final product on `main` at `d580fbb` (08/12/2026). Added Section 5.12 (release status of each feature) and a *Final release* note under the features and workflows that the product delivers only in part; §1.2 states what the final release contains; §3.3, §4.1 and NFR-COM-06 drop Redis, which the product does not use, and name Google Gemini and the local media volume; §5.11, §8.1 – §8.3 now list the 68 use cases of Use-Case Model `v3.0` (adds `UC-010-05`, `UC-011-06`, `UC-070-07`, `UC-070-08`; closes model issue 7). Features `080` (PR #134) and `090` (PR #143) are recorded as in progress, not delivered. No feature added or removed. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 | **16/12/2026** | `v3.1` | Final sync (`SCRUM-109`) with `main` at `9153e21`, after PR #119 (Recipe Detail page, meal-plan import into the shopping list, S3 media), #134 (`080`), #143 (`090` with its administrator page), #150 (Cooking Mode reads the recipe API), #187 (Cooksnaps kept on account deletion) and #188 (verified e-mail on reviews and reports). A *Final release (v3.1)* note is added where the delivery changed; §5.12 is updated: features 5.1, 5.3, 5.5, 5.8, 5.9 and 5.10 are delivered, 5.2, 5.4, 5.6 and 5.7 in part (5.7 without the post-cooking prompt, `UC-070-06` deferred; PO decision on PR #194), with 59 of 68 use cases implemented, 4 partial and 5 deferred. §3.3 and §4.1 name the optional S3 + CloudFront media store and point to the C4 views of the Software Architecture Document; NFR-PRV-06 now lists Cooksnaps among the data kept anonymously (spec `011` FR-035). The `v3.0` row was approved and merged on GitHub by Nguyễn Thành Dự on 09/12/2026 (PR #151); no review by Trần Nguyễn Công Chung is recorded there. No feature added or removed. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 | **18/12/2026** | `v3.1.1` | Re-checked on `main` at `775b976` after Hiển's review of PR #194: the shopping list has two views since PR #189, by dish and by aisle (§5.4, §6.1). | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
-| **25/12/2026** | `v3.2` | Release-candidate sync (`SCRUM-109`) with the RC candidate `89d5e8e` (no tag yet), after the pull requests #196 – #214. Feature 5.7 is delivered: the review prompt after cooking (`UC-070-06`) is on `main` since PR #209, which was the only missing part named in the decision on PR #194 (Product Owner confirmation pending), so 60 of 68 use cases are implemented, 4 partial and 4 deferred. **Added:** Section 5.13 traces every feature from use case to FR, pull request, test and status; Section 7.12 states for each of the 88 NFRs whether it was measured, with its evidence. No feature or NFR threshold changed. An attribution line is added under the sub-section headers that had none. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
+| **25/12/2026** | `v3.2` | Release-candidate sync (`SCRUM-109`) with the RC candidate `89d5e8e` (no tag yet), after the pull requests #196 – #214. Feature 5.7 is delivered: the review prompt after cooking (`UC-070-06`) is on `main` since PR #209, which was the only missing part named in the decision on PR #194 (confirmed by the Product Owner on 25/12/2026), so 60 of 68 use cases are implemented, 4 partial and 4 deferred. **Added:** Section 5.13 traces every feature from use case to FR, pull request, test and status; Section 7.12 states for each of the 88 NFRs whether it was measured, with its evidence. No feature or NFR threshold changed. **Product Owner decisions (25/12/2026):** NFR-REL-01, NFR-AI-02 and NFR-AI-12 are reworded to the backup draft that spec `031` already requires (FR-014, FR-023, FR-027); the search limit of NFR-SEC-15 and the purge of NFR-PRV-07 are deferred as known limitations. An attribution line is added under the sub-section headers that had none. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 
 ---
 
@@ -426,8 +426,8 @@ Status of each feature in the final product on `main` (RC candidate `89d5e8e`, 2
 
 | # | Feature | Release status | Use cases implemented | Not delivered |
 | :---: | :--- | :--- | :---: | :--- |
-| 5.1 | User Authentication & Dietary Profile | Delivered | 11 of 11 | — |
-| 5.2 | Smart Recipe Discovery & Filters | Delivered in part | 5 of 6 | Pantry matching (deferred) |
+| 5.1 | User Authentication & Dietary Profile | Delivered | 11 of 11 | Deletion of accounts unverified after 7 days (NFR-PRV-07, deferred) |
+| 5.2 | Smart Recipe Discovery & Filters | Delivered in part | 5 of 6 | Pantry matching (deferred); limit of 60 searches per minute (NFR-SEC-15, deferred) |
 | 5.3 | AI Weekly Meal Planner | Delivered | 11 of 11 | — |
 | 5.4 | Smart Shopping List | Delivered in part | 2 of 5 (+2 partial) | Offline mode and sync (deferred); clearing bought items, undo, aisle change; two-column print layout |
 | 5.5 | Hands-free Cooking Mode & Timers | Delivered | 5 of 5 | — |
@@ -663,7 +663,7 @@ WikiCook runs on free-tier and local infrastructure (Plan CON-03) and depends on
 
 | ID | Requirement | Metric & Threshold | Measurement Method | Source |
 | :--- | :--- | :--- | :--- | :--- |
-| **NFR-REL-01** | An AI failure is reported, not hidden. | When the AI service fails or times out, the user sees an error message within 60 s; the attempt is not counted toward the generation limit; 100% of manual planner actions still succeed. | Integration test with the LLM disconnected (`LLM_MODE=offline`) followed by manual planner operations. | Spec 031 FR-023, FR-026, FR-027, US6 |
+| **NFR-REL-01** | An AI failure is reported, not hidden. | When the AI service fails or times out, the user gets a backup draft marked "Tạo tự động, không dùng AI", or an error message if no backup draft can be built *(v3.2)*; the AI attempt ends within 60 s; the attempt is not counted toward the generation limit; 100% of manual planner actions still succeed. | Integration test with the LLM disconnected (`LLM_MODE=offline`) followed by manual planner operations. | Spec 031 FR-023, FR-026, FR-027, US6 |
 | **NFR-REL-02** | An AI outage does not affect other features. | 0 failures of non-AI endpoints attributable to the LLM or embedding service being unreachable; NFR-PERF-06 still met. | k6 load test of non-AI endpoints with `LLM_MODE=offline`. | Spec 031 NFR-006; Plan 4.4.4 |
 | **NFR-REL-03** | Sign-in survives a Google outage. | 100% of email-and-password sign-ins succeed while the Google provider is unreachable. | Integration test with the OAuth provider stubbed as unreachable. | Spec 010 NFR-005 |
 | **NFR-REL-04** | Multi-step changes are all-or-nothing. | 0 dishes lost or duplicated by failed moves and swaps; 0 half-deleted accounts after a forced mid-way failure; 0 recipes left half-added across "Đã lưu" and collections. | Fault-injection integration tests that abort each operation midway. | Spec 030 NFR-005, SC-005; Spec 011 NFR-007, SC-006; Spec 080 NFR-007 |
@@ -721,7 +721,7 @@ WikiCook runs on free-tier and local infrastructure (Plan CON-03) and depends on
 | ID | Requirement | Metric & Threshold | Measurement Method | Source |
 | :--- | :--- | :--- | :--- | :--- |
 | **NFR-AI-01** | A weekly plan draft appears promptly. | P90 of successful generations show a draft in ≤ 30 s. | Timing of 20 test generations against the live LLM, plus Mock LLM runs in CI. | Spec 031 NFR-001, SC-002 |
-| **NFR-AI-02** | No generation waits indefinitely. | Hard limit 60 s; after 60 s the user sees a timeout message and no draft. | Integration test with the LLM stubbed to respond after 61 s. | Spec 031 NFR-001, FR-023 |
+| **NFR-AI-02** | No generation waits indefinitely. | Hard limit 60 s; after 60 s the AI attempt ends and the user gets the backup draft *(v3.2)*. | Integration test with the LLM stubbed to respond after 61 s. | Spec 031 NFR-001, FR-023 |
 | **NFR-AI-03** | Slot suggestions appear promptly or not at all. | Suggestions shown ≤ 3.0 s for 90% of picker openings; otherwise the list is hidden without an error. | Timing of 20 picker openings; test with the AI stubbed as slow. | Spec 031 FR-037, SC-008 |
 | **NFR-AI-04** | Candidate retrieval is fast. | Retrieval of candidate recipes plus prompt assembly (LLM call excluded) P95 ≤ 5.0 s. | Server-side timing of the retrieval and prompt-building steps, 100 generations on the seeded catalogue. | Proposed (SCRUM-36) |
 | **NFR-AI-05** | Drafts never contain unsafe or invented dishes. | 0 drafts containing a non-existent, unpublished or hard-rule-breaking recipe; 100% of injected bad AI picks removed. | Tests in which the AI stub returns an unknown recipe, an archived recipe and an allergen recipe. | Spec 031 NFR-004, SC-003; Spec 011 SC-002 |
@@ -731,7 +731,7 @@ WikiCook runs on free-tier and local infrastructure (Plan CON-03) and depends on
 | **NFR-AI-09** | The AI recipe index stays current. | A published or edited recipe is available to the AI ≤ 24 hours later; an archived recipe appears in 0 drafts. | Test that publishes, edits and archives a recipe and then generates. | Spec 031 FR-029, FR-030 |
 | **NFR-AI-10** | AI keys stay on the server. | 0 requests from the browser to the AI service; 0 AI keys in the frontend bundle. | Network inspection in Playwright; search of the built frontend bundle. | Constitution (technical constraints); Spec 031 NFR-002 |
 | **NFR-AI-11** | AI output is labelled. | The AI disclaimer is shown on 100% of constraint dialogs, drafts and AI nutrition estimates. | Playwright assertion on each screen. | Constitution V; Proposal 3.9, 4.6; Spec 031 FR-028 |
-| **NFR-AI-12** | Malformed AI output is handled. | A result with the wrong slot count or unreadable content is retried 1 time; after a second failure the user sees an error and no draft. | Integration test with the AI stub returning malformed output twice. | Spec 031 FR-014 |
+| **NFR-AI-12** | Malformed AI output is handled. | A result with the wrong slot count or unreadable content is retried 1 time; after a second failure the user gets the backup draft *(v3.2)*. | Integration test with the AI stub returning malformed output twice. | Spec 031 FR-014 |
 | **NFR-AI-13** | Uncertain voice commands do nothing. | 100% of speech inputs with recognition confidence < 70% are ignored; ≥ 85% of the 5 supported commands executed correctly in ambient noise ≤ 60 dB; a command executes ≤ 1.0 s after recognition. | Scripted voice test with a recorded command set and background noise at 60 dB. | Spec 050 FR-016, SC-003, US4 |
 
 ### 7.10. Privacy
@@ -803,9 +803,9 @@ State of the committed evidence on 25/12/2026, for the RC candidate `89d5e8e`. *
 | NFR-SEC-12 | Not measured | No secret scan in CI. |
 | NFR-SEC-13 | Partly | `GlobalExceptionHandlerTest`; no systematic run over the API. |
 | NFR-SEC-14 | Measured | `CoverUploadIT`, `AvatarUploadIT`, `ImageProcessorServiceTest`. |
-| NFR-SEC-15 | Partly | `ProfileWriteLimiterIT` (20 per hour), `RecipeLifecycleServiceTest` (10 submissions, 20 drafts). The search limit is **not built**. |
+| NFR-SEC-15 | Partly | `ProfileWriteLimiterIT` (20 per hour), `RecipeLifecycleServiceTest` (10 submissions, 20 drafts). The search limit is **not built**: deferred as a known limitation (Product Owner, 25/12/2026). |
 | NFR-SEC-16 | Measured | `AuditLogIT`, including an entry older than 90 days. |
-| NFR-REL-01 | Partly | `GenerationServiceFallbackTest`; `TC` §4.4.2 cases 06 – 08. The product returns a backup draft instead of an error (spec `031`). |
+| NFR-REL-01 | Partly | `GenerationServiceFallbackTest`; `TC` §4.4.2 cases 06 – 08: the product returns the backup draft. |
 | NFR-REL-02 | Partly | `OfflineModeIT`; `090-nutrition-acceptance.md` N16. No load test. |
 | NFR-REL-03 | Measured | `GoogleUnavailableIT`, `GoogleNotConfiguredIT`. |
 | NFR-REL-04 | Measured | `ItemConcurrencyIT`, `AccountDeletionFailureIT`, `SavedRecipeIT`. |
@@ -839,7 +839,7 @@ State of the committed evidence on 25/12/2026, for the RC candidate `89d5e8e`. *
 | NFR-MNT-07 | Partly | `NutritionContractIT` for `090`; no comparison for the whole API. |
 | NFR-MNT-08 | Measured | Frontend lint without errors on `1479de9`; backend build green on `fce8a54`. |
 | NFR-AI-01 | Not measured | No authorised run with the live AI service. |
-| NFR-AI-02 | Measured | `TC` §4.4.2 case 07: answer after 60.1 s. The user gets a backup draft, not "no draft" (spec `031`). |
+| NFR-AI-02 | Measured | `TC` §4.4.2 case 07: answer after 60.1 s. The user gets the backup draft. |
 | NFR-AI-03 | Partly | `031-ai-planner-acceptance.md` A18: 11 calls, 0.10 – 0.82 s; not 20 picker openings. |
 | NFR-AI-04 | Not measured | No server-side timing. |
 | NFR-AI-05 | Measured | `DraftSafetyIT`, `DraftValidatorTest`; `TC` §4.4.2 cases 08, 09. |
@@ -849,7 +849,7 @@ State of the committed evidence on 25/12/2026, for the RC candidate `89d5e8e`. *
 | NFR-AI-09 | Measured | `EmbeddingReconcileJobIT`; `TC` §4.4.2 case 13. |
 | NFR-AI-10 | Partly | Bundle searched for `090`; the network check (`TC` §4.4.2 case 14) is Blocked. |
 | NFR-AI-11 | Partly | Component tests of the draft, suggestions and calories; not every screen in Playwright. |
-| NFR-AI-12 | Measured | `GenerationServiceRetryTest`: one retry. After the second failure the user gets a backup draft (spec `031`). |
+| NFR-AI-12 | Measured | `GenerationServiceRetryTest`: one retry. After the second failure the user gets the backup draft. |
 | NFR-AI-13 | Partly | `VoiceNavigation.test.tsx` ignores confidence below 70 %; accuracy at 60 dB not measured. |
 | NFR-PRV-01 | Measured | `DataBoundaryIT`, `PrivateDataStructureIT`. |
 | NFR-PRV-02 | Measured | `EmailVisibilityIT`. |
@@ -857,7 +857,7 @@ State of the committed evidence on 25/12/2026, for the RC candidate `89d5e8e`. *
 | NFR-PRV-04 | Measured | `SecuredRoutesIT`, `RecipeDetailControllerIT`. |
 | NFR-PRV-05 | Partly | `CandidateQueryIT`, `PromptBuilderTest`, `NutritionPrivacyIT`; live requests not inspected. |
 | NFR-PRV-06 | Measured | `AccountDeletionIT`, `AccountDeletionFailureIT`, `ReviewCooksnapOnDeletionIT`. |
-| NFR-PRV-07 | Not measured | **Not built:** no job deletes unverified accounts; `TC` §5 case 22 is Blocked. |
+| NFR-PRV-07 | Not measured | **Not built:** no job deletes unverified accounts; `TC` §5 case 22 is Blocked. Deferred as a known limitation (Product Owner, 25/12/2026). |
 | NFR-PRV-08 | Measured | `AuditLogIT`. |
 | NFR-PRV-09 | Partly | `PasswordResetIT`; `TC` §5 case 23 for registration. Other flows not searched. |
 | NFR-PRV-10 | Measured | `AvatarImageProcessorTest`, `AvatarUploadIT`. |
