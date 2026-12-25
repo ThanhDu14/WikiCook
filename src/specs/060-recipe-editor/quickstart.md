@@ -20,7 +20,7 @@ docker compose exec db psql -U wikicook -d wikicook -c "SELECT kind, count(*) FR
 
 ```bash
 cd src/backend
-mvn -pl wikicook-app -am verify -Dtest="com.wikicook.recipe.**" -Dsurefire.failIfNoSpecifiedTests=false
+mvn -pl wikicook-app -am verify
 cd ../frontend
 npm test -- src/features/recipe-editor/ src/features/recipe-detail/
 ```

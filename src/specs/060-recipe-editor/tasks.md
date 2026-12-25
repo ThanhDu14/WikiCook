@@ -37,7 +37,7 @@ Baseline is `main @ 1608215`. A task is checked only when its source file and it
 | T003–T005, T021, T027, T030 | Open. These are partial: the MSW surface has no detail mock, there are no `recipe-detail` types and no `strings.vi.ts`, there is no `draftDocument.ts` round-trip test, `RecipeReview.tsx` does not reuse reader components yet, and the local-newer/server recovery comparison is not yet accepted. |
 | T037, T038, T041 | Open. There is no public Recipe Detail page on main. It is in open PR #119, and `/recipes/:id` currently shows 070 reviews. |
 | T039 | Checked after review of #154. `wikicook-app/pom.xml` has a PACKAGE rule for `com.wikicook.recipe.service` with LINE and BRANCH ≥ 0.70 (`1df1cd2`, 09/11/2026). |
-| T042 | Open. The clean-database quickstart run is still owed for the RC. |
+| T042 | Open on 08/12. Done on 25/12/2026, results in `docs/test/scrum-93-t042-2026-12-25.md`. |
 
 Not in this week-7 task list and not built on main: editing a published recipe (revision), archive/restore/delete, step photos (`StepInput` has no image field, and the detail DTO only reads step images), and the full detail page with its blocks from other features. These need week-9 tasks.
 
@@ -130,7 +130,7 @@ Counts after this pass: 10 → 32 checked and 32 → 10 open (42 tasks).
 - [x] T039 [P] [BE] Add JaCoCo ≥ 70 % line and branch for `com.wikicook.recipe.service` in `src/backend/wikicook-app/pom.xml` *(Done in `1df1cd2`, 09/11/2026: PACKAGE rule with LINE and BRANCH minimum 0.70, comment "060 T039".)*
 - [x] T040 [FE] After `[BE]` is merged: replace the direct `fetch` with hard-coded `X-User-Id: 1` in `components/CoverUpload.tsx` by `api.upload()` from `shared/api/client.ts` (added with 020 T015 / ACT-01, sends `X-Dev-User-Id` and `Authorization`); then run quickstart §4 with `VITE_API_MOCK` unset; report contract mismatches instead of changing the contract *(actual: there is no `CoverUpload.tsx`; `recipe-editor/api.ts` uploads through `api.upload()` from `shared/api/client.ts`. Real-API runs `e2e/recipe-editor-main.spec.ts` and `e2e/recipe-editor-live.spec.ts` are recorded in `docs/test/scrum-94-review-response.md` (05/12 and 07/12).)*
 - [x] T041 [P] [FE] Verify responsive 360 CSS px and keyboard operation for the wizard and Recipe Detail. `e2e/recipe-detail.spec.ts` adds seven reader checks (normal/long text and media, import-dialog bounds/focus, keyboard actions, loading, retry and 404), alongside the existing two wizard/My Recipes journeys. Scoped detail CSS fixes long-content/dialog overflow; `RecipeDetailPage.tsx` labels loading and restores focus after retry without stealing initial-load focus. **11/12 branch implementation/verification only**: see the dated follow-up and [T041 report](../../docs/test/scrum-94-t041-2026-12-11.md). Assigned review/merge, physical-device/screen-reader and final RC acceptance remain separate; lint has no new findings.
-- [ ] T042 [BE] Run quickstart §1–§3 on a clean database and record results in the PR description *(Open: needs a clean-database quickstart run on the release candidate.)*
+- [x] T042 [BE] Run quickstart §1–§3 on a clean database and record results in the PR description *(Done 25/12/2026 on `1479de9a`, same code as RC candidate `89d5e8ed`: 12/12 API calls, results in `docs/test/scrum-93-t042-2026-12-25.md`.)*
 
 ---
 
