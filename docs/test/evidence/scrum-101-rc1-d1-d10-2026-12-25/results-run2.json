@@ -1,0 +1,245 @@
+{
+  "run": 2,
+  "startedICT": "15:36:54",
+  "endedICT": "15:38:19",
+  "sha": "f9ed936c7d8432be5c350d7b4ce7acf8ed57d3de",
+  "aiMode": "offline",
+  "started": "2026-12-25T08:36:54.777Z",
+  "ended": "2026-12-25T08:38:19.809Z",
+  "seconds": 85,
+  "voice": "simulated",
+  "steps": {
+    "D1": "Pass",
+    "D2": "Pass",
+    "D3": "Pass",
+    "D4": "Pass",
+    "D5": "Pass",
+    "D6": "Pass",
+    "D7": "Pass",
+    "D8": "Pass",
+    "D9": "Fail",
+    "D10": "Pass"
+  },
+  "stepSeconds": {
+    "D1": 13.5,
+    "D6": 10.1,
+    "D10": 7,
+    "D2": 5.4,
+    "D9": 2.1,
+    "D8": 2.6,
+    "D4": 7.6,
+    "D3": 5.5,
+    "D5": 23.8,
+    "D7": 2
+  },
+  "serverOrPageErrors": [],
+  "notes": [
+    {
+      "step": "D10",
+      "scriptExpects": "Đã xử lý xong …",
+      "shown": false
+    }
+  ],
+  "results": [
+    {
+      "step": "D1",
+      "check": "register and verify by e-mail",
+      "pass": true
+    },
+    {
+      "step": "D1",
+      "check": "guest sent to sign-in",
+      "pass": true
+    },
+    {
+      "step": "D1",
+      "check": "guest API answers 401",
+      "pass": true,
+      "actual": 401
+    },
+    {
+      "step": "D1",
+      "check": "member denied on /admin",
+      "pass": true
+    },
+    {
+      "step": "D1",
+      "check": "locked after 5 wrong passwords",
+      "pass": true,
+      "actual": [
+        401,
+        401,
+        401,
+        401,
+        423
+      ]
+    },
+    {
+      "step": "D1",
+      "check": "dietary profile shown",
+      "pass": true
+    },
+    {
+      "step": "D6",
+      "check": "draft and cover kept after reload",
+      "pass": true,
+      "actual": {
+        "cover": "t"
+      }
+    },
+    {
+      "step": "D6",
+      "check": "submitted, listed as pending",
+      "pass": true
+    },
+    {
+      "step": "D10",
+      "check": "recipe approved",
+      "pass": true
+    },
+    {
+      "step": "D10",
+      "check": "guest finds and opens it",
+      "pass": true
+    },
+    {
+      "step": "D2",
+      "check": "filters applied, all results easy and at most 30 minutes",
+      "pass": true,
+      "actual": {
+        "before": "3087 công thức cho “trứng, cà chua”",
+        "after": "692 công thức cho “trứng, cà chua”",
+        "url": "?q=tr%E1%BB%A9ng%2C+c%C3%A0+chua&time=LE30&difficulty=EASY",
+        "hidden": "Đã ẩn 67 món theo hồ sơ ăn uống"
+      }
+    },
+    {
+      "step": "D9",
+      "check": "peanut warning matches the profile",
+      "pass": true
+    },
+    {
+      "step": "D9",
+      "check": "kcal and macros per serving shown",
+      "pass": false,
+      "actual": {
+        "kcal": null,
+        "notice": "Chưa có số liệu dinh dưỡng"
+      }
+    },
+    {
+      "step": "D8",
+      "check": "recipe kept in the new collection after reload",
+      "pass": true,
+      "actual": "/saved/2"
+    },
+    {
+      "step": "D4",
+      "check": "dish added by hand for 3 portions",
+      "pass": true
+    },
+    {
+      "step": "D3",
+      "check": "7 dinners drafted, no AI provider",
+      "pass": true,
+      "actual": {
+        "title": "Tạo tự động, không dùng AI"
+      }
+    },
+    {
+      "step": "D3",
+      "check": "one dish swapped",
+      "pass": true,
+      "actual": {
+        "old": "Cách làm váng đậu chiên giòn ngon khó cưỡng với sốt sa tế thơm nồng\n25 phút · 3 ",
+        "now": "Cách làm nộm su hào cà rốt thái miếng giòn ngon, giải ngấy cho ngày Tết\n30 phút "
+      }
+    },
+    {
+      "step": "D3",
+      "check": "plan saved, no peanut or ngò in the 8 dishes",
+      "pass": true,
+      "actual": {
+        "dishes": "8",
+        "conflicts": "0"
+      }
+    },
+    {
+      "step": "D4",
+      "check": "scaling 3 to 6 people adds 150 g carrot and 225 g rice",
+      "pass": true,
+      "actual": {
+        "carrot": [
+          "300 g + 1 củ",
+          "450 g + 1 củ"
+        ],
+        "rice": [
+          "450 g",
+          "675 g"
+        ]
+      }
+    },
+    {
+      "step": "D4",
+      "check": "two ticks kept after reload, dish says 6 người",
+      "pass": true,
+      "actual": {
+        "done": "Đã mua 2/35 món"
+      }
+    },
+    {
+      "step": "D5",
+      "check": "keyboard moves between steps",
+      "pass": true
+    },
+    {
+      "step": "D5",
+      "check": "two timers run at the same time",
+      "pass": true,
+      "actual": {
+        "a": [
+          "01:00",
+          "00:20"
+        ],
+        "z": [
+          "00:58",
+          "00:18"
+        ]
+      }
+    },
+    {
+      "step": "D5",
+      "check": "voice commands handled (speech recognition simulated)",
+      "pass": true
+    },
+    {
+      "step": "D5",
+      "check": "finished, back on the recipe",
+      "pass": true
+    },
+    {
+      "step": "D7",
+      "check": "4-star review with one Cooksnap",
+      "pass": true,
+      "actual": "4|VISIBLE|1"
+    },
+    {
+      "step": "D10",
+      "check": "review reported",
+      "pass": true
+    },
+    {
+      "step": "D10",
+      "check": "report resolved with Ẩn nội dung, queue empty",
+      "pass": true
+    },
+    {
+      "step": "D10",
+      "check": "hidden review gone, score recomputed",
+      "pass": true,
+      "actual": {
+        "left": 0
+      }
+    }
+  ]
+}
