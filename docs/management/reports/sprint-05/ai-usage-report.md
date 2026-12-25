@@ -5,6 +5,8 @@
 
 > **Snapshot of `main @ 89d5e8e`.** The earlier RC candidate `1479de9ad22178352414a6d5e377dadf9e9e3901` (25/12/2026 13:49) holds 319 of the 322 entries. The other three are Hiển Mục 70–72, merged by PR #210 right after it. No open PR adds an AI log entry at the cutoff (Appendix B).
 
+> **25 December supplement for Hưng.** [§8.2.1](#821-hưng-follow-up-on-25-december-2026) records the updated gaps and the entry for PR #185. The five logs now contain **327 entries**, including **143 by Hưng**. Appendix B lists the five additions since `89d5e8ed`. The original tables retain their count of 322.
+
 ## Document Responsibility and Revision History
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
@@ -14,6 +16,7 @@
 | 16/12/2026 | 0.2 | Final recount on `main @ 9153e21` (184 → 264 entries). Hưng's log renumbered to Mục 1–100 by PR #155, so his rows are re-listed. Added §6.2 (what the AI executed vs what the member checked), §8 (five-member log check with per-member gaps and the status of every v0.1 finding) and the open-PR note above. Appendix A regenerated; Appendix B now lists the entries on PRs #182, #184, #189, #190 and #191. | [SCRUM-113](https://wikicook.atlassian.net/browse/SCRUM-113) |
 | 19/12/2026 | 0.2.1 | Codex, at Lê Quốc Hưng’s request, clarified the counting cutoff and how to recount pending entries at release. All historical totals remain unchanged. | [SCRUM-113](https://wikicook.atlassian.net/browse/SCRUM-113) |
 | 25/12/2026 | 0.3 | Final recount on `main @ 89d5e8e` (264 → 322 entries; 58 new, none removed). The 264 entries of v0.2 were reproduced on `9153e21` with the same definitions. Added §3.2 (entries per sprint) and Appendix C (sample AI usage notes with evidence). Refreshed §4, §6.2 and the five-member check in §8. Rechecked the SHA and Jira-key findings that v0.2 had skipped. Appendix B is now empty. | [SCRUM-113](https://wikicook.atlassian.net/browse/SCRUM-113) |
+| 25/12/2026 | 0.3 addendum | Codex for Lê Quốc Hưng reconciled access times and models, added the missing PR #185 entry and recorded changes since the snapshot. Pending review. | [SCRUM-113](https://wikicook.atlassian.net/browse/SCRUM-113) |
 
 ## 1. Scope and sources
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -28,7 +31,7 @@ This report summarises how the five members of Group 05 used AI tools across PA1
 | Trần Nguyễn Công Chung (`itzchugnn`) | QA Lead | [`ai_log_chung.md`](../../../ai_log/ai_log_chung.md) |
 | Nguyễn Thành Dự (`ThanhDu14`) | DevOps & Release Lead | [`ai_log_thanhdu.md`](../../../ai_log/ai_log_thanhdu.md) |
 
-The logs were read only; none was modified. Gaps are reported as findings for each owner to fix (§8). Entries that exist only on open PR branches would be *pending* (Appendix B) and are not in the totals.
+The original audit read the five logs at `89d5e8ed`. The 25 December supplement covers subsequent changes through `f9ed936c` and the two new entries by Hưng in this update. Gaps are reported as findings for each owner to fix (§8). Entries that exist only on open PR branches would be *pending* (Appendix B) and are not in the totals.
 
 ## 2. Counting method
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -204,13 +207,13 @@ Counts are entries that have the field or section. "Prompt / AI output / Decisio
 ### 8.2. Gaps per member (findings, not fixes)
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
-**Hưng** (`ai_log_hung.md`)
-- **Field 7 (chat history):** every entry says no screenshot or chat history is attached and uses the log itself as the declaration. No entry gives a conversation reference in field 7. Nine entries (Mục 11–13, 15–18, 24, 25) do contain an Antigravity session ID, but only in the preserved original record, not in field 7. Several fields say the conversation still exists ("còn hội thoại, chưa xuất", e.g. Mục 39–43). The request from the PR #155 discussion (add a reference such as tool + session title/ID + date, "available on request", or state "not available") is still open.
-- **Hours:** field 2 has a confirmed hour only in Mục 39, 40, 45, 77 (Antigravity part), 100 and 103. Mục 1–38 keep the historical hours in the original record but field 2 marks them unconfirmed; 93 entries have no hour at all.
-- **Model:** Mục 79–99, 101, 102, 104–140 (Codex) and 100, 103 (Antigravity) say the model and app version are not confirmed; Mục 19–23 and 25 give no model version.
+**Hưng at the original cutoff `89d5e8ed`** ([updated assessment below](#821-hưng-follow-up-on-25-december-2026))
+- **Field 7 (chat history):** at the cutoff, every entry said no screenshot or chat history is attached and uses the log itself as the declaration. No entry gave a conversation reference in field 7. Nine entries (Mục 11–13, 15–18, 24, 25) do contain an Antigravity session ID, but only in the preserved original record, not in field 7. Several fields say the conversation still exists ("còn hội thoại, chưa xuất", e.g. Mục 39–43). The request in PR #155 for a conversation reference or explicit availability status was open at that time. See §8.2.1 for the subsequent matches.
+- **Hours:** at the cutoff, field 2 had a confirmed hour only in Mục 39, 40, 45, 77 (Antigravity part), 100 and 103. The original records for 1–13 and 15–38 included times that still needed confirmation. The remaining 97 entries lacked a confirmed access hour, including 14. The times in 80, 88 and 94 refer to test data or a meeting.
+- **Model:** Mục 79–99, 101, 102, 104–140 (Codex) and 100, 103 (Antigravity) lacked a confirmed model and app version at the cutoff. Mục 19–23 and 25 had no model version.
 - **Self-verification:** 108 of 140 entries record no own check by Hưng (§6.2). This is declared honestly, but it is the largest AI-only share in the team.
 - **Prompts:** Mục 1–38 keep the original prompt or summary and say it has not been checked against a chat export.
-- **PR without an entry:** the description of #185 (14/12) says its log entry was deferred until #183 and #184 merged. No entry on `main` covers that PR.
+- **PR #185:** the log entry deferred during #183 and #184 was absent at the cutoff. [AI-142](../../../ai_log/ai_log_hung.md#ai-142) now documents the fix, its tests and the review.
 
 **Duy** (`ai_log_duy.md`)
 - Mục 26: no session start hour and no session ID.
@@ -218,13 +221,13 @@ Counts are entries that have the field or section. "Prompt / AI output / Decisio
 - PA5 Mục 34–36: verification lists results without saying who ran them (§6.2).
 - The v0.2 refresh session is now logged (Mục 37). The v0.3 refresh session (25/12) is not logged; Duy decides on that entry.
 
-**Hiển** (`ai_log_hien.md`)
+**Hiển at the original cutoff** (`ai_log_hien.md`)
 - **Numbering and index:** fixed. Mục 1–72 have no gap or duplicate, the index has 72 rows and the header points to Mục 58 for SCRUM-110.
 - **Student decision:** Mục 52–57 have prompt, AI response and verification, but no "Phần đã sử dụng / chỉnh sửa / bỏ" section.
 - **Own review pending:** Mục 50, 51, 57–62 and 67–72 say "Hiển cần đọc lại" (Mục 67 says it for 63–66); the log does not yet record that he did.
 - **Chat reference:** no transcript or session ID in Mục 1–23, 28–38, 52–57 and 69–72 (44 entries).
 - **Hours:** none in Mục 9, 10, 51, 57, 58, 60, 66 and 69–72; Mục 62 gives only the part of the day.
-- **PA5 coverage:** all six owned tasks have entries. No entry covers PR #200 (bugs SCRUM-131–134, merged 19/12). The v0.1 evidence path `docs/assets/jira/ai_prompts/` (Mục 1) still does not exist.
+- **PA5 coverage:** all six owned tasks have entries. PR #200 (bugs SCRUM-131–134, merged 19/12) lacked an entry at the cutoff. [PR #220](https://github.com/ThanhDu14/WikiCook/pull/220) added it as Mục 73. In Mục 74 the AI checked the earlier records. All 15 boxes for Hiển’s own review remain blank. The v0.1 evidence path `docs/assets/jira/ai_prompts/` (Mục 1) still does not exist.
 
 **Dự** (`ai_log_thanhdu.md`)
 - **Index:** the index table stops at Mục 33; Mục 34–45 have no row.
@@ -240,6 +243,22 @@ Counts are entries that have the field or section. "Prompt / AI output / Decisio
 - **Prompt and separation:** Mục 2, 4 and 6 have no prompt text; Mục 1–8 merge AI output and the student's part in one section (or have neither), so the two cannot be told apart.
 - **PA5 coverage:** no entry for SCRUM-108 (bug bash and test summary) or SCRUM-116 (final QA audit, still To Do). Mục 21 covers the design of the UC-050-01 cases, but no entry covers their execution (PR #211, 24/12). State "no AI used" or add entries when done.
 - Mục 24–26, pending in v0.2, are merged.
+
+#### 8.2.1. Hưng follow-up on 25 December 2026
+*Performed and edited by: Codex for Lê Quốc Hưng | Reviewed by: pending*
+
+The [updated log](../../../ai_log/ai_log_hung.md) has 143 numbered entries. The two indexes cover the same IDs. Field 7 now provides local session references for the newly matched OpenCode, Codex and Antigravity records. No transcripts are attached. **63 entries still lack an access hour and 33 lack a model or model version.** An entry can lack both fields. The three entries added since the cutoff have both fields.
+
+| Check | At `89d5e8ed` (140 entries) | Change within those 140 | Current branch (143 entries) |
+| --- | ---: | ---: | ---: |
+| Access hour recorded | 6 | +71 | 80 |
+| Access hour missing | 134 | −71 | 63 |
+| Model and version named | 72 | +35 | 110 |
+| Model or model version missing | 68 | −35 | 33 |
+
+- **Time evidence.** Hưng confirmed the existing times in 1–13 and 15–38. Approximate intervals remain estimates. The matching OpenCode request for 14 was sent at 00:00 ICT on 25 October. Local Codex request timestamps supply 102 and 109–140. Entries 136 and 137 refer to one request covering two tasks. Entry 77 still has an hour for its Antigravity portion only, consistent with the original count. Missing hours are 41–44, 46–76, 78–99, 101 and 104–108.
+- **Model evidence.** Hưng confirmed GPT-6.3 Astra for Codex sessions from 17 December only (102, 109–141 and 143). The Antigravity CLI session on 14 December records Gemini 4 Neon, switching from High to XHigh at 13:32, covering 100 and 103. Missing versions remain in 19–23 and 25, and the Codex model is unconfirmed in 79–99, 101 and 104–108. These two entries now count under Gemini. Application build numbers are recorded separately from model versions.
+- **Deferred work.** The 14 December [email countdown repair](https://github.com/ThanhDu14/WikiCook/pull/185) used Antigravity. Hưng selected the repair and requested parallel work. The agent performed the tests. Hiển approved and merged it on 15 December. Its new entry is [AI-142](../../../ai_log/ai_log_hung.md#ai-142) because AI-102 already covers SCRUM-97.
 
 ### 8.3. Status of the v0.1 findings
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -619,9 +638,17 @@ Dates are the first access date in the heading or the access-time field. Titles 
 ## Appendix B. Pending entries on open PR branches (not counted above)
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
-None on 25/12/2026. The open PRs (#215 and #216) change no file in `docs/ai_log/`. The 15 entries listed here in v0.2 (PRs #182, #184, #189, #190 and #191) are all on `main`; the two numbering collisions were resolved before merging.
+None at the `89d5e8ed` cutoff on 25/12/2026. PRs #215 and #216 were open at that time and changed no file in `docs/ai_log/`. The 15 entries listed here in v0.2 (PRs #182, #184, #189, #190 and #191) are all on `main`; the two numbering collisions were resolved before merging.
 
-**After the snapshot, 25 December (Codex for Lê Quốc Hưng).** [Hưng, AI-141](../../../ai_log/ai_log_hung.md#ai-141) covers regression, release evidence, the review ownership fix and PR review. This adds one PA5 entry (OpenAI, Testing, QA & peer review) to the five logs on this branch. The branch therefore contains 323 entries, 153 in PA5 and 141 by Hưng. The baseline tables above remain tied to the named commit.
+**After the snapshot, 25 December (Codex for Lê Quốc Hưng).** [Main at f9ed936c](https://github.com/ThanhDu14/WikiCook/tree/f9ed936c7d8432be5c350d7b4ce7acf8ed57d3de/docs/ai_log) contains 325 entries. [PR #221](https://github.com/ThanhDu14/WikiCook/pull/221) added AI-141 and [PR #220](https://github.com/ThanhDu14/WikiCook/pull/220) added Hiển’s Mục 73 and 74. AI-142 and AI-143 bring this branch to **327 entries**, including **157 in PA5**. Hưng has 143 entries (105 in PA5) and Hiển has 74 (25 in PA5).
+
+| Entry added since `89d5e8ed` | Work date | Tool family | Phase |
+| --- | --- | --- | --- |
+| [Hiển 73 · Registration and verification, #200](../../../ai_log/ai_log_hien.md) | 2026-12-18 to 2026-12-19 | Claude | Implementation |
+| [Hiển 74 · Search review and log checks](../../../ai_log/ai_log_hien.md) | 2026-12-25 | Claude | Testing, QA & peer review |
+| [Hưng AI-141 · RC regression, release evidence and reviews](../../../ai_log/ai_log_hung.md#ai-141) | 2026-12-25 | OpenAI | Testing, QA & peer review |
+| [Hưng AI-142 · Verification email countdown, #185](../../../ai_log/ai_log_hung.md#ai-142) | 2026-12-14 | Gemini | Implementation |
+| [Hưng AI-143 · AI log reconciliation](../../../ai_log/ai_log_hung.md#ai-143) | 2026-12-25 | OpenAI | Docs & project management |
 
 ## Appendix C. Sample AI usage notes with evidence
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*

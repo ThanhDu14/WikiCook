@@ -5,11 +5,13 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 - Mỗi mục có bảy trường khai báo và một bản ghi gốc để truy nguyên. Các model, giờ và nhận định về phần sinh viên tự làm trong phần “Bản ghi gốc” được giữ như **snapshot lịch sử**. Trạng thái hiện hành theo xác nhận của Hưng nằm ở vùng A và bảy trường của mỗi mục; nếu khác với bản gốc thì xác nhận mới được dùng để diễn giải phạm vi tự làm, không ghi đè lịch sử.
 - Không dùng giờ commit/review/merge làm giờ truy cập AI. Không lấy model hiện tại áp cho phiên cũ. Prompt tóm lược không được đổi nhãn thành nguyên văn.
 - Kết quả do Codex chạy qua công cụ là kiểm chứng do AI thực hiện. Chỉ ghi Hưng tự đọc/sửa/chạy lại khi có xác nhận riêng. Approval của reviewer không chứng minh việc Hưng tự kiểm thử.
-- Commit, source và test evidence bổ trợ đầu ra. Theo lựa chọn mới của Hưng, bản bàn giao không đính kèm screenshot/chat history và dùng AI log làm bản kê khai. Không ghi rằng đã cung cấp hoặc đối chiếu ảnh/hội thoại; không dùng ảnh tài khoản/IDE thay thế nội dung phiên.
+- Commit, source và test evidence bổ trợ đầu ra. Theo lựa chọn mới của Hưng, bản bàn giao không đính kèm screenshot/chat history và dùng AI log làm bản kê khai. Đợt bổ sung ngày 25/12 chỉ dẫn mốc truy cập và nguồn đối chiếu. Ảnh tài khoản hoặc IDE không thay thế nội dung phiên.
 - Giữ ngày lịch sử. Mục bổ sung sau phải nêu ngày công việc và ngày bổ sung; mốc chưa rõ ghi “chưa xác minh”. Trạng thái pending trong bản cũ là snapshot thời điểm đó; kết quả sau này ghi ở mục bổ sung, không ghi đè lịch sử.
 - Không xóa nội dung AI đã tạo để làm giảm phạm vi khai báo. Bản gốc bên dưới được giữ để đối chiếu, kể cả nội dung có sai sót hoặc còn cần Hưng xác nhận.
 
 ## A. HƯNG BỔ SUNG TỪ ĐÂY — vùng xác nhận
+
+**Đối chiếu ngày 25/12/2026.** Hưng xác nhận 37 mốc giờ đã ghi ở AI-001–013 và AI-015–038. Những khoảng thời gian ước lượng vẫn giữ chữ “khoảng”. AI-014 dùng thời điểm gửi lệnh trong OpenCode. Với AI-102, AI-109–141 và AI-143, Hưng xác nhận GPT-6.3 Astra cho các phiên Codex từ 17/12. Giờ lấy từ yêu cầu tương ứng trong lịch sử, theo UTC+7. Trường 2 ghi một mốc truy cập, không suy ra thời lượng. AI-100, AI-103 và AI-142 dùng lịch sử Antigravity ngày 14/12. Các ghi chú ngày 08 và 09/12 phản ánh thời điểm ghi. [Báo cáo §8.2.1](../management/reports/sprint-05/ai-usage-report.md#821-hưng-follow-up-on-25-december-2026) liệt kê 63 mục còn thiếu giờ và 33 mục còn thiếu model hoặc phiên bản.
 
 **Bổ sung ngày 09/12/2026 — hợp nhất các nhánh PA5:** AI-079–083 là năm phiên có thật đã ghi riêng trên #164/#146/#165/#166/#167, được xếp liền mạch theo ID đã dành trước. Chỉ AI-001–078 thuộc đợt xác nhận ngày 08/12; model, phiên bản ứng dụng, giờ và phần tự kiểm chứng của các phiên mới vẫn theo khai báo riêng, không tự suy từ lần xác nhận cũ. AI-084 ghi lượt đồng bộ hiện tại. Các câu “chưa merge/chưa nhập bản ghi khác” trong mục cũ mô tả lúc soạn nhánh, không phải trạng thái GitHub sau đồng bộ. Bản log chung không đưa code/test report của PR chưa merge vào main; link báo cáo của nhánh khác được ghim SHA. C4 trong AI-083 chỉ chốt đoạn SCRUM-112, không tự xác nhận mọi mục 079–084.
 
@@ -17,44 +19,44 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 
 | ID / tới mục | Tool + model/phiên bản/nền tảng đã xác nhận | Ngày giờ truy cập + nguồn xác minh (UTC+7) | Prompt/chat hoặc ảnh hội thoại | Phần Hưng tự làm/sửa/kiểm chứng + kết quả thực tế | Ngày Hưng xác nhận / điều chưa khôi phục được |
 | --- | --- | --- | --- | --- | --- |
-| [AI-001](#ai-001) | Hưng xác nhận công cụ/model theo bản ghi cũ: Google Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ cụ thể chưa được Hưng xác nhận | Theo lựa chọn của Hưng: không đính kèm ảnh/hội thoại; dùng nhật ký tự khai để kê khai việc sử dụng AI | Chủ yếu nêu yêu cầu và đọc đầu ra; chưa xác nhận đã tự sửa hoặc kiểm chứng độc lập | 08/12/2026; xác nhận này thay thế các diễn giải về phần tự làm chưa được xác nhận trong bản cũ; giờ truy cập còn chưa xác định |
-| [AI-002](#ai-002) | Hưng xác nhận công cụ/model theo bản ghi cũ: Google Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ cụ thể chưa được Hưng xác nhận | Theo lựa chọn của Hưng: không đính kèm ảnh/hội thoại; dùng nhật ký tự khai để kê khai việc sử dụng AI | Chủ yếu nêu yêu cầu và đọc đầu ra; chưa xác nhận đã tự sửa hoặc kiểm chứng độc lập | 08/12/2026; xác nhận này thay thế các diễn giải về phần tự làm chưa được xác nhận trong bản cũ; giờ truy cập còn chưa xác định |
-| [AI-003](#ai-003) | Hưng xác nhận công cụ/model theo bản ghi cũ: Google Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ cụ thể chưa được Hưng xác nhận | Theo lựa chọn của Hưng: không đính kèm ảnh/hội thoại; dùng nhật ký tự khai để kê khai việc sử dụng AI | Chủ yếu nêu yêu cầu và đọc đầu ra; chưa xác nhận đã tự sửa hoặc kiểm chứng độc lập | 08/12/2026; xác nhận này thay thế các diễn giải về phần tự làm chưa được xác nhận trong bản cũ; giờ truy cập còn chưa xác định |
-| [AI-004](#ai-004) | Hưng xác nhận công cụ/model theo bản ghi cũ: Google Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ cụ thể chưa được Hưng xác nhận | Theo lựa chọn của Hưng: không đính kèm ảnh/hội thoại; dùng nhật ký tự khai để kê khai việc sử dụng AI | Chủ yếu nêu yêu cầu và đọc đầu ra; chưa xác nhận đã tự sửa hoặc kiểm chứng độc lập | 08/12/2026; xác nhận này thay thế các diễn giải về phần tự làm chưa được xác nhận trong bản cũ; giờ truy cập còn chưa xác định |
-| [AI-005](#ai-005) | Hưng xác nhận công cụ/model theo bản ghi cũ: Google Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ cụ thể chưa được Hưng xác nhận | Theo lựa chọn của Hưng: không đính kèm ảnh/hội thoại; dùng nhật ký tự khai để kê khai việc sử dụng AI | Chủ yếu nêu yêu cầu và đọc đầu ra; chưa xác nhận đã tự sửa hoặc kiểm chứng độc lập | 08/12/2026; xác nhận này thay thế các diễn giải về phần tự làm chưa được xác nhận trong bản cũ; giờ truy cập còn chưa xác định |
-| [AI-006](#ai-006) | Hưng xác nhận công cụ/model theo bản ghi cũ: Google Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ cụ thể chưa được Hưng xác nhận | Theo lựa chọn của Hưng: không đính kèm ảnh/hội thoại; dùng nhật ký tự khai để kê khai việc sử dụng AI | Chủ yếu nêu yêu cầu và đọc đầu ra; chưa xác nhận đã tự sửa hoặc kiểm chứng độc lập | 08/12/2026; xác nhận này thay thế các diễn giải về phần tự làm chưa được xác nhận trong bản cũ; giờ truy cập còn chưa xác định |
-| [AI-007](#ai-007) | Hưng xác nhận công cụ/model theo bản cũ: Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng nhớ đã đối chiếu dữ kiện họp và tiến độ/Jira, tự chỉnh phần cần thiết nhưng không nêu được từng thay đổi; AI chủ yếu hỗ trợ bố cục, diễn đạt và tổng hợp từ dữ kiện Hưng cung cấp | 08/12/2026; giờ truy cập cụ thể chưa xác nhận; phạm vi đối chiếu theo trí nhớ, không có danh sách chỉnh sửa từng chi tiết |
-| [AI-008](#ai-008) | Hưng xác nhận công cụ/model theo bản cũ: Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng nhớ đã đối chiếu dữ kiện họp và tiến độ/Jira, tự chỉnh phần cần thiết nhưng không nêu được từng thay đổi; AI chủ yếu hỗ trợ bố cục, diễn đạt và tổng hợp từ dữ kiện Hưng cung cấp | 08/12/2026; giờ truy cập cụ thể chưa xác nhận; phạm vi đối chiếu theo trí nhớ, không có danh sách chỉnh sửa từng chi tiết |
-| [AI-009](#ai-009) | Hưng xác nhận công cụ/model theo bản cũ: Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng nhớ đã đối chiếu dữ kiện họp và tiến độ/Jira, tự chỉnh phần cần thiết nhưng không nêu được từng thay đổi; AI chủ yếu hỗ trợ bố cục, diễn đạt và tổng hợp từ dữ kiện Hưng cung cấp | 08/12/2026; giờ truy cập cụ thể chưa xác nhận; phạm vi đối chiếu theo trí nhớ, không có danh sách chỉnh sửa từng chi tiết |
-| [AI-010](#ai-010) | Hưng xác nhận công cụ/model theo bản cũ: Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng nhớ đã đối chiếu dữ kiện họp và tiến độ/Jira, tự chỉnh phần cần thiết nhưng không nêu được từng thay đổi; AI chủ yếu hỗ trợ bố cục, diễn đạt và tổng hợp từ dữ kiện Hưng cung cấp | 08/12/2026; giờ truy cập cụ thể chưa xác nhận; phạm vi đối chiếu theo trí nhớ, không có danh sách chỉnh sửa từng chi tiết |
-| [AI-011](#ai-011) | Hưng xác nhận theo bản cũ: Antigravity, Gemini 3.8 Flash; phiên bản ứng dụng chưa xác định | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa được Hưng xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng có tự đối chiếu spec/thiết kế hoặc tự sửa tài liệu; không nhớ chi tiết hơn, giữ xác nhận chung và không thêm ví dụ | 08/12/2026; không khôi phục được phạm vi/ví dụ chi tiết; không tự điền |
-| [AI-012](#ai-012) | Hưng xác nhận theo bản cũ: Antigravity, Gemini 3.8 Flash; phiên bản ứng dụng chưa xác định | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa được Hưng xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng có tự đối chiếu spec/thiết kế hoặc tự sửa tài liệu; không nhớ chi tiết hơn, giữ xác nhận chung và không thêm ví dụ | 08/12/2026; không khôi phục được phạm vi/ví dụ chi tiết; không tự điền |
-| [AI-013](#ai-013) | Hưng xác nhận theo bản cũ: Antigravity, Gemini 3.8 Flash; phiên bản ứng dụng chưa xác định | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa được Hưng xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng có tự đối chiếu spec/thiết kế hoặc tự sửa tài liệu; không nhớ chi tiết hơn, giữ xác nhận chung và không thêm ví dụ | 08/12/2026; không khôi phục được phạm vi/ví dụ chi tiết; không tự điền |
-| [AI-014](#ai-014) | Hưng xác nhận theo bản cũ: OpenCode, GPT-6.1-sol; phiên bản ứng dụng chưa xác định | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa được Hưng xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng có tự đối chiếu spec/thiết kế hoặc tự sửa tài liệu; không nhớ chi tiết hơn, giữ xác nhận chung và không thêm ví dụ | 08/12/2026; không khôi phục được phạm vi/ví dụ chi tiết; không tự điền |
-| [AI-015](#ai-015) | Hưng xác nhận theo bản cũ: Antigravity, Gemini 3.8 Flash; phiên bản ứng dụng chưa xác định | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa được Hưng xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng có tự đối chiếu spec/thiết kế hoặc tự sửa tài liệu; không nhớ chi tiết hơn, giữ xác nhận chung và không thêm ví dụ | 08/12/2026; không khôi phục được phạm vi/ví dụ chi tiết; không tự điền |
-| [AI-016](#ai-016) | Hưng xác nhận theo bản cũ: Antigravity, Gemini 3.8 Flash; phiên bản ứng dụng chưa xác định | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa được Hưng xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng có tự đối chiếu spec/thiết kế hoặc tự sửa tài liệu; không nhớ chi tiết hơn, giữ xác nhận chung và không thêm ví dụ | 08/12/2026; không khôi phục được phạm vi/ví dụ chi tiết; không tự điền |
-| [AI-017](#ai-017) | Hưng xác nhận Antigravity/Gemini theo đúng mức cụ thể của bản cũ (Gemini 3.8 Flash); không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Chủ yếu nêu yêu cầu và đọc đầu ra; chưa xác nhận tự chỉnh sửa hoặc kiểm chứng độc lập | 08/12/2026; xác nhận hiện tại thay thế các khẳng định về tự chỉnh/kiểm chứng chưa được xác nhận trong bản cũ |
-| [AI-018](#ai-018) | Hưng xác nhận Antigravity/Gemini theo đúng mức cụ thể của bản cũ (Gemini 3.8 Flash); không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Chủ yếu nêu yêu cầu và đọc đầu ra; chưa xác nhận tự chỉnh sửa hoặc kiểm chứng độc lập | 08/12/2026; xác nhận hiện tại thay thế các khẳng định về tự chỉnh/kiểm chứng chưa được xác nhận trong bản cũ |
-| [AI-019](#ai-019) | Hưng xác nhận Antigravity/Gemini theo đúng mức cụ thể của bản cũ (chưa có phiên bản model cụ thể); không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI viết/sửa code và chạy Maven/Testcontainers; Hưng nêu yêu cầu, đọc phản hồi/kết quả, chưa xác nhận tự chạy lại | 08/12/2026; không suy model/giờ hoặc kết quả tự chạy từ dữ liệu Git/test |
-| [AI-020](#ai-020) | Hưng xác nhận Antigravity/Gemini theo đúng mức cụ thể của bản cũ (chưa có phiên bản model cụ thể); không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI viết/sửa code và chạy Maven/Testcontainers; Hưng nêu yêu cầu, đọc phản hồi/kết quả, chưa xác nhận tự chạy lại | 08/12/2026; không suy model/giờ hoặc kết quả tự chạy từ dữ liệu Git/test |
-| [AI-021](#ai-021) | Hưng xác nhận Antigravity/Gemini theo đúng mức cụ thể của bản cũ (chưa có phiên bản model cụ thể); không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI viết/sửa code và chạy Maven/Testcontainers; Hưng nêu yêu cầu, đọc phản hồi/kết quả, chưa xác nhận tự chạy lại | 08/12/2026; không suy model/giờ hoặc kết quả tự chạy từ dữ liệu Git/test |
-| [AI-022](#ai-022) | Hưng xác nhận Antigravity/Gemini theo đúng mức cụ thể của bản cũ (chưa có phiên bản model cụ thể); không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI viết/sửa code và chạy Maven/Testcontainers; Hưng nêu yêu cầu, đọc phản hồi/kết quả, chưa xác nhận tự chạy lại | 08/12/2026; không suy model/giờ hoặc kết quả tự chạy từ dữ liệu Git/test |
-| [AI-023](#ai-023) | Hưng xác nhận Antigravity/Gemini theo đúng mức cụ thể của bản cũ (chưa có phiên bản model cụ thể); không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI viết/sửa code và chạy Maven/Testcontainers; Hưng nêu yêu cầu, đọc phản hồi/kết quả, chưa xác nhận tự chạy lại | 08/12/2026; không suy model/giờ hoặc kết quả tự chạy từ dữ liệu Git/test |
-| [AI-024](#ai-024) | Hưng xác nhận Antigravity/Gemini theo đúng mức cụ thể của bản cũ (Gemini 3.8 Flash); không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Chủ yếu nêu yêu cầu và đọc đầu ra; chưa xác nhận tự chỉnh sửa hoặc kiểm chứng độc lập | 08/12/2026; xác nhận hiện tại thay thế các khẳng định về tự chỉnh/kiểm chứng chưa được xác nhận trong bản cũ |
-| [AI-025](#ai-025) | Hưng xác nhận theo bản cũ: Google Antigravity / OpenCode (Gemini / GPT, chưa xác định phiên bản model cụ thể); không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng cung cấp dữ kiện, tự đối chiếu/chỉnh tài liệu theo họp, Jira hoặc tài liệu nguồn; không nhớ từng thay đổi; các bản nháp trước họp giữ đúng trạng thái nháp | 08/12/2026; không tự thêm ví dụ chỉnh sửa hoặc xác nhận một cuộc họp chỉ từ bản nháp |
-| [AI-026](#ai-026) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Sonnet 5.5 cho phần hiện thực; Claude Haiku 5.5 cho đọc ngữ cảnh đầu phiên; không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI viết/sửa code và chạy test/build/browser; Hưng nêu yêu cầu, đọc kết quả, chưa xác nhận tự chạy lại | 08/12/2026; không tự quy số liệu AI chạy thành kiểm chứng độc lập của Hưng |
-| [AI-027](#ai-027) | Hưng xác nhận theo bản cũ: Antigravity AI Assistant, gemini-3.8-flash-high; không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng cung cấp dữ kiện, tự đối chiếu/chỉnh tài liệu theo họp, Jira hoặc tài liệu nguồn; không nhớ từng thay đổi; các bản nháp trước họp giữ đúng trạng thái nháp | 08/12/2026; không tự thêm ví dụ chỉnh sửa hoặc xác nhận một cuộc họp chỉ từ bản nháp |
-| [AI-028](#ai-028) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Sonnet 5.5; không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng cung cấp dữ kiện, tự đối chiếu/chỉnh tài liệu theo họp, Jira hoặc tài liệu nguồn; không nhớ từng thay đổi; các bản nháp trước họp giữ đúng trạng thái nháp | 08/12/2026; không tự thêm ví dụ chỉnh sửa hoặc xác nhận một cuộc họp chỉ từ bản nháp |
-| [AI-029](#ai-029) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Sonnet 5.5; không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng cung cấp dữ kiện, tự đối chiếu/chỉnh tài liệu theo họp, Jira hoặc tài liệu nguồn; không nhớ từng thay đổi; các bản nháp trước họp giữ đúng trạng thái nháp | 08/12/2026; không tự thêm ví dụ chỉnh sửa hoặc xác nhận một cuộc họp chỉ từ bản nháp |
-| [AI-030](#ai-030) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Sonnet 5.5; không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI viết/sửa code và chạy test/build/browser; Hưng nêu yêu cầu, đọc kết quả, chưa xác nhận tự chạy lại | 08/12/2026; không tự quy số liệu AI chạy thành kiểm chứng độc lập của Hưng |
-| [AI-031](#ai-031) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Sonnet 5.5; không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng cung cấp dữ kiện, tự đối chiếu/chỉnh tài liệu theo họp, Jira hoặc tài liệu nguồn; không nhớ từng thay đổi; các bản nháp trước họp giữ đúng trạng thái nháp | 08/12/2026; không tự thêm ví dụ chỉnh sửa hoặc xác nhận một cuộc họp chỉ từ bản nháp |
-| [AI-032](#ai-032) | Hưng xác nhận theo bản cũ: Claude Code CLI, chủ yếu Claude Opus 5.5 và một số bước Claude Sonnet 5.5; không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI thao tác công cụ, sửa file và chạy lệnh; Hưng nêu yêu cầu, đọc kết quả và quyết định cho đăng review hoặc merge | 08/12/2026; không quy các lệnh/kết quả AI chạy thành kiểm chứng độc lập của Hưng; bản nháp trước họp giữ đúng trạng thái nháp |
-| [AI-033](#ai-033) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Opus 5.5; không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI thao tác công cụ, sửa file và chạy lệnh; Hưng nêu yêu cầu, đọc kết quả và quyết định cho đăng review hoặc merge | 08/12/2026; không quy các lệnh/kết quả AI chạy thành kiểm chứng độc lập của Hưng; bản nháp trước họp giữ đúng trạng thái nháp |
-| [AI-034](#ai-034) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Opus 5.5; không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI thao tác công cụ, sửa file và chạy lệnh; Hưng nêu yêu cầu, đọc kết quả và quyết định cho đăng review hoặc merge ; dữ kiện họp do Hưng cung cấp hoặc xác nhận từ họp/ghi chép thực tế, AI tổng hợp và diễn đạt | 08/12/2026; không quy các lệnh/kết quả AI chạy thành kiểm chứng độc lập của Hưng; bản nháp trước họp giữ đúng trạng thái nháp |
-| [AI-035](#ai-035) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Opus 5.5; không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI thao tác công cụ, sửa file và chạy lệnh; Hưng nêu yêu cầu, đọc kết quả và quyết định cho đăng review hoặc merge | 08/12/2026; không quy các lệnh/kết quả AI chạy thành kiểm chứng độc lập của Hưng; bản nháp trước họp giữ đúng trạng thái nháp |
-| [AI-036](#ai-036) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Opus 5.5; không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI thao tác công cụ, sửa file và chạy lệnh; Hưng nêu yêu cầu, đọc kết quả và quyết định cho đăng review hoặc merge ; dữ kiện họp do Hưng cung cấp hoặc xác nhận từ họp/ghi chép thực tế, AI tổng hợp và diễn đạt | 08/12/2026; không quy các lệnh/kết quả AI chạy thành kiểm chứng độc lập của Hưng; bản nháp trước họp giữ đúng trạng thái nháp |
-| [AI-037](#ai-037) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Opus 5.5; không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI thao tác công cụ, sửa file và chạy lệnh; Hưng nêu yêu cầu, đọc kết quả và quyết định cho đăng review hoặc merge | 08/12/2026; không quy các lệnh/kết quả AI chạy thành kiểm chứng độc lập của Hưng; bản nháp trước họp giữ đúng trạng thái nháp |
-| [AI-038](#ai-038) | Hưng xác nhận theo bản cũ: Google Antigravity CLI trên Linux, Gemini 4 (không suy thêm định danh model); không tự điền phiên bản ứng dụng | Ngày theo bản ghi cũ; giờ truy cập cụ thể chưa xác nhận | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI thao tác công cụ, sửa file và chạy lệnh; Hưng nêu yêu cầu, đọc kết quả và quyết định cho đăng review hoặc merge ; dữ kiện họp do Hưng cung cấp hoặc xác nhận từ họp/ghi chép thực tế, AI tổng hợp và diễn đạt | 08/12/2026; không quy các lệnh/kết quả AI chạy thành kiểm chứng độc lập của Hưng; bản nháp trước họp giữ đúng trạng thái nháp |
+| [AI-001](#ai-001) | Hưng xác nhận công cụ/model theo bản ghi cũ: Google Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | 2026-10-15, 00:15–01:20 (UTC+7) | Theo lựa chọn của Hưng: không đính kèm ảnh/hội thoại; dùng nhật ký tự khai để kê khai việc sử dụng AI | Chủ yếu nêu yêu cầu và đọc đầu ra; chưa xác nhận đã tự sửa hoặc kiểm chứng độc lập | 08/12/2026; xác nhận này thay thế các diễn giải về phần tự làm chưa được xác nhận trong bản cũ; Hưng xác nhận giờ trong bản gốc ngày 25/12/2026 |
+| [AI-002](#ai-002) | Hưng xác nhận công cụ/model theo bản ghi cũ: Google Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | 2026-10-16, 09:15–09:55 (UTC+7) | Theo lựa chọn của Hưng: không đính kèm ảnh/hội thoại; dùng nhật ký tự khai để kê khai việc sử dụng AI | Chủ yếu nêu yêu cầu và đọc đầu ra; chưa xác nhận đã tự sửa hoặc kiểm chứng độc lập | 08/12/2026; xác nhận này thay thế các diễn giải về phần tự làm chưa được xác nhận trong bản cũ; Hưng xác nhận giờ trong bản gốc ngày 25/12/2026 |
+| [AI-003](#ai-003) | Hưng xác nhận công cụ/model theo bản ghi cũ: Google Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | 2026-10-16, 10:00–10:35 (UTC+7) | Theo lựa chọn của Hưng: không đính kèm ảnh/hội thoại; dùng nhật ký tự khai để kê khai việc sử dụng AI | Chủ yếu nêu yêu cầu và đọc đầu ra; chưa xác nhận đã tự sửa hoặc kiểm chứng độc lập | 08/12/2026; xác nhận này thay thế các diễn giải về phần tự làm chưa được xác nhận trong bản cũ; Hưng xác nhận giờ trong bản gốc ngày 25/12/2026 |
+| [AI-004](#ai-004) | Hưng xác nhận công cụ/model theo bản ghi cũ: Google Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | 2026-10-16, 10:35–11:00 (UTC+7) | Theo lựa chọn của Hưng: không đính kèm ảnh/hội thoại; dùng nhật ký tự khai để kê khai việc sử dụng AI | Chủ yếu nêu yêu cầu và đọc đầu ra; chưa xác nhận đã tự sửa hoặc kiểm chứng độc lập | 08/12/2026; xác nhận này thay thế các diễn giải về phần tự làm chưa được xác nhận trong bản cũ; Hưng xác nhận giờ trong bản gốc ngày 25/12/2026 |
+| [AI-005](#ai-005) | Hưng xác nhận công cụ/model theo bản ghi cũ: Google Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | 2026-10-16, 16:45–17:35 (UTC+7) | Theo lựa chọn của Hưng: không đính kèm ảnh/hội thoại; dùng nhật ký tự khai để kê khai việc sử dụng AI | Chủ yếu nêu yêu cầu và đọc đầu ra; chưa xác nhận đã tự sửa hoặc kiểm chứng độc lập | 08/12/2026; xác nhận này thay thế các diễn giải về phần tự làm chưa được xác nhận trong bản cũ; Hưng xác nhận giờ trong bản gốc ngày 25/12/2026 |
+| [AI-006](#ai-006) | Hưng xác nhận công cụ/model theo bản ghi cũ: Google Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | 2026-10-16, 17:35–18:20 (UTC+7) | Theo lựa chọn của Hưng: không đính kèm ảnh/hội thoại; dùng nhật ký tự khai để kê khai việc sử dụng AI | Chủ yếu nêu yêu cầu và đọc đầu ra; chưa xác nhận đã tự sửa hoặc kiểm chứng độc lập | 08/12/2026; xác nhận này thay thế các diễn giải về phần tự làm chưa được xác nhận trong bản cũ; Hưng xác nhận giờ trong bản gốc ngày 25/12/2026 |
+| [AI-007](#ai-007) | Hưng xác nhận công cụ/model theo bản cũ: Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | 2026-10-18, 09:30–11:00, 2026-10-19, 17:00–17:35 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng nhớ đã đối chiếu dữ kiện họp và tiến độ/Jira, tự chỉnh phần cần thiết nhưng không nêu được từng thay đổi; AI chủ yếu hỗ trợ bố cục, diễn đạt và tổng hợp từ dữ kiện Hưng cung cấp | 08/12/2026; Hưng xác nhận giờ trong bản gốc ngày 25/12/2026. Phạm vi đối chiếu theo trí nhớ, không có danh sách chỉnh sửa từng chi tiết |
+| [AI-008](#ai-008) | Hưng xác nhận công cụ/model theo bản cũ: Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | 2026-10-19, 17:35–17:55 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng nhớ đã đối chiếu dữ kiện họp và tiến độ/Jira, tự chỉnh phần cần thiết nhưng không nêu được từng thay đổi; AI chủ yếu hỗ trợ bố cục, diễn đạt và tổng hợp từ dữ kiện Hưng cung cấp | 08/12/2026; Hưng xác nhận giờ trong bản gốc ngày 25/12/2026. Phạm vi đối chiếu theo trí nhớ, không có danh sách chỉnh sửa từng chi tiết |
+| [AI-009](#ai-009) | Hưng xác nhận công cụ/model theo bản cũ: Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | 2026-10-20, 20:15–21:50 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng nhớ đã đối chiếu dữ kiện họp và tiến độ/Jira, tự chỉnh phần cần thiết nhưng không nêu được từng thay đổi; AI chủ yếu hỗ trợ bố cục, diễn đạt và tổng hợp từ dữ kiện Hưng cung cấp | 08/12/2026; Hưng xác nhận giờ trong bản gốc ngày 25/12/2026. Phạm vi đối chiếu theo trí nhớ, không có danh sách chỉnh sửa từng chi tiết |
+| [AI-010](#ai-010) | Hưng xác nhận công cụ/model theo bản cũ: Antigravity, Gemini 3.8 Flash; không tự bổ sung phiên bản ứng dụng | 2026-10-21, 20:00–21:45 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng nhớ đã đối chiếu dữ kiện họp và tiến độ/Jira, tự chỉnh phần cần thiết nhưng không nêu được từng thay đổi; AI chủ yếu hỗ trợ bố cục, diễn đạt và tổng hợp từ dữ kiện Hưng cung cấp | 08/12/2026; Hưng xác nhận giờ trong bản gốc ngày 25/12/2026. Phạm vi đối chiếu theo trí nhớ, không có danh sách chỉnh sửa từng chi tiết |
+| [AI-011](#ai-011) | Hưng xác nhận theo bản cũ: Antigravity, Gemini 3.8 Flash; phiên bản ứng dụng chưa xác định | 2026-10-24, 19:15–19:30 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng có tự đối chiếu spec/thiết kế hoặc tự sửa tài liệu; không nhớ chi tiết hơn, giữ xác nhận chung và không thêm ví dụ | 08/12/2026; không khôi phục được phạm vi/ví dụ chi tiết; không tự điền |
+| [AI-012](#ai-012) | Hưng xác nhận theo bản cũ: Antigravity, Gemini 3.8 Flash; phiên bản ứng dụng chưa xác định | 2026-10-24, 19:45–19:55 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng có tự đối chiếu spec/thiết kế hoặc tự sửa tài liệu; không nhớ chi tiết hơn, giữ xác nhận chung và không thêm ví dụ | 08/12/2026; không khôi phục được phạm vi/ví dụ chi tiết; không tự điền |
+| [AI-013](#ai-013) | Hưng xác nhận theo bản cũ: Antigravity, Gemini 3.8 Flash; phiên bản ứng dụng chưa xác định | 2026-10-24, 20:06–20:25 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng có tự đối chiếu spec/thiết kế hoặc tự sửa tài liệu; không nhớ chi tiết hơn, giữ xác nhận chung và không thêm ví dụ | 08/12/2026; không khôi phục được phạm vi/ví dụ chi tiết; không tự điền |
+| [AI-014](#ai-014) | OpenCode 2.1.4, GPT-6.1-sol theo bản ghi đã được Hưng xác nhận | 25/10/2026, 00:00 (UTC+7), lệnh /speckit-plan trong OpenCode | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng có tự đối chiếu spec/thiết kế hoặc tự sửa tài liệu; không nhớ chi tiết hơn, giữ xác nhận chung và không thêm ví dụ | 08/12/2026; không khôi phục được phạm vi/ví dụ chi tiết; không tự điền |
+| [AI-015](#ai-015) | Hưng xác nhận theo bản cũ: Antigravity, Gemini 3.8 Flash; phiên bản ứng dụng chưa xác định | 2026-10-28, 00:05–00:20 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng có tự đối chiếu spec/thiết kế hoặc tự sửa tài liệu; không nhớ chi tiết hơn, giữ xác nhận chung và không thêm ví dụ | 08/12/2026; không khôi phục được phạm vi/ví dụ chi tiết; không tự điền |
+| [AI-016](#ai-016) | Hưng xác nhận theo bản cũ: Antigravity, Gemini 3.8 Flash; phiên bản ứng dụng chưa xác định | 2026-10-28, 00:22–00:35 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng có tự đối chiếu spec/thiết kế hoặc tự sửa tài liệu; không nhớ chi tiết hơn, giữ xác nhận chung và không thêm ví dụ | 08/12/2026; không khôi phục được phạm vi/ví dụ chi tiết; không tự điền |
+| [AI-017](#ai-017) | Hưng xác nhận Antigravity/Gemini theo đúng mức cụ thể của bản cũ (Gemini 3.8 Flash); không tự điền phiên bản ứng dụng | 2026-10-28, 22:27–22:45 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Chủ yếu nêu yêu cầu và đọc đầu ra; chưa xác nhận tự chỉnh sửa hoặc kiểm chứng độc lập | 08/12/2026; xác nhận hiện tại thay thế các khẳng định về tự chỉnh/kiểm chứng chưa được xác nhận trong bản cũ |
+| [AI-018](#ai-018) | Hưng xác nhận Antigravity/Gemini theo đúng mức cụ thể của bản cũ (Gemini 3.8 Flash); không tự điền phiên bản ứng dụng | 2026-10-28, 23:08–23:25 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Chủ yếu nêu yêu cầu và đọc đầu ra; chưa xác nhận tự chỉnh sửa hoặc kiểm chứng độc lập | 08/12/2026; xác nhận hiện tại thay thế các khẳng định về tự chỉnh/kiểm chứng chưa được xác nhận trong bản cũ |
+| [AI-019](#ai-019) | Hưng xác nhận Antigravity/Gemini theo đúng mức cụ thể của bản cũ (chưa có phiên bản model cụ thể); không tự điền phiên bản ứng dụng | 2026-10-29, 14:30–15:15 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI viết/sửa code và chạy Maven/Testcontainers; Hưng nêu yêu cầu, đọc phản hồi/kết quả, chưa xác nhận tự chạy lại | 08/12/2026; không suy model/giờ hoặc kết quả tự chạy từ dữ liệu Git/test |
+| [AI-020](#ai-020) | Hưng xác nhận Antigravity/Gemini theo đúng mức cụ thể của bản cũ (chưa có phiên bản model cụ thể); không tự điền phiên bản ứng dụng | 2026-10-31, 19:30–20:10 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI viết/sửa code và chạy Maven/Testcontainers; Hưng nêu yêu cầu, đọc phản hồi/kết quả, chưa xác nhận tự chạy lại | 08/12/2026; không suy model/giờ hoặc kết quả tự chạy từ dữ liệu Git/test |
+| [AI-021](#ai-021) | Hưng xác nhận Antigravity/Gemini theo đúng mức cụ thể của bản cũ (chưa có phiên bản model cụ thể); không tự điền phiên bản ứng dụng | 2026-11-01, 13:30–13:52 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI viết/sửa code và chạy Maven/Testcontainers; Hưng nêu yêu cầu, đọc phản hồi/kết quả, chưa xác nhận tự chạy lại | 08/12/2026; không suy model/giờ hoặc kết quả tự chạy từ dữ liệu Git/test |
+| [AI-022](#ai-022) | Hưng xác nhận Antigravity/Gemini theo đúng mức cụ thể của bản cũ (chưa có phiên bản model cụ thể); không tự điền phiên bản ứng dụng | 2026-11-01, 14:02–14:10 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI viết/sửa code và chạy Maven/Testcontainers; Hưng nêu yêu cầu, đọc phản hồi/kết quả, chưa xác nhận tự chạy lại | 08/12/2026; không suy model/giờ hoặc kết quả tự chạy từ dữ liệu Git/test |
+| [AI-023](#ai-023) | Hưng xác nhận Antigravity/Gemini theo đúng mức cụ thể của bản cũ (chưa có phiên bản model cụ thể); không tự điền phiên bản ứng dụng | 2026-11-01, 23:40–23:55 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI viết/sửa code và chạy Maven/Testcontainers; Hưng nêu yêu cầu, đọc phản hồi/kết quả, chưa xác nhận tự chạy lại | 08/12/2026; không suy model/giờ hoặc kết quả tự chạy từ dữ liệu Git/test |
+| [AI-024](#ai-024) | Hưng xác nhận Antigravity/Gemini theo đúng mức cụ thể của bản cũ (Gemini 3.8 Flash); không tự điền phiên bản ứng dụng | 2026-11-06, 09:20–09:35 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Chủ yếu nêu yêu cầu và đọc đầu ra; chưa xác nhận tự chỉnh sửa hoặc kiểm chứng độc lập | 08/12/2026; xác nhận hiện tại thay thế các khẳng định về tự chỉnh/kiểm chứng chưa được xác nhận trong bản cũ |
+| [AI-025](#ai-025) | Hưng xác nhận theo bản cũ: Google Antigravity / OpenCode (Gemini / GPT, chưa xác định phiên bản model cụ thể); không tự điền phiên bản ứng dụng | 2026-11-10, 21:16–21:30 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng cung cấp dữ kiện, tự đối chiếu/chỉnh tài liệu theo họp, Jira hoặc tài liệu nguồn; không nhớ từng thay đổi; các bản nháp trước họp giữ đúng trạng thái nháp | 08/12/2026; không tự thêm ví dụ chỉnh sửa hoặc xác nhận một cuộc họp chỉ từ bản nháp |
+| [AI-026](#ai-026) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Sonnet 5.5 cho phần hiện thực; Claude Haiku 5.5 cho đọc ngữ cảnh đầu phiên; không tự điền phiên bản ứng dụng | 2026-11-15, khoảng 22:00–23:59 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI viết/sửa code và chạy test/build/browser; Hưng nêu yêu cầu, đọc kết quả, chưa xác nhận tự chạy lại | 08/12/2026; không tự quy số liệu AI chạy thành kiểm chứng độc lập của Hưng |
+| [AI-027](#ai-027) | Hưng xác nhận theo bản cũ: Antigravity AI Assistant, gemini-3.8-flash-high; không tự điền phiên bản ứng dụng | 2026-11-16, khoảng 01:00–01:30 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng cung cấp dữ kiện, tự đối chiếu/chỉnh tài liệu theo họp, Jira hoặc tài liệu nguồn; không nhớ từng thay đổi; các bản nháp trước họp giữ đúng trạng thái nháp | 08/12/2026; không tự thêm ví dụ chỉnh sửa hoặc xác nhận một cuộc họp chỉ từ bản nháp |
+| [AI-028](#ai-028) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Sonnet 5.5; không tự điền phiên bản ứng dụng | 2026-11-18, khoảng 21:00–22:30 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng cung cấp dữ kiện, tự đối chiếu/chỉnh tài liệu theo họp, Jira hoặc tài liệu nguồn; không nhớ từng thay đổi; các bản nháp trước họp giữ đúng trạng thái nháp | 08/12/2026; không tự thêm ví dụ chỉnh sửa hoặc xác nhận một cuộc họp chỉ từ bản nháp |
+| [AI-029](#ai-029) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Sonnet 5.5; không tự điền phiên bản ứng dụng | 2026-11-18, khoảng 21:30–23:00 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng cung cấp dữ kiện, tự đối chiếu/chỉnh tài liệu theo họp, Jira hoặc tài liệu nguồn; không nhớ từng thay đổi; các bản nháp trước họp giữ đúng trạng thái nháp | 08/12/2026; không tự thêm ví dụ chỉnh sửa hoặc xác nhận một cuộc họp chỉ từ bản nháp |
+| [AI-030](#ai-030) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Sonnet 5.5; không tự điền phiên bản ứng dụng | Từ 2026-11-16, khoảng 21:00 đến 2026-11-18, khoảng 22:30 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI viết/sửa code và chạy test/build/browser; Hưng nêu yêu cầu, đọc kết quả, chưa xác nhận tự chạy lại | 08/12/2026; không tự quy số liệu AI chạy thành kiểm chứng độc lập của Hưng |
+| [AI-031](#ai-031) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Sonnet 5.5; không tự điền phiên bản ứng dụng | 2026-11-19, khoảng 00:00–01:00 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | Hưng cung cấp dữ kiện, tự đối chiếu/chỉnh tài liệu theo họp, Jira hoặc tài liệu nguồn; không nhớ từng thay đổi; các bản nháp trước họp giữ đúng trạng thái nháp | 08/12/2026; không tự thêm ví dụ chỉnh sửa hoặc xác nhận một cuộc họp chỉ từ bản nháp |
+| [AI-032](#ai-032) | Hưng xác nhận theo bản cũ: Claude Code CLI, chủ yếu Claude Opus 5.5 và một số bước Claude Sonnet 5.5; không tự điền phiên bản ứng dụng | 2026-11-19, khoảng 20:00–21:50 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI thao tác công cụ, sửa file và chạy lệnh; Hưng nêu yêu cầu, đọc kết quả và quyết định cho đăng review hoặc merge | 08/12/2026; không quy các lệnh/kết quả AI chạy thành kiểm chứng độc lập của Hưng; bản nháp trước họp giữ đúng trạng thái nháp |
+| [AI-033](#ai-033) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Opus 5.5; không tự điền phiên bản ứng dụng | 2026-11-20, khoảng 12:00–13:00 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI thao tác công cụ, sửa file và chạy lệnh; Hưng nêu yêu cầu, đọc kết quả và quyết định cho đăng review hoặc merge | 08/12/2026; không quy các lệnh/kết quả AI chạy thành kiểm chứng độc lập của Hưng; bản nháp trước họp giữ đúng trạng thái nháp |
+| [AI-034](#ai-034) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Opus 5.5; không tự điền phiên bản ứng dụng | 2026-11-20, khoảng 13:00–13:30 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI thao tác công cụ, sửa file và chạy lệnh; Hưng nêu yêu cầu, đọc kết quả và quyết định cho đăng review hoặc merge ; dữ kiện họp do Hưng cung cấp hoặc xác nhận từ họp/ghi chép thực tế, AI tổng hợp và diễn đạt | 08/12/2026; không quy các lệnh/kết quả AI chạy thành kiểm chứng độc lập của Hưng; bản nháp trước họp giữ đúng trạng thái nháp |
+| [AI-035](#ai-035) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Opus 5.5; không tự điền phiên bản ứng dụng | 2026-11-21, khoảng 15:00–16:00 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI thao tác công cụ, sửa file và chạy lệnh; Hưng nêu yêu cầu, đọc kết quả và quyết định cho đăng review hoặc merge | 08/12/2026; không quy các lệnh/kết quả AI chạy thành kiểm chứng độc lập của Hưng; bản nháp trước họp giữ đúng trạng thái nháp |
+| [AI-036](#ai-036) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Opus 5.5; không tự điền phiên bản ứng dụng | 2026-11-21, khoảng 16:00–17:00 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI thao tác công cụ, sửa file và chạy lệnh; Hưng nêu yêu cầu, đọc kết quả và quyết định cho đăng review hoặc merge ; dữ kiện họp do Hưng cung cấp hoặc xác nhận từ họp/ghi chép thực tế, AI tổng hợp và diễn đạt | 08/12/2026; không quy các lệnh/kết quả AI chạy thành kiểm chứng độc lập của Hưng; bản nháp trước họp giữ đúng trạng thái nháp |
+| [AI-037](#ai-037) | Hưng xác nhận theo bản cũ: Claude Code CLI, Claude Opus 5.5; không tự điền phiên bản ứng dụng | 2026-11-21, khoảng 17:00–20:00 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI thao tác công cụ, sửa file và chạy lệnh; Hưng nêu yêu cầu, đọc kết quả và quyết định cho đăng review hoặc merge | 08/12/2026; không quy các lệnh/kết quả AI chạy thành kiểm chứng độc lập của Hưng; bản nháp trước họp giữ đúng trạng thái nháp |
+| [AI-038](#ai-038) | Hưng xác nhận theo bản cũ: Google Antigravity CLI trên Linux, Gemini 4 (không suy thêm định danh model); không tự điền phiên bản ứng dụng | 2026-11-23 12:53–2026-11-25 22:30 (UTC+7) | Không đính kèm ảnh/hội thoại theo lựa chọn Hưng; dùng AI log làm bản kê khai | AI thao tác công cụ, sửa file và chạy lệnh; Hưng nêu yêu cầu, đọc kết quả và quyết định cho đăng review hoặc merge ; dữ kiện họp do Hưng cung cấp hoặc xác nhận từ họp/ghi chép thực tế, AI tổng hợp và diễn đạt | 08/12/2026; không quy các lệnh/kết quả AI chạy thành kiểm chứng độc lập của Hưng; bản nháp trước họp giữ đúng trạng thái nháp |
 | [AI-039](#ai-039) | OpenAI Codex desktop (Linux), model Codex 6.1 Sol (High); Google Antigravity (rà soát chéo); không nhớ phiên bản app và model Antigravity | 01/12/2026, khoảng 20:30 – 21:25 (UTC+7; theo bản ghi cũ và trí nhớ, chưa đối chiếu lại timestamp gốc) | Còn hội thoại, chưa xuất; tóm lược: soạn 14 test case thủ công UC-031-01 và đối chiếu 51 file test Spec Kit (SCRUM-103) | Nêu yêu cầu, tự đọc lại 14 test case trong docs/test/test-cases.md và đối chiếu nhãn giao diện; không tự chạy script Python | 08/12/2026; thiếu phiên bản app, model/phiên bản Antigravity, timestamp chat gốc và file export hội thoại |
 | [AI-040](#ai-040) | OpenAI Codex desktop (Linux), model Codex 6.1 Sol (High); không nhớ phiên bản app | 01/12/2026, từ khoảng 20:57 (UTC+7; theo bản ghi cũ và trí nhớ, chưa rõ giờ kết thúc và chưa đối chiếu timestamp gốc) | Còn hội thoại, chưa xuất; tóm lược: gửi danh sách rà soát wizard 060 (điều hướng, bước Xem lại, trùng nguyên liệu, React key, 409, video, nhãn chưa đồng bộ, test, checklist) | Tự lập danh sách điểm rà soát gửi AI, tự mở trình duyệt kiểm tra trực quan giao diện wizard 060 và đọc phản hồi của Codex; không tự chạy lệnh test/build | 08/12/2026; thiếu phiên bản app, giờ kết thúc/timestamp chat gốc và file export hội thoại |
 | [AI-041](#ai-041) | OpenAI Codex desktop (Linux), model Codex 6.1 Sol (High); không nhớ phiên bản app | 03/12/2026 (UTC+7); không nhớ giờ | Còn hội thoại, chưa xuất; trích nguyên văn trong bản ghi: “Tạo PR cho SCRUM-103 vào main và gán Dự làm reviewer, rồi tiếp tục hoàn thiện các phần SCRUM-94 có thể làm độc lập.” | Tự mở giao diện wizard 060 kiểm tra trực quan, rà soát nội dung thay đổi và duyệt mở PR #127; không tự chạy Vitest/Playwright/build | 08/12/2026; thiếu phiên bản app, giờ truy cập cụ thể và file export hội thoại |
@@ -116,48 +118,50 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-097](#ai-097) | Codex desktop, Linux; model/phiên bản ứng dụng chưa được Hưng xác nhận cho phiên này | 11/12/2026; giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-097; nhật ký tự khai, không đính kèm lịch sử chat AI | Codex rà soát/đóng gói Git và chuẩn bị PR theo ủy quyền; không có lượt Hưng tự chạy lại mới | Trạng thái đóng gói tham chiếu Git/PR; chưa peer approve hoặc RC acceptance |
 | [AI-098](#ai-098) | Codex desktop, Linux, model và phiên bản ứng dụng chưa xác nhận | 13/12/2026, giờ truy cập chưa xác nhận | Prompt nguyên văn ở AI-098, không đính kèm lịch sử chat | Hưng giao việc, Codex sửa mã và chạy kiểm thử | Đã kiểm tra cục bộ, chờ review và RC |
 | [AI-099](#ai-099) | Codex desktop, Linux, model và phiên bản ứng dụng chưa xác nhận | 13/12/2026, giờ truy cập chưa xác nhận | Prompt nguyên văn ở AI-099 | Hưng xác nhận quyết định nhóm, Codex cập nhật tài liệu và chạy kiểm tra | Đã kiểm tra cục bộ, chưa nghiệm thu RC |
-| [AI-100](#ai-100) | Google Antigravity CLI, Linux; phiên bản ứng dụng chưa xác nhận riêng | 14/12/2026, 13:28–13:34 (UTC+7) | Prompt bàn giao PA5 ở AI-100, không đính kèm toàn bộ lịch sử chat | Hưng giao hoàn tất PR T030 và rà soát PA5; Antigravity hậu kiểm #181, đồng bộ main 4ff7481, chạy test/lint/build, commit và tạo PR | Đã kiểm tra tự động trên 4ff7481; chờ Duy review PR và nghiệm thu RC |
+| [AI-100](#ai-100) | Google Antigravity CLI trên Linux, Gemini 4 Neon (High), chuyển sang XHigh lúc 13:32 | 14/12/2026, 13:28–13:34 (UTC+7) | Prompt bàn giao PA5 ở AI-100, không đính kèm toàn bộ lịch sử chat | Hưng giao hoàn tất PR T030 và rà soát PA5; Antigravity hậu kiểm #181, đồng bộ main 4ff7481, chạy test/lint/build, commit và tạo PR | Đã kiểm tra tự động trên 4ff7481; chờ Duy review PR và nghiệm thu RC |
 | [AI-101](#ai-101) | Codex desktop, Linux; model và phiên bản ứng dụng chưa được Hưng xác nhận | 16/12/2026, giờ truy cập AI chưa xác nhận | Prompt nguyên văn ở AI-101, không đính kèm lịch sử chat | Hưng yêu cầu 21 công thức/trang; Codex sửa trang tìm kiếm, chạy test và cập nhật Spec Kit/AI log | Đã đẩy lên PR #189; 86 Vitest, 19 Maven, build và Web layout kiểm tra đạt |
-| [AI-102](#ai-102) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 17/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-102, không kèm lịch sử chat | Hưng chọn xử lý các phát hiện và yêu cầu approve, merge khi đạt. Chưa xác nhận Hưng tự kiểm thử. | SCRUM-97 — Khôi phục dị ứng, trạng thái dinh dưỡng và bộ lọc tìm kiếm |
-| [AI-103](#ai-103) | Google Antigravity CLI, Linux; phiên bản ứng dụng chưa xác nhận riêng | 14/12/2026, 13:34–13:42 (UTC+7) | Prompt bàn giao PA5 (Bước 5 & 6) ở AI-103; AI-099/AI-100 nằm trên PR #183 đang mở | Hưng giao rà soát SCRUM-92 và cập nhật tài liệu quản lý SCRUM-115; Antigravity đối chiếu GitHub/mirror/CI, cập nhật 3 tài liệu quản lý, kiểm tra link/PDF và mở PR | Đã kiểm tra link và diff cục bộ; chờ Chung review, ảnh Jira Sprint 5 và nghiệm thu RC |
+| [AI-102](#ai-102) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 17/12/2026, 13:22 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-102, không kèm lịch sử chat | Hưng chọn xử lý các phát hiện và yêu cầu approve, merge khi đạt. Chưa xác nhận Hưng tự kiểm thử. | SCRUM-97 — Khôi phục dị ứng, trạng thái dinh dưỡng và bộ lọc tìm kiếm |
+| [AI-103](#ai-103) | Google Antigravity CLI trên Linux, Gemini 4 Neon (XHigh) theo cấu hình phiên | 14/12/2026, 13:34–13:42 (UTC+7) | Prompt bàn giao PA5 (Bước 5 & 6) ở AI-103; AI-099/AI-100 nằm trên PR #183 đang mở | Hưng giao rà soát SCRUM-92 và cập nhật tài liệu quản lý SCRUM-115; Antigravity đối chiếu GitHub/mirror/CI, cập nhật 3 tài liệu quản lý, kiểm tra link/PDF và mở PR | Đã kiểm tra link và diff cục bộ; chờ Chung review, ảnh Jira Sprint 5 và nghiệm thu RC |
 | [AI-104](#ai-104) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 14/12/2026, giờ truy cập chưa xác nhận (bổ sung ngày 16/12/2026) | Prompt tóm lược ở AI-104, không kèm lịch sử chat | Hưng giao việc và xác định phạm vi. Codex thao tác công cụ và soạn nội dung. Chưa có xác nhận Hưng tự kiểm tra lại. | SCRUM-115 / SCRUM-92 — Ảnh Jira và đối soát sau PR #160 |
 | [AI-105](#ai-105) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 15/12/2026, giờ truy cập chưa xác nhận (bổ sung ngày 16/12/2026) | Prompt tóm lược ở AI-105, không kèm lịch sử chat | Hưng giao việc và xác định phạm vi. Codex thao tác công cụ và soạn nội dung. Chưa có xác nhận Hưng tự kiểm tra lại. | SCRUM-92 / SCRUM-115 — Kiểm tra lại Cooksnap và cập nhật §3.9–3.10 |
 | [AI-106](#ai-106) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 16/12/2026, giờ truy cập chưa xác nhận | Prompt tóm lược ở AI-106, không kèm lịch sử chat | Hưng giao việc và xác định phạm vi. Codex thao tác công cụ và soạn nội dung. Chưa có xác nhận Hưng tự kiểm tra lại. | SCRUM-115 / SCRUM-92 — Xác nhận SCRUM-125 và đồng bộ #184 |
 | [AI-107](#ai-107) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 16/12/2026, giờ truy cập AI chưa xác nhận | Prompt tóm lược ở AI-107, không kèm lịch sử chat | Hưng chọn phương án chạy song song và yêu cầu bằng chứng. Chưa xác nhận Hưng tự chạy lại hoặc nghiệm thu RC. | SCRUM-108 — Bug Bash chéo 080 và 100 |
 | [AI-108](#ai-108) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 16/12/2026, giờ truy cập AI chưa xác nhận | Prompt tóm lược ở AI-108, không kèm lịch sử chat | Hưng xác định hai vấn đề cần ghi nhận và người phân loại. Chưa có xác nhận Hưng tự rà lại bằng chứng hoặc Chung đã phân loại. | SCRUM-108 — Tạo hai Bug và cập nhật báo cáo kiểm thử |
-| [AI-109](#ai-109) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 17/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-109, không kèm lịch sử chat | Hưng chọn các ưu tiên và cho phép merge PR đạt yêu cầu. Chưa xác nhận Hưng tự chạy lại test hoặc kiểm tra từng ảnh. | SCRUM-108 — Kiểm tra minh chứng và rà soát PR #184, #192, #189 |
-| [AI-110](#ai-110) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 17/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-110, không kèm lịch sử chat | Hưng yêu cầu rà soát, chọn sửa cả ba vấn đề và cho phép approve, merge khi đạt. Chưa xác nhận Hưng tự kiểm thử hoặc triển khai AWS. | PR #195 — Rà soát và sửa triển khai AWS |
-| [AI-111](#ai-111) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 18/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-111, không kèm lịch sử chat | Hưng yêu cầu cô lập Docker và giữ dữ liệu gốc. Chưa xác nhận Hưng tự chạy hoặc duyệt kết quả. | SCRUM-111 — Kiểm tra ba luồng demo trước RC |
-| [AI-112](#ai-112) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 18/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-112, không kèm lịch sử chat | Hưng yêu cầu lập hai Bug, sửa, kiểm tra rồi mở PR nếu đạt. Chưa xác nhận Hưng tự kiểm thử. | SCRUM-140 và SCRUM-141 — Lọc món và khẩu phần nhập |
-| [AI-113](#ai-113) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 18/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-113, không kèm lịch sử chat | Hưng chọn phạm vi đồng bộ, chuẩn bị hai ca live, chạy thử Recipe Editor và kiểm tra Bug Bash. Chưa xác nhận Hưng tự chạy lại. | SCRUM-94/103/108/141 — Kiểm tra trước RC và đồng bộ Spec Kit |
-| [AI-114](#ai-114) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 18/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-114, không kèm lịch sử chat | Hưng yêu cầu cập nhật tài liệu và chuẩn bị checklist. Chưa xác nhận Hưng tự kiểm chứng bản sửa hoặc chạy nghiệm thu RC. | SCRUM-115/94/103 — Cập nhật tài liệu quản lý và chuẩn bị nghiệm thu RC |
-| [AI-115](#ai-115) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 18/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-115, không kèm lịch sử chat | Hưng xác định phạm vi kiểm thử, yêu cầu cô lập dữ liệu và chỉ dùng mock. Chưa xác nhận Hưng tự chạy hoặc duyệt kết quả. | SCRUM-94/103/111/115 — Kiểm thử tích hợp trước RC và rà soát PDF |
-| [AI-116](#ai-116) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 18/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-116, không kèm lịch sử chat | Hưng yêu cầu merge #194, cập nhật Jira, hoàn thiện công cụ xuất PDF và rà nhật ký nhóm. Chưa xác nhận Hưng tự kiểm thử hoặc đối chiếu số liệu. | SCRUM-113/117/140/141 — Tích hợp #194, cập nhật Bug, xuất PDF và rà nhật ký nhóm |
-| [AI-117](#ai-117) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 18/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-117, không kèm lịch sử chat | Hưng chỉ định người review và điều kiện merge. Chưa xác nhận Hưng tự kiểm tra CI. | SCRUM-113/117/140/141/115 — Đồng bộ AI-116, yêu cầu review và kiểm tra điều kiện tích hợp |
-| [AI-118](#ai-118) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 18/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-118, không kèm lịch sử chat | Hưng xác định phạm vi, yêu cầu Docker cô lập, giữ dữ liệu và chỉ dùng AI mock. Chưa xác nhận Hưng tự chạy hoặc nghiệm thu. | SCRUM-94/103/115 — Kiểm thử bổ sung, tự động hóa kiểm tra RC và đối chiếu quản lý |
-| [AI-119](#ai-119) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-119, không kèm lịch sử chat | Hưng chỉ định các nhánh, phạm vi cập nhật Jira và điều kiện merge. Chưa xác nhận Hưng tự kiểm tra CI. | SCRUM-94/103/115/113 — Mở PR nghiệm thu thử, đồng bộ nhánh và cập nhật Jira |
-| [AI-120](#ai-120) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-120, không kèm lịch sử chat | Hưng chỉ định người review và điều kiện merge. Chưa xác nhận Hưng tự kiểm tra CI. | SCRUM-94/103/113/115 — Đồng bộ AI-119 và kiểm tra điều kiện tích hợp |
-| [AI-121](#ai-121) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-121, không kèm lịch sử chat | Hưng yêu cầu push AI-120 và xác định việc có thể chủ động làm. Chưa xác nhận Hưng tự kiểm tra CI. | SCRUM-113/115 — Đồng bộ AI-120 và rà soát PR, công việc trước RC |
-| [AI-122](#ai-122) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-122, không kèm lịch sử chat | Hưng chỉ định phạm vi, Docker cô lập, giữ dữ liệu và AI mock. Chưa xác nhận Hưng tự chạy hoặc duyệt bản phản tư. | SCRUM-94/103/112/115/117 — Tổng duyệt sáu PR, kiểm thử mock và kiểm tra gói PA5 |
-| [AI-123](#ai-123) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-123, không kèm lịch sử chat | Hưng giới hạn phạm vi ở timeout, yêu cầu mock, chỉ định người nhận và mục tiêu đóng task. Chưa xác nhận Hưng tự chạy lại. | SCRUM-103/115 — Sửa timeout tạo thực đơn và điều phối chốt RC |
-| [AI-124](#ai-124) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-124, không kèm lịch sử chat | Hưng yêu cầu mở PR, push hai bản ghi và giải thích số issue. Chưa xác nhận Hưng tự đối chiếu Jira. | SCRUM-103/113 — Mở PR timeout, cập nhật Bug Bash và đối chiếu phạm vi sprint |
-| [AI-125](#ai-125) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-125, không kèm lịch sử chat | Hưng xác định 13 bug và yêu cầu giữ nguyên người phụ trách, trạng thái. Chưa xác nhận Hưng tự kiểm tra lại. | SCRUM-115/113 — Gán 13 bug vào sprint PA5 và cập nhật Sprint Report |
-| [AI-126](#ai-126) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-126, không kèm lịch sử chat | Hưng yêu cầu rà soát và cho phép duyệt, merge #200. Chưa xác nhận Hưng tự chạy kiểm thử. | SCRUM-131–134 — Rà soát cập nhật, duyệt và merge #200 |
-| [AI-127](#ai-127) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-127, không kèm lịch sử chat | Hưng yêu cầu push hai bản ghi, chỉ merge khi đủ điều kiện và rà soát các PR. Chưa xác nhận Hưng tự kiểm tra. | SCRUM-113/115 — Đồng bộ AI-125, AI-126 và rà soát PR sau #200 |
-| [AI-128](#ai-128) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-128, không kèm lịch sử chat | Hưng xác định phạm vi review, cho phép sửa và merge. Chưa xác nhận Hưng tự kiểm tra tài liệu hoặc duyệt lời phản tư. | SCRUM-113/112 — Rà soát, chỉnh sửa #193 và #182 |
-| [AI-129](#ai-129) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-129, không kèm lịch sử chat | Hưng chỉ định hai mục cần push và người nhận lời nhắc. Chưa xác nhận nội dung §5.1. | SCRUM-112/113 — Đồng bộ AI-127, AI-128 và đối chiếu phần phản tư cá nhân |
-| [AI-130](#ai-130) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-130, không kèm lịch sử chat | Hưng xác nhận §5.1, chọn số 81 PR và giữ mốc AI log 16/12. | SCRUM-112/113 — Xác nhận §5.1 và đồng bộ AI-129 |
-| [AI-131](#ai-131) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 19/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-131, không kèm lịch sử chat | Hưng yêu cầu xử lý xung đột và giữ trạng thái Jira chờ nghiệm thu. Chưa có xác nhận Hưng tự chạy lại. | Bổ sung 20/12/2026, chưa xác nhận riêng. |
-| [AI-132](#ai-132) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 20/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-132, không kèm lịch sử chat | Hưng quyết định đóng từng bug khi kiểm thử đạt trên main và yêu cầu kiểm tra tiếp 140–141. Chưa có xác nhận tự kiểm thử. | Bổ sung 20/12/2026, chưa xác nhận riêng. |
-| [AI-133](#ai-133) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 20/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-133, không kèm lịch sử chat | Hưng giới hạn AI mock và yêu cầu giữ trạng thái chờ RC. Chưa có xác nhận Hưng tự chạy lại hay Duy đã chốt T042. | Bổ sung 20/12/2026, chưa xác nhận riêng. |
-| [AI-134](#ai-134) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 20/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-134, không kèm lịch sử chat | Hưng yêu cầu cập nhật hồ sơ. Chưa ghi nhận Hưng tự xác minh bản thảo hoặc Chung duyệt lần này. | Bổ sung 20/12/2026, chưa xác nhận riêng. |
-| [AI-135](#ai-135) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 20/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-135, không kèm lịch sử chat | Hưng xác định T042 thuộc backend của Duy và yêu cầu tách regression RC khỏi nghiệm thu frontend. Chưa ghi nhận Hưng tự chạy lại. | Bổ sung 20/12/2026, chưa xác nhận riêng. |
-| [AI-136](#ai-136) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 20/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-136, không kèm lịch sử chat | Hưng cho phép review và merge khi đủ điều kiện. Chưa ghi nhận Hưng tự kiểm tra hoặc Duy nghiệm thu các ca trên RC. | Bổ sung 20/12/2026, chưa xác nhận riêng. |
-| [AI-137](#ai-137) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 20/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-137, không kèm lịch sử chat | Hưng yêu cầu cập nhật và push. Chưa ghi nhận Hưng tự xác minh bản thảo hoặc Chung duyệt bản cập nhật. | Bổ sung 20/12/2026, chưa xác nhận riêng. |
-| [AI-138](#ai-138) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 22/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-138, không kèm lịch sử chat | Hưng cung cấp kết quả rà soát của Chung, chọn sáu mục cần sửa và yêu cầu Duy review. Chưa ghi nhận Hưng tự chạy lại hoặc Duy duyệt. | Bổ sung 22/12/2026, chưa xác nhận riêng. |
-| [AI-139](#ai-139) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 23/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-139, không kèm lịch sử chat | Hưng yêu cầu sửa SCRUM-148 và nhờ Duy review sau khi Chung báo lỗi trong #211. Chưa ghi nhận Hưng tự chạy lại hoặc Duy duyệt. | Bổ sung 23/12/2026, chưa xác nhận riêng. |
-| [AI-140](#ai-140) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 24/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-140, không kèm lịch sử chat | Hưng yêu cầu sửa bốn lỗi tìm kiếm Hiển ghi nhận trong #210 và mở PR nhờ Hiển review. Chưa ghi nhận Hưng tự kiểm thử lại hoặc Hiển duyệt. | Bổ sung 24/12/2026, chưa xác nhận riêng. |
-| [AI-141](#ai-141) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 25/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-141, không kèm lịch sử chat | Hưng ủy quyền kiểm thử, cập nhật Jira, đóng bảy bug đạt, mở PR và duyệt các PR đủ điều kiện. Hưng xác nhận nhóm chưa tổng duyệt hoặc ký PO. Chưa ghi nhận Hưng tự chạy lại. | Bổ sung 25/12/2026, chưa xác nhận riêng. |
+| [AI-109](#ai-109) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 17/12/2026, 13:16 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-109, không kèm lịch sử chat | Hưng chọn các ưu tiên và cho phép merge PR đạt yêu cầu. Chưa xác nhận Hưng tự chạy lại test hoặc kiểm tra từng ảnh. | SCRUM-108 — Kiểm tra minh chứng và rà soát PR #184, #192, #189 |
+| [AI-110](#ai-110) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 17/12/2026, 22:02 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-110, không kèm lịch sử chat | Hưng yêu cầu rà soát, chọn sửa cả ba vấn đề và cho phép approve, merge khi đạt. Chưa xác nhận Hưng tự kiểm thử hoặc triển khai AWS. | PR #195 — Rà soát và sửa triển khai AWS |
+| [AI-111](#ai-111) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 18/12/2026, 16:34 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-111, không kèm lịch sử chat | Hưng yêu cầu cô lập Docker và giữ dữ liệu gốc. Chưa xác nhận Hưng tự chạy hoặc duyệt kết quả. | SCRUM-111 — Kiểm tra ba luồng demo trước RC |
+| [AI-112](#ai-112) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 18/12/2026, 16:45 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-112, không kèm lịch sử chat | Hưng yêu cầu lập hai Bug, sửa, kiểm tra rồi mở PR nếu đạt. Chưa xác nhận Hưng tự kiểm thử. | SCRUM-140 và SCRUM-141 — Lọc món và khẩu phần nhập |
+| [AI-113](#ai-113) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 18/12/2026, 17:00 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-113, không kèm lịch sử chat | Hưng chọn phạm vi đồng bộ, chuẩn bị hai ca live, chạy thử Recipe Editor và kiểm tra Bug Bash. Chưa xác nhận Hưng tự chạy lại. | SCRUM-94/103/108/141 — Kiểm tra trước RC và đồng bộ Spec Kit |
+| [AI-114](#ai-114) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 18/12/2026, 19:01 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-114, không kèm lịch sử chat | Hưng yêu cầu cập nhật tài liệu và chuẩn bị checklist. Chưa xác nhận Hưng tự kiểm chứng bản sửa hoặc chạy nghiệm thu RC. | SCRUM-115/94/103 — Cập nhật tài liệu quản lý và chuẩn bị nghiệm thu RC |
+| [AI-115](#ai-115) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 18/12/2026, 19:11 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-115, không kèm lịch sử chat | Hưng xác định phạm vi kiểm thử, yêu cầu cô lập dữ liệu và chỉ dùng mock. Chưa xác nhận Hưng tự chạy hoặc duyệt kết quả. | SCRUM-94/103/111/115 — Kiểm thử tích hợp trước RC và rà soát PDF |
+| [AI-116](#ai-116) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 18/12/2026, 23:04 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-116, không kèm lịch sử chat | Hưng yêu cầu merge #194, cập nhật Jira, hoàn thiện công cụ xuất PDF và rà nhật ký nhóm. Chưa xác nhận Hưng tự kiểm thử hoặc đối chiếu số liệu. | SCRUM-113/117/140/141 — Tích hợp #194, cập nhật Bug, xuất PDF và rà nhật ký nhóm |
+| [AI-117](#ai-117) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 18/12/2026, 23:17 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-117, không kèm lịch sử chat | Hưng chỉ định người review và điều kiện merge. Chưa xác nhận Hưng tự kiểm tra CI. | SCRUM-113/117/140/141/115 — Đồng bộ AI-116, yêu cầu review và kiểm tra điều kiện tích hợp |
+| [AI-118](#ai-118) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 18/12/2026, 23:23 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-118, không kèm lịch sử chat | Hưng xác định phạm vi, yêu cầu Docker cô lập, giữ dữ liệu và chỉ dùng AI mock. Chưa xác nhận Hưng tự chạy hoặc nghiệm thu. | SCRUM-94/103/115 — Kiểm thử bổ sung, tự động hóa kiểm tra RC và đối chiếu quản lý |
+| [AI-119](#ai-119) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 19/12/2026, 00:02 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-119, không kèm lịch sử chat | Hưng chỉ định các nhánh, phạm vi cập nhật Jira và điều kiện merge. Chưa xác nhận Hưng tự kiểm tra CI. | SCRUM-94/103/115/113 — Mở PR nghiệm thu thử, đồng bộ nhánh và cập nhật Jira |
+| [AI-120](#ai-120) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 19/12/2026, 00:06 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-120, không kèm lịch sử chat | Hưng chỉ định người review và điều kiện merge. Chưa xác nhận Hưng tự kiểm tra CI. | SCRUM-94/103/113/115 — Đồng bộ AI-119 và kiểm tra điều kiện tích hợp |
+| [AI-121](#ai-121) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 19/12/2026, 00:07 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-121, không kèm lịch sử chat | Hưng yêu cầu push AI-120 và xác định việc có thể chủ động làm. Chưa xác nhận Hưng tự kiểm tra CI. | SCRUM-113/115 — Đồng bộ AI-120 và rà soát PR, công việc trước RC |
+| [AI-122](#ai-122) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 19/12/2026, 00:09 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-122, không kèm lịch sử chat | Hưng chỉ định phạm vi, Docker cô lập, giữ dữ liệu và AI mock. Chưa xác nhận Hưng tự chạy hoặc duyệt bản phản tư. | SCRUM-94/103/112/115/117 — Tổng duyệt sáu PR, kiểm thử mock và kiểm tra gói PA5 |
+| [AI-123](#ai-123) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 19/12/2026, 00:22 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-123, không kèm lịch sử chat | Hưng giới hạn phạm vi ở timeout, yêu cầu mock, chỉ định người nhận và mục tiêu đóng task. Chưa xác nhận Hưng tự chạy lại. | SCRUM-103/115 — Sửa timeout tạo thực đơn và điều phối chốt RC |
+| [AI-124](#ai-124) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 19/12/2026, 00:31 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-124, không kèm lịch sử chat | Hưng yêu cầu mở PR, push hai bản ghi và giải thích số issue. Chưa xác nhận Hưng tự đối chiếu Jira. | SCRUM-103/113 — Mở PR timeout, cập nhật Bug Bash và đối chiếu phạm vi sprint |
+| [AI-125](#ai-125) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 19/12/2026, 00:33 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-125, không kèm lịch sử chat | Hưng xác định 13 bug và yêu cầu giữ nguyên người phụ trách, trạng thái. Chưa xác nhận Hưng tự kiểm tra lại. | SCRUM-115/113 — Gán 13 bug vào sprint PA5 và cập nhật Sprint Report |
+| [AI-126](#ai-126) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 19/12/2026, 12:28 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-126, không kèm lịch sử chat | Hưng yêu cầu rà soát và cho phép duyệt, merge #200. Chưa xác nhận Hưng tự chạy kiểm thử. | SCRUM-131–134 — Rà soát cập nhật, duyệt và merge #200 |
+| [AI-127](#ai-127) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 19/12/2026, 12:32 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-127, không kèm lịch sử chat | Hưng yêu cầu push hai bản ghi, chỉ merge khi đủ điều kiện và rà soát các PR. Chưa xác nhận Hưng tự kiểm tra. | SCRUM-113/115 — Đồng bộ AI-125, AI-126 và rà soát PR sau #200 |
+| [AI-128](#ai-128) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 19/12/2026, 12:34 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-128, không kèm lịch sử chat | Hưng xác định phạm vi review, cho phép sửa và merge. Chưa xác nhận Hưng tự kiểm tra tài liệu hoặc duyệt lời phản tư. | SCRUM-113/112 — Rà soát, chỉnh sửa #193 và #182 |
+| [AI-129](#ai-129) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 19/12/2026, 12:39 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-129, không kèm lịch sử chat | Hưng chỉ định hai mục cần push và người nhận lời nhắc. Chưa xác nhận nội dung §5.1. | SCRUM-112/113 — Đồng bộ AI-127, AI-128 và đối chiếu phần phản tư cá nhân |
+| [AI-130](#ai-130) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 19/12/2026, 12:41 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-130, không kèm lịch sử chat | Hưng xác nhận §5.1, chọn số 81 PR và giữ mốc AI log 16/12. | SCRUM-112/113 — Xác nhận §5.1 và đồng bộ AI-129 |
+| [AI-131](#ai-131) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 19/12/2026, 22:11 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-131, không kèm lịch sử chat | Hưng yêu cầu xử lý xung đột và giữ trạng thái Jira chờ nghiệm thu. Chưa có xác nhận Hưng tự chạy lại. | Bổ sung 20/12/2026, chưa xác nhận riêng. |
+| [AI-132](#ai-132) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 20/12/2026, 15:37 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-132, không kèm lịch sử chat | Hưng quyết định đóng từng bug khi kiểm thử đạt trên main và yêu cầu kiểm tra tiếp 140–141. Chưa có xác nhận tự kiểm thử. | Bổ sung 20/12/2026, chưa xác nhận riêng. |
+| [AI-133](#ai-133) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 20/12/2026, 15:49 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-133, không kèm lịch sử chat | Hưng giới hạn AI mock và yêu cầu giữ trạng thái chờ RC. Chưa có xác nhận Hưng tự chạy lại hay Duy đã chốt T042. | Bổ sung 20/12/2026, chưa xác nhận riêng. |
+| [AI-134](#ai-134) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 20/12/2026, 15:58 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-134, không kèm lịch sử chat | Hưng yêu cầu cập nhật hồ sơ. Chưa ghi nhận Hưng tự xác minh bản thảo hoặc Chung duyệt lần này. | Bổ sung 20/12/2026, chưa xác nhận riêng. |
+| [AI-135](#ai-135) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 20/12/2026, 16:04 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-135, không kèm lịch sử chat | Hưng xác định T042 thuộc backend của Duy và yêu cầu tách regression RC khỏi nghiệm thu frontend. Chưa ghi nhận Hưng tự chạy lại. | Bổ sung 20/12/2026, chưa xác nhận riêng. |
+| [AI-136](#ai-136) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 20/12/2026, 16:19 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-136, không kèm lịch sử chat | Hưng cho phép review và merge khi đủ điều kiện. Chưa ghi nhận Hưng tự kiểm tra hoặc Duy nghiệm thu các ca trên RC. | Bổ sung 20/12/2026, chưa xác nhận riêng. |
+| [AI-137](#ai-137) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 20/12/2026, 16:19 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-137, không kèm lịch sử chat | Hưng yêu cầu cập nhật và push. Chưa ghi nhận Hưng tự xác minh bản thảo hoặc Chung duyệt bản cập nhật. | Bổ sung 20/12/2026, chưa xác nhận riêng. |
+| [AI-138](#ai-138) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 22/12/2026, 23:32 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-138, không kèm lịch sử chat | Hưng cung cấp kết quả rà soát của Chung, chọn sáu mục cần sửa và yêu cầu Duy review. Chưa ghi nhận Hưng tự chạy lại hoặc Duy duyệt. | Bổ sung 22/12/2026, chưa xác nhận riêng. |
+| [AI-139](#ai-139) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 23/12/2026, 22:48 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-139, không kèm lịch sử chat | Hưng yêu cầu sửa SCRUM-148 và nhờ Duy review sau khi Chung báo lỗi trong #211. Chưa ghi nhận Hưng tự chạy lại hoặc Duy duyệt. | Bổ sung 23/12/2026, chưa xác nhận riêng. |
+| [AI-140](#ai-140) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 24/12/2026, 15:30 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-140, không kèm lịch sử chat | Hưng yêu cầu sửa bốn lỗi tìm kiếm Hiển ghi nhận trong #210 và mở PR nhờ Hiển review. Chưa ghi nhận Hưng tự kiểm thử lại hoặc Hiển duyệt. | Bổ sung 24/12/2026, chưa xác nhận riêng. |
+| [AI-141](#ai-141) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026 | 25/12/2026, 14:11 (UTC+7), giờ gửi yêu cầu | Prompt ở AI-141, không kèm lịch sử chat | Hưng ủy quyền kiểm thử, cập nhật Jira, đóng bảy bug đạt, mở PR và duyệt các PR đủ điều kiện. Hưng xác nhận nhóm chưa tổng duyệt hoặc ký PO. Chưa ghi nhận Hưng tự chạy lại. | Bổ sung 25/12/2026, chưa xác nhận riêng. |
+| [AI-142](#ai-142) | Google Antigravity CLI trên Linux, Gemini 4 Neon (XHigh) theo lệnh đổi model lúc 13:32. Chưa xác định phiên bản CLI và model riêng của từng tác vụ phụ. | 14/12/2026, 13:40:19 và 13:40:58 (UTC+7), giờ Hưng gửi hai yêu cầu. Ghi bù ngày 25/12/2026. | Xem AI-142 | Hưng chọn phương án B và đề nghị chia việc. Hiển duyệt và merge ngày 15/12 tại f24774d7. Chưa có ghi nhận Hưng tự chạy lại. AI-102 đã dành cho SCRUM-97 nên mục bổ sung giữ số 142. | Bổ sung ngày 25/12/2026. |
+| [AI-143](#ai-143) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. | 25/12/2026, 14:59 (UTC+7), giờ gửi yêu cầu bổ sung nhật ký. | Xem AI-143 | Hưng xác nhận giờ đã có ở mục 1–38 và giới hạn GPT-6.3 Astra ở các phiên Codex từ 17/12. Codex đối chiếu dữ liệu và kiểm tra cấu trúc. Chưa ghi nhận Hưng tự kiểm tra lại các file sau sửa. | Bổ sung ngày 25/12/2026. |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -167,44 +171,44 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 
 | ID | Nội dung / tiêu đề trước chuẩn hóa | Ngày giờ đã được bản gốc ghi (chưa xác minh lại) | Nguồn / trạng thái |
 | --- | --- | --- | --- |
-| [AI-001](#ai-001) | Mục 1: Khởi tạo khung Project Plan và Sprint 02 Report | 2026-10-15, 00:15 – 01:20 (1 giờ 05 phút — ngay sau cuộc họp Sprint 2 Planning tối 14/10 kết thúc lúc 20:45) | main 1608215 |
-| [AI-002](#ai-002) | Mục 2: Hợp nhất baseline tài liệu Project Plan v1.0 | 2026-10-16, 09:15 – 09:55 (40 phút) | main 1608215 |
-| [AI-003](#ai-003) | Mục 3: Viết spec 050 (Hands-free Cooking Mode & Concurrent Timers) bằng `/speckit-specify` | 2026-10-16, 10:00 – 10:35 (35 phút) | main 1608215 |
-| [AI-004](#ai-004) | Mục 4: Làm rõ yêu cầu kỹ thuật và hành vi biên bằng `/speckit-clarify` cho Spec 050 | 2026-10-16, 10:35 – 11:00 (25 phút — hoàn tất trước khi commit lúc 11:05) | main 1608215 |
-| [AI-005](#ai-005) | Mục 5: Viết spec 040 (Automated Smart Shopping List & Ingredient Aggregation) bằng `/speckit-specify` | 2026-10-16, 16:45 – 17:35 (50 phút) | main 1608215 |
-| [AI-006](#ai-006) | Mục 6: Làm rõ yêu cầu kỹ thuật và hành vi biên bằng `/speckit-clarify` cho Spec 040 | 2026-10-16, 17:35 – 18:20 (45 phút — hoàn tất trước khi commit lúc 18:26) | main 1608215 |
-| [AI-007](#ai-007) | Mục 7: Biên soạn biên bản Weekly Scrum Standup 01 và Kiểm toán tiến độ Jira (`SCRUM-39`) | 2026-10-18, 09:30 – 11:00 (soạn thảo bản thảo ban đầu) & 2026-10-19, 17:00 – 17:35 (hoàn thiện đối soát trước khi commit) | main 1608215 |
-| [AI-008](#ai-008) | Mục 8: Đồng bộ giả định kỹ thuật AI Fallback theo Spec 031 & Cập nhật Mid-Sprint Audit v1.2 (`SCRUM-28`, `SCRUM-39`) | 2026-10-19, 17:35 – 17:55 (20 phút — ngay trước khi commit lúc 17:56:05) | main 1608215 |
-| [AI-009](#ai-009) | Mục 9: Soạn thảo hoàn tất biên bản Weekly Scrum Standup 02, đóng task SCRUM-39 và nâng cấp tiến độ Sprint 02 v1.3 | 2026-10-20, 20:15 – 21:50 (1 giờ 35 phút) | main 1608215 |
-| [AI-010](#ai-010) | Mục 10: Soạn thảo hoàn tất biên bản Sprint 02 Review & Retrospective, nhúng minh chứng Jira 18/18 tasks Done và đóng task SCRUM-40 | 2026-10-21, 20:00 – 21:45 (1 giờ 45 phút — cuộc họp Meeting 4 Sprint Review diễn ra 20:00 – 21:15 ngày 21/10/2026) | main 1608215 |
-| [AI-011](#ai-011) | Mục 11: Lập Kế hoạch Thực thi Kỹ thuật (Technical Implementation Plan) cho module 040 bằng `/speckit-plan` | Chưa xác minh; xem ngày ghi trong bản gốc và bổ sung từ lịch sử chat. | main 1608215 |
-| [AI-012](#ai-012) | Mục 12: Phân rã danh mục công việc kỹ thuật (Implementation Tasks) cho module 040 bằng `/speckit-tasks` | Chưa xác minh; xem ngày ghi trong bản gốc và bổ sung từ lịch sử chat. | main 1608215 |
-| [AI-013](#ai-013) | Mục 13: Đối chiếu chéo chất lượng artifact bằng `speckit-analyze` và chuẩn hóa các điểm Low/Medium trong spec.md | Chưa xác minh; xem ngày ghi trong bản gốc và bổ sung từ lịch sử chat. | main 1608215 |
-| [AI-014](#ai-014) | Mục 14 — Nghiên cứu và lập thiết kế đề xuất feature 050 Cooking Mode | 2026-10-25; không ghi giờ cụ thể vì chưa được xác minh | main 1608215 |
-| [AI-015](#ai-015) | Mục 15: Phân rã danh mục công việc kỹ thuật bản nháp (Implementation Tasks) cho module 050 bằng `/speckit-tasks` | Chưa xác minh; xem ngày ghi trong bản gốc và bổ sung từ lịch sử chat. | main 1608215 |
-| [AI-016](#ai-016) | Mục 16: Đối chiếu chéo chất lượng artifact bằng `speckit-analyze` và giải quyết các điểm High/Medium cho feature 050 | Chưa xác minh; xem ngày ghi trong bản gốc và bổ sung từ lịch sử chat. | main 1608215 |
-| [AI-017](#ai-017) | Mục 17: Khởi tạo Báo cáo Sprint 03 (`sprint-03-report.md` v1.0), thiết lập Master Backlog 22 task và ghi biên bản họp Planning | Chưa xác minh; xem ngày ghi trong bản gốc và bổ sung từ lịch sử chat. | main 1608215 |
-| [AI-018](#ai-018) | Mục 18: Soạn thảo chi tiết Use-Case Specification cho 10 use cases thuộc Feature 040 và 050 (`SCRUM-53`) | Chưa xác minh; xem ngày ghi trong bản gốc và bổ sung từ lịch sử chat. | main 1608215 |
-| [AI-019](#ai-019) | Mục 19: Hiện thực Backend Module 040 (US1 + US2) theo quy trình Test-First TDD (SCRUM-55) | 2026-10-29, 14:30 – 15:15 (45 phút) | main 1608215 |
-| [AI-020](#ai-020) | Mục 20: Xử lý các lỗi Blocker F1–F5 và F9 theo bản Review PR #52 của Hiển (Round 1) | 2026-10-31, 19:30 – 20:10 (40 phút) | main 1608215 |
-| [AI-021](#ai-021) | Mục 21: Hoàn thiện Fix-up Round 2 theo phản hồi v2 của Hiển (SCRUM-57) | 2026-11-01, 13:30 – 13:52 (22 phút) | main 1608215 |
-| [AI-022](#ai-022) | Mục 22: Chứng minh cơ chế wiring bean F9 và bổ sung cảnh báo khi Seed Adapter kích hoạt (SCRUM-57 Follow-up) | 2026-11-01, 14:02 – 14:10 (8 phút) | main 1608215 |
-| [AI-023](#ai-023) | Mục 23: Xử lý các điểm review round 3 (COMMENTED) cho PR #59 | 2026-11-01, 23:40 – 23:55 (15 phút — sau phản hồi review COMMENTED của Hiển lúc 16:33) | main 1608215 |
-| [AI-024](#ai-024) | Mục 24: Hoàn tất tài liệu Changes.md (SCRUM-61) và Báo cáo Sprint 03 với minh chứng Jira 22/22 Done (SCRUM-64) | 2026-11-06, 09:20 – 09:35 (15 phút) | main 1608215 |
-| [AI-025](#ai-025) | Mục 25: Tạo Sprint 04 Report scaffold và ghi nhận Sprint Planning (`SCRUM-68`) | 2026-11-10, 21:16 – 21:30 (Giờ Việt Nam, UTC+7) | main 1608215 |
-| [AI-026](#ai-026) | Mục 26: Hiện thực Frontend Part E Nhóm 1 — Auth (`010`) và Hồ sơ & Hồ sơ ăn uống (`011`) (`SCRUM-76`) | 2026-11-15, khoảng 22:00 – 23:59 (Giờ Việt Nam, UTC+7); giờ lấy từ dấu thời gian các lần chạy `vitest` trong phiên (từ 22:51), giờ bắt đầu và kết thúc là ước lượng | main 1608215 |
-| [AI-027](#ai-027) | Mục 27: Ghi nhận biên bản Weekly Scrum Standups 01 & 02 cho Sprint 04 (`SCRUM-87`) | 2026-11-16, khoảng 01:00 – 01:30 +07 (ước lượng theo phiên làm việc và Git commit history) | main 1608215 |
-| [AI-028](#ai-028) | Mục 28: Soạn `Changes.md` cho PA4 và cập nhật ghi chú Google trong Use-Case Specification (`SCRUM-84`) | 2026-11-18, khoảng 21:00 – 22:30 (Giờ Việt Nam, UTC+7); giờ là ước lượng theo phiên làm việc | main 1608215 |
-| [AI-029](#ai-029) | Mục 29: Sửa biên bản Standup 02 viết trước khi họp thành khung chưa điền kết quả (`SCRUM-87`) | 2026-11-18, khoảng 21:30 – 23:00 (Giờ Việt Nam, UTC+7); giờ là ước lượng theo phiên làm việc | main 1608215 |
-| [AI-030](#ai-030) | Mục 30: Kiểm tra giao diện SCRUM-76 với backend thật và khắc phục các điểm lệch so với Spec Kit (`SCRUM-76`) | Từ 2026-11-16, khoảng 21:00 đến 2026-11-18, khoảng 22:30 (Giờ Việt Nam, UTC+7); giờ là ước lượng theo phiên làm việc và dấu thời gian các lần chạy kiểm thử | main 1608215 |
-| [AI-031](#ai-031) | Mục 31: Soạn bản nháp Sprint Review và Retrospective từ tiến độ hiện tại của nhóm (`SCRUM-88`) | 2026-11-19, khoảng 00:00 – 01:00 (Giờ Việt Nam, UTC+7); giờ là ước lượng theo phiên làm việc | main 1608215 |
-| [AI-032](#ai-032) | Mục 32: Kiểm tra tiến độ PA4 trên GitHub, cập nhật trạng thái Sprint 04 và gộp change list của Duy vào `Changes.md` (`SCRUM-88`, `SCRUM-84`) | 2026-11-19, khoảng 20:00 – 21:50 (Giờ Việt Nam, UTC+7); giờ bắt đầu là ước lượng, giờ kết thúc khớp với các commit của mục này | main 1608215 |
-| [AI-033](#ai-033) | Mục 33: Review PR #108, #109 và cập nhật `Changes.md`, Sprint 04 report theo trạng thái GitHub ngày 20/11 (`SCRUM-84`, `SCRUM-88`) | 2026-11-20, khoảng 12:00 – 13:00 (Giờ Việt Nam, UTC+7); giờ là ước lượng theo phiên làm việc và giờ commit | main 1608215 |
-| [AI-034](#ai-034) | Mục 34: Ghi biên bản Weekly Scrum Standup 02 và cập nhật tiến độ Sprint 04 sau buổi họp (`SCRUM-87`, `SCRUM-88`) | 2026-11-20, khoảng 13:00 – 13:30 (Giờ Việt Nam, UTC+7); giờ là ước lượng theo phiên làm việc và giờ commit | main 1608215 |
-| [AI-035](#ai-035) | Mục 35: Kiểm tra lại các PR đang mở và cập nhật tiến độ Sprint 04 ngày 21/11 (`SCRUM-88`, review `SCRUM-79`, `SCRUM-71`) | 2026-11-21, khoảng 15:00 – 16:00 (Giờ Việt Nam, UTC+7); giờ là ước lượng theo phiên làm việc và giờ commit | main 1608215 |
-| [AI-036](#ai-036) | Mục 36: Rà soát mâu thuẫn trong tài liệu của PM và sửa biên bản Standup 01 (`SCRUM-87`, `SCRUM-88`, `SCRUM-84`) | 2026-11-21, khoảng 16:00 – 17:00 (Giờ Việt Nam, UTC+7); giờ là ước lượng theo phiên làm việc và giờ commit | main 1608215 |
-| [AI-037](#ai-037) | Mục 37: Đăng review bằng GitHub CLI, chạy `mvn verify` cho PR #108, hoàn tất review `SCRUM-71` và cập nhật tiến độ Sprint 04 (`SCRUM-71`, `SCRUM-79` review, `SCRUM-84`, `SCRUM-88`) | 2026-11-21, khoảng 17:00 – 20:00 (Giờ Việt Nam, UTC+7); giờ là ước lượng theo phiên làm việc, giờ của các review trên GitHub và giờ commit | main 1608215 |
-| [AI-038](#ai-038) | Mục 38: Theo dõi tiến độ cuối Sprint 4, review PR #117, rà soát mâu thuẫn PA4 và chốt bản nộp cuối (`SCRUM-84`, `SCRUM-86` review, `SCRUM-88`) | 2026-11-23 12:53 – 2026-11-25 22:30 (Giờ Việt Nam, UTC+7) | main 1608215 |
+| [AI-001](#ai-001) | Mục 1: Khởi tạo khung Project Plan và Sprint 02 Report | 2026-10-15, 00:15–01:20 (UTC+7) | main 1608215 |
+| [AI-002](#ai-002) | Mục 2: Hợp nhất baseline tài liệu Project Plan v1.0 | 2026-10-16, 09:15–09:55 (UTC+7) | main 1608215 |
+| [AI-003](#ai-003) | Mục 3: Viết spec 050 (Hands-free Cooking Mode & Concurrent Timers) bằng `/speckit-specify` | 2026-10-16, 10:00–10:35 (UTC+7) | main 1608215 |
+| [AI-004](#ai-004) | Mục 4: Làm rõ yêu cầu kỹ thuật và hành vi biên bằng `/speckit-clarify` cho Spec 050 | 2026-10-16, 10:35–11:00 (UTC+7) | main 1608215 |
+| [AI-005](#ai-005) | Mục 5: Viết spec 040 (Automated Smart Shopping List & Ingredient Aggregation) bằng `/speckit-specify` | 2026-10-16, 16:45–17:35 (UTC+7) | main 1608215 |
+| [AI-006](#ai-006) | Mục 6: Làm rõ yêu cầu kỹ thuật và hành vi biên bằng `/speckit-clarify` cho Spec 040 | 2026-10-16, 17:35–18:20 (UTC+7) | main 1608215 |
+| [AI-007](#ai-007) | Mục 7: Biên soạn biên bản Weekly Scrum Standup 01 và Kiểm toán tiến độ Jira (`SCRUM-39`) | 2026-10-18, 09:30–11:00, 2026-10-19, 17:00–17:35 (UTC+7) | main 1608215 |
+| [AI-008](#ai-008) | Mục 8: Đồng bộ giả định kỹ thuật AI Fallback theo Spec 031 & Cập nhật Mid-Sprint Audit v1.2 (`SCRUM-28`, `SCRUM-39`) | 2026-10-19, 17:35–17:55 (UTC+7) | main 1608215 |
+| [AI-009](#ai-009) | Mục 9: Soạn thảo hoàn tất biên bản Weekly Scrum Standup 02, đóng task SCRUM-39 và nâng cấp tiến độ Sprint 02 v1.3 | 2026-10-20, 20:15–21:50 (UTC+7) | main 1608215 |
+| [AI-010](#ai-010) | Mục 10: Soạn thảo hoàn tất biên bản Sprint 02 Review & Retrospective, nhúng minh chứng Jira 18/18 tasks Done và đóng task SCRUM-40 | 2026-10-21, 20:00–21:45 (UTC+7) | main 1608215 |
+| [AI-011](#ai-011) | Mục 11: Lập Kế hoạch Thực thi Kỹ thuật (Technical Implementation Plan) cho module 040 bằng `/speckit-plan` | 2026-10-24, 19:15–19:30 (UTC+7) | main 1608215 |
+| [AI-012](#ai-012) | Mục 12: Phân rã danh mục công việc kỹ thuật (Implementation Tasks) cho module 040 bằng `/speckit-tasks` | 2026-10-24, 19:45–19:55 (UTC+7) | main 1608215 |
+| [AI-013](#ai-013) | Mục 13: Đối chiếu chéo chất lượng artifact bằng `speckit-analyze` và chuẩn hóa các điểm Low/Medium trong spec.md | 2026-10-24, 20:06–20:25 (UTC+7) | main 1608215 |
+| [AI-014](#ai-014) | Mục 14 — Nghiên cứu và lập thiết kế đề xuất feature 050 Cooking Mode | 25/10/2026, 00:00 (UTC+7), lệnh /speckit-plan trong OpenCode | main 1608215 |
+| [AI-015](#ai-015) | Mục 15: Phân rã danh mục công việc kỹ thuật bản nháp (Implementation Tasks) cho module 050 bằng `/speckit-tasks` | 2026-10-28, 00:05–00:20 (UTC+7) | main 1608215 |
+| [AI-016](#ai-016) | Mục 16: Đối chiếu chéo chất lượng artifact bằng `speckit-analyze` và giải quyết các điểm High/Medium cho feature 050 | 2026-10-28, 00:22–00:35 (UTC+7) | main 1608215 |
+| [AI-017](#ai-017) | Mục 17: Khởi tạo Báo cáo Sprint 03 (`sprint-03-report.md` v1.0), thiết lập Master Backlog 22 task và ghi biên bản họp Planning | 2026-10-28, 22:27–22:45 (UTC+7) | main 1608215 |
+| [AI-018](#ai-018) | Mục 18: Soạn thảo chi tiết Use-Case Specification cho 10 use cases thuộc Feature 040 và 050 (`SCRUM-53`) | 2026-10-28, 23:08–23:25 (UTC+7) | main 1608215 |
+| [AI-019](#ai-019) | Mục 19: Hiện thực Backend Module 040 (US1 + US2) theo quy trình Test-First TDD (SCRUM-55) | 2026-10-29, 14:30–15:15 (UTC+7) | main 1608215 |
+| [AI-020](#ai-020) | Mục 20: Xử lý các lỗi Blocker F1–F5 và F9 theo bản Review PR #52 của Hiển (Round 1) | 2026-10-31, 19:30–20:10 (UTC+7) | main 1608215 |
+| [AI-021](#ai-021) | Mục 21: Hoàn thiện Fix-up Round 2 theo phản hồi v2 của Hiển (SCRUM-57) | 2026-11-01, 13:30–13:52 (UTC+7) | main 1608215 |
+| [AI-022](#ai-022) | Mục 22: Chứng minh cơ chế wiring bean F9 và bổ sung cảnh báo khi Seed Adapter kích hoạt (SCRUM-57 Follow-up) | 2026-11-01, 14:02–14:10 (UTC+7) | main 1608215 |
+| [AI-023](#ai-023) | Mục 23: Xử lý các điểm review round 3 (COMMENTED) cho PR #59 | 2026-11-01, 23:40–23:55 (UTC+7) | main 1608215 |
+| [AI-024](#ai-024) | Mục 24: Hoàn tất tài liệu Changes.md (SCRUM-61) và Báo cáo Sprint 03 với minh chứng Jira 22/22 Done (SCRUM-64) | 2026-11-06, 09:20–09:35 (UTC+7) | main 1608215 |
+| [AI-025](#ai-025) | Mục 25: Tạo Sprint 04 Report scaffold và ghi nhận Sprint Planning (`SCRUM-68`) | 2026-11-10, 21:16–21:30 (UTC+7) | main 1608215 |
+| [AI-026](#ai-026) | Mục 26: Hiện thực Frontend Part E Nhóm 1 — Auth (`010`) và Hồ sơ & Hồ sơ ăn uống (`011`) (`SCRUM-76`) | 2026-11-15, khoảng 22:00–23:59 (UTC+7) | main 1608215 |
+| [AI-027](#ai-027) | Mục 27: Ghi nhận biên bản Weekly Scrum Standups 01 & 02 cho Sprint 04 (`SCRUM-87`) | 2026-11-16, khoảng 01:00–01:30 (UTC+7) | main 1608215 |
+| [AI-028](#ai-028) | Mục 28: Soạn `Changes.md` cho PA4 và cập nhật ghi chú Google trong Use-Case Specification (`SCRUM-84`) | 2026-11-18, khoảng 21:00–22:30 (UTC+7) | main 1608215 |
+| [AI-029](#ai-029) | Mục 29: Sửa biên bản Standup 02 viết trước khi họp thành khung chưa điền kết quả (`SCRUM-87`) | 2026-11-18, khoảng 21:30–23:00 (UTC+7) | main 1608215 |
+| [AI-030](#ai-030) | Mục 30: Kiểm tra giao diện SCRUM-76 với backend thật và khắc phục các điểm lệch so với Spec Kit (`SCRUM-76`) | Từ 2026-11-16, khoảng 21:00 đến 2026-11-18, khoảng 22:30 (UTC+7) | main 1608215 |
+| [AI-031](#ai-031) | Mục 31: Soạn bản nháp Sprint Review và Retrospective từ tiến độ hiện tại của nhóm (`SCRUM-88`) | 2026-11-19, khoảng 00:00–01:00 (UTC+7) | main 1608215 |
+| [AI-032](#ai-032) | Mục 32: Kiểm tra tiến độ PA4 trên GitHub, cập nhật trạng thái Sprint 04 và gộp change list của Duy vào `Changes.md` (`SCRUM-88`, `SCRUM-84`) | 2026-11-19, khoảng 20:00–21:50 (UTC+7) | main 1608215 |
+| [AI-033](#ai-033) | Mục 33: Review PR #108, #109 và cập nhật `Changes.md`, Sprint 04 report theo trạng thái GitHub ngày 20/11 (`SCRUM-84`, `SCRUM-88`) | 2026-11-20, khoảng 12:00–13:00 (UTC+7) | main 1608215 |
+| [AI-034](#ai-034) | Mục 34: Ghi biên bản Weekly Scrum Standup 02 và cập nhật tiến độ Sprint 04 sau buổi họp (`SCRUM-87`, `SCRUM-88`) | 2026-11-20, khoảng 13:00–13:30 (UTC+7) | main 1608215 |
+| [AI-035](#ai-035) | Mục 35: Kiểm tra lại các PR đang mở và cập nhật tiến độ Sprint 04 ngày 21/11 (`SCRUM-88`, review `SCRUM-79`, `SCRUM-71`) | 2026-11-21, khoảng 15:00–16:00 (UTC+7) | main 1608215 |
+| [AI-036](#ai-036) | Mục 36: Rà soát mâu thuẫn trong tài liệu của PM và sửa biên bản Standup 01 (`SCRUM-87`, `SCRUM-88`, `SCRUM-84`) | 2026-11-21, khoảng 16:00–17:00 (UTC+7) | main 1608215 |
+| [AI-037](#ai-037) | Mục 37: Đăng review bằng GitHub CLI, chạy `mvn verify` cho PR #108, hoàn tất review `SCRUM-71` và cập nhật tiến độ Sprint 04 (`SCRUM-71`, `SCRUM-79` review, `SCRUM-84`, `SCRUM-88`) | 2026-11-21, khoảng 17:00–20:00 (UTC+7) | main 1608215 |
+| [AI-038](#ai-038) | Mục 38: Theo dõi tiến độ cuối Sprint 4, review PR #117, rà soát mâu thuẫn PA4 và chốt bản nộp cuối (`SCRUM-84`, `SCRUM-86` review, `SCRUM-88`) | 2026-11-23 12:53–2026-11-25 22:30 (UTC+7) | main 1608215 |
 | [AI-039](#ai-039) | Mục 39: Soạn thảo & rà soát bộ test case thủ công UC-031-01 và đối chiếu test Spec Kit (SCRUM-103) | 2026-12-01, khoảng 20:30 – 21:25 (UTC+7) | main 1608215 |
 | [AI-040](#ai-040) | Mục 40: Rà soát wizard công thức và bộ test mock PA5 (SCRUM-94) | 2026-12-01, từ khoảng 20:57 (UTC+7) | main 1608215 |
 | [AI-041](#ai-041) | Mục 41: Hoàn thiện phần wizard độc lập và mở PR test 031 (`SCRUM-94`, `SCRUM-103`) | 03/12/2026 (UTC+7) | main 1608215 |
@@ -268,46 +272,48 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-099](#ai-099) | SCRUM-94/T030 — Chốt quy tắc giữ nháp, kiểm tra RC và rà PR | 13/12/2026, giờ truy cập chưa xác nhận | main b2d4c4d, Spec Kit 060, Vitest và các PR tại thời điểm rà soát |
 | [AI-100](#ai-100) | SCRUM-94/T030 — Đồng bộ main 4ff7481, kiểm thử lại và mở PR; hậu kiểm PR #181 | 14/12/2026, 13:28–13:34 (UTC+7) | main 4ff7481, nhánh docs/SCRUM-94-t030-acceptance, Vitest/lint/build và unit test #181 |
 | [AI-101](#ai-101) | PR #189 — tăng trang tìm kiếm lên 21 công thức, cân bố cục lưới và đồng bộ Spec Kit 020 | 16/12/2026; giờ truy cập AI chưa xác nhận | PR #189, nhánh `fix/SCRUM-97-nutrition-label-conflict-admin-status`, đồng bộ `main @ 9153e21`, Vitest 86, Maven 19, build và Docker Web/Playwright |
-| [AI-102](#ai-102) | SCRUM-97 — Khôi phục dị ứng, trạng thái dinh dưỡng và bộ lọc tìm kiếm | 17/12/2026, giờ truy cập AI chưa xác nhận | [PR #189](https://github.com/ThanhDu14/WikiCook/pull/189), [kịch bản §3.3](https://github.com/ThanhDu14/WikiCook/blob/afa1087/docs/management/reports/sprint-05/scrum-111-demo-script.md#L90), [SMK-090-03](../test/test-plan.md) |
+| [AI-102](#ai-102) | SCRUM-97 — Khôi phục dị ứng, trạng thái dinh dưỡng và bộ lọc tìm kiếm | 17/12/2026, 13:22 (UTC+7), giờ gửi yêu cầu | [PR #189](https://github.com/ThanhDu14/WikiCook/pull/189), [kịch bản §3.3](https://github.com/ThanhDu14/WikiCook/blob/afa1087/docs/management/reports/sprint-05/scrum-111-demo-script.md#L90), [SMK-090-03](../test/test-plan.md) |
 | [AI-103](#ai-103) | SCRUM-115 / SCRUM-92 — Cập nhật Project Plan v2.3-draft, Sprint 05 Report 0.16-draft và management audit | 14/12/2026, 13:34–13:42 (UTC+7) | main 4ff7481, kiểm tra 12/12 mirror, CI/PR GitHub và nhánh docs/SCRUM-115-final-management-closeout (AI-099/100 ở PR #183) |
 | [AI-104](#ai-104) | SCRUM-115 / SCRUM-92 — Ảnh Jira và đối soát sau PR #160 | 14/12/2026, giờ truy cập chưa xác nhận (bổ sung ngày 16/12/2026) | [75d5a84](https://github.com/ThanhDu14/WikiCook/commit/75d5a84), [37b56c6](https://github.com/ThanhDu14/WikiCook/commit/37b56c6) và [ghi nhận ban đầu](https://wikicook.atlassian.net/browse/SCRUM-124?focusedCommentId=10080). |
 | [AI-105](#ai-105) | SCRUM-92 / SCRUM-115 — Kiểm tra lại Cooksnap và cập nhật §3.9–3.10 | 15/12/2026, giờ truy cập chưa xác nhận (bổ sung ngày 16/12/2026) | [Kết quả #187](https://github.com/ThanhDu14/WikiCook/pull/187#pullrequestreview-6345057133), [566dbc2](https://github.com/ThanhDu14/WikiCook/commit/566dbc2), [d428f66](https://github.com/ThanhDu14/WikiCook/commit/d428f66) và [§3.10](../management/reports/sprint-05/sprint-05-report.md#310-search-shopping-and-reviews-reconciliation). |
 | [AI-106](#ai-106) | SCRUM-115 / SCRUM-92 — Xác nhận SCRUM-125 và đồng bộ #184 | 16/12/2026, giờ truy cập chưa xác nhận | [Phản hồi của Hiển](https://github.com/ThanhDu14/WikiCook/pull/184#issuecomment-7766690035), [SCRUM-125](https://wikicook.atlassian.net/browse/SCRUM-125) và [SCRUM-124](https://wikicook.atlassian.net/browse/SCRUM-124?focusedCommentId=10081). |
 | [AI-107](#ai-107) | SCRUM-108 — Bug Bash chéo 080 và 100 | 16/12/2026, giờ truy cập AI chưa xác nhận | [Báo cáo 9 ca](../test/test-report.md), [log trình duyệt](../test/evidence/scrum-108-2026-12-16/browser.log), [ảnh ARCHIVED](../test/evidence/scrum-108-2026-12-16/080-04-archived.png) và [ảnh kiểm duyệt](../test/evidence/scrum-108-2026-12-16/100-02-own.png). |
 | [AI-108](#ai-108) | SCRUM-108 — Tạo hai Bug và cập nhật báo cáo kiểm thử | 16/12/2026, giờ truy cập AI chưa xác nhận | [Báo cáo 9 ca](../test/test-report.md), [SCRUM-138](https://wikicook.atlassian.net/browse/SCRUM-138), [SCRUM-139](https://wikicook.atlassian.net/browse/SCRUM-139), [badge](../test/evidence/scrum-108-2026-12-16/100-03-mod-recheck.png) và [audit ở 360 px](../test/evidence/scrum-108-2026-12-16/100-ux-audit-logs.png). |
-| [AI-109](#ai-109) | SCRUM-108 — Kiểm tra minh chứng và rà soát PR #184, #192, #189 | 17/12/2026, giờ truy cập AI chưa xác nhận | [Báo cáo](../test/test-report.md), [SHA-256](../test/evidence/scrum-108-2026-12-16/SHA256SUMS), [#184](https://github.com/ThanhDu14/WikiCook/pull/184), [review #192](https://github.com/ThanhDu14/WikiCook/pull/192#pullrequestreview-6386116170), [#189](https://github.com/ThanhDu14/WikiCook/pull/189) |
-| [AI-110](#ai-110) | PR #195 — Rà soát và sửa triển khai AWS | 17/12/2026, giờ truy cập AI chưa xác nhận | [Sửa script](https://github.com/ThanhDu14/WikiCook/commit/33dc432), [review](https://github.com/ThanhDu14/WikiCook/pull/195#pullrequestreview-6394005993), [merge](https://github.com/ThanhDu14/WikiCook/commit/775b976) |
-| [AI-111](#ai-111) | SCRUM-111 — Kiểm tra ba luồng demo trước RC | 18/12/2026, giờ truy cập AI chưa xác nhận | [Bản main](https://github.com/ThanhDu14/WikiCook/commit/775b976), [Báo cáo chạy thử](https://github.com/ThanhDu14/WikiCook/blob/64705ed/docs/management/reports/sprint-05/scrum-111-pre-rc-2026-12-18.md) |
-| [AI-112](#ai-112) | SCRUM-140 và SCRUM-141 — Lọc món và khẩu phần nhập | 18/12/2026, giờ truy cập AI chưa xác nhận | [Lọc món](https://github.com/ThanhDu14/WikiCook/commit/9b80aab), [khẩu phần](https://github.com/ThanhDu14/WikiCook/commit/7057124), [kịch bản và kết quả](https://github.com/ThanhDu14/WikiCook/commit/64705ed) |
-| [AI-113](#ai-113) | SCRUM-94/103/108/141 — Kiểm tra trước RC và đồng bộ Spec Kit | 18/12/2026, giờ truy cập AI chưa xác nhận | [PR #196](https://github.com/ThanhDu14/WikiCook/commit/30bc5dd), [Bug Bash](https://github.com/ThanhDu14/WikiCook/commit/c6d8b01), [PR #197](https://github.com/ThanhDu14/WikiCook/pull/197) ([7e3c315](https://github.com/ThanhDu14/WikiCook/commit/7e3c315)) |
-| [AI-114](#ai-114) | SCRUM-115/94/103 — Cập nhật tài liệu quản lý và chuẩn bị nghiệm thu RC | 18/12/2026, giờ truy cập AI chưa xác nhận | [PR #184](https://github.com/ThanhDu14/WikiCook/pull/184), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) và commit cục bộ `9b81ff9` trên `docs/SCRUM-115-rc-checklist`. |
-| [AI-115](#ai-115) | SCRUM-94/103/111/115 — Kiểm thử tích hợp trước RC và rà soát PDF | 18/12/2026, giờ truy cập AI chưa xác nhận | [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [PR #197](https://github.com/ThanhDu14/WikiCook/pull/197), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199) và báo cáo `docs/test/pa5-integration-2026-12-18.md` tại commit cục bộ `90b7101`. |
-| [AI-116](#ai-116) | SCRUM-113/117/140/141 — Tích hợp #194, cập nhật Bug, xuất PDF và rà nhật ký nhóm | 18/12/2026, giờ truy cập AI chưa xác nhận | [PR #194](https://github.com/ThanhDu14/WikiCook/pull/194), [PR #201](https://github.com/ThanhDu14/WikiCook/pull/201), [SCRUM-140](https://wikicook.atlassian.net/browse/SCRUM-140?focusedCommentId=10097), [SCRUM-141](https://wikicook.atlassian.net/browse/SCRUM-141?focusedCommentId=10098) |
-| [AI-117](#ai-117) | SCRUM-113/117/140/141/115 — Đồng bộ AI-116, yêu cầu review và kiểm tra điều kiện tích hợp | 18/12/2026, giờ truy cập AI chưa xác nhận | [AI-116](https://github.com/ThanhDu14/WikiCook/commit/1f7c4c586f3327882177af9485e1c5cba01c289c), [yêu cầu review](https://github.com/ThanhDu14/WikiCook/pull/201#issuecomment-7846286240), [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199) |
-| [AI-118](#ai-118) | SCRUM-94/103/115 — Kiểm thử bổ sung, tự động hóa kiểm tra RC và đối chiếu quản lý | 18/12/2026, giờ truy cập AI chưa xác nhận | Commit kiểm thử cục bộ `41f0753` trên `test/SCRUM-94-103-rc-automation`, tài liệu `6fc7aba` trên `docs/SCRUM-115-rc-checklist`, [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199) |
-| [AI-119](#ai-119) | SCRUM-94/103/115/113 — Mở PR nghiệm thu thử, đồng bộ nhánh và cập nhật Jira | 19/12/2026, giờ truy cập AI chưa xác nhận | [PR #202](https://github.com/ThanhDu14/WikiCook/pull/202), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199), [PR #198](https://github.com/ThanhDu14/WikiCook/pull/198), [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [SCRUM-94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10099), [SCRUM-103](https://wikicook.atlassian.net/browse/SCRUM-103?focusedCommentId=10100), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115?focusedCommentId=10101) |
-| [AI-120](#ai-120) | SCRUM-94/103/113/115 — Đồng bộ AI-119 và kiểm tra điều kiện tích hợp | 19/12/2026, giờ truy cập AI chưa xác nhận | [AI-119](https://github.com/ThanhDu14/WikiCook/commit/85167c3), [yêu cầu review #202](https://github.com/ThanhDu14/WikiCook/pull/202#issuecomment-7847616570), [CI #202](https://github.com/ThanhDu14/WikiCook/actions/runs/50345000139), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199) |
-| [AI-121](#ai-121) | SCRUM-113/115 — Đồng bộ AI-120 và rà soát PR, công việc trước RC | 19/12/2026, giờ truy cập AI chưa xác nhận | [AI-120](https://github.com/ThanhDu14/WikiCook/commit/cffe20fba1fe7d7a72e13b9419897aea096de0f7), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199), [CI #200](https://github.com/ThanhDu14/WikiCook/actions/runs/50317082139) |
-| [AI-122](#ai-122) | SCRUM-94/103/112/115/117 — Tổng duyệt sáu PR, kiểm thử mock và kiểm tra gói PA5 | 19/12/2026, giờ truy cập AI chưa xác nhận | [AI-121](https://github.com/ThanhDu14/WikiCook/commit/cdf97a5), [#202](https://github.com/ThanhDu14/WikiCook/pull/202), bản ghép cục bộ 415eb44, bản nháp badfcac và output/pdf/AUDIT-19.md cục bộ |
-| [AI-123](#ai-123) | SCRUM-103/115 — Sửa timeout tạo thực đơn và điều phối chốt RC | 19/12/2026, giờ truy cập AI chưa xác nhận | [Bình luận #196](https://github.com/ThanhDu14/WikiCook/pull/196#issuecomment-7848125411), commit cục bộ cfcc341, wc-timeout19/shots/browser-results.json và PA5-ke-hoach-chot-RC.md |
-| [AI-124](#ai-124) | SCRUM-103/113 — Mở PR timeout, cập nhật Bug Bash và đối chiếu phạm vi sprint | 19/12/2026, giờ truy cập AI chưa xác nhận | [#203](https://github.com/ThanhDu14/WikiCook/pull/203), [#198](https://github.com/ThanhDu14/WikiCook/pull/198), [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92) |
-| [AI-125](#ai-125) | SCRUM-115/113 — Gán 13 bug vào sprint PA5 và cập nhật Sprint Report | 19/12/2026, giờ truy cập AI chưa xác nhận | [Sprint Report](https://github.com/ThanhDu14/WikiCook/commit/a06f453), [AI-124](https://github.com/ThanhDu14/WikiCook/commit/4f4b31a) |
-| [AI-126](#ai-126) | SCRUM-131–134 — Rà soát cập nhật, duyệt và merge #200 | 19/12/2026, giờ truy cập AI chưa xác nhận | [Review](https://github.com/ThanhDu14/WikiCook/pull/200#pullrequestreview-6421817343), [merge](https://github.com/ThanhDu14/WikiCook/commit/0a5dbd5) |
-| [AI-127](#ai-127) | SCRUM-113/115 — Đồng bộ AI-125, AI-126 và rà soát PR sau #200 | 19/12/2026, giờ truy cập AI chưa xác nhận | [AI-126](https://github.com/ThanhDu14/WikiCook/commit/4d64cb0), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199) |
-| [AI-128](#ai-128) | SCRUM-113/112 — Rà soát, chỉnh sửa #193 và #182 | 19/12/2026, giờ truy cập AI chưa xác nhận | [Merge #193](https://github.com/ThanhDu14/WikiCook/commit/ae9a856), [Review #182](https://github.com/ThanhDu14/WikiCook/pull/182#pullrequestreview-6421844457) |
-| [AI-129](#ai-129) | SCRUM-112/113 — Đồng bộ AI-127, AI-128 và đối chiếu phần phản tư cá nhân | 19/12/2026, giờ truy cập AI chưa xác nhận | [AI-128](https://github.com/ThanhDu14/WikiCook/commit/973bdac), [Bình luận #182](https://github.com/ThanhDu14/WikiCook/pull/182#issuecomment-7861736558) |
-| [AI-130](#ai-130) | SCRUM-112/113 — Xác nhận §5.1 và đồng bộ AI-129 | 19/12/2026, giờ truy cập AI chưa xác nhận | [§5.1](https://github.com/ThanhDu14/WikiCook/commit/9da05b0), [AI-129](https://github.com/ThanhDu14/WikiCook/commit/8be7653) |
-| [AI-131](#ai-131) | SCRUM-115 — Đồng bộ kịch bản demo và rà soát các PR trước RC | 19/12/2026, giờ truy cập AI chưa xác nhận | [#199](https://github.com/ThanhDu14/WikiCook/pull/199), [bản ghép](https://github.com/ThanhDu14/WikiCook/commit/d922c25), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115?focusedCommentId=10112) |
-| [AI-132](#ai-132) | SCRUM-108/115 — Duyệt PR Admin và kiểm thử lại chín bug | 20/12/2026, giờ truy cập AI chưa xác nhận | [#205](https://github.com/ThanhDu14/WikiCook/pull/205), [lượt duyệt](https://github.com/ThanhDu14/WikiCook/pull/205#pullrequestreview-6429190877), [SCRUM-138](https://wikicook.atlassian.net/browse/SCRUM-138?focusedCommentId=10148), [SCRUM-141](https://wikicook.atlassian.net/browse/SCRUM-141?focusedCommentId=10151) |
-| [AI-133](#ai-133) | SCRUM-94/103 — Kiểm tra cài mới, nâng cấp và các ca AI mock | 20/12/2026, giờ truy cập AI chưa xác nhận | [SCRUM-94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10152), [SCRUM-103](https://wikicook.atlassian.net/browse/SCRUM-103?focusedCommentId=10153), [checklist](../test/scrum-94-103-rc-checklist.md) |
-| [AI-134](#ai-134) | SCRUM-115/113 — Đối chiếu tiến độ PA5 và bổ sung nhật ký | 20/12/2026, giờ truy cập AI chưa xác nhận | [Sprint Report §3.12](../management/reports/sprint-05/sprint-05-report.md#312-integration-and-retests-on-20-december-2026), [Project Plan §10](../management/project-plan.md#10-release-checks-on-20-december-2026) |
-| [AI-135](#ai-135) | SCRUM-94/95/96/98/102 — Đối chiếu nghiệm thu trước RC | 20/12/2026, giờ truy cập AI chưa xác nhận | [94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10157), [95](https://wikicook.atlassian.net/browse/SCRUM-95?focusedCommentId=10155), [96](https://wikicook.atlassian.net/browse/SCRUM-96?focusedCommentId=10156) |
-| [AI-136](#ai-136) | SCRUM-105 — Review và merge tài liệu bàn giao UC-020 | 20/12/2026, giờ truy cập AI chưa xác nhận | [PR #204](https://github.com/ThanhDu14/WikiCook/pull/204), [nguồn §5.1](../test/scrum-105-execution.md) |
-| [AI-137](#ai-137) | SCRUM-115/103 — Đồng bộ tình trạng sprint và Execution Log | 20/12/2026, giờ truy cập AI chưa xác nhận | [PR #206](https://github.com/ThanhDu14/WikiCook/pull/206), [Execution Log](../test/test-cases.md#442-pre-rc-execution-on-20-december-2026) |
-| [AI-138](#ai-138) | SCRUM-106 — Sửa G-050-02 đến G-050-07 và kiểm thử hồi quy | 22/12/2026, giờ truy cập AI chưa xác nhận | [Kết quả kiểm thử](../test/scrum-106-cooking-gaps-2026-12-22.md) |
-| [AI-139](#ai-139) | SCRUM-148 — Sửa độ tương phản của hộp thoại tiếp tục nấu | 23/12/2026, giờ truy cập AI chưa xác nhận | [Mã nguồn và test](https://github.com/ThanhDu14/WikiCook/commit/d216a9fbd1403c24acc626373243cdac7bbdc6be), [Trước khi sửa](../test/evidence/scrum-148-2026-12-23/dark-before.png), [sau khi sửa](../test/evidence/scrum-148-2026-12-23/dark-after.png), [chế độ sáng](../test/evidence/scrum-148-2026-12-23/light-after.png) |
-| [AI-140](#ai-140) | SCRUM-105 — Sửa bốn lỗi tìm kiếm B1–B4 | 24/12/2026, giờ truy cập AI chưa xác nhận | [Mã nguồn và test](https://github.com/ThanhDu14/WikiCook/commit/3b79f5a5ecc94d6e40cb1d1aed98f8c94faa2ab1), [Ảnh kiểm thử](../test/evidence/scrum-105-search-fixes-2026-12-24/) |
-| [AI-141](#ai-141) | SCRUM-101, 104, 106–108 — Kiểm thử trước RC và khôi phục nút chỉnh sửa đánh giá | 25/12/2026, giờ truy cập AI chưa xác nhận | [Hồ sơ RC](../test/scrum-101-rc1-2026-12-25.md), [kết quả](../test/test-report.md), [PR #219](https://github.com/ThanhDu14/WikiCook/pull/219) |
+| [AI-109](#ai-109) | SCRUM-108 — Kiểm tra minh chứng và rà soát PR #184, #192, #189 | 17/12/2026, 13:16 (UTC+7), giờ gửi yêu cầu | [Báo cáo](../test/test-report.md), [SHA-256](../test/evidence/scrum-108-2026-12-16/SHA256SUMS), [#184](https://github.com/ThanhDu14/WikiCook/pull/184), [review #192](https://github.com/ThanhDu14/WikiCook/pull/192#pullrequestreview-6386116170), [#189](https://github.com/ThanhDu14/WikiCook/pull/189) |
+| [AI-110](#ai-110) | PR #195 — Rà soát và sửa triển khai AWS | 17/12/2026, 22:02 (UTC+7), giờ gửi yêu cầu | [Sửa script](https://github.com/ThanhDu14/WikiCook/commit/33dc432), [review](https://github.com/ThanhDu14/WikiCook/pull/195#pullrequestreview-6394005993), [merge](https://github.com/ThanhDu14/WikiCook/commit/775b976) |
+| [AI-111](#ai-111) | SCRUM-111 — Kiểm tra ba luồng demo trước RC | 18/12/2026, 16:34 (UTC+7), giờ gửi yêu cầu | [Bản main](https://github.com/ThanhDu14/WikiCook/commit/775b976), [Báo cáo chạy thử](https://github.com/ThanhDu14/WikiCook/blob/64705ed/docs/management/reports/sprint-05/scrum-111-pre-rc-2026-12-18.md) |
+| [AI-112](#ai-112) | SCRUM-140 và SCRUM-141 — Lọc món và khẩu phần nhập | 18/12/2026, 16:45 (UTC+7), giờ gửi yêu cầu | [Lọc món](https://github.com/ThanhDu14/WikiCook/commit/9b80aab), [khẩu phần](https://github.com/ThanhDu14/WikiCook/commit/7057124), [kịch bản và kết quả](https://github.com/ThanhDu14/WikiCook/commit/64705ed) |
+| [AI-113](#ai-113) | SCRUM-94/103/108/141 — Kiểm tra trước RC và đồng bộ Spec Kit | 18/12/2026, 17:00 (UTC+7), giờ gửi yêu cầu | [PR #196](https://github.com/ThanhDu14/WikiCook/commit/30bc5dd), [Bug Bash](https://github.com/ThanhDu14/WikiCook/commit/c6d8b01), [PR #197](https://github.com/ThanhDu14/WikiCook/pull/197) ([7e3c315](https://github.com/ThanhDu14/WikiCook/commit/7e3c315)) |
+| [AI-114](#ai-114) | SCRUM-115/94/103 — Cập nhật tài liệu quản lý và chuẩn bị nghiệm thu RC | 18/12/2026, 19:01 (UTC+7), giờ gửi yêu cầu | [PR #184](https://github.com/ThanhDu14/WikiCook/pull/184), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) và commit cục bộ `9b81ff9` trên `docs/SCRUM-115-rc-checklist`. |
+| [AI-115](#ai-115) | SCRUM-94/103/111/115 — Kiểm thử tích hợp trước RC và rà soát PDF | 18/12/2026, 19:11 (UTC+7), giờ gửi yêu cầu | [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [PR #197](https://github.com/ThanhDu14/WikiCook/pull/197), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199) và báo cáo `docs/test/pa5-integration-2026-12-18.md` tại commit cục bộ `90b7101`. |
+| [AI-116](#ai-116) | SCRUM-113/117/140/141 — Tích hợp #194, cập nhật Bug, xuất PDF và rà nhật ký nhóm | 18/12/2026, 23:04 (UTC+7), giờ gửi yêu cầu | [PR #194](https://github.com/ThanhDu14/WikiCook/pull/194), [PR #201](https://github.com/ThanhDu14/WikiCook/pull/201), [SCRUM-140](https://wikicook.atlassian.net/browse/SCRUM-140?focusedCommentId=10097), [SCRUM-141](https://wikicook.atlassian.net/browse/SCRUM-141?focusedCommentId=10098) |
+| [AI-117](#ai-117) | SCRUM-113/117/140/141/115 — Đồng bộ AI-116, yêu cầu review và kiểm tra điều kiện tích hợp | 18/12/2026, 23:17 (UTC+7), giờ gửi yêu cầu | [AI-116](https://github.com/ThanhDu14/WikiCook/commit/1f7c4c586f3327882177af9485e1c5cba01c289c), [yêu cầu review](https://github.com/ThanhDu14/WikiCook/pull/201#issuecomment-7846286240), [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199) |
+| [AI-118](#ai-118) | SCRUM-94/103/115 — Kiểm thử bổ sung, tự động hóa kiểm tra RC và đối chiếu quản lý | 18/12/2026, 23:23 (UTC+7), giờ gửi yêu cầu | Commit kiểm thử cục bộ `41f0753` trên `test/SCRUM-94-103-rc-automation`, tài liệu `6fc7aba` trên `docs/SCRUM-115-rc-checklist`, [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199) |
+| [AI-119](#ai-119) | SCRUM-94/103/115/113 — Mở PR nghiệm thu thử, đồng bộ nhánh và cập nhật Jira | 19/12/2026, 00:02 (UTC+7), giờ gửi yêu cầu | [PR #202](https://github.com/ThanhDu14/WikiCook/pull/202), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199), [PR #198](https://github.com/ThanhDu14/WikiCook/pull/198), [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [SCRUM-94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10099), [SCRUM-103](https://wikicook.atlassian.net/browse/SCRUM-103?focusedCommentId=10100), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115?focusedCommentId=10101) |
+| [AI-120](#ai-120) | SCRUM-94/103/113/115 — Đồng bộ AI-119 và kiểm tra điều kiện tích hợp | 19/12/2026, 00:06 (UTC+7), giờ gửi yêu cầu | [AI-119](https://github.com/ThanhDu14/WikiCook/commit/85167c3), [yêu cầu review #202](https://github.com/ThanhDu14/WikiCook/pull/202#issuecomment-7847616570), [CI #202](https://github.com/ThanhDu14/WikiCook/actions/runs/50345000139), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199) |
+| [AI-121](#ai-121) | SCRUM-113/115 — Đồng bộ AI-120 và rà soát PR, công việc trước RC | 19/12/2026, 00:07 (UTC+7), giờ gửi yêu cầu | [AI-120](https://github.com/ThanhDu14/WikiCook/commit/cffe20fba1fe7d7a72e13b9419897aea096de0f7), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199), [CI #200](https://github.com/ThanhDu14/WikiCook/actions/runs/50317082139) |
+| [AI-122](#ai-122) | SCRUM-94/103/112/115/117 — Tổng duyệt sáu PR, kiểm thử mock và kiểm tra gói PA5 | 19/12/2026, 00:09 (UTC+7), giờ gửi yêu cầu | [AI-121](https://github.com/ThanhDu14/WikiCook/commit/cdf97a5), [#202](https://github.com/ThanhDu14/WikiCook/pull/202), bản ghép cục bộ 415eb44, bản nháp badfcac và output/pdf/AUDIT-19.md cục bộ |
+| [AI-123](#ai-123) | SCRUM-103/115 — Sửa timeout tạo thực đơn và điều phối chốt RC | 19/12/2026, 00:22 (UTC+7), giờ gửi yêu cầu | [Bình luận #196](https://github.com/ThanhDu14/WikiCook/pull/196#issuecomment-7848125411), commit cục bộ cfcc341, wc-timeout19/shots/browser-results.json và PA5-ke-hoach-chot-RC.md |
+| [AI-124](#ai-124) | SCRUM-103/113 — Mở PR timeout, cập nhật Bug Bash và đối chiếu phạm vi sprint | 19/12/2026, 00:31 (UTC+7), giờ gửi yêu cầu | [#203](https://github.com/ThanhDu14/WikiCook/pull/203), [#198](https://github.com/ThanhDu14/WikiCook/pull/198), [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92) |
+| [AI-125](#ai-125) | SCRUM-115/113 — Gán 13 bug vào sprint PA5 và cập nhật Sprint Report | 19/12/2026, 00:33 (UTC+7), giờ gửi yêu cầu | [Sprint Report](https://github.com/ThanhDu14/WikiCook/commit/a06f453), [AI-124](https://github.com/ThanhDu14/WikiCook/commit/4f4b31a) |
+| [AI-126](#ai-126) | SCRUM-131–134 — Rà soát cập nhật, duyệt và merge #200 | 19/12/2026, 12:28 (UTC+7), giờ gửi yêu cầu | [Review](https://github.com/ThanhDu14/WikiCook/pull/200#pullrequestreview-6421817343), [merge](https://github.com/ThanhDu14/WikiCook/commit/0a5dbd5) |
+| [AI-127](#ai-127) | SCRUM-113/115 — Đồng bộ AI-125, AI-126 và rà soát PR sau #200 | 19/12/2026, 12:32 (UTC+7), giờ gửi yêu cầu | [AI-126](https://github.com/ThanhDu14/WikiCook/commit/4d64cb0), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199) |
+| [AI-128](#ai-128) | SCRUM-113/112 — Rà soát, chỉnh sửa #193 và #182 | 19/12/2026, 12:34 (UTC+7), giờ gửi yêu cầu | [Merge #193](https://github.com/ThanhDu14/WikiCook/commit/ae9a856), [Review #182](https://github.com/ThanhDu14/WikiCook/pull/182#pullrequestreview-6421844457) |
+| [AI-129](#ai-129) | SCRUM-112/113 — Đồng bộ AI-127, AI-128 và đối chiếu phần phản tư cá nhân | 19/12/2026, 12:39 (UTC+7), giờ gửi yêu cầu | [AI-128](https://github.com/ThanhDu14/WikiCook/commit/973bdac), [Bình luận #182](https://github.com/ThanhDu14/WikiCook/pull/182#issuecomment-7861736558) |
+| [AI-130](#ai-130) | SCRUM-112/113 — Xác nhận §5.1 và đồng bộ AI-129 | 19/12/2026, 12:41 (UTC+7), giờ gửi yêu cầu | [§5.1](https://github.com/ThanhDu14/WikiCook/commit/9da05b0), [AI-129](https://github.com/ThanhDu14/WikiCook/commit/8be7653) |
+| [AI-131](#ai-131) | SCRUM-115 — Đồng bộ kịch bản demo và rà soát các PR trước RC | 19/12/2026, 22:11 (UTC+7), giờ gửi yêu cầu | [#199](https://github.com/ThanhDu14/WikiCook/pull/199), [bản ghép](https://github.com/ThanhDu14/WikiCook/commit/d922c25), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115?focusedCommentId=10112) |
+| [AI-132](#ai-132) | SCRUM-108/115 — Duyệt PR Admin và kiểm thử lại chín bug | 20/12/2026, 15:37 (UTC+7), giờ gửi yêu cầu | [#205](https://github.com/ThanhDu14/WikiCook/pull/205), [lượt duyệt](https://github.com/ThanhDu14/WikiCook/pull/205#pullrequestreview-6429190877), [SCRUM-138](https://wikicook.atlassian.net/browse/SCRUM-138?focusedCommentId=10148), [SCRUM-141](https://wikicook.atlassian.net/browse/SCRUM-141?focusedCommentId=10151) |
+| [AI-133](#ai-133) | SCRUM-94/103 — Kiểm tra cài mới, nâng cấp và các ca AI mock | 20/12/2026, 15:49 (UTC+7), giờ gửi yêu cầu | [SCRUM-94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10152), [SCRUM-103](https://wikicook.atlassian.net/browse/SCRUM-103?focusedCommentId=10153), [checklist](../test/scrum-94-103-rc-checklist.md) |
+| [AI-134](#ai-134) | SCRUM-115/113 — Đối chiếu tiến độ PA5 và bổ sung nhật ký | 20/12/2026, 15:58 (UTC+7), giờ gửi yêu cầu | [Sprint Report §3.12](../management/reports/sprint-05/sprint-05-report.md#312-integration-and-retests-on-20-december-2026), [Project Plan §10](../management/project-plan.md#10-release-checks-on-20-december-2026) |
+| [AI-135](#ai-135) | SCRUM-94/95/96/98/102 — Đối chiếu nghiệm thu trước RC | 20/12/2026, 16:04 (UTC+7), giờ gửi yêu cầu | [94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10157), [95](https://wikicook.atlassian.net/browse/SCRUM-95?focusedCommentId=10155), [96](https://wikicook.atlassian.net/browse/SCRUM-96?focusedCommentId=10156) |
+| [AI-136](#ai-136) | SCRUM-105 — Review và merge tài liệu bàn giao UC-020 | 20/12/2026, 16:19 (UTC+7), giờ gửi yêu cầu | [PR #204](https://github.com/ThanhDu14/WikiCook/pull/204), [nguồn §5.1](../test/scrum-105-execution.md) |
+| [AI-137](#ai-137) | SCRUM-115/103 — Đồng bộ tình trạng sprint và Execution Log | 20/12/2026, 16:19 (UTC+7), giờ gửi yêu cầu | [PR #206](https://github.com/ThanhDu14/WikiCook/pull/206), [Execution Log](../test/test-cases.md#442-pre-rc-execution-on-20-december-2026) |
+| [AI-138](#ai-138) | SCRUM-106 — Sửa G-050-02 đến G-050-07 và kiểm thử hồi quy | 22/12/2026, 23:32 (UTC+7), giờ gửi yêu cầu | [Kết quả kiểm thử](../test/scrum-106-cooking-gaps-2026-12-22.md) |
+| [AI-139](#ai-139) | SCRUM-148 — Sửa độ tương phản của hộp thoại tiếp tục nấu | 23/12/2026, 22:48 (UTC+7), giờ gửi yêu cầu | [Mã nguồn và test](https://github.com/ThanhDu14/WikiCook/commit/d216a9fbd1403c24acc626373243cdac7bbdc6be), [Trước khi sửa](../test/evidence/scrum-148-2026-12-23/dark-before.png), [sau khi sửa](../test/evidence/scrum-148-2026-12-23/dark-after.png), [chế độ sáng](../test/evidence/scrum-148-2026-12-23/light-after.png) |
+| [AI-140](#ai-140) | SCRUM-105 — Sửa bốn lỗi tìm kiếm B1–B4 | 24/12/2026, 15:30 (UTC+7), giờ gửi yêu cầu | [Mã nguồn và test](https://github.com/ThanhDu14/WikiCook/commit/3b79f5a5ecc94d6e40cb1d1aed98f8c94faa2ab1), [Ảnh kiểm thử](../test/evidence/scrum-105-search-fixes-2026-12-24/) |
+| [AI-141](#ai-141) | SCRUM-101, 104, 106–108 — Kiểm thử trước RC và khôi phục nút chỉnh sửa đánh giá | 25/12/2026, 14:11 (UTC+7), giờ gửi yêu cầu | [Hồ sơ RC](../test/scrum-101-rc1-2026-12-25.md), [kết quả](../test/test-report.md), [PR #219](https://github.com/ThanhDu14/WikiCook/pull/219) |
+| [AI-142](#ai-142) | SCRUM-76 — Sửa bộ đếm gửi lại email xác minh trong PR #185 | 14/12/2026, 13:40:19 và 13:40:58 (UTC+7), giờ Hưng gửi hai yêu cầu. Ghi bù ngày 25/12/2026. | [PR #185](https://github.com/ThanhDu14/WikiCook/pull/185), [commit d21aef1](https://github.com/ThanhDu14/WikiCook/commit/d21aef1fb046f39c122cd7a2574063799fe883f7), [CI đạt](https://github.com/ThanhDu14/WikiCook/actions/runs/49230137033) |
+| [AI-143](#ai-143) | SCRUM-113 — Đối chiếu giờ, model và bổ sung nhật ký #185 | 25/12/2026, 14:59 (UTC+7), giờ gửi yêu cầu bổ sung nhật ký. | [Báo cáo AI](../management/reports/sprint-05/ai-usage-report.md), [PR #221](https://github.com/ThanhDu14/WikiCook/pull/221) |
 
 ---
 
@@ -322,7 +328,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 1: Khởi tạo khung Project 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Hưng xác nhận ngày 08/12/2026 công cụ/model theo bản cũ: Google Antigravity, Gemini 3.8 Flash. Không tự suy phiên bản ứng dụng hoặc thông tin khác. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; Hưng chưa xác nhận các giờ cụ thể. Không dùng giờ commit làm giờ truy cập hoặc coi giờ cũ là đã được xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-10-15, 00:15–01:20 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Chuyển đổi khung RUP template `rup_sdpln_sp.dot` sang quy trình Scrum 5 Sprints theo yêu cầu đề bài PA2; phân rã 18 tasks Jira (`SCRUM-27` đến `SCRUM-45`) khớp với giao diện Jira Software Cloud; soạn thảo cấu trúc Definition of Done 6 cổng.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: - Khung cấu trúc Markdown sơ bộ của `project-plan.md` gồm các Mục 1 (Introduction), Mục 2 (Project Overview, Scope, Deliverables, Constraints & Assumptions), Mục 3.1 (Organizational Structure, Team Roles & Responsibilities), và Mục 5 (Project Monitoring & Control Plan). - Bảng danh mục 18 Jira tasks được gán khớp thứ tự Jira Boa… (trích đoạn; xem đầy đủ bên dưới) Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -376,7 +382,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 2: Hợp nhất baseline tài 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Hưng xác nhận ngày 08/12/2026 công cụ/model theo bản cũ: Google Antigravity, Gemini 3.8 Flash. Không tự suy phiên bản ứng dụng hoặc thông tin khác. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; Hưng chưa xác nhận các giờ cụ thể. Không dùng giờ commit làm giờ truy cập hoặc coi giờ cũ là đã được xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-10-16, 09:15–09:55 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Rà soát lỗi xung đột merge git, phát hiện các đoạn văn bản bị lặp tiêu đề sau khi merge nhánh của Hưng (`SCRUM-28`), Hiển (`SCRUM-29`, `SCRUM-45`), Dự (`SCRUM-30`); kiểm tra cú pháp sơ đồ Mermaid Gantt roadmap và ma trận RACI.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: - Phân tích và phát hiện các đoạn tiêu đề `## Project Plan` bị nối đuôi lặp lại 2 lần do merge thô. - Đề xuất bản tái cấu trúc thống nhất một luồng tài liệu liền mạch từ Mục 1 đến Mục 5. Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -432,7 +438,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 3: Viết spec 050 (Hands-free
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Hưng xác nhận ngày 08/12/2026 công cụ/model theo bản cũ: Google Antigravity, Gemini 3.8 Flash. Không tự suy phiên bản ứng dụng hoặc thông tin khác. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; Hưng chưa xác nhận các giờ cụ thể. Không dùng giờ commit làm giờ truy cập hoặc coi giờ cũ là đã được xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-10-16, 10:00–10:35 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Soạn thảo bản đặc tả yêu cầu người dùng (`spec.md`) và checklist chất lượng (`checklists/requirements.md`) giải quyết trọn vẹn 8 rủi ro kỹ thuật nền tảng web khi thao tác trong nhà bếp.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: - File đặc tả đã tạo: `specs/050-cooking-mode/spec.md`. - File checklist chất lượng: `specs/050-cooking-mode/checklists/requirements.md`. Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -515,7 +521,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 4: Làm rõ yêu cầu kỹ th
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Hưng xác nhận ngày 08/12/2026 công cụ/model theo bản cũ: Google Antigravity, Gemini 3.8 Flash. Không tự suy phiên bản ứng dụng hoặc thông tin khác. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; Hưng chưa xác nhận các giờ cụ thể. Không dùng giờ commit làm giờ truy cập hoặc coi giờ cũ là đã được xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-10-16, 10:35–11:00 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Rà soát các điểm mập mờ trong tài liệu đặc tả, tiến hành vòng lặp hỏi đáp tương tác (interactive clarification loop) 5 câu hỏi để chuẩn hóa hành vi biên của hệ thống.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: Xem phần nội dung và kết quả được lưu trong bản gốc; bản ghi chưa tách rõ mọi đầu ra AI. Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -570,7 +576,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 5: Viết spec 040 (Automated 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Hưng xác nhận ngày 08/12/2026 công cụ/model theo bản cũ: Google Antigravity, Gemini 3.8 Flash. Không tự suy phiên bản ứng dụng hoặc thông tin khác. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; Hưng chưa xác nhận các giờ cụ thể. Không dùng giờ commit làm giờ truy cập hoặc coi giờ cũ là đã được xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-10-16, 16:45–17:35 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Soạn thảo bản đặc tả yêu cầu chức năng (`spec.md`) và checklist chất lượng (`checklists/requirements.md`) giải quyết bài toán scale khẩu phần, gộp nguyên liệu cùng hệ đo lường, phân nhóm quầy siêu thị và đồng bộ offline.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: - File đặc tả đã tạo: `specs/040-shopping-list/spec.md`. - File checklist chất lượng: `specs/040-shopping-list/checklists/requirements.md`. Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -622,7 +628,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 6: Làm rõ yêu cầu kỹ th
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Hưng xác nhận ngày 08/12/2026 công cụ/model theo bản cũ: Google Antigravity, Gemini 3.8 Flash. Không tự suy phiên bản ứng dụng hoặc thông tin khác. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; Hưng chưa xác nhận các giờ cụ thể. Không dùng giờ commit làm giờ truy cập hoặc coi giờ cũ là đã được xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-10-16, 17:35–18:20 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Rà soát các điểm mập mờ trong tài liệu đặc tả, tiến hành vòng lặp hỏi đáp tương tác (interactive clarification loop) 5 câu hỏi để chuẩn hóa hành vi biên của hệ thống.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: Xem phần nội dung và kết quả được lưu trong bản gốc; bản ghi chưa tách rõ mọi đầu ra AI. Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -677,7 +683,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 7: Biên soạn biên bản We
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Antigravity, Gemini 3.8 Flash — Hưng xác nhận theo bản cũ ngày 08/12/2026; không tự bổ sung phiên bản ứng dụng. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập AI cụ thể chưa được Hưng xác nhận. Không suy từ giờ họp hoặc giờ commit. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-10-18, 09:30–11:00, 2026-10-19, 17:00–17:35 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Hỗ trợ chuyển đổi các ghi chép thô từ cuộc họp Google Meet tối 17/10/2026 (22:00 – 22:35) thành văn bản biên bản chuẩn Scrum tiếng Anh học thuật theo 3 câu hỏi kinh điển (*Completed tasks / To-do tasks / Obstacles & Blockers*) cho toàn bộ 5 thành viên; cập nhật bảng trạng thái 18 Jira tasks tính đến ngày 18/10.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo Hưng xác nhận tiếp ngày 08/12/2026: AI chủ yếu gợi ý bố cục, cách diễn đạt và tổng hợp từ dữ kiện Hưng cung cấp. Giữ mô tả đầu ra lịch sử bên dưới; không coi việc AI soạn nội dung là bằng chứng buổi họp đã diễn ra. |
@@ -733,7 +739,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 8: Đồng bộ giả định 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Antigravity, Gemini 3.8 Flash — Hưng xác nhận theo bản cũ ngày 08/12/2026; không tự bổ sung phiên bản ứng dụng. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập AI cụ thể chưa được Hưng xác nhận. Không suy từ giờ họp hoặc giờ commit. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-10-19, 17:35–17:55 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Rà soát và loại bỏ mâu thuẫn kiến trúc: Bỏ các mô tả lỗi thời về "deterministic SQL fallback / Redis fallback caching" trong `project-plan.md` (tại ASM-02, RSK-02 và Sec 4.3.3); thay bằng cơ chế báo lỗi AI rõ ràng và giữ tính độc lập của Weekly Meal Planner thủ công theo Spec 030/031; nâng cấp bảng tiến độ Section 3.1 của `sprint-02-report.md` lên mốc ngày 19/10/2026 (10 Done, 3 In Progress/Review, 5 Scheduled).. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo Hưng xác nhận tiếp ngày 08/12/2026: AI chủ yếu gợi ý bố cục, cách diễn đạt và tổng hợp từ dữ kiện Hưng cung cấp. Giữ mô tả đầu ra lịch sử bên dưới; không coi việc AI soạn nội dung là bằng chứng buổi họp đã diễn ra. |
@@ -789,7 +795,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 9: Soạn thảo hoàn tất b
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Antigravity, Gemini 3.8 Flash — Hưng xác nhận theo bản cũ ngày 08/12/2026; không tự bổ sung phiên bản ứng dụng. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập AI cụ thể chưa được Hưng xác nhận. Không suy từ giờ họp hoặc giờ commit. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-10-20, 20:15–21:50 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Soạn thảo biên bản chi tiết cuộc họp Weekly Scrum Standup 02 tối 20/10/2026 (22:00 – 22:40 qua Google Meet) đáp ứng 100% Acceptance Criteria của Jira (đầy đủ báo cáo 3 câu hỏi kinh điển của cả 5 thành viên kèm khó khăn/vướng mắc và giải pháp); đồng bộ cấu trúc Phụ lục khai báo AI (Mục 4) cho thành viên Chung; chuyển đổi trạng thái `SCRUM-39` thành `DONE`; cập nhật bảng tiến độ kiểm toán Section 3.1 lên 11/18 tasks Done (61.1%) và nâng version tài liệu lên `v1.3`.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo Hưng xác nhận tiếp ngày 08/12/2026: AI chủ yếu gợi ý bố cục, cách diễn đạt và tổng hợp từ dữ kiện Hưng cung cấp. Giữ mô tả đầu ra lịch sử bên dưới; không coi việc AI soạn nội dung là bằng chứng buổi họp đã diễn ra. |
@@ -851,7 +857,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 10: Soạn thảo hoàn tất 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Antigravity, Gemini 3.8 Flash — Hưng xác nhận theo bản cũ ngày 08/12/2026; không tự bổ sung phiên bản ứng dụng. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập AI cụ thể chưa được Hưng xác nhận. Không suy từ giờ họp hoặc giờ commit. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-10-21, 20:00–21:45 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Soạn thảo toàn văn biên bản nghiệm thu sản phẩm cuối Sprint 2 (Meeting 4: Sprint Review) tại Mục 2.4; cập nhật bảng tiến độ Mục 3.1 đạt 18/18 tasks Done (100.0%); nhúng 2 ảnh chụp minh chứng backlog hoàn thành trên Jira Software Cloud vào Mục 3.2; biên soạn phân tích Retrospective 5 mục toàn diện (What went well, What went wrong, Root Cause Analysis, Actionable improvements for Sprint 03, Key lessons learned, Action Roadmap) tại Mục 5 theo đúng chuẩn `Weekly Reports.pdf`; chuyển trạng thái `SCRUM-40` thành `DONE` và nâng phiên bản báo cáo lên `v2.0`.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo Hưng xác nhận tiếp ngày 08/12/2026: AI chủ yếu gợi ý bố cục, cách diễn đạt và tổng hợp từ dữ kiện Hưng cung cấp. Giữ mô tả đầu ra lịch sử bên dưới; không coi việc AI soạn nội dung là bằng chứng buổi họp đã diễn ra. |
@@ -923,7 +929,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 11: Lập Kế hoạch Thực 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Antigravity, Gemini 3.8 Flash — Hưng xác nhận theo bản cũ ngày 08/12/2026. Không tự bổ sung phiên bản ứng dụng. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; các giờ cụ thể chưa được Hưng xác nhận. Không suy từ giờ commit hoặc phiên hiện tại. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-10-24, 19:15–19:30 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Thực thi quy trình Spec-Driven Development (SDD) tạo bộ tài liệu thiết kế kỹ thuật hoàn chỉnh cho feature 040-shopping-list (Automated Smart Shopping List & Ingredient Aggregation), bao gồm: `plan.md`, `research.md` (Phase 0), `data-model.md`, `contracts/openapi.yaml`, `contracts/integration.md`, và `quickstart.md` (Phase 1).. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: - Toàn văn tài liệu `specs/040-shopping-list/research.md` giải quyết triệt để 7 quyết định kỹ thuật R1–R7 theo mẫu Decision / Rationale / Alternatives considered. - Bản đặc tả CSDL và DTO `specs/040-shopping-list/data-model.md` chuẩn hóa JPA Entity, 4 bảng CSDL Flyway và schema IndexedDB phía client. Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -986,7 +992,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 12: Phân rã danh mục công
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Antigravity, Gemini 3.8 Flash — Hưng xác nhận theo bản cũ ngày 08/12/2026. Không tự bổ sung phiên bản ứng dụng. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; các giờ cụ thể chưa được Hưng xác nhận. Không suy từ giờ commit hoặc phiên hiện tại. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-10-24, 19:45–19:55 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Thực thi quy trình Spec-Driven Development (SDD) tạo tài liệu danh mục công việc kỹ thuật chi tiết (`tasks.md`) cho feature 040-shopping-list (Automated Smart Shopping List & Ingredient Aggregation), phân bổ theo 8 pha với 80 tasks nguyên tử tuân thủ nghiêm ngặt nguyên tắc Test-First (TDD) của Hiến pháp v1.0.0.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: - Toàn văn tài liệu `specs/040-shopping-list/tasks.md` gồm đúng 80 tasks (T001 đến T080) tuần tự, không nhảy số, chia thành 8 Phase rõ ràng. - Toàn bộ các User Story P1 (US1, US2, US3), P2 (US4), P3 (US5) đều được phân tách rạch ròi nhóm task Test trước nhóm task Implementation. Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -1043,7 +1049,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 13: Đối chiếu chéo chấ
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Antigravity, Gemini 3.8 Flash — Hưng xác nhận theo bản cũ ngày 08/12/2026. Không tự bổ sung phiên bản ứng dụng. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; các giờ cụ thể chưa được Hưng xác nhận. Không suy từ giờ commit hoặc phiên hiện tại. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-10-24, 20:06–20:25 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Kiểm toán đối chiếu chéo (cross-artifact consistency audit) giữa đặc tả (spec), kế hoạch (plan) và danh mục công việc (tasks) của feature 040 trước khi bước vào giai đoạn hiện thực (implement); phát hiện và xử lý triệt để 4 điểm sai lệch/mơ hồ mức độ Low/Medium.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: - Báo cáo phân tích chất lượng đặc tả (Specification Analysis Report) đánh giá 25/25 FR và 5/5 SC đạt tỷ lệ bao phủ 100% qua 80 tasks, 0 lỗi Critical/High, và chỉ ra 4 điểm Low/Medium cần tinh chỉnh. - Đề xuất và thực hiện chuẩn hóa nội dung trực tiếp trên `specs/040-shopping-list/spec.md`: Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -1096,13 +1102,13 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 14 — Nghiên cứu và lập
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | OpenCode, GPT-6.1-sol — Hưng xác nhận theo bản cũ ngày 08/12/2026. Không tự bổ sung phiên bản ứng dụng. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; các giờ cụ thể chưa được Hưng xác nhận. Không suy từ giờ commit hoặc phiên hiện tại. |
+| 1. Công cụ, phiên bản và nền tảng | OpenCode 2.1.4, GPT-6.1-sol theo bản ghi đã được Hưng xác nhận. Phiên bản OpenCode được đối chiếu với siêu dữ liệu phiên ngày 25/12/2026. |
+| 2. Thời gian truy cập (ngày và giờ) | 25/10/2026, 00:00 (UTC+7), lệnh /speckit-plan trong OpenCode. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: `/speckit-plan` cho 050 — Hands-free Cooking Mode & Concurrent Timers; chỉ nghiên cứu/thiết kế, không triển khai ứng dụng. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: Xem phần nội dung và kết quả được lưu trong bản gốc; bản ghi chưa tách rõ mọi đầu ra AI. Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng xác nhận có tự đối chiếu spec/thiết kế hoặc tự sửa tài liệu, nhưng không nhớ chi tiết hơn. Giữ xác nhận chung; không thêm ví dụ, tên thay đổi hay kết quả kiểm chứng cụ thể. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Theo lựa chọn Hưng xác nhận ngày 08/12/2026: không đính kèm ảnh hoặc hội thoại; dùng AI log làm bản kê khai sử dụng AI. Không ghi rằng đã có screenshot/chat history hoặc đã đối chiếu nguyên văn. Giữ nguồn PR/commit/file/test trong bản gốc làm tài liệu bổ trợ, phân biệt với minh chứng hội thoại. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | OpenCode, phiên WikiCook ngày 25/10/2026, lệnh /speckit-plan lúc 00:00 cho 050. Đối chiếu thời điểm gửi lệnh, không đính kèm nội dung hội thoại. [Thiết kế](../../specs/050-cooking-mode/plan.md). |
 
 ### Bản ghi gốc giữ nguyên — chưa tự chứng nhận lại dữ kiện
 
@@ -1168,7 +1174,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 15: Phân rã danh mục công
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Antigravity, Gemini 3.8 Flash — Hưng xác nhận theo bản cũ ngày 08/12/2026. Không tự bổ sung phiên bản ứng dụng. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; các giờ cụ thể chưa được Hưng xác nhận. Không suy từ giờ commit hoặc phiên hiện tại. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-10-28, 00:05–00:20 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Phân rã danh mục công việc kỹ thuật chi tiết (Implementation Tasks) bản nháp cho feature 050-cooking-mode (Hands-free Cooking Mode & Concurrent Timers) gồm 54 tasks phân bổ theo 8 pha, tuân thủ nguyên tắc Test-First (TDD) của Hiến pháp v1.0.0, đóng khung tính chất thuần Frontend (không backend/DB), và thiết lập ma trận truy vết đầy đủ 32 AC cùng 19 FR.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: - Toàn văn tài liệu `specs/050-cooking-mode/tasks.md` gồm đúng 54 tasks (T001 đến T054) tuần tự, chia thành 8 Phase rõ ràng với nhãn cảnh báo bản nháp ở đầu. - Nhóm task Test luôn đứng trước Implementation cho cả 5 User Stories và tầng Foundational. Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -1229,7 +1235,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 16: Đối chiếu chéo chấ
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Antigravity, Gemini 3.8 Flash — Hưng xác nhận theo bản cũ ngày 08/12/2026. Không tự bổ sung phiên bản ứng dụng. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; các giờ cụ thể chưa được Hưng xác nhận. Không suy từ giờ commit hoặc phiên hiện tại. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-10-28, 00:22–00:35 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Thực thi lệnh `speckit-analyze` đối chiếu chéo tính nhất quán và chất lượng giữa các artifacts của feature 050 Cooking Mode; phát hiện các điểm nghẽn và giải quyết dứt điểm các vấn đề High/Medium về độ bao dung schema và cấu trúc quy hoạch thư mục source code.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: - Báo cáo phân tích chất lượng đặc tả xác nhận độ bao phủ 100% (19/19 FR, 5/5 SC, 32/32 AC qua 54 tasks), chỉ ra 1 rào cản quy trình Critical (chưa họp nghiệm thu spec & cấp Jira per-story) cùng các điểm High/Medium về hạ tầng và tài liệu. - Đề xuất và thực hiện điều chỉnh chuẩn hóa tài liệu: Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -1285,7 +1291,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 17: Khởi tạo Báo cáo Spr
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Antigravity/Gemini 3.8 Flash — Hưng xác nhận đúng mức cụ thể của bản cũ ngày 08/12/2026; không tự suy phiên bản ứng dụng hoặc model chi tiết hơn. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập cụ thể chưa xác nhận. Không lấy giờ commit hoặc thời gian chạy test thay giờ dùng AI. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-10-28, 22:27–22:45 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Soạn thảo báo cáo khởi động Sprint 03 (`sprint-03-report.md` v1.0), thiết lập Master Jira Backlog 22 task (`SCRUM-46` – `SCRUM-67`), ghi biên bản Meeting 1 (Sprint 3 Planning) chốt 5 quyết định chiến lược cho PA3 theo yêu cầu đề bài.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: - Tạo mới toàn bộ tệp báo cáo `WikiCook/docs/management/reports/sprint-03/sprint-03-report.md` (phiên bản `v1.0`, baseline khởi động Sprint 03): 1. Header siêu dữ liệu 3 cấp (`Document Metadata & Responsibility Matrix`) phân định rõ Performed by, Reviewed by, Edited by và Jira Task tương ứng cho 7 phân mục báo cáo. Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -1344,7 +1350,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 18: Soạn thảo chi tiết U
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Antigravity/Gemini 3.8 Flash — Hưng xác nhận đúng mức cụ thể của bản cũ ngày 08/12/2026; không tự suy phiên bản ứng dụng hoặc model chi tiết hơn. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập cụ thể chưa xác nhận. Không lấy giờ commit hoặc thời gian chạy test thay giờ dùng AI. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-10-28, 23:08–23:25 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Thực thi task `SCRUM-53`, soạn thảo toàn diện tài liệu Use-Case Specification cho 10 use cases thuộc 2 feature 040 (Shopping List) và 050 (Cooking Mode) theo chuẩn RUP và cấu trúc 8 mục bắt buộc của đề PA3; thiết lập ma trận truy vết yêu cầu 100% (44 FRs, 10 USs) và phân tích khoảng trống giao diện UI để bàn giao cho task chụp ảnh prototype `SCRUM-58`.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: - Tạo mới toàn bộ tệp tài liệu đặc tả ca sử dụng `WikiCook/docs/requirements/use-case-specification.md` (866 dòng, tiếng Anh học thuật): 1. Header siêu dữ liệu 3 cấp và thông báo đồng bộ: ghi nhận `docs/requirements/use-case-model.md` đang được Duy hoàn thiện trong `SCRUM-49` (freeze 02/11), thiết lập 10 UC ID dưới dạng Đề xuất… (trích đoạn; xem đầy đủ bên dưới) Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -1434,7 +1440,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 19: Hiện thực Backend Modu
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Antigravity/Gemini, chưa xác định phiên bản model cụ thể — Hưng xác nhận đúng mức cụ thể của bản cũ ngày 08/12/2026; không tự suy phiên bản ứng dụng hoặc model chi tiết hơn. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập cụ thể chưa xác nhận. Không lấy giờ commit hoặc thời gian chạy test thay giờ dùng AI. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-10-29, 14:30–15:15 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Hiện thực tầng Backend cho slice US1 và US2 của feature 040 theo triết lý Test-Driven Development (TDD / Constitution Principle II), thiết lập migration Flyway V401, cấu trúc Ports & Adapters, Service gộp nguyên liệu thông minh và Controller REST chuẩn RFC 7807 ProblemDetail; đo lường độ bao phủ JaCoCo đạt $\ge 70\%$.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: 1. **Flyway Migration & Schema**: Tạo `src/backend/wikicook-db/src/main/resources/db/migration/V401__shopping_lists.sql` khởi tạo 4 bảng (`shopping_lists`, `shopping_list_items`, `shopping_list_item_sources`, `user_aisle_preferences`) kèm partial unique index `uq_shopping_lists_active_user`. Cột `scaled_servings` trong `shopping… (trích đoạn; xem đầy đủ bên dưới) Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -1511,7 +1517,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 20: Xử lý các lỗi Blocke
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Antigravity/Gemini, chưa xác định phiên bản model cụ thể — Hưng xác nhận đúng mức cụ thể của bản cũ ngày 08/12/2026; không tự suy phiên bản ứng dụng hoặc model chi tiết hơn. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập cụ thể chưa xác nhận. Không lấy giờ commit hoặc thời gian chạy test thay giờ dùng AI. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-10-31, 19:30–20:10 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Khắc phục 4 lỗi Blocker (F1–F4) và các Major/Minor (F5, F9) phát hiện trên PostgreSQL 16 thật sau khi PR #52 merge vào main; tuân thủ quy trình Test-First với integration test Testcontainers thực tế.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: 1. **Test-First Reproduction Suite (ITs)**: - Viết 4 integration test sử dụng Testcontainers PostgreSQL 16: `F1_CrossRequestImportMergesIT`, `F2_SeededLookupsIT`, `F3_GetActiveCreatesListForNewUserIT`, `F4_ArchiveRestoreIT`. Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -1577,7 +1583,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 21: Hoàn thiện Fix-up Round
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Antigravity/Gemini, chưa xác định phiên bản model cụ thể — Hưng xác nhận đúng mức cụ thể của bản cũ ngày 08/12/2026; không tự suy phiên bản ứng dụng hoặc model chi tiết hơn. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập cụ thể chưa xác nhận. Không lấy giờ commit hoặc thời gian chạy test thay giờ dùng AI. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-11-01, 13:30–13:52 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Khắc phục 4 điểm code còn tồn đọng sau phản hồi review v2 của Hiển (V403 sequence identity, dynamic `UnitRepository`, F8 aisle code precedence, loại bỏ constructor 5 tham số không dùng) và chuẩn hóa kiểm toán `tasks.md`.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: 1. **Fix 1 (V403 Sequence Identity)**: - Viết test `identitySequencesAreAdvancedBeyondSeedIds` trong `F2_SeededLookupsIT.java` -> xác nhận FAIL với `duplicate key value violates unique constraint "units_pkey" (Key (id)=(1) already exists)`. Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -1651,7 +1657,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 22: Chứng minh cơ chế wir
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Antigravity/Gemini, chưa xác định phiên bản model cụ thể — Hưng xác nhận đúng mức cụ thể của bản cũ ngày 08/12/2026; không tự suy phiên bản ứng dụng hoặc model chi tiết hơn. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập cụ thể chưa xác nhận. Không lấy giờ commit hoặc thời gian chạy test thay giờ dùng AI. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-11-01, 14:02–14:10 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Bổ sung kiểm thử đơn vị với `ApplicationContextRunner` nhằm chứng minh cơ chế `@ConditionalOnMissingBean` trên `SeedRecipeDetailAdapter` hoạt động chính xác (tự động nhường chỗ khi có bean thật từ module 060), đồng thời bổ sung `@PostConstruct` log mức `WARN` khi adapter hạt giống kích hoạt để tránh rủi ro âm thầm phục vụ dữ liệu giả lập.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: 1. **Kiểm thử Wiring với `ApplicationContextRunner`**: - Tạo mới `src/backend/wikicook-app/src/test/java/com/wikicook/shoppinglist/port/SeedRecipeDetailAdapterWiringTest.java`: Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -1713,7 +1719,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 23: Xử lý các điểm revi
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Antigravity/Gemini, chưa xác định phiên bản model cụ thể — Hưng xác nhận đúng mức cụ thể của bản cũ ngày 08/12/2026; không tự suy phiên bản ứng dụng hoặc model chi tiết hơn. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập cụ thể chưa xác nhận. Không lấy giờ commit hoặc thời gian chạy test thay giờ dùng AI. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-11-01, 23:40–23:55 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Tiếp thu và chỉnh sửa triệt để 5 điểm kỹ thuật theo review của Hiển trên commit `df055df`: khôi phục toàn bộ các guard trong `IngredientAggregationService.aggregateRecipe`, chuyển bean seed adapter sang class `@Configuration` độc lập (`SeedRecipeDetailConfiguration`), siết chặt assertion trạng thái DB bằng `JdbcTemplate` trong `F4_ArchiveRestoreIT`, dọn dẹp import tường minh và bỏ tên inline trong `ShoppingListService`.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: 1. **Khôi phục guards trong `IngredientAggregationService`**: - Thêm kiểm tra `targetServings == null \|\| targetServings.compareTo(BigDecimal.ZERO) <= 0` quăng `IllegalArgumentException("Target servings must be positive")`. Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -1788,7 +1794,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 24: Hoàn tất tài liệu Ch
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Antigravity/Gemini 3.8 Flash — Hưng xác nhận đúng mức cụ thể của bản cũ ngày 08/12/2026; không tự suy phiên bản ứng dụng hoặc model chi tiết hơn. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập cụ thể chưa xác nhận. Không lấy giờ commit hoặc thời gian chạy test thay giờ dùng AI. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-11-06, 09:20–09:35 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Ký duyệt và đóng các mục rà soát mở trong `Changes.md` (`SCRUM-61`); hoàn thiện `sprint-03-report.md` (`SCRUM-64`) gồm 3 biên bản họp (Standup 1, Standup 2, Review & Retro), nhúng 2 ảnh chụp thực tế chứng minh 22/22 task Jira đạt `Done` vào Mục 3.3, biên soạn phân tích Retrospective Mục 5 (mô hình Glad-Sad-Mad) và kế hoạch Sprint 04; kích hoạt subagent `code-reviewer` độc lập thẩm định chất lượng và tính nhất quán của tài liệu trước khi đóng gói.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: 1. **Hoàn thiện `Changes.md` (`SCRUM-61`)**: - Cập nhật dòng File Status và attribution: `Reviewed & Approved by: Lê Quốc Hưng (LqHung06)` xác nhận đã phê duyệt toàn diện Project Plan `v2.0` (`SCRUM-67`, PR #72) và Vision `v2.0`. Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -1857,7 +1863,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 25: Tạo Sprint 04 Report sca
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Google Antigravity / OpenCode (Gemini / GPT, chưa xác định phiên bản model cụ thể) — Hưng xác nhận theo đúng mức chi tiết bản cũ ngày 08/12/2026; không suy thêm phiên bản ứng dụng/model. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập AI cụ thể chưa xác nhận. Không suy từ giờ commit hoặc áp giờ của phiên khác. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-11-10, 21:16–21:30 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Tạo báo cáo khởi động Sprint 04 (`sprint-04-report.md` v0.2) theo cấu trúc chuẩn mực của Sprint 03, thiết lập khung tổng quan mục tiêu PA4 (90 điểm), bảng phân rã Master Backlog 23 tasks (`SCRUM-68` đến `SCRUM-90`) và ghi nhận biên bản cuộc họp Meeting 1 (Sprint 4 Planning) cho `SCRUM-68`. Đảm bảo tính minh bạch học thuật, ghi nhận trung thực căn cứ thực tế và không giả lập thông tin cuộc họp chưa được xác minh.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: 1. Tạo `docs/management/reports/sprint-04/sprint-04-report.md` (phiên bản `v0.1`, sau đó nâng lên `v0.2`), bao gồm siêu dữ liệu 3 cấp (Responsibility Matrix), Revision History, bảng tổng quan Sprint 04 và khung biên bản Meeting 1 Planning cho `SCRUM-68`. 2. Tóm tắt rubric đánh giá PA4 theo thang 90 điểm và phạm vi lựa chọn 2 nhó… (trích đoạn; xem đầy đủ bên dưới) Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -1926,7 +1932,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 26: Hiện thực Frontend Par
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Claude Code CLI, Claude Sonnet 5.5 cho phần hiện thực; Claude Haiku 5.5 cho đọc ngữ cảnh đầu phiên — Hưng xác nhận theo đúng mức chi tiết bản cũ ngày 08/12/2026; không suy thêm phiên bản ứng dụng/model. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập AI cụ thể chưa xác nhận. Không suy từ giờ commit hoặc áp giờ của phiên khác. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-11-15, khoảng 22:00–23:59 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Viết giao diện React 18 + TypeScript cho đăng ký, đăng nhập, đăng xuất, bảo vệ route theo vai trò, hồ sơ cá nhân và hồ sơ ăn uống; token JWT gắn tự động qua `src/frontend/src/shared/api/client.ts`; viết bộ test Vitest + React Testing Library + msw bám theo `tasks.md` của hai spec.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: 1. **Lớp dùng chung** (`src/frontend/src/shared/`): `api/session.ts` (access token chỉ giữ trong bộ nhớ, xóa khóa `wk.accessToken` cũ trong `localStorage`); `api/client.ts` (gắn `Authorization: Bearer` trừ các route công khai `/auth/*`, header `X-WikiCook-Client: web`, `refreshSession()` một lần tại một thời điểm, gặp 401 thì re… (trích đoạn; xem đầy đủ bên dưới) Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -1999,7 +2005,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 27: Ghi nhận biên bản Wee
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Antigravity AI Assistant, gemini-3.8-flash-high — Hưng xác nhận theo đúng mức chi tiết bản cũ ngày 08/12/2026; không suy thêm phiên bản ứng dụng/model. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập AI cụ thể chưa xác nhận. Không suy từ giờ commit hoặc áp giờ của phiên khác. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-11-16, khoảng 01:00–01:30 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Soạn thảo chi tiết biên bản cho 2 buổi họp Weekly Scrum của Sprint 4 gồm Meeting 2 (Weekly Standup 01, 14/11/2026) và Meeting 3 (Weekly Standup 02, 19/11/2026), cập nhật ma trận phân công trách nhiệm, lịch sử sửa đổi, và bảng theo dõi các hành động quản trị (Cross-Meeting Action Items Traceability Matrix) theo chuẩn Phần F (Weekly Reports).. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: 1. **Cập nhật Document Metadata & Revision History** (`sprint-04-report.md`): - Thêm các dòng phân công cho Section 2.2, Section 2.3 và Section 2.4 thuộc `SCRUM-87` (Author: Lê Quốc Hưng, Reviewer: Nguyễn Đức Duy). Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -2074,7 +2080,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 28: Soạn `Changes.md` cho PA
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Claude Code CLI, Claude Sonnet 5.5 — Hưng xác nhận theo đúng mức chi tiết bản cũ ngày 08/12/2026; không suy thêm phiên bản ứng dụng/model. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập AI cụ thể chưa xác nhận. Không suy từ giờ commit hoặc áp giờ của phiên khác. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-11-18, khoảng 21:00–22:30 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Soạn file `Changes.md` duy nhất cho Phần A: trạng thái TA feedback PA3, bảng Before/After/Lý do theo từng mục của Use-Case Model và theo từng use case của Use-Case Specification, danh sách use case mới, câu hỏi mở. Sau đó sửa các ghi chú "Google chưa có" đã lỗi thời sau PR #97 trong Use-Case Specification.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: 1. Đọc diff `git diff 744df48 HEAD` (Use-Case Model) và `git diff 00bbaac HEAD` (Use-Case Specification), tách theo mục và theo use case, rồi soạn `Changes.md`: Mục 0 (TA feedback: không nhận được, kiểm 12/11 bởi Duy), Section A (16 dòng Before/After/Lý do + 4 use case mới + câu hỏi mở), Section B (22 dòng theo use case, câu hỏi… (trích đoạn; xem đầy đủ bên dưới) Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -2130,7 +2136,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 29: Sửa biên bản Standup 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Claude Code CLI, Claude Sonnet 5.5 — Hưng xác nhận theo đúng mức chi tiết bản cũ ngày 08/12/2026; không suy thêm phiên bản ứng dụng/model. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập AI cụ thể chưa xác nhận. Không suy từ giờ commit hoặc áp giờ của phiên khác. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-11-18, khoảng 21:30–23:00 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Rà soát Mục 2.3 và 2.4 do mục 27 tạo ra (16/11): biên bản Standup 02 ghi đầy đủ giờ họp, 5/5 người có mặt, lời từng người và quyết định cho một buổi họp chưa diễn ra; nhiều tiến độ được ghi là đã xong nhưng không có trên `main`. Viết lại thành khung chờ họp thật.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: 1. Phát hiện Mục 2.3 (Standup 02, "19/11/2026, 22:00 – 22:35, 5/5 có mặt") được ghi trước ngày họp (commit ngày 16/11, hôm nay là 18/11), kèm các khẳng định không có trên `main`: C4 Level 2/3 và Deployment Diagram "đã xong", frontend `070` "đã xong", endpoint `POST /api/v1/recipes/{id}/cooksnaps` (không có trong controller), Cod… (trích đoạn; xem đầy đủ bên dưới) Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -2187,7 +2193,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 30: Kiểm tra giao diện SCR
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Claude Code CLI, Claude Sonnet 5.5 — Hưng xác nhận theo đúng mức chi tiết bản cũ ngày 08/12/2026; không suy thêm phiên bản ứng dụng/model. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập AI cụ thể chưa xác nhận. Không suy từ giờ commit hoặc áp giờ của phiên khác. |
+| 2. Thời gian truy cập (ngày và giờ) | Từ 2026-11-16, khoảng 21:00 đến 2026-11-18, khoảng 22:30 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Chạy backend thật bằng Docker và kiểm tra các luồng của giao diện (đăng ký, đăng nhập, hồ sơ, hồ sơ ăn uống, quên mật khẩu, xác minh email); đánh giá PR #97 trước khi merge; rà soát các điểm lệch giữa `tasks.md` của Spec Kit và code rồi khắc phục.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: 1. Dựng backend bằng Docker Compose (tạo `src/backend/.env` cục bộ với khóa ngẫu nhiên, không commit), gọi các endpoint bằng `curl` và chạy các kịch bản Playwright để kiểm tra giao diện thật: đăng ký, đăng nhập, tải lại giữ phiên, sửa hồ sơ kèm ảnh, hồ sơ ăn uống, xung đột phiên bản 409 rồi "Lưu đè", quên mật khẩu rồi đặt lại, x… (trích đoạn; xem đầy đủ bên dưới) Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -2244,7 +2250,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 31: Soạn bản nháp Sprint 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Claude Code CLI, Claude Sonnet 5.5 — Hưng xác nhận theo đúng mức chi tiết bản cũ ngày 08/12/2026; không suy thêm phiên bản ứng dụng/model. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập AI cụ thể chưa xác nhận. Không suy từ giờ commit hoặc áp giờ của phiên khác. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-11-19, khoảng 00:00–01:00 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Soạn nháp Mục 4 (Review) và Mục 5 (Retrospective) dựa trên trạng thái thật của 23 task trên `origin/main`; cập nhật các câu đã lỗi thời vì PR #98 (frontend `070`) được merge.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: 1. Đối chiếu 23 task với `origin/main` (PR đã merge, nhánh còn mở, thẻ phát hành, tài liệu kiến trúc) và lập bảng trạng thái, bảng theo từng phần PA4, danh sách demo, danh sách giới hạn đã biết. 2. Viết ứng viên Glad / Sad / Mad kèm bằng chứng và đề xuất việc cho Sprint 5; ghi rõ đây chỉ là bản nháp, buổi họp chưa diễn ra. Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -2297,7 +2303,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 32: Kiểm tra tiến độ PA
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Claude Code CLI, chủ yếu Claude Opus 5.5 và một số bước Claude Sonnet 5.5 — Hưng xác nhận đúng mức chi tiết bản cũ ngày 08/12/2026; không suy thêm phiên bản ứng dụng/model. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập AI cụ thể chưa được xác nhận. Giữ nhãn ước lượng trong bản cũ nếu có, không đổi thành giờ đã xác minh. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-11-19, khoảng 20:00–21:50 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Đọc tài liệu phân công PA4; xem tiến độ trên GitHub và cập nhật bảng trạng thái để nhắc thành viên; rà hai file change list của Duy và gộp vào `Changes.md`; soạn tin nhắn nhắc Chung và Duy (tin nhắn không đưa vào repo).. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: 1. Đối chiếu 23 task với `origin/main`, PR #84 – #106 và các review trên GitHub (API công khai); bảng 4.2 thêm cột người review theo kế hoạch và người approve; mục mới 4.2.1 liệt kê việc còn mở theo từng người. 2. So từng dòng của hai file Duy với `Changes.md` và với hai tài liệu trên `main`; tìm ra 4 chỗ sai trong `Changes.md`… (trích đoạn; xem đầy đủ bên dưới) Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -2356,7 +2362,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 33: Review PR #108, #109 và c
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Claude Code CLI, Claude Opus 5.5 — Hưng xác nhận đúng mức chi tiết bản cũ ngày 08/12/2026; không suy thêm phiên bản ứng dụng/model. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập AI cụ thể chưa được xác nhận. Giữ nhãn ước lượng trong bản cũ nếu có, không đổi thành giờ đã xác minh. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-11-20, khoảng 12:00–13:00 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Kiểm tra các PR đang mở, tóm tắt hai PR mình là reviewer và soạn bình luận review; cập nhật `Changes.md` và model cho khớp PR #109; soạn tiêu đề, mô tả PR cho nhánh `docs/SCRUM-84-88-pa4-status-changes`; cập nhật bảng trạng thái Sprint 04 theo GitHub; điền model còn trống của Mục 32.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: 1. Lấy danh sách PR qua GitHub API công khai và đối chiếu nội dung từng PR với code trên `main`: - PR #108: số test frontend (918, 120 file) khớp; backend dùng `mvn test` nên bỏ qua integration test (`mvn verify` ngày 18/11 có 1410 test); số liệu JaCoCo không kèm bằng chứng; storyboard sai endpoint (`/api/v1/me/dietary-profile`)… (trích đoạn; xem đầy đủ bên dưới) Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -2419,7 +2425,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 34: Ghi biên bản Weekly Scr
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Claude Code CLI, Claude Opus 5.5 — Hưng xác nhận đúng mức chi tiết bản cũ ngày 08/12/2026; không suy thêm phiên bản ứng dụng/model. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập AI cụ thể chưa được xác nhận. Giữ nhãn ước lượng trong bản cũ nếu có, không đổi thành giờ đã xác minh. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-11-20, khoảng 13:00–13:30 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Ghi biên bản buổi Standup 02 đã họp ngày 19/11/2026 theo dạng một biên bản thật, dựa trên thông tin buổi họp do PM xác nhận và trạng thái task trên GitHub và Jira; cập nhật bảng hành động và tiến độ Sprint 04.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo Hưng xác nhận: dữ kiện họp PA4 do Hưng cung cấp hoặc xác nhận từ cuộc họp/ghi chép thực tế; AI giúp tổng hợp và diễn đạt, cùng các thao tác được lưu trong bản gốc. Các phần từng là bản nháp trước họp vẫn là nháp, không tự coi là biên bản đã xảy ra. |
@@ -2474,7 +2480,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 35: Kiểm tra lại các PR �
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Claude Code CLI, Claude Opus 5.5 — Hưng xác nhận đúng mức chi tiết bản cũ ngày 08/12/2026; không suy thêm phiên bản ứng dụng/model. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập AI cụ thể chưa được xác nhận. Giữ nhãn ước lượng trong bản cũ nếu có, không đổi thành giờ đã xác minh. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-11-21, khoảng 15:00–16:00 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Kiểm tra các PR đang mở sau khi tác giả cập nhật, xác định PR nào thuộc phần PM review và đã sẵn sàng merge chưa; cập nhật tiến độ Sprint 04 theo GitHub; soạn bình luận review lại và tin nhắn nhắc việc.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: 1. Bảng đối chiếu PR #108 (`SCRUM-79`) và #109 (`SCRUM-71`) với các điểm PM đã yêu cầu ngày 20/11: điểm nào đã sửa, điểm nào còn thiếu, và lỗi mới (endpoint xác minh email và cột `household_size` trong storyboard; link video ghi là đã đưa vào `README.md` nhưng PR chỉ sửa một file; đầu tài liệu spec ghi `2.0` trong khi dòng Revis… (trích đoạn; xem đầy đủ bên dưới) Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -2530,7 +2536,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 36: Rà soát mâu thuẫn tro
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Claude Code CLI, Claude Opus 5.5 — Hưng xác nhận đúng mức chi tiết bản cũ ngày 08/12/2026; không suy thêm phiên bản ứng dụng/model. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập AI cụ thể chưa được xác nhận. Giữ nhãn ước lượng trong bản cũ nếu có, không đổi thành giờ đã xác minh. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-11-21, khoảng 16:00–17:00 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Tìm các chỗ mâu thuẫn giữa các phần trong tài liệu thuộc SCRUM của PM và giữa tài liệu với repository; sửa những chỗ đã rõ, hỏi PM những chỗ cần xác nhận.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo Hưng xác nhận: dữ kiện họp PA4 do Hưng cung cấp hoặc xác nhận từ cuộc họp/ghi chép thực tế; AI giúp tổng hợp và diễn đạt, cùng các thao tác được lưu trong bản gốc. Các phần từng là bản nháp trước họp vẫn là nháp, không tự coi là biên bản đã xảy ra. |
@@ -2582,7 +2588,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 37: Đăng review bằng GitHu
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Claude Code CLI, Claude Opus 5.5 — Hưng xác nhận đúng mức chi tiết bản cũ ngày 08/12/2026; không suy thêm phiên bản ứng dụng/model. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập AI cụ thể chưa được xác nhận. Giữ nhãn ước lượng trong bản cũ nếu có, không đổi thành giờ đã xác minh. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-11-21, khoảng 17:00–20:00 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Đăng các review đã duyệt lên GitHub; có số liệu kiểm thử và độ phủ thật trên `main` cho báo cáo kiểm thử của Chung; kiểm tra phần ghi nhận review của Chung trên PR #109 so với code; theo yêu cầu của Chung, sửa bản ghi review trong một PR mới; cập nhật trạng thái Sprint 04.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo bản ghi lịch sử: 1. Hướng dẫn cài và đăng nhập GitHub CLI; các lệnh sửa review (đã đăng nhầm sang #109), đăng review "request changes" trên #108, bình luận kết quả `mvn verify` trên #108, approve #109, đẩy nhánh và mở PR #116. 2. Kết quả `mvn verify` trên `main` (`17d255e`), chạy bằng Docker: 1410 test, BUILD SUCCESS; độ phủ dòng JaCoCo của `aut… (trích đoạn; xem đầy đủ bên dưới) Không tự suy diễn đây là phần Hưng thực hiện độc lập. |
@@ -2640,7 +2646,7 @@ Nguồn: main 1608215. Tiêu đề gốc: **Mục 38: Theo dõi tiến độ cu�
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
 | 1. Công cụ, phiên bản và nền tảng | Google Antigravity CLI trên Linux, Gemini 4 (không suy thêm định danh model) — Hưng xác nhận đúng mức chi tiết bản cũ ngày 08/12/2026; không suy thêm phiên bản ứng dụng/model. |
-| 2. Thời gian truy cập (ngày và giờ) | Ngày theo bản ghi lịch sử bên dưới; giờ truy cập AI cụ thể chưa được xác nhận. Giữ nhãn ước lượng trong bản cũ nếu có, không đổi thành giờ đã xác minh. |
+| 2. Thời gian truy cập (ngày và giờ) | 2026-11-23 12:53–2026-11-25 22:30 (UTC+7). Hưng xác nhận mốc trong bản gốc ngày 25/12/2026. |
 | 3. Prompt đã sử dụng | Giữ prompt/bản tóm lược trong bản gốc nếu có; chưa đối chiếu chat export để xác nhận độ đầy đủ và nguyên văn. |
 | 4. Mục đích sử dụng | Bản gốc ghi: Đối chiếu tiến độ 23 tasks PA4 và AI-log 5 thành viên trên GitHub; rà soát chi tiết PR #117 trước khi duyệt; kiểm tra mâu thuẫn chéo trên toàn bộ tài liệu nộp PA4 và hoàn thiện bản cuối `v1.0` của `sprint-04-report.md` kèm ảnh Jira 25/11.. Chưa xác minh lại mục đích cá nhân ngoài bản ghi. |
 | 5. Nội dung do AI tạo/sửa | Theo Hưng xác nhận: dữ kiện họp PA4 do Hưng cung cấp hoặc xác nhận từ cuộc họp/ghi chép thực tế; AI giúp tổng hợp và diễn đạt, cùng các thao tác được lưu trong bản gốc. Các phần từng là bản nháp trước họp vẫn là nháp, không tự coi là biên bản đã xảy ra. |
@@ -4464,13 +4470,13 @@ Lượt build đầu báo TS2307 do đường dẫn import kiểu Difficulty sau
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Google Antigravity CLI trên Linux, Git, GitHub CLI, Docker (`maven:3.9-eclipse-temurin-21`), Node.js `v22.23.4`, Vitest, ESLint, Vite và Python. Phiên bản CLI/model chưa được Hưng xác nhận thủ công riêng. |
+| 1. Công cụ, phiên bản và nền tảng | Google Antigravity CLI trên Linux, Gemini 4 Neon (High), chuyển sang XHigh lúc 13:32. Git, GitHub CLI, Docker (`maven:3.9-eclipse-temurin-21`), Node.js `v22.23.4`, Vitest, ESLint, Vite và Python. Chưa xác định phiên bản CLI. |
 | 2. Thời gian truy cập (ngày và giờ) | 14/12/2026, 13:28 – 13:34 (UTC+7). |
 | 3. Prompt / yêu cầu đầu vào | Bản bàn giao PA5 của Hưng yêu cầu kiểm tra GitHub, Jira, `main`, các worktree, rà soát PR #181 (đã được Hưng xác nhận đã merge lúc 13:31), và hoàn tất T030 SCRUM-94 trên worktree `.worktrees/scrum-94-ui-audit` (bảo toàn 7 file đang sửa, đồng bộ `main`, kiểm thử lại, commit, push và mở PR gán Duy review). |
 | 4. Mục đích sử dụng AI | Hậu kiểm PR #181 sau merge, đồng bộ nhánh T030 lên `main @ 4ff7481` không làm mất thay đổi sẵn có, chạy kiểm thử tự động frontend và tạo PR nghiệm thu T030. |
 | 5. Nội dung do AI tạo/sửa | Không sửa mã ứng dụng. Antigravity đối chiếu `useRecipeDraft.ts`/`recovery.ts` với phương án A, fast-forward nhánh `docs/SCRUM-94-t030-acceptance` lên `4ff7481`, bổ sung dòng ghi nhận lượt chạy kiểm thử ngày 14/12 vào hai bản `tasks.md` của Spec Kit 060, ghi mục AI-100 trong `docs/ai_log/ai_log_hung.md`, commit, push và tạo PR gán `DucDuyNguyen15-IT` review. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng trực tiếp bàn giao phạm vi, xác nhận #181 đã merge và ủy quyền thao tác Git/GitHub cho PR T030. Việc chạy lệnh kiểm thử, kiểm tra parity và tạo PR do Antigravity thực hiện; không tuyên bố Hưng tự chạy lại kiểm thử hay đã hoàn tất nghiệm thu RC. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm toàn bộ lịch sử chat. Tham chiếu `main @ 4ff7481` ([PR #181](https://github.com/ThanhDu14/WikiCook/pull/181)), nhánh `docs/SCRUM-94-t030-acceptance`, và [hồ sơ T030](../../specs/060-recipe-editor/tasks.md#t030-acceptance). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm toàn bộ lịch sử chat. Tham chiếu `main @ 4ff7481` ([PR #181](https://github.com/ThanhDu14/WikiCook/pull/181)), nhánh `docs/SCRUM-94-t030-acceptance`, và [hồ sơ T030](../../specs/060-recipe-editor/tasks.md#t030-acceptance). Tham chiếu phiên Antigravity CLI ngày 14/12/2026, bàn giao PA5, yêu cầu lúc 13:28 và lệnh đổi model lúc 13:32. |
 
 - Hậu kiểm PR #181 (`bf0ca22` → merge commit `4ff7481`): `docker compose config` nhận mặc định `WIKICOOK_AI_LLM_MODEL=gemini-3.5-flash-lite` và nhận giá trị override qua biến môi trường; `GenerationService` chỉ log `e.getMessage()` (không lộ API key, prompt hay nội dung lỗi từ provider); unit test mock/stub trên Java 21 (`wikicook-ai` và `wikicook-app` cho `aiplanner` + `nutrition`) đạt `BUILD SUCCESS` (273/273 unit tests trong `wikicook-app`), không gọi provider thật.
 - Kiểm tra trên `docs/SCRUM-94-t030-acceptance` sau fast-forward lên `4ff7481` (Node `v22.23.4`): `npm test -- --maxWorkers=3 src/features/recipe-editor/ src/features/recipe-detail/ src/features/reviews/` đạt **269/269 test trên 25 file**; `npm run lint` đạt 0 lỗi, 4 cảnh báo cũ; `npm run build` (`tsc -b && vite build`) thành công (có cảnh báo kích thước chunk). Hai bản `specs/060-recipe-editor/` và `src/specs/060-recipe-editor/` khớp nhau hoàn toàn (`diff -ru` trống). Chưa chạy lại trình duyệt thật hoặc RC Compose trong mục này.
@@ -4497,13 +4503,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 17/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 17/12/2026, 13:22 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Xử lý theo đề xuất nhé, đảm bảo approve và merge luôn” |
 | 4. Mục đích sử dụng AI | Đối chiếu #189 với Spec Kit 020, 090 và kịch bản demo đã merge trong #192. |
 | 5. Nội dung do AI tạo/sửa | Codex khôi phục vùng dị ứng khi mở công thức đã đăng và thông báo khi chưa có dữ liệu dinh dưỡng, giữ cảnh báo khi lưu hoặc thêm vào danh sách. Khôi phục lựa chọn thời gian, giữ từ khóa khi lọc và xóa đúng bộ lọc trên URL. Codex cập nhật kiểm thử, chạy Vitest cho Search, Nutrition và Recipe Detail (18 tệp, 160/160 đạt). Đây là kiểm tra frontend, chưa nghiệm thu RC, chưa chạy AI thật. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng chọn xử lý các phát hiện và yêu cầu approve, merge khi đạt. Chưa xác nhận Hưng tự kiểm thử. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #189](https://github.com/ThanhDu14/WikiCook/pull/189), [kịch bản §3.3](https://github.com/ThanhDu14/WikiCook/blob/afa1087/docs/management/reports/sprint-05/scrum-111-demo-script.md#L90), [SMK-090-03](../test/test-plan.md). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #189](https://github.com/ThanhDu14/WikiCook/pull/189), [kịch bản §3.3](https://github.com/ThanhDu14/WikiCook/blob/afa1087/docs/management/reports/sprint-05/scrum-111-demo-script.md#L90), [SMK-090-03](../test/test-plan.md). Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 17/12/2026 13:22 (UTC+7). |
 
 <a id="ai-103"></a>
 
@@ -4511,13 +4517,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Google Antigravity CLI trên Linux, Git, GitHub CLI và Python. Phiên bản CLI/model chưa được Hưng xác nhận thủ công riêng. |
+| 1. Công cụ, phiên bản và nền tảng | Google Antigravity CLI trên Linux, Gemini 4 Neon (XHigh) theo cấu hình phiên. Git, GitHub CLI và Python. Chưa xác định phiên bản CLI. |
 | 2. Thời gian truy cập (ngày và giờ) | 14/12/2026, 13:34 – 13:42 (UTC+7). |
 | 3. Prompt / yêu cầu đầu vào | Bản bàn giao PA5 của Hưng (Bước 5 & 6): đối soát toàn bộ 12 nhóm Spec Kit và 5 subtask SCRUM-124–128 (SCRUM-92), phân tích conflict PR #160 cho Chung, cập nhật Project Plan (v2.3-draft), Sprint 05 Report (0.16-draft), `scrum-115-management-audit.md`, rà soát tài liệu PA1–PA4 và gộp vào một PR gán Chung review. *(Ghi chú đánh số: AI-099 và AI-100 đang nằm trong PR #183 mở song song nên mục này đánh số AI-101 để tránh trùng ID khi merge. Sau khi #189 vào main, mục này chuyển thành AI-103.)* |
 | 4. Mục đích sử dụng AI | Đồng bộ trạng thái quản lý PA5 sau khi 10/10 nhóm chức năng và PR #119–#181 đã merge lên `main @ 4ff7481`, đồng thời ghi nhận trung thực các cổng còn mở trước khi đóng gói. |
 | 5. Nội dung do AI tạo/sửa | Antigravity chạy script kiểm tra parity 12/12 cặp `specs/` ↔ `src/specs/`, kiểm tra CI/PR/tag GitHub và tài liệu PA1–PA4; bổ sung Section 8 (`v2.3-draft`) vào `docs/management/project-plan.md`, bổ sung §3.8 và §4.7 (`0.16-draft`) vào `docs/management/reports/sprint-05/sprint-05-report.md`, bổ sung mục theo dõi ngày 14/12 vào `scrum-115-management-audit.md`, và ghi AI-103 trong `docs/ai_log/ai_log_hung.md`. Toàn bộ lịch sử trước ngày 14/12 được giữ nguyên. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng trực tiếp bàn giao phạm vi, xác nhận dữ kiện cuộc họp 11/12 và ủy quyền mở PR tài liệu. Việc đối chiếu GitHub, soạn bản cập nhật và kiểm tra liên kết/PDF do Antigravity thực hiện. Không có xác nhận Hưng tự chạy lại kiểm thử hay chuyển trạng thái Jira trong phiên này (không có kết nối Atlassian MCP). |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm toàn bộ lịch sử chat. Tham chiếu `main @ 4ff7481`, nhánh `docs/SCRUM-115-final-management-closeout`, [Project Plan](../management/project-plan.md#8-pa5-pre-rc-closeout-status--14122026-scrum-115), [Sprint 05 Report](../management/reports/sprint-05/sprint-05-report.md#38-dated-reconciliation-follow-up--14122026-scrum-92) và [Management Audit](../management/reports/sprint-05/scrum-115-management-audit.md#current-state-follow-up--14122026). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm toàn bộ lịch sử chat. Tham chiếu `main @ 4ff7481`, nhánh `docs/SCRUM-115-final-management-closeout`, [Project Plan](../management/project-plan.md#8-pa5-pre-rc-closeout-status--14122026-scrum-115), [Sprint 05 Report](../management/reports/sprint-05/sprint-05-report.md#38-dated-reconciliation-follow-up--14122026-scrum-92) và [Management Audit](../management/reports/sprint-05/scrum-115-management-audit.md#current-state-follow-up--14122026). Tham chiếu phiên Antigravity CLI ngày 14/12/2026, bàn giao PA5, yêu cầu lúc 13:28 và lệnh đổi model lúc 13:32. |
 
 - Không tự tạo ảnh Jira Sprint 5 giả (`docs/assets/jira/sprint-05/` được ghi nhận là còn thiếu), không tự chuyển trạng thái Jira và không sửa nhánh PR #160 của Chung.
 - Ghi nhận rõ các cổng chặn thực tế: chưa có tag `v1.0.0-rc.N`, chưa chạy live AI (`SCRUM-103` ca 02/14), chưa chạy 3 buổi rehearsal (`SCRUM-111`), `docs/test/test-report.md` chưa lên `main`, và workflow CI frontend `49097496010` trên `ae989e48` có 1 lỗi timer ở `CheckEmailPage.test.tsx` (`1325/1326`).
@@ -4598,13 +4604,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 17/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 17/12/2026, 13:16 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Tiến hành làm P0.1, P0.2 , P0.3 , P1.1 nhé , xem cacs PR các nào ổn thì merge không cần test quá nhiều đâu” |
 | 4. Mục đích sử dụng AI | Rà soát và lưu kết quả Bug Bash, sửa thông tin PR quản lý, kiểm tra kịch bản demo và thay đổi giao diện. |
 | 5. Nội dung do AI tạo/sửa | Codex đối chiếu chín SMK-ID với Test Plan, xác minh SHA-256 của 44 tệp và ghi rõ người thực thi trong báo cáo. Không chạy lại chín ca. Codex cập nhật tiêu đề và mô tả #184, kiểm tra kịch bản, approve và merge #192 (afa1087). Tại #189 (96d755e), 240 test Vitest của Nutrition, Shopping List và Search đạt. Codex phát hiện khác biệt giữa giao diện và yêu cầu 090 về dị ứng và trạng thái thiếu dữ liệu, chưa approve. Không dùng quota AI thật. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng chọn các ưu tiên và cho phép merge PR đạt yêu cầu. Chưa xác nhận Hưng tự chạy lại test hoặc kiểm tra từng ảnh. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Báo cáo](../test/test-report.md), [SHA-256](../test/evidence/scrum-108-2026-12-16/SHA256SUMS), [#184](https://github.com/ThanhDu14/WikiCook/pull/184), [review #192](https://github.com/ThanhDu14/WikiCook/pull/192#pullrequestreview-6386116170), [#189](https://github.com/ThanhDu14/WikiCook/pull/189). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Báo cáo](../test/test-report.md), [SHA-256](../test/evidence/scrum-108-2026-12-16/SHA256SUMS), [#184](https://github.com/ThanhDu14/WikiCook/pull/184), [review #192](https://github.com/ThanhDu14/WikiCook/pull/192#pullrequestreview-6386116170), [#189](https://github.com/ThanhDu14/WikiCook/pull/189). Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 17/12/2026 13:16 (UTC+7). |
 
 <a id="ai-110"></a>
 
@@ -4612,13 +4618,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 17/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 17/12/2026, 22:02 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Review PR #195 giúp tôi nhé, nếu ổn thì approve và merge luôn” và “Sửa trực tiếp 3 vấn đề trên nhánh PR #195 theo đề xuất nhé, kiểm tra lại nếu ổn thì approve và merge luôn”. |
 | 4. Mục đích sử dụng AI | Xác minh quy trình triển khai ECS, nhập dữ liệu trước Flyway và build lại cùng commit. |
 | 5. Nội dung do AI tạo/sửa | Codex tái hiện thông báo thành công sai khi rollback bằng mô phỏng, sửa 2 script, 2 tệp output Terraform và README. Codex chạy Terraform 1.12.2 fmt và validate ba cấu hình, ShellCheck, Bash syntax và 15 tình huống giả lập đạt, sau đó approve và merge #195. Mô phỏng migration chỉ kiểm tra điều kiện trước dump. Không chạy AWS apply, nhập dữ liệu thật hay xác nhận hệ thống live. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu rà soát, chọn sửa cả ba vấn đề và cho phép approve, merge khi đạt. Chưa xác nhận Hưng tự kiểm thử hoặc triển khai AWS. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Sửa script](https://github.com/ThanhDu14/WikiCook/commit/33dc432), [review](https://github.com/ThanhDu14/WikiCook/pull/195#pullrequestreview-6394005993), [merge](https://github.com/ThanhDu14/WikiCook/commit/775b976). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Sửa script](https://github.com/ThanhDu14/WikiCook/commit/33dc432), [review](https://github.com/ThanhDu14/WikiCook/pull/195#pullrequestreview-6394005993), [merge](https://github.com/ThanhDu14/WikiCook/commit/775b976). Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 17/12/2026 22:02 (UTC+7). |
 
 <a id="ai-111"></a>
 
@@ -4626,13 +4632,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 18/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 18/12/2026, 16:34 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Tiến hành bước 1 theo đề xuất nhé, dựng Docker cô lập từ main mới nhất, giữ nguyên dataset và database hiện có, kiểm tra cả 3 luồng demo và cập nhật kịch bản nếu cần.” |
 | 4. Mục đích sử dụng AI | Kiểm tra kịch bản SCRUM-111 trên bản sao trước RC. |
 | 5. Nội dung do AI tạo/sửa | Codex dựng Docker riêng, chạy Chromium với AI mock, cập nhật kịch bản và báo cáo. Luồng đăng bài và nấu ăn đạt. Luồng thực đơn có món mặn trong gợi ý ăn chay và nhãn khẩu phần chưa đổi sau khi nhập. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu cô lập Docker và giữ dữ liệu gốc. Chưa xác nhận Hưng tự chạy hoặc duyệt kết quả. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Bản main](https://github.com/ThanhDu14/WikiCook/commit/775b976), [Báo cáo chạy thử](https://github.com/ThanhDu14/WikiCook/blob/64705ed/docs/management/reports/sprint-05/scrum-111-pre-rc-2026-12-18.md). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Bản main](https://github.com/ThanhDu14/WikiCook/commit/775b976), [Báo cáo chạy thử](https://github.com/ThanhDu14/WikiCook/blob/64705ed/docs/management/reports/sprint-05/scrum-111-pre-rc-2026-12-18.md). Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 18/12/2026 16:34 (UTC+7). |
 
 <a id="ai-112"></a>
 
@@ -4640,13 +4646,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 18/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 18/12/2026, 16:45 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Tiến hành theo đề xuất nhé, tạo Jira Bug và xử lý cả 2 lỗi trên, kiểm tra lại nếu ổn thì push và mở PR luôn nhé” |
 | 4. Mục đích sử dụng AI | Khắc phục hai lỗi ghi nhận trong SCRUM-111. |
 | 5. Nội dung do AI tạo/sửa | Codex tạo Bug, sửa SQL, API và giao diện, thêm V507–508 và kiểm thử hồi quy. Kiểm tra lại bằng Chromium trên Docker cô lập với AI mock, xác nhận ba món phù hợp và nhãn 4,5 hoặc 6 người sau tải lại. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu lập hai Bug, sửa, kiểm tra rồi mở PR nếu đạt. Chưa xác nhận Hưng tự kiểm thử. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Lọc món](https://github.com/ThanhDu14/WikiCook/commit/9b80aab), [khẩu phần](https://github.com/ThanhDu14/WikiCook/commit/7057124), [kịch bản và kết quả](https://github.com/ThanhDu14/WikiCook/commit/64705ed). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Lọc món](https://github.com/ThanhDu14/WikiCook/commit/9b80aab), [khẩu phần](https://github.com/ThanhDu14/WikiCook/commit/7057124), [kịch bản và kết quả](https://github.com/ThanhDu14/WikiCook/commit/64705ed). Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 18/12/2026 16:45 (UTC+7). |
 
 <a id="ai-113"></a>
 
@@ -4654,13 +4660,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 18/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 18/12/2026, 17:00 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Tiến hành P0.1, phần chuẩn bị P0.2, P1.1 và P1.2 theo đề xuất nhé” |
 | 4. Mục đích sử dụng AI | Chuẩn bị nghiệm thu trước RC, kiểm tra bộ minh chứng và đồng bộ hợp đồng API. |
 | 5. Nội dung do AI tạo/sửa | Codex đồng bộ Spec Kit 040, cập nhật kiểm thử mốc V508, sửa bài kiểm thử để chờ đồng bộ sau mất mạng và ghi báo cáo. Lượt đầu 3/4, chạy lại đạt 4/4 Chromium, 184/184 Vitest. Chuẩn bị dữ liệu 031 bằng mock, giữ ca 02/14 Blocked. Đối chiếu 44 checksum và soạn bản nháp PR Bug Bash. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng chọn phạm vi đồng bộ, chuẩn bị hai ca live, chạy thử Recipe Editor và kiểm tra Bug Bash. Chưa xác nhận Hưng tự chạy lại. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #196](https://github.com/ThanhDu14/WikiCook/commit/30bc5dd), [Bug Bash](https://github.com/ThanhDu14/WikiCook/commit/c6d8b01), [PR #197](https://github.com/ThanhDu14/WikiCook/pull/197) ([7e3c315](https://github.com/ThanhDu14/WikiCook/commit/7e3c315)). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #196](https://github.com/ThanhDu14/WikiCook/commit/30bc5dd), [Bug Bash](https://github.com/ThanhDu14/WikiCook/commit/c6d8b01), [PR #197](https://github.com/ThanhDu14/WikiCook/pull/197) ([7e3c315](https://github.com/ThanhDu14/WikiCook/commit/7e3c315)). Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 18/12/2026 17:00 (UTC+7). |
 
 <a id="ai-114"></a>
 
@@ -4668,13 +4674,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 18/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 18/12/2026, 19:01 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Tiến hành P0.1 và P0.2 theo đề xuất nhé, cập nhật SCRUM-115 và chuẩn bị checklist nghiệm thu RC cho SCRUM-94, SCRUM-103 luôn giúp tôi.” |
 | 4. Mục đích sử dụng AI | Đối chiếu tiến độ PA5 và xác định minh chứng cần thu khi có bản RC. |
 | 5. Nội dung do AI tạo/sửa | Codex đối chiếu 27 task Jira với báo cáo, cập nhật Project Plan, Sprint 05 Report và audit, soạn checklist 5 ca smoke và 14 ca planner, kiểm tra liên kết nội bộ, bảng, mã ca và cú pháp shell. Chưa chạy RC hoặc gọi Gemini. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu cập nhật tài liệu và chuẩn bị checklist. Chưa xác nhận Hưng tự kiểm chứng bản sửa hoặc chạy nghiệm thu RC. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #184](https://github.com/ThanhDu14/WikiCook/pull/184), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) và commit cục bộ `9b81ff9` trên `docs/SCRUM-115-rc-checklist`. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #184](https://github.com/ThanhDu14/WikiCook/pull/184), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115) và commit cục bộ `9b81ff9` trên `docs/SCRUM-115-rc-checklist`. Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 18/12/2026 19:01 (UTC+7). |
 
 <a id="ai-115"></a>
 
@@ -4682,13 +4688,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 18/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 18/12/2026, 19:11 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Tiến hành P0.1, P0.2, P1.1 và P1.2 theo đề xuất nhé, dựng Docker cô lập, giữ nguyên dataset và database hiện có, kiểm thử AI bằng mock thôi nhé.” |
 | 4. Mục đích sử dụng AI | Kiểm tra cài mới và nâng cấp PA4, ba luồng demo, Recipe Editor, AI Planner bằng mock và chất lượng tài liệu quản lý. |
 | 5. Nội dung do AI tạo/sửa | Codex dựng bốn stack riêng, chạy 7 ca trình duyệt Recipe Editor, 77 unit test backend và các ca planner 01, 03, 05, biến thể AUTO của 12. Codex lưu các lần thử chưa thành công và kết quả chạy lại, sửa hướng dẫn demo, checklist và năm liên kết. Bản xuất thử 29 PDF sau điều chỉnh có 455 trang. Chưa nghiệm thu RC, chưa gọi Gemini thật và chưa xác minh trên thiết bị vật lý. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng xác định phạm vi kiểm thử, yêu cầu cô lập dữ liệu và chỉ dùng mock. Chưa xác nhận Hưng tự chạy hoặc duyệt kết quả. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [PR #197](https://github.com/ThanhDu14/WikiCook/pull/197), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199) và báo cáo `docs/test/pa5-integration-2026-12-18.md` tại commit cục bộ `90b7101`. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [PR #197](https://github.com/ThanhDu14/WikiCook/pull/197), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199) và báo cáo `docs/test/pa5-integration-2026-12-18.md` tại commit cục bộ `90b7101`. Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 18/12/2026 19:11 (UTC+7). |
 
 <a id="ai-116"></a>
 
@@ -4696,13 +4702,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 18/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 18/12/2026, 23:04 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Tiến hành P0.1, P0.2, P0.3 và P1.1 theo đề xuất nhé, merge PR #194, cập nhật Jira, hoàn thiện công cụ xuất PDF và audit AI log của cả nhóm giúp tôi.” |
 | 4. Mục đích sử dụng AI | Chuẩn bị nghiệm thu PA5 và đối chiếu số liệu báo cáo AI với các nhánh chưa merge. |
 | 5. Nội dung do AI tạo/sửa | Codex merge #194, chuyển hai Bug sang In Review, sửa liên kết và phân trang PDF trên #201, đóng gói thử 72 tài liệu, phát hiện và sửa hai trang tiêu đề sơ đồ đứng riêng. Codex ghép thử kịch bản #196 và #199 ở máy cục bộ, lập bảng rà soát 275 mục trên main và 16 mục riêng của #182 và #198 trước khi ghi mục này. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu merge #194, cập nhật Jira, hoàn thiện công cụ xuất PDF và rà nhật ký nhóm. Chưa xác nhận Hưng tự kiểm thử hoặc đối chiếu số liệu. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #194](https://github.com/ThanhDu14/WikiCook/pull/194), [PR #201](https://github.com/ThanhDu14/WikiCook/pull/201), [SCRUM-140](https://wikicook.atlassian.net/browse/SCRUM-140?focusedCommentId=10097), [SCRUM-141](https://wikicook.atlassian.net/browse/SCRUM-141?focusedCommentId=10098). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #194](https://github.com/ThanhDu14/WikiCook/pull/194), [PR #201](https://github.com/ThanhDu14/WikiCook/pull/201), [SCRUM-140](https://wikicook.atlassian.net/browse/SCRUM-140?focusedCommentId=10097), [SCRUM-141](https://wikicook.atlassian.net/browse/SCRUM-141?focusedCommentId=10098). Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 18/12/2026 23:04 (UTC+7). |
 
 <a id="ai-117"></a>
 
@@ -4710,13 +4716,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 18/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 18/12/2026, 23:17 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Push AI-116 lên nhánh Bug Bash luôn nhé, tag Duy và Dự vào PR #201 nhờ review giúp tôi, kiểm tra lại PR #196 nếu đủ điều kiện thì merge và xử lý conflict #199 luôn nhé” |
 | 4. Mục đích sử dụng AI | Điều phối review và kiểm tra khả năng ghép các nhánh trước RC. |
 | 5. Nội dung do AI tạo/sửa | Codex push AI-116 lên #198, đăng bình luận và yêu cầu Duy, Dự review #201. Hai job verify của #196 đều đạt nhưng thiếu approval. Git merge-tree xác nhận #199 ghép được với main và xung đột kịch bản demo khi ghép với #196. Chưa merge hoặc sửa hai nhánh. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng chỉ định người review và điều kiện merge. Chưa xác nhận Hưng tự kiểm tra CI. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [AI-116](https://github.com/ThanhDu14/WikiCook/commit/1f7c4c586f3327882177af9485e1c5cba01c289c), [yêu cầu review](https://github.com/ThanhDu14/WikiCook/pull/201#issuecomment-7846286240), [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [AI-116](https://github.com/ThanhDu14/WikiCook/commit/1f7c4c586f3327882177af9485e1c5cba01c289c), [yêu cầu review](https://github.com/ThanhDu14/WikiCook/pull/201#issuecomment-7846286240), [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199). Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 18/12/2026 23:17 (UTC+7). |
 
 <a id="ai-118"></a>
 
@@ -4724,13 +4730,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 18/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 18/12/2026, 23:23 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Tiến hành P0.1, P0.2, P0.3 và P1.1 theo đề xuất nhé, dựng Docker cô lập, giữ nguyên dataset và database hiện có, kiểm thử AI bằng mock thôi nhé.” |
 | 4. Mục đích sử dụng AI | Rà soát Recipe Editor, 14 ca UC-031-01 và tài liệu PA5. Chuẩn bị kiểm thử lặp lại khi có RC. |
 | 5. Nội dung do AI tạo/sửa | Codex chạy 155 test backend và 8 ca trình duyệt Recipe Editor, bổ sung bằng chứng, viết công cụ chạy cài mới và nâng cấp từ V501, sửa lỗi xác thực trong công cụ rồi kiểm thử lại. Hai ca live 02 và 14 vẫn Blocked. Codex đối chiếu 51 issue Jira, sửa ba tài liệu trên nhánh #199. Chưa nghiệm thu RC chính thức. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng xác định phạm vi, yêu cầu Docker cô lập, giữ dữ liệu và chỉ dùng AI mock. Chưa xác nhận Hưng tự chạy hoặc nghiệm thu. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. Commit kiểm thử cục bộ `41f0753` trên `test/SCRUM-94-103-rc-automation`, tài liệu `6fc7aba` trên `docs/SCRUM-115-rc-checklist`, [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. Commit kiểm thử cục bộ `41f0753` trên `test/SCRUM-94-103-rc-automation`, tài liệu `6fc7aba` trên `docs/SCRUM-115-rc-checklist`, [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199). Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 18/12/2026 23:23 (UTC+7). |
 
 <a id="ai-119"></a>
 
@@ -4738,13 +4744,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, 00:02 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Tiến hành theo đề xuất nhé, push và mở PR cho SCRUM-94/103, push cập nhật lên #199 và AI-118 lên nhánh Bug Bash, cập nhật 3 task trên Jira, kiểm tra lại #196 nếu đủ điều kiện thì merge và xử lý conflict #199 luôn nhé” |
 | 4. Mục đích sử dụng AI | Chuyển minh chứng cho nhóm review và xác định điều kiện tích hợp hai bản sửa demo. |
 | 5. Nội dung do AI tạo/sửa | Codex mở #202, push tài liệu #199 và AI-118 lên #198, đăng bình luận tiến độ cho ba task. Hai job CI của #196 đạt nhưng thiếu approval khi kiểm tra. Xác nhận xung đột với #199 khi ghép thử. Chưa merge #196. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng chỉ định các nhánh, phạm vi cập nhật Jira và điều kiện merge. Chưa xác nhận Hưng tự kiểm tra CI. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #202](https://github.com/ThanhDu14/WikiCook/pull/202), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199), [PR #198](https://github.com/ThanhDu14/WikiCook/pull/198), [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [SCRUM-94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10099), [SCRUM-103](https://wikicook.atlassian.net/browse/SCRUM-103?focusedCommentId=10100), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115?focusedCommentId=10101). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #202](https://github.com/ThanhDu14/WikiCook/pull/202), [PR #199](https://github.com/ThanhDu14/WikiCook/pull/199), [PR #198](https://github.com/ThanhDu14/WikiCook/pull/198), [PR #196](https://github.com/ThanhDu14/WikiCook/pull/196), [SCRUM-94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10099), [SCRUM-103](https://wikicook.atlassian.net/browse/SCRUM-103?focusedCommentId=10100), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115?focusedCommentId=10101). Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 19/12/2026 00:02 (UTC+7). |
 
 <a id="ai-120"></a>
 
@@ -4752,13 +4758,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, 00:06 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Push AI-119 lên nhánh Bug Bash luôn nhé, tag Duy và Dự vào PR #202 nhờ review giúp tôi, kiểm tra lại CI #202 và PR #196 nếu đủ điều kiện thì merge và xử lý conflict #199 luôn nhé” |
 | 4. Mục đích sử dụng AI | Điều phối review và rà soát khả năng tích hợp trước RC. |
 | 5. Nội dung do AI tạo/sửa | Codex push AI-119 lên #198, tag Duy và Dự và gửi yêu cầu review #202 qua GitHub CLI. CI #202 và #196 đều qua, cả hai thiếu approval. Git merge-tree ghi nhận xung đột kịch bản giữa #196 và #199. Chưa merge hoặc thay đổi kịch bản. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng chỉ định người review và điều kiện merge. Chưa xác nhận Hưng tự kiểm tra CI. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [AI-119](https://github.com/ThanhDu14/WikiCook/commit/85167c3), [yêu cầu review #202](https://github.com/ThanhDu14/WikiCook/pull/202#issuecomment-7847616570), [CI #202](https://github.com/ThanhDu14/WikiCook/actions/runs/50345000139), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [AI-119](https://github.com/ThanhDu14/WikiCook/commit/85167c3), [yêu cầu review #202](https://github.com/ThanhDu14/WikiCook/pull/202#issuecomment-7847616570), [CI #202](https://github.com/ThanhDu14/WikiCook/actions/runs/50345000139), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199). Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 19/12/2026 00:06 (UTC+7). |
 
 <a id="ai-121"></a>
 
@@ -4766,13 +4772,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, 00:07 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Push AI-120 lên nhánh Bug Bash luôn nhé, rà soát lại các PR xem có PR nào sẵn sàng merge chưa, trong lúc chờ review tôi còn phần việc nào có thể triển khai độc lập không?” |
 | 4. Mục đích sử dụng AI | Kiểm tra điều kiện tích hợp và xác định phần việc trước RC. |
 | 5. Nội dung do AI tạo/sửa | Codex push AI-120 lên #198, kiểm tra 9 PR, so 36 cặp nhánh bằng git merge-tree và đối chiếu năm issue Jira đang mở của Hưng. Chỉ cặp #196 và #199 xung đột nội dung. Chưa có PR đủ điều kiện merge. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu push AI-120 và xác định việc có thể chủ động làm. Chưa xác nhận Hưng tự kiểm tra CI. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [AI-120](https://github.com/ThanhDu14/WikiCook/commit/cffe20fba1fe7d7a72e13b9419897aea096de0f7), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199), [CI #200](https://github.com/ThanhDu14/WikiCook/actions/runs/50317082139). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [AI-120](https://github.com/ThanhDu14/WikiCook/commit/cffe20fba1fe7d7a72e13b9419897aea096de0f7), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199), [CI #200](https://github.com/ThanhDu14/WikiCook/actions/runs/50317082139). Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 19/12/2026 00:07 (UTC+7). |
 
 <a id="ai-122"></a>
 
@@ -4780,13 +4786,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, 00:09 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Tiến hành P0.3, P1.1, P0.1, P0.2 và P1.2 theo đề xuất nhé, dựng Docker cô lập, giữ nguyên dataset và database hiện có, kiểm thử AI bằng mock thôi nhé. Push AI-121 lên nhánh Bug Bash luôn giúp tôi.” |
 | 4. Mục đích sử dụng AI | Tìm lỗi trước RC, kiểm tra tài liệu, minh chứng cá nhân và gói nộp. |
 | 5. Nội dung do AI tạo/sửa | Codex push AI-121, ghép thử #196–199, #201–202, kiểm tra cài mới và nâng cấp, chạy 30 test nháp và 4 ca trình duyệt hẹp, kiểm thử mock mở rộng (6/7 qua, timeout 504 qua khi thử Nginx 90 giây), phát hiện ô hẹn giờ hẹp và thiếu ảnh từng bước. Tạo hai bản vá thử, đối chiếu 79 PDF, log nhóm và 11 task, soạn bản phản tư nháp. Chưa nghiệm thu RC hoặc AI thật. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng chỉ định phạm vi, Docker cô lập, giữ dữ liệu và AI mock. Chưa xác nhận Hưng tự chạy hoặc duyệt bản phản tư. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [AI-121](https://github.com/ThanhDu14/WikiCook/commit/cdf97a5), [#202](https://github.com/ThanhDu14/WikiCook/pull/202), bản ghép cục bộ 415eb44, bản nháp badfcac và output/pdf/AUDIT-19.md cục bộ. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [AI-121](https://github.com/ThanhDu14/WikiCook/commit/cdf97a5), [#202](https://github.com/ThanhDu14/WikiCook/pull/202), bản ghép cục bộ 415eb44, bản nháp badfcac và output/pdf/AUDIT-19.md cục bộ. Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 19/12/2026 00:09 (UTC+7). |
 
 <a id="ai-123"></a>
 
@@ -4794,13 +4800,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, 00:22 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Tiến độ hiện tại của PA5 ra sao rồi , và tại sao tôi càng làm thì càng nhiều việc cần xử lý vậy??” và “Tiến hành theo đề xuất nhé, chỉ xử lý lỗi timeout AI, kiểm thử bằng mock thôi. Tag Duy, Chung và Dự nhờ ưu tiên review các PR của tôi để sớm chốt RC, từ giờ tập trung đóng các task hiện có nhé, đưa ra 1 file md plan cho từng thành viên trong nhóm nói họ cần giải quyết những gì nehs” |
 | 4. Mục đích sử dụng AI | Tập trung vào việc đang mở và tránh 504 khi dịch vụ trả thực đơn dự phòng. |
 | 5. Nội dung do AI tạo/sửa | Codex đối chiếu Jira và GitHub, tag ba người trên #196, lập kế hoạch năm thành viên và đặt timeout 90 giây cho API tạo thực đơn. Lần đầu lỗi 404, bổ sung proxy_pass rồi chạy lại TC-UC-031-01-07 với mock trong Docker riêng. HTTP 200 sau 60,30 giây, AUTO_NO_AI, không trừ lượt, phản hồi muộn không thay thế kết quả. Chưa nghiệm thu RC. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng giới hạn phạm vi ở timeout, yêu cầu mock, chỉ định người nhận và mục tiêu đóng task. Chưa xác nhận Hưng tự chạy lại. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Bình luận #196](https://github.com/ThanhDu14/WikiCook/pull/196#issuecomment-7848125411), commit cục bộ cfcc341, wc-timeout19/shots/browser-results.json và PA5-ke-hoach-chot-RC.md. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Bình luận #196](https://github.com/ThanhDu14/WikiCook/pull/196#issuecomment-7848125411), commit cục bộ cfcc341, wc-timeout19/shots/browser-results.json và PA5-ke-hoach-chot-RC.md. Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 19/12/2026 00:22 (UTC+7). |
 
 <a id="ai-124"></a>
 
@@ -4808,13 +4814,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, 00:31 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Push và mở PR cho bản sửa lỗi timeout AI nhé, push AI-122 và AI-123 lên nhánh Bug Bash luôn, tôi có thắc mắc là trên Jira SCRUM chỉ đến 117 mà tại sao lại có đến hơn 140 SCRUM vậy” |
 | 4. Mục đích sử dụng AI | Đưa bản sửa và log lên GitHub, phân biệt số issue dự án và phạm vi sprint. |
 | 5. Nội dung do AI tạo/sửa | Codex push cfcc341, mở #203 vào main, push d6e19bc và ddddd07 lên #198. Kiểm tra Jira thấy 6 task bổ sung, 5 subtask của SCRUM-92 và 13 bug chưa gán sprint sau SCRUM-117. Không sửa Jira. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu mở PR, push hai bản ghi và giải thích số issue. Chưa xác nhận Hưng tự đối chiếu Jira. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [#203](https://github.com/ThanhDu14/WikiCook/pull/203), [#198](https://github.com/ThanhDu14/WikiCook/pull/198), [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [#203](https://github.com/ThanhDu14/WikiCook/pull/203), [#198](https://github.com/ThanhDu14/WikiCook/pull/198), [SCRUM-92](https://wikicook.atlassian.net/browse/SCRUM-92). Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 19/12/2026 00:31 (UTC+7). |
 
 <a id="ai-125"></a>
 
@@ -4822,13 +4828,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, 00:33 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Tiến hành theo đề xuất nhé, gán 13 bug từ SCRUM-129 đến SCRUM-141 vào sprint PA5, giữ nguyên người phụ trách và trạng thái, cập nhật Sprint Report và push AI-124 lên nhánh Bug Bash luôn nhé” |
 | 4. Mục đích sử dụng AI | Đồng bộ phạm vi thực tế trên Jira và báo cáo sprint. |
 | 5. Nội dung do AI tạo/sửa | Codex gán 13 bug vào sprint 38, đối chiếu ID người phụ trách và trạng thái trước sau, xác nhận 13/13 giữ nguyên. Cập nhật mục 1.4 trên #199 và push AI-124 lên #198. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng xác định 13 bug và yêu cầu giữ nguyên người phụ trách, trạng thái. Chưa xác nhận Hưng tự kiểm tra lại. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Sprint Report](https://github.com/ThanhDu14/WikiCook/commit/a06f453), [AI-124](https://github.com/ThanhDu14/WikiCook/commit/4f4b31a). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Sprint Report](https://github.com/ThanhDu14/WikiCook/commit/a06f453), [AI-124](https://github.com/ThanhDu14/WikiCook/commit/4f4b31a). Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 19/12/2026 00:33 (UTC+7). |
 
 <a id="ai-126"></a>
 
@@ -4836,13 +4842,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, 12:28 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Bạn hãy rà soát PR , xem có ai push gì mới không nhé” và “PR#200 nếu bạn thấy lỗi thì tiến hành sửa sau đó là approve và merge luôn tránh bị review quá nhiều làm chậm tiến độ nhé” |
 | 4. Mục đích sử dụng AI | Kiểm tra cập nhật của nhóm và tích hợp các bản sửa đăng ký, xác minh email. |
 | 5. Nội dung do AI tạo/sửa | Codex rà soát cập nhật #182 và #200, kiểm tra diff ae344db và log CI (29 test tích hợp và 17 test giao diện liên quan đều qua). Không sửa mã. Duyệt và merge #200, xác minh main 0a5dbd5. Chưa nghiệm thu trên RC. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu rà soát và cho phép duyệt, merge #200. Chưa xác nhận Hưng tự chạy kiểm thử. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Review](https://github.com/ThanhDu14/WikiCook/pull/200#pullrequestreview-6421817343), [merge](https://github.com/ThanhDu14/WikiCook/commit/0a5dbd5). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Review](https://github.com/ThanhDu14/WikiCook/pull/200#pullrequestreview-6421817343), [merge](https://github.com/ThanhDu14/WikiCook/commit/0a5dbd5). Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 19/12/2026 12:28 (UTC+7). |
 
 <a id="ai-127"></a>
 
@@ -4850,13 +4856,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, 12:32 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Push AI-125 và AI-126 lên nhánh Bug Bash luôn nhé, kiểm tra lại PR #196 nếu đủ điều kiện thì merge và xử lý conflict #199 luôn, rà soát các PR còn lại xem có PR nào sẵn sàng merge chưa” |
 | 4. Mục đích sử dụng AI | Kiểm tra điều kiện merge và xung đột sau #200. |
 | 5. Nội dung do AI tạo/sửa | Codex push AI-125 và AI-126 lên #198. Cả 9 PR bị chặn, #196 qua hai check nhưng chưa có approval. So 36 cặp bằng git merge-tree, chỉ #196 và #199 xung đột. Kiểm tra lại bản vá kịch bản cục bộ. Chưa merge hoặc sửa #199 trên GitHub. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu push hai bản ghi, chỉ merge khi đủ điều kiện và rà soát các PR. Chưa xác nhận Hưng tự kiểm tra. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [AI-126](https://github.com/ThanhDu14/WikiCook/commit/4d64cb0), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [AI-126](https://github.com/ThanhDu14/WikiCook/commit/4d64cb0), [#196](https://github.com/ThanhDu14/WikiCook/pull/196), [#199](https://github.com/ThanhDu14/WikiCook/pull/199). Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 19/12/2026 12:32 (UTC+7). |
 
 <a id="ai-128"></a>
 
@@ -4864,13 +4870,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, 12:34 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Có phần nào của người khác review không, tôi đc ủy quyền review những PR không phải cuare tôi” và “Vậy với #193 và #182, bạn hãy review nếu có lỗi thì fix sau đó là merge nhé” |
 | 4. Mục đích sử dụng AI | Kiểm tra các PR tài liệu của thành viên khác và tích hợp khi đủ điều kiện. |
 | 5. Nội dung do AI tạo/sửa | Codex đối chiếu 264 mục tại 9153e21, sửa mốc họp và hướng dẫn đếm, approve và merge #193. Đã sửa #182 tại 03e6d04, cập nhật biên bản tham chiếu, số liệu AI, nội dung đóng góp và ghi chú gợi ý cho Dự, review dạng bình luận. Chưa merge do cần xác nhận cá nhân và review lại của Duy. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng xác định phạm vi review, cho phép sửa và merge. Chưa xác nhận Hưng tự kiểm tra tài liệu hoặc duyệt lời phản tư. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Merge #193](https://github.com/ThanhDu14/WikiCook/commit/ae9a856), [Review #182](https://github.com/ThanhDu14/WikiCook/pull/182#pullrequestreview-6421844457). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Merge #193](https://github.com/ThanhDu14/WikiCook/commit/ae9a856), [Review #182](https://github.com/ThanhDu14/WikiCook/pull/182#pullrequestreview-6421844457). Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 19/12/2026 12:34 (UTC+7). |
 
 <a id="ai-129"></a>
 
@@ -4878,13 +4884,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, 12:39 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Push AI-127 và AI-128 lên nhánh Bug Bash luôn nhé, cho tôi xem đoạn phản tư 5.1 để xác nhận, tag Dự và Duy vào PR #182 nhờ Dự bổ sung phần 5.5 và Duy review lại giúp tôi nhé” |
 | 4. Mục đích sử dụng AI | Cập nhật log và điều phối xác nhận báo cáo phản tư. |
 | 5. Nội dung do AI tạo/sửa | Codex push hai mục lên #198, lấy §5.1 tại 03e6d04, kiểm tra GitHub Search thấy 81 PR so với 78 trong bản nháp, nhắc Dự bổ sung §5.5 và Duy review lại #182. Chưa sửa báo cáo. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng chỉ định hai mục cần push và người nhận lời nhắc. Chưa xác nhận nội dung §5.1. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [AI-128](https://github.com/ThanhDu14/WikiCook/commit/973bdac), [Bình luận #182](https://github.com/ThanhDu14/WikiCook/pull/182#issuecomment-7861736558). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [AI-128](https://github.com/ThanhDu14/WikiCook/commit/973bdac), [Bình luận #182](https://github.com/ThanhDu14/WikiCook/pull/182#issuecomment-7861736558). Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 19/12/2026 12:39 (UTC+7). |
 
 <a id="ai-130"></a>
 
@@ -4892,13 +4898,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, giờ truy cập AI chưa xác nhận. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, 12:41 (UTC+7), giờ gửi yêu cầu. |
 | 3. Prompt / yêu cầu đầu vào | “Tôi xác nhận nội dung 5.1 nhé, cập nhật số PR đã review thành 81, giữ nguyên mốc AI log 16/12 rồi push lên #182, push AI-129 lên nhánh Bug Bash luôn giúp tôi nhé” |
 | 4. Mục đích sử dụng AI | Ghi nhận xác nhận cá nhân và cập nhật hai nhánh. |
 | 5. Nội dung do AI tạo/sửa | Codex cập nhật §5.1 và lịch sử v0.8 trên #182, kiểm tra đoạn phản tư chỉ đổi 78 thành 81 và giữ 100 mục tại 9153e21. Push AI-129 lên #198. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng xác nhận §5.1, chọn số 81 PR và giữ mốc AI log 16/12. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [§5.1](https://github.com/ThanhDu14/WikiCook/commit/9da05b0), [AI-129](https://github.com/ThanhDu14/WikiCook/commit/8be7653). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [§5.1](https://github.com/ThanhDu14/WikiCook/commit/9da05b0), [AI-129](https://github.com/ThanhDu14/WikiCook/commit/8be7653). Tham chiếu phiên Codex “Kiểm tra trạng thái WikiCook PA5”, 19/12/2026 12:41 (UTC+7). |
 
 <a id="ai-131"></a>
 
@@ -4906,13 +4912,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, giờ truy cập AI chưa xác nhận. Bổ sung ngày 20/12/2026. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 19/12/2026, 22:11 (UTC+7), giờ gửi yêu cầu. Bổ sung ngày 20/12/2026. |
 | 3. Prompt / yêu cầu đầu vào | Trích một yêu cầu trong đợt làm việc. “Tiếp tục xử lý PR #199 đi, đồng bộ main, giải quyết conflict rồi kiểm tra và push lên nhánh của PR nhé.” |
 | 4. Mục đích sử dụng AI | Giữ cả hai thay đổi ở §3.4 và đối chiếu việc còn mở trên Jira sau khi các PR được nhập. |
 | 5. Nội dung do AI tạo/sửa | Codex ghép main vào #199 tại d922c25, giữ hướng dẫn hẹn giờ, báo cáo đánh giá và hai dòng lịch sử ngày 18/12. Duy duyệt và merge #197, #199, #201, #202, #203. Codex kiểm tra GitHub và cập nhật bằng chứng trên năm issue theo yêu cầu, giữ nguyên trạng thái. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu xử lý xung đột và giữ trạng thái Jira chờ nghiệm thu. Chưa có xác nhận Hưng tự chạy lại. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [#199](https://github.com/ThanhDu14/WikiCook/pull/199), [bản ghép](https://github.com/ThanhDu14/WikiCook/commit/d922c25), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115?focusedCommentId=10112). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [#199](https://github.com/ThanhDu14/WikiCook/pull/199), [bản ghép](https://github.com/ThanhDu14/WikiCook/commit/d922c25), [SCRUM-115](https://wikicook.atlassian.net/browse/SCRUM-115?focusedCommentId=10112). Tham chiếu phiên Codex “WikiCook PA5 · Chốt RC và nghiệm thu”, 19/12/2026 22:11 (UTC+7). |
 
 <a id="ai-132"></a>
 
@@ -4920,13 +4926,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 20/12/2026, giờ truy cập AI chưa xác nhận. Bổ sung ngày 20/12/2026. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 20/12/2026, 15:37 (UTC+7), giờ gửi yêu cầu. Bổ sung ngày 20/12/2026. |
 | 3. Prompt / yêu cầu đầu vào | Trích một yêu cầu trong đợt làm việc. “Bạn kiểm thử lại cả 7 bug của Chung trên main mới nhất giúp mình nhé, bug nào pass thì cập nhật bằng chứng trên Jira và chuyển Done luôn.” |
 | 4. Mục đích sử dụng AI | Rà soát #205, kiểm thử bảy bug của Chung và hai bug của Hưng trước RC. |
 | 5. Nội dung do AI tạo/sửa | Theo yêu cầu của Hưng, Codex dùng tài khoản LqHung06 để duyệt và merge #205. Codex chạy Docker cô lập, dữ liệu giả, AI mock và Chromium 156 trên fce8a54. Các ca 129–130, 135–141 đều đạt. Codex ghi kết quả và chuyển chín bug sang Done. Bốn bug 131–134 của Hiển đã Done trên Jira, không chạy lại trong đợt này. Codex soạn tin nhắn để Hưng tự gửi. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng quyết định đóng từng bug khi kiểm thử đạt trên main và yêu cầu kiểm tra tiếp 140–141. Chưa có xác nhận tự kiểm thử. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [#205](https://github.com/ThanhDu14/WikiCook/pull/205), [lượt duyệt](https://github.com/ThanhDu14/WikiCook/pull/205#pullrequestreview-6429190877), [SCRUM-138](https://wikicook.atlassian.net/browse/SCRUM-138?focusedCommentId=10148), [SCRUM-141](https://wikicook.atlassian.net/browse/SCRUM-141?focusedCommentId=10151). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [#205](https://github.com/ThanhDu14/WikiCook/pull/205), [lượt duyệt](https://github.com/ThanhDu14/WikiCook/pull/205#pullrequestreview-6429190877), [SCRUM-138](https://wikicook.atlassian.net/browse/SCRUM-138?focusedCommentId=10148), [SCRUM-141](https://wikicook.atlassian.net/browse/SCRUM-141?focusedCommentId=10151). Tham chiếu phiên Codex “WikiCook PA5 · Chốt RC và nghiệm thu”, 20/12/2026 15:37 (UTC+7). |
 
 <a id="ai-133"></a>
 
@@ -4934,13 +4940,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 20/12/2026, giờ truy cập AI chưa xác nhận. Bổ sung ngày 20/12/2026. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 20/12/2026, 15:49 (UTC+7), giờ gửi yêu cầu. Bổ sung ngày 20/12/2026. |
 | 3. Prompt / yêu cầu đầu vào | Trích một yêu cầu trong đợt làm việc. “Bạn kiểm thử lại SCRUM-94 và SCRUM-103 trên main mới nhất giúp mình nhé, chỉ dùng AI mock, task nào đủ điều kiện thì cập nhật bằng chứng trên Jira và chuyển Done luôn.” |
 | 4. Mục đích sử dụng AI | Kiểm tra ứng viên fce8a54 và đối chiếu điều kiện Done của hai task. |
 | 5. Nội dung do AI tạo/sửa | Codex chạy cài mới và nâng cấp V501 lên V508. Vitest đạt 156/156 cho Recipe Editor, 88/88 cho AI Planner và 125/125 cho Meal Planner. Chromium với API thật đạt 8/8 trên mỗi môi trường, thêm hai ca dùng API giả lập. Sau khi sửa yêu cầu thiếu mảng và URL mẫu trùng, 12/12 bước API đạt. UC-031-01 có 12 Pass, 02 và 14 Blocked. Ca 04 dùng đồng hồ kiểm thử. Bản sao tạm của MockLlmClient mô phỏng lỗi và độ trễ, ca 07 trả 200 sau 60,137 giây. Không gọi AI thật. Codex cập nhật bằng chứng Jira, giữ 94 In Review và 103 In Progress. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng giới hạn AI mock và yêu cầu giữ trạng thái chờ RC. Chưa có xác nhận Hưng tự chạy lại hay Duy đã chốt T042. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [SCRUM-94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10152), [SCRUM-103](https://wikicook.atlassian.net/browse/SCRUM-103?focusedCommentId=10153), [checklist](../test/scrum-94-103-rc-checklist.md). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [SCRUM-94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10152), [SCRUM-103](https://wikicook.atlassian.net/browse/SCRUM-103?focusedCommentId=10153), [checklist](../test/scrum-94-103-rc-checklist.md). Tham chiếu phiên Codex “WikiCook PA5 · Chốt RC và nghiệm thu”, 20/12/2026 15:49 (UTC+7). |
 
 <a id="ai-134"></a>
 
@@ -4948,13 +4954,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 20/12/2026, giờ truy cập AI chưa xác nhận. Bổ sung ngày 20/12/2026. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 20/12/2026, 15:58 (UTC+7), giờ gửi yêu cầu. Bổ sung ngày 20/12/2026. |
 | 3. Prompt / yêu cầu đầu vào | Trích một yêu cầu trong đợt làm việc. “Bạn cập nhật tiếp SCRUM-115 và AI log của mình nhé, bổ sung tình hình 13/13 bug đã Done, các PR đã merge và kết quả kiểm thử vừa rồi.” |
 | 4. Mục đích sử dụng AI | Phân biệt số liệu sprint, kết quả trước RC và phần còn chờ nghiệm thu. |
 | 5. Nội dung do AI tạo/sửa | Codex đối chiếu Jira với GitHub, cập nhật Sprint Report 0.23, Project Plan 2.6, bảng kiểm SCRUM-115 và AI-131–134. Sprint 38 có 26/46 issue trực tiếp Done, gồm 13/13 bug. Tính thêm năm subtask đã hoàn thành thì có 31/51 bản ghi Done. Giữ mốc phản tư 16/12 và nội dung họp cũ. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu cập nhật hồ sơ. Chưa ghi nhận Hưng tự xác minh bản thảo hoặc Chung duyệt lần này. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Sprint Report §3.12](../management/reports/sprint-05/sprint-05-report.md#312-integration-and-retests-on-20-december-2026), [Project Plan §10](../management/project-plan.md#10-release-checks-on-20-december-2026). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Sprint Report §3.12](../management/reports/sprint-05/sprint-05-report.md#312-integration-and-retests-on-20-december-2026), [Project Plan §10](../management/project-plan.md#10-release-checks-on-20-december-2026). Tham chiếu phiên Codex “WikiCook PA5 · Chốt RC và nghiệm thu”, 20/12/2026 15:58 (UTC+7). |
 
 <a id="ai-135"></a>
 
@@ -4962,13 +4968,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 20/12/2026, giờ truy cập AI chưa xác nhận. Bổ sung ngày 20/12/2026. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 20/12/2026, 16:04 (UTC+7), giờ gửi yêu cầu. Bổ sung ngày 20/12/2026. |
 | 3. Prompt / yêu cầu đầu vào | Trích yêu cầu. “Bạn kiểm thử và đối chiếu giúp mình SCRUM-95, 96, 102 và 98 trên main mới nhất nhé, task nào đủ điều kiện thì cập nhật bằng chứng trên Jira và chuyển Done luôn.” |
 | 4. Mục đích sử dụng AI | Đối chiếu kết quả tích hợp và phạm vi frontend với DoD từng task. |
 | 5. Nội dung do AI tạo/sửa | Codex chạy cùng 42 ca smoke trên hai môi trường Compose cô lập, kiểm tra Chromium, 176 Vitest và hồ sơ test. Sau khi sửa dữ liệu mẫu về điểm và người báo cáo, ca ẩn và khôi phục đánh giá đạt. Codex cập nhật Jira 95, 96 và dùng bằng chứng kiểm thử trước đó để đóng 94 theo yêu cầu tiếp theo. Giữ 98 và 102 In Review. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng xác định T042 thuộc backend của Duy và yêu cầu tách regression RC khỏi nghiệm thu frontend. Chưa ghi nhận Hưng tự chạy lại. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10157), [95](https://wikicook.atlassian.net/browse/SCRUM-95?focusedCommentId=10155), [96](https://wikicook.atlassian.net/browse/SCRUM-96?focusedCommentId=10156). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [94](https://wikicook.atlassian.net/browse/SCRUM-94?focusedCommentId=10157), [95](https://wikicook.atlassian.net/browse/SCRUM-95?focusedCommentId=10155), [96](https://wikicook.atlassian.net/browse/SCRUM-96?focusedCommentId=10156). Tham chiếu phiên Codex “WikiCook PA5 · Chốt RC và nghiệm thu”, 20/12/2026 16:04 (UTC+7). |
 
 <a id="ai-136"></a>
 
@@ -4976,13 +4982,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 20/12/2026, giờ truy cập AI chưa xác nhận. Bổ sung ngày 20/12/2026. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 20/12/2026, 16:19 (UTC+7), giờ gửi yêu cầu. Cùng yêu cầu cho hai phần việc AI-136 và AI-137. Bổ sung ngày 20/12/2026. |
 | 3. Prompt / yêu cầu đầu vào | Tóm lược. Hưng yêu cầu review các PR được ủy quyền và merge khi đạt điều kiện. |
 | 4. Mục đích sử dụng AI | Kiểm tra phạm vi bằng chứng tìm kiếm trước khi chuyển cho QA. |
 | 5. Nội dung do AI tạo/sửa | Codex đối chiếu PR #204 với §5.1 của scrum-105-execution.md, mốc 4fc9622 và thay đổi phân trang. Codex ghi chú ca 08 đã thử chuyển trang nhưng chưa xác minh thứ tự TOP_RATED, approve bằng tài khoản được ủy quyền và merge tại effe12bf. PR tài liệu không có CI được liệt kê. Không chạy lại UC-020. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng cho phép review và merge khi đủ điều kiện. Chưa ghi nhận Hưng tự kiểm tra hoặc Duy nghiệm thu các ca trên RC. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #204](https://github.com/ThanhDu14/WikiCook/pull/204), [nguồn §5.1](../test/scrum-105-execution.md). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #204](https://github.com/ThanhDu14/WikiCook/pull/204), [nguồn §5.1](../test/scrum-105-execution.md). Tham chiếu phiên Codex “WikiCook PA5 · Chốt RC và nghiệm thu”, 20/12/2026 16:19 (UTC+7). |
 
 <a id="ai-137"></a>
 
@@ -4990,13 +4996,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 20/12/2026, giờ truy cập AI chưa xác nhận. Bổ sung ngày 20/12/2026. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 20/12/2026, 16:19 (UTC+7), giờ gửi yêu cầu. Cùng yêu cầu cho hai phần việc AI-136 và AI-137. Bổ sung ngày 20/12/2026. |
 | 3. Prompt / yêu cầu đầu vào | Tóm lược. Cập nhật PR #206, hoàn thiện Execution Log của SCRUM-103, cập nhật AI log và push. |
 | 4. Mục đích sử dụng AI | Ghi nhận các task vừa đóng và kết quả đã lưu trước RC. |
 | 5. Nội dung do AI tạo/sửa | Codex đối chiếu 51 bản ghi Jira, tạo CSV và biểu đồ từ dữ liệu truy vấn, cập nhật báo cáo, kế hoạch và bảng kiểm. Không chụp được giao diện Jira. Codex bổ sung 14 dòng trên fce8a54 từ các lần chạy đã lưu, gồm 12 Pass và 2 Blocked. Không gọi AI thật. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu cập nhật và push. Chưa ghi nhận Hưng tự xác minh bản thảo hoặc Chung duyệt bản cập nhật. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #206](https://github.com/ThanhDu14/WikiCook/pull/206), [Execution Log](../test/test-cases.md#442-pre-rc-execution-on-20-december-2026). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [PR #206](https://github.com/ThanhDu14/WikiCook/pull/206), [Execution Log](../test/test-cases.md#442-pre-rc-execution-on-20-december-2026). Tham chiếu phiên Codex “WikiCook PA5 · Chốt RC và nghiệm thu”, 20/12/2026 16:19 (UTC+7). |
 
 <a id="ai-138"></a>
 
@@ -5004,13 +5010,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 22/12/2026, giờ truy cập AI chưa xác nhận. Bổ sung ngày 22/12/2026. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 22/12/2026, 23:32 (UTC+7), giờ gửi yêu cầu. Bổ sung ngày 22/12/2026. |
 | 3. Prompt / yêu cầu đầu vào | Nguyên văn. “Bạn kiểm thử và fix giúp mình 6 gap G-050-02 đến G-050-07 trên main mới nhất nhé, chạy regression rồi cập nhật AI log, push và mở PR nhờ Duy review luôn.” |
 | 4. Mục đích sử dụng AI | Xử lý sáu điểm lệch trong chế độ nấu trước tổng duyệt và cung cấp bằng chứng để nhóm kiểm tra lại trên RC. |
 | 5. Nội dung do AI tạo/sửa | Codex bổ sung test và sửa luồng thoát, hoàn thành và mời đánh giá, toàn màn hình và âm thanh, thông báo quá hạn, trạng thái micro, điều hướng phiên nền và lỗi dữ liệu. Codex chạy 1.353/1.353 test frontend đạt, lint, build và kiểm tra Chromium với Docker cô lập, dữ liệu giả, AI mock. Lỗi từ chối micro được mô phỏng. Codex soạn báo cáo, AI log và nội dung PR. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng cung cấp kết quả rà soát của Chung, chọn sáu mục cần sửa và yêu cầu Duy review. Chưa ghi nhận Hưng tự chạy lại hoặc Duy duyệt. Các phép đo trên thiết bị thật và kết quả kiểm thử thủ công của SCRUM-106 vẫn cần xác nhận riêng. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Mã nguồn và test](https://github.com/ThanhDu14/WikiCook/commit/e4014df16cfe96b18e9399238aeaf10ab064148f), [Kết quả kiểm thử](../test/scrum-106-cooking-gaps-2026-12-22.md). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Mã nguồn và test](https://github.com/ThanhDu14/WikiCook/commit/e4014df16cfe96b18e9399238aeaf10ab064148f), [Kết quả kiểm thử](../test/scrum-106-cooking-gaps-2026-12-22.md). Tham chiếu phiên Codex “WikiCook PA5 · Chốt RC và nghiệm thu”, 22/12/2026 23:32 (UTC+7). |
 
 <a id="ai-139"></a>
 
@@ -5018,13 +5024,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 23/12/2026, giờ truy cập AI chưa xác nhận. Bổ sung ngày 23/12/2026. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 23/12/2026, 22:48 (UTC+7), giờ gửi yêu cầu. Bổ sung ngày 23/12/2026. |
 | 3. Prompt / yêu cầu đầu vào | Nguyên văn. “Bạn fix giúp mình SCRUM-148 trên main mới nhất nhé, chạy regression, cập nhật AI log rồi push và mở PR nhờ Duy review luôn.” |
 | 4. Mục đích sử dụng AI | Khắc phục chữ trắng trên nền trắng khi tải lại trang đang nấu với hệ điều hành ở chế độ tối. |
 | 5. Nội dung do AI tạo/sửa | Codex tái hiện trên main 9df924de, sửa màu tiêu đề và mô tả trong ResumeSessionDialog theo bảng màu WikiCook, thêm test Playwright và soạn nội dung PR. Hai ca tối thất bại trước sửa. Sau sửa, 4/4 ca sáng và tối trên Chromium desktop và điện thoại giả lập đạt, gồm kiểm tra độ tương phản, tiếp tục bước 3 và bắt đầu lại bước 1. Tiêu đề ở chế độ tối tăng từ 1:1 lên 15,31:1, mô tả từ 1,49:1 lên 6,19:1. Vitest đạt 1.354/1.354, build thành công, lint có 4 cảnh báo và 0 lỗi. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu sửa SCRUM-148 và nhờ Duy review sau khi Chung báo lỗi trong #211. Chưa ghi nhận Hưng tự chạy lại hoặc Duy duyệt. Kiểm thử do Codex thực hiện với API mô phỏng và dữ liệu giả, chưa xác nhận trên điện thoại thật. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Mã nguồn và test](https://github.com/ThanhDu14/WikiCook/commit/d216a9fbd1403c24acc626373243cdac7bbdc6be). Ảnh giao diện do Codex chụp bằng Chromium gồm [Trước khi sửa](../test/evidence/scrum-148-2026-12-23/dark-before.png), [sau khi sửa](../test/evidence/scrum-148-2026-12-23/dark-after.png), [chế độ sáng](../test/evidence/scrum-148-2026-12-23/light-after.png). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Mã nguồn và test](https://github.com/ThanhDu14/WikiCook/commit/d216a9fbd1403c24acc626373243cdac7bbdc6be). Ảnh giao diện do Codex chụp bằng Chromium gồm [Trước khi sửa](../test/evidence/scrum-148-2026-12-23/dark-before.png), [sau khi sửa](../test/evidence/scrum-148-2026-12-23/dark-after.png), [chế độ sáng](../test/evidence/scrum-148-2026-12-23/light-after.png). Tham chiếu phiên Codex “WikiCook PA5 · Chốt RC và nghiệm thu”, 23/12/2026 22:48 (UTC+7). |
 
 <a id="ai-140"></a>
 
@@ -5032,13 +5038,13 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 24/12/2026, giờ truy cập AI chưa xác nhận. Bổ sung ngày 24/12/2026. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 24/12/2026, 15:30 (UTC+7), giờ gửi yêu cầu. Bổ sung ngày 24/12/2026. |
 | 3. Prompt / yêu cầu đầu vào | Nguyên văn. “Bạn hãy sửa 4 lỗi đó sau sửa mở PR cho Hiển review nhé” |
 | 4. Mục đích sử dụng AI | Khắc phục bốn lỗi trên trang kết quả tìm kiếm và bổ sung kiểm thử hồi quy trước RC. |
 | 5. Nội dung do AI tạo/sửa | Trên nền main 6b52f178, Codex sửa trang tìm kiếm để chờ khôi phục phiên trước khi lọc dị ứng, xóa kết quả cũ khi truy vấn lỗi, mở đúng /profile/dietary và báo khi API cắt từ khóa còn 100 ký tự. Năm ca mới thất bại trước sửa và đạt sau sửa. Vitest đạt 92/92 ca tìm kiếm và 1.359/1.359 ca frontend. Build thành công, lint có 4 cảnh báo và 0 lỗi. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu sửa bốn lỗi tìm kiếm Hiển ghi nhận trong #210 và mở PR nhờ Hiển review. Chưa ghi nhận Hưng tự kiểm thử lại hoặc Hiển duyệt. Codex kiểm tra bằng Chromium với Docker cô lập, dữ liệu giả và AI mock. Mở URL trực tiếp rồi tải lại 5/5 lần vẫn ẩn món có đậu phộng. B2 mô phỏng HTTP 503 rồi thử lại với API thật. B3 mở đúng hồ sơ. B4 kiểm tra mốc 100 và 300 ký tự ở chiều rộng 360 px, chưa thử trên điện thoại thật. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Mã nguồn và test](https://github.com/ThanhDu14/WikiCook/commit/3b79f5a5ecc94d6e40cb1d1aed98f8c94faa2ab1). Ảnh giao diện do Codex chụp bằng Chromium gồm [B1 lọc dị ứng](../test/evidence/scrum-105-search-fixes-2026-12-24/b1.png), [B2 lỗi tìm kiếm](../test/evidence/scrum-105-search-fixes-2026-12-24/b2.png), [B3 hồ sơ ăn uống](../test/evidence/scrum-105-search-fixes-2026-12-24/b3.png), [B4 từ khóa dài](../test/evidence/scrum-105-search-fixes-2026-12-24/b4.png). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Mã nguồn và test](https://github.com/ThanhDu14/WikiCook/commit/3b79f5a5ecc94d6e40cb1d1aed98f8c94faa2ab1). Ảnh giao diện do Codex chụp bằng Chromium gồm [B1 lọc dị ứng](../test/evidence/scrum-105-search-fixes-2026-12-24/b1.png), [B2 lỗi tìm kiếm](../test/evidence/scrum-105-search-fixes-2026-12-24/b2.png), [B3 hồ sơ ăn uống](../test/evidence/scrum-105-search-fixes-2026-12-24/b3.png), [B4 từ khóa dài](../test/evidence/scrum-105-search-fixes-2026-12-24/b4.png). Tham chiếu phiên Codex “WikiCook PA5 · Chốt RC và nghiệm thu”, 24/12/2026 15:30 (UTC+7). |
 
 <a id="ai-141"></a>
 
@@ -5046,13 +5052,41 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 
 | Trường bắt buộc | Khai báo và trạng thái xác minh |
 | --- | --- |
-| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
-| 2. Thời gian truy cập (ngày và giờ) | 25/12/2026, giờ truy cập AI chưa xác nhận. Bổ sung ngày 25/12/2026. |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 25/12/2026, 14:11 (UTC+7), giờ gửi yêu cầu. Bổ sung ngày 25/12/2026. |
 | 3. Prompt / yêu cầu đầu vào | Tóm lược. Kiểm thử các phần còn thiếu để chuẩn bị RC, sửa lỗi và mở PR, cập nhật Jira, chuẩn bị cho nhóm chạy và ký, rà soát và merge các PR đạt. |
 | 4. Mục đích sử dụng AI | Chuẩn bị bằng chứng kỹ thuật, tách kết quả kiểm thử khỏi xác nhận của PO và PM. |
 | 5. Nội dung do AI tạo/sửa | Codex chạy Docker cô lập, AI mock, kiểm tra cài mới và nâng cấp PA4 trên 1479de9a và 89d5e8ed. Retest đăng ký, tìm kiếm, nấu ăn và đánh giá, cập nhật bằng chứng và chuyển SCRUM-142–148 sang Done. Sửa lỗi tải đánh giá trước khi biết phiên ở #219. Theo góp ý của Duy, tái hiện mất bản nháp rồi sửa tại 5c6186ee. Đạt 125/125 test liên quan và kiểm tra tạo, sửa trên Chromium với API giả lập. Chạy Vitest, Maven, JaCoCo, k6 và Lighthouse. LCP máy kiểm thử vượt ngưỡng. Soạn Test Summary và phiếu ký còn trống. Codex dùng tài khoản được ủy quyền để approve và merge #215–218, #222, #223. Sửa nhãn giới hạn mật khẩu 8–128 ký tự (TC-05) trong [#224](https://github.com/ThanhDu14/WikiCook/pull/224). Kiểm thử cả hai bản sửa trên bản ghép cục bộ, không ký thay nhóm. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng ủy quyền kiểm thử, cập nhật Jira, đóng bảy bug đạt, mở PR và duyệt các PR đủ điều kiện. Hưng xác nhận nhóm chưa tổng duyệt hoặc ký PO. Chưa ghi nhận Hưng tự chạy lại. |
-| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Hồ sơ RC](../test/scrum-101-rc1-2026-12-25.md), [kết quả](../test/test-report.md), [PR #219](https://github.com/ThanhDu14/WikiCook/pull/219). |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Hồ sơ RC](../test/scrum-101-rc1-2026-12-25.md), [kết quả](../test/test-report.md), [PR #219](https://github.com/ThanhDu14/WikiCook/pull/219). Tham chiếu phiên Codex “WikiCook PA5 · Chốt RC và nghiệm thu”, 25/12/2026 14:11 (UTC+7). |
+
+<a id="ai-142"></a>
+
+## Mục 142 — SCRUM-76 — Sửa bộ đếm gửi lại email xác minh trong PR #185 (14/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Google Antigravity CLI trên Linux, Gemini 4 Neon (XHigh) theo lệnh đổi model lúc 13:32. Chưa xác định phiên bản CLI và model riêng của từng tác vụ phụ. |
+| 2. Thời gian truy cập (ngày và giờ) | 14/12/2026, 13:40:19 và 13:40:58 (UTC+7), giờ Hưng gửi hai yêu cầu. Ghi bù ngày 25/12/2026. |
+| 3. Prompt / yêu cầu đầu vào | Hai yêu cầu nguyên văn là “B nhé” và “Bạn hãy chia thành nhiều subAgnent để thực hiện nhanh nhé”. Phương án B là kiểm tra và ổn định bộ đếm trong CheckEmailPage sau khi CI trên main thất bại. |
+| 4. Mục đích sử dụng AI | Loại bỏ sai lệch một giây lúc bắt đầu đếm ngược và khi gửi lại thư xác minh. |
+| 5. Nội dung do AI tạo/sửa | AI tái hiện lỗi hiển thị 01:01 thay vì 01:00 và 02:04 thay vì 02:05. AI sửa CheckEmailPage.tsx để lấy thời gian một lần cho mỗi lần cập nhật, bổ sung kiểm thử hồi quy trong CheckEmailPage.test.tsx rồi mở #185. Theo báo cáo PR, 9/9 test mục tiêu đạt 5 lượt liên tiếp, 1.328/1.328 test frontend đạt và build thành công. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng chọn phương án B và đề nghị chia việc. Hiển duyệt và merge ngày 15/12 tại f24774d7. Chưa có ghi nhận Hưng tự chạy lại. AI-102 đã dành cho SCRUM-97 nên mục bổ sung giữ số 142. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Tham chiếu phiên Antigravity CLI ngày 14/12/2026, phương án B lúc 13:40, đối chiếu với [PR #185](https://github.com/ThanhDu14/WikiCook/pull/185), [commit d21aef1](https://github.com/ThanhDu14/WikiCook/commit/d21aef1fb046f39c122cd7a2574063799fe883f7), [CI đạt](https://github.com/ThanhDu14/WikiCook/actions/runs/49230137033). Không đính kèm hội thoại. |
+
+<a id="ai-143"></a>
+
+## Mục 143 — SCRUM-113 — Đối chiếu giờ, model và bổ sung nhật ký #185 (25/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng ngày 25/12/2026. Nhật ký phiên ghi CLI 0.177.3. Chưa xác định phiên bản ứng dụng desktop. |
+| 2. Thời gian truy cập (ngày và giờ) | 25/12/2026, 14:59 (UTC+7), giờ gửi yêu cầu bổ sung nhật ký. |
+| 3. Prompt / yêu cầu đầu vào | Theo yêu cầu của Hưng (tóm lược), rà soát PR, cập nhật bằng chứng Jira và bổ sung giờ, model cùng mục cho PR #185 trong báo cáo. |
+| 4. Mục đích sử dụng AI | Đối chiếu các mục còn thiếu với lịch sử và thông tin Hưng xác nhận mà vẫn giữ được mốc kiểm kê cũ. |
+| 5. Nội dung do AI tạo/sửa | Codex đăng và kiểm tra lại bằng chứng trên bảy task Jira, đối chiếu các yêu cầu với lịch sử phiên, cập nhật bảng A, B và báo cáo AI. Theo ủy quyền của Hưng, Codex merge #219, #224, #221 sau khi Hiển duyệt. Codex kiểm tra bản sửa 0d8e785b, duyệt và merge #220. Trên [main f9ed936c](https://github.com/ThanhDu14/WikiCook/commit/f9ed936c7d8432be5c350d7b4ce7acf8ed57d3de), 244/244 test frontend đạt và build thành công. Codex chạy rc-check.py --rehearsal trong Docker cô lập với AI mock. Cài mới V508 và nâng cấp PA4 V501 lên V508 đều đạt, giữ nguyên kế hoạch và chủ sở hữu của dữ liệu thử. Nhóm chưa ký nghiệm thu hay tổng duyệt D1–D10. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng xác nhận giờ đã có ở mục 1–38 và giới hạn GPT-6.3 Astra ở các phiên Codex từ 17/12. Codex đối chiếu dữ liệu và kiểm tra cấu trúc. Chưa ghi nhận Hưng tự kiểm tra lại các file sau sửa. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Tham chiếu phiên Codex “WikiCook PA5 · Chốt RC và nghiệm thu” ngày 25/12/2026, yêu cầu lúc 14:59 (UTC+7). [Báo cáo AI](../management/reports/sprint-05/ai-usage-report.md#821-hưng-follow-up-on-25-december-2026), [SCRUM-101](https://wikicook.atlassian.net/browse/SCRUM-101?focusedCommentId=10175), [#219](https://github.com/ThanhDu14/WikiCook/pull/219), [#224](https://github.com/ThanhDu14/WikiCook/pull/224), [#221](https://github.com/ThanhDu14/WikiCook/pull/221) và [#220](https://github.com/ThanhDu14/WikiCook/pull/220). Không đính kèm hội thoại. |
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 
