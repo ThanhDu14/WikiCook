@@ -1,0 +1,152 @@
+{
+  "10": [
+    409,
+    "https://wikicook.com/errors/review-under-moderation",
+    null
+  ],
+  "11": [
+    403,
+    "EMAIL_NOT_VERIFIED",
+    null
+  ],
+  "16": [
+    401,
+    "UNAUTHENTICATED",
+    null
+  ],
+  "18": [
+    403,
+    "ACCOUNT_SUSPENDED",
+    null
+  ],
+  "rating0": [
+    400,
+    "https://wikicook.com/errors/validation-error",
+    [
+      "rating"
+    ]
+  ],
+  "rating1": [
+    400,
+    "https://wikicook.com/errors/validation-error",
+    [
+      "rating"
+    ]
+  ],
+  "rating2": [
+    400,
+    "https://wikicook.com/errors/validation-error",
+    [
+      "rating"
+    ]
+  ],
+  "comment0": [
+    400,
+    "https://wikicook.com/errors/validation-error",
+    [
+      "comment"
+    ]
+  ],
+  "comment1": [
+    400,
+    "https://wikicook.com/errors/validation-error",
+    [
+      "comment"
+    ]
+  ],
+  "comment2": [
+    400,
+    "https://wikicook.com/errors/validation-error",
+    [
+      "comment"
+    ]
+  ],
+  "comment3": [
+    400,
+    "https://wikicook.com/errors/validation-error",
+    [
+      "comment"
+    ]
+  ],
+  "comment4": [
+    400,
+    "https://wikicook.com/errors/validation-error",
+    [
+      "comment"
+    ]
+  ],
+  "substitutionTip0": [
+    400,
+    "https://wikicook.com/errors/validation-error",
+    [
+      "substitutionTip"
+    ]
+  ],
+  "08": [
+    403,
+    "https://wikicook.com/errors/self-review-forbidden",
+    null
+  ],
+  "seed5": [
+    201,
+    null,
+    null
+  ],
+  "seed4": [
+    201,
+    null,
+    null
+  ],
+  "12before": "4.50|2|0",
+  "01": [
+    201,
+    null,
+    null
+  ],
+  "12after": "4.00|3|0",
+  "09": [
+    409,
+    "https://wikicook.com/errors/review-already-exists",
+    null
+  ],
+  "06": [
+    201,
+    null,
+    null
+  ],
+  "13-9": [
+    404,
+    "https://wikicook.com/errors/review-not-found",
+    null
+  ],
+  "13-10": [
+    404,
+    "https://wikicook.com/errors/review-not-found",
+    null
+  ],
+  "13-999": [
+    404,
+    "https://wikicook.com/errors/review-not-found",
+    null
+  ],
+  "14-3": [
+    409,
+    "https://wikicook.com/errors/review-already-exists",
+    null
+  ],
+  "14-4": [
+    409,
+    "https://wikicook.com/errors/review-already-exists",
+    null
+  ],
+  "14-5": [
+    409,
+    "https://wikicook.com/errors/review-already-exists",
+    null
+  ],
+  "14-6": [
+    429,
+    "https://wikicook.com/errors/rate-limit-exceeded",
+    null
+  ]
+}

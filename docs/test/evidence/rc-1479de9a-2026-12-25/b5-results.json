@@ -1,0 +1,40 @@
+{
+  "sha": "1479de9ad22178352414a6d5e377dadf9e9e3901",
+  "run": "2026-12-25T07:18:46.121Z",
+  "aiMode": "mock",
+  "results": [
+    {
+      "check": "guest at 360 px: rows shown, no overflow",
+      "pass": true,
+      "actual": {
+        "dish": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "check": "member: F5 on the home page x5",
+      "pass": true,
+      "actual": {
+        "dishShown": "0/5",
+        "withBearer": "10/10"
+      }
+    },
+    {
+      "check": "member: refresh delayed 3 s",
+      "pass": true,
+      "actual": {
+        "searchesBeforeSession": 0,
+        "searchBoxUsable": true,
+        "dish": false
+      }
+    },
+    {
+      "check": "member: refresh 503, then recovery",
+      "pass": true,
+      "actual": {
+        "searchesDuring": 0,
+        "dishAfter": false
+      }
+    }
+  ]
+}

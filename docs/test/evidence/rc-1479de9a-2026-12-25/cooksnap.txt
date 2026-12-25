@@ -1,0 +1,6 @@
+4 400 Tối đa 3 ảnh Cooksnap cho mỗi bài đánh giá.
+1 201 1
+before 200 image/webp 952
+before 200 image/webp 302
+after 200 image/webp 952
+after 200 image/webp 302
