@@ -623,6 +623,8 @@ None on 25/12/2026. The open PRs (#215 and #216) change no file in `docs/ai_log/
 
 **After the snapshot, 25 December (Codex for Lê Quốc Hưng).** [Hưng, AI-141](../../../ai_log/ai_log_hung.md#ai-141) covers regression, release evidence, the review ownership fix and PR review. This adds one PA5 entry (OpenAI, Testing, QA & peer review) to the five logs on this branch. The branch therefore contains 323 entries, 153 in PA5 and 141 by Hưng. The baseline tables above remain tied to the named commit.
 
+**After PR #220, 25 December.** Hiển Mục 73 (PR #200, the missing entry named in §8) and Mục 74 (review of #214 and a check of the entries waiting for rereading) add two PA5 entries. `main @ f9ed936c` holds **325 entries, 155 in PA5**: Hưng 141, Hiển 74, Dự 45, Duy 38, Chung 27. Hiển has not yet confirmed rereading the 15 entries listed in Mục 74, so "Own review pending" still applies.
+
 ## Appendix C. Sample AI usage notes with evidence
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
