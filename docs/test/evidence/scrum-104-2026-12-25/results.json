@@ -1,0 +1,795 @@
+{
+ "buildSha": "1479de9ad22178352414a6d5e377dadf9e9e3901",
+ "note": "Case 15 ran in parallel as run r1225a because it waits 15 minutes. ok=null is an observation, not a check. Case 22 was not executed.",
+ "run": "r1225d",
+ "browser": "Edge 159.0.4402.78",
+ "started": "2026-12-25T07:35:34.182Z",
+ "cases": {
+  "01": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "label of the link on /login",
+     "ok": null,
+     "actual": "Đăng ký"
+    },
+    {
+     "what": "counter 12/50",
+     "ok": true,
+     "actual": "12/50"
+    },
+    {
+     "what": "three rules",
+     "ok": true,
+     "actual": "Ít nhất 8 ký tự – chưa đạt Có chữ cái – chưa đạt Có chữ số – chưa đạt"
+    },
+    {
+     "what": "Google and sign-in entries",
+     "ok": true,
+     "actual": "both visible"
+    },
+    {
+     "what": "button busy and disabled while sending",
+     "ok": true,
+     "actual": "text \"Đang tạo tài khoản…\", disabled true"
+    },
+    {
+     "what": "201, email sent, about 24 h",
+     "ok": true,
+     "actual": "201, verificationEmailSent true, expiry in 24.00 h"
+    },
+    {
+     "what": "page Kiểm tra hộp thư",
+     "ok": true,
+     "actual": "title, address, 24 giờ and posting banner visible"
+    },
+    {
+     "what": "no session cookie",
+     "ok": true,
+     "actual": "Set-Cookie absent, cookies in context 0"
+    },
+    {
+     "what": "exactly one email with the link",
+     "ok": true,
+     "actual": "Mailpit messages 1, link path /verify-email#token="
+    },
+    {
+     "what": "header still offers sign-in",
+     "ok": true,
+     "actual": "Đăng nhập link on / after the page has rendered"
+    }
+   ]
+  },
+  "02": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "confirm 200 VERIFIED",
+     "ok": true,
+     "actual": "200 VERIFIED"
+    },
+    {
+     "what": "page and button",
+     "ok": true,
+     "actual": "Email đã được xác minh"
+    },
+    {
+     "what": "fragment removed",
+     "ok": true,
+     "actual": "http://localhost:33000/verify-email"
+    },
+    {
+     "what": "still signed out",
+     "ok": true,
+     "actual": "cookies 0"
+    },
+    {
+     "what": "signed in, emailVerified true, no banner",
+     "ok": true,
+     "actual": "sign-in 200, emailVerified true, unverified banners 0"
+    },
+    {
+     "what": "under 3 minutes",
+     "ok": true,
+     "actual": "link to signed in: 0.5 s (scripted)"
+    }
+   ]
+  },
+  "03": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "first request accepted",
+     "ok": true,
+     "actual": "201"
+    },
+    {
+     "what": "stored in lower case",
+     "ok": true,
+     "actual": "rows with exactly the lower-case form 1"
+    },
+    {
+     "what": "mail to the lower-case form",
+     "ok": true,
+     "actual": "messages 1, To is lower case true"
+    },
+    {
+     "what": "second is 409 EMAIL_TAKEN",
+     "ok": true,
+     "actual": "409 EMAIL_TAKEN"
+    }
+   ]
+  },
+  "04": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "409 EMAIL_TAKEN",
+     "ok": true,
+     "actual": "first 201, second 409 EMAIL_TAKEN"
+    },
+    {
+     "what": "field message",
+     "ok": true,
+     "actual": "Email này đã được đăng ký."
+    },
+    {
+     "what": "name and email kept, passwords cleared",
+     "ok": true,
+     "actual": "name kept true, email kept true, password lengths 0/0"
+    },
+    {
+     "what": "sign-in and reset links",
+     "ok": true,
+     "actual": "Đăng nhập -> /login; Đặt lại mật khẩu -> /forgot-password"
+    },
+    {
+     "what": "reset link opens the reset page",
+     "ok": true,
+     "actual": "/forgot-password"
+    },
+    {
+     "what": "one account, no new email",
+     "ok": true,
+     "actual": "users 1, Mailpit 1"
+    }
+   ]
+  },
+  "05": {
+   "status": "Fail",
+   "checks": [
+    {
+     "what": "API abcdef1",
+     "ok": true,
+     "actual": "400 VALIDATION_ERROR [password:PASSWORD_TOO_SHORT], users 0"
+    },
+    {
+     "what": "UI abcdef1",
+     "ok": true,
+     "actual": "unmet rules [Ít nhất 8 ký tự], message shown true, request not sent, users 0"
+    },
+    {
+     "what": "API abcdefg1",
+     "ok": true,
+     "actual": "201, users 1"
+    },
+    {
+     "what": "UI abcdefg1",
+     "ok": true,
+     "actual": "unmet rules [], message shown false, request 201, users 1"
+    },
+    {
+     "what": "API 128 characters",
+     "ok": true,
+     "actual": "201, users 1"
+    },
+    {
+     "what": "UI 128 characters",
+     "ok": true,
+     "actual": "unmet rules [], message shown false, request 201, users 1"
+    },
+    {
+     "what": "API 129 characters",
+     "ok": true,
+     "actual": "400 VALIDATION_ERROR [password:PASSWORD_TOO_LONG], users 0"
+    },
+    {
+     "what": "UI 129 characters",
+     "ok": false,
+     "actual": "unmet rules [Ít nhất 8 ký tự], message shown true, request not sent, users 0"
+    },
+    {
+     "what": "API abcdefgh",
+     "ok": true,
+     "actual": "400 VALIDATION_ERROR [password:PASSWORD_NO_DIGIT], users 0"
+    },
+    {
+     "what": "UI abcdefgh",
+     "ok": true,
+     "actual": "unmet rules [Có chữ số], message shown true, request not sent, users 0"
+    },
+    {
+     "what": "API 12345678",
+     "ok": true,
+     "actual": "400 VALIDATION_ERROR [password:PASSWORD_NO_LETTER], users 0"
+    },
+    {
+     "what": "UI 12345678",
+     "ok": true,
+     "actual": "unmet rules [Có chữ cái], message shown true, request not sent, users 0"
+    },
+    {
+     "what": "API mậtkhẩu9",
+     "ok": true,
+     "actual": "201, users 1"
+    },
+    {
+     "what": "UI mậtkhẩu9",
+     "ok": true,
+     "actual": "unmet rules [], message shown false, request 201, users 1"
+    }
+   ]
+  },
+  "06": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "registered and verified",
+     "ok": true,
+     "actual": "201, 200 VERIFIED"
+    },
+    {
+     "what": "without spaces: generic error",
+     "ok": true,
+     "actual": "401, Email hoặc mật khẩu không đúng"
+    },
+    {
+     "what": "with spaces: accepted",
+     "ok": true,
+     "actual": "200"
+    }
+   ]
+  },
+  "07": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "email plus a digit accepted",
+     "ok": true,
+     "actual": "201"
+    },
+    {
+     "what": "API refuses the upper-case email",
+     "ok": true,
+     "actual": "400 VALIDATION_ERROR [password:PASSWORD_EQUALS_EMAIL]"
+    },
+    {
+     "what": "UI refuses it",
+     "ok": true,
+     "actual": "Mật khẩu không được trùng với email, request not sent"
+    },
+    {
+     "what": "no account",
+     "ok": true,
+     "actual": "users 0"
+    }
+   ]
+  },
+  "08": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "API confirmation \"Banhmi2027\"",
+     "ok": true,
+     "actual": "400 VALIDATION_ERROR [confirmPassword:PASSWORD_MISMATCH]"
+    },
+    {
+     "what": "UI confirmation \"Banhmi2027\"",
+     "ok": true,
+     "actual": "\"Mật khẩu nhập lại không khớp\" at the confirmation field, request not sent, users 0"
+    },
+    {
+     "what": "API confirmation \"Banhmi2026 \"",
+     "ok": true,
+     "actual": "400 VALIDATION_ERROR [confirmPassword:PASSWORD_MISMATCH]"
+    },
+    {
+     "what": "UI confirmation \"Banhmi2026 \"",
+     "ok": true,
+     "actual": "\"Mật khẩu nhập lại không khớp\" at the confirmation field, request not sent, users 0"
+    }
+   ]
+  },
+  "09": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "API \"\"",
+     "ok": true,
+     "actual": "400 VALIDATION_ERROR [displayName:REQUIRED]"
+    },
+    {
+     "what": "API \"   \"",
+     "ok": true,
+     "actual": "400 VALIDATION_ERROR [displayName:REQUIRED]"
+    },
+    {
+     "what": "API 50 code points",
+     "ok": true,
+     "actual": "201, stored 50 characters, equal to the trimmed name true"
+    },
+    {
+     "what": "API 51 code points",
+     "ok": true,
+     "actual": "400 VALIDATION_ERROR [displayName:TOO_LONG]"
+    },
+    {
+     "what": "API 26 code points",
+     "ok": true,
+     "actual": "201, stored 26 characters, equal to the trimmed name true"
+    },
+    {
+     "what": "API \"  Duy  \"",
+     "ok": true,
+     "actual": "201, stored 3 characters, equal to the trimmed name true"
+    },
+    {
+     "what": "API \"<b>Duy</b>\"",
+     "ok": true,
+     "actual": "201, stored 10 characters, equal to the trimmed name true"
+    },
+    {
+     "what": "UI \"\"",
+     "ok": true,
+     "actual": "Trường này là bắt buộc, request not sent"
+    },
+    {
+     "what": "UI \"   \"",
+     "ok": true,
+     "actual": "Trường này là bắt buộc, request not sent"
+    },
+    {
+     "what": "UI 51 characters",
+     "ok": true,
+     "actual": "Quá dài, request not sent"
+    },
+    {
+     "what": "UI 26 emoji",
+     "ok": true,
+     "actual": "counter 26/50, 201, page /check-email"
+    },
+    {
+     "what": "email greets Duy",
+     "ok": true,
+     "actual": "greeting line \"Xin chào Duy,\""
+    },
+    {
+     "what": "HTML name escaped in the email",
+     "ok": true,
+     "actual": "escaped true, raw false"
+    },
+    {
+     "what": "HTML name is literal text in the UI",
+     "ok": true,
+     "actual": "literal occurrences 1, <b> elements 0"
+    }
+   ]
+  },
+  "10": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "API \"\"",
+     "ok": true,
+     "actual": "400 VALIDATION_ERROR [email:REQUIRED]"
+    },
+    {
+     "what": "UI \"\"",
+     "ok": true,
+     "actual": "Trường này là bắt buộc, request not sent"
+    },
+    {
+     "what": "API \"duy@\"",
+     "ok": true,
+     "actual": "400 VALIDATION_ERROR [email:INVALID_EMAIL]"
+    },
+    {
+     "what": "UI \"duy@\"",
+     "ok": true,
+     "actual": "Email không hợp lệ, request not sent"
+    },
+    {
+     "what": "API \"duy review.local\"",
+     "ok": true,
+     "actual": "400 VALIDATION_ERROR [email:INVALID_EMAIL]"
+    },
+    {
+     "what": "UI \"duy review.local\"",
+     "ok": true,
+     "actual": "Email không hợp lệ, request not sent"
+    },
+    {
+     "what": "254 characters accepted",
+     "ok": true,
+     "actual": "201"
+    },
+    {
+     "what": "255 characters refused",
+     "ok": true,
+     "actual": "400 VALIDATION_ERROR [email:TOO_LONG]"
+    },
+    {
+     "what": "UI stops at 254",
+     "ok": true,
+     "actual": "maxlength 254"
+    }
+   ]
+  },
+  "11": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "API exact",
+     "ok": true,
+     "actual": "422 REGISTRATION_REFUSED, detail \"This email cannot be used to register\""
+    },
+    {
+     "what": "API upper case",
+     "ok": true,
+     "actual": "422 REGISTRATION_REFUSED, detail \"This email cannot be used to register\""
+    },
+    {
+     "what": "API spaces around",
+     "ok": true,
+     "actual": "422 REGISTRATION_REFUSED, detail \"This email cannot be used to register\""
+    },
+    {
+     "what": "UI neutral message",
+     "ok": true,
+     "actual": "422, Không thể tạo tài khoản với email này."
+    },
+    {
+     "what": "no account, no email",
+     "ok": true,
+     "actual": "users 0, Mailpit 0"
+    }
+   ]
+  },
+  "12": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "UI double-click on slow 3G",
+     "ok": true,
+     "actual": "button locked true, requests 1, 201, users 1, Mailpit 1"
+    },
+    {
+     "what": "two parallel API requests",
+     "ok": true,
+     "actual": "409 EMAIL_TAKEN / 201, users 1, Mailpit 1"
+    }
+   ]
+  },
+  "13": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "resend 202, message and countdown",
+     "ok": true,
+     "actual": "202, message true, \"Gửi lại được sau 01:00 · tối đa 3 lần trong 15 phút\""
+    },
+    {
+     "what": "second email",
+     "ok": true,
+     "actual": "Mailpit 2"
+    },
+    {
+     "what": "first link",
+     "ok": true,
+     "actual": "410 TOKEN_INVALID"
+    },
+    {
+     "what": "second link",
+     "ok": true,
+     "actual": "200 VERIFIED"
+    },
+    {
+     "what": "first link again",
+     "ok": true,
+     "actual": "410 TOKEN_INVALID"
+    },
+    {
+     "what": "first link again in the browser",
+     "ok": true,
+     "actual": "Link xác minh không hợp lệ"
+    },
+    {
+     "what": "created_at unchanged",
+     "ok": true,
+     "actual": "true"
+    }
+   ]
+  },
+  "14": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "registered address",
+     "ok": true,
+     "actual": "201, 202, 202, 429 EMAIL_RATE_LIMITED, retryAfterSeconds 900, Retry-After 900, Mailpit 3"
+    },
+    {
+     "what": "never registered address",
+     "ok": true,
+     "actual": "202, 202, 202, 429 EMAIL_RATE_LIMITED, Mailpit 0"
+    },
+    {
+     "what": "UI wait message, button disabled",
+     "ok": true,
+     "actual": "\"Thử lại sau 15 phút.\", disabled true"
+    }
+   ]
+  },
+  "15": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "registration accepted without email",
+     "ok": true,
+     "actual": "resends 202, 202, 202; 201, verificationEmailSent false, verificationExpiresAt null, retryAfterSeconds 900"
+    },
+    {
+     "what": "page text, countdown, button disabled",
+     "ok": true,
+     "actual": "Gửi lại được sau 15:00, disabled true"
+    },
+    {
+     "what": "no email",
+     "ok": true,
+     "actual": "Mailpit 0"
+    },
+    {
+     "what": "resend after the real wait",
+     "ok": true,
+     "actual": "waited 900 s, resend 202, Mailpit 1, confirm 200 VERIFIED"
+    }
+   ]
+  },
+  "16": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "unknown address",
+     "ok": true,
+     "actual": "202, Mailpit 0"
+    },
+    {
+     "what": "verified account",
+     "ok": true,
+     "actual": "202, Mailpit stays 1"
+    },
+    {
+     "what": "both and neither",
+     "ok": true,
+     "actual": "400 VALIDATION_ERROR [exactlyOneIdentifier:REQUIRED] / 400 VALIDATION_ERROR [exactlyOneIdentifier:REQUIRED]"
+    }
+   ]
+  },
+  "17": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "410 TOKEN_EXPIRED",
+     "ok": true,
+     "actual": "410 TOKEN_EXPIRED"
+    },
+    {
+     "what": "expired page",
+     "ok": true,
+     "actual": "title, 24-hour text and 7-day note"
+    },
+    {
+     "what": "new link sent with the old token",
+     "ok": true,
+     "actual": "Gửi link mới, 202, body has token true, page confirms"
+    },
+    {
+     "what": "new link verifies",
+     "ok": true,
+     "actual": "Mailpit 2, Email đã được xác minh"
+    },
+    {
+     "what": "G-010-05 observation, limit used up on the expired page",
+     "ok": null,
+     "actual": "resend 429, \"Thử lại sau\" shown false, button still there true"
+    }
+   ]
+  },
+  "18": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "used link",
+     "ok": true,
+     "actual": "200 ALREADY_VERIFIED, Email đã được xác minh trước đó"
+    },
+    {
+     "what": "tampered link",
+     "ok": true,
+     "actual": "410 TOKEN_INVALID, \"Link xác minh không hợp lệ Hãy mở lại link trong email, hoặc đăng nhập để gửi lại email xác minh. Đăng nhập\""
+    },
+    {
+     "what": "no fragment",
+     "ok": true,
+     "actual": "Link xác minh không hợp lệ, confirm requests 0"
+    }
+   ]
+  },
+  "19": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "sign-in and banner",
+     "ok": true,
+     "actual": "sign-in 200, banner visible"
+    },
+    {
+     "what": "meal planner add",
+     "ok": true,
+     "actual": "201, meal_plan_items of the user 1"
+    },
+    {
+     "what": "UI review with a Cooksnap",
+     "ok": true,
+     "actual": "403 EMAIL_NOT_VERIFIED, alert \"Bạn không có quyền thực hiện thao tác này.\""
+    },
+    {
+     "what": "API review multipart and JSON",
+     "ok": true,
+     "actual": "multipart 403, JSON 403 EMAIL_NOT_VERIFIED"
+    },
+    {
+     "what": "060 submit",
+     "ok": true,
+     "actual": "draft 201, submit 403 EMAIL_NOT_VERIFIED, stays DRAFT"
+    },
+    {
+     "what": "nothing published",
+     "ok": true,
+     "actual": "reviews 0, cooksnaps 0"
+    },
+    {
+     "what": "banner resend",
+     "ok": true,
+     "actual": "202, message true, Mailpit 2"
+    },
+    {
+     "what": "G-010-05 observation, limit used up in the banner",
+     "ok": null,
+     "actual": "resend 429, \"Thử lại sau\" shown false"
+    }
+   ]
+  },
+  "20": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "/register",
+     "ok": true,
+     "actual": "/, form shown false"
+    },
+    {
+     "what": "/register?redirect=/meal-planner",
+     "ok": true,
+     "actual": "/meal-planner, form shown false"
+    },
+    {
+     "what": "/register?redirect=https://evil.example",
+     "ok": true,
+     "actual": "/, form shown false"
+    }
+   ]
+  },
+  "21": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "goes to the backend and back",
+     "ok": true,
+     "actual": "200 /register -> 302 /api/v1/auth/oauth2/google -> 200 /login?error=google_unavailable"
+    },
+    {
+     "what": "unavailable message",
+     "ok": true,
+     "actual": "Đăng nhập bằng Google hiện chưa dùng được…"
+    },
+    {
+     "what": "success path",
+     "ok": null,
+     "actual": "Blocked: this stack has no Google client and no test Google account"
+    }
+   ]
+  },
+  "23": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "BCrypt hash",
+     "ok": true,
+     "actual": "prefix $2a$, length 60"
+    },
+    {
+     "what": "only SHA-256 of the token",
+     "ok": true,
+     "actual": "rows equal to SHA-256 of the raw token 1, rows with the raw token 0"
+    },
+    {
+     "what": "nothing in the log",
+     "ok": true,
+     "actual": "50 log lines; password hits 0; hits of 15 raw tokens 0"
+    },
+    {
+     "what": "error bodies",
+     "ok": true,
+     "actual": "400 keys type,title,status,detail,instance,code,errors; 409 keys type,title,status,detail,instance,code; stack trace or class name none"
+    }
+   ]
+  },
+  "24": {
+   "status": "Pass",
+   "checks": [
+    {
+     "what": "no horizontal overflow, empty form",
+     "ok": true,
+     "actual": "0 px"
+    },
+    {
+     "what": "visible labels",
+     "ok": true,
+     "actual": "Tên hiển thị, Email, Mật khẩu, Nhập lại mật khẩu"
+    },
+    {
+     "what": "case 05 error next to its field",
+     "ok": true,
+     "actual": "aria-invalid true, aria-describedby \"Mật khẩu chưa đạt yêu cầu\""
+    },
+    {
+     "what": "no horizontal overflow with errors",
+     "ok": true,
+     "actual": "0 px"
+    },
+    {
+     "what": "show password by keyboard",
+     "ok": true,
+     "actual": "password -> text -> password"
+    },
+    {
+     "what": "case 08 error next to its field",
+     "ok": true,
+     "actual": "aria-invalid true, aria-describedby \"Mật khẩu nhập lại không khớp\""
+    },
+    {
+     "what": "announcement",
+     "ok": null,
+     "actual": "field errors are linked with aria-describedby and read when the field has focus; live regions around them 0; focus after a refused submit: Tạo tài khoản; no screen reader was used"
+    },
+    {
+     "what": "order of focus",
+     "ok": true,
+     "actual": "Đăng ký với Google > Tên hiển thị > Email > Mật khẩu > Hiện mật khẩu > Nhập lại mật khẩu > Hiện mật khẩu > Tạo tài khoản; Shift+Tab goes back to Mật khẩu, Nhập lại mật khẩu"
+    },
+    {
+     "what": "completed by keyboard only",
+     "ok": true,
+     "actual": "201, /check-email, overflow 0 px"
+    },
+    {
+     "what": "text of the last page",
+     "ok": null,
+     "actual": "Kiểm tra hộp thư Chúng tôi đã gửi link xác minh đến tc010-24.r1225d@review.local. Link có hiệu lực trong 24 giờ. Chưa xác minh thì chưa đăng được nội dung Bạn vẫn lưu công thức và lên thực đơn được. Gửi công thức, đánh giá và Cooksnap cần email đã xác minh. Gửi lại email Đã xác minh? Đăng nhập"
+    }
+   ]
+  }
+ },
+ "finished": "2026-12-25T07:37:51.251Z"
+}
