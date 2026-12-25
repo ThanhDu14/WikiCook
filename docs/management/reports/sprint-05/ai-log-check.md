@@ -4,7 +4,7 @@
 
 **Date:** 08/12/2026 (UTC+7). **Baseline:** `main @ d580fbbf442c66a05ddfd8749e5677510a1c0782`. **Status:** check completed. Findings are pending each member's fixes and the reviewer's confirmation.
 
-> **Update 16/12/2026 (v0.2):** the check was re-run on `main @ 9153e21`. The current per-member gaps and the status of every finding below are in [ai-usage-report.md §8](ai-usage-report.md#8-five-member-ai-log-check-status-at-main--9153e21). The findings below are kept as the 08/12 snapshot.
+> **Update 25/12/2026 (v0.3):** the check was re-run on `main @ 89d5e8e`. The current per-member gaps and the status of every finding below are in [ai-usage-report.md §8](ai-usage-report.md#8-five-member-ai-log-check-status-at-main--89d5e8e). The findings below are kept as the 08/12 snapshot.
 
 [SCRUM-113](https://wikicook.atlassian.net/browse/SCRUM-113) asks for a check of all five AI logs before the final PA5 package. This document only reports problems. It does not change any file in `docs/ai_log/`. Each owner fixes their own log. The companion [AI usage report](ai-usage-report.md) summarises tool use across the team.
 
