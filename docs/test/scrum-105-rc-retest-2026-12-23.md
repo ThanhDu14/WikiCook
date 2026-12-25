@@ -102,7 +102,7 @@ Bản chạy: `d6d6230f20bb49e6d2d21c58a2c57993509a0a2c` (merge PR #213).
 
 ### B5: tải lại trang chủ làm hiện món gây dị ứng
 
-> **Đã sửa ở PR #214.** Trên nhánh sửa `9e0b5251`, F5 trang chủ 5 lần thì món dị ứng hiện 0/5 lần: [kết quả](evidence/scrum-105-home-fix-2026-12-25/after-fix.json). Chưa chạy lại trên `main @ 1479de9a`. Các bước dưới đây ghi lại lỗi trên `d6d6230f`.
+> **Đã sửa ở PR #214.** Trên nhánh sửa `9e0b5251`, F5 trang chủ 5 lần thì món dị ứng hiện 0/5 lần: [kết quả](evidence/scrum-105-home-fix-2026-12-25/after-fix.json). Ngày 25/12, Codex chạy lại trên `1479de9a` cho Hưng, [đạt 4/4 kiểm tra B5](evidence/rc-1479de9a-2026-12-25/b5-results.json), món dị ứng hiện 0/5 lần sau F5. Các bước dưới đây ghi lại lỗi trên `d6d6230f`.
 
 1. Đăng nhập tài khoản có dị ứng Đậu phộng. Trang chủ không có "Gỏi đậu phộng", đúng như mong đợi.
 2. Nhấn F5 ở trang chủ.

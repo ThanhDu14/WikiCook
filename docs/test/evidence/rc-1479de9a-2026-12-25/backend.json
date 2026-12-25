@@ -1,0 +1,133 @@
+{
+  "build": "SUCCESS",
+  "command": "mvn -B clean verify",
+  "sha": "1479de9ad22178352414a6d5e377dadf9e9e3901",
+  "mock": true,
+  "tests": {
+    "wikicook-ai/failsafe-reports": {
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2
+    },
+    "wikicook-ai/surefire-reports": {
+      "tests": 60,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "wikicook-app/failsafe-reports": {
+      "tests": 1037,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "wikicook-app/surefire-reports": {
+      "tests": 1105,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "total": {
+    "tests": 2234,
+    "skipped": 2,
+    "failures": 0,
+    "errors": 0,
+    "passed": 2232
+  },
+  "skips": [
+    "com.wikicook.ai.gemini.GeminiLiveIT.llmFollowsTheResponseSchema",
+    "com.wikicook.ai.gemini.GeminiLiveIT.embeddingsHaveConfiguredSizeAndCloseDishesAreCloser"
+  ],
+  "serviceAggregate": {
+    "LINE_covered": 5511,
+    "BRANCH_missed": 479,
+    "BRANCH_covered": 2386,
+    "LINE_missed": 303
+  },
+  "coveragePercent": {
+    "LINE": 94.79,
+    "BRANCH": 83.28
+  },
+  "servicePackages": {
+    "wikicook-app/com/wikicook/mealplan/service/exception": {
+      "LINE_missed": 0,
+      "LINE_covered": 14
+    },
+    "wikicook-app/com/wikicook/auth/service": {
+      "BRANCH_missed": 33,
+      "BRANCH_covered": 365,
+      "LINE_missed": 22,
+      "LINE_covered": 987
+    },
+    "wikicook-app/com/wikicook/admin/service": {
+      "BRANCH_missed": 102,
+      "BRANCH_covered": 325,
+      "LINE_missed": 45,
+      "LINE_covered": 705
+    },
+    "wikicook-app/com/wikicook/aiplanner/service": {
+      "BRANCH_missed": 35,
+      "BRANCH_covered": 330,
+      "LINE_missed": 18,
+      "LINE_covered": 745
+    },
+    "wikicook-app/com/wikicook/nutrition/service": {
+      "BRANCH_missed": 14,
+      "BRANCH_covered": 207,
+      "LINE_missed": 25,
+      "LINE_covered": 495
+    },
+    "wikicook-app/com/wikicook/mealplan/service": {
+      "BRANCH_missed": 1,
+      "BRANCH_covered": 107,
+      "LINE_missed": 0,
+      "LINE_covered": 247
+    },
+    "wikicook-app/com/wikicook/shoppinglist/service": {
+      "BRANCH_missed": 85,
+      "BRANCH_covered": 209,
+      "LINE_missed": 33,
+      "LINE_covered": 449
+    },
+    "wikicook-app/com/wikicook/search/service": {
+      "BRANCH_missed": 4,
+      "BRANCH_covered": 50,
+      "LINE_missed": 0,
+      "LINE_covered": 102
+    },
+    "wikicook-app/com/wikicook/profile/service": {
+      "BRANCH_missed": 60,
+      "BRANCH_covered": 226,
+      "LINE_missed": 28,
+      "LINE_covered": 444
+    },
+    "wikicook-app/com/wikicook/review/service": {
+      "BRANCH_missed": 102,
+      "BRANCH_covered": 171,
+      "LINE_missed": 111,
+      "LINE_covered": 506
+    },
+    "wikicook-app/com/wikicook/nutrition/service/exception": {
+      "LINE_missed": 0,
+      "LINE_covered": 14
+    },
+    "wikicook-app/com/wikicook/recipe/service": {
+      "BRANCH_missed": 24,
+      "BRANCH_covered": 317,
+      "LINE_missed": 7,
+      "LINE_covered": 603
+    },
+    "wikicook-app/com/wikicook/collection/service": {
+      "BRANCH_missed": 19,
+      "BRANCH_covered": 79,
+      "LINE_missed": 14,
+      "LINE_covered": 200
+    }
+  },
+  "notes": [
+    "Initial heap limit exhausted. Retry with 2 GiB test heap and Spring test context cache size 8.",
+    "Surefire forced a fork to exit after its 30 s shutdown timeout. No failed tests. All Maven coverage checks passed."
+  ]
+}

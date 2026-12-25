@@ -3,7 +3,7 @@
 
 **Date:** 25/12/2026 (UTC+7). **Baseline:** `main @ 89d5e8ed87632ebf0aadb7ae7b3ff99a6d4159f2` (merge of PR #210, 25/12/2026 14:06). **Status:** final recount for review.
 
-> **Snapshot of `main @ 89d5e8e`.** The RC candidate `1479de9ad22178352414a6d5e377dadf9e9e3901` (25/12/2026 13:49) holds 319 of the 322 entries. The other three are Hiển Mục 70–72, merged by PR #210 right after it. No open PR adds an AI log entry at the cutoff (Appendix B).
+> **Snapshot of `main @ 89d5e8e`.** The earlier RC candidate `1479de9ad22178352414a6d5e377dadf9e9e3901` (25/12/2026 13:49) holds 319 of the 322 entries. The other three are Hiển Mục 70–72, merged by PR #210 right after it. No open PR adds an AI log entry at the cutoff (Appendix B).
 
 ## Document Responsibility and Revision History
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -620,6 +620,8 @@ Dates are the first access date in the heading or the access-time field. Titles 
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 None on 25/12/2026. The open PRs (#215 and #216) change no file in `docs/ai_log/`. The 15 entries listed here in v0.2 (PRs #182, #184, #189, #190 and #191) are all on `main`; the two numbering collisions were resolved before merging.
+
+**After the snapshot, 25 December (Codex for Lê Quốc Hưng).** [Hưng, AI-141](../../../ai_log/ai_log_hung.md#ai-141) covers regression, release evidence, the review ownership fix and PR review. This adds one PA5 entry (OpenAI, Testing, QA & peer review) to the five logs on this branch. The branch therefore contains 323 entries, 153 in PA5 and 141 by Hưng. The baseline tables above remain tied to the named commit.
 
 ## Appendix C. Sample AI usage notes with evidence
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
