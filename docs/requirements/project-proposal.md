@@ -1,6 +1,7 @@
 # PROJECT PROPOSAL: WIKICOOK
 
 ## DOCUMENT METADATA & RESPONSIBILITY MATRIX
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 | Section | Title | Performed by (Author) | Reviewed by | Edited by |
 | :---: | :--- | :---: | :---: | :---: |
@@ -11,14 +12,17 @@
 | **Section 5** | End-to-End User Journey & Workflow Diagram | **Nguyễn Đức Duy (DucDuyNguyen15-IT), Lê Quốc Hưng (LqHung06)** | **Nguyễn Thành Dự (ThanhDu14)** | **Mai Văn Hiển (MaiHien3507)** |
 | **Final Edition** *(v3.0)* | Final-product status in Sections 2.2, 3 and 4.8 | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Trần Nguyễn Công Chung (itzchugnn)**, pending | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** |
 | **Final sync** *(v3.1)* | Final-product status re-checked in Section 3 | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Trần Nguyễn Công Chung (itzchugnn)** and **Mai Văn Hiển (MaiHien3507)**, pending | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** |
+| **Release-candidate sync** *(v3.2)* | Final-product status re-checked in Section 3; notice in Section 4.1 corrected | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Trần Nguyễn Công Chung (itzchugnn)**, pending | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** |
 
 ### Revision History
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 | Date | Version | Description | Author |
 | :---: | :---: | :--- | :--- |
 | **08/12/2026** | `v3.0` | Final Edition (`SCRUM-109`): the PA1 proposal is kept as written; a *Final product status* line under each feature of Section 3, a note in Section 2.2 and in Section 4.8 state what the final product on `main` (`d580fbb`, 08/12/2026) delivers, and the duplicated "What it does" line of Section 3.1 is removed. Features 3.8 (collections, PR #134) and 3.9 (nutrition, PR #143) are recorded as in progress. Earlier versions are in the Git history of this file. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 | **16/12/2026** | `v3.1` | Final sync (`SCRUM-109`) with `main` at `9153e21`: a *Final product status (v3.1)* line is added under the features whose delivery changed after PR #119 (Recipe Detail page, meal-plan import into the shopping list), #134 (collections), #143 (nutrition and allergens), #150 (Cooking Mode reads the recipe API), #187 (Cooksnaps kept on account deletion) and #188 (verified e-mail on reviews and reports). The `v3.0` lines are kept. The `v3.0` row was approved and merged on GitHub by Nguyễn Thành Dự on 09/12/2026 (PR #151); no review by Trần Nguyễn Công Chung is recorded there. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 | **18/12/2026** | `v3.1.1` | Re-checked on `main` at `775b976` after Hiển's review of PR #194: 3.4 shopping list has two views since PR #189; 3.7 is *Delivered in part*, as Vision 5.7. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
+| **25/12/2026** | `v3.2` | Release-candidate sync (`SCRUM-109`) with the RC candidate `89d5e8e` (no tag yet): 3.7 is delivered with the review prompt after cooking (PR #209), and 3.2 – 3.5 name what changed after the pull requests #196 – #214. The notice in Section 4.1 listed the same modules both as planned and as implemented; the wrong duplicate is removed and the final state added. An attribution line is added under the sub-section headers that had none. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 
 ---
 
@@ -26,6 +30,7 @@
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 ### 1.1. Problem Statement
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 In the fast-paced modern urban environment, cooking at home presents several recurring challenges for individuals and families:
 
@@ -35,6 +40,7 @@ In the fast-paced modern urban environment, cooking at home presents several rec
 4. **Lack of Kitchen-Friendly Cooking Guidance:** Traditional recipe blog posts require constant scrolling and screen tapping — extremely inconvenient when the cook's hands are wet, greasy, or covered in flour during active meal preparation.
 
 ### 1.2. Product Vision
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 **WikiCook** is envisioned as an all-in-one, intelligent culinary companion and community ecosystem designed to revolutionize how home cooks plan, shop, prepare, and share meals.
 
@@ -46,6 +52,7 @@ WikiCook bridges the divide between **daily meal confusion** and **delightful di
 - Leveraging LLM-powered nutritional analysis to automatically estimate calories, macronutrients, and allergen warnings for every recipe.
 
 ### 1.3. Practical Value & Social Impact
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 - **Health & Wellness Improvement:** AI-powered nutritional breakdowns and automated allergen warnings enable families to sustain balanced nutrition and make informed dietary choices.
 - **Time Efficiency:** Streamlined weekly meal planning with AI-generated menus and consolidated grocery checklists eliminate redundant supermarket trips and daily decision fatigue.
@@ -57,6 +64,7 @@ WikiCook bridges the divide between **daily meal confusion** and **delightful di
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 ### 2.1. User Personas (Actors)
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 ```text
 +-----------------------------------------------------------------------------------+
@@ -101,6 +109,7 @@ WikiCook bridges the divide between **daily meal confusion** and **delightful di
 - **Pain Points:** High volume of user-generated content requiring efficient moderation workflows; need for bulk management tools to organize recipes, categories, and user reports at scale.
 
 ### 2.2. Operating Environments & Technical Ecosystem
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 - **Application Architecture:** Responsive Web Application (Single-Page Application / Progressive Web App).
 - **Supported Client Environments:**
@@ -119,6 +128,7 @@ WikiCook bridges the divide between **daily meal confusion** and **delightful di
 WikiCook provides a robust suite of **10 core feature modules**, engineered to deliver an end-to-end culinary journey from recipe discovery to final dish presentation:
 
 ### 3.1. User Authentication & Profile Management
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 - **What it does:** Allows users to register, log in (via Email/Password or OAuth 2.0 with Google), manage their personal avatar, and define dietary profiles (e.g., vegetarian, halal, keto, specific allergies, household size).
 - **Why it is useful:** Personalizes all downstream recommendations according to the user's family size and dietary constraints, preventing accidental exposure to food allergens and saving preference setup time.
@@ -126,47 +136,59 @@ WikiCook provides a robust suite of **10 core feature modules**, engineered to d
 - **Final product status *(v3.1, 16/12/2026)*:** Delivered. When an account is deleted, its published recipes, reviews, ratings and Cooksnaps stay, shown as "Người dùng đã xóa"; its dietary profile, meal plans, shopping lists, collections and unpublished recipes are deleted. Roles are Member, Contributor (verified contributor), Moderator and Administrator; Moderators review content and may suspend accounts for up to 30 days, Administrators also change roles, ban and lift sanctions.
 
 ### 3.2. Smart Recipe Discovery & Multi-Criteria Filtering
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 - **What it does:** Provides full-text keyword search alongside multi-dimensional filters based on preparation time, cuisine origin (Vietnamese, Italian, Japanese, etc.), difficulty level, cooking method (air fryer, boiling, baking), and calories.
 - **Why it is useful:** Enables users to find exactly what they desire within seconds rather than browsing through hundreds of irrelevant food posts.
 - **Final product status *(v3.0)*:** Delivered: keyword search ignoring diacritics, filters by time, cuisine, difficulty, method and category, hiding of recipes that conflict with the dietary profile, sorting and shareable URLs. The calories filter waits for the nutrition feature (3.9), and the full recipe detail page is in an open pull request (#119).
 - **Final product status *(v3.1, 16/12/2026)*:** Delivered, including the calories filter and the full recipe detail page (PR #119, PR #143). Pantry matching remains a later increment.
+- **Final product status *(v3.2, 25/12/2026)*:** Unchanged. A dish with an unclassified ingredient no longer appears under a vegetarian, vegan or pescatarian filter (PR #196), and dishes that conflict with the profile stay hidden after a reload (PR #213, PR #214).
 
 ### 3.3. Weekly Meal Planner & Schedule
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 - **What it does:** Provides an intuitive drag-and-drop calendar interface where users can assign breakfast, lunch, and dinner recipes for each day of the upcoming week. Includes an AI-powered auto-generation feature that suggests balanced daily menus.
 - **Why it is useful:** Eradicates daily decision fatigue, promotes balanced home nutrition, and facilitates planned, stress-free bulk cooking.
 - **Final product status *(v3.0)*:** Delivered, with a 7-day calendar of breakfast, lunch and dinner and the AI Weekly Meal Planner of Section 4. Dishes are moved with a "Move to" menu rather than drag-and-drop.
 - **Final product status *(v3.1, 16/12/2026)*:** Delivered; recipes can be added to the plan from the recipe detail page, a week is sent to the shopping list, and each day shows its calories.
+- **Final product status *(v3.2, 25/12/2026)*:** Unchanged; the recipe picker and the AI planner follow the same rule for unclassified ingredients (PR #196).
 
 ### 3.4. Automated Smart Shopping List
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 - **What it does:** Automatically compiles ingredients from selected recipes or weekly meal plans into a consolidated shopping checklist, merging duplicate items and grouping entries by supermarket aisle category (Produce, Meat & Seafood, Spices & Condiments, Dairy & Eggs).
 - **Why it is useful:** Eliminates duplicate purchases, speeds up supermarket grocery trips, and guarantees no crucial seasoning or herb is forgotten before cooking begins.
 - **Final product status *(v3.0)*:** Delivered in part: the active list with custom items, archive and history, and merging and scaling of a recipe's ingredients in the backend. Importing a whole meal plan and opening the recipe import from a page are in an open pull request (#119); grouping by supermarket aisle and offline use are not built.
 - **Final product status *(v3.1, 16/12/2026)*:** Delivered in part: importing one recipe from its detail page and a whole meal plan now works (PR #119); the list has two views since PR #189, by dish ("Theo món") and by aisle ("Đi chợ (gộp theo quầy)"), ticks are saved, and the list can be copied as text or printed. Offline use, clearing bought items with undo and moving items between aisles are not built.
+- **Final product status *(v3.2, 25/12/2026)*:** Unchanged, delivered in part; the servings chosen at import are stored and shown again after a reload (PR #196).
 
 ### 3.5. Interactive Hands-Free Cooking Mode & Integrated Timers
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 - **What it does:** Displays recipe execution in a clean, high-contrast, distraction-free fullscreen view with large text steps. Users can trigger concurrent countdown timers for distinct cooking stages (e.g., simmering broth for 15 mins while sautéing garlic for 2 mins) with audible alarms.
 - **Why it is useful:** Prevents messy kitchen accidents on device touchscreens, eliminates overcooking or burned meals, and keeps the cook fully focused on food preparation.
 - **Final product status *(v3.0)*:** Delivered in the browser: full-screen step cards, concurrent timers with alarms, optional voice commands and a screen kept awake. It reads recipes from a bundled copy of the catalogue and is opened from the meal planner until the recipe detail page is merged.
 - **Final product status *(v3.1, 16/12/2026)*:** Delivered: Cooking Mode reads the recipe from the server and is started with "Bắt đầu nấu" on the recipe detail page (PR #150).
+- **Final product status *(v3.2, 25/12/2026)*:** Delivered; "Bắt đầu nấu" opens full screen where the browser allows it, and finishing returns to the recipe page (PR #209).
 
 ### 3.6. Rich Recipe Creation & Multimedia Contribution Editor
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 - **What it does:** Provides a structured, multi-step creation wizard for community members to submit new recipes with ingredient measurements, equipment tags, yield adjustments, high-resolution step photos, and optional YouTube/TikTok embed links.
 - **Why it is useful:** Maintains consistent, high-quality recipe documentation standards across the platform and incentivizes home chefs to share their culinary creations.
 - **Final product status *(v3.0)*:** Delivered in part: the six-step wizard with structured ingredients, equipment, steps with timers, a cover photo and a YouTube/TikTok link, automatic drafts, submission for moderation (verified e-mail required) and a "My Recipes" page. Step photos, editing a published recipe and archiving or deleting recipes are not built.
 
 ### 3.7. Community Reviews, Cooksnaps & Interactive Ratings
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 - **What it does:** Allows cooks to rate recipes on a 5-star scale, post text comments, share helpful modifications (e.g., "substituted fish sauce with soy sauce for vegan version"), and upload photos of their own finished results (*Cooksnaps*).
 - **Why it is useful:** Fosters social trust and community engagement, providing real-world proof of whether a recipe turns out as promised before someone attempts it.
 - **Final product status *(v3.0)*:** Delivered: 1–5 star ratings, comments with substitution tips, up to three Cooksnap photos per review, "helpful" votes and reports. The prompt to review at the end of Cooking Mode is not built.
 - **Final product status *(v3.1, 16/12/2026)*:** Delivered in part (as Vision 5.7, PO decision on PR #194): the prompt to review at the end of Cooking Mode (`UC-070-06`) is deferred; posting, editing and reporting reviews and Cooksnaps needs a verified e-mail (PR #188).
+- **Final product status *(v3.2, 25/12/2026)*:** Delivered (as Vision 5.7): after cooking, a signed-in member who is not the author is invited once to write or update a review (`UC-070-06`, PR #209).
 
 ### 3.8. Personal Recipe Bookmarks & Custom Collections
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 - **What it does:** Enables users to save favorite recipes and organize them into personalized themed cookbooks (e.g., "Quick 15-Minute Dinners", "Tet Holiday Specials", "Healthy Lunchboxes").
 - **Why it is useful:** Empowers users to curate their own private culinary repertoire for quick recall without having to search the entire global catalog repeatedly.
@@ -174,6 +196,7 @@ WikiCook provides a robust suite of **10 core feature modules**, engineered to d
 - **Final product status *(v3.1, 16/12/2026)*:** Delivered (PR #134, merged 09/12/2026): one-tap save into "Đã lưu", named collections and their pages.
 
 ### 3.9. LLM-Powered Nutritional Analysis & Dietary Warning Badges
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 - **What it does:** Leverages a Large Language Model (LLM) API (e.g., Gemini, GPT) to automatically analyze a recipe's ingredient list and estimate caloric values, macronutrient distributions (protein, carbohydrates, fats), and prominent allergen/dietary safety tags (Gluten-Free, Dairy-Free, Nut-Free, Low-Sodium) per serving. Results are displayed with a disclaimer: *"Nutritional estimates are AI-generated and intended for reference purposes only."*
 - **Why it is useful:** Eliminates the need for a complex nutritional database while still providing actionable dietary insights. Safeguards vulnerable family members with severe allergies and assists health-conscious users in meeting their fitness and wellness targets effortlessly.
@@ -181,6 +204,7 @@ WikiCook provides a robust suite of **10 core feature modules**, engineered to d
 - **Final product status *(v3.1, 16/12/2026)*:** Delivered (PR #143, merged 13/12/2026): AI estimates of calories, protein, carbohydrates and fat per serving with a disclaimer, allergen warnings from moderator-curated ingredient–allergen links, AI diet labels, and an administrator page to review, recalculate and hide estimates.
 
 ### 3.10. Admin Dashboard & Content Moderation
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 - **What it does:** Provides a dedicated administrator panel with the following capabilities:
   - **Recipe Moderation Queue:** Review, approve, reject, or request revisions for user-submitted recipes before they are published to the public catalog. Includes bulk approve/reject actions for efficient moderation workflows.
@@ -197,6 +221,7 @@ WikiCook provides a robust suite of **10 core feature modules**, engineered to d
 *Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 ### 4.1. Purpose & User Value
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 The **AI Weekly Meal Planner** (also known as the AI Menu Generator) automates the most mentally exhausting part of home cooking: planning what to eat across an entire week. Instead of making up to 21 individual meal decisions, the user receives a complete, personalized **meal plan** — covering the requested horizon (up to 7 days, 1–3 meals per day, totaling up to 21 meals) — based on the user's dietary profile, household constraints, and ingredient preferences, all drawn from the WikiCook recipe knowledge base.
 The **AI Weekly Meal Planner** (also known as the AI Menu Generator) automates the most mentally exhausting part of home cooking: planning what to eat across an entire week. Instead of making up to 21 individual meal decisions, the user receives a complete, personalized **meal plan** — covering the requested horizon (up to 7 days, 1–3 meals per day, totaling up to 21 meals) — based on the user's dietary profile, household constraints, and ingredient preferences, all drawn from the WikiCook recipe knowledge base.
@@ -207,8 +232,7 @@ This feature is the proposed AI extension of the AI-powered auto-generation capa
 >
 > - **Planned (not yet implemented):** Manual Weekly Meal Planner calendar UI (Section 3.3), Smart Shopping List compilation (Section 3.4), and User Profile dietary preferences storage (Section 3.1). No application code exists in PA1; these modules are scheduled for implementation from PA2 onward.
 > - **Proposed AI Architecture for PA1:** Vector Store index (pgvector), RAG semantic candidate retrieval, LLM-orchestrated flexible planning pipeline (up to 7 days x 3 meals = 21 meals), `POST /api/ai/weekly-meal-plan` endpoint, automated plan validation, and rate-limiting rules.
-> - **Implemented in Workspace:** Manual Weekly Meal Planner calendar UI (Section 3.3), Smart Shopping List compilation (Section 3.4), and User Profile dietary preferences storage (Section 3.1).
-> - **Proposed AI Architecture for PA1:** Vector Store index (pgvector), RAG semantic candidate retrieval, LLM-orchestrated flexible planning pipeline (up to 7 days x 3 meals = 21 meals), `POST /api/ai/weekly-meal-plan` endpoint, automated plan validation, and rate-limiting rules.
+> - **Final product *(v3.2)*:** the two notes above describe PA1. The planner, the shopping list and the dietary profile are implemented since then; Section 3 gives the status of each.
 
 The feature combines two AI techniques in a single pipeline:
 
@@ -217,6 +241,7 @@ The feature combines two AI techniques in a single pipeline:
 2. **LLM Orchestration** — a language model receives the retrieved recipe candidates and the user's constraints, then produces a structured meal plan (up to 21 meals for a full 7-day horizon) as a coherent plan, not as independent recommendations, ensuring variety, dietary compliance, and reasonable ingredient reuse across the week.
 
 #### 4.1.1. Practical Value and UX Enhancement
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 The table below maps each user need to a concrete AI processing step and the resulting UX benefit, demonstrating that this feature addresses a planning problem — not a search problem.
 
@@ -236,6 +261,7 @@ The table below maps each user need to a concrete AI processing step and the res
 ---
 
 ### 4.2. User Flow (Use-Case Narrative)
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 | Step | Actor | Action |
 |:----:|:------|:-------|
@@ -258,6 +284,7 @@ The table below maps each user need to a concrete AI processing step and the res
 ---
 
 ### 4.3. Inputs
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 | Input | Source | Format | Required |
 |:------|:-------|:-------|:--------:|
@@ -274,6 +301,7 @@ The table below maps each user need to a concrete AI processing step and the res
 ---
 
 ### 4.4. Core AI Pipeline Architecture
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 The following six-step pipeline describes the complete data transformation from user planning request to validated meal plan and shopping list. Each step identifies its inputs, the processing performed, and its output. The LLM acts as a **weekly planning layer over a retrieved recipe candidate set**, not as a recipe database or search engine.
 The following six-step pipeline describes the complete data transformation from user planning request to validated meal plan and shopping list. Each step identifies its inputs, the processing performed, and its output. The LLM acts as a **weekly planning layer over a retrieved recipe candidate set**, not as a recipe database or search engine.
@@ -370,6 +398,7 @@ The following six-step pipeline describes the complete data transformation from 
 ---
 
 ### 4.5. Data Flow Diagram (Mermaid)
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 > **Diagram Type:** System Architecture Data Flow — illustrating the end-to-end path from User to Web Client to Backend API to AI Meal Planning Engine (with Recipe Vector Store, Recipe Database, User Profile, and LLM) and back to User, including Shopping List generation.
 
@@ -439,6 +468,7 @@ flowchart TB
 ---
 
 ### 4.6. Outputs
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 #### Primary Output: Generated Meal Plan
 #### Primary Output: Generated Meal Plan
@@ -475,6 +505,7 @@ flowchart TB
 ---
 
 ### 4.7. Validation & Error Handling
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 | Failure Scenario | System Behavior |
 |:-----------------|:----------------|
@@ -490,6 +521,7 @@ flowchart TB
 ---
 
 ### 4.8. API Contract
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 > **Status: Proposed** — This endpoint is the proposed design for PA1. Backend implementation status should be confirmed before marking as implemented.
 >
@@ -567,6 +599,7 @@ The user's dietary profile (`allergens`, `excluded`, `dietType`) is **automatica
 ---
 
 ### 4.9. Known Limitations
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 1. **Recipe Database Coverage:** The quality and variety of the generated plan depend directly on the number and diversity of recipes in the WikiCook Recipe Database and Vector Store. If the database contains few recipes matching the user's dietary constraints, the system may be unable to generate a sufficiently varied plan.
 2. **LLM Planning Optimality:** The LLM produces a plausible plan, not a provably optimal one. Ingredient reuse, nutritional balance, and variety heuristics are approximated through prompt engineering, not guaranteed by a formal optimization algorithm.
@@ -584,6 +617,7 @@ The user's dietary profile (`allergens`, `excluded`, `dietType`) is **automatica
 To provide a cohesive, architectural view of how WikiCook's 10 functional modules interconnect, the following end-to-end workflow illustrates the complete user lifecycle from initial onboarding, meal planning, and grocery shopping to interactive cooking and community feedback.
 
 ### 5.1. System Workflow Diagram (Mermaid)
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Mai Văn Hiển (MaiHien3507)*
 
 ```mermaid
 flowchart TD
@@ -633,6 +667,7 @@ flowchart TD
 ```
 
 ### 5.2. Text-Based Workflow Representation
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT), Lê Quốc Hưng (LqHung06) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Mai Văn Hiển (MaiHien3507)*
 
 ```text
 [ New / Existing User ]
