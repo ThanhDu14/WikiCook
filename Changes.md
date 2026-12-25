@@ -212,12 +212,13 @@ Source: change list of Nguyễn Đức Duy for `SCRUM-71`, PR #101. Trần Nguy�
 ## SECTION E — PA5 FINAL EDITION OF THE REQUIREMENTS DOCUMENTS (`SCRUM-109`)
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) and Mai Văn Hiển (MaiHien3507), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
-Sections A – D above are the PA4 record and are not changed. This section records the two PA5 revisions of the four requirements documents against the final product. Vision Document §8.4 asks for use-case changes to be recorded here; neither revision adds, removes or renumbers a use case.
+Sections A – D above are the PA4 record and are not changed. This section records the PA5 revisions of the requirements documents against the final product. Vision Document §8.4 asks for use-case changes to be recorded here; no revision adds, removes or renumbers a use case.
 
 | Version | Date | Pull request | Baseline on `main` | What changed |
 | :---: | :---: | :--- | :--- | :--- |
 | `v3.0` | 08/12/2026 | #151 (approved and merged by Nguyễn Thành Dự, 09/12/2026) | `d580fbb` | First final edition: implementation status of all 68 use cases (45 Implemented, 8 Partial, 8 In progress in open PRs #119, #134, #143, 7 Not built); flows of `UC-060-01`, `UC-060-03`, `UC-060-04`, `UC-011-03`, `UC-011-04` corrected to the code; Redis removed from the Vision; Proposal revision history started. |
-| `v3.1` | 16/12/2026 | this pull request | `9153e21` | Final sync after PR #119, #134, #143, #150, #187 and #188 were merged: 59 Implemented, 4 Partial, 5 Deferred (*Not built* renamed *Deferred*, *In progress* no longer used). |
+| `v3.1` | 16/12/2026 | #194 (merged 18/12/2026) | `9153e21` | Final sync after PR #119, #134, #143, #150, #187 and #188 were merged: 59 Implemented, 4 Partial, 5 Deferred (*Not built* renamed *Deferred*, *In progress* no longer used). |
+| `v3.2` | 25/12/2026 | this pull request | `89d5e8e` (RC candidate, no tag yet) | Release-candidate sync after the pull requests #196 – #214: `UC-070-06` implemented (PR #209); 60 Implemented, 4 Partial, 4 Deferred. |
 
 ### E.1. Changes in `v3.1` by document
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) and Mai Văn Hiển (MaiHien3507), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -228,3 +229,14 @@ Sections A – D above are the PA4 record and are not changed. This section reco
 | [`use-case-specification.md`](docs/requirements/use-case-specification.md) | `v3.0` → `v3.1` | Section 0 rewritten as a status and traceability table (use case → screen → API → test evidence → last recorded result) with the gaps of the trace (§0.1); *Final status (v3.1)* lines under 25 use cases; `UC-011-04` keeps Cooksnaps anonymously; `UC-070-01` AF 1.11 and `UC-070-04` AF 4.3 notes; `[OQ-070-10]`, `[OQ-070-14]`, `[OQ-011-07]` (Cooksnaps) resolved; `UC-100-03` error codes, Administrator-only reinstatement, no Redis; `UC-100-01` AF 1.4b deferred and `[OQ-100-03]` closed; `UC-020-02` calories note. | Code on `main` at `9153e21`; spec `011` FR-031, FR-035 changed 09/12/2026; PR #188 (`SCRUM-130`). |
 | [`vision-document.md`](docs/requirements/vision-document.md) | `v3.0` → `v3.1` | *Final release (v3.1)* notes in §1.2, §5.1 – §5.10 and §6; §5.12 updated; §3.3 and §4.1 name the optional S3 + CloudFront media store and the C4 views of the Software Architecture Document; NFR-COM-05 and NFR-PRV-06 annotated; §8.3. | Same merged PRs; NFR-PRV-06 listed Cooksnaps as deleted, which no longer holds (spec `011` FR-035). |
 | [`project-proposal.md`](docs/requirements/project-proposal.md) | `v3.0` → `v3.1` | *Final product status (v3.1)* lines under 3.1 – 3.5 and 3.7 – 3.10; metadata row and revision row. | Same merged PRs. |
+
+### E.2. Changes in `v3.2` by document
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
+| Document | Version | Changes | Reason |
+| :--- | :---: | :--- | :--- |
+| [`use-case-model.md`](docs/requirements/use-case-model.md) | `v3.1.1` → `v3.2` | `UC-070-06` implemented: totals (§1.2), diagram (§4.7), catalogue (§5), coverage (§6.1), open issue 10 (§6.2). | PR #209. |
+| [`use-case-specification.md`](docs/requirements/use-case-specification.md) | `v3.1.1` → `v3.2` | Section 0: latest committed test evidence and gaps; *Final status (v3.2)* notes under eight use cases; `UC-100-06` AF 6.2, `[OQ-070-17]` and `[OQ-100-01]` annotated. | PR #196, #200, #203, #205, #209, #212 – #214; test reports of 16 – 25/12/2026. |
+| [`vision-document.md`](docs/requirements/vision-document.md) | `v3.1.1` → `v3.2` | Feature 5.7 delivered; new §5.13 (feature → use case → FR → pull request → test → status) and §7.12 (measurement status of 88 NFRs). | PR #209; acceptance criteria of `SCRUM-109`. |
+| [`project-proposal.md`](docs/requirements/project-proposal.md) | `v3.1.1` → `v3.2` | Status lines under 3.2 – 3.5 and 3.7; contradictory notice in §4.1 corrected. | Same pull requests. |
+| [`existing-app-survey.md`](docs/requirements/existing-app-survey.md), [`comparative-analysis.md`](docs/requirements/comparative-analysis.md) | PA1 → `v3.2` | Revision History and *Final product* notes where the PA1 plan differs from the product. | Acceptance criteria of `SCRUM-109`. |
