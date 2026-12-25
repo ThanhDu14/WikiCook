@@ -1,8 +1,9 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { delay, http, HttpResponse } from 'msw';
-import { createMemoryRouter, RouterProvider } from 'react-router-dom';
-import { routerFuture } from '@/app/routes';
+import { authResponse } from '@/features/auth/__tests__/handlers';
+import { renderWithAuth } from '@/features/auth/__tests__/helpers';
+import { refreshSession } from '@/shared/api/client';
 import { server } from '@/test/server';
 import { mockSearchOptions, searchHandlers } from '../__tests__/handlers';
 import type { RecipeCard as RecipeCardType } from '../types';
@@ -105,20 +106,10 @@ function makeNewestResponse(items: RecipeCardType[]) {
 }
 
 function renderHomePage() {
-  const router = createMemoryRouter(
-    [
-      { path: '/', element: <HomePage /> },
-      { path: '/search', element: <div data-testid="search-page">Trang tìm kiếm</div> },
-    ],
-    {
-      initialEntries: ['/'],
-      future: routerFuture,
-    },
-  );
-  return {
-    ...render(<RouterProvider router={router} future={{ v7_startTransition: true }} />),
-    router,
-  };
+  return renderWithAuth([
+    { path: '/', element: <HomePage /> },
+    { path: '/search', element: <div data-testid="search-page">Trang tìm kiếm</div> },
+  ]);
 }
 
 describe('HomePage (T026, T027, T033, SR-01 / W-SR01)', () => {
@@ -135,12 +126,54 @@ describe('HomePage (T026, T027, T033, SR-01 / W-SR01)', () => {
     );
   });
 
+  // A test may end while the start-up refresh is in flight; the client would share its answer with the next test.
+  afterEach(async () => {
+    await refreshSession();
+  });
+
   it('renders hero eyebrow "Chào bạn" and display heading "Hôm nay nấu gì?" without fake username', () => {
     renderHomePage();
 
     expect(screen.getByText('Chào bạn')).toBeInTheDocument();
     expect(screen.queryByText(/Thanh Du/i)).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1, name: 'Hôm nay nấu gì?' })).toBeInTheDocument();
+  });
+
+  it('waits for session restoration before searching, and keeps the search box usable meanwhile (B5)', async () => {
+    const identities: (string | null)[] = [];
+    server.use(
+      http.post('/api/v1/auth/refresh', async () => {
+        await delay(50);
+        return authResponse({}, 'member');
+      }),
+      http.get('/api/v1/recipes/search', ({ request }) => {
+        identities.push(request.headers.get('Authorization'));
+        return HttpResponse.json(makeNewestResponse(sixNewestRecipes));
+      }),
+    );
+    renderHomePage();
+
+    expect(screen.getByPlaceholderText('Tìm món, nguyên liệu…')).toBeInTheDocument();
+    expect(screen.getByTestId('loading-skeleton')).toBeInTheDocument();
+    await screen.findByRole('heading', { name: 'Mới đăng' });
+    await screen.findAllByText('Gỏi cuốn tôm');
+    expect(identities.length).toBeGreaterThan(0);
+    expect(new Set(identities)).toEqual(new Set(['Bearer member']));
+  });
+
+  it('does not search as a guest when the session cannot be checked (B5)', async () => {
+    const search = vi.fn();
+    server.use(
+      http.post('/api/v1/auth/refresh', () => HttpResponse.json({}, { status: 503 })),
+      http.get('/api/v1/recipes/search', () => {
+        search();
+        return HttpResponse.json(makeNewestResponse(sixNewestRecipes));
+      }),
+    );
+    renderHomePage();
+
+    expect(await screen.findByRole('button', { name: 'Thử lại' })).toBeInTheDocument();
+    expect(search).not.toHaveBeenCalled();
   });
 
   it('submits search keyword to /search?q=...', async () => {
@@ -238,7 +271,7 @@ describe('HomePage (T026, T027, T033, SR-01 / W-SR01)', () => {
     renderHomePage();
 
     expect(screen.getByTestId('featured-skeleton')).toHaveClass('wk-skel');
-    expect(screen.getByTestId('newest-skeleton')).toBeInTheDocument();
+    expect(await screen.findByTestId('newest-skeleton')).toBeInTheDocument();
 
     await waitFor(() => {
       expect(screen.queryByTestId('featured-skeleton')).not.toBeInTheDocument();
