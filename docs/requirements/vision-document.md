@@ -4,7 +4,7 @@
 **Project Name:** WikiCook — Intelligent Culinary & Meal Planning Ecosystem  
 **Team:** Group 05  
 **Template:** Adapted from the RUP Vision template for small projects (`rup_vision_sp.docx`)  
-**Document Version:** 3.2 (Final Edition, synchronised with the RC candidate `89d5e8e`, which has no release tag yet, Project Assignment 5, `SCRUM-109`)  
+**Document Version:** 3.2.1 (Final Edition, Project Assignment 5, `SCRUM-109`). Current untagged RC candidate on SCRUM-101 is [`f9ed936c`](https://wikicook.atlassian.net/browse/SCRUM-101?focusedCommentId=10176).<br>
 **Date:** December 25, 2026 (`v3.1`: December 16, 2026; `v3.0`: December 8, 2026; Second Edition: November 6, 2026)  
 
 ---
@@ -26,6 +26,7 @@
 | **Final Edition** | Final-product status in Sections 1.2, 3.3, 4.1, 5, 6, 7.7 and 8 (see Revision History `v3.0`) | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Trần Nguyễn Công Chung (itzchugnn)**, pending | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | `SCRUM-109` |
 | **Final sync** *(v3.1)* | Status re-checked in Sections 1.2, 3.3, 4.1, 5, 6, 7.7, 7.10 and 8 (see Revision History `v3.1`) | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Trần Nguyễn Công Chung (itzchugnn)** and **Mai Văn Hiển (MaiHien3507)**, pending | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | `SCRUM-109` |
 | **Release-candidate sync** *(v3.2)* | Status re-checked in Sections 1.2, 4.1, 5, 6.2 and 8.3; new Section 5.13 (trace of the ten features) and Section 7.12 (measurement status of the NFRs) | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Trần Nguyễn Công Chung (itzchugnn)**, pending | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | `SCRUM-109` |
+| **Sections 5.13 and 7.12** *(v3.2.1)* | Test evidence by build and current candidate on SCRUM-101 | Nguyễn Đức Duy (DucDuyNguyen15-IT) | [Review record for #226](https://github.com/ThanhDu14/WikiCook/pull/226) | Nguyễn Đức Duy and Codex for Lê Quốc Hưng | `SCRUM-109` |
 
 ### Revision History
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -46,6 +47,7 @@
 | **16/12/2026** | `v3.1` | Final sync (`SCRUM-109`) with `main` at `9153e21`, after PR #119 (Recipe Detail page, meal-plan import into the shopping list, S3 media), #134 (`080`), #143 (`090` with its administrator page), #150 (Cooking Mode reads the recipe API), #187 (Cooksnaps kept on account deletion) and #188 (verified e-mail on reviews and reports). A *Final release (v3.1)* note is added where the delivery changed; §5.12 is updated: features 5.1, 5.3, 5.5, 5.8, 5.9 and 5.10 are delivered, 5.2, 5.4, 5.6 and 5.7 in part (5.7 without the post-cooking prompt, `UC-070-06` deferred; PO decision on PR #194), with 59 of 68 use cases implemented, 4 partial and 5 deferred. §3.3 and §4.1 name the optional S3 + CloudFront media store and point to the C4 views of the Software Architecture Document; NFR-PRV-06 now lists Cooksnaps among the data kept anonymously (spec `011` FR-035). The `v3.0` row was approved and merged on GitHub by Nguyễn Thành Dự on 09/12/2026 (PR #151); no review by Trần Nguyễn Công Chung is recorded there. No feature added or removed. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 | **18/12/2026** | `v3.1.1` | Re-checked on `main` at `775b976` after Hiển's review of PR #194: the shopping list has two views since PR #189, by dish and by aisle (§5.4, §6.1). | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 | **25/12/2026** | `v3.2` | Release-candidate sync (`SCRUM-109`) with the RC candidate `89d5e8e` (no tag yet), after the pull requests #196 – #214. Feature 5.7 is delivered: the review prompt after cooking (`UC-070-06`) is on `main` since PR #209, which was the only missing part named in the decision on PR #194 (confirmed by the Product Owner on 25/12/2026), so 60 of 68 use cases are implemented, 4 partial and 4 deferred. **Added:** Section 5.13 traces every feature from use case to FR, pull request, test and status; Section 7.12 states for each of the 88 NFRs whether it was measured, with its evidence. No feature or NFR threshold changed. **Product Owner decisions (25/12/2026):** NFR-REL-01, NFR-AI-02 and NFR-AI-12 are reworded to the backup draft that spec `031` already requires (FR-014, FR-023, FR-027); the search limit of NFR-SEC-15 and the purge of NFR-PRV-07 are deferred as known limitations. An attribution line is added under the sub-section headers that had none. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
+| **25/12/2026** | `v3.2.1` | Test results of 25/12/2026 (`SCRUM-109`) from PR #221, #222 and #223 added to Sections 5.13 and 7.12: 26 of 88 NFRs measured, 35 partly, 27 not measured. NFR-PERF-01 is recorded as not met on the QA host. No feature, status or NFR threshold changed. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 
 ---
 
@@ -422,7 +424,7 @@ Admin Content Moderation provides a back-office dashboard where moderators revie
 ### 5.12. Final Release Status *(v3.2)*
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Lê Quốc Hưng (LqHung06)*
 
-Status of each feature in the final product on `main` (RC candidate `89d5e8e`, 25/12/2026; earlier versions are in the Revision History). "Delivered" means the use cases run end to end; the status of each use case is in Use-Case Model `v3.2`, Section 5, and its screen, API and test evidence in Use-Case Specifications `v3.2`, Section 0.
+The delivery assessment below was recorded on `89d5e8e` for version 3.2. Version 3.2.1 updates the evidence without changing that assessment. “Delivered” means the use cases run end to end. See Use-Case Model `v3.2`, Section 5 for individual statuses and Use-Case Specifications `v3.2.1`, Section 0 for screens, APIs and test evidence.
 
 | # | Feature | Release status | Use cases implemented | Not delivered |
 | :---: | :--- | :--- | :---: | :--- |
@@ -438,20 +440,20 @@ Status of each feature in the final product on `main` (RC candidate `89d5e8e`, 2
 | 5.10 | Admin Content Moderation | Delivered | 6 of 6 | Moderator presence notice (optional, deferred) |
 | | **Total** | | **60 of 68 (+4 partial, 4 deferred)** | |
 
-### 5.13. Trace from Feature to Test *(v3.2)*
+### 5.13. Trace from Feature to Test *(v3.2.1)*
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
-One row per feature: use cases, user stories and functional requirements, the main pull requests that delivered it, its tests, and its status on the RC candidate `89d5e8e`. `TC` is [`test-cases.md`](../test/test-cases.md); the other reports are in `docs/test/`. Class names are automated tests; the last green backend build is `fce8a54`, and the backend source has not changed since. The result is the last committed one, on the build named; no manual run on `89d5e8e` is recorded, whose code is identical to `1479de9`, the merge of PR #214. The same trace for each use case is in Use-Case Specifications `v3.2`, Section 0.
+Each row links a feature to its use cases, requirements, pull requests and tests. `TC` refers to [test-cases.md](../test/test-cases.md). The team recorded 2,232 passing backend tests on `1479de9`. Build `89d5e8e` had the same application code. After #219 and #224, the current candidate [`f9ed936c`](https://wikicook.atlassian.net/browse/SCRUM-101?focusedCommentId=10176) passed 244 targeted frontend tests, the frontend build, fresh installation and PA4 upgrade. See Use-Case Specifications `v3.2.1`, Section 0 for the scope of each run.
 
 | Feature | Use cases | User stories and FR | Main pull requests | Tests → last recorded result | Status on the RC |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 5.1 User Authentication & Dietary Profile | `UC-010-01` – `05`, `UC-011-01` – `06` | `010` US1 – US5, FR-001 – FR-026; `011` US1 – US5, FR-001 – FR-042 | #89, #95, #96, #97, #136, #139, #187, #200 | `011-traceability.md` (40/40 scenarios); `RegistrationIT`, `EmailVerificationIT`, `PermissionMatrixIT`; `TC` §5 (`d580fbb`, 08/12): 18 Pass, 5 Fail (fixed, rerun pending), 1 Blocked | Implemented 11/11; deletion of unverified accounts not built |
+| 5.1 User Authentication & Dietary Profile | `UC-010-01` – `05`, `UC-011-01` – `06` | `010` US1 – US5, FR-001 – FR-026; `011` US1 – US5, FR-001 – FR-042 | #89, #95, #96, #97, #136, #139, #187, #200, #224 | `011-traceability.md` (40/40 scenarios); `RegistrationIT`, `EmailVerificationIT`, `PermissionMatrixIT`; `TC` §5.5.1 (`1479de9`, 25/12): 22 Pass, 1 Fail (fixed by PR #224, retest pending), 1 Blocked | Implemented 11/11; deletion of unverified accounts not built |
 | 5.2 Smart Recipe Discovery & Filters | `UC-020-01` – `06` | `020` US1 – US4, FR-001 – FR-026 | #78, #82, #119, #196, #213, #214 | `RecipeSearchControllerIT`; `scrum-105-rc-retest-2026-12-23.md` on `d6d6230` (25/12): 12/12 Pass | Implemented 5/6; `UC-020-05` Deferred |
 | 5.3 AI Weekly Meal Planner | `UC-030-01` – `05`, `UC-031-01` – `06` | `030` US1 – US7, FR-001 – FR-032; `031` US1 – US8, FR-001 – FR-041 | #62, #64, #79, #145, #196, #203 | `DraftSafetyIT`, `GenerationServiceFallbackTest`; `TC` §4.4.2 (`fce8a54`, 20/12, mock AI): 12 Pass, 2 Blocked (live AI) | Implemented 11/11 |
 | 5.4 Smart Shopping List | `UC-040-01` – `05` | `040` US1 – US5, FR-001 – FR-025 | #63, #119, #175, #189, #196 | `MealPlanImportIT`, `F1_CrossRequestImportMergesIT`; `rc-mock-2026-12-18.md`, `pa5-integration-2026-12-18.md`: import Pass | Implemented 2/5; `UC-040-03`, `05` Partial; `UC-040-04` Deferred |
-| 5.5 Hands-free Cooking Mode & Timers | `UC-050-01` – `05` | `050` US1 – US5, FR-001 – FR-019 | #86, #150, #209, #212 | `CookingShell.integration.test.tsx`, `timerEngine.test.ts`; `TC` §6.5 (`84f1c17`, 23/12): 9 Pass, 6 Fail (fixed, rerun pending) | Implemented 5/5 |
-| 5.6 Community Recipe Contribution | `UC-060-01` – `07` | `060` US1 – US6, FR-001 – FR-033 | #128, #129, #157, #168 | `RecipeLifecycleServiceTest`, `RecipeDraftControllerIT`; `scrum-94-pre-rc-2026-12-18.md`, `rc-mock-2026-12-18.md`: Pass | Implemented 3/7; `UC-060-03`, `04` Partial; `UC-060-05`, `06` Deferred |
-| 5.7 Social Cooksnaps & Reviews | `UC-070-01` – `08` | `070` US1 – US6, FR-001 – FR-025 | #93, #98, #188, #190, #209 | `ReviewControllerIT`, `ReviewReportControllerIT`; `TC` §8 (`cb7a041`, 06/12): 14 Pass, 4 Fail (fixed and retested on `fce8a54`), 3 Not Run | Implemented 8/8 |
+| 5.5 Hands-free Cooking Mode & Timers | `UC-050-01` – `05` | `050` US1 – US5, FR-001 – FR-019 | #86, #150, #209, #212 | `CookingShell.integration.test.tsx`, `timerEngine.test.ts`; `TC` §6.5 (`84f1c17`, 23/12): 9 Pass, 6 Fail; the six pass in the defect retest on `1479de9` (25/12) | Implemented 5/5 |
+| 5.6 Community Recipe Contribution | `UC-060-01` – `07` | `060` US1 – US6, FR-001 – FR-033 | #128, #129, #157, #168 | `RecipeLifecycleServiceTest`, `RecipeDraftControllerIT`; `scrum-94-pre-rc-2026-12-18.md`, `rc-mock-2026-12-18.md`: Pass; `scrum-93-t042-2026-12-25.md` (`1479de9`): 12/12 API calls Pass | Implemented 3/7; `UC-060-03`, `04` Partial; `UC-060-05`, `06` Deferred |
+| 5.7 Social Cooksnaps & Reviews | `UC-070-01` – `08` | `070` US1 – US6, FR-001 – FR-025 | #93, #98, #188, #190, #209, #219 | `ReviewControllerIT`, `ReviewReportControllerIT`; `TC` §8 (`cb7a041`, 06/12): 14 Pass, 4 Fail (fixed), 3 Not Run; focused retest §8.5.1 (`1479de9`, 25/12): 20 checks Pass; owner menu after a slow reload fixed by PR #219, retest pending | Implemented 8/8 |
 | 5.8 Custom Recipe Collections | `UC-080-01` – `04` | `080` US1 – US5, FR-001 – FR-026 | #134 | `CollectionApiIT`, `SavedRecipeIT`; `test-report.md` SMK-080-01 – 04 (`9153e21`, 16/12): 4 Pass | Implemented 4/4 |
 | 5.9 Nutrition & Allergen Analyzer | `UC-090-01` – `05` | `090` US1 – US7, FR-001 – FR-027 | #143, #189, #191 | `090-nutrition-traceability.md`; `090-nutrition-acceptance.md` (16/12): 18 Pass, 3 partial, 6 skipped or not run, 2 not runnable | Implemented 5/5 |
 | 5.10 Admin Content Moderation | `UC-100-01` – `06` | `100` US1 – US6, FR-001 – FR-020 | #123, #132, #138, #205 | `AdminModerationControllerIT`, `AdminReportControllerIT`, `AuditLogIT`; `test-report.md` SMK-100-01 – 05 (`9153e21`, 16/12): 5 Pass | Implemented 6/6 |
@@ -764,21 +766,21 @@ Each requirement is verified at the build gate of the Sprint in which its featur
 
 The Plan 4.4.2 gate criteria currently list the performance, coverage, RBAC and stability checks above. The accessibility audit (NFR-USA-01), the browser matrix (NFR-COM-01) and the OWASP ZAP scan (NFR-SEC-11) are proposed additions to the RC gate under `SCRUM-36` and take effect once the team approves them.
 
-### 7.12. Measurement Status on the Release Candidate *(v3.2)*
+### 7.12. Measurement Status on the Release Candidate *(v3.2.1)*
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
-State of the committed evidence on 25/12/2026, for the RC candidate `89d5e8e`. **Measured:** an automated test or a recorded run covers the metric. **Partly:** only a part of the metric, or a simulation, is covered. **Not measured:** no result is recorded, so the threshold is a target and not a claim. Automated backend tests last passed on `fce8a54` (the backend source is unchanged since); manual results are those of the build named in the report. `TC` is [`test-cases.md`](../test/test-cases.md); the other reports are in `docs/test/`.
+The table records measurements on the builds named in each row. The earlier baseline was `89d5e8e`. The current RC candidate is [`f9ed936c`](https://wikicook.atlassian.net/browse/SCRUM-101?focusedCommentId=10176). Results on earlier builds do not establish performance on this candidate. **Measured** means a test or run covers the metric. **Partly** indicates limited coverage or simulation. **Not measured** means there is no recorded result. `TC` refers to [test-cases.md](../test/test-cases.md).
 
-**Totals:** 24 Measured, 33 Partly, 31 Not measured (88 NFRs). No load test, Lighthouse report, physical-device test or live-AI run of the planner is recorded.
+**Totals:** 26 Measured, 35 Partly, 27 Not measured (88 NFRs). "Measured" and "Partly" say what was tested, not that the threshold is met: **NFR-PERF-01 failed** on the QA host. No physical-device test or live-AI run of the planner is recorded.
 
 | NFR | Status | Evidence or gap |
 | :--- | :--- | :--- |
-| NFR-PERF-01 | Not measured | No Lighthouse report. |
-| NFR-PERF-02 | Not measured | No k6 run for the RC; `src/backend/perf/meal-planner.k6.js` is a different test and was never run. |
+| NFR-PERF-01 | Partly | **Not met.** Home page only, `1479de9`, QA host with other work running: 0 of 20 Lighthouse runs within 2.0 s, median 7.4 s (`test-report.md`). Repeat on the demo machine; the other four pages are not measured. |
+| NFR-PERF-02 | Partly | k6 on `1479de9`, 100 users for 10 minutes: P95 86 ms on five public read requests, 33 recipes (`test-report.md`). Signed-in and write endpoints not measured. |
 | NFR-PERF-03 | Not measured | No load test. One user on 6,220 recipes: about 20 – 45 ms per query (`scrum-105-rc-retest-2026-12-23.md`). |
 | NFR-PERF-04 | Not measured | No k6 run. |
-| NFR-PERF-05 | Not measured | No run with 100 users for 10 minutes. |
-| NFR-PERF-06 | Not measured | Needs the load test of NFR-PERF-05. |
+| NFR-PERF-05 | Partly | 100 users for 10 minutes on `1479de9`, public read requests only (NFR-PERF-02). |
+| NFR-PERF-06 | Partly | 0 HTTP 5xx in 58,322 requests of the same run; public read requests only. |
 | NFR-PERF-07 | Not measured | No k6 or Lighthouse run. |
 | NFR-PERF-08 | Not measured | No trace or k6 run. |
 | NFR-PERF-09 | Not measured | No k6 run. |
@@ -790,7 +792,7 @@ State of the committed evidence on 25/12/2026, for the RC candidate `89d5e8e`. *
 | NFR-PERF-15 | Partly | `CookingShell.integration.test.tsx` checks the state change below 100 ms; no trace on a mobile device. |
 | NFR-PERF-16 | Partly | Simulated clock over 1 hour without drift; `TC` §6.5 case 07: below 1 s over 30 s. No real 60-minute run. |
 | NFR-SEC-01 | Measured | `PrehashedBCryptPasswordEncoderTest` (cost 12); `TC` §5 case 23, database and log check. |
-| NFR-SEC-02 | Measured | `RegistrationIT`; `TC` §5 cases 05, 09, 10. Case 09 failed on emoji names, fixed by PR #200, rerun pending. |
+| NFR-SEC-02 | Measured | `RegistrationIT`; `TC` §5 cases 05, 09, 10. Case 09 passes on `1479de9`. Case 05: limits enforced, but the page did not name the 128-character maximum; fixed by PR #224. |
 | NFR-SEC-03 | Partly | `SessionLifecycleIT`; no browser-restart test recorded. |
 | NFR-SEC-04 | Measured | `SessionCheckIT`, `PasswordSessionRevocationIT`. |
 | NFR-SEC-05 | Measured | `SignInThrottleIT`. |
@@ -814,7 +816,7 @@ State of the committed evidence on 25/12/2026, for the RC candidate `89d5e8e`. *
 | NFR-REL-07 | Partly | `sessionPersistence.test.ts` (4-hour limit); `TC` §6.5 cases 10 and 12, steps and timers offline and after a reload. |
 | NFR-REL-08 | Partly | Planner: `030-meal-planner-a11y.md`. Collections and the 5 s limit not tested. |
 | NFR-REL-09 | Not measured | No rollback drill. |
-| NFR-REL-10 | Partly | Fresh install and upgrade healthy: `scrum-101-rc1-2026-12-21.md` (`a94c8c1`) and the rehearsal of 25/12 on `1479de9` (comment on `SCRUM-101`). Time not recorded. |
+| NFR-REL-10 | Partly | Fresh installation and upgrade passed on `a94c8c1`, [`1479de9` and `89d5e8e`](../test/scrum-101-rc1-2026-12-25.md), and [`f9ed936c`](https://wikicook.atlassian.net/browse/SCRUM-101?focusedCommentId=10176). The elapsed time from startup to healthy containers was not recorded. |
 | NFR-REL-11 | Not measured | The two dry runs of D1 – D10 are not recorded. |
 | NFR-USA-01 | Partly | axe on the planner only: 0 violations (`030-meal-planner-a11y.md`). |
 | NFR-USA-02 | Partly | axe on the planner; `TC` §6.5 case 03 (high contrast ≥ 7:1). Other pages not checked. |
@@ -830,8 +832,8 @@ State of the committed evidence on 25/12/2026, for the RC candidate `89d5e8e`. *
 | NFR-COM-04 | Partly | `TC` §6.5 case 02; missing or refused microphone simulated (`scrum-106-cooking-gaps-2026-12-22.md`). |
 | NFR-COM-05 | Not measured | No test with a limited storage quota. |
 | NFR-COM-06 | Partly | Compose runs on the team's machines; macOS not recorded. |
-| NFR-MNT-01 | Partly | JaCoCo gates ≥ 70 % per module and for most service packages (`CHANGELOG.md`); no combined report. |
-| NFR-MNT-02 | Partly | Branch gate for `recipe`, `search`, `auth`, `profile`, `admin` and per module; the others have none of their own. |
+| NFR-MNT-01 | Measured | 94.79 % of lines in the `service` packages of all modules, `1479de9` (`test-report.md`). |
+| NFR-MNT-02 | Measured | 83.28 % of branches in the same report. |
 | NFR-MNT-03 | Partly | Matrices for `010`, `011` (40/40) and `090`; none for the other specifications. |
 | NFR-MNT-04 | Not measured | No architecture test in CI. |
 | NFR-MNT-05 | Partly | CI is green on `1479de9` (frontend, same code as the RC candidate) and on `fce8a54` (backend); the reviews of every pull request were not audited. |
