@@ -60,12 +60,26 @@ describe('RegisterPage (spec 010 T086)', () => {
     await user.type(screen.getByLabelText('Mật khẩu'), 'bep');
     expect(within(rules).getByText('Có chữ cái').closest('li')).toHaveAttribute('data-met', 'true');
     expect(within(rules).getByText('Có chữ số').closest('li')).toHaveAttribute('data-met', 'false');
-    expect(within(rules).getByText('Ít nhất 8 ký tự').closest('li')).toHaveAttribute('data-met', 'false');
+    expect(within(rules).getByText('Từ 8 đến 128 ký tự').closest('li')).toHaveAttribute('data-met', 'false');
 
     await user.type(screen.getByLabelText('Mật khẩu'), '12345');
-    for (const rule of ['Có chữ cái', 'Có chữ số', 'Ít nhất 8 ký tự']) {
+    for (const rule of ['Có chữ cái', 'Có chữ số', 'Từ 8 đến 128 ký tự']) {
       expect(within(rules).getByText(rule).closest('li')).toHaveAttribute('data-met', 'true');
     }
+  });
+
+  it('shows the upper limit and marks 128 characters as valid but 129 as invalid (TC-UC-010-01-05)', async () => {
+    const user = userEvent.setup();
+    renderWithAuth(routes, '/register');
+    await user.click(await screen.findByLabelText('Mật khẩu'));
+    await user.paste('a'.repeat(127) + '1');
+    const lengthRule = screen.getByText('Từ 8 đến 128 ký tự').closest('li');
+    expect(lengthRule).toHaveAttribute('data-met', 'true');
+
+    await user.keyboard('a');
+    await user.tab();
+    expect(lengthRule).toHaveAttribute('data-met', 'false');
+    expect(screen.getByText('Mật khẩu chưa đạt yêu cầu')).toBeInTheDocument();
   });
 
   it('shows the password error as soon as the field is left with a password that breaks a rule (W-AU02)', async () => {

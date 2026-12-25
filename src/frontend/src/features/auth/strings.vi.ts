@@ -55,7 +55,7 @@ export const strings = {
     resetLink: 'Đặt lại mật khẩu',
     refused: 'Không thể tạo tài khoản với email này.',
     passwordNotMet: 'Mật khẩu chưa đạt yêu cầu',
-    ruleLength: 'Ít nhất 8 ký tự',
+    ruleLength: 'Từ 8 đến 128 ký tự',
     ruleLetter: 'Có chữ cái',
     ruleDigit: 'Có chữ số',
     rulesLabel: 'Yêu cầu mật khẩu',
