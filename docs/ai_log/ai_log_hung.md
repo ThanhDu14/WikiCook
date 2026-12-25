@@ -164,6 +164,7 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | ID / tới mục | Tool + model/phiên bản/nền tảng đã xác nhận | Ngày giờ truy cập + nguồn xác minh (UTC+7) | Prompt/chat hoặc ảnh hội thoại | Phần Hưng tự làm/sửa/kiểm chứng + kết quả thực tế | Ngày Hưng xác nhận / điều chưa khôi phục được |
 | --- | --- | --- | --- | --- | --- |
 | [AI-144](#ai-144) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng cho các phiên Codex từ 17/12. Chưa xác minh phiên bản ứng dụng. | 25/12/2026, 21:09 (UTC+7), mốc thao tác của phiên. | Yêu cầu nguyên văn ở AI-144. | Hưng yêu cầu giữ SHA ứng viên và dùng AI mock. Codex sửa và đo. Chưa có xác nhận Hưng tự chạy lại. | 25/12/2026, phạm vi và model. |
+| [AI-145](#ai-145) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng từ 17/12. Phiên bản ứng dụng chưa xác minh. | 25/12/2026, 21:49 (UTC+7), thao tác đầu phiên tối ưu ảnh. | Nguyên văn ở AI-145. | Hưng yêu cầu 19/20 và giữ SHA RC. Codex sửa, đo và kiểm tra. | 25/12/2026, phạm vi và model. |
 
 ## B. Chỉ mục đầy đủ và nguồn gốc
 
@@ -316,6 +317,7 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | ID | Nội dung / tiêu đề trước chuẩn hóa | Ngày giờ đã được bản gốc ghi (chưa xác minh lại) | Nguồn / trạng thái |
 | --- | --- | --- | --- |
 | [AI-144](#ai-144) | SCRUM-101/108 — Tối ưu LCP, nén JS/CSS và chạy hồi quy | 25/12/2026, 21:09 (UTC+7) | [Mã nguồn](https://github.com/ThanhDu14/WikiCook/commit/cc5259fc9de8df4b401efbe8cc4c3d5672ca042c) và [báo cáo](../test/scrum-101-lcp-2026-12-25.md) |
+| [AI-145](#ai-145) | SCRUM-101/108 — Tải sớm ảnh món nổi bật | 25/12/2026, 21:49 (UTC+7) | [Mã nguồn](https://github.com/ThanhDu14/WikiCook/commit/6a8b21f8cd21f2702b32db3000dc2224967900ba) và [số đo](../test/evidence/scrum-101-home-lcp-2026-12-25.json) |
 
 ---
 
@@ -5075,6 +5077,20 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 | 5. Nội dung do AI tạo/sửa | Codex cấu hình Vite và Nginx, tạo bản Brotli và gzip, đổi phông trên màn hình nhỏ, viết kiểm tra HTTP, chạy Lighthouse và hồi quy trong môi trường cô lập. LCP trung vị giảm 72,8–77,2%. Có 78/100 lượt đạt ≤ 2 giây, trang chủ chỉ đạt 1/20. Vitest đạt 1366/1366 kiểm thử trong 165 tệp. Một lượt D1–D10 tự động đạt 28/28 kiểm tra với dữ liệu giả. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng xác định phạm vi, yêu cầu AI mock, giữ ứng viên `f9ed936c` và chỉ định Duy review. Chưa ghi nhận Hưng tự chạy lại hay phê duyệt kết quả. |
 | 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Mã nguồn](https://github.com/ThanhDu14/WikiCook/commit/cc5259fc9de8df4b401efbe8cc4c3d5672ca042c), [báo cáo](../test/scrum-101-lcp-2026-12-25.md) và [số đo](../test/evidence/scrum-101-lcp-2026-12-25.json). |
+
+<a id="ai-145"></a>
+
+## Mục 145 — SCRUM-101/108 — Tải sớm ảnh món nổi bật trên PR #229 (25/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux. Hưng xác nhận GPT-6.3 Astra cho các phiên Codex từ 17/12. Chưa xác minh phiên bản ứng dụng. |
+| 2. Thời gian truy cập (ngày và giờ) | 25/12/2026, 21:49 (UTC+7), mốc kiểm tra đầu phiên tối ưu ảnh. Bổ sung cùng ngày. |
+| 3. Prompt / yêu cầu đầu vào | Nguyên văn “Bạn tối ưu tiếp LCP trang chủ giúp mình nhé, xử lý ảnh món nổi bật để đạt ít nhất 19/20 lượt dưới 2 giây, đo lại Lighthouse, chạy regression rồi cập nhật PR #229 và AI log. Chỉ dùng AI mock, giữ nguyên SHA RC nhé.” |
+| 4. Mục đích sử dụng AI | Giúp trình duyệt nhận URL ảnh ngay khi tải HTML, kiểm tra hồi quy và đo lại 20 lượt với cache trống. |
+| 5. Nội dung do AI tạo/sửa | Codex thử tải sớm bằng JavaScript, sau đó dùng Nginx lấy thẻ công khai và React dùng lại dữ liệu. Codex kiểm tra timeout, lỗi, hồi quy và đo Lighthouse bằng AI mock. Trang chủ đạt 20/20 lượt dưới 2 giây trên máy QA, P95 1.989,2 ms. Không gộp bốn trang từ lần đo trước. Vitest đạt 1376/1376 kiểm thử trong 166 tệp. Một lượt tự động D1–D10 đạt 28/28 kiểm tra. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng đặt ngưỡng 19/20 và yêu cầu giữ ứng viên `f9ed936c`. Chưa ghi nhận Hưng tự chạy lại hoặc ký nghiệm thu. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Mã nguồn](https://github.com/ThanhDu14/WikiCook/commit/6a8b21f8cd21f2702b32db3000dc2224967900ba), [PR #229](https://github.com/ThanhDu14/WikiCook/pull/229), [báo cáo](../test/scrum-101-lcp-2026-12-25.md), [20 mẫu](../test/evidence/scrum-101-home-lcp-2026-12-25.json). |
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 
