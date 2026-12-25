@@ -5,7 +5,7 @@
 
 > **Snapshot of `main @ 89d5e8e`.** The earlier RC candidate `1479de9ad22178352414a6d5e377dadf9e9e3901` (25/12/2026 13:49) holds 319 of the 322 entries. The other three are Hiển Mục 70–72, merged by PR #210 right after it. No open PR adds an AI log entry at the cutoff (Appendix B).
 
-> **25 December supplement for Hưng.** [§8.2.1](#821-hưng-follow-up-on-25-december-2026) records the new model confirmations, explains the 63 assigned time slots and links to the entry for PR #185. The five logs now contain **327 entries**, including **143 by Hưng**. Appendix B lists the five additions since `89d5e8ed`. The original tables retain their count of 322.
+> **25 December supplement for Hưng.** [§8.2.1](#821-hưng-follow-up-on-25-december-2026) documents the model confirmations and the sources for access times, identifies the 63 entries with unknown hours and links to the entry for PR #185. The five logs now contain **327 entries**, including **143 by Hưng**. Appendix B lists the five additions since `89d5e8ed`. The original tables retain their count of 322.
 
 ## Document Responsibility and Revision History
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -247,17 +247,17 @@ Counts are entries that have the field or section. "Prompt / AI output / Decisio
 #### 8.2.1. Hưng follow-up on 25 December 2026
 *Performed and edited by: Codex for Lê Quốc Hưng | Reviewed by: pending*
 
-The [updated log](../../../ai_log/ai_log_hung.md) has 143 numbered entries. The two indexes cover the same IDs. Field 7 now provides local session references for the newly matched OpenCode, Codex and Antigravity records. No transcripts are attached. **80 entries have a recorded access time and 63 have an assigned time only.** At least one model version is recorded for 138 entries. The Gemini version is still unknown in five Gemini entries and the Gemini portion of one mixed entry. The three entries added since the cutoff have both a recorded time and a named model version.
+The [updated log](../../../ai_log/ai_log_hung.md) has 143 numbered entries. The two indexes cover the same IDs. Field 7 now provides local session references for the newly matched OpenCode, Codex and Antigravity records. No transcripts are attached. **80 entries have a recorded or owner-confirmed time. The other 63 have a date or date range only.** At least one model version is recorded for 138 entries. The Gemini version is still unknown in five Gemini entries and the Gemini portion of one mixed entry. The three entries added since the cutoff have both a recorded time and a named model version.
 
 | Check | At `89d5e8ed` (140 entries) | Change within those 140 | Current branch (143 entries) |
 | --- | ---: | ---: | ---: |
 | Recorded or owner-confirmed access time | 6 | +71 | 80 |
-| Actual access time unverified | 134 | −71 | 63 |
+| Access hour unknown | 134 | −71 | 63 |
 | At least one model version named | 72 | +63 | 138 |
 | No model version named | 68 | −63 | 5 |
 
-- **Time evidence.** Hưng confirmed the existing times in 1–13 and 15–38. Approximate intervals remain estimates. The matching OpenCode request for 14 was sent at 00:00 ICT on 25 October. Local Codex request timestamps supply 102 and 109–140. Entries 136 and 137 refer to one request covering two tasks. Entry 77 still has an hour for its Antigravity portion only, consistent with the original count.
-- **Assigned time slots.** At Hưng’s request, entries 41–44, 46–76, 78–99, 101 and 104–108 carry a separate **Giờ quy ước** label. Each day’s 08:00–20:00 ICT window is split evenly among the entries missing a time. Each entry gets the midpoint of its interval in ID order. The five entries dated 5–6 December retain that range and are grouped under 5 December for the calculation. These slots are excluded from the 80 recorded times and cannot establish actual session order or duration.
+- **Time evidence.** On 25 December, Hưng confirmed the original times in 37 entries (1–13 and 15–38). Approximate intervals remain estimates. The timestamp for [entry 14](../../../ai_log/ai_log_hung.md#ai-014) comes from the OpenCode request sent at 00:00 ICT on 25 October. The notes below the first 38 headings now match field 2. Local Codex request timestamps supply the times for 102 and 109–140. Entries 136 and 137 refer to one request covering two tasks. Entry 77 still has an hour for its Antigravity portion only, consistent with the original count.
+- **Unknown hours.** Both indexes and field 2 retain the dates or date ranges for entries 41–44, 46–76, 78–99, 101 and 104–108 and mark the time as “không nhớ giờ” (time unknown). All five entries covering 5–6 December retain both dates. Meeting times, test fixtures and Git timestamps are excluded.
 - **Codex.** Hưng confirmed GPT 6.2 Sol for 27 entries from 9–16 December (79–99, 101 and 104–108). GPT-6.3 Astra applies only to Codex sessions from 17 December (102, 109–141 and 143). Application versions remain separate from model versions.
 - **OpenCode and Antigravity.** Hưng also confirmed GPT 6.2 Sol for the OpenCode part of [AI-025](../../../ai_log/ai_log_hung.md#ai-025). That entry counts once under “at least one model version named”. The Antigravity part still lacks a Gemini version, as do AI-019–023. The Antigravity CLI record from 14 December identifies Gemini 4 Neon for 100, 103 and 142, with a switch from High to XHigh at 13:32. Entries 100 and 103 now count under Gemini.
 - **Deferred work.** The 14 December [email countdown repair](https://github.com/ThanhDu14/WikiCook/pull/185) used Antigravity. Hưng selected the repair and requested parallel work. The agent performed the tests. Hiển approved and merged it on 15 December. Its new entry is [AI-142](../../../ai_log/ai_log_hung.md#ai-142) because AI-102 already covers SCRUM-97.
