@@ -1,0 +1,252 @@
+{
+  "sha": "6a8b21f8cd21f2702b32db3000dc2224967900ba",
+  "images": {
+    "app": "sha256:4e03f78a36659948af72dbc423173312e8e7370e427e01cd19f36f573d652c05",
+    "web": "sha256:d7a32c4f072d68ac96712d9dffe8b6d9e51dc2feed6bbace7a47d3b987c04824"
+  },
+  "mode": "mock",
+  "synthetic": true,
+  "backendSha": "f9ed936c7d8432be5c350d7b4ce7acf8ed57d3de",
+  "chrome": "Chrome/151.0.7922.173",
+  "version": "12.8.2",
+  "method": "simulate",
+  "mobile": "mobile",
+  "screen": {
+    "mobile": true,
+    "width": 412,
+    "height": 823,
+    "deviceScaleFactor": 1.75,
+    "disabled": false
+  },
+  "throttling": {
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1474.5600000000002,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4
+  },
+  "disableStorageReset": false,
+  "criterion": "LCP < 2000 ms in at least 19/20 cold mobile guest visits",
+  "previousCode": "cc5259fc9de8df4b401efbe8cc4c3d5672ca042c",
+  "previousMedianMs": 2260.281,
+  "previousPasses": 1,
+  "path": "/",
+  "heroSelector": "div.wx-wrap > div.wk-desktop > section.wx-hero > img.wx-home-hero__bg",
+  "samples": [
+    {
+      "n": 1,
+      "utc": "2026-12-25T14:54:51.050Z",
+      "lcpMs": 1911.2437499999999,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145615
+    },
+    {
+      "n": 2,
+      "utc": "2026-12-25T14:54:57.223Z",
+      "lcpMs": 1979.84355,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145609
+    },
+    {
+      "n": 3,
+      "utc": "2026-12-25T14:55:02.515Z",
+      "lcpMs": 1983.3991,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145615
+    },
+    {
+      "n": 4,
+      "utc": "2026-12-25T14:55:07.759Z",
+      "lcpMs": 1968.05975,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145615
+    },
+    {
+      "n": 5,
+      "utc": "2026-12-25T14:55:13.092Z",
+      "lcpMs": 1989.1979000000001,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145609
+    },
+    {
+      "n": 6,
+      "utc": "2026-12-25T14:55:18.450Z",
+      "lcpMs": 1875.304,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145615
+    },
+    {
+      "n": 7,
+      "utc": "2026-12-25T14:55:23.696Z",
+      "lcpMs": 1967.1031,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145615
+    },
+    {
+      "n": 8,
+      "utc": "2026-12-25T14:55:28.911Z",
+      "lcpMs": 1979.51945,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145615
+    },
+    {
+      "n": 9,
+      "utc": "2026-12-25T14:55:34.158Z",
+      "lcpMs": 1986.3143,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145615
+    },
+    {
+      "n": 10,
+      "utc": "2026-12-25T14:55:39.442Z",
+      "lcpMs": 1893.9920499999998,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145615
+    },
+    {
+      "n": 11,
+      "utc": "2026-12-25T14:55:44.667Z",
+      "lcpMs": 1982.0065,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145615
+    },
+    {
+      "n": 12,
+      "utc": "2026-12-25T14:55:49.824Z",
+      "lcpMs": 1972.5019000000002,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145615
+    },
+    {
+      "n": 13,
+      "utc": "2026-12-25T14:55:55.047Z",
+      "lcpMs": 1976.9435999999998,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145609
+    },
+    {
+      "n": 14,
+      "utc": "2026-12-25T14:56:00.269Z",
+      "lcpMs": 1966.5678,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145615
+    },
+    {
+      "n": 15,
+      "utc": "2026-12-25T14:56:05.584Z",
+      "lcpMs": 1991.54735,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145615
+    },
+    {
+      "n": 16,
+      "utc": "2026-12-25T14:56:10.811Z",
+      "lcpMs": 1892.00065,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145615
+    },
+    {
+      "n": 17,
+      "utc": "2026-12-25T14:56:16.048Z",
+      "lcpMs": 1986.6021,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145615
+    },
+    {
+      "n": 18,
+      "utc": "2026-12-25T14:56:21.396Z",
+      "lcpMs": 1965.2915999999998,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145603
+    },
+    {
+      "n": 19,
+      "utc": "2026-12-25T14:56:26.611Z",
+      "lcpMs": 1981.1767,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145615
+    },
+    {
+      "n": 20,
+      "utc": "2026-12-25T14:56:31.800Z",
+      "lcpMs": 1972.9549,
+      "under2s": true,
+      "heroRequests": 1,
+      "heroPriority": "High",
+      "heroTransferBytes": 16410,
+      "transferBytes": 145615
+    }
+  ],
+  "heroSize": [
+    1200,
+    800
+  ],
+  "summary": {
+    "n": 20,
+    "passed": 20,
+    "medianMs": 1974.94925,
+    "minMs": 1875.304,
+    "maxMs": 1991.54735,
+    "p95Ms": 1989.1979000000001,
+    "warnings": 0,
+    "http5xx": 0
+  }
+}
