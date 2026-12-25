@@ -75,6 +75,7 @@ Mỗi thành viên ghi log vào một file riêng; file này là của **Mai Vă
 | 69 | 2026-12-19 | SCRUM-105 – cập nhật bản bàn giao bằng chứng UC-020 theo `main @ bfda59a` | `uc-020-handoff.md` |
 | 70 | 2026-12-23 | SCRUM-105, 101, 111 – chạy lại UC-020 trên RC, máy dự phòng, phần kiến trúc | PR #210 |
 | 71 | 2026-12-25 | SCRUM-105 – review PR #213, chạy lại B1–B4 trên `main @ d6d6230f` | PR #210, #213 |
+| 72 | 2026-12-25 | SCRUM-105 – sửa lọc dị ứng ở trang chủ khi tải lại (B5) | `SessionGate.tsx`, `HomePage.tsx`, PR #214 |
 
 ---
 
@@ -3962,3 +3963,43 @@ có, thay §5.4 bằng đoạn của Chung rồi commit và push
 - `docs/test/evidence/scrum-105-main-2026-12-25/`: kết quả, script, ảnh và lượt đối chứng trên RC cũ.
 - Vitest trên máy trượt 25 ca khi máy quá tải, chạy lại 20 file liên quan đạt 180/180. CI frontend trên `d6d6230f` xanh.
 - **Chưa kiểm:** không chạy lại `mvn verify`, chưa thử điện thoại thật, chưa chạy lại D1–D10, chưa đối chiếu Jira.
+
+---
+
+## Mục 72: Sửa lỗi B5 – trang chủ hiện món gây dị ứng sau khi tải lại
+
+**Task: SCRUM-105**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-25 (UTC+7) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | Spec 020 FR-018, `docs/test/scrum-105-rc-retest-2026-12-23.md` mục 6, PR #214 |
+| Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Opus 5.6 (`claude-opus-5-6`) |
+| Mục đích | Sửa lỗi B5 trước khi nhóm chọn SHA cho RC |
+
+### Prompt đã dùng
+
+1. "có, sửa B5 rồi mở PR nhờ Hưng review"
+
+### Tóm tắt phản hồi của AI
+
+- Tách đoạn chờ khôi phục phiên của PR #213 thành component `SessionGate`, dùng chung cho trang tìm kiếm và trang chủ.
+- Trang chủ chỉ tải ô loại món và các hàng món sau khi biết phiên. Lời chào và ô tìm kiếm vẫn hiện ngay.
+- Thêm 2 ca kiểm thử, lưu bằng chứng trước và sau khi sửa, mở PR #214 nhờ Hưng review.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Mã sửa, test và bằng chứng | Đưa vào PR #214, **Hiển cần đọc lại** | Hưng chưa review khi viết mục này |
+| Ca test đầu tiên cho B5 | Chỉnh sửa | Trượt vì nhận kết quả khôi phục phiên của test đứng trước; đã cho file test đợi yêu cầu đó xong |
+| Thẻ "Nổi bật tuần này" | Không đổi | Contract quy định giống nhau cho mọi người, không lọc dị ứng |
+
+### Cách kiểm chứng
+
+- Hai ca mới trượt trên mã cũ và đạt sau khi sửa. Vitest 1.361/1.361, lint 0 lỗi, CI của PR #214 xanh.
+- Chromium: F5 trang chủ 5 lần, món dị ứng hiện 0/5 lần (RC `84f1c173`: 5/5). B1–B4 vẫn đạt.
+- UC-020 đạt 31/32. Ca A4 vượt mốc chờ 60 giây của script; đo cạnh nhau thì `main` và bản sửa đều báo lỗi sau 60,4 giây.
+- Bằng chứng nằm trong PR #214: `docs/test/evidence/scrum-105-home-fix-2026-12-25/`.
+- **Chưa kiểm:** không chạy `mvn verify` vì không đổi backend, chưa thử điện thoại thật, chưa chạy lại D1–D10.
