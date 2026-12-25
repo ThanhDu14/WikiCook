@@ -161,6 +161,10 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
+| ID / tới mục | Tool + model/phiên bản/nền tảng đã xác nhận | Ngày giờ truy cập + nguồn xác minh (UTC+7) | Prompt/chat hoặc ảnh hội thoại | Phần Hưng tự làm/sửa/kiểm chứng + kết quả thực tế | Ngày Hưng xác nhận / điều chưa khôi phục được |
+| --- | --- | --- | --- | --- | --- |
+| [AI-144](#ai-144) | Codex trên Linux, GPT-6.3 Astra theo xác nhận của Hưng cho các phiên Codex từ 17/12. Chưa xác minh phiên bản ứng dụng. | 25/12/2026, 21:09 (UTC+7), mốc thao tác của phiên. | Yêu cầu nguyên văn ở AI-144. | Hưng yêu cầu giữ SHA ứng viên và dùng AI mock. Codex sửa và đo. Chưa có xác nhận Hưng tự chạy lại. | 25/12/2026, phạm vi và model. |
+
 ## B. Chỉ mục đầy đủ và nguồn gốc
 
 Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế vai trò điều hướng, không thay đổi dữ kiện lịch sử. Thứ tự bản gốc được giữ, không suy ra thứ tự giờ truy cập. Mục dry-run PDF trùng số 39 cũ nay là AI-044; tên gốc được giữ tại mục tương ứng.
@@ -308,6 +312,10 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-139](#ai-139) | SCRUM-148 — Sửa độ tương phản của hộp thoại tiếp tục nấu | 23/12/2026, giờ truy cập AI chưa xác nhận | [Mã nguồn và test](https://github.com/ThanhDu14/WikiCook/commit/d216a9fbd1403c24acc626373243cdac7bbdc6be), [Trước khi sửa](../test/evidence/scrum-148-2026-12-23/dark-before.png), [sau khi sửa](../test/evidence/scrum-148-2026-12-23/dark-after.png), [chế độ sáng](../test/evidence/scrum-148-2026-12-23/light-after.png) |
 | [AI-140](#ai-140) | SCRUM-105 — Sửa bốn lỗi tìm kiếm B1–B4 | 24/12/2026, giờ truy cập AI chưa xác nhận | [Mã nguồn và test](https://github.com/ThanhDu14/WikiCook/commit/3b79f5a5ecc94d6e40cb1d1aed98f8c94faa2ab1), [Ảnh kiểm thử](../test/evidence/scrum-105-search-fixes-2026-12-24/) |
 | [AI-141](#ai-141) | SCRUM-101, 104, 106–108 — Kiểm thử trước RC và khôi phục nút chỉnh sửa đánh giá | 25/12/2026, giờ truy cập AI chưa xác nhận | [Hồ sơ RC](../test/scrum-101-rc1-2026-12-25.md), [kết quả](../test/test-report.md), [PR #219](https://github.com/ThanhDu14/WikiCook/pull/219) |
+
+| ID | Nội dung / tiêu đề trước chuẩn hóa | Ngày giờ đã được bản gốc ghi (chưa xác minh lại) | Nguồn / trạng thái |
+| --- | --- | --- | --- |
+| [AI-144](#ai-144) | SCRUM-101/108 — Tối ưu LCP, nén JS/CSS và chạy hồi quy | 25/12/2026, 21:09 (UTC+7) | [Mã nguồn](https://github.com/ThanhDu14/WikiCook/commit/cc5259fc9de8df4b401efbe8cc4c3d5672ca042c) và [báo cáo](../test/scrum-101-lcp-2026-12-25.md) |
 
 ---
 
@@ -5053,6 +5061,20 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 | 5. Nội dung do AI tạo/sửa | Codex chạy Docker cô lập, AI mock, kiểm tra cài mới và nâng cấp PA4 trên 1479de9a và 89d5e8ed. Retest đăng ký, tìm kiếm, nấu ăn và đánh giá, cập nhật bằng chứng và chuyển SCRUM-142–148 sang Done. Sửa lỗi tải đánh giá trước khi biết phiên ở #219. Theo góp ý của Duy, tái hiện mất bản nháp rồi sửa tại 5c6186ee. Đạt 125/125 test liên quan và kiểm tra tạo, sửa trên Chromium với API giả lập. Chạy Vitest, Maven, JaCoCo, k6 và Lighthouse. LCP máy kiểm thử vượt ngưỡng. Soạn Test Summary và phiếu ký còn trống. Codex dùng tài khoản được ủy quyền để approve và merge #215–218, #222, #223. Sửa nhãn giới hạn mật khẩu 8–128 ký tự (TC-05) trong [#224](https://github.com/ThanhDu14/WikiCook/pull/224). Kiểm thử cả hai bản sửa trên bản ghép cục bộ, không ký thay nhóm. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng ủy quyền kiểm thử, cập nhật Jira, đóng bảy bug đạt, mở PR và duyệt các PR đủ điều kiện. Hưng xác nhận nhóm chưa tổng duyệt hoặc ký PO. Chưa ghi nhận Hưng tự chạy lại. |
 | 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Hồ sơ RC](../test/scrum-101-rc1-2026-12-25.md), [kết quả](../test/test-report.md), [PR #219](https://github.com/ThanhDu14/WikiCook/pull/219). |
+
+<a id="ai-144"></a>
+
+## Mục 144 — SCRUM-101/108 — Tối ưu tải trang trước RC.1 (25/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux. Hưng xác nhận GPT-6.3 Astra cho các phiên Codex từ 17/12. Chưa xác minh phiên bản ứng dụng. |
+| 2. Thời gian truy cập (ngày và giờ) | 25/12/2026, 21:09 (UTC+7), mốc thao tác ghi nhận trong phiên. Bổ sung cùng ngày. |
+| 3. Prompt / yêu cầu đầu vào | Nguyên văn “Bạn tối ưu LCP giúp mình nhé, xử lý nén JavaScript và CSS, đo lại Lighthouse cả 5 trang, chạy regression rồi cập nhật AI log và mở PR nhờ Duy review. Chỉ dùng AI mock, giữ nguyên SHA ứng viên RC hiện tại.” |
+| 4. Mục đích sử dụng AI | Giảm dung lượng tải ban đầu, đo mức cải thiện trên năm trang và kiểm tra hành vi sau khi tách mã. |
+| 5. Nội dung do AI tạo/sửa | Codex cấu hình Vite và Nginx, tạo bản Brotli và gzip, đổi phông trên màn hình nhỏ, viết kiểm tra HTTP, chạy Lighthouse và hồi quy trong môi trường cô lập. LCP trung vị giảm 72,8–77,2%. Có 78/100 lượt đạt ≤ 2 giây, trang chủ chỉ đạt 1/20. Vitest đạt 1366/1366 kiểm thử trong 165 tệp. Một lượt D1–D10 tự động đạt 28/28 kiểm tra với dữ liệu giả. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng xác định phạm vi, yêu cầu AI mock, giữ ứng viên `f9ed936c` và chỉ định Duy review. Chưa ghi nhận Hưng tự chạy lại hay phê duyệt kết quả. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Mã nguồn](https://github.com/ThanhDu14/WikiCook/commit/cc5259fc9de8df4b401efbe8cc4c3d5672ca042c), [báo cáo](../test/scrum-101-lcp-2026-12-25.md) và [số đo](../test/evidence/scrum-101-lcp-2026-12-25.json). |
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 

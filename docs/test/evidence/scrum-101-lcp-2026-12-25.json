@@ -1,0 +1,314 @@
+{
+  "frontend": "cc5259fc9de8df4b401efbe8cc4c3d5672ca042c",
+  "backend": "f9ed936c7d8432be5c350d7b4ce7acf8ed57d3de",
+  "images": {
+    "app": "sha256:4e03f78a36659948af72dbc423173312e8e7370e427e01cd19f36f573d652c05",
+    "web": "sha256:19ba28dcdea6bb99acb79796f23457fc8516681219c308631a2b450f5f104835"
+  },
+  "ai": "mock",
+  "synthetic": true,
+  "thresholdMs": 2000,
+  "minimumPassesPerPage": 19,
+  "p95": "nearest rank",
+  "pages": [
+    {
+      "key": "home",
+      "path": "/",
+      "role": "guest",
+      "baseline": {
+        "firstUTC": "2026-12-25T12:31:12.075Z",
+        "lastUTC": "2026-12-25T12:33:14.742Z",
+        "passes": 0,
+        "medianMs": 8305.47,
+        "p95Ms": 8467.56,
+        "medianTransferBytes": 1367579.0,
+        "medianHostLoad1min": 3.58,
+        "lcpElements": {
+          "div.wx-wrap > div.wk-desktop > section.wx-hero > img.wx-home-hero__bg": 20
+        },
+        "samplesMs": [8318.2363, 8297.4305, 8443.9095, 8279.8542, 8247.72035, 8285.95445, 8358.920750000001, 8453.71025, 8204.967050000001, 8268.197, 8189.8269, 8313.51275, 8333.55365, 8193.4234, 8472.5244, 8337.0475, 8228.9149, 8209.881400000002, 8467.55945, 8368.654849999999]
+      },
+      "branch": {
+        "firstUTC": "2026-12-25T14:25:07.126Z",
+        "lastUTC": "2026-12-25T14:26:50.543Z",
+        "passes": 1,
+        "medianMs": 2260.28,
+        "p95Ms": 2269.6,
+        "medianTransferBytes": 147709.0,
+        "medianHostLoad1min": 6.83,
+        "lcpElements": {
+          "div.wx-wrap > div.wk-desktop > section.wx-hero > img.wx-home-hero__bg": 20
+        },
+        "samplesMs": [2175.369, 2284.3097, 2267.8956, 2263.53585, 2160.5576499999997, 2171.7842499999997, 2266.9211999999998, 2264.7805500000004, 2264.86755, 2269.6040999999996, 2159.96665, 2185.818, 2259.21435, 2220.6149, 2055.17085, 2152.77445, 2265.3833999999997, 2261.34765, 2266.7865, 1884.07985]
+      },
+      "initialJsBytes": {
+        "identity": 331439,
+        "gzip": 109303,
+        "br": 96060
+      }
+    },
+    {
+      "key": "search",
+      "path": "/search",
+      "role": "guest",
+      "baseline": {
+        "firstUTC": "2026-12-25T12:33:20.419Z",
+        "lastUTC": "2026-12-25T12:35:11.903Z",
+        "passes": 0,
+        "medianMs": 7665.68,
+        "p95Ms": 7809.43,
+        "medianTransferBytes": 1237690.0,
+        "medianHostLoad1min": 3.07,
+        "lcpElements": {
+          "div.grid > article.wk-card > div.wk-card__body > h3.wk-card__title": 20
+        },
+        "samplesMs": [7558.400700000001, 7592.4549, 7677.0977, 7791.48305, 7711.5494, 7662.8532, 7600.6116, 7707.9945, 7588.296849999999, 7668.233250000001, 7678.893000000001, 7813.9266, 7631.448, 7681.0846, 7663.124500000001, 7809.425400000001, 7566.499100000001, 7589.688399999999, 7707.64235, 7662.888750000001]
+      },
+      "branch": {
+        "firstUTC": "2026-12-25T14:26:55.876Z",
+        "lastUTC": "2026-12-25T14:28:41.214Z",
+        "passes": 19,
+        "medianMs": 1969.7,
+        "p95Ms": 1994.36,
+        "medianTransferBytes": 129162.0,
+        "medianHostLoad1min": 5.2,
+        "lcpElements": {
+          "div.grid > article.wk-card > div.wk-card__body > h3.wk-card__title": 20
+        },
+        "samplesMs": [1878.5522999999998, 1976.8955, 1970.1002, 1917.76235, 1981.8962000000001, 2181.0775000000003, 1981.40895, 1994.3553000000002, 1881.71305, 1969.2904, 1967.7363500000001, 1974.6181000000001, 1872.2737499999998, 1864.0435499999999, 1865.84355, 1970.3835, 1866.5529999999999, 1984.48965, 1970.8345, 1869.9866499999998]
+      },
+      "initialJsBytes": {
+        "identity": 347925,
+        "gzip": 114866,
+        "br": 100989
+      },
+      "query": "trứng, cà chua"
+    },
+    {
+      "key": "planner",
+      "path": "/meal-planner",
+      "role": "member",
+      "baseline": {
+        "firstUTC": "2026-12-25T12:35:18.595Z",
+        "lastUTC": "2026-12-25T12:37:04.972Z",
+        "passes": 0,
+        "medianMs": 8254.35,
+        "p95Ms": 8262.36,
+        "medianTransferBytes": 1340237.0,
+        "medianHostLoad1min": 3.05,
+        "lcpElements": {
+          "div.wx-wrap > section.grid > section.wk-state > p": 20
+        },
+        "samplesMs": [8257.0209, 8255.671049999999, 8257.517100000001, 8253.03315, 8257.17795, 7808.2126499999995, 8163.1172000000015, 8259.1206, 8173.574300000001, 8259.210449999999, 8258.6604, 8262.3588, 8208.5586, 8237.56115, 8256.0165, 8146.2376, 8191.9663500000015, 8151.126749999999, 8263.475550000001, 8150.439]
+      },
+      "branch": {
+        "firstUTC": "2026-12-25T14:28:47.839Z",
+        "lastUTC": "2026-12-25T14:30:30.799Z",
+        "passes": 19,
+        "medianMs": 1879.54,
+        "p95Ms": 1972.09,
+        "medianTransferBytes": 129452.0,
+        "medianHostLoad1min": 4.61,
+        "lcpElements": {
+          "div.wx-wrap > section.grid > section.wk-state > p": 20
+        },
+        "samplesMs": [1957.0086, 1863.9805000000001, 1878.9142000000002, 2037.3105500000001, 1967.7096, 1880.1754999999998, 1876.24075, 1867.5333, 1857.60205, 1859.9208, 1850.4699500000002, 1972.0911, 1964.9296500000003, 1857.9349499999998, 1960.386, 1963.3825499999998, 1874.2586, 1859.4371, 1894.7611, 1952.3971499999998]
+      },
+      "initialJsBytes": {
+        "identity": 366854,
+        "gzip": 118925,
+        "br": 104569
+      }
+    },
+    {
+      "key": "shopping",
+      "path": "/shopping-list",
+      "role": "member",
+      "baseline": {
+        "firstUTC": "2026-12-25T12:37:47.366Z",
+        "lastUTC": "2026-12-25T12:39:32.428Z",
+        "passes": 0,
+        "medianMs": 8255.4,
+        "p95Ms": 8306.32,
+        "medianTransferBytes": 1338158.0,
+        "medianHostLoad1min": 5.02,
+        "lcpElements": {
+          "div.wx-head > div > h1 > button": 20
+        },
+        "samplesMs": [8253.43215, 8254.46175, 8254.6485, 8306.3248, 8319.9813, 8256.74415, 8162.2477499999995, 8257.5138, 8256.0015, 8160.2711500000005, 8255.18115, 8261.60415, 8257.059, 8146.2741000000005, 8255.6259, 8105.103749999999, 8195.88755, 8148.0309, 8256.903, 8259.97485]
+      },
+      "branch": {
+        "firstUTC": "2026-12-25T14:30:48.786Z",
+        "lastUTC": "2026-12-25T14:32:38.241Z",
+        "passes": 19,
+        "medianMs": 1879.5,
+        "p95Ms": 1995.52,
+        "medianTransferBytes": 121123.0,
+        "medianHostLoad1min": 7.07,
+        "lcpElements": {
+          "div.wx-head > div > h1 > button": 20
+        },
+        "samplesMs": [1867.1610500000004, 1905.1858, 1888.01735, 2630.26465, 1995.51745, 1969.6544500000002, 1916.64025, 1858.394, 1899.2710499999996, 1889.9404499999996, 1871.0063000000002, 1874.3312, 1955.84805, 1884.6653000000001, 1855.5036000000002, 1849.9557499999996, 1856.8482999999999, 1845.8951, 1848.5910999999996, 1858.71705]
+      },
+      "initialJsBytes": {
+        "identity": 327658,
+        "gzip": 109311,
+        "br": 96212
+      }
+    },
+    {
+      "key": "collections",
+      "path": "/saved",
+      "role": "member",
+      "baseline": {
+        "firstUTC": "2026-12-25T12:39:39.874Z",
+        "lastUTC": "2026-12-25T12:41:21.114Z",
+        "passes": 0,
+        "medianMs": 8255.53,
+        "p95Ms": 8270.33,
+        "medianTransferBytes": 1338199.0,
+        "medianHostLoad1min": 2.17,
+        "lcpElements": {
+          "div.wx-wrap > div.sx-stack > section.wk-state > p": 20
+        },
+        "samplesMs": [8254.0113, 8256.09495, 8153.89115, 8256.859050000001, 8259.20145, 8157.342850000001, 8270.3319, 8263.4298, 8157.130949999999, 8256.8562, 8176.8372, 8255.974349999999, 8255.6478, 8258.1084, 8161.4303500000005, 8182.230799999998, 8411.12295, 8255.40555, 8150.127099999999, 8152.196249999999]
+      },
+      "branch": {
+        "firstUTC": "2026-12-25T14:32:44.349Z",
+        "lastUTC": "2026-12-25T14:34:29.213Z",
+        "passes": 20,
+        "medianMs": 1886.97,
+        "p95Ms": 1956.35,
+        "medianTransferBytes": 122075.0,
+        "medianHostLoad1min": 4.12,
+        "lcpElements": {
+          "div.wx-wrap > div.sx-stack > section.wk-state > p": 20
+        },
+        "samplesMs": [1848.41835, 1856.8288, 1956.3469499999999, 1956.2278499999998, 1890.19245, 1958.6197499999998, 1866.6879999999999, 1845.1215499999998, 1850.41975, 1877.55855, 1936.2524499999997, 1856.9488499999998, 1936.6585999999998, 1927.1523, 1867.2463, 1930.7495000000001, 1883.7387499999998, 1879.33795, 1939.09085, 1922.7969500000002]
+      },
+      "initialJsBytes": {
+        "identity": 338824,
+        "gzip": 112077,
+        "br": 98507
+      }
+    }
+  ],
+  "chrome": "Chrome/151.0.7922.173",
+  "version": "12.8.2",
+  "method": "simulate",
+  "mobile": "mobile",
+  "screen": {
+    "mobile": true,
+    "width": 412,
+    "height": 823,
+    "deviceScaleFactor": 1.75,
+    "disabled": false
+  },
+  "throttling": {
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1474.5600000000002,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4
+  },
+  "disableStorageReset": false,
+  "assets": [
+    {
+      "path": "/assets/index-Dq6vpbzz.js",
+      "identity": 42923,
+      "gzip": 13506,
+      "br": 11830
+    },
+    {
+      "path": "/assets/react-BalTSC0y.js",
+      "identity": 143403,
+      "gzip": 45931,
+      "br": 40221
+    },
+    {
+      "path": "/assets/router-FBCNIkX4.js",
+      "identity": 65963,
+      "gzip": 22416,
+      "br": 19815
+    },
+    {
+      "path": "/assets/shell-CQhI3Jsg.js",
+      "identity": 33952,
+      "gzip": 12316,
+      "br": 10823
+    },
+    {
+      "path": "/assets/index-DwBehcFc.css",
+      "identity": 94188,
+      "gzip": 16887,
+      "br": 14502
+    },
+    {
+      "path": "/assets/HomePage-CLbqGFn4.js",
+      "identity": 45198,
+      "gzip": 15134,
+      "br": 13371
+    },
+    {
+      "path": "/assets/SearchResultsPage-CKxcW9ac.js",
+      "identity": 16486,
+      "gzip": 5563,
+      "br": 4929
+    },
+    {
+      "path": "/assets/PlannerRoute-DMJbgQ2z.js",
+      "identity": 62157,
+      "gzip": 17339,
+      "br": 15369
+    },
+    {
+      "path": "/assets/dishName-eeFU0WEz.js",
+      "identity": 18456,
+      "gzip": 7417,
+      "br": 6511
+    },
+    {
+      "path": "/assets/ShoppingListPage-C0X8Y-1K.js",
+      "identity": 23933,
+      "gzip": 8025,
+      "br": 7168
+    },
+    {
+      "path": "/assets/Overlay-CmIXgsyS.js",
+      "identity": 5776,
+      "gzip": 2215,
+      "br": 1919
+    },
+    {
+      "path": "/assets/PlanView-Jwb3_HtX.js",
+      "identity": 9741,
+      "gzip": 3772,
+      "br": 3416
+    },
+    {
+      "path": "/assets/format-Cq5OEHe_.js",
+      "identity": 262,
+      "gzip": 244,
+      "br": 208
+    },
+    {
+      "path": "/assets/useIngredientAggregation-QGhLRCcO.js",
+      "identity": 1705,
+      "gzip": 886,
+      "br": 812
+    },
+    {
+      "path": "/assets/CollectionsPage-E1PzWGAS.js",
+      "identity": 2984,
+      "gzip": 1249,
+      "br": 1097
+    },
+    {
+      "path": "/assets/useRemote-CUeTsEm5.js",
+      "identity": 4401,
+      "gzip": 1525,
+      "br": 1350
+    }
+  ]
+}
