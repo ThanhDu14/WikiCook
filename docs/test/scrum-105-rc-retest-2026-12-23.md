@@ -3,6 +3,8 @@
 
 Ngày chạy: 23/12/2026. Bản này thay cho cột kết quả trong [uc-020-handoff.md](uc-020-handoff.md), vốn dựa trên bản `4fc9622`.
 
+> **Cập nhật 25/12/2026:** B1–B4 đã được sửa ở [PR #213](https://github.com/ThanhDu14/WikiCook/pull/213) và đạt khi chạy lại trên `main @ d6d6230f`. Còn một lỗi mới, B5, ở trang chủ. Xem [mục 6](#6-chạy-lại-trên-main-ngày-25122026). Mục 1–5 giữ nguyên kết quả của RC `84f1c173`.
+
 ## 1. Kết luận
 
 - **Đường demo chạy được:** Trang chủ, gõ từ khóa, Enter, mở công thức, quay lại. Công thức vừa duyệt tìm thấy ngay.
@@ -83,3 +85,42 @@ Mức độ là đề xuất của người chạy. Chung quyết định mức 
 
 - **Chung:** tạo Jira Bug cho B1–B4 và chốt mức độ. Quy định RC yêu cầu không còn lỗi S1/S2, nên mức của B1 ảnh hưởng tới Go/No-Go.
 - **Dự, Hưng:** nếu sửa B1 trước demo thì SHA đổi và phải chạy lại cả hai lượt tổng duyệt. Nếu giữ `84f1c173`, dùng cách tránh ở mục 2.
+
+## 6. Chạy lại trên `main` ngày 25/12/2026
+
+Bản chạy: `d6d6230f20bb49e6d2d21c58a2c57993509a0a2c` (merge PR #213).
+
+**Kết luận:** B1–B4 đều đã hết. Bộ UC-020 đạt 32/32 kiểm tra, nên cả 12 ID chính và 7 ca phụ đều Pass. Trước khi chọn SHA cho RC, nhóm cần quyết định về B5.
+
+| Mã | RC `84f1c173` | `main @ d6d6230f` | Thực tế trên `main` |
+| --- | --- | --- | --- |
+| B1 | Fail | **Pass** | Mở thẳng URL rồi F5 5 lần: món dị ứng hiện 0/6 lần. Vẫn đúng khi khôi phục phiên chậm 3 giây, hoặc trả 503 rồi phục hồi. [Ảnh](evidence/scrum-105-main-2026-12-25/b1-reload.png) |
+| B2 | Fail | **Pass** | API trả 503 ở lượt tìm sau: kết quả cũ biến mất, có báo lỗi, "Thử lại" ra đúng món. [Ảnh](evidence/scrum-105-main-2026-12-25/b2-error.png) |
+| B3 | Fail | **Pass** | Nút mở `/profile/dietary`, đậu phộng vẫn được chọn. [Ảnh](evidence/scrum-105-main-2026-12-25/b3-profile.png) |
+| B4 | Fail | **Pass** | 101 và 300 ký tự có thông báo, 100 ký tự không có. Không tràn ngang ở 360 px. [Ảnh](evidence/scrum-105-main-2026-12-25/b4-300.png) |
+| B5 (mới) | Fail | **Fail** | F5 ở trang chủ làm món gây dị ứng hiện ra, không có cảnh báo. [Ảnh](evidence/scrum-105-main-2026-12-25/b5-home.png) |
+
+### B5: tải lại trang chủ làm hiện món gây dị ứng
+
+1. Đăng nhập tài khoản có dị ứng Đậu phộng. Trang chủ không có "Gỏi đậu phộng", đúng như mong đợi.
+2. Nhấn F5 ở trang chủ.
+
+- **Thực tế:** "Gỏi đậu phộng" hiện ở hàng "Mới đăng", không có cảnh báo. Lặp lại 3/3 lần trên `main` khi kiểm tra riêng (`b1b4-results.json` ghi một lần).
+- **Nguyên nhân:** giống B1. `HomePage` và `RecipeRow` gọi `/recipes/search` trước khi phiên được khôi phục, nên máy chủ trả kết quả của khách. PR #213 chỉ sửa trang kết quả tìm kiếm.
+- **Phạm vi:** đã có từ RC `84f1c173`, không do PR #213 gây ra. Trang chi tiết của món vẫn cảnh báo dị ứng.
+- **Mức đề xuất:** S2, theo cùng lý do với B1. Chung quyết định mức cuối cùng.
+- **Tránh khi demo:** không nhấn F5 ở trang chủ khi dùng tài khoản có dị ứng.
+
+### Cách chạy và giới hạn
+
+- Database mới, AI `mock`, Chromium. Image web build từ `d6d6230f`. Image app dùng lại của `84f1c173`, vì `git diff` giữa hai bản không có thay đổi nào ngoài `src/frontend` và `docs`. Không chạy lại `mvn verify`.
+- **Bằng chứng:** [UC-020](evidence/scrum-105-main-2026-12-25/uc020-results.json), [B1–B5](evidence/scrum-105-main-2026-12-25/b1b4-results.json), [script](evidence/scrum-105-main-2026-12-25/b1b4.mjs). Cùng script chạy trên RC cũ thì bắt được cả năm lỗi: [kết quả đối chứng](evidence/scrum-105-main-2026-12-25/b1b4-control-84f1c173.json).
+- Script UC-020 giống bản 23/12, chỉ đổi cổng, SHA và hai điểm ở ca `A4`: chờ báo lỗi tối đa 60 giây thay vì 15 giây, và chấp nhận trang tự phục hồi trước khi bấm "Thử lại". Khi backend dừng hẳn, lượt tìm sau mất 39,5 giây mới báo lỗi (ghi chú N2 cũ).
+- **Test frontend:** [CI trên `d6d6230f`](https://github.com/ThanhDu14/WikiCook/actions?query=branch%3Amain) xanh. Trên máy cá nhân, lượt Vitest đầy đủ trượt 25/1.359 ca khi máy quá tải (15 ca báo quá thời gian chờ). Chạy lại cả 20 file có ca trượt thì đạt 180/180.
+- Chưa thử trên điện thoại thật và chưa chạy lại D1–D10.
+
+### Việc cần quyết định để chốt RC
+
+- **Chung:** chốt mức độ B5 và cập nhật Jira cho B1–B5.
+- **Hưng, Dự:** RC `84f1c173` vẫn còn B1–B4, nên RC mới cần chứa `d6d6230f`. Nên sửa B5 trước khi chọn SHA, vì sửa sau thì SHA đổi thêm một lần.
+- **Cả nhóm:** SHA mới khác `84f1c173`, nên phải chạy lại hai lượt tổng duyệt D1–D10 trên cùng SHA đó.

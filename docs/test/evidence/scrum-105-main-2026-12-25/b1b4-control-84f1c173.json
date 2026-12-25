@@ -1,0 +1,131 @@
+{
+  "sha": "84f1c173",
+  "run": "2026-12-25T01:55:29.192Z",
+  "aiMode": "mock",
+  "results": [
+    {
+      "bug": "B4",
+      "check": "300 characters",
+      "pass": false,
+      "actual": {
+        "notice": false,
+        "expected": true,
+        "overflowPx": 814
+      }
+    },
+    {
+      "bug": "B4",
+      "check": "101 characters",
+      "pass": false,
+      "actual": {
+        "notice": false,
+        "expected": true,
+        "overflowPx": 814
+      }
+    },
+    {
+      "bug": "B2",
+      "check": "503 on a later search, then retry",
+      "pass": false,
+      "actual": {
+        "staleResult": true,
+        "errorShown": false,
+        "retryWorks": false
+      }
+    },
+    {
+      "bug": "B3",
+      "check": "edit profile from the all-hidden state",
+      "pass": false,
+      "actual": {
+        "path": "/profile/diet",
+        "peanutSelected": false
+      }
+    },
+    {
+      "bug": "B4",
+      "check": "100 characters",
+      "pass": false,
+      "actual": {
+        "notice": false,
+        "expected": false,
+        "overflowPx": 814
+      }
+    },
+    {
+      "bug": "B3",
+      "check": "Back returns to filtered results",
+      "pass": true,
+      "actual": {
+        "url": "/search?q=goi",
+        "dish": false
+      }
+    },
+    {
+      "bug": "B1",
+      "check": "guest (no session) still gets results",
+      "pass": true,
+      "actual": {
+        "dish": true,
+        "requests": 1
+      }
+    },
+    {
+      "bug": "B4",
+      "check": "typed in the search box",
+      "pass": false,
+      "actual": {
+        "charsInUrl": 150,
+        "notice": false
+      }
+    },
+    {
+      "bug": "B1",
+      "check": "open URL directly, then F5 x5",
+      "pass": false,
+      "actual": {
+        "dishShown": "6/6",
+        "requests": 6,
+        "withBearer": 0
+      }
+    },
+    {
+      "bug": "B1",
+      "check": "showHidden=true survives F5 with the warning",
+      "pass": false,
+      "actual": {
+        "dish": true,
+        "badge": false
+      }
+    },
+    {
+      "bug": "B1",
+      "check": "refresh delayed 3 s",
+      "pass": false,
+      "actual": {
+        "leaked": true,
+        "withBearer": "0/1"
+      }
+    },
+    {
+      "bug": "B1",
+      "check": "refresh 503, then recovery",
+      "pass": false,
+      "actual": {
+        "dishDuring": true,
+        "searchesDuring": 1,
+        "dishAfter": true
+      }
+    },
+    {
+      "bug": "INFO",
+      "check": "home page after F5: peanut dish without warning",
+      "pass": false,
+      "actual": {
+        "dish": true,
+        "warning": false,
+        "withBearer": "0/2"
+      }
+    }
+  ]
+}

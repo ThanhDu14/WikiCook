@@ -73,6 +73,8 @@ Mỗi thành viên ghi log vào một file riêng; file này là của **Mai Vă
 | 67 | 2026-12-16 | Giải conflict PR #182, bổ sung AI log, xác nhận SCRUM-125 trên PR #184 | `ai_log_hien.md`, PR #182, #184 |
 | 68 | 2026-12-17 | SCRUM-112 – sửa Reflective Report theo review của Duy, giải conflict PR #182 | `reflective-report.md`, `ai_log_hien.md` |
 | 69 | 2026-12-19 | SCRUM-105 – cập nhật bản bàn giao bằng chứng UC-020 theo `main @ bfda59a` | `uc-020-handoff.md` |
+| 70 | 2026-12-23 | SCRUM-105, 101, 111 – chạy lại UC-020 trên RC, máy dự phòng, phần kiến trúc | PR #210 |
+| 71 | 2026-12-25 | SCRUM-105 – review PR #213, chạy lại B1–B4 trên `main @ d6d6230f` | PR #210, #213 |
 
 ---
 
@@ -3922,3 +3924,41 @@ có, thay §5.4 bằng đoạn của Chung rồi commit và push
 - `docs/test/evidence/scrum-105-rc-2026-12-23/` (`results.json`, script, ảnh); `npx vitest run src/features/search`: 87/87.
 - Các lệnh dựng chỉ mục, gắn dị ứng, lưu và khôi phục trong hướng dẫn đã chạy thật trên stack dự phòng.
 - **Chưa kiểm:** chưa bấm giờ lời nói, chưa chạy trọn D1–D10 trên máy dự phòng, không chạy lại `mvn verify`, chưa đối chiếu Jira.
+
+---
+
+## Mục 71: Review PR #213 và chạy lại B1–B4 trên `main` để nhóm chốt RC
+
+**Task: SCRUM-105**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-25 (UTC+7) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/test/scrum-105-rc-retest-2026-12-23.md` mục 6, PR #210, PR #213 |
+| Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Opus 5.6 (`claude-opus-5-6`) |
+| Mục đích | Review bản sửa của Hưng và xác nhận bốn lỗi tìm kiếm trên `main` mới nhất |
+
+### Prompt đã dùng
+
+1. "đọc lại PR210 và review PR #213, sau khi merge thì kiểm thử lại cả 4 lỗi trên main mới nhất và cập nhật kết quả để nhóm chốt RC"
+2. "có, approve và merge PR #213 rồi chạy lại trên main"
+
+### Tóm tắt phản hồi của AI
+
+- Đọc mã PR #213, chạy thử trên stack Docker riêng, soạn nội dung review. Sau khi Hiển đồng ý, AI đăng Approve và merge bằng tài khoản của Hiển.
+- Chạy lại trên `main @ d6d6230f`: B1–B4 đạt, UC-020 đạt 32/32.
+- Tìm thấy lỗi mới B5: F5 ở trang chủ làm hiện món gây dị ứng. Không sửa mã, chờ nhóm quyết định.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Nội dung review PR #213 | Dùng, Hiển đồng ý cho đăng | Chưa ghi nhận Hiển tự chạy lại |
+| Mục 6, script và bằng chứng | **Hiển cần đọc lại** | Duy chưa review phần bổ sung này |
+
+### Cách kiểm chứng
+
+- `docs/test/evidence/scrum-105-main-2026-12-25/`: kết quả, script, ảnh và lượt đối chứng trên RC cũ.
+- Vitest trên máy trượt 25 ca khi máy quá tải, chạy lại 20 file liên quan đạt 180/180. CI frontend trên `d6d6230f` xanh.
+- **Chưa kiểm:** không chạy lại `mvn verify`, chưa thử điện thoại thật, chưa chạy lại D1–D10, chưa đối chiếu Jira.
