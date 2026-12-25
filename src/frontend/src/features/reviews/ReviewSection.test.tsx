@@ -7,6 +7,7 @@ import { AuthContext, type AuthContextValue } from '@/features/auth/authContext'
 import { server } from '@/test/server';
 import { emptyList, makeCooksnap, makeList, makeReview, problem } from './__tests__/fixtures';
 import { HELPFUL_URL, REVIEW_REPORT_URL, REVIEW_URL, REVIEWS_URL, listHandler } from './__tests__/handlers';
+import { reviewApi } from './services/reviewApi';
 import { ReviewSection } from './ReviewSection';
 
 function LoginPage() {
@@ -336,4 +337,28 @@ describe('post-cooking invitation', () => {
     await userEvent.click(await screen.findByText('Để sau'));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
+});
+
+it('waits for session restoration before loading review ownership and clears it on sign-out', async () => {
+  const list = vi.spyOn(reviewApi, 'list');
+  server.use(listHandler(makeList({ items: [makeReview({ isOwner: true })] })));
+  const view = (value: AuthContextValue) => (
+    <AuthContext.Provider value={value}>
+      <MemoryRouter>
+        <ReviewSection recipeId={105} />
+      </MemoryRouter>
+    </AuthContext.Provider>
+  );
+  const { rerender } = render(view({ ...session(), status: 'loading', account: null }));
+  expect(screen.getByRole('status')).toBeInTheDocument();
+  expect(list).not.toHaveBeenCalled();
+  rerender(view(session()));
+  expect(await screen.findByRole('button', { name: 'Tùy chọn đánh giá' })).toBeInTheDocument();
+  expect(list).toHaveBeenCalledTimes(1);
+  signedIn = false;
+  server.use(listHandler(emptyList()));
+  rerender(view(session()));
+  expect(list).toHaveBeenCalledTimes(2);
+  list.mockRestore();
+  expect(screen.queryByRole('button', { name: 'Tùy chọn đánh giá' })).not.toBeInTheDocument();
 });
