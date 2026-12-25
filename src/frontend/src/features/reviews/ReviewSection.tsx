@@ -34,21 +34,30 @@ type Dialog =
   | { kind: 'photo'; review: Review; index: number }
   | { kind: 'signIn'; title: string };
 
-/** Signed in per spec 010; anyone else, and a render outside an `AuthProvider`, is treated as a Guest. */
-function useIsGuest(): boolean {
-  const auth = useContext(AuthContext);
-  return auth?.status !== 'authenticated';
-}
-
 /**
  * Reviews & Cooksnap of one recipe (W-RV01..W-RV06, T060): rating summary with star filter and the write button in the
  * aside, the list in the main column, and every dialog (write/edit, delete, report, lightbox, sign-in) opened from
  * here. Guests can read and open photos; writing, voting and reporting ask them to sign in first (FR-017).
  */
-export function ReviewSection({ recipeId, recipeTitle, isRecipeAuthor = false, justCooked = false }: ReviewSectionProps) {
+export function ReviewSection(props: ReviewSectionProps) {
+  const auth = useContext(AuthContext);
+  // Ownership and helpful votes are viewer-specific. A guest response cannot be reused after refresh.
+  if (auth?.status === 'loading') return <p role="status">{strings.section.loading}</p>;
+
+  // A temporary expiry or network failure keeps the same account and its unsent draft.
+  const viewer = auth?.account?.id;
+  return <ViewerReviews key={viewer ?? 'guest'} {...props} isGuest={auth?.status !== 'authenticated'} />;
+}
+
+function ViewerReviews({
+  recipeId,
+  recipeTitle,
+  isRecipeAuthor = false,
+  justCooked = false,
+  isGuest,
+}: ReviewSectionProps & { isGuest: boolean }) {
   const reviews = useReviews(recipeId);
   const actions = useReviewActions(recipeId);
-  const isGuest = useIsGuest();
   const navigate = useNavigate();
   const location = useLocation();
   const [dialog, setDialog] = useState<Dialog | null>(

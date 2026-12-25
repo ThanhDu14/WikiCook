@@ -7,6 +7,7 @@ import { AuthContext, type AuthContextValue } from '@/features/auth/authContext'
 import { server } from '@/test/server';
 import { emptyList, makeCooksnap, makeList, makeReview, problem } from './__tests__/fixtures';
 import { HELPFUL_URL, REVIEW_REPORT_URL, REVIEW_URL, REVIEWS_URL, listHandler } from './__tests__/handlers';
+import { reviewApi } from './services/reviewApi';
 import { ReviewSection } from './ReviewSection';
 
 function LoginPage() {
@@ -336,4 +337,65 @@ describe('post-cooking invitation', () => {
     await userEvent.click(await screen.findByText('Để sau'));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
+});
+
+function reviewView(value: AuthContextValue) {
+  return (
+    <AuthContext.Provider value={value}>
+      <MemoryRouter>
+        <ReviewSection recipeId={105} />
+      </MemoryRouter>
+    </AuthContext.Provider>
+  );
+}
+
+it('waits for session restoration before loading review ownership and clears it on sign-out', async () => {
+  const list = vi.spyOn(reviewApi, 'list');
+  server.use(listHandler(makeList({ items: [makeReview({ isOwner: true })] })));
+  const { rerender } = render(reviewView({ ...session(), status: 'loading', account: null }));
+  expect(screen.getByRole('status')).toBeInTheDocument();
+  expect(list).not.toHaveBeenCalled();
+  rerender(reviewView(session()));
+  expect(await screen.findByRole('button', { name: 'Tùy chọn đánh giá' })).toBeInTheDocument();
+  expect(list).toHaveBeenCalledTimes(1);
+  signedIn = false;
+  server.use(listHandler(emptyList()));
+  rerender(reviewView(session()));
+  expect(list).toHaveBeenCalledTimes(2);
+  list.mockRestore();
+  expect(screen.queryByRole('button', { name: 'Tùy chọn đánh giá' })).not.toBeInTheDocument();
+});
+
+it.each(['expired', 'offline'] as const)('retains a draft while the same account is %s', async (status) => {
+  server.use(listHandler(emptyList()));
+  const member = session();
+  const { rerender } = render(reviewView(member));
+  await userEvent.click(await screen.findByRole('button', { name: 'Viết đánh giá' }));
+  const draft = 'Mình vẫn đang viết';
+  await userEvent.type(screen.getByRole('textbox', { name: 'Nhận xét' }), draft);
+
+  rerender(reviewView({ ...member, status }));
+  expect(screen.getByRole('textbox', { name: 'Nhận xét' })).toHaveValue(draft);
+  rerender(reviewView(member));
+  expect(screen.getByRole('textbox', { name: 'Nhận xét' })).toHaveValue(draft);
+});
+
+it('keeps an edit through reauthentication but clears it when a different account signs in', async () => {
+  server.use(listHandler(makeList({ items: [makeReview({ isOwner: true })] })));
+  const member = session();
+  const { rerender } = render(reviewView(member));
+  await userEvent.click(await screen.findByRole('button', { name: 'Tùy chọn đánh giá' }));
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Chỉnh sửa' }));
+  const comment = screen.getByRole('textbox', { name: 'Nhận xét' });
+  await userEvent.clear(comment);
+  await userEvent.type(comment, 'Nội dung đang sửa');
+
+  rerender(reviewView({ ...member, status: 'expired' }));
+  rerender(reviewView(member));
+  expect(screen.getByRole('textbox', { name: 'Nhận xét' })).toHaveValue('Nội dung đang sửa');
+
+  server.use(listHandler(emptyList()));
+  rerender(reviewView({ ...member, account: { ...member.account!, id: 2 } }));
+  expect(await screen.findByRole('heading', { name: 'Chưa có đánh giá nào' })).toBeInTheDocument();
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
