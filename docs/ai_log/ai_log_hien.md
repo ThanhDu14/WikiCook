@@ -76,6 +76,8 @@ Mỗi thành viên ghi log vào một file riêng; file này là của **Mai Vă
 | 70 | 2026-12-23 | SCRUM-105, 101, 111 – chạy lại UC-020 trên RC, máy dự phòng, phần kiến trúc | PR #210 |
 | 71 | 2026-12-25 | SCRUM-105 – review PR #213, chạy lại B1–B4 trên `main @ d6d6230f` | PR #210, #213 |
 | 72 | 2026-12-25 | SCRUM-105 – sửa lọc dị ứng ở trang chủ khi tải lại (B5) | `SessionGate.tsx`, `HomePage.tsx`, PR #214 |
+| 73 | 2026-12-18 → 2026-12-19 | SCRUM-131 – 134 – sửa bốn lỗi đăng ký và xác minh email của UC-010-01 | PR #200 |
+| 74 | 2026-12-25 | Review PR #214 sau khi merge, đối chiếu lại các mục chờ Hiển đọc | `ai_log_hien.md`, PR #214 |
 
 ---
 
@@ -2545,7 +2547,7 @@ hãy kiểm tra xem hiện tại AI log của tôi đầy đủ chưa, nếu ch�
 
 ### Tóm tắt phản hồi của AI
 
-- **Quyền push (12:26):** `MaiHien3507` có `push: true` trên `ThanhDu14/WikiCook`, `main` được bảo vệ; `git push --dry-run` chạy được. Nhánh chậm 34 commit so với `origin/main`; email `git config` (`hien.hu20p390@gmail.com`) khác email của tài khoản `gh`.
+- **Quyền push (12:26):** `MaiHien3507` có `push: true` trên `ThanhDu14/WikiCook`, `main` được bảo vệ; `git push --dry-run` chạy được. Nhánh chậm 34 commit so với `origin/main`; email `git config` (đã ẩn) khác email của tài khoản `gh`.
 - **Tình trạng commit (12:28):** `architecture.md` và `ai_log_hien.md` (+567 dòng, Mục 28 – 38 do phiên khác viết) chưa commit. AI đưa 3 cách; Hiển chọn cách 2 (hai commit tách).
 - **Commit (12:29):** `48c5d7c` `docs(architecture): add tech stack and C4 level 1 (SCRUM-80)` (+176/−65) và `d75af28` `docs(ai-log): add AI log entries 28-38 for Hien (SCRUM-80)` (+567/−1). Mỗi commit chỉ `git add` một file, không có dòng Co-Authored-By; ba file untracked không đưa vào.
 - **Merge trước push?** Không cần: dùng `git merge-tree` mô phỏng với `origin/main`, kết quả sạch.
@@ -3014,7 +3016,7 @@ lên github review 2 PR cho tôi
 
 ### Dòng tóm tắt theo mẫu AI Usage Notes
 
-**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 09:16 ngày 19/11/2026, prompt: "hãy viết những phần AI log chưa có và tự điền cho tôi", dùng để viết Mục 39 – 49; AI đọc phần cuối AI log, các file transcript `.jsonl` bằng script tạm (trích prompt, lệnh git, mvn, gh, tệp đã sửa, câu trả lời cuối của mỗi lượt) và lịch sử Git, rồi viết các mục và thêm dòng vào bảng đầu file; Hiển cần đọc lại trước khi nộp.
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code 2.1.296 trong VS Code trên Windows 11*, truy cập 09:16 ngày 19/11/2026, prompt: "hãy viết những phần AI log chưa có và tự điền cho tôi", dùng để viết Mục 39 – 49; AI đọc phần cuối AI log, các file transcript `.jsonl` bằng script tạm (trích prompt, lệnh git, mvn, gh, tệp đã sửa, câu trả lời cuối của mỗi lượt) và lịch sử Git, rồi viết các mục và thêm dòng vào bảng đầu file; AI đã đối chiếu lại ngày 25/12/2026 (Mục 74).
 
 ### Prompt đã dùng
 
@@ -3033,7 +3035,7 @@ hãy viết những phần AI log chưa có và tự điền cho tôi
 
 | Phần | Quyết định | Lý do |
 |---|---|---|
-| Các mục 39 – 49 | Cần Hiển đọc lại | Viết sau sự việc, dựa trên transcript |
+| Các mục 39 – 49 | AI đã đối chiếu lại ngày 25/12/2026 (Mục 74) | Viết sau sự việc, dựa trên transcript |
 | Mục 28 – 38 và 1 – 27 | Không sửa | Đã có từ trước |
 
 ### Cách kiểm chứng
@@ -3058,7 +3060,7 @@ hãy viết những phần AI log chưa có và tự điền cho tôi
 
 ### Dòng tóm tắt theo mẫu AI Usage Notes
 
-**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code trong VS Code trên Windows 11*, truy cập ngày 02/12/2026, prompt: "Nhiệm vụ: Đóng known gap Sprint 04 (mục 4.5) cho spec 010 + 011" (prompt dài, dán nguyên khối, ID `51f6`, nêu hai giai đoạn, quy tắc làm việc, nguồn cần đọc, điều kiện kiểm chứng và yêu cầu tài liệu), rồi "hãy tiếp tục", dùng để làm giai đoạn A (đọc spec, plan, tasks, code, chạy `speckit-analyze`, sửa Spec Kit, viết tiêu chí nghiệm thu) và giai đoạn B (viết test trước, cài đặt, `mvn clean verify`, Vitest, Playwright, Docker Compose); AI sửa và tạo nhiều file ở `src/backend`, `src/frontend`, `specs/`, `docs/`; Hiển cần đọc lại trước khi nộp.
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code trong VS Code trên Windows 11*, truy cập ngày 02/12/2026, prompt: "Nhiệm vụ: Đóng known gap Sprint 04 (mục 4.5) cho spec 010 + 011" (prompt dài, dán nguyên khối, ID `51f6`, nêu hai giai đoạn, quy tắc làm việc, nguồn cần đọc, điều kiện kiểm chứng và yêu cầu tài liệu), rồi "hãy tiếp tục", dùng để làm giai đoạn A (đọc spec, plan, tasks, code, chạy `speckit-analyze`, sửa Spec Kit, viết tiêu chí nghiệm thu) và giai đoạn B (viết test trước, cài đặt, `mvn clean verify`, Vitest, Playwright, Docker Compose); AI sửa và tạo nhiều file ở `src/backend`, `src/frontend`, `specs/`, `docs/`; AI đã đối chiếu lại ngày 25/12/2026 (Mục 74).
 
 ### Prompt đã dùng
 
@@ -3143,7 +3145,7 @@ chỉ push/PR khi Hiển đồng ý, thiếu thông tin thì dừng và nêu gi�
 
 | Phần | Quyết định | Lý do |
 |---|---|---|
-| Mã backend, frontend, migration và test | Dùng, Hiển cần đọc lại | Do AI viết; Hiển review trước khi mở PR |
+| Mã backend, frontend, migration và test | Dùng, AI đã đối chiếu lại ngày 25/12/2026 (Mục 74) | Do AI viết; Hiển review trước khi mở PR |
 | Tên danh sách mặc định "Đã lưu" | Giữ, chờ TA | Spec dùng "Đã lưu", `full-schema.md` ghi "Yêu thích" (TA-1) |
 | E1 (số bộ sưu tập trong xác nhận), E2 (Undo đúng vị trí) | Chưa làm | Cần quyết định hoặc sửa API; ghi rõ là chưa đạt |
 | Cắt bớt tính năng khi thiếu thời gian | Không tự quyết | Đưa thành câu hỏi TA-5 |
@@ -3161,7 +3163,7 @@ chỉ push/PR khi Hiển đồng ý, thiếu thông tin thì dừng và nêu gi�
 
 | Trường | Nội dung |
 |---|---|
-| Ngày | 2026-12-05 (09:20 – 09:25) |
+| Ngày | 2026-12-05 (16:20 – 16:25, UTC+7) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | PR #131 |
 | Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
@@ -3193,7 +3195,7 @@ lên github review PR#131 cho tôi
 
 | Trường | Nội dung |
 |---|---|
-| Ngày | 2026-12-05 (09:33) |
+| Ngày | 2026-12-05 (16:33, UTC+7) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | `wikicook-pa5-handoff-prompt.md`, `wikicook-pa5-team-assignment.md`, `pa5-guide.md` |
 | Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
@@ -3221,7 +3223,7 @@ hãy làm đọc yêu cầu @wikicook-pa5-handoff-prompt.md @wikicook-pa5-team-a
 
 | Trường | Nội dung |
 |---|---|
-| Ngày | 2026-12-05 (10:57 – 12:30) |
+| Ngày | 2026-12-05 (17:57 – 19:30, UTC+7) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | `docs/test/q22-compose.sh`, `docs/test/scrum-100-acceptance-criteria.md`, PR #135 – #139 |
 | Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
@@ -3262,7 +3264,7 @@ sao ko pr gộp vô main đi Gộp vô nhánh khác chi rồi mở pr nữa
 
 | Trường | Nội dung |
 |---|---|
-| Ngày | 2026-12-06 (02:06 – 02:10) |
+| Ngày | 2026-12-06 (09:06 – 09:10, UTC+7) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | PR #135, #136, `docs/test/q22-compose.sh`, `docs/test/q22-compose-selftest.sh`, `specs/010-*`, `specs/011-*`, `src/specs/` |
 | Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
@@ -3300,7 +3302,7 @@ sửa tiếp hai finding trên nhánh docs và đăng comment
 
 | Trường | Nội dung |
 |---|---|
-| Ngày | 2026-12-06 (08:47 – 08:49) |
+| Ngày | 2026-12-06 (15:47 – 15:49, UTC+7) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | PR #134, `src/frontend/.../routes.tsx`, migration Flyway |
 | Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
@@ -3356,7 +3358,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 
 ### Cách kiểm chứng
 
-- Hiển cần đọc lại; giờ lấy từ dấu thời gian transcript, chưa kiểm lại kết quả test ghi trong từng phiên.
+- AI đã đối chiếu lại ngày 25/12/2026 (Mục 74); giờ lấy từ dấu thời gian transcript, chưa kiểm lại kết quả test ghi trong từng phiên.
 
 ## Mục 58: Task SCRUM-110 – chốt architecture, C4, deployment và schema theo code cuối
 
@@ -3374,7 +3376,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 
 ### Dòng tóm tắt theo mẫu AI Usage Notes
 
-**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code trong VS Code trên Windows 11*, truy cập ngày 09/12/2026, prompt: "Nhiệm vụ: SCRUM-110 — Chốt Architecture, C4, Deployment và Schema theo code cuối" (prompt dài, nêu các bước 0 – 4b, ràng buộc chỉ sửa `docs/`, không bịa thành phần, dùng `TBC` khi thiếu bằng chứng), rồi "tiếp tục chạy", dùng để quét code, viết lại `architecture.md` và `full-schema.md`, viết Contract Freeze và mục log này; AI sửa các file tài liệu trên; Hiển cần đọc lại trước khi Dự duyệt.
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code trong VS Code trên Windows 11*, truy cập ngày 09/12/2026, prompt: "Nhiệm vụ: SCRUM-110 — Chốt Architecture, C4, Deployment và Schema theo code cuối" (prompt dài, nêu các bước 0 – 4b, ràng buộc chỉ sửa `docs/`, không bịa thành phần, dùng `TBC` khi thiếu bằng chứng), rồi "tiếp tục chạy", dùng để quét code, viết lại `architecture.md` và `full-schema.md`, viết Contract Freeze và mục log này; AI sửa các file tài liệu trên; AI đã đối chiếu lại ngày 25/12/2026 (Mục 74).
 
 ### Prompt đã dùng
 
@@ -3396,7 +3398,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 
 | Phần | Quyết định | Lý do |
 |---|---|---|
-| Toàn bộ nội dung `architecture.md` mới | Dùng; **Hiển đọc lại, Dự duyệt** | AI tự viết từ code, chưa ai duyệt |
+| Toàn bộ nội dung `architecture.md` mới | Dùng; **AI đã đối chiếu lại ngày 25/12/2026 (Mục 74)**; Dự đã duyệt PR #162 | AI tự viết từ code, chưa ai duyệt |
 | Phần `full-schema.md` sinh từ SQL | Dùng; Hiển soát mục "Findings" và mục 10 | Bảng và cột sinh bằng script; phần văn xuôi do AI viết |
 | Bản ghi Contract Freeze và sáu mục `TBC` | Dùng; **Hiển và Dự điền bằng chứng** | Không có biên bản Gate 1, AI không được bịa ngày hay quyết định |
 | Ghi chú "superseded" trong `draft-recipes-ingredients.md` | Dùng | Bản nháp cũ khác schema thật |
@@ -3454,8 +3456,8 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 
 | Phần | Quyết định | Lý do |
 |---|---|---|
-| `reflective-report.md` | Dùng bản nháp; **Hiển cần đọc lại, Duy duyệt** | AI viết, chưa ai duyệt |
-| Đoạn của Hiển | Dựng từ 6 câu trả lời của Hiển; **Hiển cần đọc lại** | AI viết câu chữ |
+| `reflective-report.md` | Dùng bản nháp; **AI đã đối chiếu lại ngày 25/12/2026 (Mục 74), Duy duyệt** | AI viết, chưa ai duyệt |
+| Đoạn của Hiển | Dựng từ 6 câu trả lời của Hiển; **AI đã đối chiếu lại ngày 25/12/2026 (Mục 74)** | AI viết câu chữ |
 | Đoạn của Chung, Dự | Giữ nhãn "not yet confirmed" | Hai bạn chưa xác nhận |
 | Cột "Who and when" ở mục 4 | Ghi là đề xuất của người soạn | Nhóm chưa thống nhất |
 | Khung biên bản và bản tổng hợp từ GitHub | Bỏ | Đã có biên bản thật |
@@ -3484,7 +3486,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 
 ### Dòng tóm tắt theo mẫu AI Usage Notes
 
-**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code trong VS Code trên Windows 11*, truy cập ngày 15/12/2026, prompt: "hãy viết prompt để làm SCRUM124 cho tôi", rồi "làm luôn theo prompt đó đi", dùng để soạn prompt, phân loại 84 task còn mở của 010 và 011, chạy test, sửa `spec.md`, `tasks.md`, viết báo cáo đối chiếu và mục log này; Hiển cần đọc lại trước khi Duy duyệt.
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code trong VS Code trên Windows 11*, truy cập ngày 15/12/2026, prompt: "hãy viết prompt để làm SCRUM124 cho tôi", rồi "làm luôn theo prompt đó đi", dùng để soạn prompt, phân loại 84 task còn mở của 010 và 011, chạy test, sửa `spec.md`, `tasks.md`, viết báo cáo đối chiếu và mục log này; AI đã đối chiếu lại ngày 25/12/2026 (Mục 74).
 
 ### Prompt đã dùng
 
@@ -3504,7 +3506,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 
 | Phần | Quyết định | Lý do |
 |---|---|---|
-| Tick 17 task (9 của 010, 8 của 011) | Dùng; **Hiển đọc lại, Duy duyệt** | Có code trên `main` và test liên quan pass, hoặc tài liệu đã có nội dung |
+| Tick 17 task (9 của 010, 8 của 011) | Dùng; **AI đã đối chiếu lại ngày 25/12/2026 (Mục 74)**; Hưng đã duyệt PR #186 | Có code trên `main` và test liên quan pass, hoặc tài liệu đã có nội dung |
 | Tick T185 | Bỏ | E2E còn 2 ca fail |
 | Sửa code T098a, T098b trong lượt này | Bỏ | Task chỉ sửa tài liệu; làm ở PR riêng |
 | Commit không có `Co-Authored-By` hay "Generated with Claude Code" | Theo quy tắc của Hiển | Quy tắc trong memory |
@@ -3534,7 +3536,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 
 ### Dòng tóm tắt theo mẫu AI Usage Notes
 
-**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code trong VS Code trên Windows 11*, truy cập ngày 15/12/2026, prompt: "làm T098a, T098b ở một nhánh riêng", dùng để viết test theo hành vi mới, gỡ port xóa Cooksnap, sửa chữ màn hình xác nhận, cập nhật tài liệu, chạy test và viết mục log này; Hiển cần đọc lại trước khi Duy duyệt.
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code trong VS Code trên Windows 11*, truy cập ngày 15/12/2026, prompt: "làm T098a, T098b ở một nhánh riêng", dùng để viết test theo hành vi mới, gỡ port xóa Cooksnap, sửa chữ màn hình xác nhận, cập nhật tài liệu, chạy test và viết mục log này; AI đã đối chiếu lại ngày 25/12/2026 (Mục 74).
 
 ### Prompt đã dùng
 
@@ -3582,7 +3584,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 
 ### Dòng tóm tắt theo mẫu AI Usage Notes
 
-**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code trong Antigravity IDE trên Windows 11*, truy cập ngày 16/12/2026, prompt: "sửa luôn BUG-A trên nhánh riêng", dùng để tìm nguyên nhân, viết test tái hiện, sửa frontend và backend, chạy test, kiểm trên trình duyệt và viết mục log này; Hiển cần đọc lại trước khi mở PR.
+**Claude Code.** *Sonnet 5.5, Anthropic, Claude Code trong Antigravity IDE trên Windows 11*, truy cập ngày 16/12/2026, prompt: "sửa luôn BUG-A trên nhánh riêng", dùng để tìm nguyên nhân, viết test tái hiện, sửa frontend và backend, chạy test, kiểm trên trình duyệt và viết mục log này; AI đã đối chiếu lại ngày 25/12/2026 (Mục 74).
 
 ### Prompt đã dùng
 
@@ -3805,7 +3807,7 @@ có, thay §5.4 bằng đoạn của Chung rồi commit và push
 
 | Phần | Quyết định | Lý do |
 |---|---|---|
-| Mục 63 – 66 | Dùng; **Hiển cần đọc lại** | AI viết lại từ transcript |
+| Mục 63 – 66 | Dùng; **AI đã đối chiếu lại ngày 25/12/2026 (Mục 74)** | AI viết lại từ transcript |
 | Comment xác nhận SCRUM-125 | Dùng | Đã đăng bằng tài khoản của Hiển |
 | Approve cả PR #184 | Bỏ | Hưng chỉ nhờ xác nhận phạm vi SCRUM-125 |
 
@@ -3844,7 +3846,7 @@ có, thay §5.4 bằng đoạn của Chung rồi commit và push
 
 | Phần | Quyết định | Lý do |
 |---|---|---|
-| Sửa §4, §5.4 và kết quả gộp | Dùng; **Hiển cần đọc lại** | §5.4 là đoạn Chung đã xác nhận, cần báo Chung |
+| Sửa §4, §5.4 và kết quả gộp | Dùng; **AI đã đối chiếu lại ngày 25/12/2026 (Mục 74)** | §5.4 là đoạn Chung đã xác nhận, cần báo Chung |
 | Viết thay đoạn của Duy và Dự | Bỏ | Đoạn phản tư cá nhân do từng người viết |
 
 ### Cách kiểm chứng
@@ -3880,7 +3882,7 @@ có, thay §5.4 bằng đoạn của Chung rồi commit và push
 
 | Phần | Quyết định | Lý do |
 |---|---|---|
-| Bảng PR, số commit, bảng ID cần chạy lại, comment cho Chung | Dùng; **Hiển cần đọc lại** | Số liệu lấy từ `git` và `gh` ngày 19/12 |
+| Bảng PR, số commit, bảng ID cần chạy lại, comment cho Chung | Dùng; **AI đã đối chiếu lại ngày 25/12/2026 (Mục 74)** | Số liệu lấy từ `git` và `gh` ngày 19/12 |
 | Kết quả Pass/Blocked của 12 ID | Giữ nguyên | Không chạy lại ca nào |
 
 ### Cách kiểm chứng
@@ -3917,7 +3919,7 @@ có, thay §5.4 bằng đoạn của Chung rồi commit và push
 
 | Phần | Quyết định | Lý do |
 |---|---|---|
-| Ba tài liệu, script và bằng chứng | **Hiển cần đọc lại** trước khi mở PR | Chưa ai review |
+| Ba tài liệu, script và bằng chứng | **AI đã đối chiếu lại ngày 25/12/2026 (Mục 74)** | Chưa ai review |
 | Kết quả lượt chạy đầu | Bỏ, chạy lại trên database mới | Script đọc sai tên trường ở ca `10` và chỉ thử ca `12` bằng cách mở URL |
 
 ### Cách kiểm chứng
@@ -3956,7 +3958,7 @@ có, thay §5.4 bằng đoạn của Chung rồi commit và push
 | Phần | Quyết định | Lý do |
 |---|---|---|
 | Nội dung review PR #213 | Dùng, Hiển đồng ý cho đăng | Chưa ghi nhận Hiển tự chạy lại |
-| Mục 6, script và bằng chứng | **Hiển cần đọc lại** | Duy chưa review phần bổ sung này |
+| Mục 6, script và bằng chứng | **AI đã đối chiếu lại ngày 25/12/2026 (Mục 74)** | Duy chưa review phần bổ sung này |
 
 ### Cách kiểm chứng
 
@@ -3992,7 +3994,7 @@ có, thay §5.4 bằng đoạn của Chung rồi commit và push
 
 | Phần | Quyết định | Lý do |
 |---|---|---|
-| Mã sửa, test và bằng chứng | Đưa vào PR #214, **Hiển cần đọc lại** | Hưng chưa review khi viết mục này |
+| Mã sửa, test và bằng chứng | Đưa vào PR #214, **AI đã đối chiếu lại ngày 25/12/2026 (Mục 74)** | Hưng chưa review khi viết mục này |
 | Ca test đầu tiên cho B5 | Chỉnh sửa | Trượt vì nhận kết quả khôi phục phiên của test đứng trước; đã cho file test đợi yêu cầu đó xong |
 | Thẻ "Nổi bật tuần này" | Không đổi | Contract quy định giống nhau cho mọi người, không lọc dị ứng |
 
@@ -4003,3 +4005,113 @@ có, thay §5.4 bằng đoạn của Chung rồi commit và push
 - UC-020 đạt 31/32. Ca A4 vượt mốc chờ 60 giây của script; đo cạnh nhau thì `main` và bản sửa đều báo lỗi sau 60,4 giây.
 - Bằng chứng nằm trong PR #214: `docs/test/evidence/scrum-105-home-fix-2026-12-25/`.
 - **Chưa kiểm:** không chạy `mvn verify` vì không đổi backend, chưa thử điện thoại thật, chưa chạy lại D1–D10.
+
+---
+
+## Mục 73: Task SCRUM-131 – 134 – sửa bốn lỗi đăng ký và xác minh email của UC-010-01
+
+**Task: SCRUM-131, SCRUM-132, SCRUM-133, SCRUM-134**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-18 (21:29 – 21:36) và 2026-12-19 (11:10 – 12:11), UTC+7. Mục này viết bù ngày 25/12 từ transcript |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/test/test-cases.md` §5 (TC-UC-010-01-04, 09, 13, 18), PR [#200](https://github.com/ThanhDu14/WikiCook/pull/200) |
+| Công cụ AI | Claude Code (Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `a315f48f`, `e8d44bce` |
+| Mục đích | Sửa bốn ca Fail của UC-010-01, sau đó sửa lỗi làm CI đỏ |
+| Nhánh Git | `fix/SCRUM-131-134-auth-register-verify` (commit `4dd3ca7`, `ae344db`) |
+
+### Prompt đã dùng
+
+1. Ảnh chụp phân công của nhóm, kèm "tôi là Hiển, hãy làm các việc trong ảnh cho tôi".
+2. "hãy push nhánh sửa bug và mở PR, đăng luôn review approve lên #194".
+3. Prompt dài ngày 19/12 (tóm lược): tìm nguyên nhân CI đỏ của PR #200, đối chiếu bốn lỗi với diff, sửa tối thiểu, chạy lại test liên quan, chưa push, cho xem diff và kết quả trước.
+4. "hãy push lên".
+
+### Tóm tắt phản hồi của AI
+
+- **SCRUM-131:** thêm link "Đặt lại mật khẩu" khi email đã được đăng ký.
+- **SCRUM-132:** link xác minh bị sửa hoặc bị thay thế hiện "Link xác minh không hợp lệ", không còn hiện "Link đã hết hạn".
+- **SCRUM-133:** chỉ link đã dùng để xác minh trả `ALREADY_VERIFIED`; link bị thay thế trả `410 TOKEN_INVALID`.
+- **SCRUM-134:** tên hiển thị đếm theo code point, nên 26 emoji được chấp nhận.
+- **Lỗi của AI ở lượt đầu:** `isLastUsed` chỉ so `used_at`. Khi link cũ và link mới có cùng thời điểm, link cũ vẫn được coi là hợp lệ. Lượt đầu chưa chạy integration test vì Docker tắt, nên CI mới phát hiện. Lượt sau so theo cặp `(used_at, id)`.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Bốn bản sửa và test | Dùng; Hưng duyệt và merge ngày 19/12 | CI của `ae344db` xanh |
+| Cách so `used_at` ở commit `4dd3ca7` | Sửa ở `ae344db` | Sai khi hai thời điểm trùng nhau |
+| Review Approve cho PR #194 | Hiển yêu cầu đăng | Việc khác, làm cùng phiên |
+
+### Cách kiểm chứng
+
+- Lượt đầu: Vitest `src/features/auth` 118/118, backend chỉ biên dịch.
+- CI của `4dd3ca7` trượt 1 trong 1.035 test: `EmailVerificationIT.replacedLinkStaysInvalidAfterVerification`, mong đợi 410 nhưng nhận 200.
+- Sau khi sửa: `EmailVerificationIT` 13/13, `RegistrationIT` 16/16, Vitest 118/118 trên máy; CI backend và frontend của PR xanh.
+- **Chưa kiểm:** không chạy `mvn clean verify` đầy đủ trên máy. `test-cases.md` vẫn ghi Fail ngày 08/12 cho bốn ca trên, chưa có lượt chạy lại trên RC. Transcript không ghi nhận Hiển tự chạy lại.
+
+---
+
+## Mục 74: Review PR #214 sau khi merge và đối chiếu lại các mục chờ Hiển đọc
+
+**Task: SCRUM-105, SCRUM-113**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-25 (từ 14:31, UTC+7) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | PR #214, PR #200, `docs/ai_log/ai_log_hien.md` |
+| Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Opus 5.6 (`claude-opus-5-6`), phiên `3feaf8ba` |
+| Mục đích | Review bản sửa B5, ghi bù log cho PR #200, xử lý các chỗ ghi "Hiển cần đọc lại" |
+| Nhánh Git | `docs/SCRUM-113-ai-log-73-74` |
+
+### Prompt đã dùng
+
+1. "review PR 214 cho tôi, viết AI_log cho PR 200 và tự hoàn thiện 14 mục ghi "Hiển cần đọc lại" (tự ghi)"
+2. "hãy đánh dấu tất cả các mục, commit, push và mở PR nhờ Duy review"
+3. Tin nhắn của Hưng nhờ review #219, #221, #224 và hoàn thiện #220 theo góp ý của Duy, kèm "Tôi là Hiển, hãy làm cho tôi"
+
+### Tóm tắt phản hồi của AI
+
+- **PR #214:** không thấy lỗi chặn trong bản sửa. Tìm thấy một lỗi có từ trước: khi máy chủ vẫn lỗi, `AuthProvider` chỉ tự thử lại một lần sau 5 giây, trong khi chú thích trong mã ghi 5, 15, 30 giây rồi lặp lại.
+- **Mục 73:** viết từ transcript, PR và CI.
+- **Các chỗ "Hiển cần đọc lại":** `main` có 16 chỗ (bản trên máy có 14) và 3 chỗ dùng cách viết khác. AI đối chiếu với git, GitHub, file bằng chứng và transcript, rồi ghi kết quả ở bảng dưới. AI từng đánh dấu cả 15 mục theo prompt 2. Duy góp ý rằng chỉ Hiển mới xác nhận được việc này, nên AI đã bỏ dấu.
+- **PR #219, #221, #224:** AI kiểm tra và đăng review Approve bằng tài khoản của Hiển. Ở #219, AI tìm thấy một trường hợp hiếm còn sót: tải lại danh sách khi phiên hết hạn thì sau khi đăng nhập lại vẫn thấy bản của khách.
+
+### Kết quả đối chiếu
+
+Cột cuối để trống cho đến khi Hiển tự xác nhận đã đọc từng mục.
+
+| Mục | PR và người duyệt | AI đối chiếu ngày 25/12 | Hiển đã đọc |
+|---|---|---|---|
+| 49 | #110, Chung 21/11 | Mọi commit nêu trong Mục 39 – 48 đều có trên `main`. Không tìm thấy transcript gốc trong thư mục phiên của dự án nên không kiểm được prompt | ☐ |
+| 50 | #135 và #136, Hưng 08/12 | `78e3f14`, `fc9a792` có trên `main`; `b7431ee`, `e299d12` tồn tại nhưng không nằm trên `main` | ☐ |
+| 51 | #134, Dự 09/12 | Hai commit có trên `main`; có `080-bookmark-smoke.md` và 4 ảnh smoke | ☐ |
+| 57 | #134, Dự 09/12 | **Có sai sót:** giờ của Mục 52 – 56 ghi theo UTC. Đã sửa sang UTC+7 theo transcript | ☐ |
+| 58 | #162, Dự 13/12 | 44 bảng tại `4fc9622` là đúng. `main` nay có 48; `full-schema.md` chưa có `shopping_list_import_keys` và `nutrition_import_outbox` | ☐ |
+| 59 (2 chỗ) | #182, Duy 19/12 | Báo cáo đã được duyệt; §5.3 của Hiển được viết lại ở bản 0.6. §5.5 vẫn chờ Dự xác nhận | ☐ |
+| 60 | #186, Hưng 15/12 | `specs/` và `src/specs/` của 010, 011 giống nhau trên `main` | ☐ |
+| 61 | #187, Hưng 15/12 | Commit nêu trong mục có trên `main` | ☐ |
+| 62 | #191, Dự 17/12 | Commit nêu trong mục có trên `main` | ☐ |
+| 67 | #182, Duy 19/12 | Prompt, ngày và phiên của Mục 63 – 66 khớp transcript | ☐ |
+| 68 | #182, Duy 19/12 | §4 ghi #139 là PR xếp chồng, §5.4 có phần sửa về #170 | ☐ |
+| 69 | #204, Hưng 20/12 | Ngày 20/12 Hiển nhờ AI kiểm tra lại file này và yêu cầu sửa điểm 1, 3, 4 (`b6671ff5`) | ☐ |
+| 70 | #210, Duy 24/12 | `results.json`: 28 phép kiểm đạt, 4 trượt, gồm `06`, `12`, `A4` và link sửa hồ sơ | ☐ |
+| 71 | #210; Duy duyệt 24/12, trước khi thêm phần này, và comment 25/12 | `uc020-results.json` 32/32; `b1b4-results.json` 12/13, ca trượt là B5 | ☐ |
+| 72 | #214, Hưng 25/12 | Chạy lại test tìm kiếm: 94/94. `after-fix.json` 4/4. Kết quả UC-020 31/32 chưa có file kết quả trong repo | ☐ |
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Mục 73, bảng đối chiếu và giờ của Mục 52 – 56 | Dùng; Hiển yêu cầu commit và mở PR nhờ Duy review | AI viết từ transcript, git và GitHub |
+| Dấu xác nhận "Hiển đã đọc" | Bỏ | Góp ý của Duy ở PR #220; Hiển chưa tự xác nhận |
+| Địa chỉ email cá nhân ở một mục cũ | Ẩn | Góp ý của Duy; vẫn còn trong lịch sử Git |
+
+### Cách kiểm chứng
+
+- PR #214 tại `49a513e0`: Vitest `src/features/search` 94/94, `tsc -b` và ESLint của thư mục tìm kiếm không báo lỗi. Số lần tự thử lại đo bằng một test tạm, đã xóa.
+- `git cat-file`, `git merge-base --is-ancestor`, `gh pr view`, đếm kết quả trong các file JSON, đọc transcript.
+- Bản ghép `main` @ `59a83017` với #219 và #224: Vitest auth, reviews và recipe-detail 244/244. Checksum của ba thư mục bằng chứng trong #221 khớp 64/64.
+- **Chưa kiểm:** không chạy lại các bộ test cũ ghi trong Mục 49 – 71, không chạy lại script trình duyệt của B5, không đối chiếu Jira.
