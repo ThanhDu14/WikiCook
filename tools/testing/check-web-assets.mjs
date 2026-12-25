@@ -34,7 +34,15 @@ for (const [path, name] of Object.entries({
   assert.match(headers['cache-control'], /no-cache/);
   const html = body.toString();
   assert.match(html, /id="root"/);
-  assert.equal(html.includes('/api/v1/recipes/featured'), path === '/');
+  assert.ok(!html.includes('<!--# include'), 'Unresolved server-side include');
+  const card = html.match(/<meta name="featured-recipe" content="([^"]+)">/);
+  const hint = html.match(/<link rel="preload" as="image" fetchpriority="high" href="([^"]+)">/);
+  if (path !== '/') assert.ok(!card && !hint, path);
+  if (hint) {
+    assert.match(hint[1], /^\/api\/v1\/media\/[a-z0-9_-]+\.(jpg|jpeg|png|webp)$/i);
+    assert.equal(JSON.parse(decodeURIComponent(card[1])).coverImageUrl, hint[1]);
+  }
+  if (path === '/' && process.argv.includes('--expect-cover')) assert.ok(hint, 'Missing featured cover');
   if (name) assert.ok(html.includes('/assets/' + name + '-'), path);
   for (const [, url] of html.matchAll(/(?:href|src)="(\/assets\/[^"]+\.(?:css|js))"/g)) assets.add(url);
 }
@@ -63,4 +71,7 @@ for (const path of assets) {
 }
 for (const accept of ['br', 'gzip', 'identity']) {
   assert.equal((await request('/assets/nonexistent.js', accept)).status, 404);
+}
+for (const path of ['/_featured_hint', '/_featured_card']) {
+  assert.equal((await request(path)).status, 404, path);
 }

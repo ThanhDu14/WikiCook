@@ -33,13 +33,13 @@ export function pagePreloads(): Plugin {
         const hints = Array.from(files)
           .filter((file) => !html.includes('/' + file))
           .map((file) => '<link rel="modulepreload" crossorigin href="/' + file + '">');
-        // The public featured feed supplies the hero image. The same-origin fetch
-        // is shared with HomePage. Personalized searches still wait for SessionGate.
-        if (route === 'home') hints.push('<link rel="preload" as="fetch" crossorigin href="/api/v1/recipes/featured">');
+        const head = route === 'home'
+          ? html.replace('</title>', '</title>\n    <!--# include virtual="/_featured_hint" -->')
+          : html;
         this.emitFile({
           type: 'asset',
           fileName: route + '.html',
-          source: html.replace('</head>', '  ' + hints.join('\n    ') + '\n  </head>'),
+          source: head.replace('</head>', '  ' + hints.join('\n    ') + '\n  </head>'),
         });
       }
     },
