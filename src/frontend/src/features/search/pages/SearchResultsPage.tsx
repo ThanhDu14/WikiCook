@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useAuth } from '@/features/auth/useAuth';
 import { searchApi } from '../api/searchApi';
 import { ActiveFilterChips } from '../components/ActiveFilterChips';
 import { DietaryNotice, DietaryAllHiddenState } from '../components/DietaryNotice';
@@ -16,6 +17,19 @@ import { strings } from '../strings.vi';
 import type { SearchOptions, SearchSort, SearchState } from '../types';
 
 export function SearchResultsPage() {
+  const { status, account } = useAuth();
+  // A reload restores the member asynchronously. Never issue a guest search in the meantime.
+  if (status === 'loading') return <LoadingState />;
+  if (status === 'expired' || (status === 'offline' && !account)) {
+    // Retry session restoration on the same URL before loading personalized results.
+    return <ErrorState onRetry={() => window.location.reload()} />;
+  }
+
+  // Discard the previous account's results even if the query string hasn't changed.
+  return <SearchResults key={account?.id ?? 'guest'} />;
+}
+
+function SearchResults() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const searchState = parseSearchState(searchParams);
@@ -164,7 +178,7 @@ export function SearchResultsPage() {
           </div>
         )}
 
-        <div className="sx-stack w-full" style={{ gap: '16px', flex: 1, minWidth: 0 }}>
+        <div className="sx-stack w-full" style={{ gap: '16px', flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
           {/* Active filter chips (T032) */}
           <ActiveFilterChips
             appliedFilters={data?.appliedFilters}
@@ -196,6 +210,7 @@ export function SearchResultsPage() {
             >
               <p className="wk-small" role="status" aria-live="polite" style={{ margin: 0 }}>
                 <strong>{strings.search.resultsCount(data.totalItems, data.keyword)}</strong>
+                {data.keywordTruncated && <span className="wk-muted block">{strings.search.keywordTruncated}</span>}
               </p>
               {data.totalItems > 0 && (
                 <SortSelect
@@ -221,7 +236,7 @@ export function SearchResultsPage() {
                 hiddenCount={data.dietary.hiddenCount}
                 keyword={data.keyword || searchState.q || ''}
                 onShowHidden={handleShowHidden}
-                onEditProfile={() => navigate('/profile/diet')}
+                onEditProfile={() => navigate('/profile/dietary')}
               />
             )}
 

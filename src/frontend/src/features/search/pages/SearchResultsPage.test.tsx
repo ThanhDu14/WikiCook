@@ -1,29 +1,17 @@
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse, delay } from 'msw';
-import { createMemoryRouter, RouterProvider } from 'react-router-dom';
+import { authResponse } from '@/features/auth/__tests__/handlers';
+import { renderWithAuth } from '@/features/auth/__tests__/helpers';
 import { server } from '@/test/server';
-import { routerFuture } from '@/app/routes';
 import { searchHandlers } from '../__tests__/handlers';
 import { SearchResultsPage } from './SearchResultsPage';
 
 function renderSearchResults(initialUrl = '/search?q=ga') {
-  const router = createMemoryRouter(
-    [
-      {
-        path: '/search',
-        element: <SearchResultsPage />,
-      },
-    ],
-    {
-      initialEntries: [initialUrl],
-      future: routerFuture,
-    },
-  );
-  return {
-    ...render(<RouterProvider router={router} future={{ v7_startTransition: true }} />),
-    router,
-  };
+  return renderWithAuth([
+    { path: '/search', element: <SearchResultsPage /> },
+    { path: '/profile/dietary', element: <p>Dietary profile</p> },
+  ], initialUrl);
 }
 
 describe('SearchResultsPage (T025, US1)', () => {
@@ -34,6 +22,82 @@ describe('SearchResultsPage (T025, US1)', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+  });
+
+  it('waits for session restoration before searching a direct URL with dietary exclusions', async () => {
+    const identities: (string | null)[] = [];
+    server.use(
+      http.post('/api/v1/auth/refresh', async () => {
+        await delay(50);
+        return authResponse({}, 'member');
+      }),
+      http.get('/api/v1/recipes/search', ({ request }) => {
+        identities.push(request.headers.get('Authorization'));
+        return HttpResponse.json({
+          items: [], totalItems: 0, keyword: 'dau phong',
+          dietary: { profileAvailable: true, applied: true, hiddenCount: 1, showingHidden: false },
+        });
+      }),
+    );
+    renderSearchResults('/search?q=dau+phong');
+    await screen.findByRole('button', { name: 'Hiện cho lần tìm này' });
+    expect(identities).toEqual(['Bearer member']);
+  });
+
+  it('does not assume a guest session when refresh is unavailable', async () => {
+    const search = vi.fn();
+    server.use(
+      http.post('/api/v1/auth/refresh', () => HttpResponse.json({}, { status: 503 })),
+      http.get('/api/v1/recipes/search', () => {
+        search();
+        return HttpResponse.json({}, { status: 503 });
+      }),
+    );
+    renderSearchResults('/search?q=ga');
+    await screen.findByRole('button', { name: 'Thử lại' });
+    expect(search).not.toHaveBeenCalled();
+  });
+
+  it('clears stale results on a later failure and retries the same keyword, filters, sort and page', async () => {
+    const { router } = renderSearchResults();
+    await screen.findByText('Gà kho gừng');
+    const attempts: string[] = [];
+    server.use(
+      http.get('/api/v1/recipes/search', ({ request }) => {
+        attempts.push(new URL(request.url).search);
+        if (attempts.length === 1) return HttpResponse.json({}, { status: 503 });
+        return HttpResponse.json({ items: [], totalItems: 0, keyword: 'canh chua' });
+      }),
+    );
+    const query = '?q=canh+chua&time=LE30&sort=NEWEST&page=2';
+    await act(async () => { await router.navigate('/search' + query); });
+    const retry = await screen.findByRole('button', { name: 'Thử lại' });
+    expect(screen.queryByText('Gà kho gừng')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Đã ẩn 6 món/)).not.toBeInTheDocument();
+    await userEvent.click(retry);
+    await screen.findByText('Không tìm thấy “canh chua”');
+    expect(router.state.location.search).toBe(query);
+    expect(attempts).toEqual([query, query]);
+  });
+
+  it('opens the dietary profile from the all-hidden state', async () => {
+    const { router } = renderSearchResults('/search?q=goi+ga');
+    await userEvent.click(await screen.findByRole('button', { name: 'Sửa hồ sơ ăn uống' }));
+    expect(router.state.location.pathname).toBe('/profile/dietary');
+  });
+
+  it('announces truncation even for zero matches and clears the notice for exactly 100 characters', async () => {
+    const keyword = 'a'.repeat(100);
+    server.use(
+      http.get('/api/v1/recipes/search', ({ request }) => HttpResponse.json({
+        items: [], totalItems: 0, keyword,
+        keywordTruncated: new URL(request.url).searchParams.get('q') !== keyword,
+      })),
+    );
+    const { router } = renderSearchResults('/search?q=' + keyword.repeat(3));
+    await screen.findByText(/100 ký tự/);
+    await act(async () => { await router.navigate('/search?q=' + keyword); });
+    await waitFor(() => expect(screen.queryByText(/100 ký tự/)).not.toBeInTheDocument());
   });
 
   it('preserves the keyword when selecting, removing and resetting time filters', async () => {
