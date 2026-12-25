@@ -3,7 +3,7 @@
 
 Ngày chạy: 23/12/2026. Bản này thay cho cột kết quả trong [uc-020-handoff.md](uc-020-handoff.md), vốn dựa trên bản `4fc9622`.
 
-> **Cập nhật 25/12/2026:** B1–B4 đã được sửa ở [PR #213](https://github.com/ThanhDu14/WikiCook/pull/213) và đạt khi chạy lại trên `main @ d6d6230f`. Còn một lỗi mới, B5, ở trang chủ. Xem [mục 6](#6-chạy-lại-trên-main-ngày-25122026). Mục 1–5 giữ nguyên kết quả của RC `84f1c173`.
+> **Cập nhật 25/12/2026:** B1–B4 đã được sửa ở [PR #213](https://github.com/ThanhDu14/WikiCook/pull/213) và đạt khi chạy lại trên `main @ d6d6230f`. Lượt đó tìm thêm lỗi B5 ở trang chủ, đã sửa ở [PR #214](https://github.com/ThanhDu14/WikiCook/pull/214) (merge `1479de9a`). Xem [mục 6](#6-chạy-lại-trên-main-ngày-25122026). Mục 1–5 giữ nguyên kết quả của RC `84f1c173`.
 
 ## 1. Kết luận
 
@@ -90,7 +90,7 @@ Mức độ là đề xuất của người chạy. Chung quyết định mức 
 
 Bản chạy: `d6d6230f20bb49e6d2d21c58a2c57993509a0a2c` (merge PR #213).
 
-**Kết luận:** B1–B4 đều đã hết. Bộ UC-020 đạt 32/32 kiểm tra, nên cả 12 ID chính và 7 ca phụ đều Pass. Trước khi chọn SHA cho RC, nhóm cần quyết định về B5.
+**Kết luận:** B1–B4 đều đã hết. Bộ UC-020 đạt 32/32 kiểm tra, nên cả 12 ID chính và 7 ca phụ đều Pass. Lỗi B5 tìm thấy trong lượt này đã được sửa ở PR #214.
 
 | Mã | RC `84f1c173` | `main @ d6d6230f` | Thực tế trên `main` |
 | --- | --- | --- | --- |
@@ -101,6 +101,8 @@ Bản chạy: `d6d6230f20bb49e6d2d21c58a2c57993509a0a2c` (merge PR #213).
 | B5 (mới) | Fail | **Fail** | F5 ở trang chủ làm món gây dị ứng hiện ra, không có cảnh báo. [Ảnh](evidence/scrum-105-main-2026-12-25/b5-home.png) |
 
 ### B5: tải lại trang chủ làm hiện món gây dị ứng
+
+> **Đã sửa ở PR #214.** Trên nhánh sửa `9e0b5251`, F5 trang chủ 5 lần thì món dị ứng hiện 0/5 lần: [kết quả](evidence/scrum-105-home-fix-2026-12-25/after-fix.json). Chưa chạy lại trên `main @ 1479de9a`. Các bước dưới đây ghi lại lỗi trên `d6d6230f`.
 
 1. Đăng nhập tài khoản có dị ứng Đậu phộng. Trang chủ không có "Gỏi đậu phộng", đúng như mong đợi.
 2. Nhấn F5 ở trang chủ.
@@ -122,5 +124,5 @@ Bản chạy: `d6d6230f20bb49e6d2d21c58a2c57993509a0a2c` (merge PR #213).
 ### Việc cần quyết định để chốt RC
 
 - **Chung:** chốt mức độ B5 và cập nhật Jira cho B1–B5.
-- **Hưng, Dự:** RC `84f1c173` vẫn còn B1–B4, nên RC mới cần chứa `d6d6230f`. Nên sửa B5 trước khi chọn SHA, vì sửa sau thì SHA đổi thêm một lần.
+- **Hưng, Dự:** RC `84f1c173` vẫn còn B1–B4, nên RC mới cần chứa `1479de9a` để có cả bản sửa B1–B4 (#213) và B5 (#214).
 - **Cả nhóm:** SHA mới khác `84f1c173`, nên phải chạy lại hai lượt tổng duyệt D1–D10 trên cùng SHA đó.

@@ -113,6 +113,6 @@ Mỗi thao tác mất khoảng 25–40 giây, tính cả lúc `app` healthy tr�
 ## 9. Giới hạn đã biết
 
 - Kho công thức chưa phân loại nguyên liệu, nên lọc "Món chay" chỉ còn 4 món. Bản nháp AI cho hồ sơ ăn chay có thể không đủ món. Chuẩn bị sẵn cách chọn món bằng tay ở kịch bản §3.3.
-- Không nhấn F5 ở trang chủ khi đang dùng `planner` ([lỗi B5](scrum-105-rc-retest-2026-12-23.md#b5-tải-lại-trang-chủ-làm-hiện-món-gây-dị-ứng)). Nếu máy chạy `84f1c173`, cũng không nhấn F5 ở trang kết quả tìm kiếm (lỗi B1, đã sửa từ `d6d6230f`).
+- Không nhấn F5 ở trang chủ khi đang dùng `planner` nếu máy chạy bản trước `1479de9a` ([lỗi B5](scrum-105-rc-retest-2026-12-23.md#b5-tải-lại-trang-chủ-làm-hiện-món-gây-dị-ứng), đã sửa ở PR #214). Nếu máy chạy `84f1c173`, cũng không nhấn F5 ở trang kết quả tìm kiếm (lỗi B1, đã sửa từ `d6d6230f`).
 - SHA trong hướng dẫn này là RC cũ. Đổi sang SHA mới khi nhóm công bố.
 - Lượt thử dùng AI `mock` và chỉ kiểm phần tìm kiếm, tài khoản, dị ứng, lưu và khôi phục. Chưa chạy trọn kịch bản D1–D10 trên máy dự phòng.
