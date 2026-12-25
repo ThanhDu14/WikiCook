@@ -1,0 +1,19 @@
+{
+  "20": {
+    "choice": "1 sao",
+    "overflow": 0,
+    "submission": 201,
+    "keyboard": "programmatic focus + Enter and ArrowRight"
+  },
+  "02": "Dialog labels, counters, 5 unselected stars",
+  "03": "Missing rating announced",
+  "04": "Missing comment announced",
+  "05": "8 chars rejected",
+  "06": 2000,
+  "07": 500,
+  "01": {
+    "toast": true,
+    "badge": 1,
+    "edit": 0
+  }
+}

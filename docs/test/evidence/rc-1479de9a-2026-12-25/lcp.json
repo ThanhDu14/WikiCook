@@ -1,0 +1,115 @@
+{
+  "runs": [
+    {
+      "start": "2026-12-25T07:25:15.707Z",
+      "lcpMs": 7095,
+      "pass": false
+    },
+    {
+      "start": "2026-12-25T07:25:24.351Z",
+      "lcpMs": 7475,
+      "pass": false
+    },
+    {
+      "start": "2026-12-25T07:25:31.711Z",
+      "lcpMs": 7119,
+      "pass": false
+    },
+    {
+      "start": "2026-12-25T07:25:38.983Z",
+      "lcpMs": 7293,
+      "pass": false
+    },
+    {
+      "start": "2026-12-25T07:25:46.060Z",
+      "lcpMs": 7377,
+      "pass": false
+    },
+    {
+      "start": "2026-12-25T07:25:53.731Z",
+      "lcpMs": 7526,
+      "pass": false
+    },
+    {
+      "start": "2026-12-25T07:26:01.282Z",
+      "lcpMs": 7629,
+      "pass": false
+    },
+    {
+      "start": "2026-12-25T07:26:09.534Z",
+      "lcpMs": 7546,
+      "pass": false
+    },
+    {
+      "start": "2026-12-25T07:26:16.604Z",
+      "lcpMs": 7463,
+      "pass": false
+    },
+    {
+      "start": "2026-12-25T07:26:23.701Z",
+      "lcpMs": 7507,
+      "pass": false
+    },
+    {
+      "start": "2026-12-25T07:26:29.549Z",
+      "lcpMs": 7605,
+      "pass": false
+    },
+    {
+      "start": "2026-12-25T07:26:35.062Z",
+      "lcpMs": 6973,
+      "pass": false
+    },
+    {
+      "start": "2026-12-25T07:26:40.929Z",
+      "lcpMs": 7445,
+      "pass": false
+    },
+    {
+      "start": "2026-12-25T07:26:46.859Z",
+      "lcpMs": 7435,
+      "pass": false
+    },
+    {
+      "start": "2026-12-25T07:26:52.560Z",
+      "lcpMs": 5526,
+      "pass": false
+    },
+    {
+      "start": "2026-12-25T07:26:58.847Z",
+      "lcpMs": 7267,
+      "pass": false
+    },
+    {
+      "start": "2026-12-25T07:27:04.504Z",
+      "lcpMs": 7440,
+      "pass": false
+    },
+    {
+      "start": "2026-12-25T07:27:10.351Z",
+      "lcpMs": 7428,
+      "pass": false
+    },
+    {
+      "start": "2026-12-25T07:27:15.960Z",
+      "lcpMs": 7533,
+      "pass": false
+    },
+    {
+      "start": "2026-12-25T07:27:21.592Z",
+      "lcpMs": 7579,
+      "pass": false
+    }
+  ],
+  "version": "12.8.2",
+  "profile": "mobile",
+  "throttling": {
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1474.5600000000002,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4
+  },
+  "method": "simulate"
+}

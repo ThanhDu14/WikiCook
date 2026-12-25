@@ -1,6 +1,33 @@
 # PA5 test report
 *Performed by: Lê Quốc Hưng (test coordination, Codex execution) | Reviewed by: pending | Edited by: Codex under Lê Quốc Hưng’s direction*
 
+## SCRUM-108 · Technical test summary · 25 December 2026
+*Performed by: Codex for Lê Quốc Hưng | Reviewed by: Test Owner pending | Edited by: Codex for Lê Quốc Hưng*
+
+**Ready to rehearse. Release approval is pending.** On the Jira check, all 20 recorded bugs (SCRUM-129–148) were Done. No open S1/S2 was listed. The delayed-session issue and password checklist finding below still need a release decision. Recheck severity and new tickets before signing [SCRUM-101](scrum-101-rc1-2026-12-25.md).
+
+Candidate tests below used `1479de9a`, disposable Docker data and mock AI. The [execution log](test-cases.md) preserves all earlier failures. A focused pass supersedes only the tested defect. It cannot be added to the count of complete manual cases.
+
+| Area | Observed result and limits | Evidence |
+| --- | --- | --- |
+| SCRUM-104 · Registration | 4/4 fixes confirmed. Duplicate email offers reset, invalid link wording is correct, superseded tokens stay invalid, and 26 emoji count as 26. | [SCRUM-131–134](evidence/rc-1479de9a-2026-12-25/auth.json), §5.5 |
+| SCRUM-104 · Full run by Duy | 22 Pass, 1 Fail and 1 Blocked. TC-05 rejected 129 characters correctly but displayed only the minimum length. TC-22 remains deferred. Google success was outside the run. [#224](https://github.com/ThanhDu14/WikiCook/pull/224) fixes the checklist on a separate branch. | [RC-1225](evidence/scrum-104-2026-12-25/results.json), §5.5.1 |
+| SCRUM-93 · T042 | Duy recorded all 12 API checks passing. The quickstart now runs Maven without filtering away tests required for the AI module coverage check. | [T042](scrum-93-t042-2026-12-25.md) |
+| SCRUM-105 · Search | 13 checks for B1–B4 and 4 for B5 passed. Across five home reloads the excluded dish appeared 0 times. The separate featured endpoint has no dietary filter. | [Search](evidence/rc-1479de9a-2026-12-25/b1b4.json), [home](evidence/rc-1479de9a-2026-12-25/b5-results.json) |
+| SCRUM-106 · Cooking | 7/7 fixes confirmed. Chromium used synthetic recipe responses and simulated microphone denial. Desktop and phone widths passed in both themes. Physical devices and recognition in the room remain untested. | [SCRUM-142–148](evidence/rc-1479de9a-2026-12-25/cook.json), [4 resume runs](evidence/rc-1479de9a-2026-12-25/resume.txt), §6.5 |
+| SCRUM-107 · Reviews | The four previously failing assertions passed for SCRUM-135, 130, 136 and 137. The rate-limit check used a controller integration test. A photo and thumbnail survived an app restart. | [API](evidence/rc-1479de9a-2026-12-25/review.json), [controller](evidence/rc-1479de9a-2026-12-25/review-it.json), [media](evidence/rc-1479de9a-2026-12-25/cooksnap.txt), §8.5.1 |
+| Review ownership | **Failed on direct reload 2/2** with delayed session restoration. Sorting restores the owner menu. [#219](https://github.com/ThanhDu14/WikiCook/pull/219) passed 2/2 on its first branch build. A same-account draft regression found in review was then fixed on 5c6186ee. Both create and edit retained text in Chromium with a simulated API. | [Candidate](evidence/rc-1479de9a-2026-12-25/race.json), [ca1926ab](evidence/rc-1479de9a-2026-12-25/review-ca1926ab.json), [5c6186ee](evidence/scrum-107-review-5c6186ee-2026-12-25.txt) |
+| Nutrition N29 | Offline for 16.5 s, the existing estimate retained its disclaimer. Another recipe showed retry without stale values. Synthetic estimate only. | [Result](evidence/rc-1479de9a-2026-12-25/n29.json), [screen](evidence/rc-1479de9a-2026-12-25/n29.png) |
+| Frontend and backend | Vitest 1,361/1,361. Maven clean verify succeeded with 2,232 passed, zero failures/errors and two live-provider skips. JaCoCo service packages, summed counters across modules, 94.79% lines and 83.28% branches. | [Vitest](evidence/rc-1479de9a-2026-12-25/vitest.txt), [Maven and JaCoCo](evidence/rc-1479de9a-2026-12-25/backend.json) |
+| Non-AI load | 100 k6 users for 10 min. All 58,322 responses passed the 200 JSON check, zero 5xx, p95 86.11 ms. Only five public GET variants on a 33-recipe synthetic catalogue. No write or authenticated traffic. | [Workload](evidence/rc-1479de9a-2026-12-25/read.js), [metrics](evidence/rc-1479de9a-2026-12-25/k6.json) |
+| Home LCP | **Failed locally.** Lighthouse 12.8.2 mobile, simulated 4G. 0/20 at or below 2 s. Range 5.526–7.629 s, median 7.443 s. QA host with other work running. Repeat on the demo machine. | [20 samples](evidence/rc-1479de9a-2026-12-25/lcp.json) |
+
+**Separate frontend integration check.** Applied both frontend diffs (#219 at `5c6186ee`, #224 at `30bb79a3`) to a temporary export of `59a83017`. The [results](evidence/scrum-104-107-local-2026-12-25.txt) are local only. No Git tag or RC acceptance is implied.
+
+The 22 December [SCRUM-106 manifest](evidence/scrum-106-2026-12-22/SHA256SUMS) now hashes the checked-in LF bytes. The original four differing hashes matched the same three JSON fixtures and Vitest log with CRLF endings. All 34 files verify.
+
+The first Maven attempt exhausted the test JVM heap. The clean retry used a 2 GiB test heap and a Spring context cache of eight. Surefire forced a test fork to exit after its shutdown timeout. The reactor and coverage checks succeeded. Two initial development-server resume runs timed out under load. The four recorded passes use the Docker frontend.
+
 ## SCRUM-108 · Cross-feature Bug Bash · 16 December 2026
 *Performed by: Lê Quốc Hưng (test coordination, Codex execution) | Reviewed by: pending | Edited by: Codex under Lê Quốc Hưng’s direction*
 

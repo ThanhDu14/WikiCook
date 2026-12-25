@@ -1,0 +1,26 @@
+25 December 2026 · local frontend integration check by Codex for Hưng
+Base 59a8301798ca069d95e3128bae477cbe84f7c1b8, exported src/frontend only.
+Applied the two frontend diffs from their respective merge bases in order.
+#219 5c6186ee1d43b02436698e8fd8b33b352edcbda3
+#224 30bb79a372ccae12e67a435e9a022e474d7be72f
+No release tag, backend traffic, live provider or team sign-off.
+
+npm ci --offline --no-audit --no-fund
+vitest run src/features/auth src/features/reviews src/features/recipe-detail --maxWorkers=4
+npm run build
+Chromium on the built frontend. Network intercepted with synthetic API fixtures.
+For reviews, delay initial refresh 2.6 seconds. Open a new or existing review, type text,
+simulate expiry and recovery with the same account, then switch to a different account ID.
+For registration, check the 8–128 label and error after blur with lengths 7, 8, 128, 129,
+only letters, only digits, and a valid Vietnamese password. No registration request sent.
+
+ Test Files  26 passed (26)
+      Tests  244 passed (244)
+   Start at  14:52:14
+   Duration  18.78s (transform 4.12s, setup 10.13s, collect 15.09s, tests 22.12s, environment 13.26s, prepare 3.90s)
+
+✓ built in 4.01s
+create PASS delayed restore with credentials, preserved same-account text, cleared on account switch
+edit PASS delayed restore with credentials, preserved same-account text, cleared on account switch
+1366 7/7 registration UI checks, no horizontal overflow
+360 7/7 registration UI checks, no horizontal overflow

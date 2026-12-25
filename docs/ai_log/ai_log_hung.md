@@ -157,6 +157,7 @@ Nhật ký của Lê Quốc Hưng (`@LqHung06`), chuẩn hóa ngày **08/12/2026
 | [AI-138](#ai-138) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 22/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-138, không kèm lịch sử chat | Hưng cung cấp kết quả rà soát của Chung, chọn sáu mục cần sửa và yêu cầu Duy review. Chưa ghi nhận Hưng tự chạy lại hoặc Duy duyệt. | Bổ sung 22/12/2026, chưa xác nhận riêng. |
 | [AI-139](#ai-139) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 23/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-139, không kèm lịch sử chat | Hưng yêu cầu sửa SCRUM-148 và nhờ Duy review sau khi Chung báo lỗi trong #211. Chưa ghi nhận Hưng tự chạy lại hoặc Duy duyệt. | Bổ sung 23/12/2026, chưa xác nhận riêng. |
 | [AI-140](#ai-140) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 24/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-140, không kèm lịch sử chat | Hưng yêu cầu sửa bốn lỗi tìm kiếm Hiển ghi nhận trong #210 và mở PR nhờ Hiển review. Chưa ghi nhận Hưng tự kiểm thử lại hoặc Hiển duyệt. | Bổ sung 24/12/2026, chưa xác nhận riêng. |
+| [AI-141](#ai-141) | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận | 25/12/2026, giờ truy cập AI chưa xác nhận | Prompt ở AI-141, không kèm lịch sử chat | Hưng ủy quyền kiểm thử, cập nhật Jira, đóng bảy bug đạt, mở PR và duyệt các PR đủ điều kiện. Hưng xác nhận nhóm chưa tổng duyệt hoặc ký PO. Chưa ghi nhận Hưng tự chạy lại. | Bổ sung 25/12/2026, chưa xác nhận riêng. |
 
 Đã tiếp nhận và đối chiếu các câu trả lời cho AI-001–078, gồm chín lượt trắc nghiệm ngày 08/12/2026. Những mục Hưng không nhớ chi tiết được giữ đúng mức xác nhận chung; các trường giờ, phiên bản ứng dụng hoặc kết quả riêng chưa khôi phục được không bị tự điền. Phần bản gốc và bảng tổng hợp cũ vẫn giữ để truy nguyên, không phải bản xác nhận hiện hành.
 
@@ -306,6 +307,7 @@ Bảng tổng hợp cũ chỉ liệt kê 38 mục; chỉ mục này thay thế v
 | [AI-138](#ai-138) | SCRUM-106 — Sửa G-050-02 đến G-050-07 và kiểm thử hồi quy | 22/12/2026, giờ truy cập AI chưa xác nhận | [Kết quả kiểm thử](../test/scrum-106-cooking-gaps-2026-12-22.md) |
 | [AI-139](#ai-139) | SCRUM-148 — Sửa độ tương phản của hộp thoại tiếp tục nấu | 23/12/2026, giờ truy cập AI chưa xác nhận | [Mã nguồn và test](https://github.com/ThanhDu14/WikiCook/commit/d216a9fbd1403c24acc626373243cdac7bbdc6be), [Trước khi sửa](../test/evidence/scrum-148-2026-12-23/dark-before.png), [sau khi sửa](../test/evidence/scrum-148-2026-12-23/dark-after.png), [chế độ sáng](../test/evidence/scrum-148-2026-12-23/light-after.png) |
 | [AI-140](#ai-140) | SCRUM-105 — Sửa bốn lỗi tìm kiếm B1–B4 | 24/12/2026, giờ truy cập AI chưa xác nhận | [Mã nguồn và test](https://github.com/ThanhDu14/WikiCook/commit/3b79f5a5ecc94d6e40cb1d1aed98f8c94faa2ab1), [Ảnh kiểm thử](../test/evidence/scrum-105-search-fixes-2026-12-24/) |
+| [AI-141](#ai-141) | SCRUM-101, 104, 106–108 — Kiểm thử trước RC và khôi phục nút chỉnh sửa đánh giá | 25/12/2026, giờ truy cập AI chưa xác nhận | [Hồ sơ RC](../test/scrum-101-rc1-2026-12-25.md), [kết quả](../test/test-report.md), [PR #219](https://github.com/ThanhDu14/WikiCook/pull/219) |
 
 ---
 
@@ -5037,6 +5039,20 @@ Codex merge `main @ 9153e21` vào nhánh PR, giải quyết xung đột AI log b
 | 5. Nội dung do AI tạo/sửa | Trên nền main 6b52f178, Codex sửa trang tìm kiếm để chờ khôi phục phiên trước khi lọc dị ứng, xóa kết quả cũ khi truy vấn lỗi, mở đúng /profile/dietary và báo khi API cắt từ khóa còn 100 ký tự. Năm ca mới thất bại trước sửa và đạt sau sửa. Vitest đạt 92/92 ca tìm kiếm và 1.359/1.359 ca frontend. Build thành công, lint có 4 cảnh báo và 0 lỗi. |
 | 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng yêu cầu sửa bốn lỗi tìm kiếm Hiển ghi nhận trong #210 và mở PR nhờ Hiển review. Chưa ghi nhận Hưng tự kiểm thử lại hoặc Hiển duyệt. Codex kiểm tra bằng Chromium với Docker cô lập, dữ liệu giả và AI mock. Mở URL trực tiếp rồi tải lại 5/5 lần vẫn ẩn món có đậu phộng. B2 mô phỏng HTTP 503 rồi thử lại với API thật. B3 mở đúng hồ sơ. B4 kiểm tra mốc 100 và 300 ký tự ở chiều rộng 360 px, chưa thử trên điện thoại thật. |
 | 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Mã nguồn và test](https://github.com/ThanhDu14/WikiCook/commit/3b79f5a5ecc94d6e40cb1d1aed98f8c94faa2ab1). Ảnh giao diện do Codex chụp bằng Chromium gồm [B1 lọc dị ứng](../test/evidence/scrum-105-search-fixes-2026-12-24/b1.png), [B2 lỗi tìm kiếm](../test/evidence/scrum-105-search-fixes-2026-12-24/b2.png), [B3 hồ sơ ăn uống](../test/evidence/scrum-105-search-fixes-2026-12-24/b3.png), [B4 từ khóa dài](../test/evidence/scrum-105-search-fixes-2026-12-24/b4.png). |
+
+<a id="ai-141"></a>
+
+## Mục 141 — SCRUM-101, 104, 106–108 — Kiểm thử trước RC và khôi phục nút chỉnh sửa đánh giá (25/12/2026)
+
+| Trường bắt buộc | Khai báo và trạng thái xác minh |
+| --- | --- |
+| 1. Công cụ, phiên bản và nền tảng | Codex trên Linux, model và phiên bản ứng dụng chưa xác nhận. |
+| 2. Thời gian truy cập (ngày và giờ) | 25/12/2026, giờ truy cập AI chưa xác nhận. Bổ sung ngày 25/12/2026. |
+| 3. Prompt / yêu cầu đầu vào | Tóm lược. Kiểm thử các phần còn thiếu để chuẩn bị RC, sửa lỗi và mở PR, cập nhật Jira, chuẩn bị cho nhóm chạy và ký, rà soát và merge các PR đạt. |
+| 4. Mục đích sử dụng AI | Chuẩn bị bằng chứng kỹ thuật, tách kết quả kiểm thử khỏi xác nhận của PO và PM. |
+| 5. Nội dung do AI tạo/sửa | Codex chạy Docker cô lập, AI mock, kiểm tra cài mới và nâng cấp PA4 trên 1479de9a và 89d5e8ed. Retest đăng ký, tìm kiếm, nấu ăn và đánh giá, cập nhật bằng chứng và chuyển SCRUM-142–148 sang Done. Sửa lỗi tải đánh giá trước khi biết phiên ở #219. Theo góp ý của Duy, tái hiện mất bản nháp rồi sửa tại 5c6186ee. Đạt 125/125 test liên quan và kiểm tra tạo, sửa trên Chromium với API giả lập. Chạy Vitest, Maven, JaCoCo, k6 và Lighthouse. LCP máy kiểm thử vượt ngưỡng. Soạn Test Summary và phiếu ký còn trống. Codex dùng tài khoản được ủy quyền để approve và merge #215–218, #222, #223. Sửa nhãn giới hạn mật khẩu 8–128 ký tự (TC-05) trong [#224](https://github.com/ThanhDu14/WikiCook/pull/224). Kiểm thử cả hai bản sửa trên bản ghép cục bộ, không ký thay nhóm. |
+| 6. Phần sinh viên tự làm, hiệu chỉnh và kiểm chứng | Hưng ủy quyền kiểm thử, cập nhật Jira, đóng bảy bug đạt, mở PR và duyệt các PR đủ điều kiện. Hưng xác nhận nhóm chưa tổng duyệt hoặc ký PO. Chưa ghi nhận Hưng tự chạy lại. |
+| 7. Screenshot hoặc lịch sử chat và minh chứng bổ trợ | Không đính kèm hội thoại. [Hồ sơ RC](../test/scrum-101-rc1-2026-12-25.md), [kết quả](../test/test-report.md), [PR #219](https://github.com/ThanhDu14/WikiCook/pull/219). |
 
 ## C. Bảng tổng hợp cũ — chỉ lưu để đối chiếu lịch sử
 

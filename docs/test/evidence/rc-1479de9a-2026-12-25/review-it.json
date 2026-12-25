@@ -1,0 +1,21 @@
+{
+  "suite": {
+    "name": "com.wikicook.review.controller.ReviewControllerIT",
+    "time": "0.583",
+    "tests": "9",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0"
+  },
+  "passed": [
+    "testToggleHelpfulVote",
+    "testAuthorCannotReviewOwnRecipeReturns403",
+    "testEditOwnReviewSuccess",
+    "testGetRecipeReviewsPublic",
+    "testDuplicateReviewReturns409",
+    "testForgedXForwardedForCannotBypassRateLimit",
+    "testCreateReviewJsonSuccess",
+    "testDeleteOwnReviewAndReReview",
+    "testUnverifiedEmailBlockedOnReviewMutationsAndAllowedOnGet"
+  ]
+}

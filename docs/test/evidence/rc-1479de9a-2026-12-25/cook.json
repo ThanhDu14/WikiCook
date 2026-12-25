@@ -1,0 +1,20 @@
+{
+  "142": {
+    "fullscreen": true,
+    "audio": [
+      "running"
+    ]
+  },
+  "143": "15 s timer, unacknowledged for one minute → Đã quá hạn 1 phút",
+  "144": "Simulated not-allowed → disabled, Vietnamese notice",
+  "145": "Return to /cooking/6391, unchanged window.timeOrigin",
+  "146": "Signed-in member → recipe detail, completion banner and review prompt",
+  "147": "AF 1.4 on recipe with no steps",
+  "148": {
+    "darkTitleAndDescriptionContrast": [
+      15.31,
+      6.19
+    ],
+    "resumedStep": 3
+  }
+}

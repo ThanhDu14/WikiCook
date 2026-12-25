@@ -1,0 +1,132 @@
+{
+  "sha": "1479de9ad22178352414a6d5e377dadf9e9e3901",
+  "run": "2026-12-25T07:18:32.121Z",
+  "aiMode": "mock",
+  "results": [
+    {
+      "bug": "B4",
+      "check": "300 characters",
+      "pass": true,
+      "actual": {
+        "notice": true,
+        "expected": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "bug": "B4",
+      "check": "101 characters",
+      "pass": true,
+      "actual": {
+        "notice": true,
+        "expected": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "bug": "B3",
+      "check": "edit profile from the all-hidden state",
+      "pass": true,
+      "actual": {
+        "path": "/profile/dietary",
+        "peanutSelected": true
+      }
+    },
+    {
+      "bug": "B2",
+      "check": "503 on a later search, then retry",
+      "pass": true,
+      "actual": {
+        "staleResult": false,
+        "errorShown": true,
+        "retryWorks": true
+      }
+    },
+    {
+      "bug": "B4",
+      "check": "100 characters",
+      "pass": true,
+      "actual": {
+        "notice": false,
+        "expected": false,
+        "overflowPx": 0
+      }
+    },
+    {
+      "bug": "B3",
+      "check": "Back returns to filtered results",
+      "pass": true,
+      "actual": {
+        "url": "/search?q=goi",
+        "dish": false
+      }
+    },
+    {
+      "bug": "B1",
+      "check": "guest (no session) still gets results",
+      "pass": true,
+      "actual": {
+        "dish": true,
+        "requests": 1
+      }
+    },
+    {
+      "bug": "B4",
+      "check": "typed in the search box",
+      "pass": true,
+      "actual": {
+        "charsInUrl": 150,
+        "notice": true
+      }
+    },
+    {
+      "bug": "B1",
+      "check": "open URL directly, then F5 x5",
+      "pass": true,
+      "actual": {
+        "dishShown": "0/6",
+        "requests": 6,
+        "withBearer": 6,
+        "notice": "Đã ẩn 1 món theo hồ sơ ăn uống"
+      }
+    },
+    {
+      "bug": "B1",
+      "check": "showHidden=true survives F5 with the warning",
+      "pass": true,
+      "actual": {
+        "dish": true,
+        "badge": true
+      }
+    },
+    {
+      "bug": "B1",
+      "check": "refresh delayed 3 s",
+      "pass": true,
+      "actual": {
+        "leaked": false,
+        "withBearer": "1/1"
+      }
+    },
+    {
+      "bug": "B1",
+      "check": "refresh 503, then recovery",
+      "pass": true,
+      "actual": {
+        "dishDuring": false,
+        "searchesDuring": 0,
+        "dishAfter": false
+      }
+    },
+    {
+      "bug": "INFO",
+      "check": "home page after F5: peanut dish without warning",
+      "pass": true,
+      "actual": {
+        "dish": false,
+        "warning": false,
+        "withBearer": "2/2"
+      }
+    }
+  ]
+}

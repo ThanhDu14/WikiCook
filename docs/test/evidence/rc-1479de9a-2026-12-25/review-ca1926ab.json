@@ -1,0 +1,26 @@
+[
+  {
+    "onReload": 1,
+    "requests": [
+      true
+    ],
+    "write": 0,
+    "afterSort": 1,
+    "allRequests": [
+      true,
+      true
+    ]
+  },
+  {
+    "onReload": 1,
+    "requests": [
+      true
+    ],
+    "write": 0,
+    "afterSort": 1,
+    "allRequests": [
+      true,
+      true
+    ]
+  }
+]

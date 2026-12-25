@@ -1,0 +1,7 @@
+SCRUM-148 · cooking-resume.spec.ts · 1479de9a
+Docker nginx build, Chromium, API intercepts from spec, 1 worker, 90 s budget.
+  ✓  1 [desktop] › e2e/cooking-resume.spec.ts:14:5 › SCRUM-148 resume prompt stays legible in light mode on desktop (3.9s)
+  ✓  2 [desktop] › e2e/cooking-resume.spec.ts:14:5 › SCRUM-148 resume prompt stays legible in dark mode on desktop (3.4s)
+  ✓  3 [phone] › e2e/cooking-resume.spec.ts:14:5 › SCRUM-148 resume prompt stays legible in light mode on @phone (4.3s)
+  ✓  4 [phone] › e2e/cooking-resume.spec.ts:14:5 › SCRUM-148 resume prompt stays legible in dark mode on @phone (3.7s)
+  4 passed (20.2s)
