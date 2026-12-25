@@ -9,7 +9,6 @@
 @import '@fontsource/be-vietnam-pro/latin-600.css';
 @import '@fontsource/be-vietnam-pro/latin-700.css';
 @import './tokens.css';
-@import './soft-editorial.css';
 @import './motion.css';
 
 @tailwind base;
@@ -20,6 +19,14 @@
   /* @fontsource-variable registers the family as "Fraunces Variable". */
   :root {
     --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  }
+
+  /* Avoid downloading web fonts on phones. Keep the same type sizes and line heights. */
+  @media (max-width: 600px) {
+    :root {
+      --font-display: Georgia, serif;
+      --font-body: system-ui, sans-serif;
+    }
   }
 
   body {
