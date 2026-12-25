@@ -44,8 +44,9 @@ export function ReviewSection(props: ReviewSectionProps) {
   // Ownership and helpful votes are viewer-specific. A guest response cannot be reused after refresh.
   if (auth?.status === 'loading') return <p role="status">{strings.section.loading}</p>;
 
-  const viewer = auth?.status === 'authenticated' ? auth.account?.id : undefined;
-  return <ViewerReviews key={viewer ?? 'guest'} {...props} isGuest={viewer == null} />;
+  // A temporary expiry or network failure keeps the same account and its unsent draft.
+  const viewer = auth?.account?.id;
+  return <ViewerReviews key={viewer ?? 'guest'} {...props} isGuest={auth?.status !== 'authenticated'} />;
 }
 
 function ViewerReviews({
