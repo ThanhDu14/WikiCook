@@ -1,0 +1,37 @@
+{
+  "sha": "84f1c173daece94b07fe89c92b7185463cec93a6",
+  "run": "2026-12-25T03:02:27.287Z",
+  "aiMode": "mock",
+  "results": [
+    {
+      "check": "guest at 360 px: rows shown, no overflow",
+      "pass": true,
+      "actual": {
+        "dish": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "check": "member: F5 on the home page x5",
+      "pass": false,
+      "actual": {
+        "dishShown": "5/5",
+        "withBearer": "0/10"
+      }
+    },
+    {
+      "check": "member: refresh delayed 3 s",
+      "pass": false,
+      "actual": {
+        "searchesBeforeSession": 2,
+        "searchBoxUsable": true,
+        "dish": true
+      }
+    },
+    {
+      "check": "member: refresh 503, then recovery",
+      "pass": false,
+      "actual": "script: locator.waitFor: Timeout 12000ms exceeded."
+    }
+  ]
+}

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { useAuth } from '@/features/auth/useAuth';
 import { searchApi } from '../api/searchApi';
 import { ActiveFilterChips } from '../components/ActiveFilterChips';
 import { DietaryNotice, DietaryAllHiddenState } from '../components/DietaryNotice';
@@ -10,6 +9,7 @@ import { Pagination } from '../components/Pagination';
 import { EmptyState, ErrorState, LoadingState } from '../components/ResultStates';
 import { ResultsList } from '../components/ResultsList';
 import { SearchBox } from '../components/SearchBox';
+import { SessionGate } from '../components/SessionGate';
 import { SortSelect } from '../components/SortSelect';
 import { useRecipeSearch } from '../hooks/useRecipeSearch';
 import { parseSearchState, toSearchParams, updateSearchState } from '../lib/searchState';
@@ -17,16 +17,11 @@ import { strings } from '../strings.vi';
 import type { SearchOptions, SearchSort, SearchState } from '../types';
 
 export function SearchResultsPage() {
-  const { status, account } = useAuth();
-  // A reload restores the member asynchronously. Never issue a guest search in the meantime.
-  if (status === 'loading') return <LoadingState />;
-  if (status === 'expired' || (status === 'offline' && !account)) {
-    // Retry session restoration on the same URL before loading personalized results.
-    return <ErrorState onRetry={() => window.location.reload()} />;
-  }
-
-  // Discard the previous account's results even if the query string hasn't changed.
-  return <SearchResults key={account?.id ?? 'guest'} />;
+  return (
+    <SessionGate>
+      <SearchResults />
+    </SessionGate>
+  );
 }
 
 function SearchResults() {

@@ -6,6 +6,7 @@ import { CategoryTile } from '../components/CategoryTile';
 import { QuickFilters } from '../components/QuickFilters';
 import { RecipeRow } from '../components/RecipeRow';
 import { SearchBox } from '../components/SearchBox';
+import { SessionGate } from '../components/SessionGate';
 import { strings } from '../strings.vi';
 import type { RecipeCard as RecipeCardType, SearchResponse, TaxonomyOption } from '../types';
 
@@ -45,28 +46,6 @@ function categorySearches() {
 export function HomePage() {
   const navigate = useNavigate();
   const displayName = useContext(AuthContext)?.account?.displayName;
-
-  // The admin-managed categories (020 FR-009); null while loading, [] when they cannot be loaded.
-  const [categories, setCategories] = useState<TaxonomyOption[] | null>(null);
-  useEffect(() => {
-    let active = true;
-    searchApi.getSearchOptions().then(
-      (options) => active && setCategories(options.categories),
-      () => active && setCategories([]),
-    );
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const [loadCategory] = useState(categorySearches);
-  const loaders = useMemo(() => {
-    const bySlug = new Map<string, () => Promise<SearchResponse>>();
-    (categories ?? []).forEach((c) => bySlug.set(c.slug, () => loadCategory(c.slug)));
-    return bySlug;
-  }, [categories, loadCategory]);
-  const tiles = (categories ?? []).slice(0, MAX_TILES);
-  const rows = CATEGORY_ROWS.filter((row) => loaders.has(row.slug));
 
   const [featured, setFeatured] = useState<RecipeCardType | null>(null);
   const [loadingFeatured, setLoadingFeatured] = useState(true);
@@ -134,6 +113,39 @@ export function HomePage() {
         )}
       </section>
 
+      <SessionGate>
+        <RecipeSections />
+      </SessionGate>
+    </div>
+  );
+}
+
+/** The tiles and rows filled by searches, which hide recipes by the dietary profile of the member (020 FR-018). */
+function RecipeSections() {
+  // The admin-managed categories (020 FR-009); null while loading, [] when they cannot be loaded.
+  const [categories, setCategories] = useState<TaxonomyOption[] | null>(null);
+  useEffect(() => {
+    let active = true;
+    searchApi.getSearchOptions().then(
+      (options) => active && setCategories(options.categories),
+      () => active && setCategories([]),
+    );
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const [loadCategory] = useState(categorySearches);
+  const loaders = useMemo(() => {
+    const bySlug = new Map<string, () => Promise<SearchResponse>>();
+    (categories ?? []).forEach((c) => bySlug.set(c.slug, () => loadCategory(c.slug)));
+    return bySlug;
+  }, [categories, loadCategory]);
+  const tiles = (categories ?? []).slice(0, MAX_TILES);
+  const rows = CATEGORY_ROWS.filter((row) => loaders.has(row.slug));
+
+  return (
+    <>
       {tiles.length > 0 && (
         <section aria-labelledby="categories-heading" className="flex flex-col gap-ds-4">
           <h2 id="categories-heading">Tìm theo loại món</h2>
@@ -171,6 +183,6 @@ export function HomePage() {
           errorText="Không tải được danh sách món."
         />
       ))}
-    </div>
+    </>
   );
 }
