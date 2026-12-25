@@ -1,0 +1,31 @@
+SCRUM-107 / PR #219 / branch only / 25 December 2026
+Vitest 3.2.7, production build, Chromium with simulated API and session events.
+No external provider or team dataset.
+
+Before  ca1926ab + 3 new test cases
+FAIL  src/features/reviews/ReviewSection.test.tsx > retains a draft while the same account is expired
+FAIL  src/features/reviews/ReviewSection.test.tsx > retains a draft while the same account is offline
+FAIL  src/features/reviews/ReviewSection.test.tsx > keeps an edit through reauthentication but clears it when a different account signs in
+Tests  3 failed | 20 skipped (23)
+
+After   5c6186ee1d43b02436698e8fd8b33b352edcbda3
+vitest run src/features/reviews src/features/recipe-detail --maxWorkers=4
+✓ src/features/reviews/components/CooksnapLightbox.test.tsx (6 tests) 382ms
+✓ src/features/reviews/hooks/useReviews.test.ts (4 tests) 882ms
+✓ src/features/reviews/components/ReviewForm.test.tsx (15 tests) 3641ms
+✓ src/features/reviews/ReviewSection.test.tsx (23 tests) 4466ms
+✓ src/features/reviews/components/ReportDialog.test.tsx (6 tests) 677ms
+✓ src/features/reviews/components/ReviewList.test.tsx (9 tests) 651ms
+✓ src/features/reviews/components/ReviewCard.test.tsx (9 tests) 440ms
+✓ src/features/reviews/components/RatingBreakdown.test.tsx (3 tests) 308ms
+✓ src/features/reviews/hooks/useReviewVote.test.ts (5 tests) 173ms
+✓ src/features/reviews/components/DeleteConfirm.test.tsx (3 tests) 240ms
+✓ src/features/reviews/services/reviewApi.test.ts (11 tests) 77ms
+✓ src/features/recipe-detail/pages/RecipeDetailPage.test.tsx (31 tests) 2293ms
+Test Files  12 passed (12)
+Tests  125 passed (125)
+
+Browser probe (simulated 2.6 s refresh delay, expired and refreshed events, then a different account ID)
+create PASS delayed restore with credentials, preserved same-account text, cleared on account switch
+edit PASS delayed restore with credentials, preserved same-account text, cleared on account switch
+Offline recovery is covered by the component tests.
