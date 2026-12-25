@@ -5,7 +5,7 @@
 
 > **Snapshot of `main @ 89d5e8e`.** The earlier RC candidate `1479de9ad22178352414a6d5e377dadf9e9e3901` (25/12/2026 13:49) holds 319 of the 322 entries. The other three are Hiển Mục 70–72, merged by PR #210 right after it. No open PR adds an AI log entry at the cutoff (Appendix B).
 
-> **25 December supplement for Hưng.** [§8.2.1](#821-hưng-follow-up-on-25-december-2026) records the updated gaps and the entry for PR #185. The five logs now contain **327 entries**, including **143 by Hưng**. Appendix B lists the five additions since `89d5e8ed`. The original tables retain their count of 322.
+> **25 December supplement for Hưng.** [§8.2.1](#821-hưng-follow-up-on-25-december-2026) records the new model confirmations, explains the 63 assigned time slots and links to the entry for PR #185. The five logs now contain **327 entries**, including **143 by Hưng**. Appendix B lists the five additions since `89d5e8ed`. The original tables retain their count of 322.
 
 ## Document Responsibility and Revision History
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -115,7 +115,7 @@ Rows can add up to more than the member's entry count, because an entry naming t
 
 | Member | Tools, versions and platforms recorded |
 |---|---|
-| Hưng | Google Antigravity with Gemini 3.8 Flash for specs 040/050, Spec Kit plan/tasks/analyze, sprint reports and backend 040 (Mục 1–24, 27). OpenCode with GPT-6.1-sol (Mục 14) and OpenCode/Antigravity (Mục 25). Claude Code CLI on Linux with Claude Sonnet 5.5, Opus 5.5 and Haiku 5.5 (Mục 26, 28–37). Google Antigravity CLI with Gemini 4 (Mục 38). OpenAI Codex desktop on Linux with Codex 6.1 Sol (High), confirmed by Hưng on 08/12, for Mục 39–78; Mục 77 also used Antigravity with Gemini 4 Hydrogen. Codex on Linux with model unconfirmed for Mục 79–99, 101, 102 and 104–140 (09–24/12). Google Antigravity CLI, model unconfirmed, for Mục 100 and 103 (14/12). Supporting tools: Git/GitHub CLI, Atlassian MCP, Docker, Playwright/Chromium, Vitest. |
+| Hưng | Google Antigravity with Gemini 3.8 Flash (Mục 1–13, 15–18, 24 and 27) and Gemini of unspecified version (Mục 19–23). OpenCode with GPT-6.1-sol (Mục 14) and OpenCode/Antigravity (Mục 25). Claude Code CLI on Linux with Claude Sonnet 5.5, Opus 5.5 and Haiku 5.5 (Mục 26, 28–37). Google Antigravity CLI with Gemini 4 (Mục 38). OpenAI Codex desktop on Linux with Codex 6.1 Sol (High), confirmed by Hưng on 08/12, for Mục 39–78; Mục 77 also used Antigravity with Gemini 4 Hydrogen. At the original cutoff, the model was unconfirmed for Codex on Linux (Mục 79–99, 101, 102 and 104–140) and Google Antigravity CLI (Mục 100 and 103). See [§8.2.1](#821-hưng-follow-up-on-25-december-2026) for the confirmed models. Supporting tools: Git/GitHub CLI, Atlassian MCP, Docker, Playwright/Chromium, Vitest. |
 | Hiển | Claude via claude.ai with Opus 5.5 (Mục 1). Claude Code inside Google Antigravity with Opus 5.5 or Sonnet 5.5 (Mục 2–10). Claude Code 2.1.296 VS Code extension on Windows 11, mostly Sonnet 5.5 with some Opus 5.5 turns (Mục 11–58, 60, 61). Claude Code in VS Code or Antigravity IDE with Sonnet 5.5 (Mục 59, 62–69) and Opus 5.6 (Mục 70–72); Mục 62–72 give no Claude Code version. |
 | Dự | Claude Code 2.1.287–2.1.346 with Claude Opus 5.5 in an Ubuntu Linux terminal for every entry. Also Atlassian MCP, `gh`, the Claude in Chrome extension (Mục 31–33, 41) and AWS CLI (Mục 31). |
 | Duy | Claude Code 2.1.294–2.1.351 with Claude Opus 5.5 in VS Code or Antigravity IDE (Mục 37–38) on Windows 11, with Claude Code subagents (Claude Sonnet in Mục 28, general-purpose in Mục 29–35, seven parallel agents in Mục 37). Google Antigravity with Gemini Flash (Mục 18–19), Gemini 4 Argon (Mục 22), Gemini 4 Hydrogen via `agy` 1.5.11 (Mục 25) and Gemini 4 Neon (Mục 36). |
@@ -247,17 +247,19 @@ Counts are entries that have the field or section. "Prompt / AI output / Decisio
 #### 8.2.1. Hưng follow-up on 25 December 2026
 *Performed and edited by: Codex for Lê Quốc Hưng | Reviewed by: pending*
 
-The [updated log](../../../ai_log/ai_log_hung.md) has 143 numbered entries. The two indexes cover the same IDs. Field 7 now provides local session references for the newly matched OpenCode, Codex and Antigravity records. No transcripts are attached. **63 entries still lack an access hour and 33 lack a model or model version.** An entry can lack both fields. The three entries added since the cutoff have both fields.
+The [updated log](../../../ai_log/ai_log_hung.md) has 143 numbered entries. The two indexes cover the same IDs. Field 7 now provides local session references for the newly matched OpenCode, Codex and Antigravity records. No transcripts are attached. **80 entries have a recorded access time and 63 have an assigned time only.** At least one model version is recorded for 138 entries. The Gemini version is still unknown in five Gemini entries and the Gemini portion of one mixed entry. The three entries added since the cutoff have both a recorded time and a named model version.
 
 | Check | At `89d5e8ed` (140 entries) | Change within those 140 | Current branch (143 entries) |
 | --- | ---: | ---: | ---: |
-| Access hour recorded | 6 | +71 | 80 |
-| Access hour missing | 134 | −71 | 63 |
-| Model and version named | 72 | +35 | 110 |
-| Model or model version missing | 68 | −35 | 33 |
+| Recorded or owner-confirmed access time | 6 | +71 | 80 |
+| Actual access time unverified | 134 | −71 | 63 |
+| At least one model version named | 72 | +63 | 138 |
+| No model version named | 68 | −63 | 5 |
 
-- **Time evidence.** Hưng confirmed the existing times in 1–13 and 15–38. Approximate intervals remain estimates. The matching OpenCode request for 14 was sent at 00:00 ICT on 25 October. Local Codex request timestamps supply 102 and 109–140. Entries 136 and 137 refer to one request covering two tasks. Entry 77 still has an hour for its Antigravity portion only, consistent with the original count. Missing hours are 41–44, 46–76, 78–99, 101 and 104–108.
-- **Model evidence.** Hưng confirmed GPT-6.3 Astra for Codex sessions from 17 December only (102, 109–141 and 143). The Antigravity CLI session on 14 December records Gemini 4 Neon, switching from High to XHigh at 13:32, covering 100 and 103. Missing versions remain in 19–23 and 25, and the Codex model is unconfirmed in 79–99, 101 and 104–108. These two entries now count under Gemini. Application build numbers are recorded separately from model versions.
+- **Time evidence.** Hưng confirmed the existing times in 1–13 and 15–38. Approximate intervals remain estimates. The matching OpenCode request for 14 was sent at 00:00 ICT on 25 October. Local Codex request timestamps supply 102 and 109–140. Entries 136 and 137 refer to one request covering two tasks. Entry 77 still has an hour for its Antigravity portion only, consistent with the original count.
+- **Assigned time slots.** At Hưng’s request, entries 41–44, 46–76, 78–99, 101 and 104–108 carry a separate **Giờ quy ước** label. Each day’s 08:00–20:00 ICT window is split evenly among the entries missing a time. Each entry gets the midpoint of its interval in ID order. The five entries dated 5–6 December retain that range and are grouped under 5 December for the calculation. These slots are excluded from the 80 recorded times and cannot establish actual session order or duration.
+- **Codex.** Hưng confirmed GPT 6.2 Sol for 27 entries from 9–16 December (79–99, 101 and 104–108). GPT-6.3 Astra applies only to Codex sessions from 17 December (102, 109–141 and 143). Application versions remain separate from model versions.
+- **OpenCode and Antigravity.** Hưng also confirmed GPT 6.2 Sol for the OpenCode part of [AI-025](../../../ai_log/ai_log_hung.md#ai-025). That entry counts once under “at least one model version named”. The Antigravity part still lacks a Gemini version, as do AI-019–023. The Antigravity CLI record from 14 December identifies Gemini 4 Neon for 100, 103 and 142, with a switch from High to XHigh at 13:32. Entries 100 and 103 now count under Gemini.
 - **Deferred work.** The 14 December [email countdown repair](https://github.com/ThanhDu14/WikiCook/pull/185) used Antigravity. Hưng selected the repair and requested parallel work. The agent performed the tests. Hiển approved and merged it on 15 December. Its new entry is [AI-142](../../../ai_log/ai_log_hung.md#ai-142) because AI-102 already covers SCRUM-97.
 
 ### 8.3. Status of the v0.1 findings
