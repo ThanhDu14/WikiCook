@@ -1,6 +1,8 @@
 # EXISTING APP SURVEY
 
 ## DOCUMENT METADATA & RESPONSIBILITY MATRIX
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
 | Section | Content | Performed by (Author) | Reviewed by | Edited by |
 | :---: | :--- | :---: | :---: | :---: |
 | **Section 1** | Survey of App 1: MyFridgeFood | **Trần Nguyễn Công Chung (itzchugnn)** | Mai Văn Hiển (MaiHien3507) | **Lê Quốc Hưng (LqHung06)** |
@@ -12,6 +14,15 @@
 | **Section 7** | UI/UX Screenshots & Analysis | **Nguyễn Thành Dự (ThanhDu14)** | Nguyễn Đức Duy (DucDuyNguyen15-IT) | **Lê Quốc Hưng (LqHung06)** |
 | **Section 8** | Key Takeaways & Opportunities | **Nguyễn Thành Dự (ThanhDu14)** | Nguyễn Đức Duy (DucDuyNguyen15-IT) | **Lê Quốc Hưng (LqHung06)** |
 | **Section 9** | Cross-App Comparison Summary | **Trần Nguyễn Công Chung (itzchugnn) & Nguyễn Thành Dự (ThanhDu14)** | Nguyễn Đức Duy (DucDuyNguyen15-IT) | **Lê Quốc Hưng (LqHung06)** |
+| **Final product notes** *(v3.2)* | Notes in Sections 8.1 and 9.2 | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | Trần Nguyễn Công Chung (itzchugnn), pending | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** |
+
+### Revision History
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
+| Date | Version | Description | Author |
+| :---: | :---: | :--- | :--- |
+| **08/10/2026** | `v1.0` | PA1 version (first commit 28/09/2026); earlier changes are in the Git history of this file. | Trần Nguyễn Công Chung (`itzchugnn`), Nguyễn Thành Dự (`ThanhDu14`) |
+| **25/12/2026** | `v3.2` | Final Edition (`SCRUM-109`), checked against the RC candidate `89d5e8e`: the survey is kept as written, and a *Final product* note in Sections 8.1 and 9.2 states where the product differs from the PA1 plan. An attribution line is added under the sub-section headers that had none. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 
 ---
 
@@ -19,6 +30,8 @@
 *Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 ### 1.1. MyFridgeFood (myfridgefood.com)
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Lê Quốc Hưng (LqHung06)*
+
 * **Website URL:** [https://www.myfridgefood.com/](https://www.myfridgefood.com/)
 * **Platform:** Responsive Website (Server-rendered, jQuery-based) with companion mobile apps (iOS & Android via PhoneGap).
 * **Target Audience:** Anyone who wants to cook a meal using ingredients they already have at home — particularly home cooks, college students, and budget-conscious families.
@@ -85,6 +98,7 @@ Comparative feature matrix between **MyFridgeFood (`myfridgefood.com`)** and **W
 *Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 ### 3.1. Screenshots
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 #### Figure 1: Homepage — Quick Kitchen Ingredient Checklist
 ![Homepage Quick Kitchen mode](../assets/screenshots/app1-myfridgefood/home-page.png)
@@ -116,6 +130,7 @@ Comparative feature matrix between **MyFridgeFood (`myfridgefood.com`)** and **W
 ---
 
 ### 3.2. UI/UX Analysis
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 #### Strengths:
 * **Immediate Core Value (Zero Friction):** No landing page, no hero section, no marketing copy — the ingredient checklist is displayed immediately on page load, delivering value within seconds.
@@ -138,12 +153,16 @@ Comparative feature matrix between **MyFridgeFood (`myfridgefood.com`)** and **W
 *Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 ### 4.1. Key Takeaways for WikiCook:
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Lê Quốc Hưng (LqHung06)*
+
 1. **"What Can I Cook?" is a Proven Need:** MyFridgeFood's enduring popularity validates that deciding what to cook is a real, widespread pain point. WikiCook answers it through multi-criteria recipe filtering (Module 3.2) and the AI Weekly Meal Planner; searching by on-hand ingredients is a candidate for a later release.
 2. **Immediate Value Delivery:** Placing the core tool (ingredient selector) front-and-center on the homepage — no scrolling, no intro — dramatically reduces time-to-value. WikiCook should adopt this principle.
 3. **Quick Presets:** The "Quick Kitchen" concept (a short list of the most common choices before the full list) saves significant user effort. WikiCook should apply the same idea to its filters with one-tap presets such as "Under 30 minutes" or "Vegetarian".
 4. **User-Generated Content Grows the Database:** Community recipe submission is a cost-effective way to scale the recipe library. WikiCook should make contribution easy and rewarding.
 
 ### 4.2. Breakthrough Opportunities & Differentiators for WikiCook:
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Lê Quốc Hưng (LqHung06)*
+
 1. **Structured Ingredient Data:** MyFridgeFood stores ingredients as plain text. WikiCook records each ingredient with a quantity and unit (Module 3.6), which enables portion scaling, merged shopping lists (Module 3.4) and LLM-based nutrition and allergen tags (Module 3.9). Substitution tips (e.g., "no fish sauce? use soy sauce + lime") come from community reviews (Module 3.7), not from AI-generated recipes.
 2. **Modern Input UX:** Replace MyFridgeFood's text-heavy checkbox wall and single long submission form with chip-based filters and a step-by-step recipe creation wizard (Module 3.6) that validates each step before moving on.
 3. **Nutritional & Dietary Intelligence:** Automatically attach calorie/macro breakdowns and allergen/dietary safety tags (Gluten-Free, Vegetarian, etc.) to every recipe — something MyFridgeFood completely lacks.
@@ -155,6 +174,8 @@ Comparative feature matrix between **MyFridgeFood (`myfridgefood.com`)** and **W
 *Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 ### 5.1. Ăn Gì Ngon (angingon.com)
+*Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Edited by: Lê Quốc Hưng (LqHung06)*
+
 * **Website URL:** [https://www.angingon.com/](https://www.angingon.com/)
 * **Platform:** Responsive Web Application (Single Page Application / Progressive Web App - Astro Framework & TailwindCSS).
 * **Target Audience:** Homemakers, independent young adults, and Vietnamese families seeking daily cooking recipes, kitchen tips, and kitchen appliance reviews.
@@ -222,6 +243,7 @@ Comparative feature matrix between **Ăn Gì Ngon (`angingon.com`)** and **WikiC
 *Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 ### 7.1. Screenshots
+*Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 #### Figure 7: Recipe Library Page & Multi-dimensional Filtering
 ![Recipe Library Page with left sidebar filters](../assets/screenshots/app2-angingon/search-filter.png)
@@ -246,6 +268,7 @@ Comparative feature matrix between **Ăn Gì Ngon (`angingon.com`)** and **WikiC
 ---
 
 ### 7.2. UI/UX Analysis
+*Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 #### 🟢 Strengths:
 * **Minimalist & Modern Interface:** Deep red-orange and white color scheme, with serif typography for article headlines creating a professional editorial feel.
@@ -266,12 +289,18 @@ Comparative feature matrix between **Ăn Gì Ngon (`angingon.com`)** and **WikiC
 *Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 ### 8.1. Key Takeaways for WikiCook:
+*Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Edited by: Lê Quốc Hưng (LqHung06)*
+
 1. **Search as the Homepage Entry Point:** Ăn Gì Ngon's prominent search bar in the hero section gives users an immediate starting point. WikiCook should adopt a prominent keyword search with filters on its homepage (Module 3.2), while focusing its AI on weekly meal planning rather than search.
 2. **Effective Multi-dimensional Sidebar Filters:** Checkboxes by Category / Post Type / Difficulty help users refine results quickly — WikiCook should expand this to include filters for Calories & Allergens.
 3. **Meal Planner + AI Menu Generation:** Ăn Gì Ngon implements this feature effectively. WikiCook can excel further with a drag-and-drop interface and automated shopping list aggregation.
 4. **Clean Design Focused on Food Photography:** High-quality imagery and clean layouts significantly improve user retention.
 
+*Final product (v3.2):* search has a calories filter; allergens are not a filter but come from the dietary profile, which hides conflicting recipes. In the planner, dishes are moved with a "Move to" menu instead of drag-and-drop.
+
 ### 8.2. Breakthrough Opportunities & Differentiators for WikiCook:
+*Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Edited by: Lê Quốc Hưng (LqHung06)*
+
 1. **Hands-Free Cooking Mode:** Ăn Gì Ngon displays recipes as static scrollable blogs. WikiCook innovates with a large-font fullscreen interface accompanied by concurrent multi-step timers.
 2. **2-Way Cooking Community:** Ăn Gì Ngon operates on a 1-way model (editorials only). WikiCook allows users to contribute recipes, post 5-star reviews, and share Cooksnaps.
 3. **Nutritional Personalization & Allergen Warnings:** Ăn Gì Ngon lacks nutritional analysis. WikiCook automatically calculates Calories/Macros and attaches food safety labels (Gluten-Free, Dairy-Free, etc.).
@@ -284,6 +313,7 @@ Comparative feature matrix between **Ăn Gì Ngon (`angingon.com`)** and **WikiC
 This section compares both surveyed apps side by side and summarizes what WikiCook will reuse and where it will differ.
 
 ### 9.1. Features the Existing Apps Have in Common
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) & Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 | Feature | MyFridgeFood | Ăn Gì Ngon | Notes |
 | :--- | :---: | :---: | :--- |
@@ -297,6 +327,7 @@ This section compares both surveyed apps side by side and summarizes what WikiCo
 **Summary:** Both apps cover recipe browsing, recipe detail pages, basic filtering and bookmarks. Neither app combines community contribution with meal planning, and neither supports the cook while cooking.
 
 ### 9.2. What WikiCook Will Do Differently or Better
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) & Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 | Gap in Existing Apps | WikiCook Response | Module |
 | :--- | :--- | :---: |
@@ -308,7 +339,10 @@ This section compares both surveyed apps side by side and summarizes what WikiCo
 | Ăn Gì Ngon's AI menu and shopping list are basic. | AI Weekly Meal Planner grounded in WikiCook recipes with allergen checks, plus a shopping list merged and grouped by supermarket aisle. | 3.3, 3.4, Section 4 of the proposal |
 | Bookmarks are a single flat list in both apps. | Custom themed collections. | 3.8 |
 
+*Final product (v3.2):* calories and macronutrients are estimated by the LLM, but allergen warnings come from ingredient–allergen links curated by moderators (Vision §5.9).
+
 ### 9.3. UI/UX Patterns WikiCook Will Adopt
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) & Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 | Pattern | Source | Where WikiCook Uses It |
 | :--- | :--- | :--- |

@@ -4,17 +4,19 @@
 **Project Name:** WikiCook — Intelligent Culinary & Meal Planning Ecosystem  
 **Document Title:** Detailed Use-Case Specifications covering all 10 Vision §5 Product Features (68 Use Cases)  
 **Sprint Cycle:** Sprint 05 (Project Assignment 5 — final product documents, `SCRUM-109`); second edition Sprint 04 (PA4 Part A); first edition Sprint 03 (PA3 Part D)  
-**Document Version:** 3.1.1 (Final Edition, final sync: status and test trace of all 68 use cases on `main` at `9153e21`, re-checked on `775b976` on 18/12/2026, `SCRUM-109`; `v3.0` of 08/12/2026; second edition `v2.0` – `v2.1.1`, Sprint 04; first edition `v1.0` – `v1.4`, Sprint 03)  
-**Status:** Final, review pending *(Aligned with Use-Case Model `v3.1` and the final product on `main` at `9153e21`, 16/12/2026; reviewers Trần Nguyễn Công Chung and Mai Văn Hiển, pending)*
+**Document Version:** 3.2 (Final Edition, release-candidate sync: status and test trace of all 68 use cases on the RC candidate `89d5e8e`, 25/12/2026, `SCRUM-109`; `v3.1` of 16/12/2026 and `v3.1.1` of 18/12/2026; `v3.0` of 08/12/2026; second edition `v2.0` – `v2.1.1`, Sprint 04; first edition `v1.0` – `v1.4`, Sprint 03)  
+**Status:** Final, review pending *(Aligned with Use-Case Model `v3.2` and the RC candidate `89d5e8e`, 25/12/2026, which has no release tag yet; reviewer Trần Nguyễn Công Chung, pending)*
 
 ---
 
 ## DOCUMENT METADATA & RESPONSIBILITY MATRIX
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 | Document Section | Section Title | Performed by (Author) | Reviewed by | Edited by | Jira Task |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | **Section 0** *(v3.0)* | Final Product Implementation Status (all 68 use cases) and the `v3.0` corrections in Sections 7, 10 and 13 | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Trần Nguyễn Công Chung (itzchugnn)**, pending | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | `SCRUM-109` |
 | **Section 0** *(v3.1)* | Final status and traceability (screen, API, test evidence) of all 68 use cases, and the `v3.1` corrections in Sections 1, 2, 6, 7, 10, 11, 12, 13, 14 and 16 | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Trần Nguyễn Công Chung (itzchugnn)** and **Mai Văn Hiển (MaiHien3507)**, pending | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | `SCRUM-109` |
+| **Section 0** *(v3.2)* | Status and traceability re-checked on the RC candidate `89d5e8e`, and the `v3.2` notes in Sections 1, 2, 6, 9, 10, 12, 13, 14 and 15 | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Trần Nguyễn Công Chung (itzchugnn)**, pending | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | `SCRUM-109` |
 | **Section 1** | Use-Case Specifications for Feature 040: Smart Shopping List (`UC-040-01` – `UC-040-05`) | **Lê Quốc Hưng (LqHung06)** | **Trần Nguyễn Công Chung (itzchugnn)** | **Lê Quốc Hưng (LqHung06)** | `SCRUM-53` |
 | **Section 2** | Use-Case Specifications for Feature 050: Cooking Mode (`UC-050-01` – `UC-050-05`) | **Lê Quốc Hưng (LqHung06)** | **Trần Nguyễn Công Chung (itzchugnn)** | **Lê Quốc Hưng (LqHung06)** | `SCRUM-53` |
 | **Section 3** | Traceability Matrix (Requirements & User Stories to Use Cases) | **Lê Quốc Hưng (LqHung06)** | **Trần Nguyễn Công Chung (itzchugnn)** | **Lê Quốc Hưng (LqHung06)** | `SCRUM-53` |
@@ -34,6 +36,7 @@
 | **Section 17** | Traceability, Screen Mapping & Open Questions for Features 030, 031 & 090 | **Nguyễn Thành Dự (ThanhDu14)** | **Lê Quốc Hưng (LqHung06)** | **Nguyễn Thành Dự (ThanhDu14)** | `SCRUM-52` |
 
 ### Revision History
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 | Date | Version | Description | Author |
 | :---: | :---: | :--- | :--- |
@@ -48,6 +51,7 @@
 | **08/12/2026** | `v3.0` | Final Edition (`SCRUM-109`), checked against the final product on `main` at `d580fbb` (backend controllers, frontend routes, Spec Kit `tasks.md`) and mirrored on Use-Case Model `v3.0`. **Added:** Section 0 with the implementation status of all 68 use cases (45 Implemented, 8 Partial, 8 In progress in open PRs #134 and #143, 7 Not built) and a *Final status (v3.0)* note under every use case that is not fully implemented or whose flow changed. **Corrected to the code:** `UC-060-01` / `UC-060-03` / `UC-060-04` (submit needs a verified e-mail, `403 EMAIL_NOT_VERIFIED`; the recipe stays `PENDING` until a Moderator decides; resubmission from `REVISION_REQUESTED`; withdraw; `409`/`422`/`429` codes; limit of 10 submissions per rolling 24 hours; step photos, copy, delete, archive and restore not built); `UC-011-03` / `UC-011-04` (implemented in PR #136; a Google-only account re-authenticates with a one-time e-mail link, PR #139, instead of Google `intent=reauth`); `UC-070-08` and `UC-100-02` (Moderator hide and restore implemented, `[OQ-070-18]` closed); `UC-060-07` / `UC-100-01` (separate ingredient-proposal queue). No use case added, removed or renumbered; flows of use cases that are not built are kept as the approved specification. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 | **16/12/2026** | `v3.1` | Final sync (`SCRUM-109`) with `main` at `9153e21`, mirrored on Use-Case Model `v3.1`. **Section 0** now traces every use case to its screen, its API and its test evidence with the last recorded result, and lists the gaps (Section 0.1). **Status changed:** PR #119, #134, #143 and #150 are merged, so `UC-020-06`, `UC-030-02`, `UC-030-05`, `UC-040-02`, `UC-050-01`, `UC-080-01` – `04` and `UC-090-01` – `05` are Implemented and `UC-040-05` is Partial; *Not built* is renamed *Deferred* (59 Implemented, 4 Partial, 5 Deferred). A *Final status (v3.1)* line is added under each use case whose status changed. **Corrected to the code:** `UC-011-04` keeps a deleted account's Cooksnaps anonymously (spec `011` FR-031, FR-035 of 09/12/2026; PR #187) and re-authenticates a Google-only account by e-mail link; `UC-070-01` AF 1.11 is enforced (PR #188, `SCRUM-130`) and the deleted author is shown as "Người dùng đã xóa" (`[OQ-070-10]`, `[OQ-070-14]` and the Cooksnap part of `[OQ-011-07]` resolved); `UC-100-03`: lifting a suspension or ban is Administrator-only, the error codes are `ACCESS_DENIED` and `SUSPENSION_LIMIT_EXCEEDED`, sessions are revoked in the database (no Redis); `UC-100-01` AF 1.4b (moderator presence) is deferred and `[OQ-100-03]` closed. No use case added, removed or renumbered. The `v3.0` row was approved and merged on GitHub by Nguyễn Thành Dự on 09/12/2026 (PR #151); no review by Trần Nguyễn Công Chung is recorded there. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 | **18/12/2026** | `v3.1.1` | Re-checked on `main` at `775b976` after Hiển's review of PR #194: #189, #190 and #191 are merged (Section 0.1, `UC-090-04`); the checklist has two views, by dish and by aisle (PR #189), and the copy item is "Sao chép" in the options menu (`UC-040-03`, `UC-040-05`); the 090 quickstart N1 – N29 was run on 16/12 (`UC-090-01`); the four `TC` §8 Fail rows are fixed by PR #188 and #190, retest not yet recorded (`UC-070-01`, `[OQ-070-12]`); `UC-100-03` AF 3.5 and the AI-planner cancel endpoint are clarified. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
+| **25/12/2026** | `v3.2` | Release-candidate sync (`SCRUM-109`) with the RC candidate `89d5e8e` (no tag yet), after the pull requests #196 – #214, mirrored on Use-Case Model `v3.2`. **Status changed:** `UC-070-06` is Implemented (PR #209); totals are 60 Implemented, 4 Partial, 4 Deferred. **Section 0:** test evidence replaced by the latest committed run with its build; Section 0.1 lists the fixes that still wait for a formal rerun. **Notes added** where the code changed or differs: `UC-010-01`, `UC-011-05`, `UC-020-03`, `UC-031-01`, `UC-040-02`, `UC-050-01`, `UC-070-06`, `UC-100-06`, `[OQ-070-17]`, `[OQ-100-01]`. **Product Owner decisions (25/12/2026):** the prompt on the Recipe Detail page and no prompt for a Guest are accepted (`UC-070-06`, `[OQ-070-17]` closed); `UC-100-06` AF 6.2 follows the product; the purge of unverified accounts and the search rate limit are deferred. An attribution line is added under the sub-section headers that had none. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 
 > [!NOTE]
 > **Review record, Sections 9, 10 and 12 (`v2.0`, `SCRUM-71`).** Reviewer: Trần Nguyễn Công Chung (`itzchugnn`), 20–21/11/2026, PR #109. Written down by Lê Quốc Hưng from the reviewer's notes on PR #109 and checked again against `main` at `84844a6` (21/11/2026); four details of those notes are corrected here.
@@ -63,26 +67,26 @@
 
 ---
 
-## 0. FINAL PRODUCT IMPLEMENTATION STATUS AND TRACEABILITY (v3.1)
+## 0. FINAL PRODUCT IMPLEMENTATION STATUS AND TRACEABILITY (v3.2)
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) and Mai Văn Hiển (MaiHien3507), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
-This section records what the final product on `main` delivers for each use case and traces it to its screen, its API and its test evidence. Version `3.1` re-checks it on `main` at `9153e21` (16/12/2026), after PR #119, #134, #143 and #150 were merged; it replaces the `v3.0` table of 08/12/2026 (45 Implemented, 8 Partial, 8 In progress, 7 Not built; see the Revision History). Sources: the frontend routes in `src/frontend/src/app/routes.tsx`, the controllers under `src/backend/wikicook-app/src/main/java/com/wikicook/`, the Flyway migrations `V001` – `V506` and the test reports under `docs/test/`. The status values are those of Use-Case Model `v3.1`, Section 1.2:
+This section records what the final product on `main` delivers for each use case and traces it to its screen, its API and its test evidence. Version `3.2` re-checks it on the release-candidate commit `89d5e8e` (25/12/2026), after the pull requests #196 – #214 were merged; no release tag exists yet. The commit is the candidate recorded on `SCRUM-101` (25/12/2026); its code is identical to `1479de9`, the merge of PR #214. It replaces the `v3.1` table of 16/12/2026 (59 Implemented, 4 Partial, 5 Deferred; see the Revision History). Sources: the frontend routes in `src/frontend/src/app/routes.tsx`, the controllers under `src/backend/wikicook-app/src/main/java/com/wikicook/`, the Flyway migrations `V001` – `V508` and the test reports under `docs/test/`. The status values are those of Use-Case Model `v3.2`, Section 1.2:
 
 - **Implemented** — the screen and the API of the flow both exist on `main`.
 - **Partial** — part of the flow is on `main`; the missing part is named in the table.
 - **Deferred** — no code on `main` (written "Not built" in `v3.0`); kept as a planned increment after the final release.
 
-The specifications in Sections 1 – 17 keep the approved behaviour of each use case. Where the code differs, a *Final status* note directly under the use-case title says so (`v3.0`, and `v3.1` where the status changed since), and some flows are corrected in place (marked *v3.0* or *v3.1*). Deferred use cases are **not** delivered by the final product, even though their flows below are written in full.
+The specifications in Sections 1 – 17 keep the approved behaviour of each use case. Where the code differs, a *Final status* note directly under the use-case title says so (`v3.0`, and `v3.1` or `v3.2` where something changed since), and some flows are corrected in place (marked *v3.0* or *v3.1*). Deferred use cases are **not** delivered by the final product, even though their flows below are written in full.
 
-**Totals (`v3.1`):** 59 Implemented, 4 Partial, 5 Deferred (68 use cases).
+**Totals (`v3.2`):** 60 Implemented, 4 Partial, 4 Deferred (68 use cases).
 
-**How to read the "Test evidence" column.** `TC` is [`docs/test/test-cases.md`](../test/test-cases.md). The result is the last recorded one, with its build; a use case with "none recorded" has unit and integration tests in its Spec Kit `tasks.md` but no manual or acceptance run in `docs/test/`. A recorded run is not claimed to be repeated on `9153e21`. Functional requirements are traced to tests in the per-feature matrices where they exist: `010` in `TC` §3.1, `011` in [`011-traceability.md`](../test/011-traceability.md) (40/40 scenarios and 46/46 FR carry at least one test), `090` in [`090-nutrition-traceability.md`](../test/090-nutrition-traceability.md). The other features have no FR-to-test matrix (Section 0.1).
+**How to read the "Test evidence" column.** `TC` is [`docs/test/test-cases.md`](../test/test-cases.md). The result is the last recorded one, with its build; a use case with "none recorded" has unit and integration tests in its Spec Kit `tasks.md` but no manual or acceptance run in `docs/test/`. A recorded run is not claimed to be repeated on `89d5e8e`. Short names used below: *RC retest* is [`scrum-105-rc-retest-2026-12-23.md`](../test/scrum-105-rc-retest-2026-12-23.md), *bug closure* is the retest table of 20/12 on `fce8a54` in the [management audit](../management/reports/sprint-05/scrum-115-management-audit.md), *cooking fixes* is [`scrum-106-cooking-gaps-2026-12-22.md`](../test/scrum-106-cooking-gaps-2026-12-22.md), *mock run* is [`rc-mock-2026-12-18.md`](../test/rc-mock-2026-12-18.md), *integration run* is [`pa5-integration-2026-12-18.md`](../test/pa5-integration-2026-12-18.md) and *smoke 080/100* is [`test-report.md`](../test/test-report.md) (16/12, `9153e21`). Functional requirements are traced to tests in the per-feature matrices where they exist: `010` in `TC` §3.1, `011` in [`011-traceability.md`](../test/011-traceability.md) (40/40 scenarios and 46/46 FR carry at least one test), `090` in [`090-nutrition-traceability.md`](../test/090-nutrition-traceability.md). The other features have no FR-to-test matrix (Section 0.1).
 
 **Terms used on `main`.** A recipe sent for review has the status `PENDING` (`recipes.status`, `V202__recipes.sql`: `DRAFT`, `PENDING`, `PUBLISHED`, `REJECTED`, `REVISION_REQUESTED`, `ARCHIVED`); there is no status `PENDING_REVIEW`. "Staff" in Section 13 means a Moderator or an Administrator, not a separate role (Use-Case Model `v3.1`, Section 2.1).
 
 | UC ID | Use Case | Status on `main` | Screen (route) | API on `main` (`/api/v1`) | Test evidence → last recorded result |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `UC-010-01` | Register Account & Verify Email | **Implemented** | `/register`, `/check-email`, `/verify-email` | `POST /auth/register`, `/auth/verification/confirm`, `/resend` | `TC` §5 (24 cases), build `d580fbb`, 08/12: 18 Pass, 5 Fail, 1 Blocked. Fails = gaps G-010-01, 03, 04, 06, 07: `SCRUM-130` fixed by PR #188 (16/12, retest not recorded); `SCRUM-131` – `134` open. |
+| `UC-010-01` | Register Account & Verify Email | **Implemented** | `/register`, `/check-email`, `/verify-email` | `POST /auth/register`, `/auth/verification/confirm`, `/resend` | `TC` §5 (24 cases), build `d580fbb`, 08/12: 18 Pass, 5 Fail (04, 09, 13, 18, 19), 1 Blocked (22: the purge of unverified accounts is not built). `SCRUM-130` fixed by PR #188, retested on `fce8a54` (bug closure); `SCRUM-131` – `134` fixed by PR #200 with integration tests, manual rerun not recorded. |
 | `UC-010-02` | Sign In with Email & Password | **Implemented** | `/login` | `POST /auth/login`, `/auth/refresh`; `GET /auth/me` | `TC` TC-004 – TC-007, TC-010: Ready, no run recorded. |
 | `UC-010-03` | Reset Forgotten Password | **Implemented** | `/forgot-password`, `/reset-password` | `POST /auth/password/forgot`, `/reset/validate`, `/reset` | `TC` TC-008, TC-011: Ready, no run recorded. |
 | `UC-010-04` | Sign In with Google | **Implemented** | `/login` → `/auth/callback` | `GET /auth/oauth2/google` | `TC` TC-009: Ready, no run recorded; setup in `google-real-client-guide.md`. |
@@ -91,73 +95,75 @@ The specifications in Sections 1 – 17 keep the approved behaviour of each use 
 | `UC-011-02` | Edit Public Profile & Avatar | **Implemented** | `/profile/edit` | `GET`, `POST /me/profile` | `011-traceability.md`. |
 | `UC-011-03` | Change or Set Password | **Implemented** | `/profile/security`, `/reauth/confirm` | `POST /me/password`, `/me/password/initial`, `/auth/reauthenticate`, `/auth/reauth/email-link`, `…/confirm` | `011-traceability.md`. |
 | `UC-011-04` | Delete Account | **Implemented** | `/profile/delete`, `/goodbye`, `/account-closure` | `POST /me/deletion`, `/account-closure` | `011-traceability.md`; PR #187 (Cooksnaps kept): local tests passed, Compose Q22 and RC acceptance pending (spec `011` header note). |
-| `UC-011-05` | Apply Dietary Hard Rules | **Implemented** | inside search and planner | used by `/recipes/search`, `/meal-plans`, `/ai-planner` | `011-traceability.md`; `scrum-105-execution.md` V1 – V3: 3 Pass (`4fc9622`, 09/12). |
+| `UC-011-05` | Apply Dietary Hard Rules | **Implemented** | inside search and planner | used by `/recipes/search`, `/meal-plans`, `/ai-planner` | `011-traceability.md`; RC retest V1 – V3 on `d6d6230` (25/12): 3 Pass. `SCRUM-140` (dishes with unclassified ingredients, PR #196) retested on `fce8a54` (bug closure). |
 | `UC-011-06` | View Public Profile | **Implemented** | `/profiles/:id` | `GET /profiles/{id}`, `/profiles/{id}/recipes` | `011-traceability.md`. |
-| `UC-020-01` | Search Recipes by Keyword | **Implemented** | `/search` | `GET /recipes/search`, `/recipes/search/options` | `scrum-105-execution.md` (`4fc9622`, 09/12): 11 Pass, 1 Blocked (case 10 waited for the detail page, merged later the same day; retest not recorded). |
-| `UC-020-02` | Filter Search Results | **Implemented** | `/search` | `GET /recipes/search` (incl. `calories`, `090` US6) | `scrum-105-execution.md` cases 09, V1 – V3: Pass; its 14 integrated `090` cases: Not Run. |
-| `UC-020-03` | Hide Recipes Conflicting with Dietary Profile | **Implemented** | `/search` | `GET /recipes/search` (`showHidden`) | `scrum-105-execution.md` V1 – V3: 3 Pass. |
-| `UC-020-04` | Sort, Paginate & Share Results | **Implemented** | `/search`, home presets | `GET /recipes/search`, `/recipes/featured` | `scrum-105-execution.md` case 08: Pass. |
+| `UC-020-01` | Search Recipes by Keyword | **Implemented** | `/search` | `GET /recipes/search`, `/recipes/search/options` | RC retest: 10 Pass, 2 Fail (06, 12) on `84f1c17` (23/12); after PR #213, 12 of 12 Pass on `d6d6230` (25/12). |
+| `UC-020-02` | Filter Search Results | **Implemented** | `/search` | `GET /recipes/search` (incl. `calories`, `090` US6) | RC retest case 09, V1, V2: Pass on `d6d6230` (25/12). Calories filter: `090-nutrition-acceptance.md` N26 Pass (16/12). |
+| `UC-020-03` | Hide Recipes Conflicting with Dietary Profile | **Implemented** | `/search` | `GET /recipes/search` (`showHidden`) | RC retest case 12, V3: Pass on `d6d6230` (25/12). The same defect on the home page (B5) is fixed by PR #214, checked on that branch build ([evidence](../test/evidence/scrum-105-home-fix-2026-12-25/after-fix.json)). |
+| `UC-020-04` | Sort, Paginate & Share Results | **Implemented** | `/search`, home presets | `GET /recipes/search`, `/recipes/featured` | RC retest case 08: Pass on `d6d6230` (25/12). |
 | `UC-020-05` | Find Recipes by Pantry Ingredients | **Deferred** | — | — | — |
-| `UC-020-06` | View Recipe Details | **Implemented** | `/recipes/:id` (PR #119) | `GET /recipes/{id}` | `scrum-101-rc-compose-2026-12-13.md` check 3 (`2249b29`, 13/12): `/recipes/1` 200. No functional run of the full page recorded. |
+| `UC-020-06` | View Recipe Details | **Implemented** | `/recipes/:id` (PR #119) | `GET /recipes/{id}` | RC retest case 10: Pass on `d6d6230` (25/12), ingredients, steps and back navigation. |
 | `UC-030-01` | Fill Meal Plan Slots | **Implemented** | `/meal-planner` | `/meal-plans/{weekStart}/…`, `GET /meal-plans/picker/recipes` | `030-meal-planner-a11y.md` (axe, keyboard; partial). `030` T107 acceptance run not done. |
 | `UC-030-02` | Add Recipe to Plan from Detail Page | **Implemented** | `/recipes/:id` "Thêm vào thực đơn" | `POST /meal-plans/{weekStart}/meals/{day}/{meal}/items` | None recorded. |
 | `UC-030-03` | Rearrange, Replace & Remove Planned Dishes | **Implemented** | `/meal-planner` | `PUT`, `DELETE …/items/{itemId}`, `POST …/move`, `PATCH …/servings`, `DELETE …/days/{day}` | `030-meal-planner-a11y.md`. |
 | `UC-030-04` | Navigate Weeks & Start an Empty Week | **Implemented** | `/meal-planner` | `GET /meal-plans/{weekStart}` | `030-meal-planner-a11y.md`. |
-| `UC-030-05` | Send Week to Shopping List | **Implemented** | `/meal-planner` "Đi chợ" → `/shopping-list/import` | `GET …/shopping-handoff`; `040` meal-plan import | None recorded. |
-| `UC-031-01` | Generate AI Weekly Meal Plan | **Implemented** | `/meal-planner` | `GET …/options`, `POST /ai-planner/weeks/{weekStart}/generations`, `DELETE /ai-planner/generations/{requestId}` | `TC` §4 (`209e376`, 07/12; case 04 on `4fc9622`, 09/12): 12 Pass, 3 Blocked (live Gemini provider not supplied). |
+| `UC-030-05` | Send Week to Shopping List | **Implemented** | `/meal-planner` "Đi chợ" → `/shopping-list/import` | `GET …/shopping-handoff`; `040` meal-plan import | Mock run and integration run (18/12): a planned week and a recipe imported, servings kept after a reload while the plan keeps its own. |
+| `UC-031-01` | Generate AI Weekly Meal Plan | **Implemented** | `/meal-planner` | `GET …/options`, `POST /ai-planner/weeks/{weekStart}/generations`, `DELETE /ai-planner/generations/{requestId}` | `TC` §4.4.2 (`fce8a54`, 20/12, mock or stub AI): 12 Pass, 0 Fail, 2 Blocked (02, 14: need the live provider). |
 | `UC-031-02` | Review, Adjust & Confirm AI Draft | **Implemented** | `/meal-planner` | `POST /ai-planner/weeks/{weekStart}/confirm` | `TC` §4; `031-ai-planner-acceptance.md`. |
 | `UC-031-03` | Validate AI Recipe Picks | **Implemented** | — (included) | inside `…/generations` | `TC` §4. |
 | `UC-031-04` | Generate Backup Draft without AI | **Implemented** | `/meal-planner` | `…/generations` (mode without AI) | `031-ai-planner-acceptance.md` A6 – A9, A17 (10/11/2026, branch build). |
 | `UC-031-05` | Suggest Recipes for One Slot | **Implemented** | `/meal-planner` | `GET /ai-planner/weeks/{weekStart}/suggestions` | `031-ai-planner-acceptance.md` A18 (backend). |
 | `UC-031-06` | Sync Recipe Embeddings | **Implemented** | — (included) | event listener and reconcile job | None recorded. |
 | `UC-040-01` | Manage Active Shopping List & Custom Items | **Implemented** | `/shopping-list`, `/shopping-list/history` | `/shopping-lists/active`, `…/items`, `…/active/archive`, `/history`, `/{id}/restore` | `shopping-checked-persistence-2026-12-11.md` (checked state, verified locally). `040` T035 open. |
-| `UC-040-02` | Import Ingredients from Recipe or Meal Plan | **Implemented** | `/recipes/:id` ingredient panel; import dialog of `/shopping-list` | `POST …/import/recipe`, `GET …/import/meal-plan/preview`, `POST …/import/meal-plan`, `GET …/items/{clientUuid}/provenance` | None recorded (`040` T051 open). |
+| `UC-040-02` | Import Ingredients from Recipe or Meal Plan | **Implemented** | `/recipes/:id` ingredient panel; import dialog of `/shopping-list` | `POST …/import/recipe`, `GET …/import/meal-plan/preview`, `POST …/import/meal-plan`, `GET …/items/{clientUuid}/provenance` | Mock run and integration run (18/12), `SCRUM-141` fixed by PR #196 (`V508`) and retested on `fce8a54` (bug closure): Pass. `040` T051 open. |
 | `UC-040-03` | In-Store Checklist & Aisle Organization | **Partial** | `/shopping-list` | `PATCH …/items/{clientUuid}` (`isChecked`) | `shopping-checked-persistence-2026-12-11.md`. The checklist has two views since PR #189: "Theo món" (by day, then by dish) and "Đi chợ (gộp theo quầy)" (each item once, grouped by aisle); spec `040` (Q14, FR-010) still describes the by-dish layout only; clear purchased, undo and aisle change not built (T052 – T060); per PO decision on PR #194 these parts (AS5, AS6) are **Deferred** and the use case stays **Partial**. |
 | `UC-040-04` | Offline Shopping Mode & Background Synchronization | **Deferred** | — | — | — |
 | `UC-040-05` | Export, Plaintext Copy & Print Shopping List | **Partial** | `/shopping-list` options menu: "Sao chép", "In" | frontend only | None recorded. Two-column print layout and its test not built (T071, T073, T075). |
-| `UC-050-01` | Launch Full-Screen Cooking Mode | **Implemented** | `/recipes/:id` "Bắt đầu nấu" → `/cooking/:recipeId` | `GET /recipes/{id}` (PR #150) | `TC` §6: 15 cases Not Run. |
-| `UC-050-02` | Step-by-Step Cooking Navigation | **Implemented** | `/cooking/:recipeId` | frontend only | None recorded. |
-| `UC-050-03` | Concurrent Kitchen Timers & Alarms | **Implemented** | `/cooking/:recipeId` | frontend only | None recorded. |
-| `UC-050-04` | Voice-Assisted Cooking Navigation | **Implemented** | `/cooking/:recipeId` | browser speech recognition | None recorded. |
-| `UC-050-05` | Session Recovery & Interruption Protection | **Implemented** | `/cooking/:recipeId` | browser local storage | None recorded. |
-| `UC-060-01` | Create Recipe with Wizard & Submit for Review | **Implemented** | `/recipes/new`, `/recipes/:id/edit` | `POST /recipes`, `PUT /recipes/{id}/draft`, `POST /recipes/{id}/cover`, `/submit`; `GET /recipes/editor/options` | `scrum-96-admin-integration.md` F01 – F16 (`d580fbb`): Pass except F04 (cover URL 401, `SCRUM-129`); `scrum-101-rc-compose-2026-12-13.md` (`2249b29`, 13/12): smoke 42/42 Pass. |
-| `UC-060-02` | Save & Resume Draft | **Implemented** | `/recipes/:id/edit`, `/me/recipes` | `GET`, `PUT /recipes/{id}/draft` | `scrum-94-t030-2026-12-09.md` (draft recovery, branch run, review pending). |
-| `UC-060-03` | Revise Recipe after Moderator Decision | **Partial** | `/me/recipes`, wizard | `POST /recipes/{id}/submit`, `/withdraw` | `scrum-96-admin-integration.md` F13 – F16: Pass. Copy and delete of a rejected recipe not built. |
+| `UC-050-01` | Launch Full-Screen Cooking Mode | **Implemented** | `/recipes/:id` "Bắt đầu nấu" → `/cooking/:recipeId` | `GET /recipes/{id}` (PR #150) | `TC` §6.5 (`84f1c17`, 23/12): 9 Pass, 6 Fail (01, 08, 10, 11, 13, 15 = `SCRUM-142` – `147`). All six are fixed by PR #209 (cooking fixes: 6 Pass on the branch build, 22/12); formal rerun of `TC` §6 pending. |
+| `UC-050-02` | Step-by-Step Cooking Navigation | **Implemented** | `/cooking/:recipeId` | frontend only | `TC` §6.5 (`84f1c17`, 23/12): cases 04 – 06 Pass. |
+| `UC-050-03` | Concurrent Kitchen Timers & Alarms | **Implemented** | `/cooking/:recipeId` | frontend only | `TC` §6.5 (`84f1c17`, 23/12): case 07 Pass, 08 Fail (overdue badge), fixed by PR #209, rerun pending. |
+| `UC-050-04` | Voice-Assisted Cooking Navigation | **Implemented** | `/cooking/:recipeId` | browser speech recognition | `TC` §6.5 (`84f1c17`, 23/12): case 09 Pass, 10 Fail (microphone state), fixed by PR #209, rerun pending. |
+| `UC-050-05` | Session Recovery & Interruption Protection | **Implemented** | `/cooking/:recipeId` | browser local storage | `TC` §6.5 (`84f1c17`, 23/12): case 12 Pass, 11 Fail (return from the timer widget), fixed by PR #209, rerun pending. Resume dialog in dark mode fixed by PR #212 (`SCRUM-148`). |
+| `UC-060-01` | Create Recipe with Wizard & Submit for Review | **Implemented** | `/recipes/new`, `/recipes/:id/edit` | `POST /recipes`, `PUT /recipes/{id}/draft`, `POST /recipes/{id}/cover`, `/submit`; `GET /recipes/editor/options` | `scrum-96-admin-integration.md` F01 – F16 (`d580fbb`): Pass except F04 (cover URL 401, `SCRUM-129`), fixed by PR #157 and retested on `fce8a54` (bug closure); mock run (18/12): Pass. |
+| `UC-060-02` | Save & Resume Draft | **Implemented** | `/recipes/:id/edit`, `/me/recipes` | `GET`, `PUT /recipes/{id}/draft` | [`scrum-94-pre-rc-2026-12-18.md`](../test/scrum-94-pre-rc-2026-12-18.md) (`775b976`, 18/12): draft recovery Pass. |
+| `UC-060-03` | Revise Recipe after Moderator Decision | **Partial** | `/me/recipes`, wizard | `POST /recipes/{id}/submit`, `/withdraw` | `scrum-96-admin-integration.md` F13 – F16 and mock run (18/12, revision and resubmission): Pass. Copy and delete of a rejected recipe not built. |
 | `UC-060-04` | Manage My Recipes | **Partial** | `/me/recipes` | `GET /me/recipes` | `scrum-96-admin-integration.md` F10 – F12: Pass. Delete, archive, restore, edit published not built. |
 | `UC-060-05` | Edit Published Recipe | **Deferred** | — | — (`409 NOT_EDITABLE`) | — |
 | `UC-060-06` | Archive, Restore or Delete Recipe | **Deferred** | — | — | — |
 | `UC-060-07` | Propose New Ingredient | **Implemented** | wizard step 2; `/admin/ingredient-proposals` | `GET /ingredients/suggest`; `POST /admin/ingredient-proposals/{id}/approve`, `/merge`, `/reject` | `scrum-96-admin-integration.md` I01 – I02: Pass. |
-| `UC-070-01` | Rate & Review Recipe | **Implemented** | `/recipes/:id` reviews block | `POST /recipes/{recipeId}/reviews` | `TC` §8 (`cb7a041`, 06/12): 14 Pass, 4 Fail, 3 Not Run. All four Fail rows are fixed: case 11 by PR #188 (`SCRUM-130`), cases 05, 15 and 19 by PR #190 (`SCRUM-135`, `136`, `137`); fixed, retest not yet recorded in `TC`. |
-| `UC-070-02` | Upload Cooksnap Photos | **Implemented** | `/recipes/:id` review form | same, `multipart/form-data`; `GET /media/cooksnaps/{key}` | `scrum-101-rc-compose-2026-12-13.md` check 6: Pass. |
+| `UC-070-01` | Rate & Review Recipe | **Implemented** | `/recipes/:id` reviews block | `POST /recipes/{recipeId}/reviews` | `TC` §8 (`cb7a041`, 06/12): 14 Pass, 4 Fail (05, 11, 15, 19), 3 Not Run. The four Fail rows are fixed by PR #188 (`SCRUM-130`) and PR #190 (`SCRUM-135` – `137`) and retested on `fce8a54` (bug closure); `TC` §8 has no retest rows. |
+| `UC-070-02` | Upload Cooksnap Photos | **Implemented** | `/recipes/:id` review form | same, `multipart/form-data`; `GET /media/cooksnaps/{key}` | `scrum-101-rc-compose-2026-12-13.md` check 6 and integration run (18/12): Pass. |
 | `UC-070-03` | Edit or Delete Own Review | **Implemented** | `/recipes/:id` | `PUT`, `DELETE /reviews/{reviewId}` | None recorded. |
 | `UC-070-04` | Browse, Sort & Filter Reviews | **Implemented** | `/recipes/:id` | `GET /recipes/{recipeId}/reviews` | None recorded. |
-| `UC-070-05` | Report Review or Cooksnap | **Implemented** | `/recipes/:id` | `POST /reviews/{id}/reports`, `/cooksnaps/{id}/reports` (also `/recipes/{id}/reports`, `/users/{id}/reports`, API only) | `scrum-96-admin-integration.md` P01 – P04: Pass. |
-| `UC-070-06` | Respond to Post-Cooking Review Prompt | **Deferred** | — | — | — |
+| `UC-070-05` | Report Review or Cooksnap | **Implemented** | `/recipes/:id` | `POST /reviews/{id}/reports`, `/cooksnaps/{id}/reports` (also `/recipes/{id}/reports`, `/users/{id}/reports`, API only) | `scrum-96-admin-integration.md` P01 – P04 and integration run (18/12): Pass. |
+| `UC-070-06` | Respond to Post-Cooking Review Prompt | **Implemented** | `/cooking/:recipeId` → `/recipes/:id` (PR #209) | frontend only; reads `GET /recipes/{recipeId}/reviews` | Cooking fixes, G-050-02 (22/12, branch build): Pass; `TC` §6.5 case 13 Fail on `84f1c17` (23/12, before the fix), rerun pending. |
 | `UC-070-07` | Mark Review as Helpful | **Implemented** | `/recipes/:id` "Hữu ích" | `POST /reviews/{reviewId}/helpful` | None recorded. |
 | `UC-070-08` | Update Recipe Rating Summary | **Implemented** | — (included) | inside review and report endpoints | `TC` §8 case 12. |
-| `UC-080-01` | Save Recipe with One Tap | **Implemented** | `/recipes/:id` "Lưu" | `PUT`, `DELETE /saved-recipes/{recipeId}`; `GET /saved-recipes/status` | `080-bookmark-smoke.md` (branch `929d0c2`, 05/12, before merge): 14 Pass. |
-| `UC-080-02` | Add Recipe to Collections | **Implemented** | `/recipes/:id`, `/saved` | `PUT /saved-recipes/{recipeId}/collections`, `PUT /collections/{id}/recipes/{recipeId}` | `080-bookmark-smoke.md`. |
-| `UC-080-03` | Create, Rename & Delete Collection | **Implemented** | `/saved` | `/collections`, `PATCH`, `DELETE /collections/{id}` | `080-bookmark-smoke.md`. |
-| `UC-080-04` | Browse Saved Recipes & Collections | **Implemented** | `/saved`, `/saved/:id` | `GET /collections/{id}/recipes`; `POST /saved-recipes/{id}/restore` | `080-bookmark-smoke.md`. `080` T020 (query IT) open. |
-| `UC-090-01` | View Nutrition per Serving | **Implemented** | `/recipes/:id` nutrition block | `GET /recipes/{recipeId}/nutrition` | `090-nutrition-traceability.md` (automated, 13/12); `090-nutrition-acceptance.md` (quickstart N1 – N29, T078, run 16/12: 19 Pass, 3 partial, 7 skipped, 2 not runnable). |
+| `UC-080-01` | Save Recipe with One Tap | **Implemented** | `/recipes/:id` "Lưu" | `PUT`, `DELETE /saved-recipes/{recipeId}`; `GET /saved-recipes/status` | Smoke 080/100, SMK-080-01 – 04: 4 Pass; `080-bookmark-smoke.md` (branch `929d0c2`, 05/12): 14 Pass. |
+| `UC-080-02` | Add Recipe to Collections | **Implemented** | `/recipes/:id`, `/saved` | `PUT /saved-recipes/{recipeId}/collections`, `PUT /collections/{id}/recipes/{recipeId}` | Smoke 080/100, SMK-080-01 – 04: 4 Pass; `080-bookmark-smoke.md`. |
+| `UC-080-03` | Create, Rename & Delete Collection | **Implemented** | `/saved` | `/collections`, `PATCH`, `DELETE /collections/{id}` | Smoke 080/100, SMK-080-01 – 04: 4 Pass; `080-bookmark-smoke.md`. |
+| `UC-080-04` | Browse Saved Recipes & Collections | **Implemented** | `/saved`, `/saved/:id` | `GET /collections/{id}/recipes`; `POST /saved-recipes/{id}/restore` | Smoke 080/100, SMK-080-01 – 04: 4 Pass; `080-bookmark-smoke.md`. `080` T020 (query IT) open. |
+| `UC-090-01` | View Nutrition per Serving | **Implemented** | `/recipes/:id` nutrition block | `GET /recipes/{recipeId}/nutrition` | `090-nutrition-traceability.md` (automated, 13/12); `090-nutrition-acceptance.md` (quickstart N1 – N29, T078, run 16/12: 18 Pass, 3 partial, 6 skipped or not run, 2 not runnable, counted from its 29 rows; its own total line differs). |
 | `UC-090-02` | Estimate Nutrition on Publication or Change | **Implemented** | — (included) | `NutritionTriggerListener` | `090-nutrition-traceability.md`. |
 | `UC-090-03` | Validate AI Nutrition Estimate | **Implemented** | — (included) | inside the estimation job | `090-nutrition-traceability.md`. |
 | `UC-090-04` | View Allergen Warnings & AI Diet Labels | **Implemented** | `/recipes/:id` | `GET /recipes/{recipeId}/allergens` | `090-nutrition-traceability.md`; `090-nutrition-security.md` (partial). PR #191 (merged 17/12) keeps the reader's allergens marked after a reload (FR-018). |
 | `UC-090-05` | Review, Recalculate & Hide Estimates | **Implemented** | `/admin/nutrition` (Administrator) | `/admin/nutrition`, `…/{recipeId}/attempts`, `/recalculate`, `/hide`, `/unhide` | `090-nutrition-traceability.md` (`NutritionAdminControllerIT`). |
-| `UC-100-01` | Moderate Recipe Submission | **Implemented** | `/admin/moderation`, `/admin/moderation/:id` | `/admin/moderation/recipes`, `…/{id}/approve`, `/reject`, `/request-revision`, `/bulk` | `scrum-96-admin-integration.md` F02 – F16 (`d580fbb`); `scrum-101-rc-compose-2026-12-13.md`: 42/42 Pass (`2249b29`). |
-| `UC-100-02` | Process Content Reports | **Implemented** | `/admin/reports`, `/admin/reports/:id` | `/admin/reports`, `…/{reportId}/resolve` | `scrum-96-admin-integration.md` P02 – P04: Pass. |
+| `UC-100-01` | Moderate Recipe Submission | **Implemented** | `/admin/moderation`, `/admin/moderation/:id` | `/admin/moderation/recipes`, `…/{id}/approve`, `/reject`, `/request-revision`, `/bulk` | `scrum-96-admin-integration.md` F02 – F16 (`d580fbb`); smoke 080/100, SMK-100-01 – 05: 5 Pass; moderation smoke 42/42 on `fce8a54` (20/12, `CHANGELOG.md`). |
+| `UC-100-02` | Process Content Reports | **Implemented** | `/admin/reports`, `/admin/reports/:id` | `/admin/reports`, `…/{reportId}/resolve` | `scrum-96-admin-integration.md` P02 – P04 and integration run (18/12): Pass. |
 | `UC-100-03` | Manage User Accounts & Roles | **Implemented** | `/admin/users` | `GET /admin/users`, `/{id}/dossier`; `POST /admin/users/{id}/suspension`, `/ban`, `/reinstatement`; `PATCH …/role` | `scrum-96-admin-integration.md` R02, R11: Pass. |
 | `UC-100-04` | Manage Categories & Taxonomies | **Implemented** | `/admin/taxonomy` | `/admin/taxonomies/…` | `scrum-96-admin-integration.md` T01, T02, R12, R16: Pass. |
 | `UC-100-05` | Curate Featured Recipes | **Implemented** | `/admin/featured` | `/admin/featured-recipes`, `…/candidates`, `…/order` | `scrum-96-admin-integration.md` F17 – F18: Pass. |
-| `UC-100-06` | View Dashboard & Audit Trail | **Implemented** | `/admin`, `/admin/audit-logs` | `GET /admin/dashboard`, `/admin/audit-logs` | `scrum-96-admin-integration.md` R10, R14, R15: Pass. |
+| `UC-100-06` | View Dashboard & Audit Trail | **Implemented** | `/admin`, `/admin/audit-logs` | `GET /admin/dashboard`, `/admin/audit-logs` | `scrum-96-admin-integration.md` R10, R14, R15: Pass. `SCRUM-138` (report badge per role) and `SCRUM-139` (narrow tables) fixed by PR #205, retested on `fce8a54` (bug closure). |
 
-### 0.1. Gaps in the trace *(v3.1)*
+### 0.1. Gaps in the trace *(v3.2)*
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
-- **No run on the final build.** No row above was executed on `9153e21`. The release-candidate runs on the tag `v1.0.0-rc.N` (`SCRUM-101`, `SCRUM-108`) are still to come; until then the results are those of the builds named in the table.
-- **Use cases with no recorded run:** `UC-010-05`, `UC-030-02`, `UC-030-05`, `UC-031-06`, `UC-040-02`, `UC-040-05`, `UC-050-02` – `UC-050-05`, `UC-070-03`, `UC-070-04`, `UC-070-07`; `UC-010-02` – `UC-010-04` have test cases in `TC` §2 but no run. Their evidence is the automated tests of the Spec Kit `tasks.md`.
+- **No manual run on the RC candidate.** No manual row above was executed on `89d5e8e`, and the tag `v1.0.0-rc.N` does not exist yet (`SCRUM-101`). On `1479de9`, which has the same code, the frontend CI is green and the installation rehearsal with mock AI passed (25/12, comment on `SCRUM-101`); the backend source is unchanged since `fce8a54`, whose `mvn verify` is green.
+- **Use cases with no recorded run:** `UC-010-05`, `UC-030-02`, `UC-031-06`, `UC-040-05`, `UC-070-03`, `UC-070-04`, `UC-070-07`; `UC-010-02` – `UC-010-04` have test cases in `TC` §2 but no run. Their evidence is the automated tests of the Spec Kit `tasks.md`.
 - **No FR-to-test matrix** for `020`, `030`, `031`, `040`, `050`, `060`, `070`, `080` and `100`; the traceability matrices of Sections 3, 8 and 17 trace FR and user stories to use cases, not to tests.
-- **Open Fail rows:** `TC` §5 (`SCRUM-131` – `134`), `TC` §8 (four Fail rows: case 11 fixed by PR #188, cases 05, 15, 19 by PR #190, `SCRUM-135` – `137`; fixed, retest not yet recorded); `SCRUM-130` is fixed by PR #188 and case F04 (`SCRUM-129`, I-01) passed in the `scrum-101` run of 13/12, but neither failed row has a retest row yet.
-- **Pull requests merged after `9153e21` (re-checked on `775b976`, 18/12):** #189 (`090` label conflict and UI, shopping list views), #190 (`070` validation and rate limit), #191 (`090` FR-018). They do not change the status of any use case.
+- **Fixed, formal rerun pending:** `TC` §5 cases 04, 09, 13, 18 (`SCRUM-131` – `134`, PR #200) and `TC` §6.5 cases 01, 08, 10, 11, 13, 15 (`SCRUM-142` – `147`, PR #209). Their rows in `test-cases.md` still read Fail.
+- **Not built, test blocked:** `TC` §5 case 22, the deletion of accounts still unverified after 7 days (`010` FR-005, Vision NFR-PRV-07). Deferred as a known limitation (Product Owner, 25/12/2026), like the search rate limit (`UC-020-01` AF 1.7, Vision NFR-SEC-15), which is not built either.
+- **Pull requests merged after `775b976` (`v3.1.1`):** #196 (unclassified ingredients, imported servings), #200 (`010` registration and verification), #203 (planner timeout in nginx), #205 (moderation badge and tables), #209 and #212 (Cooking Mode and the review prompt), #213 and #214 (search and home page after a reload). Only #209 changes the status of a use case (`UC-070-06`). The other merged pull requests up to #214 change documents, tests or tools only.
 
 ---
 
@@ -265,6 +271,8 @@ Enables an authenticated user to maintain a centralized active shopping list (`S
 > **Final status (v3.0, `SCRUM-109`):** **Partial.** Import from one recipe with scaling, merging, unit conversion and provenance works in the API (`POST /api/v1/shopping-lists/active/import/recipe`, `GET …/items/{clientUuid}/provenance`) and its panel exists in the frontend, but no page on `main` opens it until the Recipe Detail page lands. Import from a meal plan is not on `main` (PR #119).
 >
 > **Final status (v3.1, `SCRUM-109`, 16/12/2026):** **Implemented.** PR #119 mounts the ingredient panel with the serving selector and "Thêm vào danh sách đi chợ" on `/recipes/:id`, and the import dialog of `/shopping-list` takes a planned week (`GET …/import/meal-plan/preview`, `POST …/import/meal-plan`, with an `Idempotency-Key`, `V505__shopping_list_import_keys.sql`).
+>
+> **Final status (v3.2, `SCRUM-109`, 25/12/2026):** **Implemented.** Since PR #196 (`SCRUM-141`, `V508`) the number of servings chosen at import, decimals included, is stored with the source of each item and is still shown after a reload; the servings of the meal plan are not changed.
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-040-02`
@@ -615,6 +623,8 @@ Allows a user to export the active shopping list into clean, structured plain te
 > **Final status (v3.0, `SCRUM-109`):** **Partial.** Cooking Mode is a frontend feature on `main` at `/cooking/:recipeId`, open to Guests (resolves `[OQ-050-01]`). Recipes are read from a bundled seed of the catalogue rather than from `GET /api/v1/recipes/{id}`, and the mode is started from a meal-plan slot, because the Recipe Detail page with "Bắt đầu nấu" is in PR #119.
 >
 > **Final status (v3.1, `SCRUM-109`, 16/12/2026):** **Implemented** (PR #150, merged 08/12/2026, and PR #119). Cooking Mode reads the recipe from `GET /api/v1/recipes/{id}` and is started with "Bắt đầu nấu" on `/recipes/:id`; it stays open to Guests.
+>
+> **Final status (v3.2, `SCRUM-109`, 25/12/2026):** **Implemented.** PR #209 closes the six differences found by the test cases of `UC-050-01`: "Bắt đầu nấu" requests full screen and unlocks the alarm sound (opening the address directly cannot, because there is no click), incomplete recipe data shows the message of AF 1.4, leaving returns to the recipe page, an overdue timer reads "Đã quá hạn X phút", the microphone button is disabled with an explanation when it cannot be used, and the timer widget returns without a page reload. The API does not map ingredients to steps, so the drawer shows the full ingredient list (`050` FR-009).
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-050-01`
@@ -1042,6 +1052,7 @@ Safeguards the cooking progress and active timers against catastrophic loss caus
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 ### 3.1. Feature 040 (Smart Shopping List) Traceability
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 | Use Case ID | Use Case Name | User Stories Covered | Functional Requirements (FR) | Success Criteria |
 | :---: | :--- | :---: | :--- | :---: |
@@ -1056,6 +1067,7 @@ Safeguards the cooking progress and active timers against catastrophic loss caus
 ---
 
 ### 3.2. Feature 050 (Hands-Free Cooking Mode) Traceability
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 | Use Case ID | Use Case Name | User Stories Covered | Functional Requirements (FR) | Non-Functional Requirements | Success Criteria |
 | :---: | :--- | :---: | :--- | :--- | :---: |
@@ -1114,6 +1126,7 @@ To support Trần Nguyễn Công Chung (`@itzchugnn`) in task **`SCRUM-58`** (em
 *Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 ### 5.1. Open Questions (For Team Alignment)
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Lê Quốc Hưng (LqHung06)*
 
 1. **`[OQ-050-01]` Guest Actor Access to Cooking Mode:**
    - *Issue:* Spec 040 explicitly enforces authentication (`Member` role, FR-001) for maintaining shopping lists. However, Spec 050 allows entering Cooking Mode from any published recipe detail page without explicitly demanding a login session.
@@ -1133,6 +1146,8 @@ To support Trần Nguyễn Công Chung (`@itzchugnn`) in task **`SCRUM-58`** (em
 ---
 
 ### 5.2. Domain Assumptions Reaffirmed
+*Performed by: Lê Quốc Hưng (LqHung06) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Lê Quốc Hưng (LqHung06)*
+
 - **Metric Scaling Thresholds:** $1000\text{g} = 1\text{kg}$; $1000\text{ml} = 1\text{l}$. Non-convertible qualitative units (e.g., "thìa canh", "nhánh", "quả") remain on discrete sub-rows.
 - **Audible Alert Bound:** The timer expiration alert plays a continuous alarm for a maximum of 60 seconds, auto-muting thereafter to prevent battery exhaustion.
 - **Session Expiration:** Cooking sessions in LocalStorage enforce a strict 4-hour TTL window from initialization.
@@ -1207,7 +1222,7 @@ Lets any visitor type the name of a dish or an ingredient and immediately see ma
     1. The system ignores duplicate submissions of the same search.
     2. When a newer search has started, the system discards any older response that arrives later (FR-026).
   - *Outcome:* The displayed results always belong to the latest search.
-- **AF 1.7: Search Rate Limit Exceeded:**
+- **AF 1.7: Search Rate Limit Exceeded:** *(v3.2: not built, deferred by the Product Owner on 25/12/2026)*
   - *Trigger:* A single client sends more than 60 searches per minute (NFR-007).
   - *Steps:*
     1. The system refuses further searches for the rest of the window.
@@ -1328,6 +1343,8 @@ Extends `UC-020-01` at the results page. The actor narrows the results by total 
 
 ### UC-020-03: Hide Recipes Conflicting with Dietary Profile
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
+> **Final status (v3.2, `SCRUM-109`, 25/12/2026):** **Implemented.** Since PR #213 (search) and #214 (home page) the page waits for the signed-in session before it asks for recipes, so conflicting dishes stay hidden after a reload.
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-020-03`
@@ -2227,6 +2244,7 @@ When the ingredient the author needs is not in the shared catalogue, the author 
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 ### 8.1. Feature 020 (Recipe Discovery & Filters) Traceability
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 | Use Case ID | Use Case Name | User Stories Covered | Functional Requirements (FR) | Non-Functional Requirements | Success Criteria |
 | :---: | :--- | :---: | :--- | :--- | :---: |
@@ -2240,6 +2258,7 @@ When the ingredient the author needs is not in the shared catalogue, the author 
 *Verification:* All 27 functional requirements of spec 020 (`FR-001` – `FR-026` plus `FR-014a`), 7/7 NFRs, 4/4 user stories (27 acceptance scenarios) and `SC-001` – `SC-006` are mapped. `SC-007` (every acceptance scenario has an automated test) applies to all four fully dressed use cases.
 
 ### 8.2. Feature 060 (Community Recipe Contribution) Traceability
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 | Use Case ID | Use Case Name | User Stories Covered | Functional Requirements (FR) | Non-Functional Requirements | Success Criteria |
 | :---: | :--- | :---: | :--- | :--- | :---: |
@@ -2254,6 +2273,7 @@ When the ingredient the author needs is not in the shared catalogue, the author 
 *Verification:* All 33 functional requirements of spec 060 (`FR-001` – `FR-033`), 7/7 NFRs, 6/6 user stories (36 acceptance scenarios) and `SC-001` – `SC-006` are mapped. `SC-007` applies to all seven use cases.
 
 ### 8.3. Prototype Screen Mapping & UI Asset Gaps (for SCRUM-58)
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 | Use Case ID | Flow / Step Reference | Existing Screen ID & Filename | Description of Prototype View | Asset Status & Action for SCRUM-58 |
 | :---: | :--- | :--- | :--- | :---: |
@@ -2286,6 +2306,7 @@ When the ingredient the author needs is not in the shared catalogue, the author 
 | `UC-060-07` | Basic Flow | `RE03-Ingredients.dc.html` | Propose option and "mới · chờ duyệt" row | **Available** |
 
 ### 8.4. Open Questions (For Team Alignment)
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Nguyễn Thành Dự (ThanhDu14) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 1. **`[OQ-020-01]` Pantry Matching (`UC-020-05`):**
    - *Issue:* Vision §5.2 promises search by ingredients at hand; spec 020 lists it as out of scope.
@@ -2331,6 +2352,8 @@ When the ingredient the author needs is not in the shared catalogue, the author 
 
 ### UC-010-01: Register Account & Verify Email
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
+> **Final status (v3.2, `SCRUM-109`, 25/12/2026):** **Implemented.** Since PR #200 registering an address that already has an account offers a password reset link, an invalid verification link is told apart from an expired one, only a link that was already used answers `ALREADY_VERIFIED` (a replaced link answers `410 TOKEN_INVALID`), and the display-name limit counts 50 characters as the user sees them. The deletion of accounts still unverified after 7 days (`010` FR-005) is not built; the Product Owner deferred it on 25/12/2026.
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-010-01`
@@ -3600,6 +3623,8 @@ Lets a user delete the own account and personal data immediately, in one step th
 ### UC-011-05: Apply Dietary Hard Rules *(included use case)*
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
+> **Final status (v3.2, `SCRUM-109`, 25/12/2026):** **Implemented.** Since PR #196 (`SCRUM-140`, `V507`) a dish with an unclassified ingredient or an empty ingredient list does not count as Vegetarian, Vegan or Pescatarian, in search, the recipe picker and the AI planner.
+
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-011-05`
 - **Use Case Name:** Apply the Shared Definition of Hard Rules, Preferences and Default Servings
@@ -4418,6 +4443,7 @@ Lets a signed-in user see all saved recipes and collections at a glance and open
 ---
 
 ### 11.1. Feature 080 (Recipe Bookmarks & Custom Collections) Traceability
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Edited by: Mai Văn Hiển (MaiHien3507)*
 
 | Use Case ID | Use Case Name | User Stories Covered | Functional Requirements (FR) | Non-Functional Requirements | Success Criteria | Vision Feature |
 | :---: | :--- | :---: | :--- | :--- | :---: | :---: |
@@ -4429,6 +4455,7 @@ Lets a signed-in user see all saved recipes and collections at a glance and open
 *Verification:* All 5 user stories of spec 080 (43 acceptance scenarios), all 26 functional requirements (`FR-001` – `FR-026`), the 7 NFRs and `SC-001` – `SC-010` are mapped. `US4` and `US5` are both written in `UC-080-04`, following Use-Case Model §4.8. `FR-026` (data for the meal planner) is provided by `UC-080-04`; the planner's use cases (`UC-030-01`) consume it. `FR-001` and `FR-002` (access and ownership) apply to all four use cases as preconditions and special requirements.
 
 ### 11.2. Prototype Screen Mapping & UI Asset Gaps (for SCRUM-58)
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Edited by: Mai Văn Hiển (MaiHien3507)*
 
 | Use Case ID | Flow / Step Reference | Existing Screen ID & Filename | Description of Prototype View | Asset Status & Action for SCRUM-58 |
 | :---: | :--- | :--- | :--- | :---: |
@@ -4466,6 +4493,7 @@ Lets a signed-in user see all saved recipes and collections at a glance and open
 *Desktop variants:* every screen listed in this table also has a web variant named `W-<ID>` in the same folder (for example `W-AU02-Register.dc.html`). The mobile files are listed because the flows are written for the 360 px layout (constitution Principle V). `AU01` exists only as `W-AU01-Login.dc.html`.
 
 ### 11.3. Open Questions (For Team Alignment)
+*Performed by: Mai Văn Hiển (MaiHien3507) | Reviewed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Edited by: Mai Văn Hiển (MaiHien3507)*
 
 *Decisions of 30/10/2026 by Mai Văn Hiển are recorded under each item. Changes to specs `080` need Duy's approval through a PR; the use cases above change only where a decision is stated in the flow.*
 
@@ -4986,6 +5014,8 @@ Lets a signed-in user report a review or a Cooksnap photo of someone else with o
 > **Final status (v3.0, `SCRUM-109`):** **Not built.** Cooking Mode calls an optional hand-off hook when a session ends, but no review prompt is connected to it on `main`.
 >
 > **Final status (v3.1, `SCRUM-109`, 16/12/2026):** **Deferred.** Unchanged on `main`: `CookingView` still offers `onHandoffToReview`, and no page passes it.
+>
+> **Final status (v3.2, `SCRUM-109`, 25/12/2026):** **Implemented** (PR #209, merged 22/12/2026). After "Hoàn thành nấu ăn" the cook lands on `/recipes/:id`, which shows the completion banner and, once, the prompt of Step 2. **Difference from the flow below:** the prompt opens on the Recipe Detail page, not on the completion screen `CK09-Finished`. The author of the recipe gets no prompt (AF 6.3), and a Guest sees the banner only (AF 6.4). The Product Owner accepted this behaviour on 25/12/2026.
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-070-06`
@@ -5023,7 +5053,7 @@ When a signed-in cook finishes the last step in Cooking Mode, a prompt invites t
 - **AF 6.4: Actor Is Not Signed In:**
   - *Trigger:* At Step 1, a Guest finishes cooking.
   - *Steps:*
-    1. Spec 070 defines the prompt only for a signed-in user (US6 AS1); no prompt is described for a Guest (`[OQ-070-17]`).
+    1. Spec 070 defines the prompt only for a signed-in user (US6 AS1); no prompt is described for a Guest. *(v3.2)* The Guest sees the completion banner without a prompt (`[OQ-070-17]`, closed).
 
 #### 7. Postconditions
 - **Accepted:** The postconditions of `UC-070-01` or `UC-070-03` apply.
@@ -5031,7 +5061,7 @@ When a signed-in cook finishes the last step in Cooking Mode, a prompt invites t
 
 #### 8. Special Requirements
 - **Independence:** The review feature works without Cooking Mode; the prompt is only an extra entry point (spec 070 Assumptions).
-- **Implementation status (v2.0):** On `main`, Cooking Mode calls an optional `onHandoffToReview(recipeId)` hook when a session is completed, but no review screen is connected to it yet; the prompt is approved behaviour, not running code.
+- **Implementation status (v2.0):** On `main`, Cooking Mode calls an optional `onHandoffToReview(recipeId)` hook when a session is completed, but no review screen is connected to it yet; the prompt is approved behaviour, not running code. *(v3.2: superseded, the prompt is connected since PR #209.)*
 
 #### UI Screen References & Asset Gaps (SCRUM-58)
 - **Screens:** [`CK09-Finished.dc.html`](../analysis-and-design/ui-ux/screens/CK09-Finished.dc.html), [`RV02-WriteReview.dc.html`](../analysis-and-design/ui-ux/screens/RV02-WriteReview.dc.html).
@@ -5226,6 +5256,8 @@ Keeps the cached rating summary of a recipe — `recipes.rating_avg` (average of
 *Status update (v2.0, 18/11/2026, `SCRUM-71`):* items 1 – 4 are the PA3 questions with their new status; items 5 – 16 record differences between spec 070, its contract and the code on `main` found in the v2.0 check. Where they differ, the flows above state the implemented behaviour. Owner of all new items: Trần Nguyễn Công Chung (spec 070) with the author of the review backend (`SCRUM-77`).
 
 #### 12.3.1. Open Questions (For Team Alignment)
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
 1. **`[OQ-070-01]` Guest Access to the Lightbox and Helpful Votes:** **Closed** by spec 070 Clarification 2026-11-09: Guests open the lightbox; voting needs sign-in (`UC-070-02` Step 8, `UC-070-07` AF 7.1).
 2. **`[OQ-070-02]` Scope Additions (author guard, rate limit, helpful votes, auto-hide):** **Closed**: all four are now in spec 070 (`FR-020`, `FR-021`, `FR-022`, `FR-024`) and in the code.
 3. **`[OQ-070-04]` Helpful Vote Schema:** **Closed**: `reviews.helpful_count` and `review_helpful_votes` exist in migration `V501__community.sql`.
@@ -5240,10 +5272,12 @@ Keeps the cached rating summary of a recipe — `recipes.rating_avg` (average of
 12. **`[OQ-070-14]` Author Name of a Deleted Account:** `FR-019` says "Người dùng đã xóa"; the code returns "Thành viên WikiCook" with `isDeleted = true` (`UC-070-04` AF 4.3). ~~**Open**~~ **Resolved** *(v3.1)*: the code returns "Người dùng đã xóa"; the Cooksnaps of a deleted user are kept (PR #187, `[OQ-011-07]`).
 13. **`[OQ-070-15]` Reviews of an Unknown Recipe:** contract `GET /recipes/{recipeId}/reviews` answers `404`; the code answers `200` with an empty list (`UC-070-04` AF 4.7). **Open**.
 14. **`[OQ-070-16]` Summary and Photo Filter:** `FR-014` asks for the total number of Cooksnaps in the summary (missing in contract and code); `FR-013` / the contract filter on **visible** Cooksnaps, the code counts any Cooksnap row. **Open**.
-15. **`[OQ-070-17]` Post-Cooking Prompt for a Guest:** spec 070 US6 defines the prompt only for signed-in users; nothing is defined for a Guest who finishes cooking (`UC-070-06` AF 6.4). **Open**.
+15. **`[OQ-070-17]` Post-Cooking Prompt for a Guest:** spec 070 US6 defines the prompt only for signed-in users; nothing is defined for a Guest who finishes cooking (`UC-070-06` AF 6.4). **Closed** *(v3.2)*: the product shows a Guest the completion banner without a prompt (PR #209), accepted by the Product Owner on 25/12/2026.
 16. **`[OQ-070-18]` Moderator Hide and Restore:** `UC-070-08` is included by `UC-100-02`, but the review module on `main` has no Moderator hide or restore endpoint yet (spec 100). ~~**Open**~~ **Resolved** *(v3.0, 08/12/2026)*: spec 100 (PR #123) hides and restores reviews and Cooksnaps through `POST /api/v1/admin/reports/{reportId}/resolve` and recalculates the rating summary.
 
 #### 12.3.2. Domain Assumptions Reaffirmed
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
+
 - **Rating precision:** `rating_avg` is rounded to 1 decimal and stored as `NUMERIC(3,2)` (`UC-070-08`).
 - **One summary rule:** Every change of the visible reviews runs `UC-070-08`; no use case increments or decrements the counters by hand.
 - **Status convention:** `VISIBLE` / `HIDDEN` on reviews and Cooksnaps; `HIDDEN` is used only by moderation and the automatic hiding.
@@ -5678,6 +5712,8 @@ Enables Administrators to pin selected published recipes to prominent showcase s
 ### UC-100-06: View Dashboard & Audit Trail
 *Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
 
+> **Final status (v3.2, `SCRUM-109`, 25/12/2026):** **Implemented.** Since PR #205 the number of open reports on the dashboard counts only the reports that the signed-in role can handle.
+
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-100-06`
 - **Use Case Name:** View Dashboard & Audit Trail
@@ -5727,7 +5763,7 @@ Provides system observability and governance accountability. The dashboard displ
   - *Trigger:* Moderator tries to access `/admin/audit`.
   - *Steps:*
     1. Link is hidden in sidebar.
-    2. Direct URL access redirects to `/admin/dashboard` with toast: *"Bạn không có quyền truy cập nhật ký kiểm toán."*.
+    2. Direct URL access opens the access-denied page `/access-denied`, and the API answers `403 ACCESS_DENIED`. *(v3.2: replaces the redirect to the dashboard with a toast; Product Owner decision of 25/12/2026.)*
 
 #### 7. Postconditions
 - **Database:** Read-only query; no changes to data.
@@ -5750,6 +5786,8 @@ Provides system observability and governance accountability. The dashboard displ
 ---
 
 ### 13.1. Feature 100 (Administration & Content Moderation) Traceability
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
+
 | Use Case ID | Use Case Name | User Stories | Functional Requirements (FR) | Success Criteria | Enhancements (v2) |
 | :---: | :--- | :---: | :--- | :---: | :--- |
 | **`UC-100-01`** | Moderate Recipe Submission | `US1` (AC 1–7) | `FR-001`–`FR-007`, `FR-017`, `FR-018` | `SC-001`–`SC-003` | Real-time concurrent inspection presence notification |
@@ -5794,9 +5832,11 @@ To support task **`SCRUM-58`**, the table below cross-references all administrat
 *Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
 
 #### 13.3.1. Open Questions (For Team Alignment)
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
+
 1. **`[OQ-100-01]` Moderator vs Administrator Privilege Boundary on Disciplinary Penalties:**
    - *Issue:* Which disciplinary actions may a Content Moderator perform?
-   - *Current Stance in UC-100-03:* Per Spec 100 FR-011, Moderators may suspend accounts for 1–30 days; permanent ban and role change are reserved for Administrators (`ADMIN_PRIVILEGE_REQUIRED`).
+   - *Current Stance in UC-100-03:* Per Spec 100 FR-011, Moderators may suspend accounts for 1–30 days; permanent ban and role change are reserved for Administrators (`403 ACCESS_DENIED` in the code; *v3.2*, earlier written `ADMIN_PRIVILEGE_REQUIRED`).
    - *Status:* Aligned with Spec 100 FR-011 and the permission matrix.
 2. **`[OQ-100-02]` Forensic Retention vs GDPR Right-to-be-Forgotten on Audit Logs:**
    - *Issue:* When a user requests account deletion (`UC-011-04`), how does the system reconcile personal data erasure with the immutable audit log (`UC-100-06`)?
@@ -5809,6 +5849,8 @@ To support task **`SCRUM-58`**, the table below cross-references all administrat
    - *Status (v3.1, 16/12/2026):* **Closed — not built.** The final product has no Redis and no WebSocket or SSE (PO answer 3 on PR #151, confirmed by Mai Văn Hiển); AF 1.4b is deferred, and conflicts are handled by `409 MODERATION_CONFLICT` (AF 1.4).
 
 #### 13.3.2. Domain Assumptions Reaffirmed
+*Performed by: Trần Nguyễn Công Chung (itzchugnn) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Trần Nguyễn Công Chung (itzchugnn)*
+
 - **Forensic Immutability:** Audit records in `audit_logs` are strictly append-only. Application database credentials explicitly revoke `UPDATE` and `DELETE` grants on this table.
 - **Concurrent Moderation Awareness (Advisory Only):** *(v3.1: not built on `main`; see `[OQ-100-03]`.)* The moderation queue employs WebSocket / Server-Sent Events (SSE) presence tracking as an advisory notification to alert staff when another moderator opens the same submission, avoiding duplicate review decisions. This mechanism does not lock the recipe; race conditions are safely resolved via optimistic concurrency control (HTTP 409 Conflict).
 - **Automated Quarantine Threshold:** When an active review or Cooksnap accumulates $\ge 10$ unique community reports (`reports.status = 'OPEN'`), the system automatically transitions its status to `HIDDEN` pending moderator review, synchronously triggering aggregate score recalculation for reviews (`WHERE status = 'VISIBLE'`).
@@ -6397,6 +6439,8 @@ Turns the week being viewed into a shopping list in one step. The planner gather
 
 ### UC-031-01: Generate AI Weekly Meal Plan
 *Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Lê Quốc Hưng (LqHung06) | Edited by: Nguyễn Thành Dự (ThanhDu14)*
+
+> **Final status (v3.2, `SCRUM-109`, 25/12/2026):** **Implemented.** The web server waits 90 seconds for a weekly generation (PR #203), so the backup draft of `UC-031-04` arrives when the AI passes its 60-second limit.
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-031-01`
@@ -7400,6 +7444,7 @@ Because there are no automatic retries, this is the only way a failed or wrong e
 *Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Lê Quốc Hưng (LqHung06) | Edited by: Nguyễn Thành Dự (ThanhDu14)*
 
 ### 17.1. Traceability
+*Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Lê Quốc Hưng (LqHung06) | Edited by: Nguyễn Thành Dự (ThanhDu14)*
 
 #### Feature 030 (Weekly Meal Planner, Manual)
 
@@ -7439,6 +7484,7 @@ Because there are no automatic retries, this is the only way a failed or wrong e
 *Verification:* All 7 user stories of spec 090 (38 acceptance scenarios), all 27 functional requirements, the 9 NFRs and `SC-001` – `SC-008` are mapped. `US6` (calories for search and the planner) is not a separate use case, following Use-Case Model §4.9: AS1–AS2 are in `UC-020-02` (calorie filter, owned by Nguyễn Đức Duy) and AS3–AS5 in `UC-030-01` Step 12 and AF 1.23. The AI error flows are: LLM error or timeout (`UC-090-02` AF 2.5), implausible answer (`UC-090-03` AF 3.1 – AF 3.3), daily quota (`UC-090-02` AF 2.7) and the recovery path (`UC-090-05`).
 
 ### 17.2. Prototype Screen Mapping & UI Asset Gaps (for SCRUM-58)
+*Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Lê Quốc Hưng (LqHung06) | Edited by: Nguyễn Thành Dự (ThanhDu14)*
 
 | Use Case ID | Flow / Step Reference | Existing Screen ID & Filename | Description of Prototype View | Asset Status & Action for SCRUM-58 |
 | :---: | :--- | :--- | :--- | :---: |
@@ -7501,6 +7547,7 @@ Because there are no automatic retries, this is the only way a failed or wrong e
 *Desktop variants:* every `MP`, `AI` and `NU01` – `NU04` screen above also has a web variant `W-<ID>` in the same folder; the mobile files are listed because the flows are written for the 360 px layout (constitution Principle V). `NU05` has no web variant (Gap 090-E).
 
 ### 17.3. Open Questions (For Team Alignment)
+*Performed by: Nguyễn Thành Dự (ThanhDu14) | Reviewed by: Lê Quốc Hưng (LqHung06) | Edited by: Nguyễn Thành Dự (ThanhDu14)*
 
 *Proposed decisions of 03/11/2026 by Nguyễn Thành Dự (owner of `030`, `031` and `090`) are recorded under each item, to be confirmed in the review by Lê Quốc Hưng. Changes to the specs go through a PR; the use cases above change only where a decision is stated in the flow.*
 

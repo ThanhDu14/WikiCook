@@ -87,6 +87,9 @@ docker compose up -d --build   # fresh database: Flyway migrations run again, th
 │   ├── requirements/       # Project proposal, survey, vision document
 │   ├── analysis-and-design/# System architecture and UI/UX design assets
 │   ├── test/               # Test plan and test cases
+│   ├── ai_log/             # AI usage log of each member
 │   └── assets/             # Screenshots and Jira images
 └── src/                    # Source code of the application
 ```
+
+The [AI usage report](docs/management/reports/sprint-05/ai-usage-report.md) summarises the five AI logs in `docs/ai_log/`.

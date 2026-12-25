@@ -5,12 +5,13 @@
 **Team:** Group 05  
 **Document Title:** Use-Case Model (Mermaid) covering the 10 product features of Vision Document §5  
 **Sprint Cycle:** Sprint 05 (Project Assignment 5 — final product documents, `SCRUM-109`); second edition Sprint 04 (PA4 Part A); first edition Sprint 03 (PA3 Part C)  
-**Document Version:** 3.1.1 (Final Edition, final sync with the product on `main` at `9153e21`, re-checked on `775b976` on 18/12/2026, `SCRUM-109`)  
-**Date:** December 16, 2026 (`v3.0`: December 8, 2026; Second Edition: November 13, 2026; status updates November 19 and 20, 2026)
+**Document Version:** 3.2 (Final Edition, synchronised with the RC candidate `89d5e8e`, which has no release tag yet, `SCRUM-109`)  
+**Date:** December 25, 2026 (`v3.1`: December 16, 2026; `v3.0`: December 8, 2026; Second Edition: November 13, 2026; status updates November 19 and 20, 2026)
 
 ---
 
 ## DOCUMENT METADATA & RESPONSIBILITY MATRIX
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 | Section | Section Title | Performed by (Author) | Reviewed by | Edited by | Jira Task |
 | :---: | :--- | :---: | :---: | :---: | :---: |
@@ -25,10 +26,12 @@
 
 *Version 3.1 (`SCRUM-109`, final sync):* Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) and Mai Văn Hiển (MaiHien3507), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT). It re-checks every status against `main` at `9153e21` (16/12/2026) and changes the parts marked *(v3.1)*: Sections 1.2, 1.3, 1.5, 2.1, 3, 4.2 – 4.5, 4.7 – 4.11, 5, 6.1 and 6.2. No use-case ID is added, removed or renumbered.
 
+*Version 3.2 (`SCRUM-109`, release-candidate sync):* Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT). It re-checks every status against the RC candidate `89d5e8e` (25/12/2026) and changes the parts marked *(v3.2)*: Sections 1.2, 1.5, 4.5, 4.7, 5, 6.1 and 6.2. No use-case ID is added, removed or renumbered.
+
 *Version 2.0 (`SCRUM-70`):* besides the six section headers, the parts revised in this version carry their own attribution line: Revision History, 1.2, 1.4, 1.5, 2.1, 2.2, 4.1, 4.3, 4.7, 4.10, 4.11, 6.1 and 6.2. Sections 4.2, 4.4 – 4.6, 4.8 and 4.9 are unchanged from `v0.2`.
 
 ### Revision History
-*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507); Trần Nguyễn Công Chung (itzchugnn), row `v3.0`, pending; Trần Nguyễn Công Chung (itzchugnn) and Mai Văn Hiển (MaiHien3507), row `v3.1`, pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT); Lê Quốc Hưng (LqHung06), rows `v2.0.1` and `v2.0.2`*
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507); Trần Nguyễn Công Chung (itzchugnn), row `v3.0`, pending; Trần Nguyễn Công Chung (itzchugnn) and Mai Văn Hiển (MaiHien3507), rows `v3.1` and `v3.1.1`, pending; Trần Nguyễn Công Chung (itzchugnn), row `v3.2`, pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT); Lê Quốc Hưng (LqHung06), rows `v2.0.1` and `v2.0.2`*
 
 | Date | Version | Description | Author |
 | :---: | :---: | :--- | :--- |
@@ -40,6 +43,7 @@
 | **08/12/2026** | `v3.0` | Final Edition (`SCRUM-109`): aligned with the final product on `main` at `d580fbb` (08/12/2026). **Added:** an implementation-status column in the catalogue (Section 5) and a status legend (Section 1.2); diagrams mark use cases that are partial, in progress in an open pull request, or not built (Section 1.3). **Corrected:** a Google-only account now re-authenticates with a one-time e-mail link, so `UC-011-03` and `UC-011-04` are associated with the Email Service instead of Google OAuth (`010` FR-022b, PR #139); proposed ingredients are decided in their own moderation queue (approve, merge, reject); recipe and user reports exist in the API. **Status recorded, not claimed done:** `080` (PR #134) and `090` (PR #143) are open pull requests; the full Recipe Detail page and the meal-plan import into the shopping list are in PR #119. Open issues 4, 7 and 9 resolved; issue 10 added. No use case added, removed or renumbered. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 | **16/12/2026** | `v3.1` | Final sync (`SCRUM-109`) with `main` at `9153e21`, after PR #119 (Recipe Detail page, meal-plan import, S3 media), #134 (`080`), #143 (`090`, including the administrator page of US7), #150 (Cooking Mode reads the recipe API), #187 (Cooksnaps kept on account deletion) and #188 (verified e-mail on reviews and reports) were merged. **Status:** the value *In progress* no longer occurs and *Not built* is renamed *Deferred*; totals are now 59 Implemented, 4 Partial, 5 Deferred (were 45 / 8 / 8 in progress / 7). `UC-020-06`, `UC-030-02`, `UC-030-05`, `UC-040-02`, `UC-050-01`, `UC-080-01` – `04` and `UC-090-01` – `05` become Implemented; `UC-040-05` becomes Partial (copy and print, no 2-column layout). Diagrams, catalogue and coverage updated. **Resolved:** open issue 8 (Cooksnaps of a deleted account are kept anonymously, `011` FR-031/FR-035 and `070` Edge Case 5 now agree). Section 2.1 states the four roles and what "staff" means. The `v3.0` row was approved and merged on GitHub by Nguyễn Thành Dự on 09/12/2026 (PR #151); no review by Trần Nguyễn Công Chung is recorded there. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 | **18/12/2026** | `v3.1.1` | Re-checked on `main` at `775b976` after Hiển's review of PR #194: `UC-040-03` / `05` wording follows the two shopping-list views of PR #189 and the "Sao chép" menu item. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
+| **25/12/2026** | `v3.2` | Release-candidate sync (`SCRUM-109`) with the RC candidate `89d5e8e` (no tag yet), after the pull requests #196 – #214. `UC-070-06` becomes Implemented (PR #209, 22/12/2026): totals are 60 Implemented, 4 Partial, 4 Deferred. Section 4.7 draws it as an implemented use case; catalogue, coverage and open issue 10 updated. No actor or relation changed. | Nguyễn Đức Duy (`DucDuyNguyen15-IT`) |
 
 ---
 
@@ -47,6 +51,7 @@
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 ### 1.1. Purpose
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 This document is the Use-Case Model of WikiCook. It shows who interacts with the system (actors), what goals they achieve (use cases) and how the use cases depend on each other (`«include»`, `«extend»` and actor generalization). It is the index for the Use-Case Specifications in [`use-case-specification.md`](use-case-specification.md): every use case drawn here has exactly one owner who writes its specification (`SCRUM-50` – `SCRUM-54` in PA3, revised under `SCRUM-71` in PA4), and every use case ID used there must come from Section 5 of this document.
 
@@ -76,7 +81,10 @@ Totals on `main`: 45 Implemented, 8 Partial, 8 In progress, 7 Not built (68 use 
 
 Totals on `main` (`v3.1`): **59 Implemented, 4 Partial, 5 Deferred** (68 use cases). The test evidence of each use case is traced in Use-Case Specifications `v3.1`, Section 0.
 
+**Release-candidate sync *(v3.2, 25/12/2026)*.** On the RC candidate `89d5e8e`: **60 Implemented, 4 Partial, 4 Deferred** (68 use cases). `UC-070-06` is the only status that changed (PR #209). Evidence: Use-Case Specifications `v3.2`, Section 0.
+
 ### 1.3. Notation
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 Mermaid has no native UML use-case diagram, so the diagrams use `flowchart LR` with the following conventions:
 
@@ -113,6 +121,7 @@ Every use case has the ID `UC-<spec>-<NN>`, where `<spec>` is the three-digit sp
 - [Sprint 04 Report](../management/reports/sprint-04/sprint-04-report.md) — §1.1 (Part E groups F-01 and F-07), §1.2 (`SCRUM-69` – `SCRUM-71`).
 - *(v3.0)* The final product on `main` at `d580fbb` (08/12/2026): backend controllers under `src/backend/wikicook-app/src/main/java/com/wikicook/`, frontend routes in `src/frontend/src/app/routes.tsx`, and the `tasks.md` of every Spec Kit folder. Open pull requests #119, #134 and #143 were read only to name the work that is still in progress.
 - *(v3.1)* The final product on `main` at `9153e21` (16/12/2026): the same controllers and routes, the Flyway migrations `V001` – `V506` under `src/backend/wikicook-db/src/main/resources/db/migration/`, and the test evidence under `docs/test/` (`test-cases.md` and the per-feature reports). No open pull request adds a use case.
+- *(v3.2)* The RC candidate `89d5e8e` (25/12/2026): the same sources, the Flyway migrations up to `V508`, and the test evidence committed under `docs/test/` until that date.
 
 ---
 
@@ -305,6 +314,7 @@ flowchart LR
 - `UC-011-04` refuses a temporarily suspended account and the last active Administrator; a banned account may delete itself through the closure link of `UC-010-02`, and its email hash goes on the block list (`011` FR-037 – FR-037b; `010` FR-026). Reviews stay anonymous and rating totals do not change (`011` FR-035), so it does not include `UC-070-08`.
 
 ### 4.2. Feature 5.2 — Smart Recipe Discovery & Filters (`020`)
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 ```mermaid
 flowchart LR
@@ -408,6 +418,7 @@ flowchart LR
 - *(v3.1)* All eleven use cases are **Implemented**. `UC-030-02`: "Thêm vào thực đơn" is mounted on `/recipes/:id`. `UC-030-05`: "Đi chợ" opens `/shopping-list/import?weekStart=…`, which opens the meal-plan import of `UC-040-02` (PR #119). The day totals of `090` US6 are shown in the planner.
 
 ### 4.4. Feature 5.4 — Smart Shopping List (`040`)
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 ```mermaid
 flowchart LR
@@ -451,6 +462,7 @@ flowchart LR
 - *(v3.1)* `UC-040-02` is **Implemented**: the ingredient panel of `/recipes/:id` imports one recipe at the chosen servings, and the import dialog takes a planned week (`…/import/meal-plan/preview`, `…/import/meal-plan`; PR #119). `UC-040-03` stays **Partial**: the list has two views since PR #189, by dish ("Theo món") and by aisle ("Đi chợ (gộp theo quầy)") (spec `040` US3 revised 09/12/2026, Q14, still describes the by-dish layout only), ticks are saved on the server and the progress meter works; clearing purchased items, undo and moving an item to another aisle are not built (`040` T052 – T060). `UC-040-05` is now **Partial**: "Sao chép" and "In" are in the checklist options menu; the two-column print layout is not built (`040` T071, T073). `UC-040-04` stays **Deferred** (no sync endpoint or offline queue).
 
 ### 4.5. Feature 5.5 — Hands-free Cooking Mode & Timers (`050`)
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 ```mermaid
 flowchart LR
@@ -489,8 +501,10 @@ flowchart LR
 - When the cook finishes the last step, `UC-070-06` extends the session with the review prompt (`070` US6).
 - *(v3.0)* Cooking Mode is a frontend feature on `main` (route `/cooking/:recipeId`, open to Guests, which resolves open issue 4): step navigation, concurrent timers, voice commands, wake lock and session recovery work. `UC-050-01` is **Partial** because recipes are read from a bundled seed of the catalogue instead of `GET /api/v1/recipes/{id}`, and Cooking Mode is started from a meal-plan slot, not from the Recipe Detail page (PR #119). The review prompt `UC-070-06` is not built.
 - *(v3.1)* `UC-050-01` is **Implemented** (PR #150): Cooking Mode reads the recipe from `GET /api/v1/recipes/{id}` and is started with "Bắt đầu nấu" on `/recipes/:id`, still open to Guests.
+- *(v3.2)* The review prompt `UC-070-06` is connected since PR #209. Leaving Cooking Mode returns to the Recipe Detail page, and starting it with "Bắt đầu nấu" opens full screen where the browser allows it.
 
 ### 4.6. Feature 5.6 — Community Recipe Contribution (`060`)
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 ```mermaid
 flowchart LR
@@ -581,8 +595,6 @@ flowchart LR
     classDef external fill:#ffffff,stroke:#888888,stroke-dasharray:5 5,color:#444444
     class GUEST,MEMBER actor
     class UC050_02,UC100_02 external
-    classDef notbuilt fill:#f5f5f5,stroke:#9e9e9e,stroke-dasharray:2 2,color:#757575
-    class UC070_06 notbuilt
 ```
 
 - **Access.** Guests read every visible review and open Cooksnap photos at full size in the lightbox; "Write a review", "Hữu ích" and "Report" ask a Guest to sign in (`070` FR-017, FR-023, US4 AS5). Writing a review and posting Cooksnaps publish content, so they also need a verified email (`010` FR-006, permission matrix). Marking a review as helpful and reporting need only a signed-in Member (`070` FR-015, FR-022). *(v2.0 correction: version `0.2` also required a verified email for reporting, which no specification states.)*
@@ -596,8 +608,10 @@ flowchart LR
 - Moderators and Administrators hide, restore or delete reviews and Cooksnaps only through `UC-100-02` (`070` RBAC matrix).
 - *(v3.0)* All use cases of this feature except `UC-070-06` are implemented on `main`. `UC-070-06` is **Not built**: Cooking Mode has no end-of-session review prompt yet. Besides reviews and Cooksnaps, the API also accepts reports about a recipe and about a user (`POST /api/v1/recipes/{recipeId}/reports`, `POST /api/v1/users/{userId}/reports`), handled in `UC-100-02`; no screen sends them yet, so no use case is added.
 - *(v3.1)* Unchanged status (`UC-070-06` **Deferred**). Since PR #188 (`SCRUM-130`) creating, editing and reporting reviews and Cooksnaps needs a verified e-mail (`403 EMAIL_NOT_VERIFIED`). A deleted account's reviews, ratings and Cooksnaps stay, shown as "Người dùng đã xóa" (PR #187; see 6.2, issue 8). Reports about a recipe or a user are still API-only.
+- *(v3.2)* `UC-070-06` is **Implemented** (PR #209): all eight use cases of this feature are on `main`. The prompt appears once on the Recipe Detail page after cooking, not on the completion screen; the author of the recipe and Guests do not get it.
 
 ### 4.8. Feature 5.8 — Custom Recipe Collections (`080`)
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 ```mermaid
 flowchart LR
@@ -635,6 +649,7 @@ flowchart LR
 - Recipes taken down after being saved (`080` US5) are an alternative flow of `UC-080-04`.
 
 ### 4.9. Feature 5.9 — Nutrition & Allergen Analyzer (`090`)
+*Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 ```mermaid
 flowchart LR
@@ -851,7 +866,7 @@ This table is the official list of use-case IDs. Every row must have a specifica
 | `UC-070-03` | Edit or Delete Own Review | Member | 5.7 | `070` US3 | Trần Nguyễn Công Chung (`SCRUM-54`) | Implemented |
 | `UC-070-04` | Browse, Sort & Filter Reviews | Guest | 5.7 | `070` US4 | Trần Nguyễn Công Chung (`SCRUM-54`) | Implemented |
 | `UC-070-05` | Report Review or Cooksnap | Member | 5.7 | `070` US5 | Trần Nguyễn Công Chung (`SCRUM-54`) | Implemented |
-| `UC-070-06` | Respond to Post-Cooking Review Prompt | Member | 5.7 | `070` US6 | Trần Nguyễn Công Chung (`SCRUM-54`) | Deferred |
+| `UC-070-06` | Respond to Post-Cooking Review Prompt | Member | 5.7 | `070` US6 | Trần Nguyễn Công Chung (`SCRUM-54`) | Implemented *(v3.2)* |
 | `UC-070-07` | Mark Review as Helpful *(new v2.0)* | Member | 5.7 | `070` US4 AS6, FR-022 | Nguyễn Đức Duy (`SCRUM-71`) | Implemented |
 | `UC-070-08` | Update Recipe Rating Summary *(included; new v2.0)* | — | 5.7 | `070` FR-009, FR-024, FR-025; US1 AS3, US3 AS3 – AS4, US5 AS6 | Nguyễn Đức Duy (`SCRUM-71`) | Implemented |
 | `UC-080-01` | Save Recipe with One Tap | Member | 5.8 | `080` US1 | Mai Văn Hiển (`SCRUM-50`) | Implemented |
@@ -875,6 +890,8 @@ This table is the official list of use-case IDs. Every row must have a specifica
 *(v3.0)* **Status on `main`** (08/12/2026, `d580fbb`; legend in Section 1.2): 45 Implemented, 8 Partial, 8 In progress, 7 Not built. By feature: `010`, `011`, `031`, `100` fully implemented; `020` 4 of 6; `030` 3 of 5; `040` 1 of 5; `050` 4 of 5; `060` 3 of 7; `070` 7 of 8; `080` and `090` in open pull requests (except `UC-090-05`, not built).
 
 *(v3.1)* **Status on `main`** (16/12/2026, `9153e21`): **59 Implemented, 4 Partial, 5 Deferred**. By feature: `010`, `011`, `030`, `031`, `050`, `080`, `090` and `100` fully implemented; `020` 5 of 6 (`UC-020-05` deferred); `040` 2 of 5 (`UC-040-03`, `UC-040-05` partial, `UC-040-04` deferred); `060` 3 of 7 (`UC-060-03`, `UC-060-04` partial, `UC-060-05`, `UC-060-06` deferred); `070` 7 of 8 (`UC-070-06` deferred).
+
+*(v3.2)* **Status on the RC candidate** (25/12/2026, `89d5e8e`): **60 Implemented, 4 Partial, 4 Deferred**. As in `v3.1`, except that `070` is now fully implemented (8 of 8).
 
 ---
 
@@ -909,6 +926,8 @@ This table is the official list of use-case IDs. Every row must have a specifica
 
 **Implementation coverage *(v3.1)*.** On `main` at `9153e21` the final product realizes 59 use cases completely and 4 partly (`UC-040-03`, `UC-040-05`, `UC-060-03`, `UC-060-04`); 5 are deferred (`UC-020-05`, `UC-040-04`, `UC-060-05`, `UC-060-06`, `UC-070-06`). Use-Case Specifications `v3.1`, Section 0, traces each use case to its screen, API and test evidence.
 
+**Implementation coverage *(v3.2)*.** On the RC candidate `89d5e8e` the final product realizes 60 use cases completely and 4 partly (`UC-040-03`, `UC-040-05`, `UC-060-03`, `UC-060-04`); 4 are deferred (`UC-020-05`, `UC-040-04`, `UC-060-05`, `UC-060-06`).
+
 **Old internal user stories.** The Sprint 3 plan in `project-plan.md` listed only US-01 – US-07. The model keeps all of them and adds the three features they did not cover:
 
 | Old user story | Use cases |
@@ -925,7 +944,7 @@ This table is the official list of use-case IDs. Every row must have a specifica
 ### 6.2. Open Issues
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT); Lê Quốc Hưng (LqHung06), issue 6 status in `v2.0.1` and `v2.0.2`*
 
-Issues 1 – 5 were raised in `v0.1` for the freeze of 02/11/2026; their status is updated to 13/11/2026. Issues 6 – 9 come from the `v2.0` self-audit (`SCRUM-70`). They concern other documents or specifications and do not block this model. The status of issue 6 was updated on 19/11/2026 (`v2.0.1`), after the Use-Case Specifications `v2.0` were merged, and on 20/11/2026 (`v2.0.2`), after `UC-100-02` was aligned. *(v3.0, 08/12/2026)* Issues 4, 7 and 9 are resolved against the final product and issue 10 is added. *(v3.1, 16/12/2026)* Issue 8 is resolved and the status of issue 10 is updated.
+Issues 1 – 5 were raised in `v0.1` for the freeze of 02/11/2026; their status is updated to 13/11/2026. Issues 6 – 9 come from the `v2.0` self-audit (`SCRUM-70`). They concern other documents or specifications and do not block this model. The status of issue 6 was updated on 19/11/2026 (`v2.0.1`), after the Use-Case Specifications `v2.0` were merged, and on 20/11/2026 (`v2.0.2`), after `UC-100-02` was aligned. *(v3.0, 08/12/2026)* Issues 4, 7 and 9 are resolved against the final product and issue 10 is added. *(v3.1, 16/12/2026)* Issue 8 is resolved and the status of issue 10 is updated. *(v3.2, 25/12/2026)* The status of issue 10 is updated again.
 
 | # | Issue | Proposal | Owner | Status (13/11) |
 | :---: | :--- | :--- | :--- | :--- |
@@ -938,4 +957,4 @@ Issues 1 – 5 were raised in `v0.1` for the freeze of 02/11/2026; their status 
 | 7 | Vision §8 (Traceability to the Use-Case Model) lists `UC-070-01` – `UC-070-06` and `UC-010` / `UC-011` use cases only up to `v0.2` of this model. | Add `UC-010-05`, `UC-011-06`, `UC-070-07` and `UC-070-08` to Vision §8 at its next revision. | Nguyễn Đức Duy (PO) | **Resolved** *(v3.0, 08/12/2026)* — Vision `v3.0` (`SCRUM-109`) lists the 68 use cases in §5.11, §8.1 and §8.2. |
 | 8 | The specifications disagree on the Cooksnaps of a deleted account: `011` FR-031 lists Cooksnaps among the data that is deleted, while `070` Edge Case 5 keeps them visible with the author shown as "Người dùng đã xóa". Reviews and ratings are kept in both. | Clarify in `011` or `070` (`/speckit-clarify`). The model is not affected: `UC-011-04` does not change the rating summary either way, so it does not include `UC-070-08`. | Mai Văn Hiển, Trần Nguyễn Công Chung | ~~**Open**~~ **Resolved** *(v3.1, 16/12/2026)* — PO decision on PR #151 (09/12/2026), accepted by Mai Văn Hiển for `011`: Cooksnaps are kept with their photos and shown as "Người dùng đã xóa". Spec `011` FR-031 and FR-035 were changed on 09/12/2026 and the code on 15/12/2026 (PR #187, `SCRUM-124`): `cooksnaps.user_id` is set to `NULL` (`V501`, `ON DELETE SET NULL`) and the delete screen lists Cooksnaps among the data kept. Spec `070` Edge Case 5 already says the same. |
 | 9 | `UC-070-02` extends `UC-070-01` and `UC-070-03` because every Cooksnap belongs to a review (`070` data-model, `cooksnaps.review_id`), but `cooksnaps.review_id` is marked in the `070` data model as a proposed addition not yet in `full-schema.md` §4.9. | Add the column to the full schema when `070` is implemented in Sprint 04 Part E. If it is dropped, revisit the two «extend» relations. | Trần Nguyễn Công Chung | **Resolved** *(v3.0, 08/12/2026)* — `cooksnaps.review_id` is `NOT NULL` with `ON DELETE CASCADE` in `V501__community.sql` and is listed in `full-schema.md`; the two «extend» relations stay. |
-| 10 | *(v3.0)* The final product does not realize every modelled use case: `080` and `UC-090-01` – `04` are in open pull requests (#134, #143); the full Recipe Detail page and the meal-plan import into the shopping list are in PR #119; `UC-020-05`, `UC-040-04`, `UC-040-05`, `UC-060-05`, `UC-060-06`, `UC-070-06` and `UC-090-05` are not built; `UC-020-06`, `UC-030-02`, `UC-030-05`, `UC-040-02`, `UC-040-03`, `UC-050-01`, `UC-060-03` and `UC-060-04` are partial. | Keep all 68 use cases in the model with their status (Section 5) instead of deleting them, so the specifications and Spec Kit stay traceable; update the status when the pull requests are merged or the work is dropped. | Nguyễn Đức Duy (PO), feature owners | **Open** — *(v3.1, 16/12/2026)* PR #119, #134, #143 and #150 are merged; 4 use cases stay Partial (`UC-040-03`, `UC-040-05`, `UC-060-03`, `UC-060-04`) and 5 Deferred (`UC-020-05`, `UC-040-04`, `UC-060-05`, `UC-060-06`, `UC-070-06`). They are kept in the model as planned increments. |
+| 10 | *(v3.0)* The final product does not realize every modelled use case: `080` and `UC-090-01` – `04` are in open pull requests (#134, #143); the full Recipe Detail page and the meal-plan import into the shopping list are in PR #119; `UC-020-05`, `UC-040-04`, `UC-040-05`, `UC-060-05`, `UC-060-06`, `UC-070-06` and `UC-090-05` are not built; `UC-020-06`, `UC-030-02`, `UC-030-05`, `UC-040-02`, `UC-040-03`, `UC-050-01`, `UC-060-03` and `UC-060-04` are partial. | Keep all 68 use cases in the model with their status (Section 5) instead of deleting them, so the specifications and Spec Kit stay traceable; update the status when the pull requests are merged or the work is dropped. | Nguyễn Đức Duy (PO), feature owners | **Open** — *(v3.1, 16/12/2026)* PR #119, #134, #143 and #150 are merged; 4 use cases stay Partial (`UC-040-03`, `UC-040-05`, `UC-060-03`, `UC-060-04`) and 5 Deferred (`UC-020-05`, `UC-040-04`, `UC-060-05`, `UC-060-06`, `UC-070-06`). They are kept in the model as planned increments. *(v3.2, 25/12/2026)* `UC-070-06` is implemented (PR #209), so 4 stay Deferred. |
