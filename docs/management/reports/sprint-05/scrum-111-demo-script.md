@@ -2,7 +2,7 @@
 
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Lê Quốc Hưng (LqHung06, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT), Lê Quốc Hưng (LqHung06)*
 
-**25/12/2026 (UTC+7)** · Initial draft 08/12/2026. Labels, routes, limits and fallbacks were **checked in code** on the release candidate; nothing here was rehearsed on it. The candidate is the SHA that Dự records on [SCRUM-101](https://wikicook.atlassian.net/browse/SCRUM-101): `89d5e8ed87632ebf0aadb7ae7b3ff99a6d4159f2`, same code as `1479de9ad22178352414a6d5e377dadf9e9e3901` (only `docs/` differs), no tag yet. The last browser check of these flows was on [`775b976`](scrum-111-pre-rc-2026-12-18.md), an older build. Presenters, demo date and all rehearsals are still open.
+**25/12/2026 (UTC+7)** · [SCRUM-101](https://wikicook.atlassian.net/browse/SCRUM-101?focusedCommentId=10176) records the untagged candidate `f9ed936c7d8432be5c350d7b4ce7acf8ed57d3de`. Use this SHA for both timed runs. [Two automated checks](../../../test/scrum-101-rc1-d1-d10-check-2026-12-25.md) each passed 9/10 steps on one machine. D9 lacked nutrition figures. Team rehearsals, presentation assignments and sign-off remain open.
 
 [SCRUM-111](https://wikicook.atlassian.net/browse/SCRUM-111) asks for the final demo script, presenter assignments and three rehearsals. The demo is a **live demo on the product** (no slides required). All five members (Hưng, Duy, Chung, Hiển, Dự) must present at least one part. The demo date and slot still have to be confirmed with the TA.
 
@@ -64,8 +64,8 @@ D1–D10 are defined in [Project Plan §4.4.5](../../project-plan.md). The times
 
 1. `src/backend/.env` from `.env.example`: set `POSTGRES_PASSWORD`, `WIKICOOK_JWT_SECRET`, `WIKICOOK_EMAIL_HASH_KEY`, `WIKICOOK_BOOTSTRAP_ADMIN_EMAIL` / `_PASSWORD` (synthetic address).
 2. AI mode (`WIKICOOK_AI_MODE`):
-   - `live` + `WIKICOOK_AI_API_KEY` (Gemini, model `gemini-3.5-flash-lite`) is needed for a **real AI meal plan** and for **nutrition figures / AI diet labels** (090). Check remaining provider quota the day before; keep the key off screen.
-   - **No key or no quota:** set `WIKICOOK_AI_MODE=offline`. The planner then always returns an automatic draft with the notice “Tạo tự động, không dùng AI” (`AUTO_NO_AI`, `GenerationService`). Check each dish against the profile before saving. In `live`, a provider error or timeout falls back to the same notice; the daily cap shows “AI đã hết lượt hôm nay”. The default `mock` sends no provider call; its empty answer also ends in the automatic draft. Nutrition shows “Chưa có số liệu dinh dưỡng” without a provider; allergens do **not** need AI (they come from the ingredient catalogue).
+   - `live` + `WIKICOOK_AI_API_KEY` (Gemini, model `gemini-3.5-flash-lite`) is needed to generate a **real AI meal plan** or a new provider estimate (090). The nutrition panel reads stored estimates. Check remaining provider quota the day before; keep the key off screen.
+   - **No key or no quota:** set `WIKICOOK_AI_MODE=offline`. The planner then always returns an automatic draft with the notice “Tạo tự động, không dùng AI” (`AUTO_NO_AI`, `GenerationService`). Check each dish against the profile before saving. In `live`, a provider error or timeout falls back to the same notice; the daily cap shows “AI đã hết lượt hôm nay”. The default `mock` sends no provider call; its empty answer also ends in the automatic draft. Nutrition shows “Chưa có số liệu dinh dưỡng” if there is no visible estimate; allergens do **not** need AI (they come from the ingredient catalogue).
    - Each member may generate at most 5 AI plans per 60 minutes (“Còn n/5 lượt tạo trong 60 phút.”); automatic drafts do not count. Do not use the `planner` account for practice runs in the hour before the demo.
    - Changing the mode needs `docker compose up -d app` after editing `.env`. Do it before the demo, never on stage.
 3. `docker compose up -d --build` from the repo root (db, app, web, mailpit). Web: `http://localhost:3000`, Mailpit: `http://localhost:8025`.
@@ -153,7 +153,7 @@ All steps as `planner`.
 | Step | Time | Click path | Expected result |
 | --- | ---: | --- | --- |
 | 1 (D2) | 0:35 | `/` → type “trứng, cà chua” → Enter → “Bộ lọc”: “Thời gian” = “Dưới 30 phút”, “Độ khó” = “Dễ” | “n công thức cho “trứng, cà chua””; both filters appear as chips; every card shows ≤ 30 phút. With a conflicting result: “Đã ẩn n món theo hồ sơ ăn uống” |
-| 2 (D9) | 0:25 | Allergen recipe tab (`/recipes/:id`) | “Chất gây dị ứng” lists Đậu phộng with “Có trong hồ sơ dị ứng của bạn”. The nutrition panel shows kcal, Đạm, Tinh bột, Chất béo per serving with the badge “AI”, or “Chưa có số liệu dinh dưỡng” / “Đang tính số liệu dinh dưỡng…” when there is no estimate |
+| 2 (D9) | 0:25 | Allergen recipe tab (`/recipes/:id`) | “Chất gây dị ứng” lists Đậu phộng with “Có trong hồ sơ dị ứng của bạn”. In the nutrition panel verify kcal, Đạm, Tinh bột and Chất béo **per serving** and the AI badge. Record a missing or pending estimate as an incomplete D9 step. |
 | 3 (D8) | 0:25 | Recipe of §3.2 → “Lưu công thức” → “Lưu vào bộ sưu tập” → “Tạo bộ sưu tập mới” (“Thử cuối tuần”) → “Tạo” → “Xong” → top bar “Đã lưu” (`/saved`) → the collection (`/saved/:id`) → reload | Recipe is still in the new collection |
 | 4 (D4) | 0:25 | “Thực đơn” → “Tuần sau” → T2, Sáng → “Thêm món” → search the recipe of §3.2 → “Chọn” | Saved at once; the card shows “20 phút · 3 phần” |
 | 5 (D3) | 0:50 | “Tạo bằng AI” → keep T2–CN, keep only “Tối”, 3 người, “Không giới hạn” → “Tạo thực đơn” | “7 món mới” and the title “Bản nháp AI · chưa lưu” or “Tạo tự động, không dùng AI”. Say which one it is |
@@ -181,7 +181,7 @@ All steps as `planner`.
 | 1 (D5) | 1:15 | `cook` | Follow the list below the table | Two countdowns run at the same time; finishing returns to `/recipes/:id` with “Chúc mừng bạn đã hoàn thành món ăn!” |
 | 2 (D7) | 0:45 | `cook` | Dialog “Bạn vừa nấu xong …” → “Viết đánh giá & Chụp Cooksnap” → stars, “Nhận xét” (≥ 10 ký tự), “Ảnh Cooksnap” → “Thêm ảnh” → “Gửi đánh giá” | “Đã gửi đánh giá. Cảm ơn bạn đã chia sẻ!”; count and average change |
 | 3 (D10) | 0:20 | `planner` (another account) | Same recipe → another member’s review card → “Báo cáo” → dialog “Báo cáo đánh giá”: “Lý do báo cáo” = Spam / quảng cáo → “Gửi báo cáo” | “Cảm ơn bạn đã báo cáo. Chúng tôi sẽ xem xét.” One report does not change the rating |
-| 4 (D10) | 0:35 | `moderator` | `/admin` → “Xử lý báo cáo” (`/admin/reports`) → row → “Xem” (`/admin/reports/:id`) → “Xử lý” = “Ẩn nội dung”, “Ghi chú xử lý / lý do” → “Xác nhận xử lý” | “Đã xử lý xong …” |
+| 4 (D10) | 0:35 | `moderator` | `/admin` → “Xử lý báo cáo” (`/admin/reports`) → row → “Xem” (`/admin/reports/:id`) → “Xử lý” = “Ẩn nội dung”, “Ghi chú xử lý / lý do” → “Xác nhận xử lý” | The app returns to `/admin/reports`. The resolved report leaves the open queue. With no other reports, “Không có báo cáo mở” appears. Check the public result in step 5. |
 | 5 (D10) | 0:20 | `guest` or `cook` | Reload `/recipes/:id` | The review is no longer listed and the average/count are recomputed (hidden reviews are excluded: `ReviewStatus.HIDDEN`) |
 
 **Step 1 in detail (D5):**
@@ -221,7 +221,7 @@ Owner: TBD. Finish at least 30 minutes before the slot.
 - [ ] `src/backend/.env` complete (§2.1); `WIKICOOK_AI_MODE` decided: `live` with key and quota checked, or `offline` with the fallback wording rehearsed.
 - [ ] `docker compose ps`: `db`, `app`, `web` healthy, `mailpit` up; `http://localhost:3000` and `http://localhost:8025` open.
 - [ ] Database restored from the clean copy (§2.1 item 9); catalogue and embedding counts checked; “pho bo” returns results, so the search index exists.
-- [ ] Peanut names mapped, allergen recipe id noted: `____`. Cà rốt and Gạo have different aisles.
+- [ ] Record the peanut recipe ID `____` on the isolated demo copy. Check the profile warning and all four stored D9 figures before starting. Identify any synthetic data in the record. Cà rốt and Gạo have different aisles.
 - [ ] “trứng, cà chua” + Dưới 30 phút + Dễ returns results for `planner`; a 7-dinner draft was generated once on a copy and its dishes checked.
 - [ ] All accounts in §2.2 created, verified in Mailpit, `moderator` promoted; `newcomer` does not exist; `locked` has no recent failures; windows open in the order of §2.3.
 - [ ] `planner` profile filled; next week empty; no active shopping list; generation quota not used in the last hour.
@@ -276,7 +276,7 @@ Per step: Pass, Fail or Not Run. A step done through its fallback is Fail for th
 ## 6. Baseline gaps and checks for the RC
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Lê Quốc Hưng (LqHung06, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT), Lê Quốc Hưng (LqHung06, Codex-assisted)*
 
-- **SCRUM-140** and **SCRUM-141** failed on `775b976` and are fixed in the candidate (#196); the fixes were retested on `fce8a54`, not on the candidate. Previously truncated half servings cannot be recovered from an old shopping list.
+- **SCRUM-140** and **SCRUM-141** passed the fresh install and PA4 upgrade checks on [f9ed936c](https://wikicook.atlassian.net/browse/SCRUM-101?focusedCommentId=10176). Previously truncated half servings cannot be recovered from an old shopping list.
 - The draft can show the badge “Auto” and the generic note about AI at the same time. Read the title of the bar.
 - The wrong profile link on the search page (`/profile/diet`) and the peanut dishes after F5 on Home and search are fixed in the candidate (#213, #214).
 - Not confirmed on the candidate: a live AI plan (`TC-UC-031-01-02`, `-14` are Blocked), nutrition figures on the demo recipes, voice recognition on the demo machine, and the number of dinners that fit the `planner` profile.
@@ -293,3 +293,4 @@ Per step: Pass, Fail or Not Run. A step done through its fallback is Fail for th
 | 18/12/2026 | Lê Quốc Hưng with Codex | Pre-RC browser check on 775b976. Updated wizard, diet fallback, shopping, timer and report steps. |
 | 18/12/2026 | Codex at Lê Quốc Hưng’s request | Verified the preset timer and direct report buttons on the isolated build. Corrected §3.4 steps 1 and 3. Team rehearsal log unchanged. |
 | 25/12/2026 | Nguyễn Đức Duy | Checked against the candidate code (`1479de9a`). Added the missing parts of D1, D2, D3 and D5, the aisle view for D4, the time clash, window order, fallbacks and a log for two consecutive D1–D10 runs. New timeboxes await team approval. |
+| 25/12/2026 | Codex for Lê Quốc Hưng | [PR #228](https://github.com/ThanhDu14/WikiCook/pull/228) records the SHA on SCRUM-101, the D9 nutrition check and the return to the open report queue in D10. The team log remains open. |
