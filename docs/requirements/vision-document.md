@@ -4,7 +4,7 @@
 **Project Name:** WikiCook — Intelligent Culinary & Meal Planning Ecosystem  
 **Team:** Group 05  
 **Template:** Adapted from the RUP Vision template for small projects (`rup_vision_sp.docx`)  
-**Document Version:** 3.2 (Final Edition, synchronised with the RC candidate `89d5e8e`, which has no release tag yet, Project Assignment 5, `SCRUM-109`)  
+**Document Version:** 3.2.1 (Final Edition, Project Assignment 5, `SCRUM-109`). Current untagged RC candidate on SCRUM-101 is [`f9ed936c`](https://wikicook.atlassian.net/browse/SCRUM-101?focusedCommentId=10176).<br>
 **Date:** December 25, 2026 (`v3.1`: December 16, 2026; `v3.0`: December 8, 2026; Second Edition: November 6, 2026)  
 
 ---
@@ -26,6 +26,7 @@
 | **Final Edition** | Final-product status in Sections 1.2, 3.3, 4.1, 5, 6, 7.7 and 8 (see Revision History `v3.0`) | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Trần Nguyễn Công Chung (itzchugnn)**, pending | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | `SCRUM-109` |
 | **Final sync** *(v3.1)* | Status re-checked in Sections 1.2, 3.3, 4.1, 5, 6, 7.7, 7.10 and 8 (see Revision History `v3.1`) | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Trần Nguyễn Công Chung (itzchugnn)** and **Mai Văn Hiển (MaiHien3507)**, pending | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | `SCRUM-109` |
 | **Release-candidate sync** *(v3.2)* | Status re-checked in Sections 1.2, 4.1, 5, 6.2 and 8.3; new Section 5.13 (trace of the ten features) and Section 7.12 (measurement status of the NFRs) | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | **Trần Nguyễn Công Chung (itzchugnn)**, pending | **Nguyễn Đức Duy (DucDuyNguyen15-IT)** | `SCRUM-109` |
+| **Sections 5.13 and 7.12** *(v3.2.1)* | Test evidence by build and current candidate on SCRUM-101 | Nguyễn Đức Duy (DucDuyNguyen15-IT) | [Review record for #226](https://github.com/ThanhDu14/WikiCook/pull/226) | Nguyễn Đức Duy and Codex for Lê Quốc Hưng | `SCRUM-109` |
 
 ### Revision History
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -423,7 +424,7 @@ Admin Content Moderation provides a back-office dashboard where moderators revie
 ### 5.12. Final Release Status *(v3.2)*
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Mai Văn Hiển (MaiHien3507) | Edited by: Lê Quốc Hưng (LqHung06)*
 
-Status of each feature in the final product on `main` (RC candidate `89d5e8e`, 25/12/2026; earlier versions are in the Revision History). "Delivered" means the use cases run end to end; the status of each use case is in Use-Case Model `v3.2`, Section 5, and its screen, API and test evidence in Use-Case Specifications `v3.2`, Section 0.
+The delivery assessment below was recorded on `89d5e8e` for version 3.2. Version 3.2.1 updates the evidence without changing that assessment. “Delivered” means the use cases run end to end. See Use-Case Model `v3.2`, Section 5 for individual statuses and Use-Case Specifications `v3.2.1`, Section 0 for screens, APIs and test evidence.
 
 | # | Feature | Release status | Use cases implemented | Not delivered |
 | :---: | :--- | :--- | :---: | :--- |
@@ -439,10 +440,10 @@ Status of each feature in the final product on `main` (RC candidate `89d5e8e`, 2
 | 5.10 | Admin Content Moderation | Delivered | 6 of 6 | Moderator presence notice (optional, deferred) |
 | | **Total** | | **60 of 68 (+4 partial, 4 deferred)** | |
 
-### 5.13. Trace from Feature to Test *(v3.2)*
+### 5.13. Trace from Feature to Test *(v3.2.1)*
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
-One row per feature: use cases, user stories and functional requirements, the main pull requests that delivered it, its tests, and its status on the RC candidate `89d5e8e`. `TC` is [`test-cases.md`](../test/test-cases.md); the other reports are in `docs/test/`. Class names are automated tests; the last recorded backend build is `1479de9` (25/12, 2,232 tests passed). The result is the last committed one, on the build named. The code of `89d5e8e` is identical to `1479de9`; PR #219 and #224 changed the frontend afterwards; both are in the current candidate `f9ed936` (`SCRUM-101`, comment 10176), where 244 targeted frontend tests and the installation rehearsal passed. The same trace for each use case is in Use-Case Specifications `v3.2`, Section 0.
+Each row links a feature to its use cases, requirements, pull requests and tests. `TC` refers to [test-cases.md](../test/test-cases.md). The team recorded 2,232 passing backend tests on `1479de9`. Build `89d5e8e` had the same application code. After #219 and #224, the current candidate [`f9ed936c`](https://wikicook.atlassian.net/browse/SCRUM-101?focusedCommentId=10176) passed 244 targeted frontend tests, the frontend build, fresh installation and PA4 upgrade. See Use-Case Specifications `v3.2.1`, Section 0 for the scope of each run.
 
 | Feature | Use cases | User stories and FR | Main pull requests | Tests → last recorded result | Status on the RC |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -765,10 +766,10 @@ Each requirement is verified at the build gate of the Sprint in which its featur
 
 The Plan 4.4.2 gate criteria currently list the performance, coverage, RBAC and stability checks above. The accessibility audit (NFR-USA-01), the browser matrix (NFR-COM-01) and the OWASP ZAP scan (NFR-SEC-11) are proposed additions to the RC gate under `SCRUM-36` and take effect once the team approves them.
 
-### 7.12. Measurement Status on the Release Candidate *(v3.2)*
+### 7.12. Measurement Status on the Release Candidate *(v3.2.1)*
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
-State of the committed evidence on 25/12/2026, for the RC candidate `89d5e8e`. **Measured:** an automated test or a recorded run covers the metric. **Partly:** only a part of the metric, or a simulation, is covered. **Not measured:** no result is recorded, so the threshold is a target and not a claim. Automated backend tests last passed on `1479de9` (25/12); manual results are those of the build named in the report. `TC` is [`test-cases.md`](../test/test-cases.md); the other reports are in `docs/test/`.
+The table records measurements on the builds named in each row. The earlier baseline was `89d5e8e`. The current RC candidate is [`f9ed936c`](https://wikicook.atlassian.net/browse/SCRUM-101?focusedCommentId=10176). Results on earlier builds do not establish performance on this candidate. **Measured** means a test or run covers the metric. **Partly** indicates limited coverage or simulation. **Not measured** means there is no recorded result. `TC` refers to [test-cases.md](../test/test-cases.md).
 
 **Totals:** 26 Measured, 35 Partly, 27 Not measured (88 NFRs). "Measured" and "Partly" say what was tested, not that the threshold is met: **NFR-PERF-01 failed** on the QA host. No physical-device test or live-AI run of the planner is recorded.
 
@@ -815,7 +816,7 @@ State of the committed evidence on 25/12/2026, for the RC candidate `89d5e8e`. *
 | NFR-REL-07 | Partly | `sessionPersistence.test.ts` (4-hour limit); `TC` §6.5 cases 10 and 12, steps and timers offline and after a reload. |
 | NFR-REL-08 | Partly | Planner: `030-meal-planner-a11y.md`. Collections and the 5 s limit not tested. |
 | NFR-REL-09 | Not measured | No rollback drill. |
-| NFR-REL-10 | Partly | Fresh install and upgrade healthy: `scrum-101-rc1-2026-12-21.md` (`a94c8c1`) and the rehearsal of 25/12 on `1479de9` and `89d5e8e` (`scrum-101-rc1-2026-12-25.md`). Time not recorded. |
+| NFR-REL-10 | Partly | Fresh installation and upgrade passed on `a94c8c1`, [`1479de9` and `89d5e8e`](../test/scrum-101-rc1-2026-12-25.md), and [`f9ed936c`](https://wikicook.atlassian.net/browse/SCRUM-101?focusedCommentId=10176). The elapsed time from startup to healthy containers was not recorded. |
 | NFR-REL-11 | Not measured | The two dry runs of D1 – D10 are not recorded. |
 | NFR-USA-01 | Partly | axe on the planner only: 0 violations (`030-meal-planner-a11y.md`). |
 | NFR-USA-02 | Partly | axe on the planner; `TC` §6.5 case 03 (high contrast ≥ 7:1). Other pages not checked. |
