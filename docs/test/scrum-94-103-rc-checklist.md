@@ -1,7 +1,7 @@
 # WikiCook PA5 — RC acceptance checklist for SCRUM-94 and SCRUM-103
 *Performed by: Codex at the request of Lê Quốc Hưng (checklist preparation only) | Reviewed by: Nguyễn Đức Duy (94) and Nguyễn Thành Dự (103), pending | Edited by: Codex*
 
-**Prepared 18 December 2026. No RC run recorded.** Copy this sheet for each candidate. Start each row afresh. Use Pass, Fail, Blocked or Not Run. For each row record the observation, redacted evidence link and Bug or blocker. Split mixed outcomes into separate rows.
+**Prepared 18 December 2026. No RC run recorded, except the T042 row (25 December 2026).** Copy this sheet for each candidate. Start each row afresh. Use Pass, Fail, Blocked or Not Run. For each row record the observation, redacted evidence link and Bug or blocker. Split mixed outcomes into separate rows.
 
 ## 1. Identify and isolate the build
 *Performed by: Codex at the request of Lê Quốc Hưng (checklist preparation only) | Reviewed by: Nguyễn Đức Duy (94) and Nguyễn Thành Dự (103), pending | Edited by: Codex*
@@ -58,7 +58,7 @@ npx playwright test --config playwright.recipe-recovery.config.ts --project desk
 | Recovery | Edit offline, reconnect, wait for successful PUT before reload. Check local and server recovery choices separately on conflict. Preserve initial failures and distinguish a test timing error from data loss. | Not Run | — |
 | Session | Force PUT and refresh 401, sign in again and check recovery. Log out and switch accounts. No other author’s local draft is exposed. | Not Run | — |
 | Frontend | Record counts and failures for unit tests, typecheck, lint, build and both browser suites. Record the phone project at 360 px separately from physical-device checks. Verify that the Moderator can see the cover in the queue and detail, then approve and check public discovery. | Not Run | — |
-| T042 dependency | Collect Duy’s 12 API results from quickstart §§1–3 and coverage for this SHA. Use authenticated users in place of legacy dev headers. Track separately from frontend results. | Not Run | — |
+| T042 dependency | Collect Duy’s 12 API results from quickstart §§1–3 and coverage for this SHA. Use authenticated users in place of legacy dev headers. Track separately from frontend results. | Pass | 25/12/2026, `1479de9a` (same code as `89d5e8ed`): 12/12 API calls with signed-in users. `com.wikicook.recipe.service` line 98.85% (604/611), branch 92.96% (317/341). [T042 record](scrum-93-t042-2026-12-25.md). Repeat if the RC code changes. |
 
 ## 3. [SCRUM-103](https://wikicook.atlassian.net/browse/SCRUM-103) — AI weekly planner
 *Performed by: Codex at the request of Lê Quốc Hưng (checklist preparation only) | Reviewed by: Nguyễn Đức Duy (94) and Nguyễn Thành Dự (103), pending | Edited by: Codex*
