@@ -25,7 +25,7 @@ export function SortSelect({
       htmlFor="search-sort-select"
       style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
     >
-      Sắp xếp
+      <span className="max-md:sr-only">Sắp xếp</span>
       <select
         className="wk-select"
         id="search-sort-select"

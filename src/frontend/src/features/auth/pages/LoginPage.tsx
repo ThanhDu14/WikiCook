@@ -82,10 +82,7 @@ export function LoginPage() {
 
   return (
     <AuthShell>
-      <div className="sx-stack" style={{ gap: 8 }}>
-        <h1>{strings.login.title}</h1>
-        <p className="wk-muted">{strings.login.subtitle}</p>
-      </div>
+      <h1>{strings.login.title}</h1>
 
       {passwordWasReset ? <Banner tone="success" title={strings.login.passwordResetTitle}>{strings.login.passwordResetBody}</Banner> : null}
 
@@ -96,7 +93,7 @@ export function LoginPage() {
       ) : null}
 
       <GoogleButton label={strings.login.google} redirect={redirect} />
-      <p className="wk-small wk-muted" style={{ textAlign: 'center' }}>
+      <p className="wk-small wk-muted wx-or">
         {strings.login.or}
       </p>
 
@@ -135,7 +132,7 @@ export function LoginPage() {
           showLabel={strings.fields.showPassword}
           hideLabel={strings.fields.hidePassword}
         />
-        <div className="sx-between">
+        <div className="sx-between wx-remember">
           <label className="wk-check">
             <input type="checkbox" checked={rememberMe} onChange={(event) => setRememberMe(event.target.checked)} />
             {strings.fields.rememberMe}

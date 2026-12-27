@@ -12,6 +12,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.github.tomakehurst.wiremock.junit5.WireMockExtension;
+import com.wikicook.ai.AiOverloadedException;
 import com.wikicook.ai.AiUnavailableException;
 import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
@@ -22,6 +23,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
@@ -113,6 +115,24 @@ class GeminiLlmClientTest {
                 .hasMessageNotContaining(KEY)
                 .hasMessageNotContaining("quota exceeded");
         assertThat(output).doesNotContain(KEY);
+    }
+
+    @Test
+    void http429MeansTheQuotaIsUsedUp() {
+        gemini.stubFor(post(urlEqualTo(PATH)).willReturn(aResponse().withStatus(429)));
+
+        assertThatThrownBy(() -> client.complete(REQUEST, TIMEOUT, CancellationToken.none()))
+                .hasMessageContaining("429")
+                .satisfies(e -> assertThat(e.getClass().getSimpleName()).isEqualTo("AiRateLimitedException"));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"503, true", "500, false", "429, false"})
+    void onlyHttp503MeansOverloaded(int status, boolean overloaded) {
+        gemini.stubFor(post(urlEqualTo(PATH)).willReturn(aResponse().withStatus(status)));
+
+        assertThatThrownBy(() -> client.complete(REQUEST, TIMEOUT, CancellationToken.none()))
+                .satisfies(e -> assertThat(e instanceof AiOverloadedException).isEqualTo(overloaded));
     }
 
     @Test

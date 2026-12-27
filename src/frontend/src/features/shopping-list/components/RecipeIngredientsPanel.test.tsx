@@ -34,8 +34,8 @@ describe('RecipeIngredientsPanel (W-NU01 ingredients panel, T048)', () => {
 
     expect(screen.getByRole('heading', { name: 'Nguyên liệu' })).toBeInTheDocument();
     expect(screen.getByText('2 người')).toBeInTheDocument();
-    expect(screen.getByRole('checkbox', { name: '300 g Thịt bò' })).toBeInTheDocument();
-    expect(screen.getByRole('checkbox', { name: '1 củ Cà rốt' })).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Thịt bò 300 g' })).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Cà rốt 1 củ' })).toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: 'Muối vừa đủ' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Thêm vào danh sách đi chợ' })).toBeInTheDocument();
   });
@@ -45,14 +45,14 @@ describe('RecipeIngredientsPanel (W-NU01 ingredients panel, T048)', () => {
 
     await user.click(screen.getByRole('button', { name: 'Bớt khẩu phần' }));
     expect(screen.getByText('1,5 người')).toBeInTheDocument();
-    expect(screen.getByRole('checkbox', { name: '225 g Thịt bò' })).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Thịt bò 225 g' })).toBeInTheDocument();
     // countable units round up (US2 scenario 7)
-    expect(screen.getByRole('checkbox', { name: '1 củ Cà rốt' })).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Cà rốt 1 củ' })).toBeInTheDocument();
 
     for (let i = 0; i < 5; i++) await user.click(screen.getByRole('button', { name: 'Thêm khẩu phần' }));
     expect(screen.getByText('4 người')).toBeInTheDocument();
-    expect(screen.getByRole('checkbox', { name: '600 g Thịt bò' })).toBeInTheDocument();
-    expect(screen.getByRole('checkbox', { name: '2 củ Cà rốt' })).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Thịt bò 600 g' })).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Cà rốt 2 củ' })).toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: 'Muối vừa đủ' })).toBeInTheDocument();
   });
 

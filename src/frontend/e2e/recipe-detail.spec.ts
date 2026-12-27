@@ -94,6 +94,7 @@ test('normal detail, cover/step image and video fit 360 px @phone', async ({ pag
   await page.goto('/recipes/101');
   await expect(page.getByRole('heading', { name: 'Gà kho gừng', level: 1 })).toBeVisible();
   await expect(page.getByRole('img', { name: 'Bước 1 – ảnh 1' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Nguồn mẫu' })).toHaveAttribute('href', 'https://source.example.test/recipe');
   await capture(page, info, 'normal-360');
   await noOverflow(page);
   for (const target of [page.getByRole('img', { name: 'Gà kho gừng' }), page.getByRole('img', { name: 'Bước 1 – ảnh 1' }), page.getByTitle('Video: Gà kho gừng')]) {
@@ -108,7 +109,7 @@ test('maximum-length unbroken recipe text wraps inside 360 px @phone', async ({ 
   await expect(page.getByRole('heading', { level: 1, name: 'C'.repeat(100) })).toBeVisible();
   await capture(page, info, 'long-content-360');
   await noOverflow(page);
-  const nodes = page.locator('.wx-detail h1, .wx-detail__desc, .wx-step__body, .wx-detail .wx-panel');
+  const nodes = page.locator('.wx-detail h1, .wx-detail__desc, .wx-step__title, .wx-step__text, .wx-detail .wx-panel');
   for (const node of await nodes.all()) {
     const b = await node.boundingBox(); expect(b!.x + b!.width).toBeLessThanOrEqual(360);
     expect(await node.evaluate(n => n.scrollWidth <= n.clientWidth + 1)).toBe(true);
@@ -129,15 +130,10 @@ test('long import dialog fits 360 px and traps/restores keyboard focus @phone', 
   await expect(dialog).toHaveCount(0); await expect(opener).toBeFocused();
 });
 
-test('keyboard reaches servings/checklist/save/import/plan controls and returns from dialogs', async ({ page }) => {
+test('keyboard reaches ingredients/save/import/plan controls and returns from dialogs', async ({ page }) => {
   const calls = await setup(page);
   await page.goto('/recipes/101');
-  const plus = page.getByRole('button', { name: 'Thêm khẩu phần' });
-  await expect(plus).toBeVisible(); await tabTo(page, plus);
-  expect(await plus.evaluate(n => getComputedStyle(n).outlineStyle)).not.toBe('none');
-  await page.keyboard.press('Enter'); await expect(page.getByText('3,5 người', { exact: true })).toBeVisible();
-  const check = page.getByRole('checkbox', { name: /Thịt gà/ });
-  await tabTo(page, check); await page.keyboard.press('Space'); await expect(check).toBeChecked();
+  await expect(page.getByRole('heading', { name: 'Gà kho gừng', level: 1 })).toBeVisible();
   const save = page.getByRole('button', { name: 'Lưu công thức', exact: true });
   await tabTo(page, save); await page.keyboard.press('Enter');
   await expect(page.getByRole('button', { name: 'Đã lưu', exact: true })).toHaveAttribute('aria-pressed', 'true');
@@ -148,16 +144,42 @@ test('keyboard reaches servings/checklist/save/import/plan controls and returns 
   await expect(dialog).toBeVisible(); await trap(page, dialog); await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0); await expect(opener).toBeFocused();
   await page.keyboard.press('Enter'); await expect(dialog).toBeVisible();
-  await expect(dialog.getByText('3,5 người', { exact: true })).toBeVisible();
+  const plus = dialog.getByRole('button', { name: 'Thêm khẩu phần' });
+  await tabTo(page, plus); expect(await plus.evaluate(n => getComputedStyle(n).outlineStyle)).not.toBe('none');
+  await page.keyboard.press('Enter'); await expect(dialog.getByText('3,5 người', { exact: true })).toBeVisible();
   await tabTo(page, dialog.getByRole('checkbox', { name: 'Gừng' })); await page.keyboard.press('Space');
   await tabTo(page, dialog.getByRole('button', { name: 'Thêm 1 món', exact: true })); await page.keyboard.press('Enter');
   await expect(dialog).toHaveCount(0); await expect(opener).toBeFocused();
   expect(calls.imports).toEqual([{ recipeId: 101, targetServings: 3.5, excludedIngredientIds: [31] }]);
-  await expect(page.getByRole('status').filter({ hasText: 'Đã thêm 1 món' })).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: 'Đã thêm vào danh sách đi chợ.' })).toBeVisible();
   const plan = page.getByRole('button', { name: 'Thêm vào thực đơn', exact: true });
   await tabTo(page, plan); await page.keyboard.press('Enter');
   const planDialog = page.getByRole('dialog'); await expect(planDialog).toBeVisible();
   await trap(page, planDialog); await page.keyboard.press('Escape'); await expect(plan).toBeFocused();
+  // the page lists the ingredients to read, closed until asked for; ticks and servings live in the import dialog
+  const ingredients = page.getByRole('button', { name: 'Xem nguyên liệu (3)' });
+  await tabTo(page, ingredients); await page.keyboard.press('Enter');
+  await expect(page.getByText('Thịt gà', { exact: false }).first()).toBeVisible();
+  const hide = page.getByRole('button', { name: 'Ẩn nguyên liệu' });
+  await expect(hide).toBeFocused(); await page.keyboard.press('Space'); await expect(ingredients).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('"Thành phẩm" shows one sentence, opens by keyboard and prints in full', async ({ page }) => {
+  const value = recipe();
+  value.steps.push({ position: 2, title: 'Thành phẩm', content: 'Gà mềm, thơm. Ăn là mê!\nBảo quản trong ngăn mát 3 ngày.\nChúc bạn thành công!', timerSeconds: null, imageUrls: ['/test-media/done.png'] });
+  await setup(page, value);
+  await page.goto('/recipes/101');
+  const step = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Thành phẩm' }) });
+  await expect(step.getByText('Gà mềm, thơm.')).toBeVisible();
+  await expect(step.getByText('Bảo quản trong ngăn mát 3 ngày.')).toBeVisible();
+  const praise = [step.getByText('Ăn là mê!'), step.getByText('Chúc bạn thành công!')];
+  for (const text of praise) await expect(text).toBeHidden();
+  await page.emulateMedia({ media: 'print' });
+  for (const text of praise) await expect(text).toBeVisible();
+  await page.emulateMedia({ media: 'screen' });
+  await tabTo(page, step.getByRole('button', { name: 'Xem thêm' })); await page.keyboard.press('Enter');
+  for (const text of praise) await expect(text).toBeVisible();
+  await expect(step.getByRole('button', { name: 'Thu gọn' })).toHaveAttribute('aria-expanded', 'true');
 });
 
 test('loading has a named status and remains within 360 px @phone', async ({ page }, info) => {

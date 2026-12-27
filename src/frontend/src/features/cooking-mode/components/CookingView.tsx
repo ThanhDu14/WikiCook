@@ -1,4 +1,6 @@
 import React, { useEffect, useLayoutEffect, useState, useRef } from 'react';
+import { stepBlocks } from '@/features/recipe-detail/lib/stepText';
+import { Icon, type IconName } from '@/shared/ui/Icon';
 import { useCookingRuntime } from '../runtime/CookingRuntimeProvider';
 import { COOKING_VI } from '../i18n/vi';
 import { wakeLockAdapter, fullscreenAdapter, getAudioSynth } from '../adapters/browserCapabilities';
@@ -6,6 +8,7 @@ import { sharedAlarmCoordinator } from '../runtime/alarmCoordinator';
 import { sharedSpeechAdapter, type VoiceCommand } from '../adapters/speechAdapter';
 import { ExitSessionDialog } from './ExitSessionDialog';
 import { StepNavigation } from './StepNavigation';
+import { IngredientChecks } from './IngredientChecks';
 import { IngredientDrawer } from './IngredientDrawer';
 import { StepQuickTimers } from './StepQuickTimers';
 import { TimerDrawer } from './TimerDrawer';
@@ -20,6 +23,25 @@ export interface CookingViewProps {
   onFinish?: (recipeId: string) => void;
   onHandoffToReview?: (recipeId: string) => void;
   children?: React.ReactNode;
+}
+
+function Notice({ icon, id, onClose, children }: {
+  icon: IconName;
+  id?: string;
+  onClose?: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="ck-notice" id={id} role="status">
+      <Icon name={icon} />
+      <p>{children}</p>
+      {onClose && (
+        <button type="button" onClick={onClose} aria-label="Đóng cảnh báo" className="wk-icon-btn wk-icon-btn--plain">
+          <Icon name="close" />
+        </button>
+      )}
+    </div>
+  );
 }
 
 export function CookingView({
@@ -38,7 +60,6 @@ export function CookingView({
     clearWarnings,
   } = useCookingRuntime();
 
-  const [wakeLockActive, setWakeLockActive] = useState<boolean>(false);
   const [wakeLockSupported, setWakeLockSupported] = useState<boolean>(true);
   const [isExitDialogOpen, setIsExitDialogOpen] = useState<boolean>(false);
   const [isIngredientDrawerOpen, setIsIngredientDrawerOpen] = useState<boolean>(false);
@@ -198,7 +219,6 @@ export function CookingView({
     setWakeLockSupported(supported);
     const unsubscribeWakeLock = wakeLockAdapter.subscribe((active) => {
       if (isMounted) {
-        setWakeLockActive(active);
         if (!active) setWakeLockSupported(false);
       }
     });
@@ -207,7 +227,6 @@ export function CookingView({
       if (!wakeLockAdapter.isSupported()) return;
       wakeLockAdapter.request().then((lock) => {
         if (isMounted) {
-          setWakeLockActive(!!lock);
           setWakeLockSupported(!!lock);
         }
       });
@@ -240,15 +259,16 @@ export function CookingView({
   // Recognition must not retain microphone ownership after leaving the cooking view.
   useEffect(() => () => { sharedSpeechAdapter.cleanup(); }, []);
 
-  // Focus management on step change
+  // Every step starts at its top, with the focus on its number
   useEffect(() => {
-    headingRef.current?.focus();
+    headingRef.current?.focus({ preventScroll: true });
+    if (containerRef.current) containerRef.current.scrollTop = 0;
   }, [session?.currentStepIndex]);
 
   if (!session || (initialSnapshot && session.recipeId !== initialSnapshot.recipeId) || isResumeDialogOpen) {
     return (
-      <div className="flex min-h-screen items-center justify-center p-6 text-center">
-        <p className="text-lg text-stone-500">Chưa có phiên nấu ăn nào được khởi tạo.</p>
+      <div className="ck" data-theme="cook-light">
+        {!isResumeDialogOpen && <p className="ck-none">Chưa có phiên nấu ăn nào được khởi tạo.</p>}
         <ResumeSessionDialog
           isOpen={isResumeDialogOpen}
           stepNumber={(resumableEnvelope?.session.currentStepIndex ?? 0) + 1}
@@ -340,6 +360,11 @@ export function CookingView({
     }
   };
 
+  const photos = currentStep.images
+    .map((img, idx) => ({ ...img, key: `${currentStep.stepId}_${idx}_${img.url}` }))
+    .filter((img) => !failedImages[img.key]);
+  const blocks = stepBlocks(currentStep.instructionText);
+
   return (
     <div
       ref={containerRef}
@@ -351,325 +376,206 @@ export function CookingView({
         }
       }}
       data-testid="cooking-view-container"
-      className={`relative flex min-h-screen flex-col overflow-y-auto font-sans transition-colors duration-200 ${
-        isHighContrast
-          ? 'theme-high-contrast-dark bg-black text-yellow-300'
-          : 'bg-stone-50 text-stone-900'
-      } ${expiredCount > 0 ? 'ring-4 ring-inset ring-red-500' : ''}`}
+      data-theme={isHighContrast ? 'cook-hc' : 'cook-light'}
+      className={`ck overflow-y-auto${expiredCount > 0 ? ' is-alarming' : ''}`}
+      style={{ '--ck-scale': session.preferences.fontScale } as React.CSSProperties}
     >
-      {/* Top Bar */}
-      <header
-        className={`flex items-center justify-between border-b px-4 py-3 sm:px-6 ${
-          isHighContrast ? 'border-yellow-500/40 bg-black' : 'border-stone-200 bg-white shadow-sm'
-        }`}
-      >
-        <button
-          type="button"
-          onClick={handleExitClick}
-          aria-label={COOKING_VI.exitCooking}
-          className={`flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition active:scale-95 ${
-            isHighContrast
-              ? 'text-yellow-400 hover:bg-yellow-950/40'
-              : 'text-stone-600 hover:bg-stone-100'
-          }`}
-        >
-          <span>✕</span>
-          <span>{COOKING_VI.exitCooking}</span>
-        </button>
-
-        <div className="flex items-center gap-2">
-          <h1
-            ref={headingRef}
-            tabIndex={-1}
-            className="text-base font-bold sm:text-lg focus:outline-none"
+      <header className="ck-top">
+        <div className="ck-bar">
+          <button
+            type="button"
+            onClick={handleExitClick}
+            aria-label={COOKING_VI.exitCooking}
+            title={COOKING_VI.exitCooking}
+            className="wk-icon-btn"
           >
-            {COOKING_VI.stepCounter(currentStepIndex + 1, totalSteps)}
-          </h1>
-          {wakeLockActive && (
-            <span
-              title={COOKING_VI.autoWakeActive}
-              className="text-xs text-amber-500 hidden sm:inline"
-              aria-label={COOKING_VI.autoWakeActive}
+            <Icon name="close" size={24} />
+          </button>
+
+          <select
+            aria-label={COOKING_VI.jumpToStep}
+            value={currentStepIndex}
+            onChange={(e) => runtime.setStep(parseInt(e.target.value, 10))}
+            className="wk-select ck-jump"
+          >
+            {snapshot.steps.map((step, idx) => (
+              <option key={step.stepId} value={idx}>
+                {COOKING_VI.stepCounter(idx + 1, totalSteps)}
+              </option>
+            ))}
+          </select>
+
+          <div className="ck-tools">
+            <button
+              type="button"
+              aria-label={isListening ? COOKING_VI.listeningActive : COOKING_VI.tapToSpeak}
+              disabled={!!micNotice}
+              title={micNotice ?? (isListening ? COOKING_VI.listeningActive : COOKING_VI.tapToSpeak)}
+              aria-describedby={micNotice ? 'cooking-mic-notice' : undefined}
+              onClick={toggleVoiceListening}
+              className={`wk-icon-btn${isListening ? ' is-listening' : ''}`}
             >
-              🔆
+              <Icon name="mic" size={24} />
+            </button>
+            <button
+              type="button"
+              aria-label={COOKING_VI.fontScale}
+              title={COOKING_VI.fontScale}
+              onClick={cycleFontScale}
+              className="wk-icon-btn"
+            >
+              <Icon name="textSize" size={24} />
+            </button>
+            <button
+              type="button"
+              aria-label={isHighContrast ? COOKING_VI.themeLight : COOKING_VI.themeHighContrastDark}
+              title={isHighContrast ? COOKING_VI.themeLight : COOKING_VI.themeHighContrastDark}
+              onClick={toggleHighContrast}
+              className="wk-icon-btn"
+            >
+              <Icon name="contrast" size={24} />
+            </button>
+            <button
+              type="button"
+              aria-label={COOKING_VI.fullscreen}
+              title={COOKING_VI.fullscreen}
+              onClick={toggleFullscreen}
+              className="wk-icon-btn"
+            >
+              <Icon name="expand" size={24} />
+            </button>
+          </div>
+        </div>
+        <div className="wk-cook__progress ck-progress" aria-hidden="true">
+          <span style={{ width: `${((currentStepIndex + 1) / totalSteps) * 100}%` }} />
+        </div>
+
+        {/* Active Alarm Tap-to-Silence Banner (FR-014, US3-AC6, Edge Case 5) */}
+        {expiredCount > 0 && (
+          <button type="button" onClick={handleSilenceAllAlarms} className="ck-alarm">
+            <Icon name="warning" size={24} />
+            <span>
+              {expiredCount > 1 ? COOKING_VI.multipleTimersExpired(expiredCount) : COOKING_VI.tapToSilence}
             </span>
-          )}
-        </div>
-
-        <div className="flex items-center gap-2">
-          {/* Push-to-Talk Voice Command Mic */}
-          <button
-            type="button"
-            aria-label={isListening ? COOKING_VI.listeningActive : COOKING_VI.tapToSpeak}
-            disabled={!!micNotice}
-            title={micNotice ?? (isListening ? COOKING_VI.listeningActive : COOKING_VI.tapToSpeak)}
-            aria-describedby={micNotice ? 'cooking-mic-notice' : undefined}
-            onClick={toggleVoiceListening}
-            className={`flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium transition active:scale-95 ${
-              isListening
-                ? 'animate-pulse bg-red-600 text-white'
-                : isHighContrast
-                ? 'bg-yellow-950 text-yellow-400 hover:bg-yellow-900'
-                : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
-            }`}
-          >
-            <span>{isListening ? '🎙️' : '🎤'}</span>
-            {isListening && (
-              <span className="text-xs font-bold hidden sm:inline">
-                {COOKING_VI.listeningActive}
-              </span>
-            )}
           </button>
-
-          {/* Scalable Font Toggle (FR-006) */}
-          <button
-            type="button"
-            aria-label="Cỡ chữ"
-            title="Cỡ chữ"
-            onClick={cycleFontScale}
-            className={`flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg px-2.5 py-2 text-xs font-bold transition active:scale-95 ${
-              isHighContrast
-                ? 'bg-yellow-950 text-yellow-400 hover:bg-yellow-900'
-                : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
-            }`}
-          >
-            A+
-          </button>
-
-          {/* High-contrast Theme Toggle */}
-          <button
-            type="button"
-            aria-label={isHighContrast ? COOKING_VI.themeLight : COOKING_VI.themeHighContrastDark}
-            title={isHighContrast ? COOKING_VI.themeLight : COOKING_VI.themeHighContrastDark}
-            onClick={toggleHighContrast}
-            className={`flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-sm font-medium transition active:scale-95 ${
-              isHighContrast
-                ? 'bg-yellow-400 text-black hover:bg-yellow-300'
-                : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
-            }`}
-          >
-            {isHighContrast ? '☀️' : '🌓'}
-          </button>
-
-          {/* Fullscreen Toggle */}
-          <button
-            type="button"
-            aria-label="Toàn màn hình"
-            title="Toàn màn hình"
-            onClick={toggleFullscreen}
-            className={`flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-sm font-medium transition active:scale-95 ${
-              isHighContrast
-                ? 'bg-yellow-950 text-yellow-400 hover:bg-yellow-900'
-                : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
-            }`}
-          >
-            ⛶
-          </button>
-        </div>
+        )}
       </header>
 
-      {/* Active Alarm Tap-to-Silence Banner (FR-014, US3-AC6, Edge Case 5) */}
-      {expiredCount > 0 && (
-        <button
-          type="button"
-          onClick={handleSilenceAllAlarms}
-          className="w-full animate-pulse bg-red-600 px-4 py-3 text-center text-sm sm:text-base font-extrabold text-white shadow-lg hover:bg-red-700 transition"
-        >
-          <span>🔔</span>{' '}
-          <span>
-            {expiredCount > 1
-              ? COOKING_VI.multipleTimersExpired(expiredCount)
-              : COOKING_VI.tapToSilence}
-          </span>
-        </button>
-      )}
-
-      {/* Completion Banner */}
-      {showCompletionBanner && (
-        <div className="bg-emerald-600 px-4 py-3 text-center text-sm sm:text-base font-bold text-white shadow-md">
-          🎉 {COOKING_VI.completionBanner}
+      <main className="ck-main">
+        <div className="ck-notices">
+          {showCompletionBanner && <Notice icon="checkCircle">{COOKING_VI.completionBanner}</Notice>}
+          {micNotice && (
+            <Notice icon="info" id="cooking-mic-notice">
+              {micNotice}
+            </Notice>
+          )}
+          {voiceNotice && voiceNotice !== micNotice && <Notice icon="mic">{voiceNotice}</Notice>}
+          {!wakeLockSupported && <Notice icon="info">{COOKING_VI.unsupportedWakeLockNotice}</Notice>}
+          {hasStorageWarning && (
+            <Notice icon="warning" onClose={clearWarnings}>
+              {COOKING_VI.storageQuotaWarning}
+            </Notice>
+          )}
+          {hasTabConflict && (
+            <Notice icon="warning" onClose={clearWarnings}>
+              {COOKING_VI.conflictWarning}
+            </Notice>
+          )}
+          {hasClockJumpWarning && (
+            <Notice icon="info" onClose={clearWarnings}>
+              {COOKING_VI.clockJumpWarning}
+            </Notice>
+          )}
         </div>
-      )}
 
-      {/* Voice Recognition Notification Banner */}
-      {micNotice && (
-        <p id="cooking-mic-notice" role="status" className="bg-amber-50 px-4 py-2 text-center text-sm text-amber-900">
-          {micNotice}
-        </p>
-      )}
-      {voiceNotice && voiceNotice !== micNotice && (
-        <div className="bg-purple-100 px-4 py-2.5 text-center text-xs sm:text-sm font-semibold text-purple-900 [.theme-high-contrast-dark_&]:bg-purple-950 [.theme-high-contrast-dark_&]:text-purple-200">
-          <span>🎙️</span> <span>{voiceNotice}</span>
-        </div>
-      )}
+        <div className={`ck-step${photos.length > 0 ? ' ck-step--photos' : ''}`} key={currentStep.stepId}>
+          <div className="ck-step__body">
+            <h1 ref={headingRef} tabIndex={-1} className="wk-cook__num">
+              <span aria-hidden="true">{currentStepIndex + 1}</span>
+              <span className="sr-only">{COOKING_VI.stepCounter(currentStepIndex + 1, totalSteps)}</span>
+            </h1>
 
-      {/* Status Warning Banners */}
-      {!wakeLockSupported && (
-        <div className="bg-amber-100 px-4 py-2.5 text-center text-xs sm:text-sm font-medium text-amber-900 [.theme-high-contrast-dark_&]:bg-amber-950 [.theme-high-contrast-dark_&]:text-amber-200">
-          <span>⚠️</span> <span>{COOKING_VI.unsupportedWakeLockNotice}</span>
-        </div>
-      )}
+            <div className="ck-text">
+              {blocks.map((block, idx) =>
+                block.kind === 'text' ? (
+                  <p key={idx}>{block.text}</p>
+                ) : (
+                  <div key={idx} className="ck-tip">
+                    {block.title && <strong>{block.title}</strong>}
+                    {block.lines.map((line, at) => (
+                      <p key={at}>{line}</p>
+                    ))}
+                  </div>
+                ),
+              )}
+            </div>
 
-      {hasStorageWarning && (
-        <div className="flex items-center justify-between bg-red-100 px-4 py-2 text-xs font-semibold text-red-900 [.theme-high-contrast-dark_&]:bg-red-950 [.theme-high-contrast-dark_&]:text-red-200">
-          <span>{COOKING_VI.storageQuotaWarning}</span>
-          <button type="button" onClick={clearWarnings} aria-label="Đóng cảnh báo" className="ml-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center underline">✕</button>
-        </div>
-      )}
+            {/* Embedded Step-Specific Ingredients Subsection (FR-009, US2-AC5) */}
+            {stepMappedIngredients.length > 0 && (
+              <section data-testid="step-embedded-ingredients" aria-label={COOKING_VI.stepIngredients}>
+                <IngredientChecks
+                  ingredients={stepMappedIngredients}
+                  checkedRowIds={session.checkedIngredientRowIds}
+                  onToggle={(rowId) => runtime.toggleIngredient(rowId)}
+                />
+              </section>
+            )}
 
-      {hasTabConflict && (
-        <div className="flex items-center justify-between bg-amber-200 px-4 py-2.5 text-xs font-bold text-amber-950">
-          <span>⚠️ {COOKING_VI.conflictWarning}</span>
-          <button type="button" onClick={clearWarnings} aria-label="Đóng cảnh báo" className="ml-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center underline">✕</button>
-        </div>
-      )}
+            <div className="ck-chips">
+              <StepQuickTimers
+                step={currentStep}
+                onStartQuickTimer={(seconds, label) => {
+                  primeAudio();
+                  runtime.addTimer(label, seconds, currentStep.stepNumber);
+                }}
+              />
+              <button
+                type="button"
+                onClick={() => { setVoiceTimer(null); setVoiceTimerNotice(null); setIsCustomTimerDialogOpen(true); }}
+                className="wk-chip"
+              >
+                <Icon name="plus" />
+                <span>{COOKING_VI.addCustomTimer}</span>
+              </button>
+              <button type="button" onClick={() => setIsIngredientDrawerOpen(true)} className="wk-chip">
+                <Icon name="salad" />
+                <span>{COOKING_VI.viewIngredients}</span>
+              </button>
+            </div>
+          </div>
 
-      {hasClockJumpWarning && (
-        <div className="flex items-center justify-between bg-blue-100 px-4 py-2 text-xs font-medium text-blue-900 [.theme-high-contrast-dark_&]:bg-blue-950 [.theme-high-contrast-dark_&]:text-blue-200">
-          <span>ℹ️ {COOKING_VI.clockJumpWarning}</span>
-          <button type="button" onClick={clearWarnings} aria-label="Đóng cảnh báo" className="ml-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center underline">✕</button>
-        </div>
-      )}
-
-      {/* Main Instruction Display */}
-      <main className="flex flex-1 shrink-0 flex-col justify-center px-6 py-6 sm:px-12 md:py-10">
-        <div className="mx-auto w-full max-w-4xl text-center">
-          {currentStep.images && currentStep.images.length > 0 && (
-            <div className="mb-6 flex flex-wrap justify-center gap-4">
-              {currentStep.images.map((img, idx) => {
-                const imgKey = `${currentStep.stepId}_${idx}_${img.url}`;
-                if (failedImages[imgKey]) {
-                  return (
-                    <div
-                      key={imgKey}
-                      role="img"
-                      aria-label={img.alt || COOKING_VI.stepImageAlt(currentStep.stepNumber)}
-                      className="flex h-40 w-60 items-center justify-center rounded-2xl border border-dashed border-stone-300 bg-stone-100 px-4 text-xs text-stone-500 [.theme-high-contrast-dark_&]:border-stone-700 [.theme-high-contrast-dark_&]:bg-stone-900 [.theme-high-contrast-dark_&]:text-stone-400"
-                    >
-                      🖼️ {img.alt || COOKING_VI.stepImageAlt(currentStep.stepNumber)}
-                    </div>
-                  );
-                }
-
-                return (
-                  <img
-                    key={imgKey}
-                    src={img.url}
-                    alt={img.alt || COOKING_VI.stepImageAlt(currentStep.stepNumber)}
-                    onError={() =>
-                      setFailedImages((prev) => ({
-                        ...prev,
-                        [imgKey]: true,
-                      }))
-                    }
-                    className="max-h-64 sm:max-h-80 w-auto rounded-2xl object-cover shadow-lg"
-                  />
-                );
-              })}
+          {photos.length > 0 && (
+            <div className="ck-photos" data-count={photos.length}>
+              {photos.map((img) => (
+                <img
+                  key={img.key}
+                  src={img.url}
+                  alt={img.alt || COOKING_VI.stepImageAlt(currentStep.stepNumber)}
+                  onError={() => setFailedImages((prev) => ({ ...prev, [img.key]: true }))}
+                />
+              ))}
             </div>
           )}
-
-          <p
-            className={`text-2xl sm:text-3xl md:text-4xl font-medium leading-relaxed tracking-wide ${
-              isHighContrast ? 'text-yellow-200' : 'text-stone-800'
-            }`}
-            style={{ fontSize: `${session.preferences.fontScale * 1.75}rem` }}
-          >
-            {currentStep.instructionText}
-          </p>
-
-          {/* Embedded Step-Specific Ingredients Subsection (FR-009, US2-AC5) */}
-          {stepMappedIngredients.length > 0 && (
-            <div
-              data-testid="step-embedded-ingredients"
-              className={`mx-auto mt-5 max-w-xl rounded-xl border p-3.5 text-left ${
-                isHighContrast
-                  ? 'border-yellow-500/40 bg-yellow-950/20 text-yellow-200'
-                  : 'border-amber-200 bg-amber-50/60 text-stone-800'
-              }`}
-            >
-              <div className="mb-2 flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider opacity-80">
-                  🥗 {COOKING_VI.stepIngredients}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setIsIngredientDrawerOpen(true)}
-                  className="inline-flex min-h-[44px] items-center px-2 text-xs font-semibold underline opacity-80 hover:opacity-100"
-                >
-                  {COOKING_VI.allIngredients}
-                </button>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {stepMappedIngredients.map((ing) => {
-                  const isChecked = session.checkedIngredientRowIds.includes(ing.rowId);
-                  const qtyDisplay = [ing.quantity, ing.unitName].filter(Boolean).join(' ');
-                  return (
-                    <button
-                      key={ing.rowId}
-                      type="button"
-                      onClick={() => runtime.toggleIngredient(ing.rowId)}
-                      className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition active:scale-95 ${
-                        isChecked
-                          ? isHighContrast
-                          ? 'border-yellow-400 bg-yellow-950 text-yellow-200 line-through'
-                          : 'border-emerald-300 bg-emerald-50 text-stone-700 line-through'
-                          : isHighContrast
-                          ? 'border-yellow-500/40 bg-black text-yellow-300'
-                          : 'border-stone-200 bg-white text-stone-800 shadow-sm'
-                      }`}
-                    >
-                      <span>{isChecked ? '✓' : '○'}</span>
-                      <span>{ing.name}</span>
-                      {qtyDisplay && <span className="opacity-75">({qtyDisplay})</span>}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* Step Quick Timers */}
-          <StepQuickTimers
-            step={currentStep}
-            onStartQuickTimer={(seconds, label) => {
-              primeAudio();
-              runtime.addTimer(label, seconds, currentStep.stepNumber);
-            }}
-          />
         </div>
 
-        {/* Active Timers Drawer */}
-        <div className="mx-auto mt-6 w-full max-w-2xl">
-          <TimerDrawer
-            timers={timers}
-            onPauseTimer={(id) => runtime.pauseTimer(id)}
-            onResumeTimer={(id) => runtime.resumeTimer(id)}
-            onExtendTimer={(id, sec) => runtime.extendTimer(id, sec)}
-            onAcknowledgeTimer={(id) => runtime.acknowledgeTimer(id)}
-            onDeleteTimer={(id) => runtime.deleteTimer(id)}
-            onOpenCustomTimer={() => { setVoiceTimer(null); setVoiceTimerNotice(null); setIsCustomTimerDialogOpen(true); }}
-          />
-        </div>
-
-        {/* Embedded children */}
-        {children && <div className="mt-6">{children}</div>}
+        {children}
       </main>
 
-      {/* Oversized Step Navigation Bottom Bar */}
-      <footer
-        className={`border-t ${
-          isHighContrast ? 'border-yellow-500/40 bg-black' : 'border-stone-200 bg-white'
-        }`}
-      >
+      <footer className="ck-foot">
+        <TimerDrawer
+          timers={timers}
+          onPauseTimer={(id) => runtime.pauseTimer(id)}
+          onResumeTimer={(id) => runtime.resumeTimer(id)}
+          onExtendTimer={(id, sec) => runtime.extendTimer(id, sec)}
+          onAcknowledgeTimer={(id) => runtime.acknowledgeTimer(id)}
+          onDeleteTimer={(id) => runtime.deleteTimer(id)}
+        />
         <StepNavigation
           currentStepIndex={currentStepIndex}
           totalSteps={totalSteps}
           onNext={() => runtime.nextStep()}
           onPrev={() => runtime.prevStep()}
-          onSelectStep={(idx) => runtime.setStep(idx)}
           onFinish={handleFinishClick}
-          onOpenIngredients={() => setIsIngredientDrawerOpen(true)}
           hasActiveAlarm={expiredCount > 0}
           onSilenceAlarm={handleSilenceAllAlarms}
         />

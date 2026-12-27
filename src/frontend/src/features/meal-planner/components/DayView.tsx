@@ -124,20 +124,15 @@ interface MealSectionProps {
   onChoose: (item: PlanItem) => void;
 }
 
-/** One meal of the day (MP-01 `wk-slot` with its `wk-slot__meal` label); empty, it is one big "Thêm món" (MP-06). */
+/** One meal of the day (MP-01 `wk-slot` with its `wk-slot__meal` label); empty, it is one quiet button (MP-06). */
 function MealSection({ day, meal, items, onAdd, onOpenItem, onReplaceItem, onRemoveItem, onChoose }: MealSectionProps) {
   const add = `${vi.addDish}: ${vi.dayLong[day.day]}, ${vi.mealLong[meal]}`;
   if (items.length === 0) {
     return (
       <div role="group" aria-label={vi.slotLabel(vi.dayLong[day.day], vi.mealLong[meal])}>
-        <button type="button" className="wk-slot wk-slot--empty" aria-label={add} onClick={onAdd} style={{ font: 'inherit', minHeight: 72, width: '100%', cursor: 'pointer' }}>
-          <span className="wk-slot__meal" style={{ width: '100%' }}>
-            <span>{vi.meal[meal]}</span>
-          </span>
-          <span className="sx-row" style={{ fontWeight: 600 }}>
-            <Icon name="plus" />
-            {vi.addDish}
-          </span>
+        <button type="button" className="mp-add mp-add--meal" aria-label={add} onClick={onAdd}>
+          <span className="wk-slot__meal">{vi.meal[meal]}</span>
+          <Icon name="plus" />
         </button>
       </div>
     );
@@ -148,7 +143,7 @@ function MealSection({ day, meal, items, onAdd, onOpenItem, onReplaceItem, onRem
         <span>{vi.meal[meal]}</span>
       </div>
       {items.map((item, index) => (
-        <div key={item.id} style={index > 0 ? { borderTop: '1px dashed var(--color-border)', paddingTop: 10 } : undefined}>
+        <div key={item.id} style={index > 0 ? { paddingTop: 4 } : undefined}>
           {isChooseSlot(item) ? (
             <ChooseDishButton item={item} day={day.day} meal={meal} onChoose={() => onChoose(item)} touch />
           ) : (
@@ -165,7 +160,7 @@ function MealSection({ day, meal, items, onAdd, onOpenItem, onReplaceItem, onRem
         </div>
       ))}
       {items.length < MAX_DISHES && (
-        <button type="button" className="sx-row wk-small wk-muted" aria-label={add} onClick={onAdd} style={{ ...touch, gap: 4, border: 0, background: 'transparent', cursor: 'pointer', font: 'inherit', fontWeight: 600 }}>
+        <button type="button" className="mp-add" aria-label={add} onClick={onAdd}>
           <Icon name="plus" />
           {vi.addDish}
         </button>

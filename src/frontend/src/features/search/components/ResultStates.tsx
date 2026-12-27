@@ -9,11 +9,13 @@ export function LoadingState() {
       aria-busy="true"
       aria-label={strings.loadingState.loading}
     >
-      {[0, 1, 2].map((i) => (
-        <div key={i} className="sx-card sx-stack" style={{ gap: '12px', padding: '16px' }}>
-          <div className="wk-skel" style={{ height: '140px', borderRadius: '12px' }} />
-          <div className="wk-skel" style={{ height: '20px', width: '70%', borderRadius: '4px' }} />
-          <div className="wk-skel" style={{ height: '16px', width: '50%', borderRadius: '4px' }} />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <div key={i} className="wk-card">
+          <div className="wk-skel wx-skel-photo" />
+          <div className="wk-card__body">
+            <div className="wk-skel wx-skel-line" />
+            <div className="wk-skel wx-skel-line wx-skel-line--short" />
+          </div>
         </div>
       ))}
     </div>

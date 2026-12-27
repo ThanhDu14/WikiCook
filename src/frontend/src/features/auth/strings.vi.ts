@@ -20,7 +20,6 @@ export const strings = {
   },
   login: {
     title: 'Chào mừng trở lại',
-    subtitle: 'Đăng nhập để lưu công thức, lên thực đơn tuần và đi chợ.',
     redirectBanner: 'Đăng nhập để tiếp tục',
     redirectBannerBody: 'Xong bạn sẽ quay lại đúng trang đang xem.',
     submit: 'Đăng nhập',

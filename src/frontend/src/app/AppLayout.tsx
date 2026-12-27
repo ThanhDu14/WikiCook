@@ -1,6 +1,6 @@
 import { useDraftPrivacy } from '@/features/recipe-editor/useDraftPrivacy';
 import type { ReactNode } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { AccountMenu } from '@/features/auth/components/AccountMenu';
 import { EmailVerificationBanner } from '@/features/auth/components/EmailVerificationBanner';
 import { SessionExpiredDialog } from '@/features/auth/components/SessionExpiredDialog';
@@ -90,6 +90,9 @@ function Header() {
 /** Header search box: Enter opens the search results for the typed words. */
 function HeaderSearch() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  // the home page and the results page have their own box; the one of the results keeps the keyword and the filters
+  if (pathname === '/' || pathname === '/search') return <div className="flex-1 max-[900px]:hidden" />;
   return (
     <form
       role="search"

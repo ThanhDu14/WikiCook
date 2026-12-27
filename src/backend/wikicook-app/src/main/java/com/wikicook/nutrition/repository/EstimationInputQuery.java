@@ -50,6 +50,13 @@ public class EstimationInputQuery {
                 rs.getString("name_vi"), rs.getBoolean("requires_quantity"), rs.getBoolean("is_optional")));
     }
 
+    /** The text of the steps, only to tell whether the recipe fries something; it is never sent to the AI. */
+    public String steps(long recipeId) {
+        return String.join("\n", jdbc.queryForList(
+                "SELECT coalesce(title, '') || ' ' || coalesce(content, '') FROM recipe_steps WHERE recipe_id = :id",
+                new MapSqlParameterSource("id", recipeId), String.class));
+    }
+
     /** Allergen codes of every ingredient of the recipe, optional and "to taste" ones included (research R8). */
     public Set<String> allergenCodes(long recipeId) {
         return new HashSet<>(jdbc.queryForList("""

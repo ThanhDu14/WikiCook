@@ -52,6 +52,12 @@ Prompt lập plan dùng tên của bản nháp CSDL cũ. Full-schema đã rút g
   - **1 worker** (virtual thread) gọi LLM lần lượt, giữ khoảng cách tối thiểu giữa hai lần gọi
     `wikicook.ai.nutrition.min-interval` (mặc định 4 s) để không vượt giới hạn RPM của free tier.
   - Sức chứa `wikicook.ai.nutrition.queue-capacity` (mặc định 5.000); đầy → `FAILED`, `QUEUE_FULL`.
+- **Tính trước hàng loạt (2026-12-26)**: `tools/nutrition-precompute/run.sh` chạy `NutritionPrecompute` trong một
+  container riêng cho công thức đã đăng chưa có số liệu, 10 món mỗi lần gọi LLM. AI trả số liệu **từng nguyên liệu**,
+  code cộng lại (hỏi thẳng tổng lệch hơn 20% ở vài món), rồi qua cùng validator R8. HTTP 429 → chờ một lần rồi dừng,
+  không đổi key. Trước mỗi lần gửi, kể cả gửi lại, đặt trước một lượt trong hạn mức dinh dưỡng chung (FR-020).
+  Một lô chỉ tính một lượt cho mỗi lần gửi. Hết hạn mức thì dừng, ghi `FAILED` / `USAGE_CAP` cho các món còn lại
+  và `QUOTA_CAP` với `called_llm=false` trong lịch sử. Người vận hành có thể chạy tiếp khi có hạn mức.
 - **Rationale**: Spec chọn "gọi một lần, không retry, không quét đêm"; lượng gọi vài lần/ngày; một
   instance (giống 031 R9). Mất việc khi restart được xử lý tường minh (R4), không cần bảng mới.
 - **Alternatives considered**: B – an toàn khi restart nhưng thêm bảng và vòng poll; `@Async` thuần
@@ -61,7 +67,8 @@ Prompt lập plan dùng tên của bản nháp CSDL cũ. Full-schema đã rút g
 
 - **Decision**: Khi ứng dụng khởi động (`ApplicationReadyEvent`), các dòng `status = 'CALCULATING'`
   được đổi thành `FAILED`, `last_error = 'INTERRUPTED'`, **không gọi AI**. Admin thấy trong danh sách
-  (lọc "failed") và bấm "Recalculate".
+  (lọc "failed") và bấm "Recalculate". Lượt đang gọi dở và các lệnh "Recalculate" còn trong hàng đợi
+  cũng được ghi `FAILED` / `INTERRUPTED` vào `ai_requests` để admin biết mà bấm lại.
 - **Rationale**: Khối dinh dưỡng không bị kẹt ở "đang tính" mãi; giữ đúng FR-006 (không tự gọi lại).
 - **Alternatives considered**: Tự đưa lại vào hàng đợi – là retry tự động, trái FR-006 / Clarifications.
 
@@ -106,6 +113,8 @@ Prompt lập plan dùng tên của bản nháp CSDL cũ. Full-schema đã rút g
   - Hỏi **tổng của cả công thức** (`kcal`, `protein_g`, `carbs_g`, `fat_g`, `diet_labels[]`);
     server chia cho `servings` rồi kiểm tra theo khẩu phần. LLM cộng theo nguyên liệu tự nhiên hơn,
     phép chia do code làm nên không sai số học.
+  - **Dầu chiên (2026-12-26)**: các bước có "chiên", "rán" và dầu ăn/mỡ từ 100 ml (g) trở lên → chỉ gửi 15 ml (g) mỗi
+    khẩu phần, phần còn lại nằm trong chảo (`FryingOil`). Nội dung các bước không gửi cho AI. Con số 15 là ước lượng.
   - Không còn nguyên liệu nào để tính → không gọi AI, `FAILED`, `NOTHING_TO_ESTIMATE`.
   - `recipes.servings` NULL (dữ liệu cào có thể thiếu) → không gọi AI, `FAILED`, `NO_SERVINGS`; không
     đoán số khẩu phần vì số liệu là "mỗi khẩu phần".
@@ -138,9 +147,9 @@ Prompt lập plan dùng tên của bản nháp CSDL cũ. Full-schema đã rút g
     | `GLUTEN_FREE` | allergen `GLUTEN` |
     | `DAIRY_FREE` | allergen `MILK` hoặc kind `DAIRY` |
     | `NUT_FREE` | allergen `PEANUT` hoặc `TREE_NUT` |
-    | `VEGETARIAN` | kind `MEAT`, `SEAFOOD` |
-    | `VEGAN` | kind `MEAT`, `SEAFOOD`, `EGG`, `DAIRY`, `HONEY` |
-    | `LOW_SODIUM` | (không kiểm tra) |
+    | `VEGETARIAN` | kind `MEAT`, `SEAFOOD` hoặc dị ứng `FISH`, `CRUSTACEAN`, `MOLLUSC` |
+    | `VEGAN` | kind `MEAT`, `SEAFOOD`, `EGG`, `DAIRY`, `HONEY` hoặc dị ứng `FISH`, `CRUSTACEAN`, `MOLLUSC`, `MILK`, `EGG` |
+    | `LOW_SODIUM` | có nguyên liệu bắt buộc không ghi định lượng ("vừa ăn") |
 
   - Mã allergen phải khớp seed của 011 (A) – điểm cần chốt.
   - Giá trị lưu = làm tròn số nguyên sau khi chia (FR-015); kiểm tra dùng số chưa làm tròn.
@@ -245,9 +254,9 @@ Prompt lập plan dùng tên của bản nháp CSDL cũ. Full-schema đã rút g
 - **Decision**:
   - `features/nutrition/`:
     - `NutritionBlock` có 4 trạng thái theo `state` + `lowConfidence`.
-    - `AllergenArea` là vùng riêng, có icon + chữ (không chỉ màu, NFR-008). Highlight dị ứng trong hồ sơ
-      bằng nền + chữ "Có trong hồ sơ dị ứng của bạn".
-    - `AiDietLabels` có tiêu đề "Gợi ý của AI" và kiểu chip khác cảnh báo.
+    - `AllergenArea` là vùng riêng trong khung nguyên liệu (đóng sẵn), có icon + chữ (không chỉ màu, NFR-008). Chỉ hiện dị ứng có trong hồ sơ (FR-018a),
+      bằng viền + chữ "Có trong hồ sơ dị ứng của bạn"; `AllergenDialog` báo ngay khi mở món (FR-018).
+    - `AiDietLabels` có tiêu đề "Chế độ ăn (AI gợi ý, chỉ tham khảo)" và kiểu chip khác cảnh báo.
     - `NutritionDisclaimer` dùng chuỗi cố định.
     - `CalorieValue` (số calo + disclaimer ngắn) cho 030/020.
   - `aria-live="polite"` cho trạng thái khối (NFR-008). Toàn bộ chuỗi trong `strings.vi.ts` (NFR-007).

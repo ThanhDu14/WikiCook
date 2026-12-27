@@ -135,7 +135,8 @@ moderator decisions, edit after publishing, archive / restore / delete).
 - **Decision**: `GET /api/v1/recipes/{id}` returns the published recipe for anyone; a non-published
   recipe only for its author; otherwise **404** (no hint that it exists, NFR-004). It includes source
   attribution (`sourceName`, `sourceUrl`) because imported recipes must credit angingon.com
-  (scraper README). Blocks owned by other specs (nutrition 090, reviews 070, "add to plan / list"
+  (scraper README). *(2026-12-27: the page no longer shows the credit, at the user's request; the fields stay in the
+  API.)* Blocks owned by other specs (nutrition 090, reviews 070, "add to plan / list"
   030/040) are placed by their owners on the page shell; this endpoint gives only 060 content.
 
 ## R13. Local copy on the device (FR-017, NFR-001)

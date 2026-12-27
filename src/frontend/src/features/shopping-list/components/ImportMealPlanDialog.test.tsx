@@ -44,9 +44,9 @@ describe('ImportMealPlanDialog (US2 FR-004, Q10)', () => {
     );
 
     expect(await screen.findByText('2 món trong tuần')).toBeInTheDocument();
-    const onion = screen.getByRole('checkbox', { name: 'Hành tây' }).closest('tr')!;
+    const onion = screen.getByRole('checkbox', { name: 'Hành tây' }).closest('li')!;
     expect(within(onion).getByText('300 g')).toBeInTheDocument(); // 100 g x2 + 100 g
-    expect(screen.getByRole('checkbox', { name: /Muối/ }).closest('tr')).toHaveTextContent('gia vị cơ bản');
+    expect(screen.getByRole('checkbox', { name: /Muối/ }).closest('li')).toHaveTextContent('gia vị cơ bản');
     expect(screen.getByText('Nguyên liệu (3/3)')).toBeInTheDocument();
   });
 
@@ -61,7 +61,7 @@ describe('ImportMealPlanDialog (US2 FR-004, Q10)', () => {
     await user.click(await screen.findByRole('button', { name: 'Bỏ chọn gia vị cơ bản' }));
     expect(screen.getByRole('checkbox', { name: /Muối/ })).not.toBeChecked();
     await user.click(screen.getByRole('button', { name: 'Thêm khẩu phần Gà xào' }));
-    expect(screen.getByRole('checkbox', { name: 'Thịt gà' }).closest('tr')).toHaveTextContent('625 g');
+    expect(screen.getByRole('checkbox', { name: 'Thịt gà' }).closest('li')).toHaveTextContent('625 g');
     await user.click(screen.getByRole('button', { name: 'Nhập nguyên liệu' }));
 
     expect(onSubmit).toHaveBeenCalledWith(

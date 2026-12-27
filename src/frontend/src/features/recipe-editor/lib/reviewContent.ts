@@ -13,11 +13,11 @@ export function reviewIngredientGroups(draft: DraftInput, options: EditorOptions
       const quantity = unit?.requiresQuantity === false ? null : parseQuantity(row.quantityText ?? '');
       const scaled = scaleQuantity(quantity, unit?.name ?? null, 1);
       const name = row.ingredientName ?? row.proposedName ?? '';
-      const amount = unit?.requiresQuantity === false ? '' : row.quantityText?.trim();
-      const line = quantity == null
-        ? [name, amount, unit?.name].filter(Boolean).join(' ')
-        : `${formatQuantity(scaled.quantity, scaled.unit)} ${name}`;
-      return { key: row.clientKey ?? `${group.key}-${index}`, line, note: row.note, optional: row.optional ?? false };
+      const typed = unit?.requiresQuantity === false ? '' : row.quantityText?.trim();
+      const amount = quantity == null
+        ? [typed, unit?.name].filter(Boolean).join(' ')
+        : formatQuantity(scaled.quantity, scaled.unit);
+      return { key: row.clientKey ?? `${group.key}-${index}`, name, amount, note: row.note, optional: row.optional ?? false };
     }),
   }));
 }

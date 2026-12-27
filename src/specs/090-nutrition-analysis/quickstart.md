@@ -46,10 +46,10 @@ Kỳ vọng: mọi test xanh; JaCoCo ≥ 70% cho `com.wikicook.nutrition.service
 | N5 | Duyệt D | Không gọi AI; "Chưa có số liệu dinh dưỡng"; admin thấy `NOTHING_TO_ESTIMATE` | Edge case |
 | N6 | Duyệt E | Không gọi AI; `FAILED`, `NO_SERVINGS` | research R7 |
 | N7 | Mock trả lần lượt: JSON hỏng, thiếu fat, số âm, 3.500 kcal, macro lệch 25% | Mỗi lần `FAILED` với đúng lý do; trang "Chưa có số liệu"; không tự thử lại | US3-1/2/3/6, SC-003 |
-| N8 | Mock trả "Dairy-Free", "Nut-Free", "Keto" cho C | Nhãn lưu không có cả ba; vùng allergen ghi "Đậu phộng, Sữa" tách khỏi nhãn AI | US3-4/5, US4-1/3, SC-004 |
-| N9 | Đăng nhập `allergy@` mở C | "Đậu phộng" được highlight (icon + chữ, không chỉ màu) | US4-4, NFR-008 |
-| N10 | Công thức không có allergen | "Không có chất gây dị ứng nào được ghi trong danh mục nguyên liệu" | US4-2 |
-| N11 | Moderator thêm allergen cho một nguyên liệu của A | Vùng allergen của A đổi ngay, `ai_requests` không thêm dòng | US4-5 |
+| N8 | Mock trả "Dairy-Free", "Nut-Free", "Keto" cho C | Nhãn lưu không có cả ba; `GET …/allergens` trả "Đậu phộng, Sữa", vùng allergen của người dị ứng tách khỏi nhãn AI | US3-4/5, US4-1/3, SC-004 |
+| N9 | Đăng nhập `allergy@` mở C | Hộp thoại nêu "Đậu phộng" ngay khi mở; mở nguyên liệu thấy "Đậu phộng" được highlight (icon + chữ, không chỉ màu) | US4-4, NFR-008 |
+| N10 | Khách, hoặc hồ sơ không trùng chất nào của món | Không hiện gì về dị ứng, không nói món "an toàn" | US4-2 |
+| N11 | Moderator thêm allergen cho một nguyên liệu của A | `GET …/allergens` của A đổi ngay, người dị ứng chất đó thấy cảnh báo, `ai_requests` không thêm dòng | US4-5 |
 | N12 | Duyệt bản sửa A chỉ đổi mô tả | Giữ số cũ, không gọi AI | US5-2, FR-008 |
 | N13 | Duyệt bản sửa A đổi định lượng | Số cũ biến mất, "Đang tính…", rồi số mới | US5-1 |
 | N14 | Mock ngủ 30 s; duyệt bản sửa A hai lần liên tiếp (đổi định lượng mỗi lần) | Chỉ kết quả của bản cuối được lưu; lượt đầu `reason = STALE` | Edge case, FR-005 |

@@ -63,7 +63,7 @@ export function Picks({ label, options, selected = [], change, limit, issue }: {
             <label className={`wk-chip re-chip${on ? ' wk-chip--active' : ''}`} key={id}>
               <input type="checkbox" className="re-hidden-input" checked={on} disabled={limit != null && selected.length >= limit && !on}
                 onChange={event => change(event.target.checked ? [...selected, id] : selected.filter(value => value !== id))} />
-              {on && <span aria-hidden="true">✓</span>}
+              {on && <Icon name="check" size={16} />}
               {name}
             </label>
           );
@@ -210,9 +210,9 @@ function IngredientName({ row, change, issue, offline }: { row: Ingredient; chan
 
 function RowActions({ index, total, shift, remove }: { index: number; total: number; shift: (delta: number) => void; remove?: () => void }) {
   return <div className="re-row-actions">
-    <button type="button" className="re-icon-btn" aria-label={editorText.up} title={editorText.up} disabled={index === 0} onClick={() => shift(-1)}>↑</button>
-    <button type="button" className="re-icon-btn" aria-label={editorText.down} title={editorText.down} disabled={index === total - 1} onClick={() => shift(1)}>↓</button>
-    {remove && <button type="button" className="re-icon-btn re-icon-btn--danger" aria-label={editorText.remove} title={editorText.remove} onClick={remove}>✕</button>}
+    <button type="button" className="re-icon-btn" aria-label={editorText.up} title={editorText.up} disabled={index === 0} onClick={() => shift(-1)}><Icon name="arrowUp" /></button>
+    <button type="button" className="re-icon-btn" aria-label={editorText.down} title={editorText.down} disabled={index === total - 1} onClick={() => shift(1)}><Icon name="arrowDown" /></button>
+    {remove && <button type="button" className="re-icon-btn re-icon-btn--danger" aria-label={editorText.remove} title={editorText.remove} onClick={remove}><Icon name="trash" /></button>}
   </div>;
 }
 
@@ -262,7 +262,7 @@ export function IngredientFields({ rows, options, change, errorAt, warnings, off
     })}
     {errorAt('ingredients') && <small className="wk-error" role="alert">{editorText.requireIngredient}</small>}
     <button type="button" className="re-add" disabled={rows.length >= 50}
-      onClick={() => change([...rows, { clientKey: crypto.randomUUID(), quantityText: '', optional: false }])}>{editorText.addIngredient}</button>
+      onClick={() => change([...rows, { clientKey: crypto.randomUUID(), quantityText: '', optional: false }])}><Icon name="plus" />{editorText.addIngredient}</button>
   </div>;
 }
 
@@ -275,7 +275,7 @@ function StepTimer({ value, change, issue }: { value?: number | null; change: (v
     change(raw === '' && other === 0 ? null : Math.min(86400, part * factor + other));
   };
   return <fieldset className="re-item re-timer" aria-describedby={id}>
-    <legend>⏱ {editorText.timer}</legend>
+    <legend><Icon name="clock" /> {editorText.timer}</legend>
     <div className="re-grid">
       <Field label={editorText.timerMinutes}>
         <input className="wk-input" type="number" min={0} max={1440} step={1} value={minutes} aria-invalid={Boolean(issue)}
@@ -308,7 +308,7 @@ export function StepFields({ rows, change, errorAt }: { rows: Step[]; change: (r
     })}
     {errorAt('steps') && <small className="wk-error" role="alert">{editorText.requireStep}</small>}
     <button type="button" className="re-add" disabled={rows.length >= 30}
-      onClick={() => change([...rows, { clientKey: crypto.randomUUID() }])}>{editorText.addStep}</button>
+      onClick={() => change([...rows, { clientKey: crypto.randomUUID() }])}><Icon name="plus" />{editorText.addStep}</button>
   </div>;
 }
 

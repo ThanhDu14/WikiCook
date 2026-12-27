@@ -159,45 +159,9 @@ function DietaryForm({ data, onReload }: { data: DietaryData; onReload: () => vo
         <div>
           <h1>{strings.dietary.title}</h1>
         </div>
-        {started ? (
-          <div className="sx-row" style={{ flexWrap: 'wrap' }}>
-            <button type="button" className="wk-btn wk-btn--secondary" disabled={!dirty || saving} onClick={() => setDraft(draftOf(saved))}>
-              {strings.dietary.cancel}
-            </button>
-            <button
-              type="submit"
-              className={`wk-btn wk-btn--primary${saving ? ' is-loading' : ''}`}
-              disabled={saving}
-              aria-busy={saving || undefined}
-            >
-              {saving ? strings.dietary.saving : strings.dietary.save}
-            </button>
-          </div>
-        ) : null}
       </div>
 
       <CatalogueNotices notices={notices} onClose={closeNotice} />
-
-      {message ? (
-        <Banner tone={message.kind === 'ok' ? 'success' : 'danger'} alert={message.kind === 'error'} title={message.text}>
-          {message.kind === 'error' ? (
-            <button type="submit" className="wk-link" disabled={saving}>
-              {strings.retry}
-            </button>
-          ) : null}
-        </Banner>
-      ) : null}
-      {conflict ? (
-        <Banner tone="warning" icon="warning" alert title={strings.dietary.conflictTitle}>
-          {strings.dietary.conflictBody}{' '}
-          <button type="button" className="wk-link" onClick={onReload}>
-            {strings.dietary.reload}
-          </button>{' '}
-          <button type="button" className="wk-link" onClick={overwrite} disabled={saving}>
-            {strings.dietary.overwrite}
-          </button>
-        </Banner>
-      ) : null}
 
       {!started ? (
         <DietaryEmptyState onStart={() => setStarted(true)} />
@@ -218,7 +182,7 @@ function DietaryForm({ data, onReload }: { data: DietaryData; onReload: () => vo
 
           <section className="wx-panel">
             <p className="wk-eyebrow">{strings.dietary.preferences}</p>
-            <div className="wx-form" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
+            <div className="wx-form ac-prefs">
               <DietTypeSelect options={options.dietTypes} value={draft.dietType} onChange={(dietType) => setDraft((current) => ({ ...current, dietType }))} />
               <NumberField
                 label={strings.dietary.householdSize}
@@ -247,6 +211,43 @@ function DietaryForm({ data, onReload }: { data: DietaryData; onReload: () => vo
           </section>
         </>
       )}
+
+      {message ? (
+        <Banner tone={message.kind === 'ok' ? 'success' : 'danger'} alert={message.kind === 'error'} title={message.text}>
+          {message.kind === 'error' ? (
+            <button type="submit" className="wk-link" disabled={saving}>
+              {strings.retry}
+            </button>
+          ) : null}
+        </Banner>
+      ) : null}
+      {conflict ? (
+        <Banner tone="warning" icon="warning" alert title={strings.dietary.conflictTitle}>
+          {strings.dietary.conflictBody}{' '}
+          <button type="button" className="wk-link" onClick={onReload}>
+            {strings.dietary.reload}
+          </button>{' '}
+          <button type="button" className="wk-link" onClick={overwrite} disabled={saving}>
+            {strings.dietary.overwrite}
+          </button>
+        </Banner>
+      ) : null}
+
+      {started ? (
+        <div className="ac-save">
+          <button type="button" className="wk-btn wk-btn--secondary" disabled={!dirty || saving} onClick={() => setDraft(draftOf(saved))}>
+            {strings.dietary.cancel}
+          </button>
+          <button
+            type="submit"
+            className={`wk-btn wk-btn--primary${saving ? ' is-loading' : ''}`}
+            disabled={saving}
+            aria-busy={saving || undefined}
+          >
+            {saving ? strings.dietary.saving : strings.dietary.save}
+          </button>
+        </div>
+      ) : null}
     </form>
   );
 }

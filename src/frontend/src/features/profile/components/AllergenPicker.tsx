@@ -14,7 +14,7 @@ interface Props {
  */
 export function AllergenPicker({ options, selected, onToggle }: Props) {
   return (
-    <fieldset className="wk-field" style={{ border: 0, padding: 0, margin: 0 }}>
+    <fieldset className="wk-field ac-chips">
       <legend className="wk-label">{strings.dietary.allergens}</legend>
       <div className="wk-chips">
         {options.map((allergen) => {

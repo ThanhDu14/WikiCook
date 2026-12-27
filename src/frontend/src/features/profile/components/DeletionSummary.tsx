@@ -11,7 +11,7 @@ export function DeletionSummary() {
     <div className="grid grid-cols-1 gap-ds-4 sm:grid-cols-2">
       <section className="wx-panel sx-stack" style={{ gap: 8 }} aria-labelledby="deleted-title">
         <h2 id="deleted-title">{t.deletedTitle}</h2>
-        <ul style={{ margin: 0, paddingLeft: 20, display: 'grid', gap: 4 }}>
+        <ul className="ac-bullets">
           {t.deletedItems.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -19,7 +19,7 @@ export function DeletionSummary() {
       </section>
       <section className="wx-panel sx-stack" style={{ gap: 8 }} aria-labelledby="kept-title">
         <h2 id="kept-title">{t.keptTitle}</h2>
-        <ul style={{ margin: 0, paddingLeft: 20, display: 'grid', gap: 4 }}>
+        <ul className="ac-bullets">
           {t.keptItems.map((item) => (
             <li key={item}>{item}</li>
           ))}

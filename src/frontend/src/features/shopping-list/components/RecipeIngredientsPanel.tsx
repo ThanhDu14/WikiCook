@@ -1,5 +1,5 @@
 import { IngredientGroups } from '@/features/recipe-detail/components/IngredientGroups';
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useIngredientAggregation, type RecipeForImport } from '../hooks/useIngredientAggregation';
 import { formatQuantity } from '../services/format';
@@ -16,9 +16,11 @@ interface RecipeIngredientsPanelProps {
   onAdded?: () => void;
   /**
    * `button`: only the "Thêm vào danh sách đi chợ" button and its sheet; `list`: the ingredients to read, by group,
-   * without ticks, servings or button (the recipe page, design 2026-12-16).
+   * without ticks, servings or button (the recipe page, design 2026-12-16), closed until the reader opens them.
    */
   variant?: 'panel' | 'button' | 'list';
+  /** `list` only: shown after the ingredients, inside the part that opens and closes. */
+  children?: ReactNode;
 }
 
 const SERVINGS = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 });
@@ -27,10 +29,8 @@ const IMPORT_ERROR = 'Không thêm được vào danh sách đi chợ. Vui lòng
 const defaultImport = (request: ImportRecipeRequest, idempotencyKey: string) =>
   shoppingListApi.importRecipe(request, idempotencyKey);
 
-/** "800 g Cá lóc", or "Muối vừa đủ" for qualitative amounts, as on W-NU01. */
-function ingredientLine(name: string, quantity: number | null, unit: string | null) {
-  return quantity == null ? [name, unit].filter(Boolean).join(' ') : `${formatQuantity(quantity, unit)} ${name}`;
-}
+/** "Nguyên liệu (Cho 2 người)": an imported group name that only repeats the panel's title and its servings. */
+const REPEATS_TITLE = /^nguyên liệu(\s*\(cho \d+ người\))?$/i;
 
 /**
  * The "Nguyên liệu" panel of the recipe detail screen (W-NU01) with the shopping-list entry point of US2 (T048):
@@ -42,6 +42,7 @@ export function RecipeIngredientsPanel({
   importRecipe = defaultImport,
   onAdded,
   variant = 'panel',
+  children,
 }: RecipeIngredientsPanelProps) {
   const preview = useIngredientAggregation({ baseServings: recipe.baseServings, ingredients: recipe.ingredients });
   // Optional ingredients stay in the reader but are never imported (the 060 import port leaves them out), so the
@@ -62,6 +63,8 @@ export function RecipeIngredientsPanel({
     });
     return result;
   }, [previewRows]);
+  const bodyId = useId();
+  const [open, setOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [addedCount, setAddedCount] = useState<number | null>(null);
@@ -99,7 +102,7 @@ export function RecipeIngredientsPanel({
     key: `${group.name ?? ''}-${groupIndex}`, name: group.name,
     rows: group.rows.map((row, rowIndex) => ({
       key: `${row.ingredientId}-${rowIndex}`,
-      line: ingredientLine(row.name, row.quantity, row.unit), note: row.note, optional: row.optional,
+      name: row.name, amount: formatQuantity(row.quantity, row.unit), note: row.note, optional: row.optional,
     })),
   }));
 
@@ -107,10 +110,25 @@ export function RecipeIngredientsPanel({
     return (
       <section className="wx-panel wx-ingredients" aria-labelledby="ingredients-heading">
         <div className="sx-between">
-          <h2 id="ingredients-heading" className="wk-h3">Nguyên liệu</h2>
-          <span className="wk-small wk-muted">{`${SERVINGS.format(recipe.baseServings)} người`}</span>
+          <h2 id="ingredients-heading" className="wk-h2">Nguyên liệu</h2>
+          <button
+            type="button"
+            className="wk-btn wk-btn--secondary wx-print-hide"
+            aria-expanded={open}
+            aria-controls={bodyId}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? 'Ẩn nguyên liệu' : `Xem nguyên liệu (${recipe.ingredients.length})`}
+            <span className="wx-chevron"><Icon name="chevronDown" /></span>
+          </button>
         </div>
-        <IngredientGroups groups={displayGroups} />
+        {/* stays in the page while closed, so that printing still shows it */}
+        <div id={bodyId} className="wx-ingredients__body" hidden={!open}>
+          <IngredientGroups
+            groups={displayGroups.map((group) => (group.name && REPEATS_TITLE.test(group.name.trim()) ? { ...group, name: null } : group))}
+          />
+          {children}
+        </div>
       </section>
     );
   }

@@ -249,3 +249,10 @@ export function updateSearchState(
 
   return next;
 }
+
+/** How many filters are chosen; the keyword, sort order and page are not filters. */
+export function countFilters(state: SearchState): number {
+  const several = [state.cuisine, state.category, state.difficulty, state.method];
+  const single = [state.time, state.diet, state.calories];
+  return several.reduce((sum, values) => sum + (values?.length ?? 0), 0) + single.filter(Boolean).length;
+}

@@ -88,8 +88,8 @@ describe('T027 review and reader content', () => {
       return within(list).getAllByRole('listitem').map(item => item.textContent);
     });
     const previewGroups = groups();
-    expect(previewGroups[0]).toEqual(['0,5 g RauThái nhỏ', '0,5 g Rau']);
-    expect(previewGroups[1]).toEqual(['Lá vườn vừa đủ (tùy chọn)']);
+    expect(previewGroups[0]).toEqual(['Rau Thái nhỏ 0,5 g', 'Rau 0,5 g']);
+    expect(previewGroups[1]).toEqual(['Lá vườn (tùy chọn) vừa đủ']);
     expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Thêm vào danh sách đi chợ' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Thêm khẩu phần' })).not.toBeInTheDocument();
@@ -97,13 +97,14 @@ describe('T027 review and reader content', () => {
     view.unmount();
     renderReader();
     await screen.findByRole('heading', { name: 'Canh rau', level: 1 });
+    await userEvent.click(screen.getByRole('button', { name: /Xem nguyên liệu/ }));
     expect(groups()).toEqual(previewGroups);
     expect(screen.getByRole('button', { name: 'Thêm vào danh sách đi chợ' })).toBeInTheDocument();
   });
 
   it('uses the reader step order, timer chips and plain text rendering', async () => {
     const view = render(<RecipeReview draft={draft()} options={options} />);
-    expect(screen.getByText('⏱ 15 phút')).toBeInTheDocument();
+    expect(screen.getByText('15 phút')).toBeInTheDocument();
     const steps = screen.getByText('<img src=x onerror=alert(1)>').closest('ol')!;
     const preview = steps.innerHTML;
     expect(within(steps).getAllByRole('listitem')).toHaveLength(2);
@@ -170,8 +171,8 @@ describe('T027 review and reader content', () => {
       { clientKey: 'taste', proposedName: 'Lá vườn', quantityText: '999', unitId: 2 },
     ];
     const view = render(<RecipeReview draft={document} options={options} />);
-    expect(screen.getByText('Rau 1/0 g')).toBeInTheDocument();
-    expect(screen.getByText('Lá vườn vừa đủ')).toBeInTheDocument();
+    expect(screen.getByText('Rau').closest('li')).toHaveTextContent(/^Rau 1\/0 g$/);
+    expect(screen.getByText('Lá vườn').closest('li')).toHaveTextContent(/^Lá vườn vừa đủ$/);
     expect(screen.queryByText(/999/)).not.toBeInTheDocument();
     view.rerender(<RecipeReview draft={{ ...document, general: {}, ingredients: [], steps: [], video: null }} options={options} />);
     expect(screen.getByRole('heading', { name: 'Công thức chưa đặt tên' })).toBeInTheDocument();
@@ -186,8 +187,8 @@ describe('T027 review and reader content', () => {
     const list = screen.getByText('<img src=x onerror=alert(1)>').closest('ol')!;
     const rows = within(list).getAllByRole('listitem');
     expect(rows[0]).toHaveTextContent('1<img src=x onerror=alert(1)>');
-    expect(rows[1]).toHaveTextContent('2Đun nước. Cho rau vào.⏱ 2 phút 45 giây');
-    expect(screen.queryByText('⏱ 15 phút')).not.toBeInTheDocument();
+    expect(rows[1]).toHaveTextContent('2Đun nước.Cho rau vào.2 phút 45 giây');
+    expect(screen.queryByText('15 phút')).not.toBeInTheDocument();
   });
 
   it('requires activation again after changing the preview video', async () => {
@@ -203,7 +204,7 @@ describe('T027 review and reader content', () => {
   });
 
   it.each([
-    ['1/2', '0,5 g Rau'], ['0,5', '0,5 g Rau'], ['1 1/2', '1,5 g Rau'], ['1000', '1 kg Rau'],
+    ['1/2', '0,5 g'], ['0,5', '0,5 g'], ['1 1/2', '1,5 g'], ['1000', '1 kg'],
   ])('previews %s using the same base-serving quantity format as the reader', (quantityText, expected) => {
     const document = draft();
     document.ingredients = [{ clientKey: 'amount', ingredientName: 'Rau', quantityText, unitId: 1 }];

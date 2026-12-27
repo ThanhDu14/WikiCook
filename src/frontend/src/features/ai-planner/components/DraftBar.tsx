@@ -26,16 +26,22 @@ export function DraftBar({ draft, onSave, onRegenerate, onDiscard, saving = fals
     .join(' · ');
   const actions = onSave || onRegenerate || onDiscard;
   return (
-    <div className="wk-banner wk-banner--warning" role="region" aria-label={strings.draftTitleAi}>
-      <Icon name="info" />
-      <div className="sx-stack sx-grow" style={{ gap: 4 }}>
-        <div className="sx-between" style={{ gap: 8, flexWrap: 'wrap' }}>
-          <div className="sx-row" style={{ gap: 8, flexWrap: 'wrap' }}>
-            <span className="wk-badge wk-badge--ai">{auto ? strings.modeAuto : strings.modeAi}</span>
-            <strong>{title}</strong>
-          </div>
+    <div className="wk-banner wk-banner--warning ai-draft" role="region" aria-label={strings.draftTitleAi}>
+      <div className="ai-draft__text">
+        <p className="ai-draft__title">
+          <span className="wk-badge wk-badge--ai">{auto ? strings.modeAuto : strings.modeAi}</span>
+          <strong>{title}</strong>
+          <span>{counts}</span>
+        </p>
+        <AiDisclaimer />
+        {error && (
+          <span role="alert" className="wk-small" style={{ color: 'var(--color-danger)' }}>
+            {error}
+          </span>
+        )}
+      </div>
           {actions && (
-            <div className="sx-row" style={{ gap: 8, flexWrap: 'wrap' }}>
+            <div className="ai-draft__actions">
               {onDiscard && (
                 <button type="button" className="wk-btn wk-btn--ghost" disabled={saving} onClick={onDiscard}>
                   {strings.discard}
@@ -60,15 +66,6 @@ export function DraftBar({ draft, onSave, onRegenerate, onDiscard, saving = fals
               )}
             </div>
           )}
-        </div>
-        <span>{counts}</span>
-        <AiDisclaimer />
-        {error && (
-          <span role="alert" className="wk-small" style={{ color: 'var(--color-danger)' }}>
-            {error}
-          </span>
-        )}
-      </div>
     </div>
   );
 }

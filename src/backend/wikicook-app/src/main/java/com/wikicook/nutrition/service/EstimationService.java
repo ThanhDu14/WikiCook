@@ -2,9 +2,11 @@ package com.wikicook.nutrition.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.wikicook.ai.AiOverloadedException;
 import com.wikicook.ai.config.AiProperties;
 import com.wikicook.ai.llm.CancellationToken;
 import com.wikicook.ai.llm.LlmClient;
+import com.wikicook.ai.llm.LlmRequest;
 import com.wikicook.ai.quota.AiFeature;
 import com.wikicook.ai.quota.AiOutcome;
 import com.wikicook.ai.quota.AiQuotaService;
@@ -27,8 +29,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 /**
- * Makes one estimate (research R7–R9): reads the input, logs the attempt in {@code ai_requests}, calls the LLM at
- * most once, validates the reply and stores it. A failure is recorded and never retried (FR-006); only an
+ * Makes one estimate (research R7–R9): reads the input, logs the attempt in {@code ai_requests}, gets at most one
+ * reply from the LLM, validates it and stores it. A failure is recorded and never retried (FR-006); only an
  * administrator's "Recalculate" calls the AI again. Every write is guarded by the task's fingerprint, so a result for
  * an older version of the recipe changes nothing ({@code STALE}, research R5). Runs on the worker thread only.
  */
@@ -36,6 +38,9 @@ import org.springframework.stereotype.Service;
 public class EstimationService {
 
     private static final Logger log = LoggerFactory.getLogger(EstimationService.class);
+
+    /** Sends per attempt while the provider answers HTTP 503, which means it processed nothing (FR-006). */
+    static final int MAX_SENDS = 3;
 
     private final EstimationInputBuilder inputs;
     private final NutritionPromptBuilder prompts;
@@ -93,7 +98,7 @@ public class EstimationService {
         try {
             pacer.awaitTurn();
             start = clock.instant();
-            reply = llm.complete(prompts.build(input), timeout, CancellationToken.none()).text();
+            reply = send(prompts.build(input), start, task.recipeId());
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             fail(task, reservation, AiOutcome.FAILED, false, FailureReason.INTERRUPTED);
@@ -113,14 +118,41 @@ public class EstimationService {
             return;
         }
         Accepted accepted = (Accepted) result;
-        EstimateValues values = new EstimateValues(accepted.kcal(), accepted.proteinG(), accepted.carbsG(),
-                accepted.fatG(), accepted.labels(), !input.toTaste().isEmpty(), excludedJson(input));
+        EstimateValues values = values(input, accepted);
         int stored = rows.writeResultIfFingerprint(task.recipeId(), task.fingerprint(), values, clock.instant());
         quota.finish(reservation.requestRowId(), AiOutcome.SUCCESS, true, null,
                 stored == 0 ? FailureReason.STALE.name() : null);
         if (!accepted.droppedLabels().isEmpty()) {
             log.debug("Nutrition estimate of recipe {}: {} AI labels dropped", task.recipeId(),
                     accepted.droppedLabels().size());
+        }
+    }
+
+    /** What is stored for an accepted reply. */
+    EstimateValues values(EstimationInput input, Accepted accepted) {
+        return new EstimateValues(accepted.kcal(), accepted.proteinG(), accepted.carbsG(), accepted.fatG(),
+                accepted.labels(), !input.toTaste().isEmpty(), excludedJson(input));
+    }
+
+    /** Asks the LLM; an overloaded provider is asked again, one pacer interval later, inside the same time limit. */
+    private String send(LlmRequest request, Instant start, long recipeId) throws InterruptedException {
+        for (int sends = 1; ; sends++) {
+            // rounded up to a whole millisecond: the HTTP client cuts the rest off and would stop just before the limit
+            Duration left = Duration.ofMillis(
+                    timeout.minus(Duration.between(start, clock.instant())).plusNanos(999_999).toMillis());
+            try {
+                return llm.complete(request, left, CancellationToken.none()).text();
+            } catch (AiOverloadedException e) {
+                if (sends == MAX_SENDS) {
+                    throw e;
+                }
+                pacer.awaitTurn();
+                if (Duration.between(start, clock.instant()).compareTo(timeout) >= 0) {
+                    throw e;
+                }
+                log.info("Nutrition estimate of recipe {}: provider overloaded, send {} of {}", recipeId, sends + 1,
+                        MAX_SENDS);
+            }
         }
     }
 

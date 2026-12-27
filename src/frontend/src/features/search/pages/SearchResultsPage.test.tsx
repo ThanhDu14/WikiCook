@@ -117,6 +117,7 @@ describe('SearchResultsPage (T025, US1)', () => {
     const user = userEvent.setup();
     const { router } = renderSearchResults('/search?q=ga');
     const band = { name: 'Dưới 300 kcal' };
+    await user.click(await screen.findByRole('button', { name: /^Calo mỗi phần/ }));
     await user.click(await screen.findByRole('button', { ...band, pressed: false }));
     expect(router.state.location.search).toContain('calories=UNDER_300');
     await user.click(await screen.findByRole('button', { ...band, pressed: true }));
@@ -127,7 +128,7 @@ describe('SearchResultsPage (T025, US1)', () => {
     const user = userEvent.setup();
     const { router } = renderSearchResults('/search?q=ga&calories=UNDER_300');
     await screen.findByRole('button', { name: 'Dưới 300 kcal', pressed: true });
-    await user.click(screen.getByRole('button', { name: 'Bộ lọc' }));
+    await user.click(screen.getByRole('button', { name: 'Bộ lọc 1 đang chọn' }));
     const sheet = within(await screen.findByRole('dialog'));
     await user.click(sheet.getByRole('button', { name: 'Dưới 300 kcal', pressed: true }));
     await user.click(sheet.getByRole('button', { name: /Hiện .* kết quả/ }));

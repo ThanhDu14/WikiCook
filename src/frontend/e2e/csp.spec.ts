@@ -15,6 +15,7 @@ const REQUIRED_DIRECTIVES = [
   "default-src 'self'",
   "img-src 'self' https: data: blob:",
   "style-src 'self' 'unsafe-inline'",
+  'frame-src https://www.youtube-nocookie.com https://www.tiktok.com',
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "object-src 'none'",

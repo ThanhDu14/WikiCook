@@ -1,9 +1,8 @@
 import { useCallback, useContext, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
 import { AuthContext } from '@/features/auth/authContext';
 import { CooksnapLightbox } from './components/CooksnapLightbox';
 import { DeleteConfirm } from './components/DeleteConfirm';
-import { Icon } from './components/Icon';
+import { Icon, Stars } from './components/Icon';
 import { CookingReviewPrompt } from './components/CookingReviewPrompt';
 import { RatingBreakdown } from './components/RatingBreakdown';
 import { ReportDialog } from './components/ReportDialog';
@@ -58,8 +57,6 @@ function ViewerReviews({
 }: ReviewSectionProps & { isGuest: boolean }) {
   const reviews = useReviews(recipeId);
   const actions = useReviewActions(recipeId);
-  const navigate = useNavigate();
-  const location = useLocation();
   const [dialog, setDialog] = useState<Dialog | null>(
     justCooked && !isRecipeAuthor && !isGuest ? { kind: 'invite' } : null,
   );
@@ -81,7 +78,6 @@ function ViewerReviews({
     setNotice(message);
     reviews.reload();
   };
-  const signInPath = `/login?redirect=${encodeURIComponent(location.pathname + location.search)}`;
 
   const { data, loading, error } = reviews;
   const hasOwnReview = data?.items.some((review) => review.isOwner) ?? false;
@@ -100,7 +96,7 @@ function ViewerReviews({
   if (data === null && loading) {
     main = (
       <div className="sx-stack" style={{ gap: 16 }} aria-busy="true">
-        <p className="wk-muted" role="status">
+        <p className="sr-only" role="status">
           {strings.section.loading}
         </p>
         {[0, 1].map((i) => (
@@ -124,26 +120,18 @@ function ViewerReviews({
     );
   } else if (isEmpty) {
     main = (
-      <div className="sx-stack" style={{ gap: 24 }}>
-        <div className="wk-state">
-          <h2 className="wk-h3">{strings.empty.title}</h2>
-          <p>{strings.empty.body}</p>
-          {canWrite && (
-            <button className="wk-btn wk-btn--warm" type="button" onClick={openWrite}>
-              {strings.form.createTitle}
-            </button>
-          )}
+      <div className="wx-reviews-empty">
+        <Stars filled={0} />
+        <div className="wx-reviews-empty__text">
+          <h3 className="wk-h3">{strings.empty.title}</h3>
+          {canWrite && <p className="wk-muted">{strings.empty.body}</p>}
+          {isRecipeAuthor && <p className="wk-muted">{strings.section.authorNotice}</p>}
         </div>
-        {isGuest && (
-          <div className="wx-panel" style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
-            <span className="sx-grow">
-              <p className="wk-eyebrow">{strings.empty.guestEyebrow}</p>
-              <p className="wk-small wk-muted">{strings.empty.guestBody}</p>
-            </span>
-            <button className="wk-btn wk-btn--secondary" type="button" onClick={() => navigate(signInPath)}>
-              {strings.empty.guestCta}
-            </button>
-          </div>
+        {canWrite && (
+          <button className="wk-btn wk-btn--warm" type="button" onClick={openWrite}>
+            <Icon name="write" />
+            {strings.form.createTitle}
+          </button>
         )}
       </div>
     );
@@ -183,8 +171,8 @@ function ViewerReviews({
   }
 
   return (
-    <section aria-label={strings.section.regionLabel} className="wx-split wx-split--left">
-      <aside className="wx-aside sx-stack" style={{ gap: 20 }}>
+    <section aria-label={strings.section.regionLabel} className={isEmpty ? undefined : 'wx-split wx-split--left'}>
+      {!isEmpty && <aside className="wx-aside sx-stack" style={{ gap: 20 }}>
         {data && (
           <RatingBreakdown
             summary={data.ratingSummary}
@@ -195,9 +183,9 @@ function ViewerReviews({
         {isRecipeAuthor ? (
           <p className="wk-small wk-muted">{strings.section.authorNotice}</p>
         ) : (
-          canWrite && data && !isEmpty && writeButton
+          canWrite && data && writeButton
         )}
-      </aside>
+      </aside>}
 
       <div className="sx-stack" style={{ gap: 16, minWidth: 0 }}>
         {notice && (

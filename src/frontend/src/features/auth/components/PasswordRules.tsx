@@ -21,7 +21,7 @@ export function PasswordRules({ check, touched }: { check: PasswordCheck; touche
         const color = met ? 'var(--color-success)' : touched ? 'var(--color-danger)' : 'var(--color-ink-muted)';
         return (
           <li key={key} data-met={met} style={{ display: 'flex', gap: 8, alignItems: 'center', color }}>
-            <Icon name={met ? 'checkCircle' : 'close'} size={16} />
+            {met || touched ? <Icon name={met ? 'checkCircle' : 'close'} size={16} /> : <span className="wx-rule-dot" aria-hidden="true" />}
             <span>{label}</span>
             <span className="sr-only">{met ? ' – đạt' : ' – chưa đạt'}</span>
           </li>

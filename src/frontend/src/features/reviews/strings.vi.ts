@@ -55,9 +55,6 @@ export const strings = {
   empty: {
     title: 'Chưa có đánh giá nào',
     body: 'Hãy là người đầu tiên chia sẻ trải nghiệm!',
-    guestEyebrow: 'Khách chưa đăng nhập',
-    guestBody: 'Đăng nhập để chấm sao và gửi ảnh Cooksnap.',
-    guestCta: 'Đăng nhập để đánh giá',
   },
 
   card: {

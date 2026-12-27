@@ -9,13 +9,10 @@ import { useMyProfile } from '../hooks/useMyProfile';
 import { ROLE_LABELS, strings } from '../strings.vi';
 import type { DietaryProfile } from '../types';
 
-const panel = { flexDirection: 'row', alignItems: 'center', gap: 16, textDecoration: 'none', color: 'var(--color-ink)' } as const;
-const art = { width: 48, height: 48 } as const;
-
 function Card({ icon, title, hint, to }: { icon: IconName; title: string; hint: string; to?: string }) {
   const body = (
     <>
-      <span className="wk-state__art" style={art}>
+      <span className="wk-state__art">
         <Icon name={icon} />
       </span>
       <span className="sx-grow">
@@ -27,11 +24,11 @@ function Card({ icon, title, hint, to }: { icon: IconName; title: string; hint: 
     </>
   );
   return to ? (
-    <Link className="wx-panel" to={to} style={panel}>
+    <Link className="wx-panel ac-link" to={to}>
       {body}
     </Link>
   ) : (
-    <span className="wx-panel cursor-default" aria-disabled="true" title="Sắp có" style={panel}>
+    <span className="wx-panel ac-link cursor-default" aria-disabled="true" title="Sắp có">
       {body}
     </span>
   );
@@ -76,7 +73,7 @@ export function MyAccountPage() {
       ) : null}
       {state.status === 'ready' ? (
         <>
-          <div className="wx-panel" style={{ flexDirection: 'row', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
+          <div className="wx-panel ac-me">
             {state.data.avatarUrl ? (
               <img className="wk-avatar wk-avatar--xl" src={state.data.avatarUrl} alt="" style={{ objectFit: 'cover' }} />
             ) : (
@@ -96,7 +93,7 @@ export function MyAccountPage() {
               {strings.me.viewPublic}
             </Link>
           </div>
-          <div className="grid grid-cols-1 gap-ds-4 sm:grid-cols-2">
+          <div className="ac-links">
             <Card icon="salad" title={strings.me.dietaryCard} hint={dietarySummary(dietary)} to="/profile/dietary" />
             <Card icon="chef" title={strings.me.myRecipesCard} hint={strings.me.myRecipesHint} to="/me/recipes" />
             <Card icon="history" title={strings.me.historyCard} hint={strings.me.historyCardHint} to="/shopping-list/history" />

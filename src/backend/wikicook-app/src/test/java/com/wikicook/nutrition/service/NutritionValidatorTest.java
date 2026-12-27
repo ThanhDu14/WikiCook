@@ -47,6 +47,16 @@ class NutritionValidatorTest {
         return (Accepted) result;
     }
 
+    @Test
+    void lowSodiumIsDroppedWhenAnIngredientHasNoAmount() { // salt "to taste": the AI never saw how much
+        CatalogueFacts unmeasured = new CatalogueFacts(Set.of(), Set.of(IngredientKind.OTHER), true);
+
+        Accepted result = accepted(validator.validate(valid("[\"LOW_SODIUM\", \"DAIRY_FREE\"]"), 4, unmeasured));
+
+        assertThat(result.labels()).containsExactly(DietLabel.DAIRY_FREE);
+        assertThat(result.droppedLabels()).containsExactly("LOW_SODIUM");
+    }
+
     @Nested
     class Structure { // US3-1
 
@@ -269,5 +279,17 @@ class NutritionValidatorTest {
         void a3000Point4KcalServingIsRejectedBeforeRounding() {
             assertThat(reason(validate(json(3000.4, 150, 300, 133.4, "[]"), 1))).isEqualTo(FailureReason.OUT_OF_RANGE);
         }
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({
+        "MILK, true, false", "EGG, true, false", "FISH, true, true", "CRUSTACEAN, true, true", "MOLLUSC, true, true",
+        "SOY, false, false", "PEANUT, false, false"})
+    void anAnimalAllergenContradictsTheMeatFreeLabels(String allergen, boolean vegan, boolean vegetarian) {
+        // imported ingredients have kind OTHER, so the allergen links are often all the catalogue knows (FR-011)
+        CatalogueFacts facts = new CatalogueFacts(java.util.Set.of(allergen), java.util.Set.of(IngredientKind.OTHER));
+
+        assertThat(NutritionValidator.contradicts(DietLabel.VEGAN, facts)).isEqualTo(vegan);
+        assertThat(NutritionValidator.contradicts(DietLabel.VEGETARIAN, facts)).isEqualTo(vegetarian);
     }
 }

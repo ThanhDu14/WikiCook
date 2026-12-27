@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useSignOut } from '@/features/auth/hooks/useSignOut';
 import { AccountAvatar } from '@/features/auth/components/AccountAvatar';
 import { useAuth } from '@/features/auth/useAuth';
@@ -18,16 +18,26 @@ const ITEMS: ReadonlyArray<{ label: string; icon: IconName; to?: string; end?: b
   { label: strings.nav.security, icon: 'lock', to: '/profile/security' },
 ];
 
-/** The account pages of the screens (PF01, PF03, PF04): a side menu on the left, the page on the right. */
+/**
+ * The account pages of the screens (PF01, PF03, PF04): a side menu on the left, the page on the right. A phone has no
+ * room for the menu above every page: the overview is the menu there, and the other pages lead back to it.
+ */
 export function AccountLayout({ children }: { children: ReactNode }) {
   const { account } = useAuth();
   const signOut = useSignOut();
+  const overview = useLocation().pathname.replace(/\/$/, '') === '/profile';
   return (
-    <div className="wx-split wx-split--left wk-desktop">
+    <div className={`wx-split wx-split--left wk-desktop ac${overview ? ' ac--overview' : ''}`}>
+      {!overview && (
+        <Link to="/profile" className="sl-back ac-back">
+          <Icon name="chevronLeft" />
+          {strings.nav.label}
+        </Link>
+      )}
       <div className="wx-aside">
         <nav className="wx-side" aria-label={strings.nav.label}>
           {account ? (
-            <div className="sx-row" style={{ gap: 12, padding: '0 12px 16px' }}>
+            <div className="sx-row ac-page" style={{ gap: 12, padding: '0 12px 16px' }}>
               <AccountAvatar account={account} />
               <div>
                 <strong>{account.displayName}</strong>
@@ -37,12 +47,12 @@ export function AccountLayout({ children }: { children: ReactNode }) {
           ) : null}
           {ITEMS.map(({ label, icon, to, end }) =>
             to ? (
-              <NavLink key={label} className="wk-navlink" to={to} end={end}>
+              <NavLink key={label} className="wk-navlink ac-page" to={to} end={end}>
                 <Icon name={icon} />
                 {label}
               </NavLink>
             ) : (
-              <span key={label} className="wk-navlink cursor-default" aria-disabled="true" title={SOON}>
+              <span key={label} className="wk-navlink cursor-default ac-page" aria-disabled="true" title={SOON}>
                 <Icon name={icon} />
                 {label}
               </span>

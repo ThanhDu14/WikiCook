@@ -9,7 +9,7 @@ export function CalorieValue({ kcal, compact = false }: { kcal: number | null | 
     return null;
   }
   return (
-    <span className="wk-calorie">
+    <span className="wk-calorie" title={compact ? vi.disclaimer : undefined}>
       <strong>{`${kcal} ${vi.kcal}`}</strong>{' '}
       <span className="wk-small wk-muted">{compact ? vi.disclaimerShort : vi.disclaimer}</span>
     </span>

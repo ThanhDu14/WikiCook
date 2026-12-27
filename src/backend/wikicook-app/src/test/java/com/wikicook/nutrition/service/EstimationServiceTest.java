@@ -13,6 +13,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.wikicook.ai.AiOverloadedException;
 import com.wikicook.ai.AiUnavailableException;
 import com.wikicook.ai.config.AiProperties;
 import com.wikicook.ai.llm.CancellationToken;
@@ -142,6 +143,45 @@ class EstimationServiceTest {
         verify(rows).markFailedIfFingerprint(RECIPE, FP, FailureReason.AI_ERROR);
         verify(quota).finish(7, AiOutcome.FAILED, true, null, "AI_ERROR");
         verify(llm, times(1)).complete(any(), any(), any()); // FR-006: no second call
+    }
+
+    @Test
+    void overloadedProviderIsAskedAgainWithinTheSameAttempt() { // FR-006: HTTP 503 means nothing was processed
+        given(input(4, List.of(), List.of(), true));
+        when(llm.complete(any(), any(), any())).thenThrow(new AiOverloadedException("Gemini returned HTTP 503"))
+                .thenReturn(new LlmResult(VALID, "fake"));
+
+        service.process(task(AiTrigger.APPROVAL));
+
+        verify(llm, times(2)).complete(any(), any(), any());
+        verify(quota, times(1)).reserveForRecipe(any(), any(), anyLong(), any());
+        verify(quota).finish(7, AiOutcome.SUCCESS, true, null, null);
+    }
+
+    @Test
+    void providerThatStaysOverloadedFailsAfterThreeSends() {
+        given(input(4, List.of(), List.of(), true));
+        when(llm.complete(any(), any(), any())).thenThrow(new AiOverloadedException("Gemini returned HTTP 503"));
+
+        service.process(task(AiTrigger.APPROVAL));
+
+        verify(llm, times(3)).complete(any(), any(), any());
+        verify(rows).markFailedIfFingerprint(RECIPE, FP, FailureReason.AI_ERROR);
+        verify(quota).finish(7, AiOutcome.FAILED, true, null, "AI_ERROR");
+    }
+
+    @Test
+    void overloadedProviderIsNotAskedAgainOnceTheTimeoutIsUsedUp() {
+        given(input(4, List.of(), List.of(), true));
+        when(llm.complete(any(), any(), any())).thenAnswer(invocation -> {
+            clock.advance(TIMEOUT);
+            throw new AiOverloadedException("Gemini returned HTTP 503");
+        });
+
+        service.process(task(AiTrigger.APPROVAL));
+
+        verify(llm, times(1)).complete(any(), any(), any());
+        verify(quota).finish(7, AiOutcome.TIMEOUT, true, null, "TIMEOUT");
     }
 
     @Test

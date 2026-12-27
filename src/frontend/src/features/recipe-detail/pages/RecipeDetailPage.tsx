@@ -5,18 +5,20 @@ import { COOKING_VI } from '@/features/cooking-mode/i18n/vi';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { NotFoundPage } from '@/app/NotFoundPage';
 import { RecipeSaveControl } from '@/features/collections/components/RecipeSaveControl';
-import { AiDietLabels, AllergenArea, AllergenCheck, NutritionBlock } from '@/features/nutrition';
+import { AiDietLabels, AllergenArea, AllergenCheck, AllergenDialog, AllergensUnavailable, NutritionBlock, useRecipeAllergens } from '@/features/nutrition';
 import { AddToPlanButton } from '@/features/meal-planner/components/AddToPlanButton';
 import { ReviewSection } from '@/features/reviews/ReviewSection';
 import { RecipeIngredientsPanel } from '@/features/shopping-list/components/RecipeIngredientsPanel';
 import { ApiError } from '@/shared/api/client';
+import { Icon } from '@/shared/ui/Icon';
 import { recipeDetailApi } from '../api';
 import { BlockSlot } from '../components/BlockSlot';
+import { RecipeFacts } from '../components/RecipeFacts';
 import { SourceCredit } from '../components/SourceCredit';
 import { StepList } from '../components/StepList';
 import { VideoPlayer } from '../components/VideoPlayer';
 import { videoEmbedUrl } from '../lib/video';
-import { DIFFICULTY, minutesLabel, ratingLabel } from '../lib/format';
+import { readableDescription } from '../lib/description';
 import type { RecipeDetail } from '../types';
 
 type State =
@@ -63,6 +65,13 @@ export function RecipeDetailPage() {
   // where the allergen check was asked for: after saving (hero) or after adding to the shopping list (ingredients)
   const [allergenCheck, setAllergenCheck] = useState<'save' | 'list' | null>(null);
   const focusAfterRetry = useRef(false);
+  const allergens = useRecipeAllergens(state.kind === 'ready' && state.recipe.status === 'PUBLISHED' ? recipeId : null);
+  const myAllergens =
+    allergens.status === 'ok' ? allergens.allergens.filter((allergen) => allergen.inMyProfile).map((allergen) => allergen.name) : [];
+  // who already answered the allergen dialog, for this opening of the recipe: opening it again asks again
+  const [warned, setWarned] = useState<{ recipeId: number; accountId: number | null } | null>(null);
+  if (warned && warned.recipeId !== recipeId) setWarned(null);
+  const allergenDialog = myAllergens.length > 0 && warned?.accountId !== allergens.accountId;
 
   useEffect(() => {
     if (focusAfterRetry.current && state.kind !== 'loading') {
@@ -88,6 +97,12 @@ export function RecipeDetailPage() {
       current = false;
     };
   }, [valid, recipeId, attempt]);
+
+  function closeAllergenDialog() {
+    setWarned({ recipeId, accountId: allergens.accountId });
+    // The dialog gives the focus back to its opener; it usually has none, because it opens with the page.
+    heading.current?.focus({ preventScroll: true });
+  }
 
   if (!valid) return <NotFoundPage />;
 
@@ -141,6 +156,7 @@ export function RecipeDetailPage() {
   // Presentation only: incomplete drafts retain their null fields for editing/validation.
   const title = recipe.title?.trim() ? recipe.title : detailText.untitled;
   const eyebrow = [recipe.category?.name, recipe.cuisine?.name].filter(Boolean).join(' · ');
+  const description = readableDescription(recipe.description, recipe.source !== null);
   const ingredients = recipe.ingredientGroups.flatMap((group) =>
     group.items.map((item) => ({ ...item, group: group.name })),
   );
@@ -159,52 +175,55 @@ export function RecipeDetailPage() {
       optional: item.optional,
     })),
   };
+  // null for an address that is not a YouTube or TikTok video page: then there is nothing to show or link
   const embed = recipe.video ? videoEmbedUrl(recipe.video.url.trim()) : null;
 
   return (
     // keyed by recipe: moving to another recipe starts its blocks (servings, reviews) afresh
-    <div key={recipe.id} className="sx-stack wx-detail" style={{ gap: 32 }}>
+    <div key={recipe.id} className="wx-detail">
+      {allergenDialog && (
+        <AllergenDialog
+          names={myAllergens}
+          title={title}
+          coverImageUrl={recipe.coverImageUrl}
+          onContinue={closeAllergenDialog}
+          // the first page of the tab has nothing to go back to
+          onBack={() => (location.key === 'default' ? navigate('/') : navigate(-1))}
+        />
+      )}
       {justCooked && <p role="status" className="wk-banner wk-banner--success">{COOKING_VI.completionBanner}</p>}
       <nav className="wx-crumbs" aria-label={detailText.breadcrumb}>
         <Link to="/">{detailText.explore}</Link>
-        {recipe.category && <Link to={`/search?category=${recipe.category.slug}`}>{recipe.category.name}</Link>}
+        <Icon name="chevronRight" size={16} />
+        {recipe.category && (
+          <>
+            <Link to={`/search?category=${recipe.category.slug}`}>{recipe.category.name}</Link>
+            <Icon name="chevronRight" size={16} />
+          </>
+        )}
         <span aria-current="page">{title}</span>
       </nav>
 
       <div className="wx-hero">
         <Cover recipe={recipe} title={title} />
-        <div className="sx-stack" style={{ gap: 16 }}>
+        <div className="wx-detail__intro">
           {eyebrow && <p className="wk-eyebrow">{eyebrow}</p>}
           <h1 ref={heading} tabIndex={-1} className="wk-display">{title}</h1>
-          <div className="wk-meta">
-            {recipe.totalTimeMinutes != null && <span>{minutesLabel(recipe.totalTimeMinutes)}</span>}
-            <span>{recipe.difficulty == null ? detailText.noDifficulty : DIFFICULTY[recipe.difficulty]}</span>
-            {recipe.servings != null && <span>{detailText.servings(recipe.servings)}</span>}
-            {recipe.ratingAvg != null ? (
-              <span className="wk-rating">
-                <strong>{ratingLabel(recipe.ratingAvg)}</strong> ({recipe.reviewCount})
-              </span>
-            ) : (
-              <span>{detailText.noRatings}</span>
-            )}
-          </div>
-          {(recipe.prepTimeMinutes != null || recipe.cookTimeMinutes != null) && (
-            <p className="wk-small wk-muted">
-              {[
-                recipe.prepTimeMinutes != null && detailText.prep(minutesLabel(recipe.prepTimeMinutes)),
-                recipe.cookTimeMinutes != null && detailText.cook(minutesLabel(recipe.cookTimeMinutes)),
-              ]
-                .filter(Boolean)
-                .join(' · ')}
-            </p>
+          <RecipeFacts recipe={recipe} />
+          {recipe.source ? (
+            <SourceCredit source={recipe.source} />
+          ) : (
+            <span className="wk-byline">
+              <Icon name="chef" size={16} />
+              {recipe.author.displayName}
+            </span>
           )}
-          {!recipe.source && <span className="wk-byline">{recipe.author.displayName}</span>}
-          {recipe.description && <p className="wk-muted wx-detail__desc">{recipe.description}</p>}
-          <div className="sx-row wx-detail__actions">
+          {description && <p className="wk-muted wx-detail__desc">{description}</p>}
+          <div className="wx-detail__actions">
             {/* 050 cooking mode: it opens only published recipes, so a draft gets no dead link */}
             {recipe.status === 'PUBLISHED' && (
               <Link
-                className="wk-btn wk-btn--primary"
+                className="wk-btn wk-btn--primary wk-btn--lg wx-detail__cook"
                 to={`/cooking/${recipe.id}`}
                 onClick={(event) => {
                   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -213,6 +232,7 @@ export function RecipeDetailPage() {
                   if (!fullscreenAdapter.isFullscreen()) void fullscreenAdapter.request();
                 }}
               >
+                <Icon name="play" />
                 {detailText.startCooking}
               </Link>
             )}
@@ -255,18 +275,30 @@ export function RecipeDetailPage() {
               </Link>
             </p>
           )}
-          {allergenCheck && <AllergenCheck recipeId={recipe.id} ingredients={ingredientNames} />}
+          {/* one warning at a time: after the dialog */}
+          {allergenCheck && !allergenDialog && <AllergenCheck recipeId={recipe.id} ingredients={ingredientNames} />}
         </div>
       </div>
 
-      <div className="sx-stack wx-detail__main">
-        {ingredients.length > 0 && <RecipeIngredientsPanel variant="list" recipe={forShopping} />}
+      <div className="wx-detail__overview">
+        {/* a reader who relies on the dialog must not take its absence for "safe" */}
+        <AllergensUnavailable answer={allergens} />
+        {ingredients.length > 0 && (
+          <RecipeIngredientsPanel variant="list" recipe={forShopping}>
+            {/* 090 allergens from the catalogue, never from the AI (FR-017) */}
+            {recipe.status === 'PUBLISHED' && (
+              <BlockSlot owner="090">
+                <AllergenArea answer={allergens} />
+              </BlockSlot>
+            )}
+          </RecipeIngredientsPanel>
+        )}
         {recipe.equipment.length > 0 && (
           <section className="wx-panel" aria-labelledby="equipment-heading">
             <h2 id="equipment-heading" className="wk-h3">
               {detailText.equipment}
             </h2>
-            <ul style={{ margin: 0, paddingLeft: 20 }}>
+            <ul className="wx-equipment">
               {recipe.equipment.map((item) => (
                 <li key={item.id}>{item.name}</li>
               ))}
@@ -276,8 +308,7 @@ export function RecipeDetailPage() {
         {/* 090 AI estimate per serving and AI diet labels; only a published recipe has an estimate (FR-001) */}
         <BlockSlot owner="090">
           {recipe.status === 'PUBLISHED' && (
-            <div className="sx-stack">
-              <AllergenArea recipeId={recipe.id} />
+            <div className="wx-nutrition-band">
               <NutritionBlock recipeId={recipe.id} />
               <AiDietLabels recipeId={recipe.id} />
             </div>
@@ -285,35 +316,34 @@ export function RecipeDetailPage() {
         </BlockSlot>
       </div>
 
-      <div className="sx-stack wx-detail__main" style={{ gap: 32 }}>
-        <section className="sx-stack" style={{ gap: 16 }} aria-labelledby="steps-heading">
-          <h2 id="steps-heading" className="wk-h2">
-            {detailText.steps}
-          </h2>
-          {recipe.steps.length > 0 ? (
-            <StepList steps={recipe.steps} />
-          ) : (
-            <p className="wk-muted">{detailText.noSteps}</p>
-          )}
-          {/* attribution of an imported recipe (060, scraper licence): small, after the steps */}
-          {recipe.source && <SourceCredit source={recipe.source} />}
-        </section>
+      <section className="wx-detail__section" aria-labelledby="steps-heading">
+        <h2 id="steps-heading" className="wk-h2">
+          {detailText.steps}
+        </h2>
+        {recipe.steps.length > 0 ? <StepList steps={recipe.steps} /> : <p className="wk-muted">{detailText.noSteps}</p>}
+      </section>
 
-        {embed && (
-          <section className="sx-stack" style={{ gap: 12 }} aria-labelledby="video-heading">
+      {embed && recipe.video && (
+        <section className="wx-detail__section" aria-labelledby="video-heading">
+          <div className="sx-between">
             <h2 id="video-heading" className="wk-h2">
               {detailText.video}
             </h2>
-            <div className="wx-detail__video">
-              <VideoPlayer src={embed} title={detailText.videoTitle(title)} />
-            </div>
-          </section>
-        )}
-      </div>
+            {/* the owner of a video can forbid playing it on other sites, which the page cannot detect */}
+            <a className="wk-btn wk-btn--ghost wk-btn--sm" href={recipe.video.url.trim()} target="_blank" rel="noopener noreferrer">
+              {detailText.watchOn(recipe.video.platform === 'TIKTOK' ? 'TikTok' : 'YouTube')}
+              <Icon name="external" size={16} />
+            </a>
+          </div>
+          <div className="wx-detail__video">
+            <VideoPlayer src={embed} title={detailText.videoTitle(title)} />
+          </div>
+        </section>
+      )}
 
       {/* 070 reviews and Cooksnaps */}
       <BlockSlot owner="070">
-        <section className="sx-stack" style={{ gap: 16 }} aria-labelledby="reviews-heading">
+        <section className="wx-detail__section" aria-labelledby="reviews-heading">
           <h2 id="reviews-heading" className="wk-h2">
             {detailText.reviews}
           </h2>

@@ -34,7 +34,7 @@ interface Props {
 export function WeekGrid({ week, onAdd, onOpenItem, onReplaceItem, onRemoveItem, onClearDay, draftItems, onDraftChange }: Props) {
   const [confirmDay, setConfirmDay] = useState<Day | null>(null);
   const draft = useDraftLayer(week, draftItems, onDraftChange);
-  const anyDishes = week.days.some((d) => d.slots.some((s) => s.items.length > 0));
+  const anyKcal = week.days.some((d) => d.nutrition && d.slots.some((s) => s.items.length > 0));
   const grid = (
     <div className="overflow-x-auto pb-ds-2">
       <div role="table" aria-label={vi.pageTitle} className="wx-week" style={{ minWidth: 960, gridAutoRows: 'minmax(116px, auto)', gridTemplateRows: 'auto' }}>
@@ -97,7 +97,7 @@ export function WeekGrid({ week, onAdd, onOpenItem, onReplaceItem, onRemoveItem,
 
   return (
     <>
-      {anyDishes && <p className="wk-kcal">{vi.nutritionDisclaimer}</p>}
+      {anyKcal && <p className="wk-kcal">{vi.nutritionDisclaimer}</p>}
       {grid}
       {draft.overlay}
       {confirmDay && <ClearDayDialog day={confirmDay} onConfirm={() => onClearDay?.(confirmDay)} onClose={() => setConfirmDay(null)} />}
@@ -118,11 +118,11 @@ interface MealCellProps {
 /** One meal of a day: its dishes in order and "Thêm món" until there are 4 (US1-11, FR-004). */
 function MealCell({ slot, items, onAdd, onOpenItem, onReplaceItem, onRemoveItem, onChoose }: MealCellProps) {
   if (items.length === 0) return <EmptySlot day={slot.day} meal={slot.meal} onAdd={onAdd} />;
-  const dense = items.length > 1;
+  const dense = items.length > 2;
   return (
     <div className={items.some((i) => !i.available || isChooseSlot(i)) ? 'wk-slot wk-slot--needs' : 'wk-slot'} style={{ gap: 0, padding: 8 }}>
       {items.map((item, index) => (
-        <div key={item.id} style={index > 0 ? { borderTop: '1px dashed var(--color-border)', marginTop: 10, paddingTop: 10 } : undefined}>
+        <div key={item.id} style={index > 0 ? { marginTop: 12 } : undefined}>
           {isChooseSlot(item) ? (
             <ChooseDishButton item={item} day={slot.day} meal={slot.meal} onChoose={() => onChoose(item)} />
           ) : (
@@ -141,13 +141,12 @@ function MealCell({ slot, items, onAdd, onOpenItem, onReplaceItem, onRemoveItem,
       {items.length < MAX_DISHES && (
         <button
           type="button"
-          className="sx-row wk-caption wk-muted"
+          className="mp-add"
           aria-label={`${vi.addDish}: ${vi.dayLong[slot.day]}, ${vi.mealLong[slot.meal]}`}
+          title={vi.addDish}
           onClick={onAdd}
-          style={{ gap: 4, marginTop: 4, padding: '8px 0', minHeight: 44, width: '100%', border: 0, background: 'transparent', cursor: 'pointer' }}
         >
           <Icon name="plus" size={16} />
-          {vi.addDish}
         </button>
       )}
     </div>

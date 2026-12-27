@@ -3,6 +3,7 @@ import { MEAL_NAMES, shortDayLabel, type PlanDish, type PlanEntry, type PlanGrou
 import { formatQuantity } from '../services/format';
 import type { ShoppingList, ShoppingListItem } from '../services/types';
 import { Icon } from './Icon';
+import { aisleIcon } from './iconPaths';
 
 interface RowProps {
   isItemChecked: (item: ShoppingListItem) => boolean;
@@ -18,13 +19,13 @@ function quantityLabel(item: ShoppingListItem, quantity: number | null, unit: st
   return item.isManuallyEdited ? `${label} (đã sửa)` : label;
 }
 
-/** One ingredient line: tick, name (opens where it comes from), amount, and "dùng chung" when other dishes need it. */
+/** One ingredient line: anywhere on it ticks it; the button at its end opens where it comes from. */
 function ItemRow({ entry, isItemChecked, onToggle, onOpen, pendingChecked, readOnly }: RowProps & { entry: PlanEntry }) {
   const { item, quantity, unit, sharedWith } = entry;
   const checked = isItemChecked(item);
   return (
     <li className={`sl-row${checked ? ' is-checked' : ''}`}>
-      <label className="sl-row__box">
+      <label className="sl-row__tick">
         <input
           type="checkbox"
           aria-label={item.displayName}
@@ -32,20 +33,34 @@ function ItemRow({ entry, isItemChecked, onToggle, onOpen, pendingChecked, readO
           disabled={readOnly || pendingChecked.has(item.clientUuid)}
           onChange={() => onToggle(item.clientUuid)}
         />
-      </label>
-      {readOnly ? (
         <span className="sl-row__name">
-          {item.displayName}
-          {sharedWith > 0 && <span className="sl-row__shared">{`dùng chung ${sharedWith + 1} món`}</span>}
+          <span>{item.displayName}</span>
+          {sharedWith > 0 && <small>{`dùng chung ${sharedWith + 1} món`}</small>}
         </span>
-      ) : (
-        <button type="button" className="sl-row__name" onClick={() => onOpen(item)}>
-          {item.displayName}
-          {sharedWith > 0 && <span className="sl-row__shared">{`dùng chung ${sharedWith + 1} món`}</span>}
+        <span className="sl-row__qty">{quantityLabel(item, quantity, unit)}</span>
+      </label>
+      {!readOnly && (
+        <button type="button" className="sl-row__more wx-print-hide" aria-label={`Chi tiết: ${item.displayName}`} onClick={() => onOpen(item)}>
+          <Icon name="chevronRight" />
         </button>
       )}
-      <span className="sl-row__qty">{quantityLabel(item, quantity, unit)}</span>
     </li>
+  );
+}
+
+function Count({ bought, total }: { bought: number; total: number }) {
+  const done = bought === total;
+  return (
+    <span className={`sl-dish__count${done ? ' is-done' : ''}`}>
+      {done ? (
+        <>
+          <Icon name="check" className="wk-icon--16" />
+          Đã đủ
+        </>
+      ) : (
+        `${bought}/${total}`
+      )}
+    </span>
   );
 }
 
@@ -69,10 +84,10 @@ function DishCard({ dish, ...row }: RowProps & { dish: PlanDish }) {
           <strong>{dish.title}</strong>
           {meta && <small>{meta}</small>}
         </span>
-        <span className={`sl-dish__count${done ? ' is-done' : ''}`}>
-          {done ? '✓ Đã đủ' : `${dish.entries.length - left}/${dish.entries.length}`}
+        <Count bought={dish.entries.length - left} total={dish.entries.length} />
+        <span className="wx-chevron">
+          <Icon name="chevronDown" />
         </span>
-        <span className="sl-dish__chevron" aria-hidden="true">{open ? '▾' : '▸'}</span>
       </button>
       {open && (
         <ul className="sl-dish__items">
@@ -95,9 +110,7 @@ function GroupBlock({ group, ...row }: RowProps & { group: PlanGroup }) {
           {group.label}
           {group.dateLabel && <span className="sl-group__date">{group.dateLabel}</span>}
         </h2>
-        <span className="wk-small wk-muted">
-          {group.kind === 'custom' ? `${entries.length} món đồ` : `${group.dishes.length} món`} · {bought}/{entries.length} đã mua
-        </span>
+        <span className="wk-small wk-muted">{`${bought}/${entries.length} đã mua`}</span>
       </header>
       <div className="sl-group__dishes">
         {group.dishes.map((dish) => (
@@ -134,7 +147,7 @@ export function ByDishView({ groups, showAll, ...row }: RowProps & { groups: Pla
 /** "Đi chợ": every item once with its total, by aisle, the way the market is walked. */
 export function ByAisleView({ list, ...row }: RowProps & { list: ShoppingList }) {
   return (
-    <div className="sl-plan">
+    <div className="sl-aisles">
       {list.aisleGroups
         .filter((g) => g.items.length > 0)
         .map((group) => {
@@ -142,12 +155,9 @@ export function ByAisleView({ list, ...row }: RowProps & { list: ShoppingList })
           return (
             <section key={group.aisleId} className="sl-dish" aria-label={group.aisleName}>
               <header className="sl-dish__head sl-dish__head--static">
-                <span className="sl-dish__title">
-                  <strong>{group.aisleName}</strong>
-                </span>
-                <span className={`sl-dish__count${bought === group.items.length ? ' is-done' : ''}`}>
-                  {`${bought}/${group.items.length}`}
-                </span>
+                <Icon name={aisleIcon(group.aisleCode)} />
+                <h2 className="sl-dish__title">{group.aisleName}</h2>
+                <Count bought={bought} total={group.items.length} />
               </header>
               <ul className="sl-dish__items">
                 {group.items.map((item) => (

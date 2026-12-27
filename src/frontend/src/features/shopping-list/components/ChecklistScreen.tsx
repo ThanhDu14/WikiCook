@@ -35,9 +35,10 @@ function EditableTitle({ title, onSave }: { title: string; onSave: (title: strin
           type="button"
           onClick={() => setDraft(title)}
           title="Bấm để đổi tên"
-          style={{ font: 'inherit', color: 'inherit', background: 'none', border: 0, padding: 0, minHeight: 44, cursor: 'text', textAlign: 'left' }}
+          className="sl-title"
         >
           {title}
+          <Icon name="pen" />
         </button>
       </h1>
     );
@@ -184,6 +185,7 @@ export function ChecklistScreen() {
   const total = allItems.length;
   const checked = allItems.filter(isItemChecked).length;
   const percent = total === 0 ? 0 : Math.round((checked / total) * 100);
+  const left = total - checked;
   const groups = groupByDay(list);
   const aisleOf = (item: ShoppingListItem) =>
     list.aisleGroups.find((g) => g.items.some((i) => i.clientUuid === item.clientUuid))?.aisleName ?? '';
@@ -211,27 +213,36 @@ export function ChecklistScreen() {
     }
   }
 
+  const actions = (
+    <>
+      <button className="wk-btn wk-btn--primary" type="button" onClick={() => setAdding(true)}>
+        <Icon name="plus" />
+        Thêm món
+      </button>
+      <button
+        className="wk-btn wk-btn--secondary"
+        type="button"
+        aria-label="Nhập từ thực đơn tuần"
+        disabled={pendingChecked.size > 0}
+        onClick={openImport}
+      >
+        <Icon name="calendar" />
+        Từ thực đơn
+      </button>
+    </>
+  );
+
   return (
-    <div className="sx-stack" style={{ gap: 24 }}>
-      <div className="wx-head" style={{ alignItems: 'flex-end' }}>
-        <div style={{ minWidth: 0 }}>
+    <div className="sl-page">
+      <div className="sl-head">
+        <div>
           <p className="wk-eyebrow">Danh sách đi chợ</p>
           <EditableTitle key={list.title} title={list.title} onSave={rename} />
         </div>
         <div
           ref={menuContainerRef}
-          className="sx-row wx-print-hide"
-          // .wx-head>div is a grid; the actions stay on one row
-          style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 12, position: 'relative' }}
+          className="sl-menu wx-print-hide"
         >
-          <button className="wk-btn wk-btn--secondary" type="button" disabled={pendingChecked.size > 0} onClick={openImport}>
-            <Icon name="calendar" />
-            Nhập từ thực đơn tuần
-          </button>
-          <button className="wk-btn wk-btn--primary" type="button" onClick={() => setAdding(true)}>
-            <Icon name="plus" />
-            Thêm món
-          </button>
           <button
             ref={menuTriggerRef}
             className="wk-icon-btn"
@@ -247,8 +258,7 @@ export function ChecklistScreen() {
             <div
               role="menu"
               tabIndex={-1}
-              className="wx-panel"
-              style={{ position: 'absolute', right: 0, top: 'calc(100% + 8px)', zIndex: 10, gap: 4, padding: 8, minWidth: 220 }}
+              className="wx-panel sl-menu__list"
               onKeyDown={(e) => {
                 if (e.key === 'Escape') {
                   setMenuOpen(false);
@@ -259,9 +269,7 @@ export function ChecklistScreen() {
               <button
                 ref={menuFirstItemRef}
                 role="menuitem"
-                className="wk-btn wk-btn--ghost wk-btn--sm"
                 type="button"
-                style={{ justifyContent: 'flex-start' }}
                 disabled={total === 0}
                 onClick={() => {
                   setMenuOpen(false);
@@ -273,9 +281,7 @@ export function ChecklistScreen() {
               </button>
               <button
                 role="menuitem"
-                className="wk-btn wk-btn--ghost wk-btn--sm"
                 type="button"
-                style={{ justifyContent: 'flex-start' }}
                 disabled={total === 0}
                 onClick={() => {
                   setMenuOpen(false);
@@ -287,22 +293,20 @@ export function ChecklistScreen() {
               </button>
               <button
                 role="menuitem"
-                className="wk-btn wk-btn--ghost wk-btn--sm"
                 type="button"
-                style={{ justifyContent: 'flex-start' }}
                 onClick={() => {
                   setMenuOpen(false);
                   setConfirmArchive(true);
                 }}
               >
+                <Icon name="archive" />
                 Lưu trữ danh sách
               </button>
               <Link
                 role="menuitem"
-                className="wk-btn wk-btn--ghost wk-btn--sm"
-                style={{ justifyContent: 'flex-start' }}
                 to="/shopping-list/history"
               >
+                <Icon name="history" />
                 Xem lịch sử
               </Link>
             </div>
@@ -310,82 +314,100 @@ export function ChecklistScreen() {
         </div>
       </div>
 
-      {total > 0 && (
-        <div className="sx-stack wx-print-hide" style={{ gap: 8 }}>
-          <div className="sx-between wk-small">
-            <strong>{`Đã mua ${checked}/${total} món`}</strong>
-            <span className="wk-muted">{`${percent}%`}</span>
-          </div>
-          <div
-            className="wk-cook__progress"
-            style={{ margin: 0, background: 'var(--color-surface-alt)' }}
-            role="progressbar"
-            aria-label="Tiến độ mua"
-            aria-valuenow={percent}
-            aria-valuemin={0}
-            aria-valuemax={100}
-          >
-            <span style={{ width: `${percent}%` }} />
-          </div>
-        </div>
-      )}
-
-      {pendingChecked.size > 0 && (
-        <p className="wk-small wk-muted wx-print-hide" role="status">Đang lưu trạng thái đã mua…</p>
-      )}
-
-      {notice && (
-        <div className="wk-banner wx-print-hide" role="status">
-          <Icon name="check" />
-          <div>{notice}</div>
-        </div>
-      )}
-
-      {error && !importing && (
-        <div className="wk-banner wk-banner--danger wx-print-hide" role="alert">
-          <Icon name="info" />
-          <div>{error}</div>
-        </div>
-      )}
-
-      {total === 0 ? (
-        <div className="wk-state">
-          <div className="wk-state__art">
-            <Icon name="bag" className="wk-icon--32" />
-          </div>
-          <h2 className="wk-h3">Danh sách đang trống</h2>
-          <p>Nhập nguyên liệu từ thực đơn tuần hoặc từ một công thức, hoặc tự thêm món cần mua.</p>
-        </div>
-      ) : (
-        <>
-          <div className="wk-segmented sl-viewbar wx-print-hide" role="group" aria-label="Cách xem">
-            <button type="button" aria-pressed={view === 'dish'} onClick={() => setView('dish')}>
-              Theo món
-            </button>
-            <button type="button" aria-pressed={view === 'aisle'} onClick={() => setView('aisle')}>
-              Đi chợ (gộp theo quầy)
-            </button>
-          </div>
-          {view === 'dish' ? (
-            <ByDishView
-              groups={groups}
-              showAll={printAll}
-              onOpen={(item) => setOpened({ item, aisleName: aisleOf(item) })}
-              isItemChecked={isItemChecked}
-              onToggle={onToggle}
-              pendingChecked={pendingChecked}
-            />
-          ) : (
-            <ByAisleView
-              list={list}
-              onOpen={(item) => setOpened({ item, aisleName: aisleOf(item) })}
-              isItemChecked={isItemChecked}
-              onToggle={onToggle}
-              pendingChecked={pendingChecked}
-            />
+      <div className={total > 0 ? 'sl-layout' : undefined}>
+        <aside className="sl-aside wx-print-hide">
+          {(total > 0 || error) && (
+            <div className="sl-progress">
+              {total > 0 && (
+                <>
+                  <div className="sl-progress__text">
+                    {left > 0 ? (
+                      <p className="sl-progress__left">
+                        Còn <strong>{left}</strong> món
+                      </p>
+                    ) : (
+                      <p className="sl-progress__left is-done">
+                        <Icon name="check" />
+                        Mua đủ rồi
+                      </p>
+                    )}
+                    <span className="wk-small wk-muted">{`Đã mua ${checked}/${total} món`}</span>
+                  </div>
+                  <div
+                    className="wk-cook__progress sl-progress__bar"
+                    role="progressbar"
+                    aria-label="Tiến độ mua"
+                    aria-valuenow={percent}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                  >
+                    <span style={{ width: `${percent}%` }} />
+                  </div>
+                </>
+              )}
+              {pendingChecked.size > 0 && (
+                <p className="sr-only" role="status">
+                  Đang lưu trạng thái đã mua…
+                </p>
+              )}
+              {error && !importing && (
+                <div className="wk-banner wk-banner--danger" role="alert">
+                  <Icon name="info" />
+                  <div>{error}</div>
+                </div>
+              )}
+            </div>
           )}
-        </>
-      )}
+          {total > 0 && <div className="sl-actions">{actions}</div>}
+        </aside>
+
+        <div className="sl-main">
+          {notice && (
+            <div className="wk-banner wk-banner--success wx-print-hide" role="status">
+              <Icon name="check" />
+              <div>{notice}</div>
+            </div>
+          )}
+          {total === 0 ? (
+            <div className="wk-state">
+              <div className="wk-state__art">
+                <Icon name="bag" className="wk-icon--32" />
+              </div>
+              <h2 className="wk-h3">Danh sách đang trống</h2>
+              <div className="sl-actions">{actions}</div>
+            </div>
+          ) : (
+            <>
+              <div className="wk-segmented sl-viewbar wx-print-hide" role="group" aria-label="Cách xem">
+                <button type="button" aria-pressed={view === 'dish'} onClick={() => setView('dish')}>
+                  Theo món
+                </button>
+                <button type="button" aria-pressed={view === 'aisle'} onClick={() => setView('aisle')}>
+                  Theo quầy
+                </button>
+              </div>
+              {view === 'dish' ? (
+                <ByDishView
+                  groups={groups}
+                  showAll={printAll}
+                  onOpen={(item) => setOpened({ item, aisleName: aisleOf(item) })}
+                  isItemChecked={isItemChecked}
+                  onToggle={onToggle}
+                  pendingChecked={pendingChecked}
+                />
+              ) : (
+                <ByAisleView
+                  list={list}
+                  onOpen={(item) => setOpened({ item, aisleName: aisleOf(item) })}
+                  isItemChecked={isItemChecked}
+                  onToggle={onToggle}
+                  pendingChecked={pendingChecked}
+                />
+              )}
+            </>
+          )}
+        </div>
+      </div>
 
       {adding && <AddCustomItemDialog onSubmit={addItem} onClose={closeAdd} />}
 

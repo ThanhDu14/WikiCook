@@ -11,7 +11,6 @@ describe('StepNavigation (T024 - US2)', () => {
         totalSteps={5}
         onNext={vi.fn()}
         onPrev={vi.fn()}
-        onSelectStep={vi.fn()}
       />,
     );
 
@@ -33,7 +32,6 @@ describe('StepNavigation (T024 - US2)', () => {
         totalSteps={5}
         onNext={vi.fn()}
         onPrev={vi.fn()}
-        onSelectStep={vi.fn()}
       />,
     );
 
@@ -47,31 +45,11 @@ describe('StepNavigation (T024 - US2)', () => {
         totalSteps={5}
         onNext={vi.fn()}
         onPrev={vi.fn()}
-        onSelectStep={vi.fn()}
         onFinish={vi.fn()}
       />,
     );
 
-    expect(screen.getByText(COOKING_VI.finishCooking)).toBeDefined();
-  });
-
-  it('handles Jump to Step picker selection', () => {
-    const handleSelectStep = vi.fn();
-
-    render(
-      <StepNavigation
-        currentStepIndex={1}
-        totalSteps={5}
-        onNext={vi.fn()}
-        onPrev={vi.fn()}
-        onSelectStep={handleSelectStep}
-      />,
-    );
-
-    const select = screen.getByLabelText(COOKING_VI.jumpToStep);
-    fireEvent.change(select, { target: { value: '3' } }); // step 4 (index 3)
-
-    expect(handleSelectStep).toHaveBeenCalledWith(3);
+    expect(screen.getByLabelText(COOKING_VI.finishCooking)).toBeDefined();
   });
 
   it('responds to keyboard shortcuts: Spacebar & Right Arrow next, Left Arrow prev', () => {
@@ -84,7 +62,6 @@ describe('StepNavigation (T024 - US2)', () => {
         totalSteps={5}
         onNext={handleNext}
         onPrev={handlePrev}
-        onSelectStep={vi.fn()}
       />,
     );
 
@@ -112,7 +89,6 @@ describe('StepNavigation (T024 - US2)', () => {
           totalSteps={5}
           onNext={handleNext}
           onPrev={vi.fn()}
-          onSelectStep={vi.fn()}
         />
       </div>,
     );
@@ -126,7 +102,7 @@ describe('StepNavigation (T024 - US2)', () => {
 describe('shortcut safety', () => {
   const setup = () => {
     const callbacks = { onNext: vi.fn(), onPrev: vi.fn(), onFinish: vi.fn(), onSilenceAlarm: vi.fn() };
-    render(<StepNavigation currentStepIndex={1} totalSteps={3} onSelectStep={vi.fn()} hasActiveAlarm {...callbacks} />);
+    render(<StepNavigation currentStepIndex={1} totalSteps={3} hasActiveAlarm {...callbacks} />);
     return callbacks;
   };
 
@@ -167,7 +143,7 @@ describe('shortcut safety', () => {
   it('requires explicit finish activation on the last step', () => {
     const onFinish = vi.fn();
     const onNext = vi.fn();
-    render(<StepNavigation currentStepIndex={2} totalSteps={3} onNext={onNext} onPrev={vi.fn()} onSelectStep={vi.fn()} onFinish={onFinish} />);
+    render(<StepNavigation currentStepIndex={2} totalSteps={3} onNext={onNext} onPrev={vi.fn()} onFinish={onFinish} />);
     fireEvent.keyDown(window, { key: 'ArrowRight' });
     fireEvent.keyDown(window, { key: ' ' });
     expect(onFinish).not.toHaveBeenCalled();

@@ -264,7 +264,8 @@ Back and confirm the previous state returns.
 **Results, sorting and pagination**
 
 - **FR-013**: Each result card MUST show cover image (or placeholder), name, total time, difficulty,
-  average rating and number of reviews (or "No reviews yet").
+  and average rating with the number of reviews; a recipe without reviews shows no rating line
+  (changed 2026-12-27).
 - **FR-014**: Users MUST be able to sort by Relevance (only when a keyword is present), Newest, Top
   rated and Quickest; the default is Relevance with a keyword and Newest without one.
 - **FR-014a**: "Top rated" MUST rank recipes with at least 3 reviews by average rating (then by review

@@ -9,6 +9,7 @@ import java.io.UncheckedIOException;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Component;
 
@@ -31,13 +32,45 @@ public class NutritionPromptBuilder {
             "required":["kcal","protein_g","carbs_g","fat_g","diet_labels"]}""".formatted(
             Arrays.stream(DietLabel.values()).map(label -> '"' + label.name() + '"').collect(Collectors.joining(",")));
 
+    /**
+     * Several recipes; {@code n} is the number of the recipe in the prompt, not its id. The model gives the figures of
+     * each ingredient and code adds them up: asked for a total directly, it was off by 20% and more (research R3).
+     */
+    static final String BATCH_SCHEMA = """
+            {"type":"ARRAY","items":{"type":"OBJECT","properties":{\
+            "n":{"type":"INTEGER"},\
+            "items":{"type":"ARRAY","items":{"type":"OBJECT","properties":{"name":{"type":"STRING"},\
+            "grams":{"type":"NUMBER"},"kcal":{"type":"NUMBER"},"protein_g":{"type":"NUMBER"},\
+            "carbs_g":{"type":"NUMBER"},"fat_g":{"type":"NUMBER"}},\
+            "propertyOrdering":["name","grams","protein_g","carbs_g","fat_g","kcal"],\
+            "required":["name","grams","kcal","protein_g","carbs_g","fat_g"]}},\
+            "diet_labels":{"type":"ARRAY","items":{"type":"STRING","enum":[%s]}}},\
+            "propertyOrdering":["n","items","diet_labels"],"required":["n","items","diet_labels"]}}""".formatted(
+            Arrays.stream(DietLabel.values()).map(label -> '"' + label.name() + '"').collect(Collectors.joining(",")));
+
     private final String systemPrompt;
+    private final String batchPrompt;
 
     public NutritionPromptBuilder(NutritionProperties properties) {
         this.systemPrompt = load("prompts/nutrition." + properties.promptVersion() + ".txt");
+        this.batchPrompt = load("prompts/nutrition-batch." + properties.promptVersion() + ".txt");
     }
 
     public LlmRequest build(EstimationInput input) {
+        return new LlmRequest(systemPrompt, recipe(input), RESPONSE_SCHEMA, TEMPERATURE);
+    }
+
+    /** Several recipes in one request, numbered from 1 (research R3). */
+    public LlmRequest buildBatch(List<EstimationInput> inputs) {
+        StringBuilder prompt = new StringBuilder();
+        for (int i = 0; i < inputs.size(); i++) {
+            prompt.append("### Công thức ").append(i + 1).append('\n').append(recipe(inputs.get(i))).append("\n\n");
+        }
+        return new LlmRequest(systemPrompt + "\n\n" + batchPrompt, prompt.toString().stripTrailing(), BATCH_SCHEMA,
+                TEMPERATURE);
+    }
+
+    private static String recipe(EstimationInput input) {
         StringBuilder prompt = new StringBuilder("Số khẩu phần: ").append(input.servings()).append('\n')
                 .append("Nguyên liệu (tên | định lượng | đơn vị):\n");
         for (EstimationInput.IncludedIngredient ingredient : input.included()) {
@@ -45,7 +78,7 @@ public class NutritionPromptBuilder {
                     .append(quantity(ingredient.quantity())).append(" | ")
                     .append(clean(ingredient.unit())).append('\n');
         }
-        return new LlmRequest(systemPrompt, prompt.toString().stripTrailing(), RESPONSE_SCHEMA, TEMPERATURE);
+        return prompt.toString().stripTrailing();
     }
 
     /** One line, no column separator, at most {@link #NAME_LENGTH} characters. */

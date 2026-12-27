@@ -16,7 +16,7 @@ function safeHttpUrl(url: string): string | null {
 export function SourceCredit({ source }: { source: { name: string; url: string } }) {
   const href = safeHttpUrl(source.url);
   return (
-    <p className="wk-small wk-muted">
+    <p className="wk-small wk-muted" style={{ overflowWrap: 'anywhere' }}>
       {detailText.source}{' '}
       {href ? (
         <a className="wk-link" href={href} target="_blank" rel="noopener noreferrer">

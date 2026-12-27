@@ -165,9 +165,7 @@ describe('CookingShell Integration Test (T049, T050, T051)', () => {
     fireEvent.click(themeToggle);
 
     const container = screen.getByTestId('cooking-view-container');
-    expect(container.className).toContain('theme-high-contrast-dark');
-    expect(container.className).toContain('bg-black');
-    expect(container.className).toContain('text-yellow-300');
+    expect(container).toHaveAttribute('data-theme', 'cook-hc');
 
     // Check touch target classes for navigation buttons (>= 64px)
     const nextBtn = screen.getByLabelText(COOKING_VI.nextStep);

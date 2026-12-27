@@ -321,7 +321,7 @@ describe('the 060 recipe editor preview', () => {
     }
     expect(screen.getByRole('heading', { name: 'Nước dùng' })).toBeInTheDocument();
     expect(screen.getByText(/Thái miếng/)).toBeInTheDocument();
-    expect(screen.getByText('⏱ 15 phút')).toBeInTheDocument();
+    expect(screen.getByText('15 phút')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Xem trước video' }));
     expect(screen.getByTitle('Xem trước video công thức')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Gửi duyệt' }));

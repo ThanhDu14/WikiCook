@@ -32,6 +32,7 @@ public class EstimationInputBuilder {
 
     private EstimationInput build(long recipeId, Integer servings) {
         List<IngredientRow> rows = query.ingredients(recipeId);
+        boolean fries = servings != null && FryingOil.fries(query.steps(recipeId));
         List<EstimationInput.IncludedIngredient> included = new ArrayList<>();
         List<String> toTaste = new ArrayList<>();
         List<String> optional = new ArrayList<>();
@@ -43,13 +44,15 @@ public class EstimationInputBuilder {
                     row.position()));
             if (row.optional()) {
                 optional.add(row.name());
-            } else if (!row.requiresQuantity() || row.quantity() == null) {
+            } else if (unmeasured(row)) {
                 toTaste.add(row.name());
             } else {
-                included.add(new EstimationInput.IncludedIngredient(row.name(), row.quantity(), row.unitName()));
+                included.add(new EstimationInput.IncludedIngredient(row.name(), fries
+                        ? FryingOil.eaten(row.name(), row.quantity(), row.unitName(), servings) : row.quantity(),
+                        row.unitName()));
             }
         }
-        CatalogueFacts facts = new CatalogueFacts(query.allergenCodes(recipeId), kinds);
+        CatalogueFacts facts = new CatalogueFacts(query.allergenCodes(recipeId), kinds, !toTaste.isEmpty());
         return new EstimationInput(servings, included, toTaste, optional, facts, Fingerprint.of(servings, lines));
     }
 
@@ -57,9 +60,16 @@ public class EstimationInputBuilder {
     @Transactional(readOnly = true)
     public CatalogueFacts catalogueFacts(long recipeId) {
         Set<IngredientKind> kinds = EnumSet.noneOf(IngredientKind.class);
+        boolean unmeasured = false;
         for (IngredientRow row : query.ingredients(recipeId)) {
             kinds.add(row.kind());
+            unmeasured |= !row.optional() && unmeasured(row);
         }
-        return new CatalogueFacts(query.allergenCodes(recipeId), kinds);
+        return new CatalogueFacts(query.allergenCodes(recipeId), kinds, unmeasured);
+    }
+
+    /** "Vừa ăn": no amount the AI could count (FR-012). */
+    private static boolean unmeasured(IngredientRow row) {
+        return !row.requiresQuantity() || row.quantity() == null;
     }
 }

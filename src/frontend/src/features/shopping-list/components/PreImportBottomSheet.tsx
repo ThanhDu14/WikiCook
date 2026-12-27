@@ -3,6 +3,7 @@ import { useIngredientAggregation, type RecipeForImport } from '../hooks/useIngr
 import { formatQuantity } from '../services/format';
 import type { ImportRecipeRequest } from '../services/types';
 import { Icon } from './Icon';
+import { IngredientChecklist } from './IngredientChecklist';
 import { Overlay } from './Overlay';
 
 interface PreImportBottomSheetProps {
@@ -85,32 +86,10 @@ export function PreImportBottomSheet({ recipe, initialServings, error, onConfirm
               Bỏ chọn gia vị cơ bản
             </button>
           </div>
-          <table className="sx-table">
-            <thead>
-              <tr>
-                <th>Nguyên liệu</th>
-                <th>Số lượng</th>
-              </tr>
-            </thead>
-            <tbody>
-              {preview.rows.map((row) => (
-                <tr key={row.ingredientId}>
-                  <td>
-                    <label className="wk-check" style={{ minHeight: 44 }}>
-                      <input type="checkbox" checked={row.selected} onChange={() => preview.toggle(row.ingredientId)} />
-                      {row.name}
-                      {row.isStaple && <span className="wk-badge wk-badge--draft">gia vị cơ bản</span>}
-                    </label>
-                  </td>
-                  <td className="wk-muted">{formatQuantity(row.quantity, row.unit)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <div className="wk-banner wk-banner--info">
-            <Icon name="info" />
-            <div>Đơn vị giống nhau sẽ được cộng dồn và đổi sang đơn vị lớn hơn, ví dụ 600 g + 400 g = 1 kg.</div>
-          </div>
+          <IngredientChecklist
+            rows={preview.rows.map((row) => ({ ...row, amount: formatQuantity(row.quantity, row.unit) }))}
+            onToggle={preview.toggle}
+          />
         </>
       )}
       {error && (

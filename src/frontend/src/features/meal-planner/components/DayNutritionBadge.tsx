@@ -12,11 +12,19 @@ const kcal = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 });
 
 /**
  * Estimated calories per person of a day, from spec 090 (T098, FR-032): the total, the dishes without data and
- * the AI disclaimer (W-MP01 / MP-01 `wk-kcal`), or "Chưa có số liệu dinh dưỡng". Nothing for a day without dishes.
+ * the AI disclaimer (W-MP01 / MP-01 `wk-kcal`), or "– kcal" (never 0), read out as
+ * "Chưa có số liệu dinh dưỡng". Nothing for a day without dishes.
  */
 export function DayNutritionBadge({ nutrition, hasDishes, compact = false }: Props) {
   if (!hasDishes) return null;
-  if (!nutrition) return <p className={compact ? 'wk-caption wk-muted' : 'wk-kcal'}>{vi.noNutrition}</p>;
+  if (!nutrition) {
+    return (
+      <p className={compact ? 'wk-caption wk-muted' : 'wk-kcal'} title={vi.noNutrition}>
+        <span aria-hidden="true">{vi.noKcal}</span>
+        <span className="sr-only">{vi.noNutrition}</span>
+      </p>
+    );
+  }
   const total = kcal.format(nutrition.kcalPerPerson);
   const missing = nutrition.missingDishes > 0 ? vi.missingNutrition(nutrition.missingDishes) : null;
   if (compact) {

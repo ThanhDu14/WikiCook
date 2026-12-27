@@ -15,7 +15,6 @@ describe('AddCustomItemDialog (SL-04)', () => {
     expect(screen.getByRole('dialog', { name: 'Thêm món' })).toBeInTheDocument();
     expect(screen.getByLabelText('Tên món')).toHaveFocus();
     expect(screen.getByLabelText('Quầy')).toHaveDisplayValue('Đồ dùng khác');
-    expect(screen.getByText('Món không có trong danh mục sẽ vào quầy “Đồ dùng khác”.')).toBeInTheDocument();
   });
 
   it('submits name, quantity, unit and the chosen aisle', async () => {

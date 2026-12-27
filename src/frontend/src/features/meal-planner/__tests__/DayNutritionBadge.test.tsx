@@ -36,6 +36,8 @@ describe('DayNutritionBadge (T096)', () => {
     render(<DayNutritionBadge hasDishes nutrition={null} />);
 
     expect(screen.getByText('Chưa có số liệu dinh dưỡng')).toBeInTheDocument();
+    expect(screen.getByText('– kcal')).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.queryByText(/0 kcal/)).not.toBeInTheDocument();
   });
 
   it('shows nothing for a day without dishes', () => {

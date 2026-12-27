@@ -38,12 +38,12 @@ function serve(answer: RecipeNutrition) {
 }
 
 describe('AiDietLabels (090 US4, T046)', () => {
-  it('has the title "Gợi ý của AI" and a short disclaimer, in Vietnamese words (US4-3, NFR-005)', async () => {
+  it('says in its title that the AI suggests them for reference only, in Vietnamese words (US4-3, NFR-005)', async () => {
     serve(nutrition({}));
     render(<AiDietLabels recipeId={RECIPE} />);
 
     const region = await screen.findByRole('region', { name: text.aiLabelsTitle });
-    expect(within(region).getByText(text.aiLabelsNote)).toBeInTheDocument();
+    expect(text.aiLabelsTitle).toMatch(/AI gợi ý, chỉ tham khảo/);
     expect(within(region).getByText(text.dietLabel.VEGAN)).toBeInTheDocument();
     expect(within(region).getByText(text.dietLabel.GLUTEN_FREE)).toBeInTheDocument();
     expect(within(region).queryByText('VEGAN')).not.toBeInTheDocument();
@@ -54,7 +54,7 @@ describe('AiDietLabels (090 US4, T046)', () => {
     serve(nutrition({}));
     render(
       <>
-        <AllergenArea recipeId={RECIPE} />
+        <AllergenArea answer={{ status: 'ok', accountId: 1, allergens: [{ code: 'PEANUT', name: 'Đậu phộng', inMyProfile: true }] }} />
         <AiDietLabels recipeId={RECIPE} />
       </>,
     );

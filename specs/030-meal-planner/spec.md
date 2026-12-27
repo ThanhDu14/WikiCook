@@ -438,8 +438,10 @@ button; turn the network back on and confirm the planner reloads the week by its
 **Nutrition**
 
 - **FR-032**: Each day with dishes MUST show the estimated calorie total per person provided by spec
-  090 (FR-022), with its AI disclaimer and the number of dishes without data, or "No nutrition data
-  yet" when no dish of the day has an estimate; on the mobile layout it is shown in the day header.
+  090 (FR-022), with its AI disclaimer and the number of dishes without data. When no dish of the day has an
+  estimate, a dash in place of the number ("– kcal", never "0 kcal") is shown, with "No nutrition data yet" as its
+  tooltip and its text for screen readers; the disclaimer is not needed while the week shows no calorie value. On the
+  mobile layout the total is shown in the day header.
 
 ### Non-Functional Requirements
 

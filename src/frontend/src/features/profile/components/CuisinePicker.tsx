@@ -10,7 +10,7 @@ interface Props {
 /** Favourite cuisines, listed by the server (the active ones), never fixed in the client (US1-4, FR-013). */
 export function CuisinePicker({ options, selected, onToggle }: Props) {
   return (
-    <fieldset className="wk-field wx-full" style={{ border: 0, padding: 0, margin: 0 }}>
+    <fieldset className="wk-field ac-chips wx-full">
       <legend className="wk-label">{strings.dietary.cuisines}</legend>
       <div className="wk-chips">
         {options.map((cuisine) => {

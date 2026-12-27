@@ -13,6 +13,7 @@ Usage:
     python3 scraper.py --validate                # check every line of the JSONL file
     python3 scraper.py --repair                  # re-apply cleaning rules, no fetching
     python3 scraper.py --export-csv              # JSONL -> data/*.csv
+    python3 scraper.py --scan-videos urls.txt    # only the video of known pages -> data/videos.csv
     python3 scraper.py --test-url <URL>          # parse one page, no file written
 """
 
@@ -213,6 +214,35 @@ def is_link_list(tag):
 VIDEO_RE = re.compile(r"^https?://(www\.)?(youtube\.com|youtu\.be|tiktok\.com)/\S+$")
 
 
+# One video, not a channel; group 1 or 2 is the YouTube id.
+VIDEO_LINK_RE = re.compile(
+    r"https?://(?:(?:www\.|m\.)?(?:youtube\.com|youtube-nocookie\.com)/(?:watch\?(?:[^\s\"<>]*&)?v=|shorts/|embed/)([\w-]{11})(?![\w-])"
+    r"|youtu\.be/([\w-]{11})(?![\w-])|(?:www\.)?tiktok\.com/@[\w.-]+/video/\d+)")
+
+
+def find_videos(soup):
+    """Video links anywhere in the article (many pages put them after the conclusion), in page order, each once."""
+    found, seen = [], set()
+    for node in soup.descendants:
+        if isinstance(node, str):
+            text = node
+        elif node.name in ("a", "iframe"):
+            text = node.get("href") or node.get("src") or ""
+        else:
+            continue
+        # <section> holds the related recipes
+        if "http" not in text or node.find_parent(["section", "header", "footer", "nav", "aside", "script", "style"]):
+            continue
+        for m in VIDEO_LINK_RE.finditer(text):
+            video_id = m.group(1) or m.group(2)
+            if (video_id or m.group(0)) in seen:
+                continue
+            seen.add(video_id or m.group(0))
+            embed = "/embed/" in m.group(0)
+            found.append(f"https://www.youtube.com/watch?v={video_id}" if embed else re.sub("^http:", "https:", m.group(0)))
+    return found
+
+
 def step_body(h3):
     """Text, images and video links of one step, without the 'Xem thêm' blocks and the 'Món liên quan' section."""
     texts, images, videos = [], [], []
@@ -334,6 +364,8 @@ def parse_recipe(url, html):
             "images": images,
         })
 
+    videos = videos or find_videos(soup)
+
     if not ingredients or not steps:
         return None  # tips/articles, not a recipe
     clean_crossrefs(steps)
@@ -424,6 +456,25 @@ def scrape(args):
                 have = per_category[slug]
                 print(f"  [{slug} {have}/{args.per_category}] {recipe['title']}")
     print(f"Done: {len(done)} recipes in {out}")
+
+
+def scan_videos(args):
+    """Look for the video of each URL in a file (one per line); writes `url,video` lines and resumes like scrape()."""
+    out = Path(args.out).with_name("videos.csv")
+    done = {row[0] for row in csv.reader(out.open(encoding="utf-8"))} if out.exists() else set()
+    urls = [u for u in Path(args.scan_videos).read_text(encoding="utf-8").split() if u not in done]
+    print(f"{len(done)} pages done, {len(urls)} to go", flush=True)
+    fetcher, found = Fetcher(args.delay), 0
+    with out.open("a", encoding="utf-8", newline="") as f:
+        for n, url in enumerate(urls, 1):
+            html = fetcher.get(url)
+            videos = find_videos(BeautifulSoup(html, "lxml")) if html else []
+            found += bool(videos)
+            csv.writer(f).writerow([url, videos[0] if videos else ""])
+            f.flush()
+            if n % 50 == 0:
+                print(f"{n}/{len(urls)} pages, {found} with a video", flush=True)
+    print(f"Done: {found} of {len(urls)} pages have a video", flush=True)
 
 
 def list_categories(args):
@@ -535,6 +586,7 @@ def main():
     p.add_argument("--repair", action="store_true",
                    help="re-apply cleaning rules to the JSONL file without fetching (keeps a .bak copy)")
     p.add_argument("--export-csv", action="store_true", help="convert the JSONL file to CSV and exit")
+    p.add_argument("--scan-videos", metavar="URLS", help="only look for the video of the recipe URLs in this file; writes videos.csv")
     p.add_argument("--test-url", help="parse one recipe URL and print it (no file written)")
     args = p.parse_args()
 
@@ -547,6 +599,8 @@ def main():
             export_csv(args)
         elif args.list_categories:
             list_categories(args)
+        elif args.scan_videos:
+            scan_videos(args)
         elif args.test_url:
             fetcher = Fetcher(args.delay)
             print(json.dumps(parse_recipe(args.test_url, fetcher.get(args.test_url)), ensure_ascii=False, indent=2))

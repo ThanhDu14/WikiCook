@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Icon } from '@/shared/ui/Icon';
 import { strings } from '../strings.vi';
 import type { SearchOptions, SearchState } from '../types';
 import { FilterPanel } from './FilterPanel';
@@ -62,7 +63,9 @@ export function FilterSheet({
     };
 
     window.addEventListener('keydown', handleKeyDown);
+    document.body.style.overflow = 'hidden';
     return () => {
+      document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
       previous?.focus?.();
     };
@@ -76,101 +79,32 @@ export function FilterSheet({
   };
 
   return (
-    <div
-      className="wk-scrim wk-scrim--sheet"
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 50,
-        backgroundColor: 'rgba(0,0,0,0.4)',
-        display: 'flex',
-        alignItems: 'flex-end',
-      }}
-    >
+    <div className="wk-scrim wk-scrim--sheet wx-filter-scrim">
       <button
         type="button"
+        className="wx-filter-scrim__close"
         data-testid="filter-sheet-backdrop"
-        aria-label="Đóng bộ lọc"
-        onClick={onClose}
-        style={{
-          position: 'absolute',
-          inset: 0,
-          width: '100%',
-          height: '100%',
-          background: 'transparent',
-          border: 'none',
-          padding: 0,
-          cursor: 'default',
-        }}
-      />
-      <div
-        ref={sheetRef}
         tabIndex={-1}
-        className="wk-sheet"
-        role="dialog"
-        aria-modal="true"
-        aria-label={strings.filters.title}
-        style={{
-          position: 'relative',
-          width: '100%',
-          maxHeight: '85vh',
-          display: 'flex',
-          flexDirection: 'column',
-          background: 'var(--color-surface)',
-          borderTopLeftRadius: 'var(--radius-lg)',
-          borderTopRightRadius: 'var(--radius-lg)',
-          padding: '16px 20px 20px',
-          outline: 'none',
-        }}
-      >
-        <span
-          className="wk-sheet__handle"
-          style={{
-            display: 'block',
-            width: '40px',
-            height: '4px',
-            borderRadius: '2px',
-            background: 'var(--color-border-strong)',
-            margin: '0 auto 12px',
-            flexShrink: 0,
-          }}
-        />
-
-        <div style={{ overflowY: 'auto', flex: 1, paddingRight: '4px' }}>
-          <FilterPanel
-            options={options}
-            selected={draftFilters}
-            onChange={setDraftFilters}
-            variant="sheet"
-          />
+        aria-hidden="true"
+        onClick={onClose}
+      />
+      <div ref={sheetRef} tabIndex={-1} className="wk-sheet wx-filter-sheet" role="dialog" aria-modal="true" aria-label={strings.filters.title}>
+        <div className="sx-between">
+          <h2 className="wk-h3">{strings.filters.title}</h2>
+          <button type="button" className="wk-icon-btn wk-icon-btn--plain" aria-label={strings.filters.close} onClick={onClose}>
+            <Icon name="close" />
+          </button>
         </div>
 
-        <div
-          className="sx-row"
-          style={{
-            display: 'flex',
-            gap: '12px',
-            marginTop: '12px',
-            paddingTop: '12px',
-            borderTop: '1px solid var(--color-border)',
-            alignItems: 'center',
-            flexShrink: 0,
-          }}
-        >
-          <button
-            className="wk-btn wk-btn--secondary"
-            type="button"
-            onClick={() => setDraftFilters({})}
-            style={{ minHeight: '44px' }}
-          >
+        <div className="wx-filter-sheet__body">
+          <FilterPanel options={options} selected={draftFilters} onChange={setDraftFilters} variant="sheet" />
+        </div>
+
+        <div className="sx-row wx-filter-sheet__foot">
+          <button className="wk-btn wk-btn--secondary" type="button" onClick={() => setDraftFilters({})}>
             {strings.filters.reset}
           </button>
-          <button
-            className="wk-btn wk-btn--primary sx-grow"
-            type="button"
-            onClick={handleApply}
-            style={{ flex: 1, minHeight: '44px' }}
-          >
+          <button className="wk-btn wk-btn--primary sx-grow" type="button" onClick={handleApply}>
             {strings.filters.applyButton(totalResults)}
           </button>
         </div>

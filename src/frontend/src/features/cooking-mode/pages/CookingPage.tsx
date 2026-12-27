@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { Icon } from '@/shared/ui/Icon';
 import { defaultRecipeReader, type RecipeReadResult } from '../adapters/recipeReader';
 import { fullscreenAdapter } from '../adapters/browserCapabilities';
 import { COOKING_VI } from '../i18n/vi';
@@ -11,6 +12,8 @@ export function CookingPage(): React.ReactElement {
   const navigate = useNavigate();
   const [snapshot, setSnapshot] = useState<RecipeSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [canRetry, setCanRetry] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
@@ -34,6 +37,7 @@ export function CookingPage(): React.ReactElement {
 
     setIsLoading(true);
     setError(null);
+    setCanRetry(false);
     setSnapshot(null);
     defaultRecipeReader.loadPublished(recipeId).then((res: RecipeReadResult) => {
       if (isCancelled) return;
@@ -46,6 +50,7 @@ export function CookingPage(): React.ReactElement {
       } else if (res.kind === 'INVALID_DATA') {
         setError(COOKING_VI.invalidRecipe);
       } else {
+        setCanRetry(true);
         setError('Không thể tải công thức nấu ăn. Vui lòng thử lại.');
       }
     });
@@ -53,31 +58,44 @@ export function CookingPage(): React.ReactElement {
     return () => {
       isCancelled = true;
     };
-  }, [recipeId]);
+  }, [recipeId, attempt]);
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center" aria-busy="true">
-        <div className="wk-skel w-full max-w-md" style={{ height: 32 }} />
-        <div className="wk-skel w-full max-w-xl" style={{ height: 140 }} />
-        <p className="text-base font-semibold text-stone-500">
-          Đang tải chế độ nấu...
+      <div className="ck" data-theme="cook-light" aria-busy="true">
+        <p role="status" className="sr-only">
+          {COOKING_VI.loading}
         </p>
+        <div className="ck-main ck-loading" aria-hidden="true">
+          <div className="wk-skel" />
+          <div className="wk-skel" />
+          <div className="wk-skel" />
+        </div>
       </div>
     );
   }
 
   if (error || !snapshot) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center p-6 text-center">
-        <p role="alert" className="text-lg font-bold text-red-600 mb-4">{error || 'Đã có lỗi xảy ra.'}</p>
-        <button
-          type="button"
-          onClick={() => navigate(-1)}
-          className="min-h-[44px] rounded-xl bg-stone-200 px-5 py-2.5 font-semibold text-stone-700 hover:bg-stone-300 active:scale-[0.97] transition"
-        >
-          Quay lại
-        </button>
+      <div className="ck" data-theme="cook-light">
+        <div className="wk-state wk-state--error ck-error">
+          <div className="wk-state__art">
+            <Icon name="bowl" size={32} />
+          </div>
+          <p role="alert" className="wk-h3">
+            {error || 'Đã có lỗi xảy ra.'}
+          </p>
+          <div className="wk-dialog__actions">
+            <button type="button" onClick={() => navigate(-1)} className="wk-btn wk-btn--secondary">
+              {COOKING_VI.back}
+            </button>
+            {canRetry && (
+              <button type="button" onClick={() => setAttempt((n) => n + 1)} className="wk-btn wk-btn--primary">
+                {COOKING_VI.retry}
+              </button>
+            )}
+          </div>
+        </div>
       </div>
     );
   }

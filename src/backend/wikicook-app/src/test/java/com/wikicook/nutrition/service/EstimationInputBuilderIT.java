@@ -84,6 +84,30 @@ class EstimationInputBuilderIT extends AbstractPostgresIT {
     }
 
     @Test
+    void deepFryingCountsOnlyTheOilThatStaysInTheFood() {
+        assertThat(oilCounted(2, "500", seed.ml, "Đun nóng dầu, chiên vàng đậu phộng rồi vớt ra."))
+                .isEqualByComparingTo("30");
+        assertThat(oilCounted(4, "300", seed.gram, "Rán cá ngập dầu.")).isEqualByComparingTo("60");
+    }
+
+    @Test
+    void oilThatIsEatenKeepsItsQuantity() {
+        // a cake: nothing is fried
+        assertThat(oilCounted(2, "120", seed.ml, "Trộn dầu với trứng và bột, nướng 30 phút.")).isEqualByComparingTo("120");
+        // pan-frying with little oil
+        assertThat(oilCounted(2, "50", seed.ml, "Chiên trứng hai mặt.")).isEqualByComparingTo("50");
+        // many servings: never more than the recipe holds
+        assertThat(oilCounted(10, "100", seed.ml, "Chiên giòn.")).isEqualByComparingTo("100");
+    }
+
+    private BigDecimal oilCounted(int servings, String quantity, long unit, String step) {
+        long id = seed.recipe("Món thử", "PUBLISHED", servings,
+                seed.line(seed.ingredient("Dầu ăn", "OTHER"), quantity, unit));
+        jdbc.update("INSERT INTO recipe_steps (recipe_id, position, content) VALUES (?, 1, ?)", id, step);
+        return builder.build(id).orElseThrow().included().getFirst().quantity();
+    }
+
+    @Test
     void nullServingsStayNull() {
         assertThat(builder.build(seed.recipeE()).orElseThrow().servings()).isNull();
     }

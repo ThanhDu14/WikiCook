@@ -4,7 +4,7 @@ import { strings } from '../strings.vi';
 /** "Đang chọn món" while the draft is being made (W-AI02, US1-4): plain words and a way to cancel. */
 export function GenerationProgress({ onCancel }: { onCancel: () => void }) {
   return (
-    <div className="sx-row" style={{ alignItems: 'center', gap: 20 }}>
+    <div className="ai-progress">
       <div
         className="wk-state__art"
         aria-hidden="true"

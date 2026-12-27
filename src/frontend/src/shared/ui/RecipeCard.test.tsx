@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import type { RecipeCard as RecipeCardType } from '@/features/search/types';
 import { RecipeCard } from './RecipeCard';
@@ -92,13 +92,21 @@ describe('RecipeCard (T016)', () => {
     expect(screen.getByText('(88)')).toBeInTheDocument();
   });
 
-  it('renders "Chưa có đánh giá" when reviewCount is 0 or ratingAvg is null', () => {
+  it('says nothing about the rating of a recipe without reviews (020 FR-013)', () => {
     const { unmount } = renderCard({ ...baseRecipe, reviewCount: 0, ratingAvg: null });
-    expect(screen.getByText('Chưa có đánh giá')).toBeInTheDocument();
+    expect(screen.queryByText(/đánh giá/)).not.toBeInTheDocument();
     unmount();
 
     renderCard({ ...baseRecipe, reviewCount: 0, ratingAvg: 4.5 });
-    expect(screen.getByText('Chưa có đánh giá')).toBeInTheDocument();
+    expect(screen.queryByText('4,5')).not.toBeInTheDocument();
+  });
+
+  it('shows the placeholder when the cover does not load', () => {
+    renderCard(baseRecipe);
+    fireEvent.error(screen.getByRole('img', { name: /Gà kho gừng/ }));
+
+    expect(screen.queryByRole('img', { name: /Gà kho gừng/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Ảnh món ăn' })).toBeInTheDocument();
   });
 
   it('renders conflict badges when conflicts are present', () => {

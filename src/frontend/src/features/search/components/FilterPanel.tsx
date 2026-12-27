@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { VALID_CALORIE_RANGES } from '../lib/searchState';
+import { useId, useState } from 'react';
+import { Icon } from '@/shared/ui/Icon';
+import { countFilters, VALID_CALORIE_RANGES } from '../lib/searchState';
 import { strings } from '../strings.vi';
 import type { CalorieRange, Difficulty, DietFilter, SearchOptions, SearchState, TimeRange } from '../types';
 
@@ -16,35 +17,60 @@ const FOLDED = 6;
 
 type Choice = { value: string; label: string; active: boolean };
 
-/** One labelled group of chips (W-SR02); NFR-002 keeps every chip a 44 px touch target. */
-function ChipGroup({ label, choices, onToggle }: { label: string; choices: Choice[]; onToggle: (value: string) => void }) {
-  const [open, setOpen] = useState(false);
+/**
+ * One group of chips (W-SR02) behind its heading, which names the chosen ones while the group is closed. NFR-002 keeps
+ * every chip a 44 px touch target.
+ */
+function ChipGroup({ label, choices, onToggle, startOpen = false }: {
+  label: string;
+  choices: Choice[];
+  onToggle: (value: string) => void;
+  startOpen?: boolean;
+}) {
+  const bodyId = useId();
+  const chosen = choices.filter((c) => c.active);
+  const [open, setOpen] = useState(startOpen || chosen.length > 0);
+  const [all, setAll] = useState(false);
   if (choices.length === 0) return null;
   const foldable = choices.length > FOLDED + 1;
-  const shown = !foldable || open ? choices : choices.filter((c, i) => i < FOLDED || c.active);
+  const shown = !foldable || all ? choices : choices.filter((c, i) => i < FOLDED || c.active);
   const hidden = choices.length - shown.length;
   return (
-    <div className="sx-stack" style={{ gap: 8 }}>
-      <p className="wk-label">{label}</p>
-      <div className="wk-chips">
-        {shown.map((c) => (
-          <button
-            key={c.value}
-            type="button"
-            className={`wk-chip${c.active ? ' wk-chip--active' : ''}`}
-            aria-pressed={c.active}
-            onClick={() => onToggle(c.value)}
-            style={{ minHeight: '44px' }}
-          >
-            {c.label}
-          </button>
-        ))}
-      </div>
-      {foldable && (open || hidden > 0) ? (
-        <button type="button" className="wk-link wk-small wx-filter-more" onClick={() => setOpen(!open)}>
-          {open ? strings.filters.showLess : strings.filters.showMore(hidden)}
+    <div className="wx-filter">
+      <h3 className="wx-filter__head">
+        <button type="button" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(!open)}>
+          <span className="wx-filter__label">
+            <span>{label}</span>{' '}
+            {!open && chosen.length > 0 && <span className="wx-filter__chosen">{chosen.map((c) => c.label).join(', ')}</span>}
+          </span>
+          <span className="wx-chevron">
+            <Icon name="chevronDown" />
+          </span>
         </button>
-      ) : null}
+      </h3>
+      <div id={bodyId} hidden={!open}>
+        <div className="wx-filter__body">
+          <div className="wk-chips">
+            {shown.map((c) => (
+              <button
+                key={c.value}
+                type="button"
+                className={`wk-chip${c.active ? ' wk-chip--active' : ''}`}
+                aria-pressed={c.active}
+                onClick={() => onToggle(c.value)}
+                style={{ minHeight: '44px' }}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+          {foldable && (all || hidden > 0) ? (
+            <button type="button" className="wk-link wk-small wx-filter-more" onClick={() => setAll(!all)}>
+              {all ? strings.filters.showLess : strings.filters.showMore(hidden)}
+            </button>
+          ) : null}
+        </div>
+      </div>
     </div>
   );
 }
@@ -72,6 +98,7 @@ export function FilterPanel({ options, selected, onChange, variant = 'sidebar', 
   const groups = (
     <>
       <ChipGroup
+        startOpen
         label={strings.filters.timeGroup}
         choices={(options.timeRanges ?? []).map((time) => ({
           value: time,
@@ -82,6 +109,7 @@ export function FilterPanel({ options, selected, onChange, variant = 'sidebar', 
       />
       <ChipGroup label={strings.filters.cuisineGroup} choices={multi('cuisine', options.cuisines)} onToggle={(v) => toggleMulti('cuisine', v)} />
       <ChipGroup
+        startOpen
         label={strings.filters.difficultyGroup}
         choices={(options.difficulties ?? []).map((d) => ({
           value: d,
@@ -110,22 +138,18 @@ export function FilterPanel({ options, selected, onChange, variant = 'sidebar', 
     </>
   );
 
-  if (variant === 'sheet') {
-    return (
-      <div className={`sx-stack ${className}`} style={{ gap: 16 }}>
-        <h2 className="wk-h3">{strings.filters.title}</h2>
-        {groups}
-      </div>
-    );
-  }
+  // the sheet has its own title and buttons
+  if (variant === 'sheet') return <div className={className}>{groups}</div>;
 
   return (
-    <aside className={`wx-panel wx-aside ${className}`} aria-label={strings.filters.title}>
-      <div className="sx-between">
+    <aside className={`wx-panel wx-aside wx-filters ${className}`} aria-label={strings.filters.title}>
+      <div className="sx-between wx-filters__head">
         <h2 className="wk-h3">{strings.filters.title}</h2>
-        <button className="wk-link wk-small" type="button" onClick={() => onChange({})}>
-          {strings.filters.reset}
-        </button>
+        {countFilters(selected) > 0 && (
+          <button className="wk-link wk-small" type="button" onClick={() => onChange({})}>
+            {strings.filters.reset}
+          </button>
+        )}
       </div>
       {groups}
     </aside>

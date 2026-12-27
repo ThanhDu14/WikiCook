@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { UnsavedChangesDialog } from '@/features/auth/components/UnsavedChangesDialog';
 import { useUnsavedChangesBlocker } from '@/features/auth/hooks/useUnsavedChangesBlocker';
+import { Icon } from '@/shared/ui/Icon';
 import { useAuth } from '@/features/auth/useAuth';
 import { GeneralFields, IngredientFields, Picks, StepFields, VideoFields } from './WizardFields';
 import { draftInput as documentCopy, statusClass, statusNames, stepNames, validDraftKey, validateDraft } from './model';
@@ -41,7 +42,7 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
   if (!draft) return <div className="recipe-editor re-shell"><p role="status">{error || editorText.opening}</p><Link to="/me/recipes">{editorText.myRecipes}</Link></div>;
   if (locked || !['DRAFT', 'REVISION_REQUESTED'].includes(draft.status)) {
     return <div className="recipe-editor re-shell re-stack">
-      <Link to={`/me/recipes?status=${draft.status}`} className="wk-link">{editorText.backToRecipes}</Link>
+      <Link to={`/me/recipes?status=${draft.status}`} className="sl-back"><Icon name="chevronLeft" />{editorText.myRecipes}</Link>
       <h1 className="wk-h2">{locked ? editorText.locked : statusNames[draft.status]}</h1>
       <span className={statusClass(draft.status)}>{statusNames[draft.status]}</span>
       {error && <p className="wk-error" role="alert">{error}</p>}
@@ -95,9 +96,9 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
 
   return (
     <div className="recipe-editor re-shell">
-      <Link to="/me/recipes" className="wk-link">{editorText.backToRecipes}</Link>
+      <Link to="/me/recipes" className="sl-back"><Icon name="chevronLeft" />{editorText.myRecipes}</Link>
       <header className="wx-head re-header">
-        <div><p className="wk-eyebrow">{editorText.writeRecipe}</p><h1>{document.general.title?.trim() || editorText.writeRecipe}</h1></div>
+        <div><h1>{document.general.title?.trim() || editorText.writeRecipe}</h1></div>
         <span className="wk-caption wk-muted re-save-status" role="status">{saveStatus}</span>
       </header>
       {draft.status === 'REVISION_REQUESTED' && <aside className="wk-banner wk-banner--warning" aria-label={editorText.moderationNote}>
@@ -109,7 +110,7 @@ function Wizard({ owner, recipeId, draftKey, emailVerified, authenticated }: {
           <ol>{stepNames.map((name, index) => <li key={name}>
             <button type="button" disabled={index + 1 > step || saving} aria-current={index + 1 === step ? 'step' : undefined}
               data-done={index + 1 < step || undefined}
-              onClick={() => { if (index + 1 < step) jump(index + 1); }}><span>{index + 1 < step ? '✓' : index + 1}</span>{name}</button>
+              onClick={() => { if (index + 1 < step) jump(index + 1); }}><span>{index + 1 < step ? <Icon name="check" size={16} /> : index + 1}</span><b>{name}</b></button>
           </li>)}</ol>
         </nav>
         <section className="wx-panel re-panel" aria-labelledby="recipe-step-title">

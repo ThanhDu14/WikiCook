@@ -1,0 +1,5 @@
+Lần này có NHIỀU công thức, mỗi công thức bắt đầu bằng "### Công thức n". Áp dụng các quy tắc trên cho TỪNG công thức một cách độc lập, không dùng nguyên liệu của công thức này cho công thức khác.
+
+KHÔNG tự cộng tổng. Thay cho dạng JSON ở trên, trả về một mảng JSON có đúng một phần tử cho mỗi công thức:
+{"n": số thứ tự công thức, "items": [mỗi dòng nguyên liệu một phần tử, đúng thứ tự, không bỏ dòng nào], "diet_labels": [chuỗi]}
+Mỗi phần tử của items là {"name": tên nguyên liệu, "grams": khối lượng quy ra gam của toàn bộ định lượng đã cho, "kcal": số, "protein_g": số, "carbs_g": số, "fat_g": số}, tính cho đúng số gam đó (không phải cho 100 g). Nước, đá, trà túi lọc, lá thơm: các giá trị gần bằng 0.

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useDialogKeyboard } from '@/shared/ui/useDialogKeyboard';
 import { vi } from '../strings.vi';
 
 const MAX_REASON = 300;
@@ -13,12 +14,20 @@ interface Props {
 /** Asks for the hide reason, 1–300 characters (FR-025). */
 export function HideDialog({ title, busy, onConfirm, onCancel }: Props) {
   const [reason, setReason] = useState('');
+  const panel = useDialogKeyboard(onCancel);
   const trimmed = reason.trim();
   const valid = trimmed.length > 0 && reason.length <= MAX_REASON;
 
   return (
     <div className="wx-overlay" role="presentation">
-      <div className="wk-dialog" role="dialog" aria-modal="true" aria-labelledby="nutrition-hide-title">
+      <div
+        ref={panel}
+        className="wk-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="nutrition-hide-title"
+        tabIndex={-1}
+      >
         <h2 id="nutrition-hide-title">{vi.admin.page.hideTitle}</h2>
         <p className="wk-muted">
           <strong>{title}</strong> · {vi.admin.page.hideHint}

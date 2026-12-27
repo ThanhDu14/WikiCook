@@ -29,11 +29,13 @@ export function RatingBreakdown({ summary, selectedStar, onSelectStar }: RatingB
 
   const average = formatAverage(summary.averageRating);
   return (
-    <div className="wk-summary" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
-      <div className="wk-summary__score">
+    <div className="rv-summary">
+      <div className="rv-summary__score">
         <strong>{average}</strong>
-        <Stars filled={summary.averageRating} label={strings.summary.starsLabel(average)} />
-        <span className="wk-small wk-muted">{strings.summary.reviewCount(summary.totalReviews)}</span>
+        <div>
+          <Stars filled={summary.averageRating} label={strings.summary.starsLabel(average)} />
+          <p className="wk-small wk-muted">{strings.summary.reviewCount(summary.totalReviews)}</p>
+        </div>
       </div>
       <div className="wk-bars">
         {STARS.map((star) => {

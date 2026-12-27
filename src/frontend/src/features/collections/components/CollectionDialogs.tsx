@@ -51,7 +51,7 @@ export function CollectionNameDialog({
             aria-describedby={error ? `${id}-e` : undefined}
             onChange={(e) => setName(e.target.value)}
           />
-          <span className="wk-muted" aria-hidden="true">
+          <span className="wk-small wk-muted" aria-hidden="true">
             {strings.form.counter(name.trim().length)}
           </span>
           {error && (
