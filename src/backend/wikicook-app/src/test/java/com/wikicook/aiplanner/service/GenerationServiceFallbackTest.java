@@ -138,7 +138,7 @@ class GenerationServiceFallbackTest {
     void aBackupDraftCarriesAlternativesToo_FR_039() {
         List<SlotAlternatives> alternatives = List.of(new SlotAlternatives(DayOfWeek.MONDAY, Meal.BREAKFAST,
                 List.of()));
-        when(f.alternatives.build(eq(USER), anyMap(), anyList(), anyMap(), anyList(), anySet()))
+        when(f.alternatives.build(eq(USER), anyMap(), anyList(), anyMap(), anyList(), anySet(), anyLong()))
                 .thenReturn(alternatives);
         DraftResponse draft = f.service(new FakeLlmClient().thenFail()).generate(USER, WEEK, request());
 

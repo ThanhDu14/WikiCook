@@ -343,16 +343,17 @@ public class GenerationService {
         shownPicks.keySet().removeAll(chooseSlots);
         return new DraftResponse(request.requestId(), weekStart, attempt.mode, attempt.notice, List.copyOf(items),
                 List.copyOf(chooseSlots), attempt.removedPicks, allowance.remaining(), allowance.nextAvailableAt(),
-                alternatives(userId, weekStart, constraints, shownPicks, List.copyOf(chooseSlots), attempt));
+                alternatives(userId, weekStart, constraints, shownPicks, List.copyOf(chooseSlots), attempt,
+                        request.seed()));
     }
 
     /** The swaps of each meal (FR-039); a draft without them is still a draft, so a failure only logs. */
     private List<SlotAlternatives> alternatives(long userId, LocalDate weekStart, GenerationConstraints constraints,
                                                 Map<SlotKey, Long> picks, List<SlotKey> chooseSlots,
-                                                Attempt attempt) {
+                                                Attempt attempt, long seed) {
         try {
             return alternatives.build(userId, picks, chooseSlots, attempt.eligible,
-                    options.plannedItems(userId, weekStart), constraints.preferredCuisineIds());
+                    options.plannedItems(userId, weekStart), constraints.preferredCuisineIds(), seed);
         } catch (RuntimeException e) {
             log.warn("Draft alternatives could not be built: {}", e.toString());
             return List.of();

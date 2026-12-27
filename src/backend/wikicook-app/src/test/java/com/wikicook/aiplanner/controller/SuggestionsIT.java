@@ -233,10 +233,9 @@ class SuggestionsIT extends AbstractPostgresIT {
         List<Long> ids = ids(items);
         assertThat(ids).hasSize(5).doesNotContain(phoBo);
         assertThat(ids.getLast()).as("Japanese after every Vietnamese dish").isEqualTo(sushi);
-        // the second phở shares two main ingredients with Monday's; it comes after every other kind of Vietnamese
-        assertThat(ids.indexOf(phoBoTai)).isGreaterThan(ids.indexOf(comTam)).isGreaterThan(ids.indexOf(banhMiTrung))
-                .isGreaterThan(ids.indexOf(banhMiBo));
-        assertThat(ids).as("only five: the second noodle dish does not fit").doesNotContain(bunBoHue);
+        // both noodle soups are the kind of Monday's phở: only five, so one of them fits, after every other Vietnamese
+        assertThat(ids.get(3)).isIn(phoBoTai, bunBoHue);
+        assertThat(ids.subList(0, 3)).containsExactlyInAnyOrder(comTam, banhMiTrung, banhMiBo);
         for (JsonNode item : items) {
             assertThat(item.path("title").asText()).isNotBlank();
             assertThat(item.has("coverImageUrl")).isTrue();
@@ -287,7 +286,9 @@ class SuggestionsIT extends AbstractPostgresIT {
         List<Long> ids = ids(items(suggestions(DayOfWeek.MONDAY, "replacing", String.valueOf(phoBo))));
 
         assertThat(ids).doesNotContain(phoBo);
-        assertThat(ids.indexOf(phoBoTai)).as("same kind as the replaced phở").isEqualTo(ids.size() - 1);
+        // either of the two noodle soups, whichever has its turn, but only after every other kind
+        assertThat(ids.getLast()).as("same kind as the replaced phở").isIn(phoBoTai, bunBoHue);
+        assertThat(ids.subList(0, ids.size() - 1)).doesNotContain(phoBoTai, bunBoHue);
     }
 
     @Test
@@ -325,5 +326,93 @@ class SuggestionsIT extends AbstractPostgresIT {
         suggestions(DayOfWeek.TUESDAY)
                 .andExpect(status().isServiceUnavailable())
                 .andExpect(jsonPath("$.code").value("SUGGESTIONS_UNAVAILABLE"));
+    }
+
+    /** 210 unrated breakfasts in three categories, each with its own main ingredient; the catalogue of seed() goes. */
+    private List<Long> manyBreakfasts() {
+        RecipeFixtures.clear(jdbc);
+        RecipeFixtures f = new RecipeFixtures(jdbc);
+        long[] kinds = {f.category("Món nước gợi ý"), f.category("Cơm gợi ý"), f.category("Bánh mì gợi ý")};
+        List<Long> ids = new ArrayList<>();
+        for (int i = 0; i < 210; i++) {
+            ids.add(breakfast(f, "Món sáng số " + i).cuisine(viet).category(kinds[i % 3])
+                    .ingredients(f.ingredient("nguyên liệu gợi ý " + i, "PLANT")).create());
+        }
+        return ids;
+    }
+
+    private Set<Long> weekOfSuggestions() throws Exception {
+        Set<Long> all = new java.util.HashSet<>();
+        for (DayOfWeek day : DayOfWeek.values()) {
+            all.addAll(ids(items(suggestions(day))));
+        }
+        return all;
+    }
+
+    @Test
+    void sevenDaysShareNoSuggestionAndTheSameSlotStaysTheSame_FR_034a() throws Exception {
+        manyBreakfasts();
+
+        assertThat(weekOfSuggestions()).as("5 dishes for each of 7 days").hasSize(35);
+        assertThat(ids(items(suggestions(DayOfWeek.FRIDAY)))).isEqualTo(ids(items(suggestions(DayOfWeek.FRIDAY))));
+    }
+
+    @Test
+    void anotherUserGetsOtherSuggestions_FR_034a() throws Exception {
+        manyBreakfasts();
+        List<Long> mine = ids(items(suggestions(DayOfWeek.TUESDAY)));
+        user = NEXT_USER.incrementAndGet();
+        authSupport.createUserWithId(user);
+
+        assertThat(ids(items(suggestions(DayOfWeek.TUESDAY)))).hasSize(5).isNotEqualTo(mine);
+    }
+
+    @Test
+    void planningADishKeepsTheOtherSuggestionsOfTheDay_FR_034a() throws Exception {
+        manyBreakfasts();
+        List<Long> before = ids(items(suggestions(DayOfWeek.TUESDAY)));
+
+        List<Long> after = ids(items(suggestions(DayOfWeek.TUESDAY, "exclude", String.valueOf(before.getFirst()))));
+
+        assertThat(after).hasSize(5).containsAll(before.subList(1, 5));
+    }
+
+    @Test
+    void aClearlyBetterRatedDishIsSuggestedFirstEveryDay_FR_034a() throws Exception {
+        long best = manyBreakfasts().get(200);
+        jdbc.update("UPDATE recipes SET rating_avg = 4.8, review_count = 50 WHERE id = ?", best);
+
+        for (DayOfWeek day : DayOfWeek.values()) {
+            assertThat(ids(items(suggestions(day))).getFirst()).as("%s", day).isEqualTo(best);
+        }
+    }
+
+    /** alternatives of a backup draft for the free breakfasts of the week, by day */
+    private List<List<Long>> draftAlternatives() throws Exception {
+        llm.thenFail();
+        String body = json.writeValueAsString(new com.wikicook.aiplanner.dto.GenerateRequest(UUID.randomUUID(),
+                java.util.EnumSet.allOf(DayOfWeek.class), Set.of(Meal.BREAKFAST),
+                new GenerationConstraints(Set.of(), Set.of(), DietType.NONE, 2, null, Set.of())));
+        JsonNode draft = json.readTree(mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+                        .post("/api/v1/ai-planner/weeks/{weekStart}/generations", nextWeek)
+                        .header(HeaderCurrentUser.HEADER, user)
+                        .contentType(org.springframework.http.MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString());
+        List<List<Long>> days = new ArrayList<>();
+        draft.path("alternatives").forEach(slot -> days.add(ids(slot.path("options"))));
+        return days;
+    }
+
+    @Test
+    void swapsDifferBetweenDaysAndBetweenDrafts_FR_039() throws Exception {
+        manyBreakfasts();
+
+        List<List<Long>> first = draftAlternatives();
+        List<List<Long>> second = draftAlternatives();
+
+        // Monday's breakfast is already planned
+        assertThat(first).hasSize(6).allSatisfy(options -> assertThat(options).hasSize(5));
+        assertThat(first.stream().flatMap(List::stream).distinct().count()).isEqualTo(30);
+        assertThat(second).isNotEqualTo(first);
     }
 }

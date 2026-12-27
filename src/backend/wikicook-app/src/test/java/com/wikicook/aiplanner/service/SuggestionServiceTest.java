@@ -22,6 +22,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wikicook.ai.embedding.EmbeddingClient;
 import com.wikicook.ai.llm.LlmClient;
 import com.wikicook.ai.quota.AiQuotaService;
+import com.wikicook.ai.testing.MutableClock;
 import com.wikicook.aiplanner.config.AiPlannerProperties;
 import com.wikicook.aiplanner.controller.SuggestionsUnavailableException;
 import com.wikicook.aiplanner.domain.RankedRecipe;
@@ -40,6 +41,7 @@ import com.wikicook.mealplan.domain.Meal;
 import com.wikicook.mealplan.port.PlannerProfile;
 import java.time.DayOfWeek;
 import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Collection;
@@ -76,6 +78,7 @@ class SuggestionServiceTest {
     private final EmbeddingClient embedding = mock(EmbeddingClient.class);
     private final LlmClient llm = mock(LlmClient.class);
     private final ObjectMapper json = new ObjectMapper();
+    private final MutableClock clock = new MutableClock(Instant.parse("2026-11-12T03:00:00Z"));
     /** recipe id → category and main ingredients; by default each recipe its own */
     private final Map<Long, Long> categories = new HashMap<>();
     private final Map<Long, List<Long>> ingredients = new HashMap<>();
@@ -99,9 +102,12 @@ class SuggestionServiceTest {
             call.<Collection<Long>>getArgument(0).forEach(id -> byId.put(id, ranked(id)));
             return byId;
         });
-        when(features.pool(anyCollection(), anySet(), any(), anyString(), anyInt())).thenAnswer(call ->
-                call.<Collection<Long>>getArgument(0).stream().sorted().limit(call.<Integer>getArgument(4))
-                        .map(this::ranked).toList());
+        when(features.pools(anyCollection(), anySet(), any(), anyString(), anyInt(), anyLong(), anySet()))
+                .thenAnswer(call -> {
+            List<RankedRecipe> pool = call.<Collection<Long>>getArgument(0).stream().sorted()
+                    .limit(call.<Integer>getArgument(4)).map(this::ranked).toList();
+            return Map.of(call.<Set<DayOfWeek>>getArgument(6).iterator().next(), pool);
+        });
         when(cards.cards(anyCollection())).thenAnswer(call -> call.<Collection<Long>>getArgument(0).stream()
                 .collect(Collectors.toMap(id -> id, id -> new RecipeCard(id, "Món " + id, "/img/" + id + ".jpg", 20,
                         DietType.NONE))));
@@ -118,7 +124,7 @@ class SuggestionServiceTest {
         AiPlannerProperties properties = new AiPlannerProperties(new AiPlannerProperties.MealCutoffs(
                 LocalTime.of(10, 0), LocalTime.of(14, 0), LocalTime.of(20, 0)));
         return new SuggestionService(options, eligibleQuery, features, cards, taste, new SlotReranker(properties),
-                quota, embedding, json, properties, timeout);
+                quota, embedding, json, properties, clock, timeout);
     }
 
     private SuggestionList suggest(Set<Long> exclude, UUID requestId, Long replacing) {
@@ -153,9 +159,9 @@ class SuggestionServiceTest {
 
         suggest(Set.of(102L, 103L), null, 104L);
 
-        verify(features).pool(argThat(ids -> ids.size() == 6 && !ids.contains(101L) && !ids.contains(102L)
+        verify(features).pools(argThat(ids -> ids.size() == 6 && !ids.contains(101L) && !ids.contains(102L)
                 && !ids.contains(103L) && !ids.contains(104L)), eq(Set.of()), eq(null), eq("fake-embedding"),
-                eq(AiPlannerProperties.Suggestions.DEFAULTS.poolSize()));
+                eq(AiPlannerProperties.Suggestions.DEFAULTS.poolSize()), anyLong(), eq(Set.of(DayOfWeek.MONDAY)));
     }
 
     @Test
@@ -168,7 +174,7 @@ class SuggestionServiceTest {
 
         verify(eligibleQuery).eligibleByMeal(Set.of(Meal.BREAKFAST),
                 new DietRestrictions(Set.of(5L), Set.of(6L), DietType.VEGETARIAN), 30);
-        verify(features).pool(anyCollection(), eq(Set.of(VIET)), any(), anyString(), anyInt());
+        verify(features).pools(anyCollection(), eq(Set.of(VIET)), any(), anyString(), anyInt(), anyLong(), anySet());
         verify(options, never()).profile(USER);
     }
 
@@ -182,7 +188,7 @@ class SuggestionServiceTest {
 
         verify(eligibleQuery).eligibleByMeal(Set.of(Meal.BREAKFAST),
                 new DietRestrictions(Set.of(9L), Set.of(), DietType.VEGAN), 45);
-        verify(features).pool(anyCollection(), eq(Set.of(VIET)), any(), anyString(), anyInt());
+        verify(features).pools(anyCollection(), eq(Set.of(VIET)), any(), anyString(), anyInt(), anyLong(), anySet());
     }
 
     @Test
@@ -237,7 +243,7 @@ class SuggestionServiceTest {
 
         suggest(Set.of(), null, null);
 
-        verify(features).pool(anyCollection(), anySet(), eq(vector), anyString(), anyInt());
+        verify(features).pools(anyCollection(), anySet(), eq(vector), anyString(), anyInt(), anyLong(), anySet());
     }
 
     @Test
@@ -266,15 +272,15 @@ class SuggestionServiceTest {
 
     @Test
     void tooSlowOrFailingIsUnavailable_FR_038() {
-        when(features.pool(anyCollection(), anySet(), any(), anyString(), anyInt())).thenAnswer(call -> {
+        org.mockito.Mockito.doAnswer(call -> {
             Thread.sleep(2_000);
-            return List.of();
-        });
+            return Map.of();
+        }).when(features).pools(anyCollection(), anySet(), any(), anyString(), anyInt(), anyLong(), anySet());
         assertThatThrownBy(() -> service(Duration.ofMillis(100)).suggest(USER, WEEK, DayOfWeek.MONDAY,
                 Meal.BREAKFAST, Set.of(), null, null)).isInstanceOf(SuggestionsUnavailableException.class);
 
-        when(features.pool(anyCollection(), anySet(), any(), anyString(), anyInt()))
-                .thenThrow(new org.springframework.dao.DataAccessResourceFailureException("db down"));
+        org.mockito.Mockito.doThrow(new org.springframework.dao.DataAccessResourceFailureException("db down"))
+                .when(features).pools(anyCollection(), anySet(), any(), anyString(), anyInt(), anyLong(), anySet());
         assertThatThrownBy(() -> suggest(Set.of(), null, null))
                 .isInstanceOf(SuggestionsUnavailableException.class);
     }
@@ -289,5 +295,29 @@ class SuggestionServiceTest {
         verify(quota, never()).reserve(any(), any(), any(), any(), any(), any(), any(), any());
         verify(quota, never()).reserve(any(), any(), any(), any(), any(), any(), any());
         verify(quota, never()).finish(anyLong(), any(), anyBoolean(), any(), any());
+    }
+
+    /** the seed {@code pools} got for this user, week and meal now */
+    private long seedOf(long user, LocalDate week, Meal meal) {
+        org.mockito.Mockito.clearInvocations(features);
+        when(eligibleQuery.eligibleByMeal(anySet(), any(), any())).thenReturn(Map.of(meal, List.of(101L)));
+        when(options.profile(anyLong())).thenReturn(PlannerProfile.empty());
+        when(taste.tasteVector(anyLong())).thenReturn(Optional.empty());
+        service(Duration.ofSeconds(2)).suggest(user, week, DayOfWeek.MONDAY, meal, Set.of(), null, null);
+        org.mockito.ArgumentCaptor<Long> seed = org.mockito.ArgumentCaptor.forClass(Long.class);
+        verify(features).pools(anyCollection(), anySet(), any(), anyString(), anyInt(), seed.capture(), anySet());
+        return seed.getValue();
+    }
+
+    @Test
+    void theListIsKeptAllDayAndChangesWithTheUserTheWeekTheMealAndTheNextDay_FR_034a() {
+        long now = seedOf(USER, WEEK, Meal.BREAKFAST);
+
+        clock.set(Instant.parse("2026-11-12T16:59:00Z")); // 23:59 the same day in Vietnam
+        assertThat(seedOf(USER, WEEK, Meal.BREAKFAST)).isEqualTo(now);
+        assertThat(Set.of(now, seedOf(USER + 1, WEEK, Meal.BREAKFAST), seedOf(USER, WEEK.plusWeeks(1), Meal.BREAKFAST),
+                seedOf(USER, WEEK, Meal.LUNCH))).hasSize(4);
+        clock.set(Instant.parse("2026-11-12T17:00:00Z")); // midnight
+        assertThat(seedOf(USER, WEEK, Meal.BREAKFAST)).isNotEqualTo(now);
     }
 }

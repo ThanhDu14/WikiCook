@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyCollection;
 import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anySet;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.anyList;
@@ -49,6 +50,7 @@ class DraftAlternativesBuilderTest {
 
     private static final long USER = 7;
     private static final long VIET = 1;
+    private static final long SEED = 31;
     private static final SlotKey MON_BREAKFAST = new SlotKey(DayOfWeek.MONDAY, Meal.BREAKFAST);
     private static final SlotKey MON_LUNCH = new SlotKey(DayOfWeek.MONDAY, Meal.LUNCH);
     private static final SlotKey TUE_BREAKFAST = new SlotKey(DayOfWeek.TUESDAY, Meal.BREAKFAST);
@@ -71,9 +73,12 @@ class DraftAlternativesBuilderTest {
             }
             return byId;
         });
-        when(features.pool(anyCollection(), anySet(), any(), anyString(), anyInt())).thenAnswer(call ->
-                call.<Collection<Long>>getArgument(0).stream().limit(call.<Integer>getArgument(4))
-                        .map(this::ranked).toList());
+        when(features.pools(anyCollection(), anySet(), any(), anyString(), anyInt(), anyLong(), anySet()))
+                .thenAnswer(call -> {
+            List<RankedRecipe> pool = call.<Collection<Long>>getArgument(0).stream()
+                    .limit(call.<Integer>getArgument(4)).map(this::ranked).toList();
+            return call.<Set<DayOfWeek>>getArgument(6).stream().collect(Collectors.toMap(day -> day, day -> pool));
+        });
         when(cards.cards(anyCollection())).thenAnswer(call -> call.<Collection<Long>>getArgument(0).stream()
                 .collect(Collectors.toMap(id -> id, id -> new RecipeCard(id, "Món " + id, "/img/" + id + ".jpg", 20,
                         DietType.NONE))));
@@ -121,7 +126,7 @@ class DraftAlternativesBuilderTest {
         List<PlannedItem> planned = List.of(new PlannedItem(DayOfWeek.WEDNESDAY, Meal.BREAKFAST, 102L));
 
         List<SlotAlternatives> all = builder(5).build(USER, picks, List.of(TUE_BREAKFAST), eligible(), planned,
-                Set.of());
+                Set.of(), SEED);
 
         assertThat(all).extracting(SlotAlternatives::day, SlotAlternatives::meal).containsExactly(
                 org.assertj.core.groups.Tuple.tuple(DayOfWeek.MONDAY, Meal.BREAKFAST),
@@ -148,7 +153,7 @@ class DraftAlternativesBuilderTest {
         categories.put(104L, 50L);
         Map<SlotKey, Long> picks = Map.of(MON_BREAKFAST, 101L);
 
-        SlotAlternatives monday = of(builder(10).build(USER, picks, List.of(), eligible(), List.of(), Set.of()),
+        SlotAlternatives monday = of(builder(10).build(USER, picks, List.of(), eligible(), List.of(), Set.of(), SEED),
                 MON_BREAKFAST);
 
         assertThat(ids(monday)).endsWith(103L, 104L).hasSize(9);
@@ -157,7 +162,7 @@ class DraftAlternativesBuilderTest {
     @Test
     void perSlotLimitComesFromTheSettings() {
         List<SlotAlternatives> all = builder(3).build(USER, Map.of(MON_BREAKFAST, 101L), List.of(), eligible(),
-                List.of(), Set.of());
+                List.of(), Set.of(), SEED);
 
         assertThat(of(all, MON_BREAKFAST).options()).hasSize(3);
     }
@@ -168,13 +173,14 @@ class DraftAlternativesBuilderTest {
         picks.put(MON_BREAKFAST, 101L);
         picks.put(TUE_BREAKFAST, 102L);
 
-        builder(5).build(USER, picks, List.of(), eligible(), List.of(), Set.of(1L));
+        builder(5).build(USER, picks, List.of(), eligible(), List.of(), Set.of(1L), SEED);
 
-        verify(features, times(1)).pool(
+        verify(features, times(1)).pools(
                 org.mockito.ArgumentMatchers.argThat(ids -> !ids.contains(101L) && !ids.contains(102L)
                         && ids.contains(103L) && ids.size() == 8),
                 eq(Set.of(1L)), eq(null), eq("fake-embedding"),
-                eq(AiPlannerProperties.Suggestions.DEFAULTS.poolSize()));
+                eq(AiPlannerProperties.Suggestions.DEFAULTS.poolSize()), eq(SEED),
+                eq(Set.of(DayOfWeek.MONDAY, DayOfWeek.TUESDAY)));
     }
 
     @Test
@@ -184,11 +190,11 @@ class DraftAlternativesBuilderTest {
         picks.put(MON_LUNCH, 201L);
         picks.put(TUE_BREAKFAST, 102L);
 
-        builder(5).build(USER, picks, List.of(), eligible(), List.of(), Set.of());
+        builder(5).build(USER, picks, List.of(), eligible(), List.of(), Set.of(), SEED);
 
         verify(taste, times(1)).tasteVector(USER);
         verify(features, times(1)).features(anyCollection(), anyString());
-        verify(features, times(2)).pool(anyCollection(), anySet(), any(), anyString(), anyInt());
+        verify(features, times(2)).pools(anyCollection(), anySet(), any(), anyString(), anyInt(), eq(SEED), anySet());
         verify(cards, times(1)).cards(anyCollection());
         verify(embedding, never()).embed(any(), any());
         verify(embedding, never()).embedBatch(anyList(), any());
@@ -200,7 +206,7 @@ class DraftAlternativesBuilderTest {
         onlyOne.put(Meal.BREAKFAST, List.of(101L));
 
         List<SlotAlternatives> all = builder(5).build(USER, Map.of(MON_BREAKFAST, 101L), List.of(), onlyOne,
-                List.of(), Set.of());
+                List.of(), Set.of(), SEED);
 
         assertThat(of(all, MON_BREAKFAST).options()).isEmpty();
     }

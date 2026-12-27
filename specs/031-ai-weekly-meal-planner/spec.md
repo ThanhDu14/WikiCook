@@ -593,6 +593,11 @@ never chosen again.
   NOT share two or more main ingredients with each other.
   Sharing main ingredients with the week's other dishes MAY move a dish up only among dishes that
   are otherwise about equal, and MUST NOT outweigh variety.
+- **FR-034a**: Among dishes about equally good, suggestions MUST rotate: for one meal of a week, two
+  days MUST NOT show the same dish while enough dishes are suitable, and another week or another user
+  SHOULD get other dishes. A slot opened again on the same day MUST show the same list if nothing it
+  depends on changed; from the next day it MAY change. Rotation MUST NOT put a dish before a clearly
+  better rated one, nor bring in dishes far from the user's taste.
 - **FR-035**: Each suggestion MUST show a short reason (meal, cuisine, cooking time) and, when the
   dish shares a main ingredient with another dish of the week, at most one such ingredient and the
   day of that dish (e.g. "dùng chung thịt bò với Thứ Hai"); the list MUST show the AI disclaimer in
@@ -607,7 +612,8 @@ never chosen again.
 - **FR-039**: Every draft (AI or backup) MUST come with, for each filled or "Choose a dish" slot, up
   to 5 alternatives ranked at generation time from the suitable recipes the draft did not use, with
   the ordering of FR-034 and avoiding dishes of the same kind or with the same main ingredients as
-  the dish in that slot. "Swap" MUST show 3 of them at a time, skip dishes already in the draft, and
+  the dish in that slot. Alternatives MUST rotate between days as in FR-034a, and a new generation
+  SHOULD bring other ones. "Swap" MUST show 3 of them at a time, skip dishes already in the draft, and
   work without a new server request and without counting toward FR-025; the swap list MUST show
   the AI disclaimer in short form. Only AI or Auto dishes and "Choose a dish" slots have "Swap".
 - **FR-040**: Inside a draft, alternatives and suggestions MUST apply the constraints of that

@@ -7,6 +7,10 @@ import com.wikicook.aiplanner.support.AiPlannerItBeans;
 import com.wikicook.aiplanner.support.RecipeEmbeddingFixtures;
 import com.wikicook.aiplanner.support.RecipeFixtures;
 import com.wikicook.support.AbstractPostgresIT;
+import java.time.DayOfWeek;
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -49,6 +53,10 @@ class RerankFeatureQueryIT extends AbstractPostgresIT {
         japan = f.cuisine("Nhật Bản");
     }
 
+    private List<RankedRecipe> pool(List<Long> ids, Set<Long> preferred, float[] taste, String model, int k) {
+        return query.pools(ids, preferred, taste, model, k, 1L, Set.of(DayOfWeek.MONDAY)).get(DayOfWeek.MONDAY);
+    }
+
     @Test
     void featuresCarryRatingIngredientsInOrderAndOnlyTheModelsVector() {
         long noodle = f.category("Món nước");
@@ -85,11 +93,11 @@ class RerankFeatureQueryIT extends AbstractPostgresIT {
         long japanese = f.newRecipe("Nhật 4.9").cuisine(japan).rating(4.9).reviews(500).create();
         long left = f.newRecipe("Không thuộc tập hợp lệ").cuisine(viet).rating(5).reviews(900).create();
 
-        List<Long> pool = query.pool(List.of(once, many, japanese), Set.of(viet), null, MODEL, 10).stream()
+        List<Long> pool = pool(List.of(once, many, japanese), Set.of(viet), null, MODEL, 10).stream()
                 .map(RankedRecipe::recipeId).toList();
 
         assertThat(pool).containsExactly(many, once, japanese).doesNotContain(left);
-        assertThat(query.pool(List.of(once, many, japanese), Set.of(viet), null, MODEL, 2)).hasSize(2);
+        assertThat(pool(List.of(once, many, japanese), Set.of(viet), null, MODEL, 2)).hasSize(2);
     }
 
     @Test
@@ -97,11 +105,11 @@ class RerankFeatureQueryIT extends AbstractPostgresIT {
         long porridge = f.category("Cháo các loại");
         long stickyRice = f.category("Xôi các loại");
         long chao1 = f.newRecipe("Cháo 4.9 sao").cuisine(viet).category(porridge).rating(4.9).reviews(300).create();
-        long chao2 = f.newRecipe("Cháo 4.8 sao").cuisine(viet).category(porridge).rating(4.8).reviews(300).create();
-        long chao3 = f.newRecipe("Cháo 4.7 sao").cuisine(viet).category(porridge).rating(4.7).reviews(300).create();
+        long chao2 = f.newRecipe("Cháo 4.3 sao").cuisine(viet).category(porridge).rating(4.3).reviews(300).create();
+        long chao3 = f.newRecipe("Cháo 3.7 sao").cuisine(viet).category(porridge).rating(3.7).reviews(300).create();
         long xoi = f.newRecipe("Xôi 4.0 sao").cuisine(viet).category(stickyRice).rating(4.0).reviews(300).create();
 
-        List<Long> pool = query.pool(List.of(chao1, chao2, chao3, xoi), Set.of(), null, MODEL, 3).stream()
+        List<Long> pool = pool(List.of(chao1, chao2, chao3, xoi), Set.of(), null, MODEL, 3).stream()
                 .map(RankedRecipe::recipeId).toList();
 
         assertThat(pool).containsExactly(chao1, xoi, chao2);
@@ -117,9 +125,58 @@ class RerankFeatureQueryIT extends AbstractPostgresIT {
         float[] taste = new float[DIMENSIONS];
         taste[0] = 1;
 
-        List<Long> pool = query.pool(List.of(near, far, notEmbedded), Set.of(), taste, MODEL, 10).stream()
+        List<Long> pool = pool(List.of(near, far, notEmbedded), Set.of(), taste, MODEL, 10).stream()
                 .map(RankedRecipe::recipeId).toList();
 
         assertThat(pool).containsExactly(near, far, notEmbedded);
+    }
+
+    /** 140 unrated dishes; the first {@code near} close to the taste (1, 0), the others far from it. */
+    private List<Long> dishes(int near) {
+        List<Long> ids = new ArrayList<>();
+        for (int i = 0; i < 140; i++) {
+            long id = f.newRecipe("Món thử số " + i).cuisine(viet).create();
+            vectors.vector(id, MODEL, DIMENSIONS, 1, i < near ? 0.001f * i : 3);
+            ids.add(id);
+        }
+        return ids;
+    }
+
+    private static float[] taste() {
+        float[] taste = new float[DIMENSIONS];
+        taste[0] = 1;
+        return taste;
+    }
+
+    @Test
+    void daysShareTheNearestDishesWithoutReachingForFarOnes_FR_034a() {
+        List<Long> ids = dishes(100);
+
+        var pools = query.pools(ids, Set.of(), taste(), MODEL, 5, 3L, EnumSet.allOf(DayOfWeek.class));
+
+        assertThat(pools).hasSize(7);
+        assertThat(pools.values()).allSatisfy(pool -> assertThat(pool).hasSize(5).allSatisfy(
+                recipe -> assertThat(ids.indexOf(recipe.recipeId())).as("near the taste").isLessThan(100)));
+    }
+
+    @Test
+    void eachDishHasOneDaySoPoolsOnlyShareWhenTheyRunShort_FR_034a() {
+        List<Long> ids = dishes(0);
+
+        var pools = query.pools(ids, Set.of(), null, MODEL, 100, 3L, EnumSet.allOf(DayOfWeek.class));
+
+        List<Long> firstTurn = pools.values().stream().flatMap(List::stream).filter(r -> r.turn() % 7 == 0)
+                .map(RankedRecipe::recipeId).toList();
+        assertThat(new HashSet<>(firstTurn)).hasSameSizeAs(firstTurn).hasSize(140);
+        assertThat(pools).isEqualTo(query.pools(ids, Set.of(), null, MODEL, 100, 3L, EnumSet.allOf(DayOfWeek.class)));
+    }
+
+    @Test
+    void aSmallCatalogueIsGivenWholeEveryDay_US7_6() {
+        List<Long> three = dishes(0).subList(0, 3);
+
+        assertThat(query.pools(three, Set.of(), null, MODEL, 30, 9L, EnumSet.allOf(DayOfWeek.class)).values())
+                .allSatisfy(pool -> assertThat(pool).extracting(RankedRecipe::recipeId)
+                        .containsExactlyInAnyOrderElementsOf(three));
     }
 }

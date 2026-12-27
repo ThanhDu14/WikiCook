@@ -388,6 +388,8 @@ luật cứng, không làm phát sinh `NOT_ENOUGH_RECIPES` mới.
 - [x] T116 [P] Chia đều candidate theo danh mục, bốc theo seed, cả khi embedding lỗi (`CandidateQuery`,
   `CandidateDiversifier`, research R5; thay cách phạt điểm của T111, T114)
 - [x] T117 [P] `WeekVariety` bớt lặp trong tuần cho bản nháp `AI` và `AUTO` (FR-010a, research R7a)
+- [x] T118 [P] [US7] Xoay vòng "Gợi ý cho bạn" và món thay thế theo ngày, tuần, người dùng và lượt tạo
+  (`RerankFeatureQuery.pools`, `SlotReranker`; FR-034a, FR-039, research R15)
 
 ### Phụ thuộc người khác (⛓) – không chặn nhờ fake/mock
 

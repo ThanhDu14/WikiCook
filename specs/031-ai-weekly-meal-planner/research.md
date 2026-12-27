@@ -311,7 +311,8 @@ bên ngoài** (không LLM, không embedding API), nên luôn nhanh và không ph
       để món 5★ chỉ có 1 lượt không vượt món 4.6★ có 200 lượt.
     - `reuse(d)` = số nguyên liệu chính trùng với `W \ {avoid}` / 5, tối đa 1.
     - Khóa sắp xếp: `tier` (0 nếu thuộc ẩm thực ưa thích) → `nearDup` (món gần giống luôn xếp sau)
-      → `taste + 0.05·reuse` giảm dần → `recipe_id`. Trọng số `reuse` nhỏ và `nearDup` đứng trước
+      → `turn` (lượt của ngày, xem "Xoay vòng" bên dưới) → `taste + 0.05·reuse` giảm dần → thứ tự trong
+      pool → `recipe_id`. Trọng số `reuse` nhỏ và `nearDup` đứng trước
       nên nguyên liệu dùng chung không bao giờ thắng đa dạng.
     - Đa dạng giữa các món trả về, chọn hai lượt theo thứ tự trên:
       1. lượt 1 lấy món khác danh mục với mọi món đã lấy;
@@ -325,7 +326,7 @@ bên ngoài** (không LLM, không embedding API), nên luôn nhanh và không ph
   - **Món thay thế lúc tạo (FR-039)**: sau `DraftValidator` (đường AI) hoặc `BackupPlanner` (đường
     dự phòng), với mỗi ô đã điền hoặc "Chọn món": tập hợp lệ của bữa đó (R4, nên đúng ràng buộc
     của lần tạo) trừ các món đang có trong draft và món đã lên lịch, lấy rộng `pool-size` món qua
-    `RerankFeatureQuery.pool` như "Gợi ý cho bạn" (mỗi bữa một truy vấn) → `SlotReranker` với
+    `RerankFeatureQuery.pools` như "Gợi ý cho bạn" (mỗi bữa một truy vấn) → `SlotReranker` với
     `avoid` = món đang ở ô (null với ô "Chọn món"), `W` = draft ∪ món đã lên lịch → lấy 5 món.
     Trả trong `DraftResponse.alternatives`. Vector khẩu vị tính một lần cho cả lượt tạo. Không gọi
     thêm LLM hay embedding API; chỉ thêm vài truy vấn DB nên không ảnh hưởng NFR-001 / SC-002a.
@@ -341,15 +342,28 @@ bên ngoài** (không LLM, không embedding API), nên luôn nhanh và không ph
     kẽ danh mục (`ROW_NUMBER() OVER (PARTITION BY category_id ORDER BY <điểm làm trơn>)`) để một
     danh mục có điểm cao không chiếm hết 30 chỗ, vì DB dev chưa có đánh giá nào nên mọi món cùng
     điểm.
+  - **Xoay vòng (FR-034a, sửa 2026-12-27)**: trước đó món hòa điểm xếp theo `recipe_id`, mà gần như
+    mọi món đều chưa có đánh giá, nên ngày nào, người nào cũng thấy đúng một danh sách.
+    `RerankFeatureQuery.pools` nay chia món theo dải rồi xoay trong dải:
+    - dải = mỗi nửa sao của điểm đã làm trơn; có `t` thì dải đầu là 105 món gần `t` nhất
+      (`7 · pool-size / 2`) và cách món gần nhất không quá 0,05 khoảng cách cosine, món chưa có
+      vector xếp sau dải này một dải;
+    - `hash(recipe_id, seed) mod 7` cho mỗi món một ngày trong tuần;
+      `turn = 7 · dải + số ngày còn phải chờ`. Món dải tốt hơn đứng trước ở mọi ngày; món cùng dải chỉ
+      hiện ở hai ngày khi kho thiếu. Hash theo id nên thêm một món vào tuần không làm các món còn lại
+      đổi ngày;
+    - seed của "Gợi ý cho bạn" = người dùng, tuần, bữa, ngày hiện tại (giờ Việt Nam): cùng ngày mở lại
+      vẫn thấy danh sách cũ, hôm sau có món mới. Seed của món thay thế = seed của lượt tạo, nên
+      "Tạo lại" cũng đổi.
   - **"Gợi ý cho bạn" trong picker**: `GET …/suggestions?day=&meal=&exclude=&requestId=&replacing=`.
     - Ràng buộc: có `requestId` (draft đang mở, của chính người dùng) → đọc
       `ai_requests.constraints` của lượt đó (FR-040); không có → hồ sơ đã lưu. Kết quả tìm kiếm theo
       từ khóa của picker vẫn do 030 lọc theo hồ sơ; 031 chỉ đặt khẩu phần của bản nháp cho món chọn
       từ đó.
     - Tập hợp lệ của bữa (R4) trừ món đã lên lịch và `exclude`; `avoid` = `replacing`.
-    - Lấy rộng 30 món ngay trong DB: có `t` → `ORDER BY embedding <=> :t LIMIT 30` (vector lấy từ DB,
-      không gọi provider); không có `t` → món tốt nhất của từng danh mục lần lượt theo điểm đã làm
-      trơn; cộng phần đuôi chưa có embedding.
+    - Lấy rộng 30 món ngay trong DB: có `t` → món gần `t` nhất (vector lấy từ DB, không gọi
+      provider), cộng phần đuôi chưa có embedding; không có `t` → món tốt nhất của từng danh mục lần
+      lượt theo điểm đã làm trơn. Trong mỗi dải thì xoay vòng như trên.
     - `requestId` được ghi vào `ai_requests.request_id` (`V305`) lúc tạo; tra theo
       `(user_id, request_id)` nên `requestId` của người khác không tìm thấy gì.
     - `SlotReranker` → 5 món; `reason` dựng từ dữ liệu, chỉ nêu nguyên liệu dùng chung với món

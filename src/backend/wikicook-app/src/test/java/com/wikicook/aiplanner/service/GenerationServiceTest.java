@@ -21,6 +21,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyCollection;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyMap;
 import static org.mockito.ArgumentMatchers.anySet;
 import static org.mockito.ArgumentMatchers.eq;
@@ -314,7 +315,7 @@ class GenerationServiceTest {
                 List.of(new AlternativeOption(3, "Món 3", null, 20, "Việt Nam", DietType.NONE))));
         List<PlannedItem> planned = List.of(new PlannedItem(DayOfWeek.MONDAY, Meal.LUNCH, 99));
         when(f.facade.plannedItems(USER, WEEK)).thenReturn(planned);
-        when(f.alternatives.build(eq(USER), anyMap(), anyList(), anyMap(), anyList(), anySet()))
+        when(f.alternatives.build(eq(USER), anyMap(), anyList(), anyMap(), anyList(), anySet(), anyLong()))
                 .thenReturn(alternatives);
         llm.thenReply(validReply());
 
@@ -323,12 +324,12 @@ class GenerationServiceTest {
         assertThat(draft.alternatives()).isEqualTo(alternatives);
         verify(f.alternatives).build(eq(USER),
                 org.mockito.ArgumentMatchers.argThat(picks -> picks.keySet().equals(Set.copyOf(REQUESTED))),
-                eq(List.of()), anyMap(), eq(planned), eq(Set.of()));
+                eq(List.of()), anyMap(), eq(planned), eq(Set.of()), anyLong());
     }
 
     @Test
     void theDraftStillComesWhenAlternativesCannotBeBuilt() {
-        when(f.alternatives.build(eq(USER), anyMap(), anyList(), anyMap(), anyList(), anySet()))
+        when(f.alternatives.build(eq(USER), anyMap(), anyList(), anyMap(), anyList(), anySet(), anyLong()))
                 .thenThrow(new IllegalStateException("database down"));
         llm.thenReply(validReply());
 

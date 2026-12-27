@@ -15,9 +15,10 @@ import org.springframework.stereotype.Component;
 
 /**
  * The ranking shared by the swaps of a draft and "Gợi ý cho bạn" (research R15, FR-034, FR-035, FR-041). Pure Java:
- * no database, no provider. Sort key: preferred cuisine first, near duplicates after, then
- * {@code taste + w·reuse} descending, then recipe id. Rounds keep the list varied: first one dish per category, then
- * at most one more per category each round, never two dishes sharing two main ingredients.
+ * no database, no provider. Sort key: preferred cuisine first, near duplicates after, then the dishes whose turn it is
+ * this day ({@link RankedRecipe#turn}), then {@code taste + w·reuse} descending, then the order they were read in.
+ * Rounds keep the list varied: first one dish per category, then at most one more per category each round, never two
+ * dishes sharing two main ingredients.
  */
 @Component
 public class SlotReranker {
@@ -73,7 +74,9 @@ public class SlotReranker {
         Comparator<Ranked> order = Comparator
                 .comparing((Ranked r) -> preferring && !context.preferredCuisineIds().contains(r.recipe().cuisineId()))
                 .thenComparing(Ranked::nearDup)
+                .thenComparingInt(r -> r.recipe().turn())
                 .thenComparing(Ranked::score, Comparator.reverseOrder())
+                .thenComparingInt(r -> r.recipe().place())
                 .thenComparingLong(r -> r.recipe().recipeId());
         List<Ranked> sorted = candidates.stream()
                 .filter(Objects::nonNull)
