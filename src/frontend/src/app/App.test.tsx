@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { configure, getConfig, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
@@ -24,7 +24,12 @@ const appHeader = () => document.querySelector<HTMLElement>('header.wx-nav')!;
 
 const activeTitle = () => screen.findByRole('heading', { level: 1, name: 'Danh sách mua sắm 31/10' });
 
-describe('app shell', () => {
+// The first visit to a page also imports its module, which can take longer than the default second.
+const { asyncUtilTimeout } = getConfig();
+beforeAll(() => configure({ asyncUtilTimeout: 10_000 }));
+afterAll(() => configure({ asyncUtilTimeout }));
+
+describe('app shell', { timeout: 15_000 }, () => {
   beforeEach(() => {
     server.use(
       signedInHandler(), // the member pages (meal planner, shopping list) need a session (spec 010 T054)

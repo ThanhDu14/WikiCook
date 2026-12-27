@@ -1,5 +1,4 @@
 export const strings = {
-  navEntry: 'Quản trị',
   sidebar: {
     eyebrow: 'Quản trị',
     ariaLabel: 'Điều hướng khu vực quản trị',
