@@ -383,6 +383,12 @@ luật cứng, không làm phát sinh `NOT_ENOUGH_RECIPES` mới.
   thêm `avoidRecipeIds` (tùy chọn, tối đa 84) vào `GenerateRequest` và contracts/openapi.yaml (làm T110 – T112 xanh)
 - [x] T115 *(xong)* Gửi `avoidRecipeIds` khi "Tạo lại" trong `AiGenerateDialog`/`DraftLayer` (làm T113 xanh)
 
+### Bổ sung 2026-12-27: bớt lặp món (SCRUM-97)
+
+- [x] T116 [P] Chia đều candidate theo danh mục, bốc theo seed, cả khi embedding lỗi (`CandidateQuery`,
+  `CandidateDiversifier`, research R5; thay cách phạt điểm của T111, T114)
+- [x] T117 [P] `WeekVariety` bớt lặp trong tuần cho bản nháp `AI` và `AUTO` (FR-010a, research R7a)
+
 ### Phụ thuộc người khác (⛓) – không chặn nhờ fake/mock
 
 | Task | Người | Tạm thời | Khi bên kia xong |

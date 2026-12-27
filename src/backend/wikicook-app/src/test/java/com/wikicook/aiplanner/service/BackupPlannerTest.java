@@ -171,4 +171,24 @@ class BackupPlannerTest {
 
         assertThat(picked).hasSizeGreaterThan(1).doesNotContain(99L);
     }
+
+    @Test
+    void aWeekHasTheFewestRepeatsTheListAllows() { // shared ingredients never outweigh variety
+        List<SlotKey> week = new ArrayList<>();
+        List<Candidate> lunch = new ArrayList<>();
+        for (DayOfWeek day : DayOfWeek.values()) {
+            week.add(slot(day, Meal.LUNCH));
+        }
+        for (int i = 0; i < 20; i++) {
+            // four categories; the first, best ranked, shares its ingredients within itself
+            long category = i < 14 ? 1 : 2 + i % 3;
+            lunch.add(category == 1 ? candidate(i, i, VIET, 1, 100L + i, 1L, 2L, 3L) : candidate(i, i, VIET, category, 100L + i));
+        }
+        for (long seed = 1; seed <= 20; seed++) {
+            Plan plan = planner.plan(week, Map.of(Meal.LUNCH, lunch), Set.of(), seed);
+
+            assertThat(plan.picks()).hasSize(7);
+            WeekVarietyTest.assertBalanced(plan.picks(), lunch, 2);
+        }
+    }
 }

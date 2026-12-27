@@ -506,6 +506,11 @@ never chosen again.
   NOT be used for any hard rule.
 - **FR-010**: Preferred cuisines, meal suitability (breakfast dishes for breakfast), variety and
   ingredient reuse MUST be treated as preferences that guide the choice.
+- **FR-010a**: Within a draft, the dishes of one meal MUST repeat a kind of dish (recipe category) as
+  little as the candidates allow, and the same kind on two consecutive days of that meal MUST be
+  avoided when possible. Variety outweighs ingredient reuse but never gives up a dish of a preferred
+  cuisine. The system MAY move or exchange the AI's dishes for this; an exchanged dish passes the
+  same check (FR-013), keeps the label of the draft and is not a removed pick.
 - **FR-011**: A recipe MUST NOT appear in more than one AI-filled slot of the same draft.
 - **FR-012**: When fewer suitable published recipes exist than slots to fill, the system MUST NOT
   produce a draft and MUST show a message suggesting which constraints to relax (FR-024).

@@ -139,7 +139,7 @@ public class GenerationService {
                     slots.size(), constraints, request.requestId());
             Attempt attempt = new Attempt();
             try {
-                run(slots, constraints, avoid(userId, weekStart, request), seed(request), reservation.llmAllowed(),
+                run(slots, constraints, avoid(userId, weekStart, request), request.seed(), reservation.llmAllowed(),
                         started.plus(budget), running.token(), attempt);
                 if (running.token().isCancelled()) {
                     throw new GenerationCancelledException();
@@ -196,7 +196,7 @@ public class GenerationService {
         checkEnough(slotsPerMeal, eligible, constraints);
         attempt.eligible = eligible;
         Map<Meal, List<Candidate>> candidates = candidateService.candidates(
-                RepeatAvoider.apply(eligible, slotsPerMeal, avoid), slotsPerMeal, constraints);
+                RepeatAvoider.apply(eligible, slotsPerMeal, avoid), slotsPerMeal, constraints, seed);
         if (offline) {
             // not "called": the daily cap counts provider calls, and offline there are none
             backup(slots, candidates, constraints, seed, DraftNotice.AUTO_NO_AI, AiOutcome.AUTO_DRAFT, "OFFLINE",
@@ -222,7 +222,7 @@ public class GenerationService {
                         deadline, token, attempt);
             }
             if (result instanceof Valid valid) {
-                attempt.picks = valid.picks();
+                attempt.picks = varied(valid.picks(), candidates, constraints, seed);
                 attempt.chooseSlots = valid.chooseSlots();
                 attempt.removedPicks = valid.removedPicks();
                 attempt.mode = DraftMode.AI;
@@ -262,6 +262,26 @@ public class GenerationService {
         return validator.validate(reply, slots, candidates, constraints.restrictions());
     }
 
+    /**
+     * The LLM's dishes with the repeats of the week taken out (research R7a). Slots left to choose stay so. A dish
+     * brought in gets the same second check of the hard rules as the LLM's own (research R7).
+     */
+    private Map<SlotKey, Long> varied(Map<SlotKey, Long> picks, Map<Meal, List<Candidate>> candidates,
+                                      GenerationConstraints constraints, long seed) {
+        Set<Long> preferred = constraints.preferredCuisineIds();
+        Map<SlotKey, Long> varied = WeekVariety.improve(picks, candidates, preferred, seed);
+        if (picks.values().containsAll(varied.values())) {
+            return varied; // at most moved to other days
+        }
+        Set<Long> ids = new HashSet<>();
+        candidates.values().forEach(list -> list.forEach(candidate -> ids.add(candidate.recipeId())));
+        Set<Long> stillEligible = eligibleQuery.stillEligible(ids, constraints.restrictions());
+        Map<Meal, List<Candidate>> checked = new EnumMap<>(Meal.class);
+        candidates.forEach((meal, list) -> checked.put(meal,
+                list.stream().filter(candidate -> stillEligible.contains(candidate.recipeId())).toList()));
+        return WeekVariety.improve(picks, checked, preferred, seed);
+    }
+
     private void backup(List<SlotKey> slots, Map<Meal, List<Candidate>> candidates, GenerationConstraints constraints,
                         long seed, DraftNotice notice, AiOutcome outcome, String reason, Attempt attempt) {
         BackupPlanner.Plan plan = backupPlanner.plan(slots, candidates, constraints.preferredCuisineIds(), seed);
@@ -283,11 +303,6 @@ public class GenerationService {
         avoid.addAll(options.plannedRecipeIds(userId, weekStart));
         avoid.addAll(options.plannedRecipeIds(userId, weekStart.minusWeeks(1)));
         return avoid;
-    }
-
-    /** One seed per generation: a new request id, so "Tạo lại", lists and ties differently. */
-    private static long seed(GenerateRequest request) {
-        return request.requestId().getMostSignificantBits() ^ request.requestId().getLeastSignificantBits();
     }
 
     /** US4: a meal with fewer eligible recipes than slots cannot be planned without repeats (FR-012, FR-024). */

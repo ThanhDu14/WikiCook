@@ -119,7 +119,7 @@ class RateLimitIT extends AbstractPostgresIT {
         request.meals().forEach(meal -> perMeal.put(meal, 1));
         Map<Meal, List<Candidate>> candidates = candidateService.candidates(
                 eligibleQuery.eligibleByMeal(request.meals(), request.constraints().restrictions(),
-                        request.constraints().maxCookTimeMinutes()), perMeal, request.constraints());
+                        request.constraints().maxCookTimeMinutes()), perMeal, request.constraints(), request.seed());
         List<String> slots = new ArrayList<>();
         int i = 0;
         for (Meal meal : Meal.values()) {

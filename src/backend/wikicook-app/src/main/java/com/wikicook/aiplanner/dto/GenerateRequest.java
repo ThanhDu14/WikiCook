@@ -33,4 +33,9 @@ public record GenerateRequest(
     public GenerateRequest(UUID requestId, Set<DayOfWeek> days, Set<Meal> meals, GenerationConstraints constraints) {
         this(requestId, days, meals, constraints, Set.of());
     }
+
+    /** One seed per generation: a new request id, so "Tạo lại", lists and ties differently. */
+    public long seed() {
+        return requestId.getMostSignificantBits() ^ requestId.getLeastSignificantBits();
+    }
 }

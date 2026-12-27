@@ -18,7 +18,8 @@ import org.springframework.stereotype.Component;
  * Step 5 of generation (research R8): a draft without AI from the candidates of steps 1–2, so it calls nothing
  * outside and never breaks a hard rule. Greedy over slots in day → meal order, deterministic for the same input and
  * seed. Scores: preferred cuisine, ingredients shared with the week (shopping), minus a dish of the same category or
- * the same main (first) ingredient as one of the day before.
+ * the same main (first) ingredient as one of the day before. {@link WeekVariety} then takes out the repeats of the
+ * whole week, so shared ingredients never outweigh variety.
  */
 @Component
 public class BackupPlanner {
@@ -82,7 +83,7 @@ public class BackupPlanner {
                         .add(best.mainIngredientIds().getFirst());
             }
         }
-        return new Plan(picks, chooseSlots);
+        return new Plan(WeekVariety.improve(picks, candidates, preferredCuisineIds, seed), chooseSlots);
     }
 
     private static int score(Candidate candidate, Set<Long> preferredCuisineIds, Set<Long> chosenIngredients,
@@ -104,7 +105,7 @@ public class BackupPlanner {
     }
 
     /** Tie-break: retrieval rank, then id; with a seed, rank bucket, then a seeded order of ids. */
-    private static boolean before(Candidate a, Candidate b, Long seed) {
+    static boolean before(Candidate a, Candidate b, Long seed) {
         if (seed != null) {
             int bucketA = a.rank() / RANK_BUCKET;
             int bucketB = b.rank() / RANK_BUCKET;

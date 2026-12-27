@@ -85,16 +85,23 @@ Không còn mục NEEDS CLARIFICATION; những điểm phụ thuộc người kh
   - Câu truy vấn cho mỗi bữa được chọn, dựng từ ràng buộc, không chứa thông tin cá nhân (NFR-003),
     ví dụ "Món ăn sáng, ẩm thực Việt Nam, Nhật Bản, nấu dưới 30 phút". Mỗi lượt tạo tối đa 3 lần
     embed (một lần cho mỗi bữa).
-  - SQL: `SELECT r.id … FROM recipe_embeddings e JOIN recipes r … WHERE r.id IN (<tập hợp lệ của
-    bữa đó>) ORDER BY e.embedding <=> :queryVec LIMIT :k`.
+  - SQL: trong tập hợp lệ của bữa đó, lấy `2k` món đầu của **từng danh mục** (`row_number() OVER
+    (PARTITION BY category_id …)`), xếp ẩm thực ưa thích trước, rồi `embedding <=> :queryVec`, rồi `id`.
+  - `CandidateDiversifier` chia đều `k` chỗ cho các danh mục gần nhất (`max(7, k/2)` danh mục, đủ cho
+    một tuần không lặp; danh mục xa hơn chỉ dùng khi thiếu món), tránh trùng nguyên liệu chính. Mỗi
+    danh mục bốc theo seed của lượt tạo trong số món gần nhất (3 lần số chỗ), nên hai lượt cùng ràng
+    buộc không nhận cùng một danh sách.
   - `k` của mỗi bữa = `max(3 × số ô của bữa đó, 20)`; tổng không quá 90 (proposal 4.4: 60–90).
   - Công thức hợp lệ mà chưa có embedding vẫn được thêm vào cuối danh sách, xếp theo ẩm thực ưa
     thích rồi `rating_avg`, để món mới publish không bị bỏ sót (FR-029).
   - Khi `EmbeddingClient` lỗi: bỏ bước vector, xếp candidate bằng SQL (ẩm thực ưa thích →
-    `rating_avg` → `id`) rồi vẫn đi tiếp tới LLM hoặc fallback.
+    `rating_avg` → `id`), cũng lấy theo từng danh mục và chia đều như trên, rồi vẫn đi tiếp tới LLM hoặc fallback.
 - **Rationale**: Với ~1.000–10.000 công thức, lọc rồi xếp theo khoảng cách chỉ quét vài nghìn vector
   (< 50 ms) nên không cần tối ưu HNSW + filter phức tạp; index HNSW vẫn có ích cho gợi ý một ô.
-- **Alternatives considered**: Một câu truy vấn cho cả tuần – lệch về một bữa; ANN không lọc rồi
+  Chia theo danh mục vì "Món ăn sáng" quá chung: 42 món gần nhất chỉ có bánh và cháo, không có món
+  nước nào; còn khi xếp bằng SQL (gần như chưa món nào có điểm) thì cả 42 món đều là cháo.
+- **Alternatives considered**: Một câu truy vấn cho cả tuần – lệch về một bữa; tăng số món lấy về hoặc
+  mức phạt trùng – đã đo, gần như không đổi; ANN không lọc rồi
   post-filter – thiếu candidate khi ràng buộc chặt.
 
 ## R6. Bước 3 – prompt và schema output của LLM
@@ -129,6 +136,21 @@ Không còn mục NEEDS CLARIFICATION; những điểm phụ thuộc người kh
 - **Alternatives considered**: Thay pick sai bằng món khác tự động – spec yêu cầu để trống và đánh
   dấu "Chọn món" (US3).
 
+## R7a. Bớt lặp trong tuần (FR-010a)
+
+- **Decision**: `WeekVariety.improve` chạy sau `DraftValidator` và ở cuối `BackupPlanner`, nên bản nháp
+  `AI` và `AUTO` cùng một bảo đảm. Đổi ngày các món trong một bữa trước, còn lặp thì thay bằng candidate
+  chưa dùng của bữa đó, chừng nào còn giảm được số lần lặp, theo thứ tự: cùng danh mục trong một bữa;
+  cùng danh mục hai ngày liền; cùng nguyên liệu chính; cùng danh mục với bữa khác trong ngày hoặc ngày kề.
+  - Món thuộc ẩm thực ưa thích chỉ bị thay bằng món cũng thuộc ẩm thực ưa thích.
+  - Món được đưa vào bản nháp `AI` phải qua `stillEligible` như pick của LLM (R7 mục 2).
+  - Ô "Chọn món" do pick sai giữ nguyên trống. Đổi món vì lặp không tính vào `removedPicks`, món vẫn mang
+    nhãn của bản nháp (`AI` hoặc `AUTO`).
+  - Tất định với cùng seed.
+- **Rationale**: Prompt chỉ là lời nhắc; code mới bảo đảm được số lần lặp ít nhất.
+- **Alternatives considered**: Thêm danh mục và luật vào prompt – vẫn phải kiểm tra bằng code, và chưa đo
+  được nếu không gọi LLM, nên giữ `meal-plan.v1`.
+
 ## R8. Bước 5 – bản nháp dự phòng không dùng AI (FR-027, SC-002a)
 
 - **Decision**: `BackupPlanner` greedy, tất định:
@@ -136,6 +158,7 @@ Không còn mục NEEDS CLARIFICATION; những điểm phụ thuộc người kh
     `+3` nếu thuộc ẩm thực ưa thích, `+1` cho mỗi nguyên liệu trùng với các món đã chọn (tối đa
     +3, khuyến khích dùng lại nguyên liệu), `-2` nếu cùng `category` với món đã chọn của ngày trước
     (tăng đa dạng); hòa điểm thì xếp theo thứ hạng truy hồi rồi `id`.
+  - Sau đó `WeekVariety` (R7a) bớt lặp trong cả tuần, nên dùng lại nguyên liệu không bao giờ thắng đa dạng.
   - Ô không còn candidate → "Chọn món" (US6-5).
   - `source = AUTO`; notice "Tạo tự động, không dùng AI", hoặc "AI đã hết lượt hôm nay" khi bị chặn
     bởi hạn mức ngày (FR-025a).

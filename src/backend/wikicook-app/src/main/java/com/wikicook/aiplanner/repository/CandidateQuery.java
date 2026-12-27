@@ -22,21 +22,27 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class CandidateQuery {
 
-    private static final String SELECT = """
+    /**
+     * The first {@code :k} recipes of each category, so one large or lucky category cannot fill the list, then all of
+     * them in the same order: preferred cuisine first, then %1$s, then id. %2$s: more joins and conditions.
+     */
+    private static final String BEST_PER_CATEGORY = """
             SELECT r.id, r.title, r.for_breakfast, r.for_lunch, r.for_dinner, r.total_time_minutes,
                    r.cuisine_id, cu.name AS cuisine_name, r.category_id,
                    ARRAY(SELECT ri.ingredient_id FROM recipe_ingredients ri
                           WHERE ri.recipe_id = r.id ORDER BY ri.position LIMIT 5) AS ingredient_ids,
                    ARRAY(SELECT i.name FROM recipe_ingredients ri JOIN ingredients i ON i.id = ri.ingredient_id
                           WHERE ri.recipe_id = r.id ORDER BY ri.position LIMIT 5) AS ingredient_names
-              FROM recipes r
+              FROM (SELECT s.*, row_number() OVER (PARTITION BY s.category_id
+                                                   ORDER BY s.preferred DESC, s.score, s.id) AS place
+                      FROM (SELECT r.id, r.category_id, (r.cuisine_id IN (:preferred)) AS preferred, %1$s AS score
+                              FROM recipes r %2$s) s) best
+              JOIN recipes r ON r.id = best.id
               LEFT JOIN cuisines cu ON cu.id = r.cuisine_id
+             WHERE best.place <= :k
+             ORDER BY best.preferred DESC, best.score, best.id
             """;
-    /** Preferred cuisine first, then rating, then id (research R5). */
-    private static final String SQL_ORDER = """
-             ORDER BY (r.cuisine_id IN (:preferred)) DESC, r.rating_avg DESC, r.id
-             LIMIT :k
-            """;
+    private static final String BY_RATING = "-r.rating_avg";
 
     private final NamedParameterJdbcTemplate jdbc;
 
@@ -44,40 +50,44 @@ public class CandidateQuery {
         this.jdbc = jdbc;
     }
 
-    /** The {@code k} recipes among {@code ids} closest to {@code query}; only vectors of {@code model} count. */
-    public List<Candidate> nearest(Collection<Long> ids, float[] query, String model, int k) {
+    /**
+     * The {@code k} recipes of each category closest to {@code query} among {@code ids}, preferred cuisine first, then
+     * by distance; only vectors of {@code model} count.
+     */
+    public List<Candidate> nearest(Collection<Long> ids, float[] query, Set<Long> preferredCuisineIds, String model,
+                                   int k) {
         if (ids.isEmpty()) {
             return List.of();
         }
-        MapSqlParameterSource params = new MapSqlParameterSource()
-                .addValue("ids", ids).addValue("query", new PGvector(query)).addValue("model", model).addValue("k", k);
-        return jdbc.query(SELECT + """
+        return jdbc.query(BEST_PER_CATEGORY.formatted("e.embedding <=> :query", """
                   JOIN recipe_embeddings e ON e.recipe_id = r.id AND e.model = :model
                  WHERE r.id IN (:ids)
-                 ORDER BY e.embedding <=> :query, r.id
-                 LIMIT :k
-                """, params, (rs, rowNum) -> candidate(rs));
+                """), sqlParams(ids, preferredCuisineIds, k).addValue("query", new PGvector(query))
+                .addValue("model", model), (rs, rowNum) -> candidate(rs));
     }
 
-    /** Recipes among {@code ids} with no vector of {@code model} yet (FR-029), in SQL order. */
+    /** {@link #bySql} for the recipes among {@code ids} with no vector of {@code model} yet (FR-029). */
     public List<Candidate> withoutEmbedding(Collection<Long> ids, Set<Long> preferredCuisineIds, String model, int k) {
         if (ids.isEmpty()) {
             return List.of();
         }
-        return jdbc.query(SELECT + """
+        return jdbc.query(BEST_PER_CATEGORY.formatted(BY_RATING, """
                  WHERE r.id IN (:ids)
                    AND NOT EXISTS (SELECT 1 FROM recipe_embeddings e WHERE e.recipe_id = r.id AND e.model = :model)
-                """ + SQL_ORDER, sqlParams(ids, preferredCuisineIds, k).addValue("model", model),
+                """), sqlParams(ids, preferredCuisineIds, k).addValue("model", model),
                 (rs, rowNum) -> candidate(rs));
     }
 
-    /** Ranking without vectors, used when the embedding provider is unavailable. */
+    /**
+     * Ranking without vectors, used when the embedding provider is unavailable: {@code k} recipes of each category,
+     * preferred cuisine first, then rating, then id (research R5).
+     */
     public List<Candidate> bySql(Collection<Long> ids, Set<Long> preferredCuisineIds, int k) {
         if (ids.isEmpty()) {
             return List.of();
         }
-        return jdbc.query(SELECT + " WHERE r.id IN (:ids)\n" + SQL_ORDER, sqlParams(ids, preferredCuisineIds, k),
-                (rs, rowNum) -> candidate(rs));
+        return jdbc.query(BEST_PER_CATEGORY.formatted(BY_RATING, " WHERE r.id IN (:ids)"),
+                sqlParams(ids, preferredCuisineIds, k), (rs, rowNum) -> candidate(rs));
     }
 
     /** Names of the given cuisines, for the query text and the prompt. */

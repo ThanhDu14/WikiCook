@@ -81,7 +81,7 @@ class GenerationServiceTest {
         order.verify(f.eligible).eligibleByMeal(eq(EnumSet.allOf(Meal.class)), eq(constraints(4).restrictions()),
                 eq(null));
         order.verify(f.candidateService).candidates(anyMap(), eq(Map.of(Meal.BREAKFAST, 2, Meal.LUNCH, 1,
-                Meal.DINNER, 2)), eq(constraints(4)));
+                Meal.DINNER, 2)), eq(constraints(4)), any());
         order.verify(f.eligible).stillEligible(anyCollection(), eq(constraints(4).restrictions()));
         order.verify(f.quota).finish(ROW, AiOutcome.AI_DRAFT, true, 0, null);
         assertThat(llm.requests()).hasSize(1);
@@ -274,7 +274,7 @@ class GenerationServiceTest {
     @SuppressWarnings("unchecked")
     private Map<Meal, List<Long>> eligiblePassedToRetrieval() {
         org.mockito.ArgumentCaptor<Map<Meal, List<Long>>> eligible = org.mockito.ArgumentCaptor.forClass(Map.class);
-        verify(f.candidateService).candidates(eligible.capture(), anyMap(), any());
+        verify(f.candidateService).candidates(eligible.capture(), anyMap(), any(), any());
         return eligible.getValue();
     }
 
@@ -336,5 +336,61 @@ class GenerationServiceTest {
 
         assertThat(draft.items()).hasSize(REQUESTED.size());
         assertThat(draft.alternatives()).isEmpty();
+    }
+
+    /** Breakfast candidates: 1–3 all of category 1, 4 and 5 of categories 2 and 3. */
+    private void breakfastWithRepeats() {
+        List<com.wikicook.aiplanner.domain.Candidate> list = f.candidates.get(Meal.BREAKFAST);
+        for (int i = 0; i < list.size(); i++) {
+            long category = i < 3 ? 1 : i - 1;
+            list.set(i, new com.wikicook.aiplanner.domain.Candidate(i + 1, "Món " + (i + 1), Set.of(Meal.BREAKFAST),
+                    20, null, null, category, List.of(), List.of(), i));
+        }
+    }
+
+    private static List<Long> breakfasts(DraftResponse draft) {
+        return draft.items().stream().filter(item -> item.meal() == Meal.BREAKFAST).map(DraftItemDto::recipeId).toList();
+    }
+
+    @Test
+    void anAiAnswerThatRepeatsAKindOfDishIsVaried_R7a() {
+        breakfastWithRepeats();
+        llm.thenReply(validReply()); // breakfasts 1 and 2, same category
+
+        DraftResponse draft = service.generate(USER, WEEK, request());
+
+        assertThat(breakfasts(draft)).hasSize(2).containsAnyOf(1L, 2L).containsAnyOf(4L, 5L);
+        assertThat(draft.mode()).isEqualTo(DraftMode.AI);
+        assertThat(draft.items()).allSatisfy(item -> assertThat(item.source()).isEqualTo(ItemSource.AI));
+        assertThat(draft.removedPicks()).isZero(); // a swap for variety is not a broken rule
+        assertThat(draft.chooseSlots()).isEmpty();
+    }
+
+    @Test
+    void aReplacementIsCheckedAgainstTheHardRulesNow_R7a() {
+        breakfastWithRepeats();
+        // 4 and 5 broke a rule since step 1 (edited or archived during the generation)
+        when(f.eligible.stillEligible(anyCollection(), any())).thenAnswer(call -> {
+            Set<Long> ok = new HashSet<>(call.<java.util.Collection<Long>>getArgument(0));
+            ok.removeAll(Set.of(4L, 5L));
+            return ok;
+        });
+        llm.thenReply(validReply());
+
+        DraftResponse draft = service.generate(USER, WEEK, request());
+
+        assertThat(breakfasts(draft)).hasSize(2).doesNotContain(4L, 5L);
+        assertThat(draft.removedPicks()).isZero();
+    }
+
+    @Test
+    void aBadPickStaysAChooseSlotAfterVarying_US3() {
+        breakfastWithRepeats();
+        llm.thenReply(validReply().replace("\"recipeId\":2}", "\"recipeId\":999}"));
+
+        DraftResponse draft = service.generate(USER, WEEK, request());
+
+        assertThat(draft.chooseSlots()).containsExactly(GenerationFixture.TUE_BREAKFAST);
+        assertThat(draft.removedPicks()).isEqualTo(1);
     }
 }

@@ -55,13 +55,13 @@ class CandidateServiceTest {
     void vectorsAskTwiceKAndKeepKVariedRecipes() {
         when(embedding.embed(anyString(), any())).thenReturn(new float[] {1f});
         when(embedding.model()).thenReturn("m");
-        when(query.nearest(anyCollection(), any(), eq("m"), anyInt())).thenReturn(crowded());
+        when(query.nearest(anyCollection(), any(), anySet(), eq("m"), anyInt())).thenReturn(crowded());
         when(query.withoutEmbedding(anyCollection(), anySet(), eq("m"), anyInt())).thenReturn(List.of());
 
-        List<Candidate> lunch = service.candidates(Map.of(Meal.LUNCH, IDS), Map.of(Meal.LUNCH, 1), NONE)
+        List<Candidate> lunch = service.candidates(Map.of(Meal.LUNCH, IDS), Map.of(Meal.LUNCH, 1), NONE, null)
                 .get(Meal.LUNCH);
 
-        verify(query).nearest(IDS, new float[] {1f}, "m", 2 * CandidateService.MIN_K);
+        verify(query).nearest(IDS, new float[] {1f}, Set.of(), "m", 2 * CandidateService.MIN_K);
         assertThat(lunch).hasSize(CandidateService.MIN_K);
         assertThat(lunch.getFirst().recipeId()).isEqualTo(1L); // the closest stays first
         assertThat(categories(lunch)).isGreaterThan(categories(crowded().subList(0, CandidateService.MIN_K)));
@@ -74,7 +74,7 @@ class CandidateServiceTest {
         when(embedding.embed(anyString(), any())).thenThrow(new AiUnavailableException("down"));
         when(query.bySql(anyCollection(), anySet(), anyInt())).thenReturn(crowded());
 
-        List<Candidate> lunch = service.candidates(Map.of(Meal.LUNCH, IDS), Map.of(Meal.LUNCH, 1), NONE)
+        List<Candidate> lunch = service.candidates(Map.of(Meal.LUNCH, IDS), Map.of(Meal.LUNCH, 1), NONE, null)
                 .get(Meal.LUNCH);
 
         verify(query).bySql(IDS, Set.of(), 2 * CandidateService.MIN_K);
