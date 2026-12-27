@@ -237,14 +237,27 @@ describe('RecipeDetailPage (060 T037, W-NU01)', () => {
     expect(document.querySelector('a[href^="javascript" i]')).toBeNull();
   });
 
-  it('shows neither the source credit nor where the allergens come from', async () => {
+  it('credits the imported recipe with a safe link', async () => {
     server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe())));
     renderPage();
 
-    await screen.findByText('Chưa có số liệu dinh dưỡng');
-    expect(screen.queryByText(/Nguồn:|angingon/)).not.toBeInTheDocument();
+    const link = await screen.findByRole('link', { name: 'angingon.com' });
+    expect(link).toHaveAttribute('href', 'https://angingon.com/ga-kho-gung');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     expect(screen.queryByText(/Theo danh mục nguyên liệu/)).not.toBeInTheDocument();
   });
+
+  it.each(['javascript:alert(document.cookie)', ' JavaScript:alert(1)', 'data:text/html,<script>alert(1)</script>', 'not a url'])(
+    'credits the source as plain text, never a link, when its url is %j',
+    async (url) => {
+      server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe({ source: { name: 'angingon.com', url } }))));
+      renderPage();
+
+      expect((await screen.findAllByText('angingon.com')).length).toBeGreaterThan(0);
+      expect(screen.queryByRole('link', { name: 'angingon.com' })).toBeNull();
+      expect(document.querySelector('a[href^="javascript" i], a[href^="data" i]')).toBeNull();
+    },
+  );
 
   it('renders user text as text, never as HTML', async () => {
     server.use(

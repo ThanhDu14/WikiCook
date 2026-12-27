@@ -94,6 +94,7 @@ test('normal detail, cover/step image and video fit 360 px @phone', async ({ pag
   await page.goto('/recipes/101');
   await expect(page.getByRole('heading', { name: 'Gà kho gừng', level: 1 })).toBeVisible();
   await expect(page.getByRole('img', { name: 'Bước 1 – ảnh 1' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Nguồn mẫu' })).toHaveAttribute('href', 'https://source.example.test/recipe');
   await capture(page, info, 'normal-360');
   await noOverflow(page);
   for (const target of [page.getByRole('img', { name: 'Gà kho gừng' }), page.getByRole('img', { name: 'Bước 1 – ảnh 1' }), page.getByTitle('Video: Gà kho gừng')]) {

@@ -20,6 +20,7 @@ export const detailText = {
   video: 'Video',
   reviews: 'Đánh giá',
   optional: '(tùy chọn)',
+  source: 'Nguồn:',
   tip: 'Mẹo',
   showMore: 'Xem thêm',
   showLess: 'Thu gọn',

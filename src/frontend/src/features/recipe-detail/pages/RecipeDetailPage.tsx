@@ -14,6 +14,7 @@ import { Icon } from '@/shared/ui/Icon';
 import { recipeDetailApi } from '../api';
 import { BlockSlot } from '../components/BlockSlot';
 import { RecipeFacts } from '../components/RecipeFacts';
+import { SourceCredit } from '../components/SourceCredit';
 import { StepList } from '../components/StepList';
 import { VideoPlayer } from '../components/VideoPlayer';
 import { videoEmbedUrl } from '../lib/video';
@@ -209,7 +210,9 @@ export function RecipeDetailPage() {
           {eyebrow && <p className="wk-eyebrow">{eyebrow}</p>}
           <h1 ref={heading} tabIndex={-1} className="wk-display">{title}</h1>
           <RecipeFacts recipe={recipe} />
-          {!recipe.source && (
+          {recipe.source ? (
+            <SourceCredit source={recipe.source} />
+          ) : (
             <span className="wk-byline">
               <Icon name="chef" size={16} />
               {recipe.author.displayName}
