@@ -10,6 +10,8 @@ import com.wikicook.ai.llm.LlmClient;
 import com.wikicook.ai.llm.LlmRequest;
 import com.wikicook.ai.llm.LlmResult;
 import com.wikicook.ai.quota.AiQuotaService;
+import com.wikicook.ai.quota.AiRequestRepository;
+import com.wikicook.ai.testing.MutableClock;
 import com.wikicook.nutrition.NutritionSeed;
 import com.wikicook.nutrition.domain.FailureReason;
 import com.wikicook.nutrition.domain.NutritionStatus;
@@ -71,6 +73,7 @@ class NutritionPrecomputeIT extends AbstractPostgresIT {
     private final Deque<Object> script = new ArrayDeque<>();
     private final List<LlmRequest> requests = new ArrayList<>();
     private final List<Duration> sleeps = new ArrayList<>();
+    private LlmClient llm;
     private NutritionPrecompute precompute;
     private long a;
     private long b;
@@ -81,7 +84,7 @@ class NutritionPrecomputeIT extends AbstractPostgresIT {
         NutritionSeed seed = new NutritionSeed(jdbc);
         a = seed.recipeA();
         b = seed.recipeB();
-        LlmClient llm = (request, timeout, token) -> {
+        llm = (request, timeout, token) -> {
             requests.add(request);
             assertThat(jdbc.queryForObject(
                     "SELECT count(*) FROM ai_requests WHERE feature = 'NUTRITION' AND called_llm", Integer.class))
@@ -93,8 +96,24 @@ class NutritionPrecomputeIT extends AbstractPostgresIT {
             return new LlmResult((String) step, "fake");
         };
         precompute = new NutritionPrecompute(jdbc, inputs, prompts, llm, validator, estimations, rows, quota,
-                new LlmPacer(Duration.ZERO, Clock.systemUTC(), sleeps::add), ai, transaction, Clock.systemUTC(), json,
-                sleeps::add);
+                Duration.ZERO, ai, transaction, Clock.systemUTC(), json, sleeps::add);
+    }
+
+    @Test
+    void retryWaitsForTheRestOfTheSharedInterval(@Autowired AiRequestRepository history)
+            throws InterruptedException {
+        MutableClock time = new MutableClock(java.time.Instant.parse("2026-12-27T01:00:00Z"));
+        AiQuotaService shared = new AiQuotaService(history, transaction, ai.dailyCap(), time);
+        NutritionPrecompute paced = new NutritionPrecompute(jdbc, inputs, prompts, llm, validator, estimations, rows,
+                shared, Duration.ofSeconds(8), ai, transaction, time, json, delay -> {
+                    sleeps.add(delay);
+                    time.set(time.instant().plus(delay));
+                });
+        script.add(new AiOverloadedException("HTTP 503"));
+        script.add("[" + A + "]");
+
+        assertThat(paced.run(List.of(a), 10)).isEqualTo(new NutritionPrecompute.Summary(1, 0, 2, false));
+        assertThat(sleeps).containsExactly(Duration.ofSeconds(5), Duration.ofSeconds(3));
     }
 
     @Test
@@ -195,6 +214,17 @@ class NutritionPrecomputeIT extends AbstractPostgresIT {
         assertThat(requests).as("one try after the minute, then no more").hasSize(2);
         assertThat(sleeps).contains(NutritionPrecompute.QUOTA_WAIT);
         assertThat(precompute.pending(10_000)).contains(a, b);
+    }
+
+    @Test
+    void runsSideBySideShareTheRecipesWithoutOverlap() {
+        List<Long> parts = new ArrayList<>();
+        for (int shard = 0; shard < 4; shard++) {
+            parts.addAll(precompute.pending(10_000, shard, 4));
+        }
+
+        assertThat(parts).contains(a, b).doesNotHaveDuplicates()
+                .containsExactlyInAnyOrderElementsOf(precompute.pending(10_000));
     }
 
     @Test

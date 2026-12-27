@@ -105,6 +105,52 @@ class AiQuotaServiceIT extends AbstractPostgresIT {
     }
 
     @Test
+    void parallelImportsShareOneIntervalAndWaitingTakesNoQuota() throws Exception {
+        Duration interval = Duration.ofSeconds(4);
+        CountDownLatch start = new CountDownLatch(1);
+        List<Future<AiQuotaService.ImportSlot>> attempts = new ArrayList<>();
+        try (ExecutorService pool = Executors.newFixedThreadPool(8)) {
+            for (int i = 0; i < 8; i++) {
+                AiQuotaService worker = service(10);
+                attempts.add(pool.submit(() -> {
+                    start.await();
+                    return worker.tryReserveNutritionImport(recipeId, interval);
+                }));
+            }
+            start.countDown();
+            int sent = 0;
+            for (var attempt : attempts) {
+                var slot = attempt.get();
+                if (slot.reservation() == null) {
+                    assertThat(slot.retryAfter()).isEqualTo(interval);
+                } else {
+                    assertThat(slot.reservation().llmAllowed()).isTrue();
+                    sent++;
+                }
+            }
+            assertThat(sent).isOne();
+        }
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM ai_requests", Integer.class)).isOne();
+        clock.set(NOW.plusSeconds(3));
+        service(10).recordNutritionImport(recipeId, AiOutcome.SUCCESS, null);
+        assertThat(service(10).tryReserveNutritionImport(recipeId, interval).retryAfter())
+                .isEqualTo(Duration.ofSeconds(1));
+        clock.set(NOW.plusSeconds(4));
+        assertThat(service(10).tryReserveNutritionImport(recipeId, interval).reservation().llmAllowed()).isTrue();
+        assertThat(repository.countCalledLlmSince(AiFeature.NUTRITION, NOW)).isEqualTo(2);
+    }
+
+    @Test
+    void exhaustedImportQuotaStopsImmediatelyEvenDuringTheInterval() {
+        Duration interval = Duration.ofSeconds(4);
+        assertThat(service(4).tryReserveNutritionImport(recipeId, interval).reservation().llmAllowed()).isTrue();
+        var refused = service(4).tryReserveNutritionImport(recipeId, interval);
+        assertThat(refused.retryAfter()).isZero();
+        assertThat(refused.reservation().llmAllowed()).isFalse();
+        assertThat(repository.countCalledLlmSince(AiFeature.NUTRITION, NOW)).isOne();
+    }
+
+    @Test
     void finishRecordsOutcome() {
         AiQuotaService service = service(10);
         long draft = reservePlanner(service).requestRowId();

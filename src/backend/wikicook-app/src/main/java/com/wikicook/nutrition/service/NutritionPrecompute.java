@@ -11,11 +11,10 @@ import com.wikicook.ai.config.AiProperties;
 import com.wikicook.ai.llm.CancellationToken;
 import com.wikicook.ai.llm.LlmClient;
 import com.wikicook.ai.llm.LlmRequest;
-import com.wikicook.ai.quota.AiFeature;
 import com.wikicook.ai.quota.AiOutcome;
 import com.wikicook.ai.quota.AiQuotaService;
-import com.wikicook.ai.quota.AiTrigger;
 import com.wikicook.ai.quota.Reservation;
+import com.wikicook.nutrition.config.NutritionProperties;
 import com.wikicook.nutrition.domain.FailureReason;
 import com.wikicook.nutrition.repository.RecipeNutritionRepository;
 import com.wikicook.nutrition.service.ValidationResult.Accepted;
@@ -63,7 +62,7 @@ public class NutritionPrecompute {
     private final EstimationService estimations;
     private final RecipeNutritionRepository rows;
     private final AiQuotaService quota;
-    private final LlmPacer pacer;
+    private final Duration minInterval;
     private final Duration timeout;
     private final TransactionTemplate transaction;
     private final Clock clock;
@@ -73,15 +72,16 @@ public class NutritionPrecompute {
     @Autowired
     public NutritionPrecompute(JdbcTemplate jdbc, EstimationInputBuilder inputs, NutritionPromptBuilder prompts,
                                LlmClient llm, NutritionValidator validator, EstimationService estimations,
-                               RecipeNutritionRepository rows, AiQuotaService quota, LlmPacer pacer, AiProperties ai,
+                               RecipeNutritionRepository rows, AiQuotaService quota, NutritionProperties nutrition,
+                               AiProperties ai,
                                TransactionTemplate transaction, Clock clock, ObjectMapper json) {
-        this(jdbc, inputs, prompts, llm, validator, estimations, rows, quota, pacer, ai, transaction, clock, json,
-                Sleeper.THREAD);
+        this(jdbc, inputs, prompts, llm, validator, estimations, rows, quota, nutrition.minInterval(), ai,
+                transaction, clock, json, Sleeper.THREAD);
     }
 
     NutritionPrecompute(JdbcTemplate jdbc, EstimationInputBuilder inputs, NutritionPromptBuilder prompts,
                         LlmClient llm, NutritionValidator validator, EstimationService estimations,
-                        RecipeNutritionRepository rows, AiQuotaService quota, LlmPacer pacer, AiProperties ai,
+                        RecipeNutritionRepository rows, AiQuotaService quota, Duration minInterval, AiProperties ai,
                         TransactionTemplate transaction, Clock clock, ObjectMapper json, Sleeper sleeper) {
         this.jdbc = jdbc;
         this.inputs = inputs;
@@ -91,7 +91,7 @@ public class NutritionPrecompute {
         this.estimations = estimations;
         this.rows = rows;
         this.quota = quota;
-        this.pacer = pacer;
+        this.minInterval = minInterval;
         this.timeout = ai.llm().timeout();
         this.transaction = transaction;
         this.clock = clock;
@@ -101,18 +101,24 @@ public class NutritionPrecompute {
 
     /** Newest first, the order of the search page. Estimates the AI got wrong are left to an administrator. */
     List<Long> pending(int limit) {
+        return pending(limit, 0, 1);
+    }
+
+    /** Only the recipes of one part out of {@code shards}, so that runs side by side never ask for the same recipe. */
+    List<Long> pending(int limit, int shard, int shards) {
         return jdbc.queryForList("""
                 SELECT r.id FROM recipes r LEFT JOIN recipe_nutrition n ON n.recipe_id = r.id
                  WHERE r.status = 'PUBLISHED'
                    AND (n.recipe_id IS NULL OR (n.status = 'FAILED' AND n.last_error IN
                         ('AI_ERROR', 'TIMEOUT', 'INTERRUPTED', 'USAGE_CAP', 'QUEUE_FULL')))
+                   AND mod(r.id, ?) = ?
                  ORDER BY r.published_at DESC, r.id DESC
                  LIMIT ?
-                """, Long.class, limit);
+                """, Long.class, shards, shard, limit);
     }
 
-    public Summary run(int limit, int batchSize) throws InterruptedException {
-        return run(pending(limit), batchSize);
+    public Summary run(int limit, int batchSize, int shard, int shards) throws InterruptedException {
+        return run(pending(limit, shard, shards), batchSize);
     }
 
     Summary run(List<Long> recipeIds, int batchSize) throws InterruptedException {
@@ -140,9 +146,7 @@ public class NutritionPrecompute {
             Map<Integer, JsonNode> replies;
             Reservation reservation;
             for (int sends = 1; ; sends++) {
-                pacer.awaitTurn();
-                reservation = quota.reserveForRecipe(AiFeature.NUTRITION, AiTrigger.IMPORT,
-                        batch.getFirst().recipeId(), null);
+                reservation = awaitReservation(batch.getFirst().recipeId());
                 if (!reservation.llmAllowed()) {
                     markCapped(items.subList(from, items.size()), reservation);
                     log.warn("Nutrition precompute: daily nutrition cap reached; no further calls");
@@ -182,6 +186,17 @@ public class NutritionPrecompute {
                     Math.min(from + batchSize, items.size()), items.size(), stored, rejected, calls);
         }
         return new Summary(stored, rejected, calls, false);
+    }
+
+    /** Each send, including a retry, competes for the same slot. Never hold a database lock during sleep. */
+    private Reservation awaitReservation(long recipeId) throws InterruptedException {
+        while (true) {
+            var slot = quota.tryReserveNutritionImport(recipeId, minInterval);
+            if (slot.reservation() != null) {
+                return slot.reservation();
+            }
+            sleeper.sleep(slot.retryAfter());
+        }
     }
 
     /**
