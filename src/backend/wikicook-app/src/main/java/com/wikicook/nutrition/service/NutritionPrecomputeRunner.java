@@ -24,19 +24,28 @@ class NutritionPrecomputeRunner implements ApplicationRunner {
     private final ConfigurableApplicationContext context;
     private final int limit;
     private final int batchSize;
+    private final int shard;
+    private final int shards;
 
     NutritionPrecomputeRunner(NutritionPrecompute precompute, ConfigurableApplicationContext context,
                               @Value("${wikicook.ai.nutrition.precompute.limit}") int limit,
-                              @Value("${wikicook.ai.nutrition.precompute.batch-size:10}") int batchSize) {
+                              @Value("${wikicook.ai.nutrition.precompute.batch-size:10}") int batchSize,
+                              @Value("${wikicook.ai.nutrition.precompute.shard:0}") int shard,
+                              @Value("${wikicook.ai.nutrition.precompute.shards:1}") int shards) {
+        if (shards < 1 || shard < 0 || shard >= shards) {
+            throw new IllegalArgumentException("precompute.shard must be between 0 and precompute.shards - 1");
+        }
         this.precompute = precompute;
         this.context = context;
         this.limit = limit;
         this.batchSize = Math.clamp(batchSize, 1, 20);
+        this.shard = shard;
+        this.shards = shards;
     }
 
     @Override
     public void run(ApplicationArguments args) throws InterruptedException {
-        NutritionPrecompute.Summary summary = precompute.run(limit, batchSize);
+        NutritionPrecompute.Summary summary = precompute.run(limit, batchSize, shard, shards);
         log.info("Nutrition precompute finished: {}", summary);
         System.exit(SpringApplication.exit(context, () -> summary.stoppedEarly() ? 2 : 0));
     }

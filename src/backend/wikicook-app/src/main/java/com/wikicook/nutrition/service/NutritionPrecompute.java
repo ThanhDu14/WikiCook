@@ -101,18 +101,24 @@ public class NutritionPrecompute {
 
     /** Newest first, the order of the search page. Estimates the AI got wrong are left to an administrator. */
     List<Long> pending(int limit) {
+        return pending(limit, 0, 1);
+    }
+
+    /** Only the recipes of one part out of {@code shards}, so that runs side by side never ask for the same recipe. */
+    List<Long> pending(int limit, int shard, int shards) {
         return jdbc.queryForList("""
                 SELECT r.id FROM recipes r LEFT JOIN recipe_nutrition n ON n.recipe_id = r.id
                  WHERE r.status = 'PUBLISHED'
                    AND (n.recipe_id IS NULL OR (n.status = 'FAILED' AND n.last_error IN
                         ('AI_ERROR', 'TIMEOUT', 'INTERRUPTED', 'USAGE_CAP', 'QUEUE_FULL')))
+                   AND mod(r.id, ?) = ?
                  ORDER BY r.published_at DESC, r.id DESC
                  LIMIT ?
-                """, Long.class, limit);
+                """, Long.class, shards, shard, limit);
     }
 
-    public Summary run(int limit, int batchSize) throws InterruptedException {
-        return run(pending(limit), batchSize);
+    public Summary run(int limit, int batchSize, int shard, int shards) throws InterruptedException {
+        return run(pending(limit, shard, shards), batchSize);
     }
 
     Summary run(List<Long> recipeIds, int batchSize) throws InterruptedException {

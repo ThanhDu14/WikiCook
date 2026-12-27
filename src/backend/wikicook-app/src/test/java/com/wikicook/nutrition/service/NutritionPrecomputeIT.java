@@ -198,6 +198,17 @@ class NutritionPrecomputeIT extends AbstractPostgresIT {
     }
 
     @Test
+    void runsSideBySideShareTheRecipesWithoutOverlap() {
+        List<Long> parts = new ArrayList<>();
+        for (int shard = 0; shard < 4; shard++) {
+            parts.addAll(precompute.pending(10_000, shard, 4));
+        }
+
+        assertThat(parts).contains(a, b).doesNotHaveDuplicates()
+                .containsExactlyInAnyOrderElementsOf(precompute.pending(10_000));
+    }
+
+    @Test
     void anOverloadedProviderIsAskedAgain() throws InterruptedException {
         script.add(new AiOverloadedException("Gemini returned HTTP 503"));
         script.add("[" + A + "]");
