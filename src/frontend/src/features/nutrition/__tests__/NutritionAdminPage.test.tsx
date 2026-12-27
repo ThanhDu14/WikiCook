@@ -181,6 +181,37 @@ describe('NutritionAdminPage (T064)', () => {
     expect(within(dialog).getByText('Quản trị A')).toBeInTheDocument();
   });
 
+  it.each([
+    ['history', text.admin.page.history],
+    ['hide', text.admin.page.hide],
+  ])('the %s dialog takes the focus, closes with Escape and gives the focus back', async (_name, opener) => {
+    serve([row({})]);
+    server.use(http.get('/api/v1/admin/nutrition/:id/attempts', () => HttpResponse.json([])));
+    render(<NutritionAdminPage />);
+    await screen.findByText('Phở bò');
+    const button = screen.getByRole('button', { name: opener });
+
+    await userEvent.click(button);
+    const dialog = screen.getByRole('dialog');
+    expect(dialog.contains(document.activeElement)).toBe(true);
+    await userEvent.tab();
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(dialog.contains(document.activeElement)).toBe(true);
+    await userEvent.keyboard('{Escape}');
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(button).toHaveFocus();
+  });
+
+  it('scrolls the table sideways on a phone instead of squeezing its columns', async () => {
+    serve([row({})]);
+    render(<NutritionAdminPage />);
+    await screen.findByText('Phở bò');
+
+    expect(screen.getByRole('table').parentElement).toHaveClass('admin-table-scroll');
+  });
+
   it('says the page is for administrators on 403', async () => {
     server.use(
       http.get('/api/v1/admin/nutrition', () =>

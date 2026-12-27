@@ -3,6 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { mockSearchOptions } from '../__tests__/handlers';
 import { FilterPanel } from './FilterPanel';
 
+/** Opens a closed group of the panel. */
+const openGroup = (name: RegExp) => userEvent.click(screen.getByRole('button', { name, expanded: false }));
+
 describe('FilterPanel (T031, US2)', () => {
   it('renders filter groups dynamically from options without hardcoding taxonomy', () => {
     render(
@@ -28,7 +31,7 @@ describe('FilterPanel (T031, US2)', () => {
     const handleChange = vi.fn();
     const { rerender } = render(<FilterPanel options={mockSearchOptions} selected={{}} onChange={handleChange} />);
 
-    expect(screen.getByText('Calo mỗi phần · AI ước tính')).toBeInTheDocument();
+    await openGroup(/^Calo mỗi phần · AI ước tính/);
     for (const label of ['Dưới 300 kcal', '300–500 kcal', '500–800 kcal', 'Trên 800 kcal']) {
       expect(screen.getByRole('button', { name: label })).toBeInTheDocument();
     }
@@ -48,7 +51,8 @@ describe('FilterPanel (T031, US2)', () => {
     const handleChange = vi.fn();
     const diet = mockSearchOptions.diets![0];
     const { rerender } = render(<FilterPanel options={mockSearchOptions} selected={{}} onChange={handleChange} />);
-    const chip = () => screen.getAllByRole('button').find((b) => b.getAttribute('aria-pressed') !== null && b.closest('div')?.previousElementSibling?.textContent === 'Chế độ ăn')!;
+    const chip = () => screen.getByRole('button', { name: 'Món chay' });
+    await openGroup(/^Chế độ ăn/);
 
     await userEvent.click(chip());
     expect(handleChange).toHaveBeenCalledWith(expect.objectContaining({ diet }));
@@ -101,6 +105,21 @@ describe('FilterPanel (T031, US2)', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Đặt lại' }));
     expect(handleChange).toHaveBeenCalledWith({});
+  });
+
+  it('keeps long groups closed and names what is chosen in them', async () => {
+    render(<FilterPanel options={mockSearchOptions} selected={{ cuisine: ['viet-nam'] }} onChange={vi.fn()} />);
+
+    expect(screen.queryByRole('button', { name: 'Chiên' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Ẩm thực', expanded: true }));
+    expect(screen.queryByRole('button', { name: 'Nhật Bản' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Ẩm thực Việt Nam', expanded: false })).toBeInTheDocument();
+  });
+
+  it('offers "Đặt lại" only when something is chosen', () => {
+    render(<FilterPanel options={mockSearchOptions} selected={{ q: 'ga' }} onChange={vi.fn()} />);
+
+    expect(screen.queryByRole('button', { name: 'Đặt lại' })).not.toBeInTheDocument();
   });
 
   it('ensures chips have at least 44px touch targets for accessibility (NFR-002)', () => {

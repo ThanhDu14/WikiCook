@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Icon as UiIcon } from '@/shared/ui/Icon';
 import { vi } from '../strings.vi';
 import type { Day, Meal, PlanItem } from '../types';
 import { DishPhoto } from './DishPhoto';
@@ -11,7 +12,7 @@ interface Props {
   meal: Meal;
   item: PlanItem;
   onOpen: () => void;
-  /** Smaller picture and name when the meal has several dishes. */
+  /** A thumbnail beside the name when the meal has several dishes. */
   dense?: boolean;
   /** "Thay món" and "Xóa" right on a dish that is no longer available (US6-1, W-MP01 `wk-slot--needs`). */
   onReplace?: () => void;
@@ -20,16 +21,28 @@ interface Props {
   touch?: boolean;
 }
 
-function meta(item: PlanItem) {
-  const parts = [];
-  if (item.totalTimeMinutes) parts.push(vi.minutes(item.totalTimeMinutes));
-  // a draft dish without servings takes the household size when it is saved
-  if (item.servings > 0) parts.push(vi.portions(item.servings));
-  return parts.join(' · ');
+/** Cooking time and servings; a draft dish without servings takes the household size when it is saved. */
+function DishMeta({ item }: { item: PlanItem }) {
+  return (
+    <span className="mp-dish__meta">
+      {item.totalTimeMinutes ? (
+        <span>
+          <UiIcon name="clock" size={16} />
+          {vi.minutes(item.totalTimeMinutes)}
+        </span>
+      ) : null}
+      {item.servings > 0 && (
+        <span>
+          <UiIcon name="users" size={16} />
+          {vi.portions(item.servings)}
+        </span>
+      )}
+    </span>
+  );
 }
 
 /**
- * One dish of a meal, as in W-MP01: a compact card (picture, name linking to the recipe, time and servings).
+ * One dish of a meal, as in W-MP01: a card led by its picture (then name linking to the recipe, time and servings).
  * Clicking it opens its menu. The "⋮" menu button, its only control, stays out of sight until the dish is hovered
  * or focused, so the grid looks like the screen and still works with the keyboard (T045, NFR-003).
  * A dish whose recipe was archived or deleted keeps its name, does not link to the recipe and offers
@@ -38,9 +51,9 @@ function meta(item: PlanItem) {
 export function SlotCard({ day, meal, item, onOpen, dense = false, onReplace, onRemove, touch = false }: Props) {
   const [explained, setExplained] = useState(false);
   const label = vi.slotLabel(vi.dayLong[day], vi.mealLong[meal], item.recipeName);
-  const photo = dense ? 32 : 44;
-  const titleClass = `wk-card__title ${dense ? 'line-clamp-2' : 'line-clamp-3'}`;
-  const titleStyle = { fontSize: dense ? 13 : 14, lineHeight: dense ? '17px' : '18px' };
+  // the photo leads: over the name in the grid, large beside it on a phone, a thumbnail in a full meal
+  const layout = touch ? 'mp-dish--touch' : dense ? 'mp-dish--dense' : '';
+  const titleClass = 'wk-card__title line-clamp-2';
   return (
     // Clicking anywhere on the dish is a pointer shortcut; keyboard users reach the same menu through its button.
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
@@ -52,25 +65,24 @@ export function SlotCard({ day, meal, item, onOpen, dense = false, onReplace, on
         if (!(event.target as HTMLElement).closest('a, button')) onOpen();
       }}
     >
-      <div className="wk-card wk-card--compact" style={{ alignItems: 'flex-start', gap: dense ? 8 : undefined, paddingRight: touch ? 44 : undefined }}>
+      <div className={`wk-card wk-card--compact mp-dish ${layout}`.trim()}>
         {item.available ? (
-          <DishPhoto url={item.coverImageUrl} name={item.recipeName} size={photo} />
+          <DishPhoto url={item.coverImageUrl} name={item.recipeName} />
         ) : (
-          <div className="wk-photo wk-photo--cream" role="img" aria-label={vi.noPhoto} style={{ width: photo, height: photo }}>
+          <div className="wk-photo wk-photo--cream" role="img" aria-label={vi.noPhoto}>
             <Icon name="warning" />
           </div>
         )}
         <div className="wk-card__body min-w-0">
           {item.available && item.recipeId ? (
-            <Link to={`/recipes/${item.recipeId}`} className={titleClass} style={titleStyle} title={item.recipeName}>
+            <Link to={`/recipes/${item.recipeId}`} className={titleClass} title={item.recipeName}>
               {dishName(item.recipeName)}
             </Link>
           ) : (
             <button
               type="button"
               className={titleClass}
-              // `font` first: the shorthand would reset the size of the title
-              style={{ font: 'inherit', fontWeight: 600, ...titleStyle, padding: 0, border: 0, background: 'transparent', textAlign: 'left', cursor: 'pointer' }}
+              style={{ padding: 0, border: 0, background: 'transparent', textAlign: 'left', cursor: 'pointer' }}
               title={item.recipeName}
               aria-label={item.recipeName}
               onClick={() => setExplained(true)}
@@ -79,7 +91,7 @@ export function SlotCard({ day, meal, item, onOpen, dense = false, onReplace, on
             </button>
           )}
           {item.available ? (
-            <span className="wk-caption">{meta(item)}</span>
+            <DishMeta item={item} />
           ) : (
             <span className="wk-caption" style={{ color: 'var(--color-danger)' }}>
               {vi.unavailable}

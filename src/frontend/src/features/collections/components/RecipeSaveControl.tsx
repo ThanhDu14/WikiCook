@@ -1,6 +1,7 @@
 import { useContext, useEffect, useRef } from 'react';
 import { AuthContext } from '@/features/auth/authContext';
 import { BookmarkIcon } from '@/app/navIcons';
+import { Icon } from '@/shared/ui/Icon';
 import { useRecipeSave } from '../hooks/useRecipeSave';
 import { strings } from '../strings.vi';
 import { SaveOverlays } from './SaveOverlays';
@@ -40,6 +41,7 @@ function ControlInner({ recipeId, onSaved }: { recipeId: number; onSaved?: () =>
       </button>
       {save.signedIn && (
         <button type="button" className="wk-btn wk-btn--ghost" onClick={save.openDialog}>
+          <Icon name="plus" />
           {strings.save.saveToCollection}
         </button>
       )}

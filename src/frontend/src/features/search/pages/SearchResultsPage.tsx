@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Icon } from '@/shared/ui/Icon';
 import { searchApi } from '../api/searchApi';
 import { ActiveFilterChips } from '../components/ActiveFilterChips';
 import { DietaryNotice, DietaryAllHiddenState } from '../components/DietaryNotice';
@@ -12,7 +13,7 @@ import { SearchBox } from '../components/SearchBox';
 import { SessionGate } from '../components/SessionGate';
 import { SortSelect } from '../components/SortSelect';
 import { useRecipeSearch } from '../hooks/useRecipeSearch';
-import { parseSearchState, toSearchParams, updateSearchState } from '../lib/searchState';
+import { countFilters, parseSearchState, toSearchParams, updateSearchState } from '../lib/searchState';
 import { strings } from '../strings.vi';
 import type { SearchOptions, SearchSort, SearchState } from '../types';
 
@@ -116,67 +117,64 @@ function SearchResults() {
     setSearchParams(toSearchParams(next));
   };
 
+  const filterCount = countFilters(searchState);
   const conflictingCount = data?.items.filter(
     (item) => item.conflicts && item.conflicts.length > 0,
   ).length;
 
   return (
-    <div className="sx-stack" style={{ gap: '20px', maxWidth: '1080px', margin: '0 auto' }}>
-      <header className="sx-top" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-        <Link
-          to="/"
-          className="wk-icon-btn wk-icon-btn--plain"
-          aria-label={strings.search.backAriaLabel}
-        >
-          <svg className="wk-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m15 18-6-6 6-6" />
-          </svg>
+    <div className="wx-search">
+      <header className="wx-search__head">
+        <Link to="/" className="wk-icon-btn wk-icon-btn--plain" aria-label={strings.search.backAriaLabel}>
+          <Icon name="chevronLeft" />
         </Link>
-        <h1 className="wk-h2" style={{ margin: 0 }}>
-          {strings.search.title}
-        </h1>
+        <h1 className="wk-h2 max-md:sr-only">{strings.search.title}</h1>
+        <SearchBox className="wx-search__box" initialValue={searchState.q ?? ''} onSearch={handleSearch} />
       </header>
 
-      <div className="sx-row" style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-        <div className="sx-grow" style={{ flex: 1 }}>
-          <SearchBox initialValue={searchState.q ?? ''} onSearch={handleSearch} />
-        </div>
-        <button
-          className="wk-icon-btn"
-          type="button"
-          aria-label={strings.search.filterButtonAriaLabel}
-          onClick={() => setIsFilterSheetOpen(true)}
-        >
-          <svg className="wk-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 4h-7" />
-            <path d="M10 4H3" />
-            <path d="M21 12h-9" />
-            <path d="M8 12H3" />
-            <path d="M21 20h-5" />
-            <path d="M12 20H3" />
-            <path d="M14 2v4" />
-            <path d="M8 10v4" />
-            <path d="M16 18v4" />
-          </svg>
-        </button>
-      </div>
-
-      <div className="flex flex-col md:flex-row gap-ds-5 items-start">
+      <div className="wx-search__layout">
         {/* Desktop sidebar filter panel (>= 768px) */}
-        {options && (
-          <div className="hidden md:block w-[280px] shrink-0">
-            <FilterPanel
-              options={options}
-              selected={searchState}
-              onChange={handleApplyFilters}
-            />
-          </div>
-        )}
+        <div className="wx-search__side">
+          {options && <FilterPanel options={options} selected={searchState} onChange={handleApplyFilters} />}
+        </div>
 
         <div className="sx-stack w-full" style={{ gap: '16px', flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
+          {/* Results count, filters (< 768px) and sort select (T039, US4) */}
+          <div className="wx-search__bar">
+            {data && (
+              <p className="wx-search__count" role="status" aria-live="polite">
+                <strong>{strings.search.resultsCount(data.totalItems, data.keyword)}</strong>
+                {data.keywordTruncated && <span className="wk-muted wk-small block">{strings.search.keywordTruncated}</span>}
+              </p>
+            )}
+            <button
+              className="wk-btn wk-btn--secondary wk-btn--sm md:!hidden"
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => setIsFilterSheetOpen(true)}
+            >
+              <Icon name="sliders" />
+              {strings.search.filterButton}
+              {filterCount > 0 && (
+                <span className="wx-count">
+                  {filterCount}
+                  <span className="sr-only"> {strings.filters.chosen}</span>
+                </span>
+              )}
+            </button>
+            {data && data.totalItems > 0 && (
+              <SortSelect
+                className="wx-search__sort"
+                value={data.sort}
+                hasKeyword={Boolean(data.keyword && data.keyword.trim())}
+                onChange={handleSortChange}
+              />
+            )}
+          </div>
+
           {/* Active filter chips (T032) */}
           <ActiveFilterChips
-            appliedFilters={data?.appliedFilters}
+            appliedFilters={data?.appliedFilters ?? options}
             state={searchState}
             onRemove={handleRemoveFilter}
             onClearAll={handleClearFilters}
@@ -189,32 +187,6 @@ function SearchResults() {
               conflictingCount={conflictingCount}
               onShowHidden={handleShowHidden}
             />
-          )}
-
-          {/* Results count & sort select (T039, US4) */}
-          {data && (
-            <div
-              className="sx-between"
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: '8px',
-              }}
-            >
-              <p className="wk-small" role="status" aria-live="polite" style={{ margin: 0 }}>
-                <strong>{strings.search.resultsCount(data.totalItems, data.keyword)}</strong>
-                {data.keywordTruncated && <span className="wk-muted block">{strings.search.keywordTruncated}</span>}
-              </p>
-              {data.totalItems > 0 && (
-                <SortSelect
-                  value={data.sort}
-                  hasKeyword={Boolean(data.keyword && data.keyword.trim())}
-                  onChange={handleSortChange}
-                />
-              )}
-            </div>
           )}
 
           {/* Content area: loading skeleton, error state, empty state or results list */}

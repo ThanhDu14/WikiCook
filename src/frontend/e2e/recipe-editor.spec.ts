@@ -76,7 +76,7 @@ test('edits and submits through all six wizard steps using the keyboard', async 
   await page.keyboard.type('45');
   await next(page, 'Video');
   await next(page, 'Xem lại');
-  await expect(page.getByText('⏱ 2 phút 45 giây', { exact: true })).toBeVisible();
+  await expect(page.getByText('2 phút 45 giây', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Thêm vào danh sách đi chợ' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Thêm khẩu phần' })).toHaveCount(0);
   await page.screenshot({ path: testInfo.outputPath('review-desktop.png'), fullPage: true });

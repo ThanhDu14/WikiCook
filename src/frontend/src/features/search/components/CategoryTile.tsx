@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Icon } from '@/shared/ui/Icon';
 import type { RecipeCard } from '../types';
+
+/** Covers tried before the tile keeps its colour and icon. */
+const MAX_TRIES = 4;
 
 interface Props {
   slug: string;
@@ -11,16 +15,16 @@ interface Props {
   load: () => Promise<{ items: RecipeCard[] }>;
 }
 
-/** A category of the home page: the photo of its first recipe behind the name; links to the search of that category. */
+/** A category of the home page: the first photo of its recipes that loads, behind the name; links to the search of that category. */
 export function CategoryTile({ slug, name, tone, load }: Props) {
-  const [photo, setPhoto] = useState<string | null>(null);
-  const [failed, setFailed] = useState(false);
+  // the covers still worth trying: the first is shown, and leaves the list when it does not load
+  const [photos, setPhotos] = useState<string[]>([]);
 
   useEffect(() => {
     let active = true;
     load()
       .then((res) => {
-        if (active) setPhoto(res.items.find((r) => r.coverImageUrl)?.coverImageUrl ?? null);
+        if (active) setPhotos(res.items.flatMap((r) => r.coverImageUrl ?? []).slice(0, MAX_TRIES));
       })
       .catch(() => undefined);
     return () => {
@@ -30,7 +34,11 @@ export function CategoryTile({ slug, name, tone, load }: Props) {
 
   return (
     <Link to={`/search?category=${slug}`} className={`wx-home-cat wk-photo--${tone}`}>
-      {photo && !failed && <img src={photo} alt="" loading="lazy" onError={() => setFailed(true)} />}
+      {photos.length > 0 ? (
+        <img src={photos[0]} alt="" loading="lazy" onError={() => setPhotos((current) => current.slice(1))} />
+      ) : (
+        <Icon name="bowl" />
+      )}
       <span className="wx-home-cat__name">{name}</span>
     </Link>
   );

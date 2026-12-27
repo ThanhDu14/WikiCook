@@ -65,7 +65,7 @@ describe('MealPlannerPage (T048)', () => {
     await userEvent.click(within(menu).getByRole('button', { name: 'Thêm' }));
 
     await waitFor(() => expect(within(menu).getByRole('status')).toHaveTextContent('5 người'));
-    expect(screen.getByText('40 phút · 5 phần')).toBeInTheDocument();
+    expect(screen.getByText('5 phần')).toBeInTheDocument();
   });
 
   it('offers a retry when the week cannot be loaded', async () => {

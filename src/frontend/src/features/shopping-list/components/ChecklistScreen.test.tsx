@@ -67,10 +67,10 @@ describe('ChecklistScreen (SL-01 / SL-02)', () => {
     // typed-in items are their own group, after the dishes (design 2026-12-16)
     const custom = screen.getAllByRole('region', { name: 'Đồ tự thêm' })[0];
     expect(within(custom).getByText('Nước mắm')).toBeInTheDocument();
-    expect(within(custom).getByText('✓ Đã đủ')).toBeInTheDocument();
+    expect(within(custom).getByText('Đã đủ')).toBeInTheDocument();
     expect(screen.getAllByRole('region').at(-1)).toHaveAccessibleName('Đồ tự thêm');
     expect(screen.getByText('Đã mua 1/2 món')).toBeInTheDocument();
-    expect(screen.getByText('50%')).toBeInTheDocument();
+    expect(screen.getByText('Còn', { exact: false, selector: 'p' })).toHaveTextContent('Còn 1 món');
   });
 
   it('ticking an ingredient in one dish ticks it in every dish', async () => {
@@ -169,7 +169,7 @@ describe('ChecklistScreen (SL-01 / SL-02)', () => {
     server.use(http.get(`${BASE}/active/items/beef/provenance`, () => HttpResponse.json(beef.sources)));
     const user = setup();
 
-    await user.click((await screen.findAllByRole('button', { name: /Thịt bò/ }))[0]);
+    await user.click((await screen.findAllByRole('button', { name: 'Chi tiết: Thịt bò' }))[0]);
 
     const drawer = screen.getByRole('dialog', { name: 'Thịt bò' });
     expect(await within(drawer).findByText('Bò kho')).toBeInTheDocument();

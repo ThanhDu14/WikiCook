@@ -5,28 +5,38 @@ export const COOKING_VI = {
   startCooking: 'Bắt đầu nấu',
   nextStep: 'Bước tiếp theo',
   prevStep: 'Bước trước',
+  prevShort: 'Trước',
   stepCounter: (current: number, total: number) => `Bước ${current} / ${total}`,
   finishCooking: 'Hoàn thành nấu ăn',
+  finishShort: 'Hoàn thành',
   cancelCooking: 'Hủy phiên nấu',
   exitCooking: 'Thoát',
-  viewIngredients: 'Xem nguyên liệu',
+  viewIngredients: 'Nguyên liệu',
   allIngredients: 'Tất cả nguyên liệu',
   stepIngredients: 'Nguyên liệu cho bước này',
   jumpToStep: 'Chuyển đến bước',
   noStepIngredients: 'Bước này không có nguyên liệu riêng.',
   stepImageAlt: (stepNumber: number) => `Ảnh minh họa bước ${stepNumber}`,
 
+  fontScale: 'Cỡ chữ',
+  fullscreen: 'Toàn màn hình',
+  loading: 'Đang tải chế độ nấu...',
+  back: 'Quay lại',
+  retry: 'Thử lại',
+
   // Themes & Display
   themeLight: 'Giao diện sáng',
   themeHighContrastDark: 'Giao diện tương phản cao',
   unsupportedWakeLockNotice:
-    'Thiết bị không hỗ trợ giữ sáng tự động. Vui lòng kiểm tra cài đặt màn hình của bạn.',
-  autoWakeActive: 'Màn hình luôn bật',
+    'Màn hình có thể tự tắt. Hãy tăng thời gian chờ trong cài đặt máy.',
 
   // Timers
-  addCustomTimer: '+ Thêm hẹn giờ',
-  customTimerTitle: 'Thêm bộ đếm giờ mới',
-  timerLabelPlaceholder: 'Nhãn bộ đếm (VD: Luộc mì)',
+  addCustomTimer: 'Hẹn giờ',
+  customTimerTitle: 'Hẹn giờ mới',
+  timerLabel: 'Tên hẹn giờ',
+  timerLabelPlaceholder: 'Ví dụ: Luộc mì',
+  timerList: (count: number) => `Bộ đếm giờ (${count})`,
+  timerPaused: 'Đang tạm dừng',
   timerHours: 'Giờ',
   timerMinutes: 'Phút',
   timerSeconds: 'Giây',
@@ -41,8 +51,6 @@ export const COOKING_VI = {
   tapToSilence: 'Chạm hoặc nhấn Space để tắt chuông báo',
   overdueMinutes: (minutes: number) => `Đã quá hạn ${minutes} phút`,
   multipleTimersExpired: (count: number) => `${count} bộ đếm giờ đã hoàn thành!`,
-  authorTimerLabel: 'Theo công thức',
-  parsedTimerLabel: 'Từ nội dung',
 
   // Voice & Audio
   unrecognizedCommand: 'Không rõ khẩu lệnh',
@@ -54,32 +62,32 @@ export const COOKING_VI = {
   stopListening: 'Dừng nhận diện',
 
   // Session Recovery
-  resumeModalTitle: (step: number) =>
-    `Tiếp tục phiên nấu ăn? Bạn đang nấu dở ở Bước ${step}.`,
+  resumeModalTitle: (step: number) => `Tiếp tục từ Bước ${step}?`,
+  resumeModalMessage: (step: number) => `Bạn đang nấu dở ở Bước ${step}.`,
   resumeButton: 'Tiếp tục',
   startOverButton: 'Bắt đầu lại',
   conflictWarning:
-    'Phiên nấu đang được điều khiển ở một tab khác. Vui lòng thao tác trên một tab duy nhất.',
+    'Món này đang được nấu ở một tab khác. Hãy chỉ dùng một tab.',
   storageQuotaWarning:
     'Không thể lưu trạng thái phiên vào bộ nhớ cục bộ. Bạn vẫn có thể tiếp tục nấu, nhưng dữ liệu có thể mất nếu tải lại trang.',
   clockJumpWarning:
     'Đã phát hiện đồng hồ hệ thống thay đổi bất thường. Vui lòng kiểm tra lại thời gian thiết bị.',
 
   // Exit dialog
-  exitDialogTitle: 'Bộ đếm giờ vẫn đang hoạt động',
+  exitDialogTitle: 'Hẹn giờ vẫn đang chạy',
   exitDialogMessage: (running: number, paused: number, expired: number) => {
     const parts: string[] = [];
     if (running > 0) parts.push(`${running} đang chạy`);
     if (paused > 0) parts.push(`${paused} tạm dừng`);
     if (expired > 0) parts.push(`${expired} đã quá hạn chưa xác nhận`);
-    return `Bạn có ${parts.join(', ')}. Bạn muốn làm gì tiếp theo?`;
+    return `${parts.join(', ')}.`;
   },
-  keepTimersButton: 'Tiếp tục chạy bộ đếm giờ',
-  discardAllButton: 'Hủy tất cả và thoát',
+  keepTimersButton: 'Thoát và giữ hẹn giờ',
+  discardAllButton: 'Thoát và hủy hẹn giờ',
 
   // Floating widget
   floatingWidgetTitle: 'Bộ đếm đang chạy',
-  returnToCooking: 'Quay lại chế độ nấu',
+  returnToCooking: 'Nấu tiếp',
 
   // Completion
   completionBanner: 'Chúc mừng bạn đã hoàn thành món ăn!',

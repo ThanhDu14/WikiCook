@@ -30,7 +30,6 @@ describe('MealPlannerPage rearranging (T062, T069, T115)', () => {
     const dish = await screen.findByRole('group', { name: 'Thứ Hai, bữa trưa, Phở bò' });
     expect(within(dish).getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual(['Tùy chọn: Phở bò']);
     expect(screen.queryByRole('button', { name: /^Kéo để chuyển/ })).not.toBeInTheDocument();
-    expect(screen.getByText('Mỗi bữa có tối đa 4 món. Bấm vào món để đổi, chuyển sang bữa khác hoặc xóa.')).toBeInTheDocument();
   });
 
   it('replaces one dish from its menu and keeps the servings (US3-5)', async () => {

@@ -53,4 +53,4 @@ npm test -- src/features/recipe-editor/ src/features/recipe-detail/
 5. Step 6 lists missing items with links to their steps; submit → confirmation, read-only.
 6. Turn the network off in DevTools while typing → "Ngoại tuyến — đã lưu trên máy này"; back online → "Đã lưu lúc hh:mm".
 7. Reload the page → the wizard opens on the last step with all content.
-8. `/recipes/{id}` of an imported recipe → detail page with ingredients grouped, steps, source credit.
+8. `/recipes/{id}` of an imported recipe → detail page with ingredients grouped (opened with a button), steps, video.

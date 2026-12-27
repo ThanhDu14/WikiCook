@@ -2,7 +2,8 @@ import { strings } from '../strings.vi';
 import type { AppliedFilters, SearchState } from '../types';
 
 export interface ActiveFilterChipsProps {
-  appliedFilters?: AppliedFilters | null;
+  /** Where the names of the chosen cuisines, categories and methods come from. */
+  appliedFilters?: Pick<AppliedFilters, 'cuisines' | 'categories' | 'methods'> | null;
   state: SearchState;
   onRemove: (key: keyof SearchState, value?: string) => void;
   onClearAll: () => void;
@@ -115,7 +116,7 @@ export function ActiveFilterChips({
       {chips.map((chip) => (
         <button
           key={chip.id}
-          className="wk-chip wk-chip--active"
+          className="wk-chip wx-active-filter"
           type="button"
           onClick={() => onRemove(chip.key, chip.value)}
           aria-label={strings.filters.removeChipAriaLabel(chip.label)}

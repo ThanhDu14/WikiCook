@@ -83,6 +83,9 @@ describe('app shell', () => {
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Kết quả' })).toBeInTheDocument();
     expect(await screen.findByText(/42 công thức/i)).toBeInTheDocument();
+    // one search box: that of the page, with the keyword
+    expect(screen.getAllByRole('searchbox')).toHaveLength(1);
+    expect(screen.getByRole('searchbox', { name: 'Tìm kiếm' })).toHaveValue('ga');
   });
 
   it('renders the active shopping list at /shopping-list', async () => {

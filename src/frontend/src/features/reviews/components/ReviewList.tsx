@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { Icon as UiIcon } from '@/shared/ui/Icon';
 import { strings } from '../strings.vi';
 import { SORT_OPTIONS, type Review, type ReviewListQuery, type ReviewListResponse, type ReviewSortOption } from '../types';
 import { Icon } from './Icon';
@@ -76,11 +77,11 @@ export function ReviewList({
 
   return (
     <div className="sx-stack" style={{ gap: 0, minWidth: 0 }}>
-      <div className="sx-between" style={{ flexWrap: 'wrap', gap: 12 }}>
-        <h2 className="wk-h2">{strings.section.title}</h2>
-        <div className="sx-row" style={{ flexWrap: 'wrap' }}>
+      <h3 className="sr-only">{strings.section.title}</h3>
+      <div>
+        <div className="rv-toolbar">
           <label className="wk-small sx-row" htmlFor={sortId}>
-            {strings.toolbar.sortLabel}{' '}
+            <span className="sr-only">{strings.toolbar.sortLabel}</span>
             <select
               className="wk-select"
               id={sortId}
@@ -141,7 +142,7 @@ export function ReviewList({
               aria-label={strings.list.previousPage}
               onClick={() => onPageChange(query.page - 1)}
             >
-              ‹
+              <UiIcon name="chevronLeft" />
             </button>
           )}
           {pageWindow(query.page, data.totalPages).map((page, i) =>
@@ -168,7 +169,7 @@ export function ReviewList({
               aria-label={strings.list.nextPage}
               onClick={() => onPageChange(query.page + 1)}
             >
-              ›
+              <UiIcon name="chevronRight" />
             </button>
           )}
         </nav>

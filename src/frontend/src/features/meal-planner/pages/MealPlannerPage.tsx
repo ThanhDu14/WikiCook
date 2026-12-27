@@ -141,12 +141,6 @@ export function MealPlannerPage() {
         <EmptyWeekState aiAction={aiAction} onAddDish={() => setPicking({ day: firstDay(plan.week), meal: 'BREAKFAST' })} />
       )}
       {ready && plan.week && (isDesktop ? <WeekGrid week={plan.week} {...calendar} /> : <DayView key={weekStart} week={plan.week} {...calendar} />)}
-      {ready && isDesktop && (
-        <div className="wk-banner wk-banner--info">
-          <Icon name="info" />
-          <div>{vi.gridHint}</div>
-        </div>
-      )}
       {ready && !isDesktop && (
         <div className="sx-row" style={{ flexWrap: 'wrap' }}>
           {(!plan.week?.empty || hasDraft) && aiAction}

@@ -76,7 +76,6 @@ export const editorText = {
 
   opening: 'Đang mở bản nháp…',
   myRecipes: 'Công thức của tôi',
-  backToRecipes: '‹ Công thức của tôi',
   locked: 'Công thức hiện không thể chỉnh sửa',
   rejection: 'Lý do từ chối',
   noNote: 'Chưa tải được ghi chú kiểm duyệt.',

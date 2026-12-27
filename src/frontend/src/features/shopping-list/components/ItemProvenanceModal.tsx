@@ -46,38 +46,38 @@ export function ItemProvenanceModal({ item, aisleName, onDelete, onClose }: Item
 
   return (
     <Overlay variant="drawer" title={item.displayName} subtitle={aisleName} onClose={onClose}>
-      <div className="sx-card sx-stack" style={{ gap: 8 }}>
-        <p className="wk-label">Lấy từ</p>
-        {!fromRecipes && <p className="wk-small wk-muted">Món bạn tự thêm, không lấy từ công thức nào.</p>}
-        {fromRecipes && load.state === 'loading' && <div className="wk-skel" style={{ height: 48 }} aria-label="Đang tải" />}
-        {fromRecipes && load.state === 'error' && (
-          <p className="wk-small wk-muted">Không tải được nguồn gốc của món này.</p>
-        )}
-        {fromRecipes &&
-          load.state === 'ready' &&
-          load.sources.map((source) => (
-            <div key={source.sourceId} className="sx-between wk-small">
-              <span>{source.recipeTitleSnapshot ?? 'Thực đơn tuần'}</span>
-              <strong>{formatQuantity(source.contributedQuantity, source.unitName)}</strong>
-            </div>
-          ))}
+      <div className="sl-need">
+        <span className="wk-small wk-muted">Tổng cần mua</span>
+        <strong>{item.isManuallyEdited ? `${total} (đã chỉnh sửa)` : total}</strong>
       </div>
-      <div className="sx-between">
-        <span className="wk-label">Tổng cần mua</span>
-        <strong className="wk-item__qty">{item.isManuallyEdited ? `${total} (đã chỉnh sửa)` : total}</strong>
-      </div>
-      <div className="sx-row">
-        <button
-          className={`wk-btn wk-btn--ghost${deleting ? ' is-loading' : ''}`}
-          type="button"
-          disabled={deleting}
-          aria-busy={deleting || undefined}
-          onClick={() => void remove()}
-        >
-          <Icon name="trash" />
-          Xóa
-        </button>
-      </div>
+      {!fromRecipes && <p className="wk-muted">Món bạn tự thêm, không lấy từ công thức nào.</p>}
+      {fromRecipes && (
+        <section className="sx-stack" style={{ gap: 4 }}>
+          <h3 className="wk-label">Lấy từ</h3>
+          {load.state === 'loading' && <div className="wk-skel" style={{ height: 48 }} aria-label="Đang tải" />}
+          {load.state === 'error' && <p className="wk-muted">Không tải được nguồn gốc của món này.</p>}
+          {load.state === 'ready' && (
+            <ul className="sl-sources">
+              {load.sources.map((source) => (
+                <li key={source.sourceId}>
+                  <span>{source.recipeTitleSnapshot ?? 'Thực đơn tuần'}</span>
+                  <strong>{formatQuantity(source.contributedQuantity, source.unitName)}</strong>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+      <button
+        className={`wk-btn wk-btn--secondary sl-delete${deleting ? ' is-loading' : ''}`}
+        type="button"
+        disabled={deleting}
+        aria-busy={deleting || undefined}
+        onClick={() => void remove()}
+      >
+        <Icon name="trash" />
+        Xóa
+      </button>
     </Overlay>
   );
 }

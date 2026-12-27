@@ -6,7 +6,6 @@ export const strings = {
   weekFull: 'Tuần này không còn ô trống',
 
   dialogTitle: 'Tạo thực đơn bằng AI',
-  dialogIntro: 'AI chỉ chọn món có trong WikiCook. Kiểm tra lại các điều kiện cho lần tạo này.',
   profileIncomplete: 'Hồ sơ ăn uống của bạn còn trống. Thực đơn sẽ không tránh được dị ứng nào cho tới khi bạn điền hồ sơ.',
   alwaysApplied: 'Luôn áp dụng',
   thisTime: 'Cho lần tạo này',

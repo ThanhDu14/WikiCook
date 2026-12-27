@@ -157,7 +157,7 @@ export function NutritionAdminPage() {
         <p className="wk-muted">{vi.admin.page.empty}</p>
       ) : (
         <>
-          <div style={{ overflowX: 'auto' }}>
+          <div className="admin-table-scroll">
             <table className="sx-table">
               <thead>
                 <tr>

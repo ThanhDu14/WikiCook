@@ -274,7 +274,7 @@ components:
         ratingAvg:
           type: number
           nullable: true
-          description: null when reviewCount = 0 → "Chưa có đánh giá"
+          description: null when reviewCount = 0 → the card shows no rating
         reviewCount: { type: integer }
         cuisine: { type: string, nullable: true }
         conflicts:

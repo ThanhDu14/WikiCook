@@ -15,6 +15,8 @@ export const strings = {
     featuredBadge: 'Nổi bật tuần này',
     featuredError: 'Không tải được món nổi bật.',
     viewAll: 'Xem tất cả',
+    pauseStrip: (title: string) => `Tạm dừng dãy món ${title}`,
+    resumeStrip: (title: string) => `Chạy tiếp dãy món ${title}`,
     newRecipesTitle: 'Mới đăng',
     newestError: 'Không tải được món mới đăng.',
     quickFiltersAriaLabel: 'Bộ lọc nhanh',
@@ -32,7 +34,7 @@ export const strings = {
     searchPlaceholder: 'Tìm món, nguyên liệu…',
     searchAriaLabel: 'Tìm kiếm',
     backAriaLabel: 'Quay lại',
-    filterButtonAriaLabel: 'Bộ lọc',
+    filterButton: 'Bộ lọc',
     resultsCount: (count: number, keyword?: string) =>
       keyword ? `${count} công thức cho “${keyword}”` : `${count} công thức`,
     resultsAriaLive: (count: number, keyword?: string) =>
@@ -44,8 +46,7 @@ export const strings = {
 
   recipeCard: {
     timeMinutes: (minutes: number) => `${minutes} phút`,
-    noRating: 'Chưa có đánh giá',
-    ratingAriaLabel: (rating: number, count: number) => `${rating} trên 5 sao (${count} đánh giá)`,
+    ratingAriaLabel: (rating: string, count: number) => `${rating} trên 5 sao (${count} đánh giá)`,
     conflictBadge: (name: string) => `Có ${name}`,
     saveRecipe: 'Lưu công thức',
     savedRecipe: 'Đã lưu',
@@ -89,6 +90,8 @@ export const strings = {
 
   filters: {
     title: 'Bộ lọc',
+    close: 'Đóng bộ lọc',
+    chosen: 'đang chọn',
     timeGroup: 'Thời gian',
     cuisineGroup: 'Ẩm thực',
     difficultyGroup: 'Độ khó',

@@ -132,7 +132,6 @@ export function AddCustomItemDialog({ onSubmit, onClose }: AddCustomItemDialogPr
             ))}
           </select>
         </div>
-        <p className="wk-small wk-muted">Món không có trong danh mục sẽ vào quầy “Đồ dùng khác”.</p>
         <button
           className={`wk-btn wk-btn--primary wk-btn--block${saving ? ' is-loading' : ''}`}
           type="submit"

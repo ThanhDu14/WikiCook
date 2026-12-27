@@ -87,7 +87,7 @@ function nutritionHandlers(
     dietLabels: [],
     excluded: { toTaste: [], optional: [] },
   },
-  allergens: { code: string; name: string }[] = [],
+  allergens: { code: string; name: string; inMyProfile?: boolean }[] = [],
 ) {
   return [
     http.get('/api/v1/recipes/:id/nutrition', ({ params }) =>
@@ -119,7 +119,9 @@ describe('RecipeDetailPage (060 T037, W-NU01)', () => {
     expect(screen.getByText('Dễ')).toBeInTheDocument();
     expect(screen.getByText('3 phần')).toBeInTheDocument();
     expect(screen.getByText('4,7')).toBeInTheDocument();
-    expect(screen.getByText('Sơ chế 10 phút · Nấu 15 phút')).toBeInTheDocument();
+    expect(screen.getByText('88 đánh giá')).toBeInTheDocument();
+    expect(screen.getByText('Sơ chế 10 phút')).toBeInTheDocument();
+    expect(screen.getByText('Nấu 15 phút')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Bắt đầu nấu' })).toHaveAttribute('href', '/cooking/101');
   });
 
@@ -163,11 +165,31 @@ describe('RecipeDetailPage (060 T037, W-NU01)', () => {
     expect(screen.queryByRole('link', { name: 'Bắt đầu nấu' })).toBeNull();
   });
 
-  it('says "Chưa có đánh giá" when nobody rated the recipe', async () => {
+  it('says once, in the reviews, that nobody rated the recipe', async () => {
     server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe({ ratingAvg: null, reviewCount: 0 }))));
     renderPage();
 
-    expect(await screen.findAllByText('Chưa có đánh giá')).not.toHaveLength(0);
+    expect(await screen.findByRole('heading', { name: 'Chưa có đánh giá nào' })).toBeInTheDocument();
+    expect(screen.getAllByText(/Chưa có (đánh giá|điểm)/)).toHaveLength(1);
+  });
+
+  it('keeps the ingredients closed until the reader opens them, and closes them again', async () => {
+    server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe())));
+    renderPage();
+    const user = userEvent.setup();
+
+    const toggle = await screen.findByRole('button', { name: 'Xem nguyên liệu (3)' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    const body = document.getElementById(toggle.getAttribute('aria-controls')!)!;
+    expect(within(body).getByText('500 g')).not.toBeVisible();
+
+    await user.click(toggle);
+    expect(toggle).toHaveAccessibleName('Ẩn nguyên liệu');
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(within(body).getByText('500 g')).toBeVisible();
+
+    await user.click(toggle);
+    expect(within(body).getByText('500 g')).not.toBeVisible();
   });
 
   it('lists the ingredients with their amounts and the steps with timer chips and photos', async () => {
@@ -175,43 +197,54 @@ describe('RecipeDetailPage (060 T037, W-NU01)', () => {
     renderPage();
 
     const ingredients = (await screen.findByRole('heading', { name: 'Nguyên liệu' })).closest('section')!;
-    expect(within(ingredients).getByText(/500 g Thịt gà/)).toBeInTheDocument();
-    expect(within(ingredients).getByText(/Muối vừa đủ/)).toBeInTheDocument();
+    expect(within(ingredients).getByText('Thịt gà').closest('li')).toHaveTextContent('500 g');
+    expect(within(ingredients).getByText('Muối').closest('li')).toHaveTextContent('vừa đủ');
+    // the imported group name only repeats the panel's title and the servings above
+    expect(within(ingredients).queryByText('Nguyên liệu (Cho 3 người)')).not.toBeInTheDocument();
 
     const steps = screen.getByRole('heading', { name: 'Các bước' }).closest('section')!;
     expect(within(steps).getByRole('heading', { name: 'Ướp gà' })).toBeInTheDocument();
     expect(within(steps).getByText('Kho lửa nhỏ đến khi sệt.')).toBeInTheDocument();
-    expect(within(steps).getByText('⏱ 15 phút')).toBeInTheDocument();
+    expect(within(steps).getAllByText('15 phút')[1]).toBeInTheDocument();
     expect(within(steps).getByRole('img', { name: 'Bước 1 – ảnh 1' })).toHaveAttribute('src', 'https://cdn.example.com/s1.jpg');
   });
 
-  it('embeds the YouTube video and credits the source with a safe link', async () => {
+  it('shows the video player at once, after the steps, with a link for a video that cannot be embedded', async () => {
     server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe())));
     renderPage();
 
-    expect(await screen.findByTitle('Video: Gà kho gừng')).toHaveAttribute(
-      'src',
-      'https://www.youtube-nocookie.com/embed/SW_cdP6LVi0',
+    const player = await screen.findByTitle('Video: Gà kho gừng');
+    expect(player).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/SW_cdP6LVi0');
+    expect(player.compareDocumentPosition(screen.getByRole('heading', { name: 'Các bước' }))).toBe(
+      Node.DOCUMENT_POSITION_PRECEDING,
     );
-    const credits = screen.getAllByRole('link', { name: 'angingon.com' });
-    expect(credits.length).toBeGreaterThan(0);
-    credits.forEach((link) => {
-      expect(link).toHaveAttribute('href', 'https://angingon.com/ga-kho-gung');
-      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
-    });
+    expect(player.compareDocumentPosition(screen.getByRole('heading', { name: 'Đánh giá' }))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    const link = screen.getByRole('link', { name: 'Xem trên YouTube' });
+    expect(link).toHaveAttribute('href', 'https://www.youtube.com/watch?v=SW_cdP6LVi0');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
-  it.each(['javascript:alert(document.cookie)', ' JavaScript:alert(1)', 'data:text/html,<script>alert(1)</script>', 'not a url'])(
-    'credits the source as plain text, never a link, when its url is %j',
-    async (url) => {
-      server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe({ source: { name: 'angingon.com', url } }))));
-      renderPage();
+  it('never links a video url it does not recognise', async () => {
+    server.use(
+      http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe({ video: { url: 'javascript:alert(1)', platform: 'YOUTUBE' } }))),
+    );
+    renderPage();
 
-      expect((await screen.findAllByText('angingon.com')).length).toBeGreaterThan(0);
-      expect(screen.queryByRole('link', { name: 'angingon.com' })).toBeNull();
-      expect(document.querySelector('a[href^="javascript" i], a[href^="data" i]')).toBeNull();
-    },
-  );
+    await screen.findByRole('heading', { level: 1 });
+    expect(screen.queryByRole('heading', { name: 'Video' })).not.toBeInTheDocument();
+    expect(document.querySelector('a[href^="javascript" i]')).toBeNull();
+  });
+
+  it('shows neither the source credit nor where the allergens come from', async () => {
+    server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe())));
+    renderPage();
+
+    await screen.findByText('Chưa có số liệu dinh dưỡng');
+    expect(screen.queryByText(/Nguồn:|angingon/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Theo danh mục nguyên liệu/)).not.toBeInTheDocument();
+  });
 
   it('renders user text as text, never as HTML', async () => {
     server.use(
@@ -329,6 +362,7 @@ describe('RecipeDetailPage (060 T037, W-NU01)', () => {
     renderPage();
 
     const panel = (await screen.findByRole('heading', { name: 'Nguyên liệu' })).closest('section')!;
+    await userEvent.click(within(panel).getByRole('button', { name: /Xem nguyên liệu/ }));
     expect(within(panel).getByRole('heading', { name: 'Phần gà' })).toBeInTheDocument();
     expect(within(within(panel).getByRole('list', { name: 'Nước sốt' })).getByText(/Nước mắm/)).toBeInTheDocument();
     expect(within(panel).getByText('chặt miếng vừa ăn')).toBeInTheDocument();
@@ -442,11 +476,12 @@ describe('RecipeDetailPage 090 nutrition and allergens (T088, W-NU02)', () => {
           dietLabels: ['GLUTEN_FREE'],
           excluded: { toTaste: [], optional: [] },
         },
-        [{ code: 'FISH', name: 'Cá' }],
+        [{ code: 'FISH', name: 'Cá', inMyProfile: true }],
       ),
     );
     renderPage();
 
+    await userEvent.click(await screen.findByRole('button', { name: /Xem nguyên liệu/ }));
     const allergens = await screen.findByRole('region', { name: 'Chất gây dị ứng' });
     expect(await within(allergens).findByText('Cá')).toBeInTheDocument();
     const nutrition = screen.getByRole('region', { name: 'Dinh dưỡng' });
@@ -473,6 +508,97 @@ describe('RecipeDetailPage 090 nutrition and allergens (T088, W-NU02)', () => {
     await screen.findByRole('heading', { level: 1 });
     expect(screen.queryByRole('region', { name: 'Dinh dưỡng' })).not.toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'Chất gây dị ứng' })).not.toBeInTheDocument();
+  });
+});
+
+describe('RecipeDetailPage warns about the allergens of the reader (090 FR-018)', () => {
+  const PEANUT = { code: 'PEANUT', name: 'Đậu phộng', inMyProfile: true };
+  const session = (id: number | null) =>
+    (id === null ? guest : { ...guest, status: 'authenticated', account: { id } }) as AuthContextValue;
+
+  function open(accountId: number | null) {
+    server.use(http.get(DETAIL_URL, ({ params }) => HttpResponse.json(makeRecipe({ id: Number(params.id) }))));
+    const router = createMemoryRouter(
+      [{ path: '/recipes/:id', element: <RecipeDetailPage /> }, { path: '/', element: <p>Trang chủ</p> }],
+      { initialEntries: ['/', '/recipes/101'], initialIndex: 1 },
+    );
+    const ui = (id: number | null) => (
+      <AuthContext.Provider value={session(id)}><RouterProvider router={router} /></AuthContext.Provider>
+    );
+    const view = render(ui(accountId));
+    return { router, signInAs: (id: number | null) => view.rerender(ui(id)) };
+  }
+
+  it('opens a dialog that names them, once per opening of the recipe', async () => {
+    server.use(...nutritionHandlers(undefined, [PEANUT, { code: 'FISH', name: 'Cá', inMyProfile: false }]));
+    const { router } = open(1);
+    const user = userEvent.setup();
+
+    const dialog = await screen.findByRole('alertdialog', { name: 'Món này có chất bạn dị ứng' });
+    expect(dialog).toHaveTextContent('Đậu phộng');
+    expect(dialog).not.toHaveTextContent('Cá');
+    expect(dialog).toContainElement(document.activeElement as HTMLElement);
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Xem nguyên liệu/ }));
+    expect(screen.getByText('Có trong hồ sơ dị ứng của bạn')).toBeVisible();
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+
+    await act(() => router.navigate('/recipes/102'));
+    await user.click(await screen.findByRole('button', { name: 'Vẫn xem món này' }));
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+    await act(() => router.navigate('/recipes/101'));
+    await user.click(await screen.findByRole('button', { name: 'Quay lại' }));
+    expect(router.state.location.pathname).toBe('/recipes/102');
+  });
+
+  it('closes for a guest and never keeps the answer of another account', async () => {
+    let mine = true;
+    server.use(
+      http.get('/api/v1/recipes/:id/allergens', () =>
+        HttpResponse.json({ recipeId: 101, allergens: [{ ...PEANUT, inMyProfile: mine }] })),
+    );
+    const { signInAs } = open(1);
+    await screen.findByRole('alertdialog');
+
+    mine = false;
+    signInAs(null);
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+    expect(screen.queryByText('Đậu phộng')).not.toBeInTheDocument();
+    signInAs(2);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+  });
+
+  it.each([['a guest', null], ['a signed-in reader without that allergy', 1]])('shows %s nothing about allergens', async (_who, id) => {
+    let answered = 0;
+    server.use(
+      http.get('/api/v1/recipes/:id/allergens', () => {
+        answered += 1;
+        return HttpResponse.json({ recipeId: 101, allergens: [{ ...PEANUT, inMyProfile: false }] });
+      }),
+    );
+    open(id);
+    await userEvent.click(await screen.findByRole('button', { name: /Xem nguyên liệu/ }));
+    await waitFor(() => expect(answered).toBeGreaterThan(0));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    expect(screen.queryByText(/dị ứng/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Đậu phộng')).not.toBeInTheDocument();
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['the request fails', () => HttpResponse.error()],
+    // the backend leaves the mark out when it cannot read the profile
+    ['the profile could not be read', () => HttpResponse.json({ recipeId: 101, allergens: [{ code: 'PEANUT', name: 'Đậu phộng' }] })],
+  ])('tells a signed-in reader that the allergens could not be checked when %s', async (_case, answer) => {
+    server.use(http.get('/api/v1/recipes/:id/allergens', answer));
+    open(1);
+
+    expect(await screen.findByText(/Không kiểm tra được chất gây dị ứng/)).toBeVisible();
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
   });
 });
 

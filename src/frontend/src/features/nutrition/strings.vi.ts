@@ -11,9 +11,8 @@ export const vi = {
   disclaimerShort: 'AI ước tính',
 
   blockTitle: 'Dinh dưỡng',
-  /** Badge next to every AI figure or label. */
-  aiBadge: 'AI',
-  perServing: (servings: number) => `Mỗi phần · ${servings} phần`,
+  perServing: 'Dinh dưỡng mỗi phần',
+  servings: (servings: number) => `${servings} phần`,
   kcal: 'kcal',
   gram: 'g',
   protein: 'Đạm',
@@ -27,18 +26,22 @@ export const vi = {
   optionalExcluded: 'Không tính: nguyên liệu tùy chọn',
 
   allergenTitle: 'Chất gây dị ứng',
-  allergenSource: 'Theo danh mục nguyên liệu đã kiểm tra, không phải AI.',
-  /** US4-2, worded as contracts/openapi.yaml and quickstart N10: never "allergen-free". */
-  noAllergens: 'Không có chất gây dị ứng nào được ghi trong danh mục nguyên liệu',
+  /** The list could not be loaded: never read as "no allergens". */
+  allergensUnavailable: 'Không kiểm tra được chất gây dị ứng của món này. Hãy tự kiểm tra từng nguyên liệu.',
   inMyProfile: 'Có trong hồ sơ dị ứng của bạn',
+  allergenDialog: {
+    title: 'Món này có chất bạn dị ứng',
+    body: (dish: string) => `“${dish}” có chất nằm trong hồ sơ dị ứng của bạn`,
+    back: 'Quay lại',
+    continue: 'Vẫn xem món này',
+  },
   allergenCheck: {
     conflict: (names: string) => `Lưu ý: món này có chất bạn dị ứng: ${names}`,
-    clear: 'Món này không trùng với dị ứng trong hồ sơ của bạn',
     ingredients: (list: string) => `Nguyên liệu: ${list}`,
   },
 
-  aiLabelsTitle: 'Gợi ý của AI',
-  aiLabelsNote: 'AI gợi ý, không dùng để lọc an toàn.',
+  /** The only caveat next to the labels (US4-3): keep "AI" and "tham khảo". */
+  aiLabelsTitle: 'Chế độ ăn (AI gợi ý, chỉ tham khảo)',
   dietLabel: {
     GLUTEN_FREE: 'Không gluten',
     DAIRY_FREE: 'Không sữa',

@@ -30,7 +30,8 @@ describe('WeekGrid (T035, T115)', () => {
 
     const slot = screen.getByRole('group', { name: 'Thứ Ba, bữa sáng, Canh chua cá lóc' });
     expect(within(slot).getByRole('img', { name: 'Canh chua cá lóc' })).toHaveAttribute('src', 'https://img.test/canh-chua.jpg');
-    expect(within(slot).getByText('40 phút · 4 phần')).toBeInTheDocument();
+    expect(within(slot).getByText('40 phút')).toBeInTheDocument();
+    expect(within(slot).getByText('4 phần')).toBeInTheDocument();
   });
 
   it('links the name to the recipe (US1-8)', () => {
@@ -46,7 +47,7 @@ describe('WeekGrid (T035, T115)', () => {
 
     expect(screen.queryByRole('img', { name: 'Canh chua cá lóc' })).not.toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Không có ảnh' })).toBeInTheDocument();
-    expect(screen.getByText('40 phút · 4 phần')).toBeInTheDocument();
+    expect(screen.getByText('40 phút')).toBeInTheDocument();
   });
 
   it('gives long names their full title (edge case)', () => {

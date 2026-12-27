@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { COOKING_VI } from '../i18n/vi';
+import { CookDialog } from './CookDialog';
 
 export interface CustomTimerDialogProps {
   isOpen: boolean;
@@ -22,28 +23,6 @@ export function CustomTimerDialog({
   const [minutes, setMinutes] = useState(String(Math.floor(duration % 3600 / 60)));
   const [seconds, setSeconds] = useState(String(duration % 60));
   const [error, setError] = useState<string | null>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const onCloseRef = useRef(onClose);
-  useEffect(() => {
-    onCloseRef.current = onClose;
-  });
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const previous = document.activeElement as HTMLElement | null;
-    panelRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        onCloseRef.current();
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      previous?.focus?.();
-    };
-  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -67,115 +46,64 @@ export function CustomTimerDialog({
     onClose();
   };
 
+  const parts = [
+    { name: COOKING_VI.timerHours, value: hours, max: 23, set: setHours },
+    { name: COOKING_VI.timerMinutes, value: minutes, max: 59, set: setMinutes },
+    { name: COOKING_VI.timerSeconds, value: seconds, max: 59, set: setSeconds },
+  ];
+
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="custom-timer-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-    >
-      <div
-        ref={panelRef}
-        tabIndex={-1}
-        className="wk-dialog relative z-10 w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl focus:outline-none [.theme-high-contrast-dark_&]:bg-black [.theme-high-contrast-dark_&]:text-white"
-      >
-        <h2 id="custom-timer-title" className="text-xl font-bold text-stone-900 [.theme-high-contrast-dark_&]:text-white">
-          {COOKING_VI.customTimerTitle}
-        </h2>
+    <CookDialog title={COOKING_VI.customTimerTitle} onClose={onClose} sheet>
+      {notice && <p>{notice}</p>}
+      <form onSubmit={handleSubmit} className="ck-dialog__form">
+        <div className="wk-field">
+          <label htmlFor="custom-timer-label" className="wk-label">
+            {COOKING_VI.timerLabel}
+          </label>
+          <input
+            id="custom-timer-label"
+            type="text"
+            value={label}
+            onChange={(e) => setLabel(e.target.value)}
+            placeholder={COOKING_VI.timerLabelPlaceholder}
+            className="wk-input"
+          />
+        </div>
 
-        {notice && <p className="mt-2 text-sm">{notice}</p>}
-        <form onSubmit={handleSubmit} className="mt-4 space-y-4">
-          <div>
-            <label htmlFor="custom-timer-label" className="block text-xs font-semibold uppercase tracking-wider text-stone-500 [.theme-high-contrast-dark_&]:text-stone-400">
-              Nhãn bộ đếm
+        <div className="ck-duration">
+          {parts.map((part) => (
+            <label key={part.name} className="wk-field">
+              <span className="wk-label">{part.name}</span>
+              <input
+                type="number"
+                inputMode="numeric"
+                min="0"
+                max={part.max}
+                value={part.value}
+                aria-label={part.name}
+                onFocus={(e) => e.target.select()}
+                onChange={(e) => part.set(e.target.value)}
+                className="wk-input"
+              />
             </label>
-            <input
-              id="custom-timer-label"
-              type="text"
-              value={label}
-              onChange={(e) => setLabel(e.target.value)}
-              placeholder={COOKING_VI.timerLabelPlaceholder}
-              className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 shadow-sm focus:border-orange-500 focus:outline-none [.theme-high-contrast-dark_&]:border-stone-700 [.theme-high-contrast-dark_&]:bg-stone-800 [.theme-high-contrast-dark_&]:text-white"
-            />
-          </div>
+          ))}
+        </div>
 
-          <div className="grid grid-cols-3 gap-2">
-            <div>
-              <label className="block text-xs font-semibold text-stone-500 [.theme-high-contrast-dark_&]:text-stone-400">
-                {COOKING_VI.timerHours}
-              </label>
-              <input
-                type="number"
-                min="0"
-                max="23"
-                value={hours}
-                aria-label={COOKING_VI.timerHours}
-                onChange={(e) => setHours(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-center text-lg font-bold text-stone-900 shadow-sm focus:border-orange-500 focus:outline-none [.theme-high-contrast-dark_&]:border-stone-700 [.theme-high-contrast-dark_&]:bg-stone-800 [.theme-high-contrast-dark_&]:text-white"
-              />
-            </div>
+        {error && (
+          <p className="wk-error" role="alert">
+            {error}
+          </p>
+        )}
 
-            <div>
-              <label className="block text-xs font-semibold text-stone-500 [.theme-high-contrast-dark_&]:text-stone-400">
-                {COOKING_VI.timerMinutes}
-              </label>
-              <input
-                type="number"
-                min="0"
-                max="59"
-                value={minutes}
-                aria-label={COOKING_VI.timerMinutes}
-                onChange={(e) => setMinutes(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-center text-lg font-bold text-stone-900 shadow-sm focus:border-orange-500 focus:outline-none [.theme-high-contrast-dark_&]:border-stone-700 [.theme-high-contrast-dark_&]:bg-stone-800 [.theme-high-contrast-dark_&]:text-white"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-stone-500 [.theme-high-contrast-dark_&]:text-stone-400">
-                {COOKING_VI.timerSeconds}
-              </label>
-              <input
-                type="number"
-                min="0"
-                max="59"
-                value={seconds}
-                aria-label={COOKING_VI.timerSeconds}
-                onChange={(e) => setSeconds(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-center text-lg font-bold text-stone-900 shadow-sm focus:border-orange-500 focus:outline-none [.theme-high-contrast-dark_&]:border-stone-700 [.theme-high-contrast-dark_&]:bg-stone-800 [.theme-high-contrast-dark_&]:text-white"
-              />
-            </div>
-          </div>
-
-          {error && (
-            <p className="wk-error" role="alert">
-              {error}
-            </p>
-          )}
-
-          <div className="mt-6 flex flex-col gap-2 pt-2">
-            <button
-              type="submit"
-              className="min-h-[44px] w-full rounded-xl bg-orange-600 px-4 py-3 text-base font-semibold text-white shadow-md hover:bg-orange-700 active:scale-95 transition"
-            >
-              {COOKING_VI.startTimer}
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-transparent px-4 py-2.5 text-sm font-medium text-stone-600 hover:bg-stone-100 active:scale-95 transition [.theme-high-contrast-dark_&]:border-stone-700 [.theme-high-contrast-dark_&]:text-stone-400 [.theme-high-contrast-dark_&]:hover:bg-stone-800"
-            >
-              {COOKING_VI.cancel}
-            </button>
-          </div>
-        </form>
-      </div>
-      <button
-        type="button"
-        tabIndex={-1}
-        aria-hidden="true"
-        onClick={onClose}
-        className="fixed inset-0 border-0 bg-transparent p-0 cursor-default"
-      />
-    </div>
+        <div className="wk-dialog__actions">
+          <button type="button" onClick={onClose} className="wk-btn wk-btn--secondary">
+            {COOKING_VI.cancel}
+          </button>
+          <button type="submit" className="wk-btn wk-btn--primary">
+            {COOKING_VI.startTimer}
+          </button>
+        </div>
+      </form>
+    </CookDialog>
   );
 }

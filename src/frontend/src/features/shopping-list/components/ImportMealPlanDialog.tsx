@@ -5,6 +5,7 @@ import { shoppingListApi } from '../services/shoppingListApi';
 import type { ImportMealPlanRequest, MealPlanImportPreview } from '../services/types';
 import { addWeeks, weekLabel } from '../services/week';
 import { Icon } from './Icon';
+import { IngredientChecklist } from './IngredientChecklist';
 import { Overlay } from './Overlay';
 
 interface Props {
@@ -185,19 +186,16 @@ export function ImportMealPlanDialog({
 
   return (
     <Overlay title="Nhập từ thực đơn tuần" onClose={onClose}>
-      <div className="sx-stack" style={{ gap: 16 }}>
+      <div className="sx-stack" style={{ gap: 24 }}>
         <div className="sx-between" style={{ alignItems: 'center' }}>
           <button type="button" className="wk-icon-btn" aria-label="Tuần trước" onClick={() => changeWeek(-1)}>
             <Icon name="chevronLeft" />
           </button>
-          <strong aria-live="polite">{weekLabel(weekStart)}</strong>
+          <strong className="sl-week-label" aria-live="polite">{weekLabel(weekStart)}</strong>
           <button type="button" className="wk-icon-btn" aria-label="Tuần sau" onClick={() => changeWeek(1)}>
             <Icon name="chevronRight" />
           </button>
         </div>
-        <p className="wk-muted wk-small">
-          Nguyên liệu của mọi món trong tuần được nhân theo số phần ăn và cộng dồn những món trùng nhau.
-        </p>
 
         {preview.kind === 'loading' && (
           <div className="sx-stack" style={{ gap: 8 }} aria-busy="true" data-testid="import-preview-loading">
@@ -226,12 +224,12 @@ export function ImportMealPlanDialog({
         {preview.kind === 'ready' && (
           <>
             <section className="sx-stack" style={{ gap: 8 }} aria-labelledby="import-dishes-heading">
-              <h3 id="import-dishes-heading" className="wk-small">
-                <strong>{`${dishes.length} món trong tuần`}</strong>
+              <h3 id="import-dishes-heading" className="wk-h3">
+                {`${dishes.length} món trong tuần`}
               </h3>
-              <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 4 }}>
+              <ul className="sl-servings">
                 {dishes.map((dish) => (
-                  <li key={dish.mealPlanItemId} className="sx-between" style={{ alignItems: 'center', gap: 8 }}>
+                  <li key={dish.mealPlanItemId}>
                     <span>{dish.recipeTitle}</span>
                     <span className="wk-serving">
                       <button
@@ -257,40 +255,18 @@ export function ImportMealPlanDialog({
 
             <section className="sx-stack" style={{ gap: 8 }} aria-labelledby="import-ingredients-heading">
               <div className="sx-between" style={{ flexWrap: 'wrap', alignItems: 'center' }}>
-                <h3 id="import-ingredients-heading" className="wk-small">
-                  <strong>{`Nguyên liệu (${selectedCount}/${rows.length})`}</strong>
+                <h3 id="import-ingredients-heading" className="wk-h3">
+                  {`Nguyên liệu (${selectedCount}/${rows.length})`}
                 </h3>
                 <button className="wk-btn wk-btn--secondary wk-btn--sm" type="button" onClick={deselectStaples}>
                   <Icon name="check" />
                   Bỏ chọn gia vị cơ bản
                 </button>
               </div>
-              <table className="sx-table">
-                <thead>
-                  <tr>
-                    <th>Nguyên liệu</th>
-                    <th>Số lượng</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((row) => (
-                    <tr key={row.ingredientId}>
-                      <td>
-                        <label className="wk-check" style={{ minHeight: 44 }}>
-                          <input
-                            type="checkbox"
-                            checked={!excluded.has(row.ingredientId)}
-                            onChange={() => toggle(row.ingredientId)}
-                          />
-                          {row.name}
-                          {row.isStaple && <span className="wk-badge wk-badge--draft">gia vị cơ bản</span>}
-                        </label>
-                      </td>
-                      <td className="wk-muted">{row.amount}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <IngredientChecklist
+                rows={rows.map((row) => ({ ...row, selected: !excluded.has(row.ingredientId) }))}
+                onToggle={toggle}
+              />
             </section>
           </>
         )}
@@ -312,11 +288,11 @@ export function ImportMealPlanDialog({
             <legend className="wk-small" style={{ marginBottom: 8 }}>
               <strong>Danh sách hiện tại đã có món</strong>
             </legend>
-            <label className="sx-row" style={{ gap: 8, minHeight: 44, cursor: 'pointer' }}>
+            <label className="wk-check">
               <input type="radio" name="import-mode" checked={mode === 'MERGE'} onChange={() => setMode('MERGE')} />
               Gộp thêm vào danh sách hiện tại
             </label>
-            <label className="sx-row" style={{ gap: 8, minHeight: 44, cursor: 'pointer' }}>
+            <label className="wk-check">
               <input
                 type="radio"
                 name="import-mode"

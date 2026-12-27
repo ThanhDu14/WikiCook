@@ -11,6 +11,13 @@
   }
 }
 
+/* Something is waiting for the cook: overdue timer, open microphone */
+@keyframes wk-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
 @keyframes wk-pop-in {
   from {
     opacity: 0;

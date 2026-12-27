@@ -1,6 +1,7 @@
 import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthContext } from '@/features/auth/authContext';
+import { RecipeMeta } from '@/shared/ui/RecipeMeta';
 import { searchApi } from '../api/searchApi';
 import { CategoryTile } from '../components/CategoryTile';
 import { QuickFilters } from '../components/QuickFilters';
@@ -106,9 +107,7 @@ export function HomePage() {
           <Link to={`/recipes/${featured.id}`} state={{ title: featured.title }} className="wx-home-hero__featured">
             <span className="wk-badge wk-badge--ai">{strings.home.featuredBadge}</span>
             <strong className="wx-home-hero__title">{featured.title}</strong>
-            <span className="wk-small wk-muted">
-              {strings.recipeCard.timeMinutes(featured.totalTimeMinutes)} · {strings.difficulty[featured.difficulty] ?? featured.difficulty}
-            </span>
+            <RecipeMeta recipe={featured} />
           </Link>
         )}
       </section>

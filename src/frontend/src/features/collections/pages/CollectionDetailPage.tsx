@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { NotFoundPage } from '@/app/NotFoundPage';
+import { Icon } from '@/shared/ui/Icon';
 import { RecipeCard } from '@/shared/ui/RecipeCard';
 import type { RecipeCard as RecipeCardData } from '@/features/search/types';
 import { collectionsApi } from '../api/collectionsApi';
@@ -155,23 +156,21 @@ export function CollectionDetailPage() {
     setParams(copy);
   };
 
-  const sortId = useId();
   const infoId = useId();
   if (!valid) return <NotFoundPage />;
 
   return (
-    <div className="sx-stack" style={{ gap: 16 }}>
-      <nav className="wx-crumbs" aria-label={strings.detail.back}>
-        <Link to="/saved">{strings.detail.back}</Link>
-        <span aria-hidden="true">›</span>
-        <span aria-current="page">{data?.collection.name ?? ''}</span>
-      </nav>
+    <div className="bm-page">
+      <Link to="/saved" className="sl-back">
+        <Icon name="chevronLeft" />
+        {strings.detail.back}
+      </Link>
 
-      {result.state === 'loading' && <Loading />}
+      {result.state === 'loading' && <Loading className="wx-cards" />}
       {result.state === 'offline' && <OfflineNotice onRetry={reload} />}
       {result.state === 'error' && <ErrorNotice onRetry={reload} />}
       {result.state === 'notFound' && (
-        <EmptyState title={strings.detail.notFound} hint="">
+        <EmptyState title={strings.detail.notFound}>
           <Link to="/saved" className="wk-btn wk-btn--primary">
             {strings.detail.backToList}
           </Link>
@@ -180,28 +179,33 @@ export function CollectionDetailPage() {
 
       {data && (
         <>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-            <div>
+          <div className="bm-head">
+            <div className="bm-head__title">
               <h1 className="wk-h1">{data.collection.name}</h1>
               <p className="wk-muted">{strings.detail.total(data.totalItems)}</p>
             </div>
-            <div className="wk-field" style={{ minWidth: 160 }}>
-              <label className="wk-label" htmlFor={sortId}>
-                {strings.detail.sortLabel}
-              </label>
-              <select id={sortId} className="wk-input" value={sort} onChange={(e) => setQuery({ sort: e.target.value as SortKey })}>
+            {data.items.length > 0 && (
+              <select
+                className="wk-select bm-sort"
+                aria-label={strings.detail.sortLabel}
+                value={sort}
+                onChange={(e) => setQuery({ sort: e.target.value as SortKey })}
+              >
                 <option value="ADDED">{strings.detail.sortAdded}</option>
                 <option value="NAME">{strings.detail.sortName}</option>
               </select>
-            </div>
+            )}
           </div>
 
           {data.collection.unavailableCount > 0 && (
-            <div className="wk-banner" role="status" data-testid="unavailable-bar" style={{ background: 'var(--color-saffron-tint)' }}>
-              <div>{strings.unavailable.bar(data.collection.unavailableCount)}</div>
-              <button type="button" className="wk-btn wk-btn--secondary wk-btn--sm" onClick={() => setConfirmAll(true)}>
-                {strings.unavailable.removeAll}
-              </button>
+            <div className="wk-banner wk-banner--warning" role="status" data-testid="unavailable-bar">
+              <Icon name="warning" />
+              <div>
+                <strong>{strings.unavailable.bar(data.collection.unavailableCount)}</strong>
+                <button type="button" className="wk-link bm-unavailable__all" onClick={() => setConfirmAll(true)}>
+                  {strings.unavailable.removeAll}
+                </button>
+              </div>
             </div>
           )}
 
@@ -212,32 +216,40 @@ export function CollectionDetailPage() {
               </Link>
             </EmptyState>
           ) : (
-            <ul
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-ds-4"
-              style={{ listStyle: 'none', padding: 0, margin: 0 }}
-              data-testid="collection-items"
-            >
+            <ul className="wx-cards" data-testid="collection-items">
               {data.items.map((item) => (
                 <li key={item.recipeId}>
                   {item.available ? (
-                    <div style={{ display: 'grid', gap: 8 }}>
-                      <RecipeCard recipe={toCard(item)} />
-                      <button type="button" className="wk-btn wk-btn--ghost wk-btn--sm" onClick={() => void requestRemove(item)}>
-                        {isDefault ? strings.detail.unsave : strings.detail.removeFromCollection}
-                      </button>
-                    </div>
+                    <RecipeCard
+                      recipe={toCard(item)}
+                      className="h-full"
+                      lazyImage
+                      actions={
+                        <button
+                          type="button"
+                          className="wk-icon-btn bm-remove"
+                          aria-label={isDefault ? strings.detail.unsave : strings.detail.removeFromCollection}
+                          title={isDefault ? strings.detail.unsave : strings.detail.removeFromCollection}
+                          onClick={() => void requestRemove(item)}
+                        >
+                          <Icon name="bookmark" size={24} />
+                        </button>
+                      }
+                    />
                   ) : (
                     <button
                       type="button"
-                      className="wk-card"
+                      className="wk-card wk-card--unavailable bm-gone"
                       data-testid="unavailable-item"
                       onClick={() => setInfo(item)}
-                      style={{ textAlign: 'left', width: '100%', cursor: 'pointer' }}
                     >
-                      <div className="wk-card__body">
-                        <h3 className="wk-card__title">{item.title}</h3>
-                        <span className="wk-badge">{strings.unavailable.label}</span>
-                      </div>
+                      <span className="bm-gone__art">
+                        <Icon name="warning" size={32} />
+                      </span>
+                      <span className="wk-card__body">
+                        <span className="wk-card__title">{item.title}</span>
+                        <span className="wk-small bm-gone__label">{strings.unavailable.label}</span>
+                      </span>
                     </button>
                   )}
                 </li>
@@ -246,18 +258,25 @@ export function CollectionDetailPage() {
           )}
 
           {data.totalPages > 1 && (
-            <nav aria-label="Phân trang" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
-              <button type="button" className="wk-btn wk-btn--secondary wk-btn--sm" disabled={page <= 1} onClick={() => setQuery({ page: page - 1 })}>
-                {strings.detail.prev}
+            <nav aria-label="Phân trang" className="bm-pages">
+              <button
+                type="button"
+                className="wk-icon-btn"
+                aria-label={strings.detail.prev}
+                disabled={page <= 1}
+                onClick={() => setQuery({ page: page - 1 })}
+              >
+                <Icon name="chevronLeft" />
               </button>
               <span>{strings.detail.page(data.page, data.totalPages)}</span>
               <button
                 type="button"
-                className="wk-btn wk-btn--secondary wk-btn--sm"
+                className="wk-icon-btn"
+                aria-label={strings.detail.next}
                 disabled={page >= data.totalPages}
                 onClick={() => setQuery({ page: page + 1 })}
               >
-                {strings.detail.next}
+                <Icon name="chevronRight" />
               </button>
             </nav>
           )}

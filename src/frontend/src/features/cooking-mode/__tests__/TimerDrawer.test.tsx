@@ -7,7 +7,7 @@ describe('TimerDrawer overdue display', () => {
     render(<TimerDrawer now={5000000} timers={[{
       timerId: 'expired', sessionId: 's', label: 'Soup', totalDurationSeconds: 60,
       stepNumber: 1, createdAt: 0, status: 'EXPIRED', expiredAt: 5000000 - elapsed, acknowledgedAt: null,
-    }]} onPauseTimer={vi.fn()} onResumeTimer={vi.fn()} onExtendTimer={vi.fn()} onAcknowledgeTimer={vi.fn()} onDeleteTimer={vi.fn()} onOpenCustomTimer={vi.fn()} />);
+    }]} onPauseTimer={vi.fn()} onResumeTimer={vi.fn()} onExtendTimer={vi.fn()} onAcknowledgeTimer={vi.fn()} onDeleteTimer={vi.fn()} />);
     expect(screen.getByText(`Đã quá hạn ${Math.max(0, Math.floor(elapsed / 60000))} phút (${formatted})`)).toBeDefined();
   });
 });

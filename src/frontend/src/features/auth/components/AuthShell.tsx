@@ -71,6 +71,9 @@ export function AuthShell({ children }: { children: ReactNode }) {
           </div>
         </div>
         <div className="wx-auth__form">
+          <Link className="wk-logo wx-auth__logo" to="/" aria-label="WikiCook">
+            Wiki<span>Cook</span>
+          </Link>
           <main className="wx-auth__card">{children}</main>
         </div>
       </div>

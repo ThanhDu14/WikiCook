@@ -236,7 +236,7 @@ describe('HomePage (T026, T027, T033, SR-01 / W-SR01)', () => {
     expect(within(hero).queryByText('Cháo gà hành phi')).not.toBeInTheDocument();
   });
 
-  it('displays "Mới đăng" section with first 4 cards from GET /recipes/search?sort=NEWEST and link "Xem tất cả"', async () => {
+  it('displays "Mới đăng" section with the dishes of GET /recipes/search?sort=NEWEST and link "Xem tất cả"', async () => {
     renderHomePage();
 
     const heading = await screen.findByRole('heading', { level: 2, name: 'Mới đăng' });
@@ -249,11 +249,10 @@ describe('HomePage (T026, T027, T033, SR-01 / W-SR01)', () => {
     expect(screen.getByText('Trứng chiên ngò')).toBeInTheDocument();
     expect(screen.getByText('Canh chua cá lóc')).toBeInTheDocument();
     expect(screen.getByText('Cá kho tộ')).toBeInTheDocument();
-    // 5th and 6th items are not rendered
-    expect(screen.queryByText('Thịt kho tàu')).not.toBeInTheDocument();
-    expect(screen.queryByText('Rau muống xào tỏi')).not.toBeInTheDocument();
-    // Unrated recipe shows "Chưa có đánh giá"
-    expect(screen.getByText('Chưa có đánh giá')).toBeInTheDocument();
+    // not only the first four: the row is a strip that brings the others in
+    expect(screen.getByText('Thịt kho tàu')).toBeInTheDocument();
+    expect(screen.getByText('Rau muống xào tỏi')).toBeInTheDocument();
+    expect(screen.queryByText(/Chưa có đánh giá/)).not.toBeInTheDocument();
   });
 
   it('shows wk-skel loading skeletons while sections are loading', async () => {

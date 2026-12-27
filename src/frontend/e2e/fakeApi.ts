@@ -152,6 +152,19 @@ export class FakeApi {
       return route.fulfill({ json: { content, page: 0, size: 20, hasNext: false } });
     }
 
+    // 040: an empty list, and the review of a week before its import
+    if (method === 'GET' && path === '/shopping-lists/active') {
+      return route.fulfill({ json: { id: 1, title: 'Danh sách mua sắm 21/10', status: 'ACTIVE', totalItems: 0, checkedItems: 0, clearedItems: 0, aisleGroups: [] } });
+    }
+    if (method === 'GET' && path === '/shopping-lists/active/import/meal-plan/preview') {
+      const week = url.searchParams.get('weekStart') ?? '';
+      const all = [...(this.weeks.get(week)?.values() ?? [])].flat();
+      const dishes = all
+        .filter((i) => i.available)
+        .map((i) => ({ mealPlanItemId: i.id, recipeId: i.recipeId, recipeTitle: i.recipeName, baseServings: 4, servings: i.servings, ingredients: [{ ingredientId: 1, name: 'Cà chua', quantity: 200, unit: 'g' }] }));
+      return route.fulfill({ json: { weekStart: week, skippedUnavailable: all.length - dishes.length, dishes } });
+    }
+
     const match = path.match(/^\/meal-plans\/(\d{4}-\d{2}-\d{2})(\/.*)?$/);
     if (!match) return problem(404, 'UNKNOWN');
     const [, week, rest = ''] = match;

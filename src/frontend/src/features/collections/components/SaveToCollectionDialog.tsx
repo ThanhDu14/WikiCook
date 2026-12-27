@@ -102,23 +102,28 @@ export function SaveToCollectionDialog({
           </button>
         </div>
       ) : items === null ? (
-        <p role="status">{strings.dialog.loading}</p>
+        <div className="sx-stack">
+          <p role="status" className="sr-only">
+            {strings.dialog.loading}
+          </p>
+          <div className="wk-skel h-ds-6" />
+          <div className="wk-skel h-ds-6" />
+          <div className="wk-skel h-ds-6" />
+        </div>
       ) : (
         <>
           {items.length === 0 ? (
             <p>{strings.dialog.empty}</p>
           ) : (
-            <ul className="grid gap-ds-1" style={{ maxHeight: '40vh', overflowY: 'auto', listStyle: 'none', padding: 0, margin: 0 }}>
+            <ul className="bm-choices">
               {items.map((c) => {
                 const blocked = c.full && !ticked.has(c.id) && !c.containsRecipe;
                 return (
                   <li key={c.id}>
-                    <label className="wk-check" title={c.name}>
+                    <label className="wk-check">
                       <input type="checkbox" checked={ticked.has(c.id)} disabled={blocked} onChange={() => toggle(c.id)} />
-                      <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        {c.name}
-                      </span>
-                      {blocked && <span className="wk-muted">{strings.dialog.full}</span>}
+                      <span>{c.name}</span>
+                      {blocked && <span className="wk-small wk-muted">{strings.dialog.full}</span>}
                     </label>
                   </li>
                 );

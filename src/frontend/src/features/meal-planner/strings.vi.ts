@@ -20,7 +20,6 @@ export const vi = {
 
   thisWeek: 'Tuần này',
   weekEyebrow: 'Thực đơn tuần',
-  gridHint: 'Mỗi bữa có tối đa 4 món. Bấm vào món để đổi, chuyển sang bữa khác hoặc xóa.',
   previousWeek: 'Tuần trước',
   nextWeek: 'Tuần sau',
   today: 'Hôm nay',
@@ -115,6 +114,7 @@ export const vi = {
   kcalPerPerson: (kcal: string) => `~${kcal} kcal/người`,
   kcalShort: (kcal: string) => `~${kcal} kcal`,
   missingNutrition: (n: number) => `${n} món chưa có số liệu`,
+  noKcal: '– kcal',
   noNutrition: 'Chưa có số liệu dinh dưỡng',
   nutritionDisclaimer: 'Số liệu dinh dưỡng do AI ước tính, chỉ mang tính tham khảo',
 

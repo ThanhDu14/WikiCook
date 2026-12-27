@@ -140,7 +140,7 @@ export function AddToPlanDialog({ recipe, onClose, onUnauthenticated }: Props) {
           ) : (
             <>
               <p className="wk-label">{vi.day}</p>
-              <div role="group" aria-label={vi.day} style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 4 }}>
+              <div role="group" aria-label={vi.day} className="mp-days">
                 {DAYS.map((d, index) => {
                   const date = dateOf(weekStart, index);
                   const pressed = d === day;
@@ -151,16 +151,6 @@ export function AddToPlanDialog({ recipe, onClose, onUnauthenticated }: Props) {
                       aria-pressed={pressed}
                       aria-label={`${vi.dayLong[d]} ${formatDate(date)}`}
                       onClick={() => setDay(d)}
-                      style={{
-                        display: 'grid',
-                        placeItems: 'center',
-                        minHeight: 56,
-                        border: '1px solid var(--color-border)',
-                        borderRadius: 12,
-                        font: 'inherit',
-                        background: pressed ? 'var(--color-ink)' : 'var(--color-surface)',
-                        color: pressed ? 'var(--color-bg)' : 'inherit',
-                      }}
                     >
                       <span className="wk-caption">{vi.dayShort[d]}</span>
                       <strong>{dayOfMonth(date)}</strong>

@@ -162,10 +162,7 @@ export function AiGenerateDialog({ weekStart, options, initial = null, avoidReci
         ) : (
           <>
             <div className="wx-modal__head">
-              <div className="sx-stack" style={{ gap: 6 }}>
-                <h2 className="wk-h2">{strings.dialogTitle}</h2>
-                <p className="wk-muted">{strings.dialogIntro}</p>
-              </div>
+              <h2 className="wk-h2">{strings.dialogTitle}</h2>
               <button type="button" className="wk-icon-btn wk-icon-btn--plain" aria-label={strings.close} onClick={onClose}>
                 <Icon name="close" />
               </button>
@@ -288,9 +285,9 @@ export function AiGenerateDialog({ weekStart, options, initial = null, avoidReci
               </div>
             )}
 
-            <div className="sx-between" style={{ flexWrap: 'wrap', gap: 8 }}>
+            <div className="ai-create">
               <p className="wk-small wk-muted">{options.aiAvailableToday ? strings.remaining(options.remaining) : strings.aiOffToday}</p>
-              <div className="sx-row">
+              <div className="sx-row ai-create__actions">
                 <button type="button" className="wk-btn wk-btn--secondary" onClick={onClose}>
                   {strings.cancel}
                 </button>

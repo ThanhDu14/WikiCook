@@ -4,8 +4,8 @@ import { nutritionApi } from '../api/nutritionApi';
 import { vi } from '../strings.vi';
 
 /**
- * Shown after the reader saves the recipe or adds it to the shopping list: whether it holds an allergen of their
- * profile (from the checked ingredient catalogue, never the AI, FR-017/FR-018), then the ingredients of the recipe.
+ * Shown after the reader saves the recipe or adds it to the shopping list, only when it holds an allergen of their
+ * profile (from the checked ingredient catalogue, never the AI, FR-017/FR-018), with the ingredients of the recipe.
  */
 export function AllergenCheck({ recipeId, ingredients }: { recipeId: number; ingredients: string[] }) {
   const [mine, setMine] = useState<string[] | null>(null);
@@ -25,14 +25,10 @@ export function AllergenCheck({ recipeId, ingredients }: { recipeId: number; ing
     };
   }, [recipeId]);
 
-  if (mine === null) return null;
+  if (!mine?.length) return null;
   const list = [...new Set(ingredients)].join(', ');
-  return mine.length > 0 ? (
+  return (
     <Banner tone="danger" alert title={vi.allergenCheck.conflict(mine.join(', '))}>
-      {list && <p className="wk-small">{vi.allergenCheck.ingredients(list)}</p>}
-    </Banner>
-  ) : (
-    <Banner tone="success" title={vi.allergenCheck.clear}>
       {list && <p className="wk-small">{vi.allergenCheck.ingredients(list)}</p>}
     </Banner>
   );

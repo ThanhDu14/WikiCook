@@ -82,9 +82,8 @@ describe('ReviewSection (integration point for the 060 recipe page)', () => {
 
     expect(await screen.findByRole('heading', { name: 'Chưa có đánh giá nào' })).toBeInTheDocument();
     expect(screen.getByText('Hãy là người đầu tiên chia sẻ trải nghiệm!')).toBeInTheDocument();
-    expect(screen.getByText('Chưa có điểm')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Viết đánh giá' })).toBeInTheDocument();
-    expect(screen.queryByText('Khách chưa đăng nhập')).not.toBeInTheDocument();
+    expect(screen.queryByText('Chưa có điểm')).not.toBeInTheDocument();
   });
 
   it('shows the error state and retries', async () => {
@@ -294,13 +293,12 @@ describe('ReviewSection (integration point for the 060 recipe page)', () => {
       expect(calls).toBe(0);
     });
 
-    it('shows the guest panel in the empty state (W-RV06)', async () => {
+    it('offers one button in the empty state, which leads to sign-in and back (W-RV06)', async () => {
       server.use(listHandler(emptyList()));
       renderSection();
 
-      expect(await screen.findByText('Khách chưa đăng nhập')).toBeInTheDocument();
-      expect(screen.getByText('Đăng nhập để chấm sao và gửi ảnh Cooksnap.')).toBeInTheDocument();
-      await userEvent.click(screen.getByRole('button', { name: 'Đăng nhập để đánh giá' }));
+      await userEvent.click(await screen.findByRole('button', { name: 'Viết đánh giá' }));
+      await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Đăng nhập' }));
       expect(await screen.findByText('Trang đăng nhập /recipes/105')).toBeInTheDocument();
     });
   });

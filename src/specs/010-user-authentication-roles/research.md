@@ -68,8 +68,9 @@ nào chưa vào spec thì ghi rõ ở bảng cuối.
     Security cho `/api/**`.
   - **XSS**: không lưu token trong `localStorage`; không `dangerouslySetInnerHTML` (constitution
     IV); nginx thêm CSP `default-src 'self'; img-src 'self' https: data: blob:; style-src 'self'
-    'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'` và `Referrer-Policy: no-referrer`
-    (`blob:` và `object-src` thêm 2026-12-02, xem "Đối chiếu với code" dưới đây).
+    'unsafe-inline'; frame-src https://www.youtube-nocookie.com https://www.tiktok.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'` và `Referrer-Policy: no-referrer`
+    (`blob:` và `object-src` thêm 2026-12-02, xem "Đối chiếu với code" dưới đây; `frame-src` thêm
+    2026-12-27, thiếu thì trình phát video ở trang công thức bị chặn).
     Lộ XSS vẫn dùng được token trong phiên đang mở, nhưng không lấy được refresh token mang đi.
     nginx không kế thừa `add_header` từ cấp `server` vào `location` đã có `add_header` riêng (`/` và
     `/assets/` trong `src/frontend/nginx.conf` đều có), nên hai header này phải lặp ở từng `location`

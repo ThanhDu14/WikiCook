@@ -63,7 +63,8 @@ describe('NutritionBlock (090 US1, T039)', () => {
     expect(screen.getByText(text.protein)).toBeInTheDocument();
     expect(screen.getByText(text.carbs)).toBeInTheDocument();
     expect(screen.getByText(text.fat)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: text.perServing(4) })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: text.perServing })).toBeInTheDocument();
+    expect(screen.getByText(text.servings(4))).toBeInTheDocument();
     expect(disclaimer()).toBeVisible();
   });
 
@@ -119,7 +120,8 @@ describe('NutritionBlock (090 US1, T039)', () => {
     render(<NutritionBlock recipeId={RECIPE} servings={8} />);
 
     expect(await screen.findByText('520')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: text.perServing(4) })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: text.perServing })).toBeInTheDocument();
+    expect(screen.getByText(text.servings(4))).toBeInTheDocument();
   });
 
   describe('while calculating (US1-3)', () => {

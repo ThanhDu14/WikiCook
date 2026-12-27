@@ -1,5 +1,6 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { useDialogKeyboard } from '@/shared/ui/useDialogKeyboard';
 
 function isNarrow() {
   return typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 599px)').matches;
@@ -7,7 +8,7 @@ function isNarrow() {
 
 /**
  * Dialog on a wide screen, bottom sheet under 600 px (NFR-004). Escape closes it, the first control gets the focus and
- * the focus goes back to what had it (NFR-006).
+ * the focus stays inside and goes back to what had it (NFR-006).
  */
 export function Modal({
   titleId,
@@ -22,39 +23,26 @@ export function Modal({
   children: ReactNode;
   role?: 'dialog' | 'alertdialog';
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const closeRef = useRef(onClose);
-  useEffect(() => {
-    closeRef.current = onClose;
-  });
+  const ref = useDialogKeyboard(onClose);
 
+  // after the hook above has noted what had the focus
   useEffect(() => {
-    const previous = document.activeElement as HTMLElement | null;
-    const first = ref.current?.querySelector<HTMLElement>('input, button, [tabindex]');
-    first?.focus();
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeRef.current();
-    };
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      previous?.focus?.();
-    };
-  }, []);
+    ref.current?.querySelector<HTMLElement>('input, button')?.focus();
+  }, [ref]);
 
   const sheet = isNarrow();
   return createPortal(
     <div
-      className="wk-scrim"
+      className={`wk-scrim bm-scrim${sheet ? ' wk-scrim--sheet' : ''}`}
       role="presentation"
-      style={{ position: 'fixed', zIndex: 60, alignItems: sheet ? 'flex-end' : undefined }}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
       <div
         ref={ref}
-        className={sheet ? 'wk-sheet' : 'wk-dialog'}
+        className={`bm-dialog ${sheet ? 'wk-sheet' : 'wk-dialog'}`}
+        tabIndex={-1}
         role={role}
         aria-modal="true"
         aria-labelledby={titleId}

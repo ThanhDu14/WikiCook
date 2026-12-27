@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useDialogKeyboard } from '@/shared/ui/useDialogKeyboard';
 import { nutritionApi } from '../api/nutritionApi';
 import { vi } from '../strings.vi';
 import type { Attempt } from '../types';
@@ -14,6 +15,7 @@ interface Props {
 export function AttemptHistory({ recipeId, title, onClose }: Props) {
   const [attempts, setAttempts] = useState<Attempt[] | null>(null);
   const [error, setError] = useState(false);
+  const panel = useDialogKeyboard(onClose);
 
   useEffect(() => {
     let active = true;
@@ -28,7 +30,14 @@ export function AttemptHistory({ recipeId, title, onClose }: Props) {
 
   return (
     <div className="wx-overlay" role="presentation">
-      <div className="wk-dialog" role="dialog" aria-modal="true" aria-labelledby="nutrition-history-title">
+      <div
+        ref={panel}
+        className="wk-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="nutrition-history-title"
+        tabIndex={-1}
+      >
         <h2 id="nutrition-history-title">{vi.admin.page.historyTitle(title)}</h2>
         {error ? (
           <p role="alert">{vi.admin.page.loadError}</p>

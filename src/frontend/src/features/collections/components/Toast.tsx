@@ -16,7 +16,7 @@ export function Toast({
   onClose: () => void;
 }) {
   return createPortal(
-    <div role="status" aria-live="polite" className="fixed inset-x-0 bottom-ds-5 z-[70] flex justify-center px-ds-4">
+    <div role="status" aria-live="polite" className="bm-toast">
       <div className="wk-snackbar" data-error={error ? 'true' : undefined}>
         <span>{text}</span>
         {actionLabel && onAction && (

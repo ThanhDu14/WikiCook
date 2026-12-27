@@ -49,20 +49,18 @@ export function PublicProfilePage() {
   const { displayName, avatarUrl, bio, publishedRecipeCount } = state.data;
   return (
     <section className="sx-stack" style={{ maxWidth: 720, margin: '0 auto', width: '100%', gap: 24 }}>
-      <div className="wx-panel" style={{ flexDirection: 'row', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
+      <div className="ac-me">
         <AccountAvatar account={{ displayName, avatarUrl }} size="xl" />
         <div className="sx-grow sx-stack" style={{ gap: 4, minWidth: 0 }}>
           <h1 style={{ overflowWrap: 'anywhere' }}>{displayName}</h1>
           <p className="wk-muted">{strings.public.recipeCount(publishedRecipeCount)}</p>
         </div>
       </div>
-      <div className="wx-panel">
-        {bio ? (
-          <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{bio}</p>
-        ) : (
-          <p className="wk-muted">{strings.public.noBio}</p>
-        )}
-      </div>
+      {bio ? (
+        <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{bio}</p>
+      ) : (
+        <p className="wk-muted">{strings.public.noBio}</p>
+      )}
     </section>
   );
 }

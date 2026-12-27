@@ -87,27 +87,7 @@ function EditProfileForm({ profile, onReload }: { profile: MyProfile; onReload: 
         <div>
           <h1>{strings.edit.title}</h1>
         </div>
-        <div className="sx-row">
-          <button
-            type="submit"
-            className={`wk-btn wk-btn--primary${saving ? ' is-loading' : ''}`}
-            disabled={saving || !dirty}
-            aria-busy={saving || undefined}
-          >
-            {saving ? strings.edit.saving : strings.edit.save}
-          </button>
-        </div>
       </div>
-
-      {notice ? <Banner tone="success" title={notice} /> : null}
-      {formError ? <Banner tone="danger" alert title={formError} /> : null}
-      {conflict ? (
-        <Banner tone="warning" icon="warning" alert title={strings.dietary.conflictTitle}>
-          <button type="button" className="wk-link" onClick={onReload}>
-            {strings.dietary.reload}
-          </button>
-        </Banner>
-      ) : null}
 
       <section className="wx-panel">
         <AvatarPicker displayName={displayName} currentUrl={saved.avatarUrl} serverError={avatarError} onChange={setAvatar} />
@@ -149,6 +129,27 @@ function EditProfileForm({ profile, onReload }: { profile: MyProfile; onReload: 
       <Banner tone="info" icon="eye" title={strings.edit.publicNote}>
         {strings.edit.publicNoteBody}
       </Banner>
+
+      {notice ? <Banner tone="success" title={notice} /> : null}
+      {formError ? <Banner tone="danger" alert title={formError} /> : null}
+      {conflict ? (
+        <Banner tone="warning" icon="warning" alert title={strings.dietary.conflictTitle}>
+          <button type="button" className="wk-link" onClick={onReload}>
+            {strings.dietary.reload}
+          </button>
+        </Banner>
+      ) : null}
+
+      <div className="ac-save">
+        <button
+          type="submit"
+          className={`wk-btn wk-btn--primary${saving ? ' is-loading' : ''}`}
+          disabled={saving || !dirty}
+          aria-busy={saving || undefined}
+        >
+          {saving ? strings.edit.saving : strings.edit.save}
+        </button>
+      </div>
     </form>
   );
 }

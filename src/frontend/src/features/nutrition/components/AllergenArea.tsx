@@ -1,83 +1,40 @@
-import { useContext, useEffect, useId, useState } from 'react';
-import { AuthContext } from '@/features/auth/authContext';
+import { useId } from 'react';
+import { Banner } from '@/shared/ui/Banner';
 import { Icon } from '@/shared/ui/Icon';
-import { nutritionApi } from '../api/nutritionApi';
+import type { AllergenAnswer } from '../hooks/useRecipeAllergens';
 import { vi } from '../strings.vi';
-import type { RecipeAllergen } from '../types';
 
-type Loaded =
-  | { recipeId: number; status: 'error' }
-  /** `accountId` is who asked: `inMyProfile` is only true of that reader. */
-  | { recipeId: number; status: 'ok'; accountId: number | null; allergens: RecipeAllergen[] }
-  | { recipeId: null; status: 'loading' };
-
-function unique(allergens: RecipeAllergen[]): RecipeAllergen[] {
-  const seen = new Set<string>();
-  return allergens.filter((allergen) => !seen.has(allergen.code) && seen.add(allergen.code));
+/** A signed-in reader is told when the check failed: no allergen dialog must not read as "safe". */
+export function AllergensUnavailable({ answer }: { answer: AllergenAnswer }) {
+  return answer.status === 'error' && answer.accountId !== null ? <Banner tone="warning" title={vi.allergensUnavailable} /> : null;
 }
 
 /**
- * Allergen warnings of a recipe (US4, FR-017): from the ingredient catalogue, never from the AI, in a region of its
- * own outside the nutrition block. An allergen of the reader's profile carries an icon and words, not only a colour
- * (FR-018, NFR-008). When the list cannot be loaded it says nothing rather than "no allergens". The list is asked
- * again when the signed-in account changes: after a reload the session is restored only after the first request.
+ * The allergens of the recipe that are in the reader's profile, as chips (US4, FR-017, FR-018), inside the ingredients
+ * panel and outside the nutrition block, with an icon and words, not only a colour (NFR-008). Everyone else sees
+ * nothing (FR-018a).
  */
-export function AllergenArea({ recipeId }: { recipeId: number }) {
+export function AllergenArea({ answer }: { answer: AllergenAnswer }) {
   const titleId = useId();
-  // optional: without an `AuthProvider` the reader is a guest
-  const accountId = useContext(AuthContext)?.account?.id ?? null;
-  const [answer, setAnswer] = useState<Loaded>({ recipeId: null, status: 'loading' });
-  // an answer for another recipe counts as still loading
-  const loaded: Loaded = answer.recipeId === recipeId ? answer : { recipeId: null, status: 'loading' };
-
-  useEffect(() => {
-    let active = true;
-    nutritionApi.getAllergens(recipeId).then(
-      (result) => active && setAnswer({ recipeId, status: 'ok', accountId, allergens: unique(result.allergens) }),
-      // a list already shown for this recipe stays when asking again fails
-      () => active && setAnswer((shown) => (shown.recipeId === recipeId && shown.status === 'ok' ? shown : { recipeId, status: 'error' })),
-    );
-    return () => {
-      active = false;
-    };
-  }, [recipeId, accountId]);
-
+  const mine = answer.status === 'ok' ? answer.allergens.filter((allergen) => allergen.inMyProfile) : [];
+  if (mine.length === 0) return null;
   return (
     <section className="wk-allergens" aria-labelledby={titleId} style={{ display: 'grid', gap: 'var(--space-2)' }}>
-      <h2 id={titleId} className="wk-h3">
+      <h3 id={titleId} className="wk-small wk-muted">
         {vi.allergenTitle}
-      </h2>
-      <p className="wk-small wk-muted">{vi.allergenSource}</p>
-      {loaded.status === 'ok' && loaded.allergens.length > 0 && (
-        <ul className="wk-chips" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-          {loaded.allergens.map((allergen) => {
-            // never show another reader's mark while the list is asked again
-            const mine = allergen.inMyProfile && loaded.accountId === accountId;
-            return (
-              <li key={allergen.code}>
-                <span
-                  className="wk-chip wk-chip--allergen"
-                  style={mine ? { outline: '2px solid var(--color-danger)' } : undefined}
-                >
-                  <Icon name="warning" size={16} />
-                  <span>{allergen.name}</span>
-                  {mine && (
-                    <>
-                      {' · '}
-                      <strong>{vi.inMyProfile}</strong>
-                    </>
-                  )}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-      {loaded.status === 'ok' && loaded.allergens.length === 0 && (
-        <p className="wk-small">
-          <Icon name="info" size={16} /> {vi.noAllergens}
-        </p>
-      )}
+      </h3>
+      <ul className="wk-chips" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+        {mine.map((allergen) => (
+          <li key={allergen.code}>
+            <span className="wk-chip wk-chip--allergen" style={{ outline: '2px solid var(--color-danger)' }}>
+              <Icon name="warning" size={16} />
+              <span>{allergen.name}</span>
+              {' · '}
+              <strong>{vi.inMyProfile}</strong>
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

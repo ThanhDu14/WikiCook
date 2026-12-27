@@ -41,9 +41,9 @@ test.describe('US1 – plan the week', () => {
     await expect(menu.getByRole('status')).toHaveText('5 người');
     await menu.getByRole('button', { name: 'Đóng' }).click();
 
-    await expect(page.getByText('40 phút · 5 phần')).toBeVisible();
+    await expect(page.getByText('5 phần')).toBeVisible();
     await page.reload();
-    await expect(page.getByText('40 phút · 5 phần')).toBeVisible();
+    await expect(page.getByText('5 phần')).toBeVisible();
   });
 });
 
@@ -154,7 +154,11 @@ test.describe('US5 – shopping list', () => {
     const ask = page.getByRole('alertdialog', { name: '1 món không còn khả dụng sẽ không được đưa vào danh sách đi chợ.' });
     await ask.getByRole('button', { name: 'Tiếp tục' }).click();
 
-    await expect(page).toHaveURL(new RegExp(`/shopping-list/import\\?weekStart=${THIS_WEEK}$`));
+    // the import route hands the week to the list (040, 2026-11-24): the list opens its import dialog and drops the query
+    await expect(page).toHaveURL(/\/shopping-list$/);
+    const dialog = page.getByRole('dialog', { name: 'Nhập từ thực đơn tuần' });
+    await expect(dialog.getByText('19/10 – 25/10/2026')).toBeVisible();
+    await expect(dialog.getByText('1 món không còn khả dụng sẽ được bỏ qua.')).toBeVisible();
     expect(api.calls).toContain(`GET /meal-plans/${THIS_WEEK}/shopping-handoff`);
   });
 });

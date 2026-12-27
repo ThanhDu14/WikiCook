@@ -97,8 +97,8 @@ function TripCard({ list, onView, onRestore }: { list: ShoppingList; onView: () 
           <button type="button" className="wk-btn wk-btn--secondary wk-btn--sm" onClick={onView}>
             Xem chi tiết
           </button>
-          <button type="button" className="wk-btn wk-btn--primary wk-btn--sm" onClick={onRestore}>
-            Dùng lại danh sách này
+          <button type="button" className="wk-btn wk-btn--primary wk-btn--sm" onClick={onRestore} aria-label="Dùng lại danh sách này">
+            Dùng lại
           </button>
         </div>
       </div>
@@ -161,17 +161,11 @@ export function ArchivedHistory({ onRestored }: { onRestored: (list: ShoppingLis
   return (
     <div className="sx-stack" style={{ gap: 24, minWidth: 0 }}>
       <div className="sx-stack" style={{ gap: 8 }}>
-        <Link to="/shopping-list" className="wk-link wk-small">
-          ← Danh sách đi chợ hiện tại
+        <Link to="/shopping-list" className="sl-back">
+          <Icon name="chevronLeft" />
+          Danh sách đi chợ
         </Link>
-        <div className="wx-head">
-          <div>
-            <h1>Lịch sử mua sắm</h1>
-            {load.state === 'ready' && lists.length > 0 && (
-              <p className="wk-muted">{`${lists.length} danh sách đã lưu trữ trong ${weeks.length} tuần.`}</p>
-            )}
-          </div>
-        </div>
+        <h1>Lịch sử mua sắm</h1>
       </div>
 
       {load.state === 'loading' && (
@@ -207,7 +201,6 @@ export function ArchivedHistory({ onRestored }: { onRestored: (list: ShoppingLis
             <Icon name="bag" className="wk-icon--32" />
           </div>
           <h2 className="wk-h3">Chưa có danh sách nào được lưu trữ</h2>
-          <p>Khi bạn lưu trữ một danh sách đi chợ, nó sẽ xuất hiện ở đây để dùng lại.</p>
           <Link to="/shopping-list" className="wk-btn wk-btn--secondary">
             Về danh sách đi chợ
           </Link>
@@ -218,7 +211,6 @@ export function ArchivedHistory({ onRestored }: { onRestored: (list: ShoppingLis
         <section key={week.start} className="sl-week" aria-label={`Tuần ${weekLabel(week.start)}`}>
           <header className="sl-week__head">
             <h2 className="wk-h3">{`Tuần ${weekLabel(week.start)}`}</h2>
-            <span className="wk-small wk-muted">{`${week.lists.length} danh sách`}</span>
           </header>
           <div className="sl-trips">
             {week.lists.map((list) => (
