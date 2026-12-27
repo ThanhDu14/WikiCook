@@ -65,6 +65,30 @@ public class AiQuotaService {
                 AiOutcome.FAILED, allowed, false, null, null, null, null, null, now), null);
     }
 
+    /** A positive delay means no reservation was made. Retry after sleeping outside the transaction. */
+    public record ImportSlot(Duration retryAfter, Reservation reservation) {
+    }
+
+    /** The feature lock covers both checks and the insert, even when the import runs in several JVMs. */
+    public ImportSlot tryReserveNutritionImport(long recipeId, Duration minInterval) {
+        return transaction.execute(status -> {
+            AiFeature feature = AiFeature.NUTRITION;
+            repository.lockFeature(feature);
+            Instant now = clock.instant();
+            boolean allowed = repository.countCalledLlmSince(feature, startOfDay(now)) < cap(feature);
+            if (allowed && minInterval.isPositive()) {
+                Duration delay = repository.lastCall(feature)
+                        .map(last -> Duration.between(now, last.plus(minInterval))).orElse(Duration.ZERO);
+                if (delay.isPositive()) {
+                    return new ImportSlot(delay, null);
+                }
+            }
+            long id = repository.insert(new AiRequest(null, feature, null, recipeId, null, AiTrigger.IMPORT,
+                    AiOutcome.FAILED, allowed, false, null, null, null, null, null, now));
+            return new ImportSlot(Duration.ZERO, new Reservation(id, allowed));
+        });
+    }
+
     /** History for an import that shares a batch call or was refused. Never reserves a provider call. */
     public void recordNutritionImport(long recipeId, AiOutcome outcome, String reason) {
         repository.insert(new AiRequest(null, AiFeature.NUTRITION, null, recipeId, null, AiTrigger.IMPORT,

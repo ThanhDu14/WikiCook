@@ -100,6 +100,15 @@ public class AiRequestRepository {
                 new MapSqlParameterSource("feature", feature.name()), (ResultSetExtractor<Void>) rs -> null);
     }
 
+    /** Latest send or reservation across all processes. Unsent history rows do not delay the next batch. */
+    Optional<Instant> lastCall(AiFeature feature) {
+        return jdbc.query("""
+                SELECT created_at FROM ai_requests
+                 WHERE feature = :feature AND called_llm ORDER BY created_at DESC LIMIT 1
+                """, new MapSqlParameterSource("feature", feature.name()),
+                (rs, row) -> rs.getObject(1, OffsetDateTime.class).toInstant()).stream().findFirst();
+    }
+
     /** Rows of {@code feature} that called (or reserved a call to) the LLM since {@code since}. */
     public int countCalledLlmSince(AiFeature feature, Instant since) {
         MapSqlParameterSource params = new MapSqlParameterSource()
