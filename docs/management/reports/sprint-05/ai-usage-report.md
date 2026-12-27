@@ -5,7 +5,7 @@
 
 > **Snapshot of `main @ 89d5e8e`.** The earlier RC candidate `1479de9ad22178352414a6d5e377dadf9e9e3901` (25/12/2026 13:49) holds 319 of the 322 entries. The other three are Hiển Mục 70–72, merged by PR #210 right after it. No open PR adds an AI log entry at the cutoff (Appendix B).
 
-> **25 December supplement for Hưng.** [§8.2.1](#821-hưng-follow-up-on-25-december-2026) documents the model confirmations and the sources for access times, identifies the 63 entries with unknown hours and links to the entry for PR #185. The five logs now contain **327 entries**, including **143 by Hưng**. Appendix B lists the five additions since `89d5e8ed`. The original tables retain their count of 322.
+> **27 December update for Hưng.** [§8.2.1](#821-hưng-follow-up-on-27-december-2026) reconciles all 63 missing hours with local Codex requests. Hưng’s log now has **150 entries**, including **112 in PA5**. The five logs total **337 entries**, including **167 in PA5**. Appendix B lists the 15 additions since the original 322-entry snapshot. The tables for that snapshot retain their original values.
 
 ## Document Responsibility and Revision History
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -17,6 +17,7 @@
 | 19/12/2026 | 0.2.1 | Codex, at Lê Quốc Hưng’s request, clarified the counting cutoff and how to recount pending entries at release. All historical totals remain unchanged. | [SCRUM-113](https://wikicook.atlassian.net/browse/SCRUM-113) |
 | 25/12/2026 | 0.3 | Final recount on `main @ 89d5e8e` (264 → 322 entries; 58 new, none removed). The 264 entries of v0.2 were reproduced on `9153e21` with the same definitions. Added §3.2 (entries per sprint) and Appendix C (sample AI usage notes with evidence). Refreshed §4, §6.2 and the five-member check in §8. Rechecked the SHA and Jira-key findings that v0.2 had skipped. Appendix B is now empty. | [SCRUM-113](https://wikicook.atlassian.net/browse/SCRUM-113) |
 | 25/12/2026 | 0.3 addendum | Codex for Lê Quốc Hưng reconciled access times and models, added the missing PR #185 entry and recorded changes since the snapshot. Pending review. | [SCRUM-113](https://wikicook.atlassian.net/browse/SCRUM-113) |
+| 27/12/2026 | 0.3 addendum 2 | Codex for Lê Quốc Hưng matched missing hours to saved requests, added AI-146–150 and updated §8.2.1 and Appendix B. Pending review. | [SCRUM-113](https://wikicook.atlassian.net/browse/SCRUM-113) |
 
 ## 1. Scope and sources
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -31,7 +32,7 @@ This report summarises how the five members of Group 05 used AI tools across PA1
 | Trần Nguyễn Công Chung (`itzchugnn`) | QA Lead | [`ai_log_chung.md`](../../../ai_log/ai_log_chung.md) |
 | Nguyễn Thành Dự (`ThanhDu14`) | DevOps & Release Lead | [`ai_log_thanhdu.md`](../../../ai_log/ai_log_thanhdu.md) |
 
-The original audit read the five logs at `89d5e8ed`. The 25 December supplement covers subsequent changes through `f9ed936c` and the two new entries by Hưng in this update. Gaps are reported as findings for each owner to fix (§8). Entries that exist only on open PR branches would be *pending* (Appendix B) and are not in the totals.
+The original audit read the five logs at `89d5e8ed`. The 25 December supplement included changes through `f9ed936c` and Hưng’s AI-142–143. The 27 December update counts the five logs at `4c3af8c0` plus Hưng’s AI-146–150 in this document revision. Gaps are reported as findings for each owner to fix (§8). The original totals exclude entries on open PR branches. Appendix B separates merged additions from the five entries in this revision.
 
 ## 2. Counting method
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -115,7 +116,7 @@ Rows can add up to more than the member's entry count, because an entry naming t
 
 | Member | Tools, versions and platforms recorded |
 |---|---|
-| Hưng | Google Antigravity with Gemini 3.8 Flash (Mục 1–13, 15–18, 24 and 27) and Gemini of unspecified version (Mục 19–23). OpenCode with GPT-6.1-sol (Mục 14) and OpenCode/Antigravity (Mục 25). Claude Code CLI on Linux with Claude Sonnet 5.5, Opus 5.5 and Haiku 5.5 (Mục 26, 28–37). Google Antigravity CLI with Gemini 4 (Mục 38). OpenAI Codex desktop on Linux with Codex 6.1 Sol (High), confirmed by Hưng on 08/12, for Mục 39–78; Mục 77 also used Antigravity with Gemini 4 Hydrogen. At the original cutoff, the model was unconfirmed for Codex on Linux (Mục 79–99, 101, 102 and 104–140) and Google Antigravity CLI (Mục 100 and 103). See [§8.2.1](#821-hưng-follow-up-on-25-december-2026) for the confirmed models. Supporting tools: Git/GitHub CLI, Atlassian MCP, Docker, Playwright/Chromium, Vitest. |
+| Hưng | Google Antigravity with Gemini 3.8 Flash (Mục 1–13, 15–18, 24 and 27) and Gemini of unspecified version (Mục 19–23). OpenCode with GPT-6.1-sol (Mục 14) and OpenCode/Antigravity (Mục 25). Claude Code CLI on Linux with Claude Sonnet 5.5, Opus 5.5 and Haiku 5.5 (Mục 26, 28–37). Google Antigravity CLI with Gemini 4 (Mục 38). OpenAI Codex desktop on Linux with Codex 6.1 Sol (High), confirmed by Hưng on 08/12, for Mục 39–78; Mục 77 also used Antigravity with Gemini 4 Hydrogen. At the original cutoff, the model was unconfirmed for Codex on Linux (Mục 79–99, 101, 102 and 104–140) and Google Antigravity CLI (Mục 100 and 103). See [§8.2.1](#821-hưng-follow-up-on-27-december-2026) for the confirmed models. Supporting tools: Git/GitHub CLI, Atlassian MCP, Docker, Playwright/Chromium, Vitest. |
 | Hiển | Claude via claude.ai with Opus 5.5 (Mục 1). Claude Code inside Google Antigravity with Opus 5.5 or Sonnet 5.5 (Mục 2–10). Claude Code 2.1.296 VS Code extension on Windows 11, mostly Sonnet 5.5 with some Opus 5.5 turns (Mục 11–58, 60, 61). Claude Code in VS Code or Antigravity IDE with Sonnet 5.5 (Mục 59, 62–69) and Opus 5.6 (Mục 70–72); Mục 62–72 give no Claude Code version. |
 | Dự | Claude Code 2.1.287–2.1.346 with Claude Opus 5.5 in an Ubuntu Linux terminal for every entry. Also Atlassian MCP, `gh`, the Claude in Chrome extension (Mục 31–33, 41) and AWS CLI (Mục 31). |
 | Duy | Claude Code 2.1.294–2.1.351 with Claude Opus 5.5 in VS Code or Antigravity IDE (Mục 37–38) on Windows 11, with Claude Code subagents (Claude Sonnet in Mục 28, general-purpose in Mục 29–35, seven parallel agents in Mục 37). Google Antigravity with Gemini Flash (Mục 18–19), Gemini 4 Argon (Mục 22), Gemini 4 Hydrogen via `agy` 1.5.11 (Mục 25) and Gemini 4 Neon (Mục 36). |
@@ -207,7 +208,7 @@ Counts are entries that have the field or section. "Prompt / AI output / Decisio
 ### 8.2. Gaps per member (findings, not fixes)
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
-**Hưng at the original cutoff `89d5e8ed`** ([updated assessment below](#821-hưng-follow-up-on-25-december-2026))
+**Hưng at the original cutoff `89d5e8ed`** ([updated assessment below](#821-hưng-follow-up-on-27-december-2026))
 - **Field 7 (chat history):** at the cutoff, every entry said no screenshot or chat history is attached and uses the log itself as the declaration. No entry gave a conversation reference in field 7. Nine entries (Mục 11–13, 15–18, 24, 25) do contain an Antigravity session ID, but only in the preserved original record, not in field 7. Several fields say the conversation still exists ("còn hội thoại, chưa xuất", e.g. Mục 39–43). The request in PR #155 for a conversation reference or explicit availability status was open at that time. See §8.2.1 for the subsequent matches.
 - **Hours:** at the cutoff, field 2 had a confirmed hour only in Mục 39, 40, 45, 77 (Antigravity part), 100 and 103. The original records for 1–13 and 15–38 included times that still needed confirmation. The remaining 97 entries lacked a confirmed access hour, including 14. The times in 80, 88 and 94 refer to test data or a meeting.
 - **Model:** Mục 79–99, 101, 102, 104–140 (Codex) and 100, 103 (Antigravity) lacked a confirmed model and app version at the cutoff. Mục 19–23 and 25 had no model version.
@@ -244,21 +245,27 @@ Counts are entries that have the field or section. "Prompt / AI output / Decisio
 - **PA5 coverage:** no entry for SCRUM-108 (bug bash and test summary) or SCRUM-116 (final QA audit, still To Do). Mục 21 covers the design of the UC-050-01 cases, but no entry covers their execution (PR #211, 24/12). State "no AI used" or add entries when done.
 - Mục 24–26, pending in v0.2, are merged.
 
-#### 8.2.1. Hưng follow-up on 25 December 2026
+<a id="821-hưng-follow-up-on-25-december-2026"></a>
+
+#### 8.2.1. Hưng follow-up on 27 December 2026
 *Performed and edited by: Codex for Lê Quốc Hưng | Reviewed by: pending*
 
-The [updated log](../../../ai_log/ai_log_hung.md) has 143 numbered entries. The two indexes cover the same IDs. Field 7 now provides local session references for the newly matched OpenCode, Codex and Antigravity records. No transcripts are attached. **80 entries have a recorded or owner-confirmed time. The other 63 have a date or date range only.** At least one model version is recorded for 138 entries. The Gemini version is still unknown in five Gemini entries and the Gemini portion of one mixed entry. The three entries added since the cutoff have both a recorded time and a named model version.
+Both indexes in [Hưng’s log](../../../ai_log/ai_log_hung.md) cover **AI-001–150**. All 150 entries now include a time. Some earlier times are approximate. The count measures entries with a time, including multiple tasks from one request. It does not measure distinct sessions or hours worked.
 
-| Check | At `89d5e8ed` (140 entries) | Change within those 140 | Current branch (143 entries) |
-| --- | ---: | ---: | ---: |
-| Recorded or owner-confirmed access time | 6 | +71 | 80 |
-| Access hour unknown | 134 | −71 | 63 |
-| At least one model version named | 72 | +63 | 138 |
-| No model version named | 68 | −63 | 5 |
+| Check | `89d5e8ed` | 25 Dec supplement | Main `4c3af8c0` | 27 Dec revision |
+| --- | ---: | ---: | ---: | ---: |
+| Entries | 140 | 143 | 145 | **150** |
+| PA5 entries | 102 | 105 | 107 | **112** |
+| Recorded or owner-confirmed time | 6 | 80 | 82 | **150** |
+| Access hour unknown | 134 | 63 | 63 | **0** |
+| At least one model version named | 72 | 138 | 140 | **145** |
+| No model version named | 68 | 5 | 5 | **5** |
 
-- **Time evidence.** On 25 December, Hưng confirmed the original times in 37 entries (1–13 and 15–38). Approximate intervals remain estimates. The timestamp for [entry 14](../../../ai_log/ai_log_hung.md#ai-014) comes from the OpenCode request sent at 00:00 ICT on 25 October. The notes below the first 38 headings now match field 2. Local Codex request timestamps supply the times for 102 and 109–140. Entries 136 and 137 refer to one request covering two tasks. Entry 77 still has an hour for its Antigravity portion only, consistent with the original count.
-- **Unknown hours.** Both indexes and field 2 retain the dates or date ranges for entries 41–44, 46–76, 78–99, 101 and 104–108 and mark the time as “không nhớ giờ” (time unknown). All five entries covering 5–6 December retain both dates. Meeting times, test fixtures and Git timestamps are excluded.
-- **Codex.** Hưng confirmed GPT 6.2 Sol for 27 entries from 9–16 December (79–99, 101 and 104–108). GPT-6.3 Astra applies only to Codex sessions from 17 December (102, 109–141 and 143). Application versions remain separate from model versions.
+- **Recovered times.** Codex matched all 63 date-only entries (41–44, 46–76, 78–99, 101 and 104–108) to requests in local session `01a23085`. Both indexes and field 2 use the request time in UTC+7. Field 7 identifies the source. [AI-077](../../../ai_log/ai_log_hung.md#ai-077) already had an Antigravity time and now also records the Codex request at 18:03:56. This does not increase the count by another entry.
+- **Shared requests.** Four requests covered 24 tasks. Section A of the log lists the groups. Five tasks span 5–6 December and retain both dates, with the request sent at 23:47:46 on 5 December. No times were inferred from Git activity, meeting schedules or test fixtures.
+- **Other time evidence.** On 25 December, Hưng confirmed the original times for 1–13 and 15–38. [AI-014](../../../ai_log/ai_log_hung.md#ai-014) uses the OpenCode request at 00:00 ICT on 25 October. Estimates in 39, 40 and 45 remain marked as such. Entries 136 and 137 share a request. Entries 144–150 cite local session `01a28edb`. No transcripts are attached.
+- **Verification.** AI-146–150 distinguish Hưng’s instructions from checks, reviews and merges performed by Codex. The two automated D1–D10 runs in [AI-146](../../../ai_log/ai_log_hung.md#ai-146) do not establish formal acceptance.
+- **Codex.** Hưng confirmed GPT 6.2 Sol for 27 entries from 9–16 December (79–99, 101 and 104–108). GPT-6.3 Astra applies only to Codex sessions from 17 December (102, 109–141 and 143–150). Application versions remain separate from model versions.
 - **OpenCode and Antigravity.** Hưng also confirmed GPT 6.2 Sol for the OpenCode part of [AI-025](../../../ai_log/ai_log_hung.md#ai-025). That entry counts once under “at least one model version named”. The Antigravity part still lacks a Gemini version, as do AI-019–023. The Antigravity CLI record from 14 December identifies Gemini 4 Neon for 100, 103 and 142, with a switch from High to XHigh at 13:32. Entries 100 and 103 now count under Gemini.
 - **Deferred work.** The 14 December [email countdown repair](https://github.com/ThanhDu14/WikiCook/pull/185) used Antigravity. Hưng selected the repair and requested parallel work. The agent performed the tests. Hiển approved and merged it on 15 December. Its new entry is [AI-142](../../../ai_log/ai_log_hung.md#ai-142) because AI-102 already covers SCRUM-97.
 
@@ -642,7 +649,14 @@ Dates are the first access date in the heading or the access-time field. Titles 
 
 None at the `89d5e8ed` cutoff on 25/12/2026. PRs #215 and #216 were open at that time and changed no file in `docs/ai_log/`. The 15 entries listed here in v0.2 (PRs #182, #184, #189, #190 and #191) are all on `main`; the two numbering collisions were resolved before merging.
 
-**After the snapshot, 25 December (Codex for Lê Quốc Hưng).** [Main at f9ed936c](https://github.com/ThanhDu14/WikiCook/tree/f9ed936c7d8432be5c350d7b4ce7acf8ed57d3de/docs/ai_log) contains 325 entries. [PR #221](https://github.com/ThanhDu14/WikiCook/pull/221) added AI-141 and [PR #220](https://github.com/ThanhDu14/WikiCook/pull/220) added Hiển’s Mục 73 and 74. AI-142 and AI-143 bring this branch to **327 entries**, including **157 in PA5**. Hưng has 143 entries (105 in PA5) and Hiển has 74 (25 in PA5).
+**After the snapshot, 25 December (Codex for Lê Quốc Hưng).** [Main at f9ed936c](https://github.com/ThanhDu14/WikiCook/tree/f9ed936c7d8432be5c350d7b4ce7acf8ed57d3de/docs/ai_log) contains 325 entries. [PR #221](https://github.com/ThanhDu14/WikiCook/pull/221) added AI-141 and [PR #220](https://github.com/ThanhDu14/WikiCook/pull/220) added Hiển’s Mục 73 and 74. AI-142 and AI-143 brought the 25 December supplement to **327 entries**, including **157 in PA5**. At that point Hưng had 143 entries (105 in PA5) and Hiển had 74 (25 in PA5).
+
+**27 December reconciliation (Codex for Lê Quốc Hưng).** [Main at 4c3af8c0](https://github.com/ThanhDu14/WikiCook/tree/4c3af8c02af0024c90375aa840f70efdaea76e05/docs/ai_log) contains **332 entries** (162 in PA5). [PR #229](https://github.com/ThanhDu14/WikiCook/pull/229) added Hưng’s AI-144–145 and [PR #235](https://github.com/ThanhDu14/WikiCook/pull/235) added Hiển’s 75–77. The last five rows below are Hưng’s additions in this revision. All 15 additions fall in PA5.
+
+| Scope including this revision | Requirements | Design | Implementation | Testing, QA & peer review | Docs & project management | Total | PA5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hưng | 6 | 6 | 40 | 31 | 67 | **150** | **112** |
+| Team | 53 | 20 | 98 | 58 | 108 | **337** | **167** |
 
 | Entry added since `89d5e8ed` | Work date | Tool family | Phase |
 | --- | --- | --- | --- |
@@ -651,6 +665,16 @@ None at the `89d5e8ed` cutoff on 25/12/2026. PRs #215 and #216 were open at that
 | [Hưng AI-141 · RC regression, release evidence and reviews](../../../ai_log/ai_log_hung.md#ai-141) | 2026-12-25 | OpenAI | Testing, QA & peer review |
 | [Hưng AI-142 · Verification email countdown, #185](../../../ai_log/ai_log_hung.md#ai-142) | 2026-12-14 | Gemini | Implementation |
 | [Hưng AI-143 · AI log reconciliation](../../../ai_log/ai_log_hung.md#ai-143) | 2026-12-25 | OpenAI | Docs & project management |
+| [Hưng AI-144 · JavaScript and CSS compression, #229](../../../ai_log/ai_log_hung.md#ai-144) | 2026-12-25 | OpenAI | Implementation |
+| [Hưng AI-145 · Featured image loading, #229](../../../ai_log/ai_log_hung.md#ai-145) | 2026-12-25 | OpenAI | Implementation |
+| [Hiển 75 · Automated D1–D10 runs](../../../ai_log/ai_log_hien.md) | 2026-12-25 | Claude | Testing, QA & peer review |
+| [Hiển 76 · Reflective Report §5.5](../../../ai_log/ai_log_hien.md) | 2026-12-26 | Claude | Docs & project management |
+| [Hiển 77 · AI log follow-up](../../../ai_log/ai_log_hien.md) | 2026-12-27 | Claude | Docs & project management |
+| [Hưng AI-146 · D9, regression and LCP baseline](../../../ai_log/ai_log_hung.md#ai-146) | 2026-12-25 | OpenAI | Testing, QA & peer review |
+| [Hưng AI-147 · Recipe source and quota checks, #231](../../../ai_log/ai_log_hung.md#ai-147) | 2026-12-27 | OpenAI | Implementation |
+| [Hưng AI-148 · Review of #230 and #232–235](../../../ai_log/ai_log_hung.md#ai-148) | 2026-12-27 | OpenAI | Testing, QA & peer review |
+| [Hưng AI-149 · Batch size and request pacing, #233](../../../ai_log/ai_log_hung.md#ai-149) | 2026-12-27 | OpenAI | Implementation |
+| [Hưng AI-150 · Log and report reconciliation](../../../ai_log/ai_log_hung.md#ai-150) | 2026-12-27 | OpenAI | Docs & project management |
 
 ## Appendix C. Sample AI usage notes with evidence
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn, pending) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
