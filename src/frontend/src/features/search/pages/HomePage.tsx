@@ -43,12 +43,28 @@ function categorySearches() {
   };
 }
 
+type Featured = Pick<RecipeCardType, 'id' | 'title' | 'coverImageUrl' | 'totalTimeMinutes' | 'difficulty'>;
+
+function readFeatured(): Featured | null {
+  const hint = document.querySelector<HTMLMetaElement>('meta[name="featured-recipe"]');
+  if (!hint) return null;
+  try {
+    const card = JSON.parse(decodeURIComponent(hint.content));
+    return Number.isInteger(card?.id) && card.id > 0 && typeof card.title === 'string' &&
+      Number.isFinite(card.totalTimeMinutes) && typeof card.difficulty === 'string' &&
+      (card.coverImageUrl === null || typeof card.coverImageUrl === 'string') ? card : null;
+  } catch {
+    return null;
+  }
+}
+
 export function HomePage() {
   const navigate = useNavigate();
   const displayName = useContext(AuthContext)?.account?.displayName;
 
-  const [featured, setFeatured] = useState<RecipeCardType | null>(null);
-  const [loadingFeatured, setLoadingFeatured] = useState(true);
+  const [initial] = useState(readFeatured);
+  const [featured, setFeatured] = useState(initial);
+  const [loadingFeatured, setLoadingFeatured] = useState(!initial);
   const [errorFeatured, setErrorFeatured] = useState(false);
   const [coverFailed, setCoverFailed] = useState(false);
 
@@ -56,7 +72,7 @@ export function HomePage() {
   const fetchFeatured = useCallback(
     () =>
       searchApi
-        .getFeaturedRecipes()
+        .getFeaturedRecipes(1)
         .then((res) => setFeatured(res.items[0] ?? null))
         .catch(() => setErrorFeatured(true))
         .finally(() => setLoadingFeatured(false)),
@@ -64,8 +80,10 @@ export function HomePage() {
   );
 
   useEffect(() => {
-    void fetchFeatured();
-  }, [fetchFeatured]);
+    // A later SPA visit should request a fresh card.
+    document.querySelector('meta[name="featured-recipe"]')?.remove();
+    if (!initial) void fetchFeatured();
+  }, [fetchFeatured, initial]);
 
   const retryFeatured = () => {
     setLoadingFeatured(true);

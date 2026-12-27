@@ -1,7 +1,6 @@
 import { useDraftPrivacy } from '@/features/recipe-editor/useDraftPrivacy';
 import type { ReactNode } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { strings as adminStrings } from '@/features/admin/strings.vi';
 import { AccountMenu } from '@/features/auth/components/AccountMenu';
 import { EmailVerificationBanner } from '@/features/auth/components/EmailVerificationBanner';
 import { SessionExpiredDialog } from '@/features/auth/components/SessionExpiredDialog';
@@ -68,7 +67,7 @@ function Header() {
           {canAccessAdmin ? (
             <NavLink to="/admin" className="wk-navlink">
               <UiIcon name="shield" />
-              {adminStrings.navEntry}
+              Quản trị
             </NavLink>
           ) : null}
         </nav>

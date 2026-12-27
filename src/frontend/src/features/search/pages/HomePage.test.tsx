@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { delay, http, HttpResponse } from 'msw';
 import { authResponse } from '@/features/auth/__tests__/handlers';
@@ -221,6 +221,38 @@ describe('HomePage (T026, T027, T033, SR-01 / W-SR01)', () => {
     await screen.findByText('Gà kho gừng');
     expect(screen.queryByText(/500 kcal/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Được nấu nhiều/i)).not.toBeInTheDocument();
+  });
+
+  it('uses the embedded public card once without a second fetch and keeps the link if its image fails', async () => {
+    let calls = 0;
+    server.use(http.get('/api/v1/recipes/featured', () => {
+      calls++;
+      return HttpResponse.json({ items: [] });
+    }));
+    const hint = document.createElement('meta');
+    hint.name = 'featured-recipe';
+    hint.content = encodeURIComponent(JSON.stringify({ ...sixNewestRecipes[0], title: 'Cơm thử', coverImageUrl: '/api/v1/media/test.jpg' }));
+    document.head.append(hint);
+    renderHomePage();
+    const hero = document.querySelector<HTMLElement>('.wx-hero')!;
+    const image = hero.querySelector('img')!;
+    expect(image).toHaveAttribute('src', '/api/v1/media/test.jpg');
+    expect(hint.isConnected).toBe(false);
+    fireEvent.error(image);
+    expect(hero.querySelector('img')).toBeNull();
+    expect(within(hero).getByText('Cơm thử').closest('a')).toHaveAttribute('href', '/recipes/201');
+    await screen.findByText('Gỏi cuốn tôm');
+    expect(calls).toBe(0);
+  });
+
+  it('falls back to the featured API if the embedded card is malformed', async () => {
+    const hint = document.createElement('meta');
+    hint.name = 'featured-recipe';
+    hint.content = '%invalid';
+    document.head.append(hint);
+    renderHomePage();
+    expect(await screen.findByText('Gà kho gừng')).toBeInTheDocument();
+    expect(hint.isConnected).toBe(false);
   });
 
   it('displays only the first recipe from GET /recipes/featured with badge "Nổi bật tuần này"', async () => {
