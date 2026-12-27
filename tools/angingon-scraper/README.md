@@ -35,6 +35,7 @@ python3 scraper.py --categories all --per-category 60                  # mọi d
 python3 scraper.py --validate                                          # kiểm tra file JSONL, thoát mã 1 nếu có lỗi
 python3 scraper.py --repair                                            # áp lại quy tắc làm sạch lên file đã cào, không tải lại (giữ bản .bak)
 python3 scraper.py --export-csv                                        # data/recipes.csv, recipe_ingredients.csv, recipe_steps.csv
+python3 scraper.py --scan-videos urls.txt                              # chỉ tìm video của các URL trong file, ghi data/videos.csv, chạy lại thì tiếp tục
 python3 scraper.py --test-url <URL>                                    # thử phân tích một trang, không ghi file
 ```
 
