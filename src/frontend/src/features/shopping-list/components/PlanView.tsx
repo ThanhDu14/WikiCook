@@ -77,7 +77,7 @@ function DishCard({ dish, ...row }: RowProps & { dish: PlanDish }) {
           {dish.coverUrl && !coverFailed ? (
             <img src={dish.coverUrl} alt="" loading="lazy" onError={() => setCoverFailed(true)} />
           ) : (
-            <Icon name={dish.key === 'custom' ? 'plus' : 'bag'} />
+            <Icon name="bag" />
           )}
         </span>
         <span className="sl-dish__title">
@@ -100,6 +100,7 @@ function DishCard({ dish, ...row }: RowProps & { dish: PlanDish }) {
   );
 }
 
+/** A day with its dishes; the items typed in belong to no dish, so they are one card without a dish header. */
 function GroupBlock({ group, ...row }: RowProps & { group: PlanGroup }) {
   const entries = group.dishes.flatMap((d) => d.entries);
   const bought = entries.filter((e) => row.isItemChecked(e.item)).length;
@@ -110,13 +111,23 @@ function GroupBlock({ group, ...row }: RowProps & { group: PlanGroup }) {
           {group.label}
           {group.dateLabel && <span className="sl-group__date">{group.dateLabel}</span>}
         </h2>
-        <span className="wk-small wk-muted">{`${bought}/${entries.length} đã mua`}</span>
+        <Count bought={bought} total={entries.length} />
       </header>
-      <div className="sl-group__dishes">
-        {group.dishes.map((dish) => (
-          <DishCard key={dish.key} dish={dish} {...row} />
-        ))}
-      </div>
+      {group.kind === 'custom' ? (
+        <div className="sl-dish">
+          <ul className="sl-dish__items sl-dish__items--flow">
+            {entries.map((entry) => (
+              <ItemRow key={entry.item.clientUuid} entry={entry} {...row} />
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <div className="sl-group__dishes">
+          {group.dishes.map((dish) => (
+            <DishCard key={dish.key} dish={dish} {...row} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
@@ -146,31 +157,34 @@ export function ByDishView({ groups, showAll, ...row }: RowProps & { groups: Pla
 
 /** "Đi chợ": every item once with its total, by aisle, the way the market is walked. */
 export function ByAisleView({ list, ...row }: RowProps & { list: ShoppingList }) {
+  const aisles = list.aisleGroups.filter((g) => g.items.length > 0);
+  // one aisle fills the page with its rows in columns; several share the columns
+  const only = aisles.length === 1;
   return (
-    <div className="sl-aisles">
-      {list.aisleGroups
-        .filter((g) => g.items.length > 0)
-        .map((group) => {
-          const bought = group.items.filter(row.isItemChecked).length;
-          return (
-            <section key={group.aisleId} className="sl-dish" aria-label={group.aisleName}>
-              <header className="sl-dish__head sl-dish__head--static">
-                <Icon name={aisleIcon(group.aisleCode)} />
-                <h2 className="sl-dish__title">{group.aisleName}</h2>
-                <Count bought={bought} total={group.items.length} />
-              </header>
-              <ul className="sl-dish__items">
-                {group.items.map((item) => (
-                  <ItemRow
-                    key={item.clientUuid}
-                    entry={{ item, quantity: item.displayQuantity, unit: item.displayUnit, sharedWith: 0 }}
-                    {...row}
-                  />
-                ))}
-              </ul>
-            </section>
-          );
-        })}
+    <div className={only ? 'sl-all' : 'sl-aisles'}>
+      {aisles.map((group) => {
+        const bought = group.items.filter(row.isItemChecked).length;
+        // ingredients without a known aisle all land in GENERAL: "Đồ dùng khác" would be a wrong name for a whole list
+        const name = only && group.aisleCode === 'GENERAL' ? 'Tất cả nguyên liệu' : group.aisleName;
+        return (
+          <section key={group.aisleId} className="sl-dish" aria-label={name}>
+            <header className="sl-dish__head sl-dish__head--static">
+              <Icon name={aisleIcon(group.aisleCode)} />
+              <h2 className="sl-dish__title">{name}</h2>
+              <Count bought={bought} total={group.items.length} />
+            </header>
+            <ul className={`sl-dish__items${only ? ' sl-dish__items--flow' : ''}`}>
+              {group.items.map((item) => (
+                <ItemRow
+                  key={item.clientUuid}
+                  entry={{ item, quantity: item.displayQuantity, unit: item.displayUnit, sharedWith: 0 }}
+                  {...row}
+                />
+              ))}
+            </ul>
+          </section>
+        );
+      })}
     </div>
   );
 }

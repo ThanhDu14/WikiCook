@@ -80,27 +80,28 @@ function TripCard({ list, onView, onRestore }: { list: ShoppingList; onView: () 
           </p>
         )}
         <div className="sl-trip__stats">
-          <span>
-            <strong>{dishes.length}</strong> món ăn
-          </span>
+          {dishes.length > 0 && (
+            <span>
+              <strong>{dishes.length}</strong> món ăn
+            </span>
+          )}
           <span>
             <strong>{list.totalItems}</strong> nguyên liệu
           </span>
-          <span>
-            đã mua <strong>{percent}%</strong>
-          </span>
+          {list.totalItems > 0 && (
+            <span>
+              đã mua <strong>{percent}%</strong>
+            </span>
+          )}
         </div>
-        <div className="sl-trip__bar" aria-hidden="true">
-          <span style={{ width: `${percent}%` }} />
-        </div>
-        <div className="sl-trip__actions">
-          <button type="button" className="wk-btn wk-btn--secondary wk-btn--sm" onClick={onView}>
-            Xem chi tiết
-          </button>
-          <button type="button" className="wk-btn wk-btn--primary wk-btn--sm" onClick={onRestore} aria-label="Dùng lại danh sách này">
-            Dùng lại
-          </button>
-        </div>
+      </div>
+      <div className="sl-trip__actions">
+        <button type="button" className="wk-btn wk-btn--ghost wk-btn--sm" onClick={onView}>
+          Xem chi tiết
+        </button>
+        <button type="button" className="wk-btn wk-btn--secondary wk-btn--sm" onClick={onRestore} aria-label="Dùng lại danh sách này">
+          Dùng lại
+        </button>
       </div>
     </article>
   );
@@ -171,7 +172,7 @@ export function ArchivedHistory({ onRestored }: { onRestored: (list: ShoppingLis
       {load.state === 'loading' && (
         <div className="sl-trips">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="wk-skel" style={{ height: 180, borderRadius: 16 }} aria-label="Đang tải" />
+            <div key={i} className="wk-skel sl-skel__trip" aria-label="Đang tải" />
           ))}
         </div>
       )}
@@ -209,9 +210,7 @@ export function ArchivedHistory({ onRestored }: { onRestored: (list: ShoppingLis
 
       {weeks.map((week) => (
         <section key={week.start} className="sl-week" aria-label={`Tuần ${weekLabel(week.start)}`}>
-          <header className="sl-week__head">
-            <h2 className="wk-h3">{`Tuần ${weekLabel(week.start)}`}</h2>
-          </header>
+          <h2 className="sl-week__title">{`Tuần ${weekLabel(week.start)}`}</h2>
           <div className="sl-trips">
             {week.lists.map((list) => (
               <TripCard key={list.id} list={list} onView={() => setViewing(list)} onRestore={() => setRestoring(list)} />
