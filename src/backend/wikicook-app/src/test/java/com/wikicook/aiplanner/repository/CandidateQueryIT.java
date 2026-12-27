@@ -76,7 +76,7 @@ class CandidateQueryIT extends AbstractPostgresIT {
         Map<Meal, List<Long>> eligible = eligibleQuery.eligibleByMeal(EnumSet.of(Meal.BREAKFAST),
                 constraints.restrictions(), constraints.maxCookTimeMinutes());
         embeddingClient.vector(service.queryText(Meal.BREAKFAST, constraints), 1, 0);
-        return service.candidates(eligible, Map.of(Meal.BREAKFAST, slots), constraints);
+        return service.candidates(eligible, Map.of(Meal.BREAKFAST, slots), constraints, null);
     }
 
     @Test
@@ -88,7 +88,7 @@ class CandidateQueryIT extends AbstractPostgresIT {
                 .isSubsetOf(breakfastByDistance.subList(0, Math.min(42, breakfastByDistance.size())));
         assertThat(sevenSlots.getFirst().recipeId()).isEqualTo(breakfastByDistance.getFirst());
         assertThat(sevenSlots).extracting(Candidate::rank).startsWith(0, 1, 2);
-        List<Long> pool = candidateQuery.nearest(breakfastByDistance, angle(0), FakeEmbeddingClient.MODEL, 42).stream()
+        List<Long> pool = candidateQuery.nearest(breakfastByDistance, angle(0), Set.of(), FakeEmbeddingClient.MODEL, 42).stream()
                 .map(Candidate::recipeId).toList();
         assertThat(pool).containsExactlyElementsOf(breakfastByDistance.subList(0, pool.size())); // the query: by distance
         assertThat(oneSlot).hasSize(20);
@@ -162,7 +162,7 @@ class CandidateQueryIT extends AbstractPostgresIT {
                 constraints.restrictions(), null);
         Map<Meal, Integer> slots = new EnumMap<>(Map.of(Meal.BREAKFAST, 7, Meal.LUNCH, 7, Meal.DINNER, 7));
 
-        Map<Meal, List<Candidate>> result = service.candidates(eligible, slots, constraints);
+        Map<Meal, List<Candidate>> result = service.candidates(eligible, slots, constraints, null);
 
         assertThat(embeddingClient.texts()).hasSize(3);
         assertThat(result.values().stream().mapToInt(List::size).sum()).isLessThanOrEqualTo(90);
@@ -178,5 +178,43 @@ class CandidateQueryIT extends AbstractPostgresIT {
 
     private double rating(Candidate candidate) {
         return jdbc.queryForObject("SELECT rating_avg FROM recipes WHERE id = ?", Double.class, candidate.recipeId());
+    }
+
+    /** Ten more breakfasts of one new category, all closer to the query and better rated than the rest. */
+    private long crowd(int recipes) {
+        RecipeFixtures fixtures = new RecipeFixtures(jdbc);
+        long category = fixtures.category("Món cháo");
+        long rice = fixtures.ingredient("Gạo tẻ", "PLANT");
+        for (int i = 0; i < recipes; i++) {
+            long id = fixtures.newRecipe("Cháo %02d".formatted(i)).cuisine(seed.vietnamese()).category(category)
+                    .rating(5).meals(true, false, false).ingredients(rice).create();
+            embeddings.upsert(id, angle(0.0001 * i), FakeEmbeddingClient.MODEL, "h".repeat(64));
+        }
+        return category;
+    }
+
+    @Test
+    void oneCategoryCannotFillTheListWithOrWithoutVectors() {
+        long porridge = crowd(50);
+
+        for (boolean failing : new boolean[] {false, true}) {
+            embeddingClient.failing(failing);
+            List<Candidate> result = breakfast(7, constraints(Set.of())).get(Meal.BREAKFAST);
+
+            assertThat(result).as("embedding failing: %s", failing).hasSize(21);
+            assertThat(result).filteredOn(c -> c.categoryId() == porridge).hasSizeBetween(5, 6); // 21 over 4 categories
+        }
+    }
+
+    @Test
+    void preferredCuisineComesFirstWithinEachCategory() {
+        crowd(50);
+
+        List<Candidate> pool = candidateQuery.nearest(eligibleQuery.eligibleByMeal(EnumSet.of(Meal.BREAKFAST),
+                constraints(Set.of()).restrictions(), null).get(Meal.BREAKFAST), angle(0), Set.of(seed.japanese()),
+                FakeEmbeddingClient.MODEL, 3);
+
+        assertThat(pool).hasSize(12); // three of each of the four categories
+        assertThat(pool.subList(0, 3)).allSatisfy(c -> assertThat(c.cuisineId()).isEqualTo(seed.japanese()));
     }
 }

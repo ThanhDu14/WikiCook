@@ -103,7 +103,7 @@ class GenerationFixture {
         });
         when(eligible.stillEligible(anyCollection(), any()))
                 .thenAnswer(call -> new HashSet<>(call.<Collection<Long>>getArgument(0)));
-        when(candidateService.candidates(anyMap(), anyMap(), any())).thenReturn(candidates);
+        when(candidateService.candidates(anyMap(), anyMap(), any(), any())).thenReturn(candidates);
         when(candidateService.cuisineNames(anySet())).thenReturn(List.of());
         when(cards.cards(anyCollection())).thenAnswer(call -> {
             Map<Long, RecipeCard> result = new LinkedHashMap<>();

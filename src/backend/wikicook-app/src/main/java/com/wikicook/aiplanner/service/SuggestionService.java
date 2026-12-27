@@ -20,6 +20,8 @@ import com.wikicook.aiplanner.service.SlotReranker.Ranked;
 import com.wikicook.aiplanner.service.SlotReranker.WeekDish;
 import com.wikicook.mealplan.api.PlannedItem;
 import com.wikicook.mealplan.domain.Meal;
+import com.wikicook.mealplan.service.WeekCalendar;
+import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.LocalDate;
@@ -27,6 +29,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -66,21 +69,22 @@ public class SuggestionService {
     private final EmbeddingClient embeddingClient;
     private final ObjectMapper json;
     private final int poolSize;
+    private final Clock clock;
     private final Duration timeout;
 
     @Autowired
     public SuggestionService(GenerationOptionsService options, EligibleRecipeQuery eligibleQuery,
                              RerankFeatureQuery features, RecipeCardQuery cards, TasteProfileQuery taste,
                              SlotReranker reranker, AiQuotaService quota, EmbeddingClient embeddingClient,
-                             ObjectMapper json, AiPlannerProperties properties) {
+                             ObjectMapper json, AiPlannerProperties properties, Clock clock) {
         this(options, eligibleQuery, features, cards, taste, reranker, quota, embeddingClient, json, properties,
-                TIMEOUT);
+                clock, TIMEOUT);
     }
 
     SuggestionService(GenerationOptionsService options, EligibleRecipeQuery eligibleQuery,
                       RerankFeatureQuery features, RecipeCardQuery cards, TasteProfileQuery taste,
                       SlotReranker reranker, AiQuotaService quota, EmbeddingClient embeddingClient,
-                      ObjectMapper json, AiPlannerProperties properties, Duration timeout) {
+                      ObjectMapper json, AiPlannerProperties properties, Clock clock, Duration timeout) {
         this.options = options;
         this.eligibleQuery = eligibleQuery;
         this.features = features;
@@ -91,6 +95,7 @@ public class SuggestionService {
         this.embeddingClient = embeddingClient;
         this.json = json;
         this.poolSize = properties.suggestions().poolSize();
+        this.clock = clock;
         this.timeout = timeout;
     }
 
@@ -155,7 +160,8 @@ public class SuggestionService {
         float[] tasteVector = taste.tasteVector(userId).orElse(null);
         Set<Long> preferred = constraints.preferredCuisineIds();
 
-        List<RankedRecipe> pool = features.pool(eligible, preferred, tasteVector, model, poolSize);
+        List<RankedRecipe> pool = features.pools(eligible, preferred, tasteVector, model, poolSize,
+                seed(userId, weekStart, meal), Set.of(day)).get(day);
         List<Ranked> best = reranker.rank(pool, new Context(day, week, avoid, preferred, tasteVector), MAX_ITEMS);
         Map<Long, RecipeCard> cardsById = cards.cards(best.stream().map(r -> r.recipe().recipeId()).toList());
         List<Suggestion> items = new ArrayList<>();
@@ -166,6 +172,14 @@ public class SuggestionService {
             }
         }
         return new SuggestionList(List.copyOf(items));
+    }
+
+    /**
+     * Another list per user, week and meal, and a new one each day the user comes back; the same slot keeps its list
+     * all day, so a dish just seen does not vanish. The day of the slot takes its share of it in {@code pools}.
+     */
+    private long seed(long userId, LocalDate weekStart, Meal meal) {
+        return Objects.hash(userId, weekStart.toEpochDay(), meal.ordinal(), WeekCalendar.today(clock).toEpochDay());
     }
 
     /** The open draft's constraints when the generation is the user's; otherwise the saved profile (FR-040). */

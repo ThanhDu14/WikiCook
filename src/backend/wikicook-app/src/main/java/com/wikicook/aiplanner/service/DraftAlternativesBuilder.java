@@ -15,8 +15,10 @@ import com.wikicook.aiplanner.service.SlotReranker.WeekDish;
 import com.wikicook.mealplan.api.PlannedItem;
 import com.wikicook.mealplan.domain.Meal;
 import com.wikicook.mealplan.domain.SlotKey;
+import java.time.DayOfWeek;
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -29,9 +31,9 @@ import org.springframework.stereotype.Component;
 /**
  * The ranked alternatives sent with a draft (FR-039, research R15): for each filled or "Chọn món" meal, a wide pool
  * of the meal's recipes eligible in the same generation (so within its hard rules) that are not in the draft nor
- * planned, ranked by {@link SlotReranker} against the dish in the meal. The pool is read once per meal, not taken
- * from the generation's candidates: those are few and mostly used by the draft itself, which left swaps of one kind
- * only. Reads the database only; never calls a provider.
+ * planned, ranked by {@link SlotReranker} against the dish in the meal. Each day has its own pool (FR-034a), read
+ * with one query per meal, not taken from the generation's candidates: those are few and mostly used by the draft
+ * itself, which left swaps of one kind only. Reads the database only; never calls a provider.
  */
 @Component
 public class DraftAlternativesBuilder {
@@ -61,11 +63,12 @@ public class DraftAlternativesBuilder {
      * @param chooseSlots meals left for the user
      * @param eligible   the recipes of each meal allowed by the generation's hard rules
      * @param planned    dishes already in the week
+     * @param seed       one per generation, so "Tạo lại" also changes the alternatives
      * @return alternatives per meal, in day → meal order
      */
     public List<SlotAlternatives> build(long userId, Map<SlotKey, Long> picks, List<SlotKey> chooseSlots,
                                         Map<Meal, List<Long>> eligible, List<PlannedItem> planned,
-                                        Set<Long> preferredCuisineIds) {
+                                        Set<Long> preferredCuisineIds, long seed) {
         Set<SlotKey> slots = new TreeSet<>(picks.keySet());
         slots.addAll(chooseSlots);
         if (slots.isEmpty()) {
@@ -77,11 +80,14 @@ public class DraftAlternativesBuilder {
         // one read for the dishes of the week, one pool per meal, one taste vector for the whole draft
         Map<Long, RankedRecipe> byId = new HashMap<>(features.features(taken, model));
         float[] tasteVector = taste.tasteVector(userId).orElse(null);
-        Map<Meal, List<RankedRecipe>> pools = new EnumMap<>(Meal.class);
-        for (SlotKey slot : slots) {
-            pools.computeIfAbsent(slot.meal(), meal -> features.pool(
+        Map<Meal, Map<DayOfWeek, List<RankedRecipe>>> pools = new EnumMap<>(Meal.class);
+        Map<Meal, Set<DayOfWeek>> days = new EnumMap<>(Meal.class);
+        slots.forEach(slot -> days.computeIfAbsent(slot.meal(), meal -> EnumSet.noneOf(DayOfWeek.class))
+                .add(slot.day()));
+        for (Meal meal : days.keySet()) {
+            pools.put(meal, features.pools(
                     eligible.getOrDefault(meal, List.of()).stream().filter(id -> !taken.contains(id)).toList(),
-                    preferredCuisineIds, tasteVector, model, poolSize));
+                    preferredCuisineIds, tasteVector, model, poolSize, seed, days.get(meal)));
         }
 
         List<WeekDish> week = new ArrayList<>();
@@ -91,7 +97,7 @@ public class DraftAlternativesBuilder {
         Map<SlotKey, List<Ranked>> ranked = new LinkedHashMap<>();
         Set<Long> shown = new HashSet<>();
         for (SlotKey slot : slots) {
-            List<RankedRecipe> pool = pools.get(slot.meal());
+            List<RankedRecipe> pool = pools.get(slot.meal()).get(slot.day());
             Long current = picks.get(slot);
             RankedRecipe avoid = current == null ? null : byId.get(current);
             List<Ranked> best = reranker.rank(pool, new Context(slot.day(), week, avoid, preferredCuisineIds,

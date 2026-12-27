@@ -134,7 +134,7 @@ class AiPlannerControllerUS1IT extends AbstractPostgresIT {
         request.meals().forEach(meal -> perMeal.put(meal, request.days().size()));
         Map<Meal, List<Candidate>> candidates = candidateService.candidates(
                 eligibleQuery.eligibleByMeal(request.meals(), request.constraints().restrictions(), null), perMeal,
-                request.constraints());
+                request.constraints(), request.seed());
         List<String> slots = new ArrayList<>();
         int i = 0;
         for (Meal meal : Meal.values()) {

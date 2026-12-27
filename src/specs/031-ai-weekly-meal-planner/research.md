@@ -85,16 +85,23 @@ Không còn mục NEEDS CLARIFICATION; những điểm phụ thuộc người kh
   - Câu truy vấn cho mỗi bữa được chọn, dựng từ ràng buộc, không chứa thông tin cá nhân (NFR-003),
     ví dụ "Món ăn sáng, ẩm thực Việt Nam, Nhật Bản, nấu dưới 30 phút". Mỗi lượt tạo tối đa 3 lần
     embed (một lần cho mỗi bữa).
-  - SQL: `SELECT r.id … FROM recipe_embeddings e JOIN recipes r … WHERE r.id IN (<tập hợp lệ của
-    bữa đó>) ORDER BY e.embedding <=> :queryVec LIMIT :k`.
+  - SQL: trong tập hợp lệ của bữa đó, lấy `2k` món đầu của **từng danh mục** (`row_number() OVER
+    (PARTITION BY category_id …)`), xếp ẩm thực ưa thích trước, rồi `embedding <=> :queryVec`, rồi `id`.
+  - `CandidateDiversifier` chia đều `k` chỗ cho các danh mục gần nhất (`max(7, k/2)` danh mục, đủ cho
+    một tuần không lặp; danh mục xa hơn chỉ dùng khi thiếu món), tránh trùng nguyên liệu chính. Mỗi
+    danh mục bốc theo seed của lượt tạo trong số món gần nhất (3 lần số chỗ), nên hai lượt cùng ràng
+    buộc không nhận cùng một danh sách.
   - `k` của mỗi bữa = `max(3 × số ô của bữa đó, 20)`; tổng không quá 90 (proposal 4.4: 60–90).
   - Công thức hợp lệ mà chưa có embedding vẫn được thêm vào cuối danh sách, xếp theo ẩm thực ưa
     thích rồi `rating_avg`, để món mới publish không bị bỏ sót (FR-029).
   - Khi `EmbeddingClient` lỗi: bỏ bước vector, xếp candidate bằng SQL (ẩm thực ưa thích →
-    `rating_avg` → `id`) rồi vẫn đi tiếp tới LLM hoặc fallback.
+    `rating_avg` → `id`), cũng lấy theo từng danh mục và chia đều như trên, rồi vẫn đi tiếp tới LLM hoặc fallback.
 - **Rationale**: Với ~1.000–10.000 công thức, lọc rồi xếp theo khoảng cách chỉ quét vài nghìn vector
   (< 50 ms) nên không cần tối ưu HNSW + filter phức tạp; index HNSW vẫn có ích cho gợi ý một ô.
-- **Alternatives considered**: Một câu truy vấn cho cả tuần – lệch về một bữa; ANN không lọc rồi
+  Chia theo danh mục vì "Món ăn sáng" quá chung: 42 món gần nhất chỉ có bánh và cháo, không có món
+  nước nào; còn khi xếp bằng SQL (gần như chưa món nào có điểm) thì cả 42 món đều là cháo.
+- **Alternatives considered**: Một câu truy vấn cho cả tuần – lệch về một bữa; tăng số món lấy về hoặc
+  mức phạt trùng – đã đo, gần như không đổi; ANN không lọc rồi
   post-filter – thiếu candidate khi ràng buộc chặt.
 
 ## R6. Bước 3 – prompt và schema output của LLM
@@ -129,6 +136,21 @@ Không còn mục NEEDS CLARIFICATION; những điểm phụ thuộc người kh
 - **Alternatives considered**: Thay pick sai bằng món khác tự động – spec yêu cầu để trống và đánh
   dấu "Chọn món" (US3).
 
+## R7a. Bớt lặp trong tuần (FR-010a)
+
+- **Decision**: `WeekVariety.improve` chạy sau `DraftValidator` và ở cuối `BackupPlanner`, nên bản nháp
+  `AI` và `AUTO` cùng một bảo đảm. Đổi ngày các món trong một bữa trước, còn lặp thì thay bằng candidate
+  chưa dùng của bữa đó, chừng nào còn giảm được số lần lặp, theo thứ tự: cùng danh mục trong một bữa;
+  cùng danh mục hai ngày liền; cùng nguyên liệu chính; cùng danh mục với bữa khác trong ngày hoặc ngày kề.
+  - Món thuộc ẩm thực ưa thích chỉ bị thay bằng món cũng thuộc ẩm thực ưa thích.
+  - Món được đưa vào bản nháp `AI` phải qua `stillEligible` như pick của LLM (R7 mục 2).
+  - Ô "Chọn món" do pick sai giữ nguyên trống. Đổi món vì lặp không tính vào `removedPicks`, món vẫn mang
+    nhãn của bản nháp (`AI` hoặc `AUTO`).
+  - Tất định với cùng seed.
+- **Rationale**: Prompt chỉ là lời nhắc; code mới bảo đảm được số lần lặp ít nhất.
+- **Alternatives considered**: Thêm danh mục và luật vào prompt – vẫn phải kiểm tra bằng code, và chưa đo
+  được nếu không gọi LLM, nên giữ `meal-plan.v1`.
+
 ## R8. Bước 5 – bản nháp dự phòng không dùng AI (FR-027, SC-002a)
 
 - **Decision**: `BackupPlanner` greedy, tất định:
@@ -136,6 +158,7 @@ Không còn mục NEEDS CLARIFICATION; những điểm phụ thuộc người kh
     `+3` nếu thuộc ẩm thực ưa thích, `+1` cho mỗi nguyên liệu trùng với các món đã chọn (tối đa
     +3, khuyến khích dùng lại nguyên liệu), `-2` nếu cùng `category` với món đã chọn của ngày trước
     (tăng đa dạng); hòa điểm thì xếp theo thứ hạng truy hồi rồi `id`.
+  - Sau đó `WeekVariety` (R7a) bớt lặp trong cả tuần, nên dùng lại nguyên liệu không bao giờ thắng đa dạng.
   - Ô không còn candidate → "Chọn món" (US6-5).
   - `source = AUTO`; notice "Tạo tự động, không dùng AI", hoặc "AI đã hết lượt hôm nay" khi bị chặn
     bởi hạn mức ngày (FR-025a).
@@ -288,7 +311,8 @@ bên ngoài** (không LLM, không embedding API), nên luôn nhanh và không ph
       để món 5★ chỉ có 1 lượt không vượt món 4.6★ có 200 lượt.
     - `reuse(d)` = số nguyên liệu chính trùng với `W \ {avoid}` / 5, tối đa 1.
     - Khóa sắp xếp: `tier` (0 nếu thuộc ẩm thực ưa thích) → `nearDup` (món gần giống luôn xếp sau)
-      → `taste + 0.05·reuse` giảm dần → `recipe_id`. Trọng số `reuse` nhỏ và `nearDup` đứng trước
+      → `turn` (lượt của ngày, xem "Xoay vòng" bên dưới) → `taste + 0.05·reuse` giảm dần → thứ tự trong
+      pool → `recipe_id`. Trọng số `reuse` nhỏ và `nearDup` đứng trước
       nên nguyên liệu dùng chung không bao giờ thắng đa dạng.
     - Đa dạng giữa các món trả về, chọn hai lượt theo thứ tự trên:
       1. lượt 1 lấy món khác danh mục với mọi món đã lấy;
@@ -302,7 +326,7 @@ bên ngoài** (không LLM, không embedding API), nên luôn nhanh và không ph
   - **Món thay thế lúc tạo (FR-039)**: sau `DraftValidator` (đường AI) hoặc `BackupPlanner` (đường
     dự phòng), với mỗi ô đã điền hoặc "Chọn món": tập hợp lệ của bữa đó (R4, nên đúng ràng buộc
     của lần tạo) trừ các món đang có trong draft và món đã lên lịch, lấy rộng `pool-size` món qua
-    `RerankFeatureQuery.pool` như "Gợi ý cho bạn" (mỗi bữa một truy vấn) → `SlotReranker` với
+    `RerankFeatureQuery.pools` như "Gợi ý cho bạn" (mỗi bữa một truy vấn) → `SlotReranker` với
     `avoid` = món đang ở ô (null với ô "Chọn món"), `W` = draft ∪ món đã lên lịch → lấy 5 món.
     Trả trong `DraftResponse.alternatives`. Vector khẩu vị tính một lần cho cả lượt tạo. Không gọi
     thêm LLM hay embedding API; chỉ thêm vài truy vấn DB nên không ảnh hưởng NFR-001 / SC-002a.
@@ -318,15 +342,28 @@ bên ngoài** (không LLM, không embedding API), nên luôn nhanh và không ph
     kẽ danh mục (`ROW_NUMBER() OVER (PARTITION BY category_id ORDER BY <điểm làm trơn>)`) để một
     danh mục có điểm cao không chiếm hết 30 chỗ, vì DB dev chưa có đánh giá nào nên mọi món cùng
     điểm.
+  - **Xoay vòng (FR-034a, sửa 2026-12-27)**: trước đó món hòa điểm xếp theo `recipe_id`, mà gần như
+    mọi món đều chưa có đánh giá, nên ngày nào, người nào cũng thấy đúng một danh sách.
+    `RerankFeatureQuery.pools` nay chia món theo dải rồi xoay trong dải:
+    - dải = mỗi nửa sao của điểm đã làm trơn; có `t` thì dải đầu là 105 món gần `t` nhất
+      (`7 · pool-size / 2`) và cách món gần nhất không quá 0,05 khoảng cách cosine, món chưa có
+      vector xếp sau dải này một dải;
+    - `hash(recipe_id, seed) mod 7` cho mỗi món một ngày trong tuần;
+      `turn = 7 · dải + số ngày còn phải chờ`. Món dải tốt hơn đứng trước ở mọi ngày; món cùng dải chỉ
+      hiện ở hai ngày khi kho thiếu. Hash theo id nên thêm một món vào tuần không làm các món còn lại
+      đổi ngày;
+    - seed của "Gợi ý cho bạn" = người dùng, tuần, bữa, ngày hiện tại (giờ Việt Nam): cùng ngày mở lại
+      vẫn thấy danh sách cũ, hôm sau có món mới. Seed của món thay thế = seed của lượt tạo, nên
+      "Tạo lại" cũng đổi.
   - **"Gợi ý cho bạn" trong picker**: `GET …/suggestions?day=&meal=&exclude=&requestId=&replacing=`.
     - Ràng buộc: có `requestId` (draft đang mở, của chính người dùng) → đọc
       `ai_requests.constraints` của lượt đó (FR-040); không có → hồ sơ đã lưu. Kết quả tìm kiếm theo
       từ khóa của picker vẫn do 030 lọc theo hồ sơ; 031 chỉ đặt khẩu phần của bản nháp cho món chọn
       từ đó.
     - Tập hợp lệ của bữa (R4) trừ món đã lên lịch và `exclude`; `avoid` = `replacing`.
-    - Lấy rộng 30 món ngay trong DB: có `t` → `ORDER BY embedding <=> :t LIMIT 30` (vector lấy từ DB,
-      không gọi provider); không có `t` → món tốt nhất của từng danh mục lần lượt theo điểm đã làm
-      trơn; cộng phần đuôi chưa có embedding.
+    - Lấy rộng 30 món ngay trong DB: có `t` → món gần `t` nhất (vector lấy từ DB, không gọi
+      provider), cộng phần đuôi chưa có embedding; không có `t` → món tốt nhất của từng danh mục lần
+      lượt theo điểm đã làm trơn. Trong mỗi dải thì xoay vòng như trên.
     - `requestId` được ghi vào `ai_requests.request_id` (`V305`) lúc tạo; tra theo
       `(user_id, request_id)` nên `requestId` của người khác không tìm thấy gì.
     - `SlotReranker` → 5 món; `reason` dựng từ dữ liệu, chỉ nêu nguyên liệu dùng chung với món
