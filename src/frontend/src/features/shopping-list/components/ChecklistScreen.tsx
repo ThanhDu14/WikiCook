@@ -45,7 +45,7 @@ function EditableTitle({ title, onSave }: { title: string; onSave: (title: strin
   }
   return (
     <input
-      className="wk-input"
+      className="wk-input sl-title-input"
       aria-label="Tên danh sách"
       maxLength={TITLE_MAX}
       value={draft}
@@ -54,7 +54,6 @@ function EditableTitle({ title, onSave }: { title: string; onSave: (title: strin
       onChange={(e) => setDraft(e.target.value)}
       onBlur={commit}
       onKeyDown={onKeyDown}
-      style={{ font: 'var(--text-h1)', minWidth: 'min(480px, 100%)' }}
     />
   );
 }
@@ -159,9 +158,14 @@ export function ChecklistScreen() {
 
   if (loading) {
     return (
-      <div className="sx-stack" style={{ gap: 20 }} aria-busy="true">
-        <div className="wk-skel" style={{ height: 44, width: 320 }} />
-        <div className="wk-skel" style={{ height: 240 }} />
+      <div className="sl-page" aria-busy="true">
+        <div className="wk-skel sl-skel__title" />
+        <div className="wk-skel sl-skel__bar" />
+        <div className="sl-group__dishes">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="wk-skel sl-skel__dish" />
+          ))}
+        </div>
       </div>
     );
   }
@@ -235,10 +239,11 @@ export function ChecklistScreen() {
   return (
     <div className="sl-page">
       <div className="sl-head">
-        <div>
+        <div className="sl-head__title">
           <p className="wk-eyebrow">Danh sách đi chợ</p>
           <EditableTitle key={list.title} title={list.title} onSave={rename} />
         </div>
+        {total > 0 && <div className="sl-actions wx-print-hide">{actions}</div>}
         <div
           ref={menuContainerRef}
           className="sl-menu wx-print-hide"
@@ -314,100 +319,85 @@ export function ChecklistScreen() {
         </div>
       </div>
 
-      <div className={total > 0 ? 'sl-layout' : undefined}>
-        <aside className="sl-aside wx-print-hide">
-          {(total > 0 || error) && (
-            <div className="sl-progress">
-              {total > 0 && (
-                <>
-                  <div className="sl-progress__text">
-                    {left > 0 ? (
-                      <p className="sl-progress__left">
-                        Còn <strong>{left}</strong> món
-                      </p>
-                    ) : (
-                      <p className="sl-progress__left is-done">
-                        <Icon name="check" />
-                        Mua đủ rồi
-                      </p>
-                    )}
-                    <span className="wk-small wk-muted">{`Đã mua ${checked}/${total} món`}</span>
-                  </div>
-                  <div
-                    className="wk-cook__progress sl-progress__bar"
-                    role="progressbar"
-                    aria-label="Tiến độ mua"
-                    aria-valuenow={percent}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                  >
-                    <span style={{ width: `${percent}%` }} />
-                  </div>
-                </>
-              )}
-              {pendingChecked.size > 0 && (
-                <p className="sr-only" role="status">
-                  Đang lưu trạng thái đã mua…
-                </p>
-              )}
-              {error && !importing && (
-                <div className="wk-banner wk-banner--danger" role="alert">
-                  <Icon name="info" />
-                  <div>{error}</div>
-                </div>
-              )}
+      {total > 0 && (
+        <div className="sl-bar wx-print-hide">
+          <div className="wk-segmented sl-viewbar" role="group" aria-label="Cách xem">
+            <button type="button" aria-pressed={view === 'dish'} onClick={() => setView('dish')}>
+              Theo món
+            </button>
+            <button type="button" aria-pressed={view === 'aisle'} onClick={() => setView('aisle')}>
+              Theo quầy
+            </button>
+          </div>
+          <div className="sl-progress">
+            {left > 0 ? (
+              <p className="sl-progress__left">
+                Còn <strong>{left}</strong> món
+              </p>
+            ) : (
+              <p className="sl-progress__left is-done">
+                <Icon name="check" />
+                Mua đủ rồi
+              </p>
+            )}
+            <span className="wk-small wk-muted">{`Đã mua ${checked}/${total} món`}</span>
+            <div
+              className="wk-cook__progress sl-progress__bar"
+              role="progressbar"
+              aria-label="Tiến độ mua"
+              aria-valuenow={percent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
+              <span style={{ width: `${percent}%` }} />
             </div>
-          )}
-          {total > 0 && <div className="sl-actions">{actions}</div>}
-        </aside>
-
-        <div className="sl-main">
-          {notice && (
-            <div className="wk-banner wk-banner--success wx-print-hide" role="status">
-              <Icon name="check" />
-              <div>{notice}</div>
-            </div>
-          )}
-          {total === 0 ? (
-            <div className="wk-state">
-              <div className="wk-state__art">
-                <Icon name="bag" className="wk-icon--32" />
-              </div>
-              <h2 className="wk-h3">Danh sách đang trống</h2>
-              <div className="sl-actions">{actions}</div>
-            </div>
-          ) : (
-            <>
-              <div className="wk-segmented sl-viewbar wx-print-hide" role="group" aria-label="Cách xem">
-                <button type="button" aria-pressed={view === 'dish'} onClick={() => setView('dish')}>
-                  Theo món
-                </button>
-                <button type="button" aria-pressed={view === 'aisle'} onClick={() => setView('aisle')}>
-                  Theo quầy
-                </button>
-              </div>
-              {view === 'dish' ? (
-                <ByDishView
-                  groups={groups}
-                  showAll={printAll}
-                  onOpen={(item) => setOpened({ item, aisleName: aisleOf(item) })}
-                  isItemChecked={isItemChecked}
-                  onToggle={onToggle}
-                  pendingChecked={pendingChecked}
-                />
-              ) : (
-                <ByAisleView
-                  list={list}
-                  onOpen={(item) => setOpened({ item, aisleName: aisleOf(item) })}
-                  isItemChecked={isItemChecked}
-                  onToggle={onToggle}
-                  pendingChecked={pendingChecked}
-                />
-              )}
-            </>
-          )}
+          </div>
         </div>
-      </div>
+      )}
+      {pendingChecked.size > 0 && (
+        <p className="sr-only" role="status">
+          Đang lưu trạng thái đã mua…
+        </p>
+      )}
+      {error && !importing && (
+        <div className="wk-banner wk-banner--danger sl-error wx-print-hide" role="alert">
+          <Icon name="info" />
+          <div>{error}</div>
+        </div>
+      )}
+      {notice && (
+        <div className="wk-banner wk-banner--success wx-print-hide" role="status">
+          <Icon name="check" />
+          <div>{notice}</div>
+        </div>
+      )}
+
+      {total === 0 ? (
+        <div className="wk-state">
+          <div className="wk-state__art">
+            <Icon name="bag" className="wk-icon--32" />
+          </div>
+          <h2 className="wk-h3">Danh sách đang trống</h2>
+          <div className="sl-actions">{actions}</div>
+        </div>
+      ) : view === 'dish' ? (
+        <ByDishView
+          groups={groups}
+          showAll={printAll}
+          onOpen={(item) => setOpened({ item, aisleName: aisleOf(item) })}
+          isItemChecked={isItemChecked}
+          onToggle={onToggle}
+          pendingChecked={pendingChecked}
+        />
+      ) : (
+        <ByAisleView
+          list={list}
+          onOpen={(item) => setOpened({ item, aisleName: aisleOf(item) })}
+          isItemChecked={isItemChecked}
+          onToggle={onToggle}
+          pendingChecked={pendingChecked}
+        />
+      )}
 
       {adding && <AddCustomItemDialog onSubmit={addItem} onClose={closeAdd} />}
 

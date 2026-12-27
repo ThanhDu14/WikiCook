@@ -73,6 +73,26 @@ describe('ChecklistScreen (SL-01 / SL-02)', () => {
     expect(screen.getByText('Còn', { exact: false, selector: 'p' })).toHaveTextContent('Còn 1 món');
   });
 
+  it('by aisle, a list whose items have no known aisle is not named after the last aisle', async () => {
+    const user = setup(makeList({ aisleGroups: [makeGroup([beef, fishSauce])] }));
+
+    await user.click(await screen.findByRole('button', { name: 'Theo quầy' }));
+
+    const all = screen.getByRole('region', { name: 'Tất cả nguyên liệu' });
+    expect(within(all).getAllByRole('checkbox')).toHaveLength(2);
+    expect(within(all).getByText('1 kg')).toBeInTheDocument();
+    expect(screen.queryByText('Đồ dùng khác')).not.toBeInTheDocument();
+  });
+
+  it('by aisle, several aisles keep their names', async () => {
+    const user = setup();
+
+    await user.click(await screen.findByRole('button', { name: 'Theo quầy' }));
+
+    expect(screen.getByRole('region', { name: 'Thịt & Thủy hải sản' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Đồ dùng khác' })).toBeInTheDocument();
+  });
+
   it('ticking an ingredient in one dish ticks it in every dish', async () => {
     const user = setup();
     server.use(http.patch(`${BASE}/active/items/:uuid`, () => HttpResponse.json({ ...beef, isChecked: true })));
