@@ -44,8 +44,8 @@ paths:
       description: |
         Public; nếu có JWT thì mỗi allergen có `inMyProfile`. Lấy từ `ingredient_allergens` của mọi
         nguyên liệu (kể cả tùy chọn), không bao giờ từ output AI, không phụ thuộc trạng thái ước tính.
-        Danh sách rỗng → UI hiện "Không có chất gây dị ứng nào được ghi trong danh mục nguyên liệu"
-        (không bao giờ "không chứa chất gây dị ứng").
+        UI chỉ hiện allergen có `inMyProfile`; còn lại không hiện gì (FR-018a), không bao giờ nói
+        "không chứa chất gây dị ứng".
       operationId: getRecipeAllergens
       security: [{}, { bearerAuth: [] }]
       parameters:
@@ -252,7 +252,7 @@ components:
             properties:
               code: { type: string, example: PEANUT }
               name: { type: string, example: Đậu phộng }
-              inMyProfile: { type: boolean, description: Chỉ có khi gọi kèm JWT (FR-018) }
+              inMyProfile: { type: boolean, description: "Chỉ có khi gọi kèm JWT (FR-018); có JWT mà thiếu = không đọc được hồ sơ, UI báo chưa kiểm tra được" }
 
     EstimateRow:
       type: object

@@ -1,6 +1,8 @@
 package com.wikicook.ai.gemini;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.wikicook.ai.AiOverloadedException;
+import com.wikicook.ai.AiRateLimitedException;
 import com.wikicook.ai.AiUnavailableException;
 import com.wikicook.ai.llm.CancellationToken;
 import java.net.http.HttpClient;
@@ -102,7 +104,12 @@ public final class GeminiHttp implements AutoCloseable {
             return reply;
         } catch (RestClientResponseException e) {
             // Status only: the provider's error body may echo the request or key details.
-            throw new AiUnavailableException("Gemini returned HTTP " + e.getStatusCode().value());
+            String message = "Gemini returned HTTP " + e.getStatusCode().value();
+            throw switch (e.getStatusCode().value()) {
+                case 503 -> new AiOverloadedException(message);
+                case 429 -> new AiRateLimitedException(message);
+                default -> new AiUnavailableException(message);
+            };
         } catch (ResourceAccessException e) {
             throw new AiUnavailableException(isTimeout(e) ? "Gemini did not answer in time" : "Gemini unreachable", e);
         } catch (RestClientException e) {

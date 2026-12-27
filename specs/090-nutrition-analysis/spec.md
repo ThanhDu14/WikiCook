@@ -194,27 +194,28 @@ valid response and confirm it is accepted.
 ### User Story 4 - Allergen warnings and AI diet labels shown separately (Priority: P1)
 
 As a **parent cooking for a child with a peanut allergy**, I want the recipe page to tell me plainly
-which allergens the recipe contains, based on checked data, and to see clearly which labels are only AI
+when the recipe contains an allergen of my profile, based on checked data, and to see clearly which labels are only AI
 suggestions, so that I never confuse a guess with a safety warning.
 
 **Why this priority**: Allergen safety is the main reason this module exists (vision N4); mixing AI
 guesses with verified warnings is the biggest risk of the feature.
 
 **Independent Test**: Publish a recipe containing an ingredient linked to "peanut" and let the AI
-suggest "Vegan"; confirm the page shows a "Contains peanut" warning in the allergen area and "Vegan"
-in a separate area marked as AI-suggested.
+suggest "Vegan"; confirm a reader with a peanut allergy sees "peanut" in the allergen area and "Vegan" in a
+separate area marked as AI-suggested, and that a guest sees nothing about allergens.
 
 **Acceptance Scenarios**:
 
 1. **Given** a published recipe whose ingredients are linked to one or more allergens in the catalogue,
-   **When** anyone opens the page, **Then** an allergen area lists each allergen once ("Contains
-   peanut, shellfish"), regardless of whether an AI estimate exists.
-2. **Given** a recipe with no allergen links, **When** the page opens, **Then** the allergen area says
-   "No known allergens in the ingredient catalogue" — never "Allergen-free".
+   **When** a reader whose profile lists some of them opens the ingredients, **Then** an allergen area lists each
+   of those once, regardless of whether an AI estimate exists.
+2. **Given** a guest, or a reader with no recorded match, **When** they open the recipe, its ingredients, or save
+   it, **Then** nothing about allergens is shown, and the page never says "Allergen-free".
 3. **Given** AI diet labels exist, **When** the page opens, **Then** they are shown in a separate area
    titled as AI suggestions, visually different from allergen warnings, and covered by the disclaimer.
 4. **Given** a signed-in user whose dietary profile (spec 011) lists an allergen present in the recipe,
-   **When** they open the page, **Then** that allergen is highlighted in the allergen area.
+   **When** they open the page, **Then** a dialog names that allergen at once, and it is highlighted in the
+   allergen area.
 5. **Given** a moderator changes the allergen links of an ingredient, **When** any recipe using it is
    opened afterwards, **Then** the allergen area reflects the change without a new AI estimate.
 6. **Given** search (spec 020) or the AI planner (spec 031) decides which recipes to hide for a user,
@@ -363,7 +364,8 @@ another recipe and confirm its page shows "no data" and it drops out of the calo
   from, so that a late result for an outdated list is discarded.
 - **FR-006**: A failed attempt (error, timeout over 60 seconds, or rejected by FR-009) MUST NOT be retried
   automatically; the estimate status becomes "failed" and only an Administrator recalculation (FR-024)
-  calls the AI again for that recipe.
+  calls the AI again for that recipe. Within one attempt, a request the provider refused as overloaded
+  (HTTP 503, nothing processed) MAY be sent again, at most 3 sends in total inside the 60-second limit.
 - **FR-007**: The estimate MUST be stored once calculated; displaying a recipe, searching and the meal
   planner MUST read the stored values and MUST NOT call the AI.
 - **FR-008**: Text-only revisions and restoring an unchanged archived recipe MUST NOT trigger a new AI
@@ -380,7 +382,8 @@ another recipe and confirm its page shows "no data" and it drops out of the calo
 - **FR-011**: The system MUST drop an AI label that contradicts the catalogue data of the recipe's
   ingredients: allergen links (Gluten-Free with gluten, Dairy-Free with milk, Nut-Free with peanut or
   tree nut) and ingredient kinds (Vegetarian with meat or seafood, Vegan with any animal product), the
-  same ingredient kinds the AI planner uses to derive diet type (spec 031 FR-009a).
+  same ingredient kinds the AI planner uses to derive diet type (spec 031 FR-009a). Low-Sodium MUST be
+  dropped when a non-optional ingredient has no quantity ("to taste").
 - **FR-012**: Ingredients without a quantity ("to taste") MUST be left out of the calculation, and their
   presence MUST mark the estimate "low confidence" with the list of left-out ingredients.
 - **FR-013**: Optional ingredients MUST be left out of the calculation and listed as not included.
@@ -394,11 +397,15 @@ another recipe and confirm its page shows "no data" and it drops out of the calo
 - **FR-016**: The disclaimer "Số liệu dinh dưỡng do AI ước tính, chỉ mang tính tham khảo" MUST be shown in
   every state of the block and next to every calorie value shown elsewhere (planner day total, search
   result cards if they show calories) (constitution, Principle V).
-- **FR-017**: The recipe page MUST show an allergen area derived only from the catalogue links between the
+- **FR-017**: For the readers of FR-018, the recipe page MUST show an allergen area derived only from the catalogue links between the
   recipe's ingredients and allergens, separate from and visually different from AI diet labels; AI
-  output MUST never add or remove an allergen warning.
+  output MUST never add or remove an allergen warning. The area sits inside the ingredients panel, which is
+  closed until the reader opens it.
 - **FR-018**: For a signed-in user, allergens that are in their dietary profile (spec 011) MUST be
-  highlighted in the allergen area.
+  highlighted in the allergen area and named in a dialog as soon as the recipe opens, once per opening. When
+  they cannot be checked, the page MUST say so and never imply the recipe is safe.
+- **FR-018a**: Any other reader (guest, or no match in the profile) MUST NOT be shown any allergen message: no
+  notice, no allergen area, no note after saving. The page MUST NOT say or imply that the recipe is safe.
 - **FR-019**: AI diet labels MUST be display-only and MUST NOT be used by any feature to hide, filter or
   rank recipes (specs 020, 031).
 
@@ -467,7 +474,7 @@ another recipe and confirm its page shows "no data" and it drops out of the calo
   ingredients in the ingredient catalogue (links owned by the recipe/catalogue specs).
 - **Recipe, Recipe Ingredient, Ingredient, Unit** *(owned by spec 060)*: source of names, quantities,
   units, the optional flag and servings.
-- **Dietary Profile** *(owned by spec 011)*: the signed-in user's allergens, used only for highlighting.
+- **Dietary Profile** *(owned by spec 011)*: the signed-in user's allergens, used only for the warnings of FR-018.
 
 ### Integration Points (to agree with the team before `/speckit-plan`)
 

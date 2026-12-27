@@ -86,8 +86,10 @@ ghép mệnh đề (US6-2). Không bao giờ lọc theo `diet_labels` (FR-019).
 | Component | Props | Ghi chú |
 |---|---|---|
 | `<NutritionBlock recipeId>` | `recipeId` | 4 trạng thái, disclaimer luôn hiện, hỏi lại khi `CALCULATING` |
-| `<AllergenArea recipeId>` | `recipeId` | Vùng riêng; highlight khi đăng nhập |
-| `<AiDietLabels recipeId>` | `recipeId` | Tiêu đề "Gợi ý của AI"; ẩn khi không có nhãn |
+| `useRecipeAllergens(recipeId)` | – | Một request cho cả vùng và hộp thoại; hỏi lại khi đổi tài khoản |
+| `<AllergenArea answer>` | `answer` của hook | Vùng riêng trong khung nguyên liệu; chỉ hiện allergen có trong hồ sơ (FR-018a) |
+| `<AllergenDialog names onContinue onBack>` | allergen trong hồ sơ | Hiện một lần mỗi lần mở món |
+| `<AiDietLabels recipeId>` | `recipeId` | Tiêu đề "Chế độ ăn (AI gợi ý, chỉ tham khảo)"; ẩn khi không có nhãn |
 | `<CalorieValue kcal compact?>` | `kcal`, `compact` | Dùng ở 020 (thẻ kết quả) và 030 (tổng ngày) |
 
 Trang 060 không truyền số khẩu phần vào các component → đổi khẩu phần không đổi số mỗi khẩu phần (US1-6).

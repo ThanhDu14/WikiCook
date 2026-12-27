@@ -137,7 +137,7 @@ public class NutritionValidator {
         return Optional.empty();
     }
 
-    /** The table of research R8; LOW_SODIUM cannot be checked against the catalogue. */
+    /** The table of research R8; LOW_SODIUM cannot be known while an ingredient has no amount. */
     static boolean contradicts(DietLabel label, CatalogueFacts facts) {
         Set<String> allergens = facts.allergenCodes();
         Set<IngredientKind> kinds = facts.kinds();
@@ -145,11 +145,18 @@ public class NutritionValidator {
             case GLUTEN_FREE -> allergens.contains("GLUTEN");
             case DAIRY_FREE -> allergens.contains("MILK") || kinds.contains(IngredientKind.DAIRY);
             case NUT_FREE -> allergens.contains("PEANUT") || allergens.contains("TREE_NUT");
-            case VEGETARIAN -> kinds.contains(IngredientKind.MEAT) || kinds.contains(IngredientKind.SEAFOOD);
-            case VEGAN -> kinds.contains(IngredientKind.MEAT) || kinds.contains(IngredientKind.SEAFOOD)
+            case VEGETARIAN -> hasMeatOrSeafood(facts);
+            case VEGAN -> hasMeatOrSeafood(facts) || allergens.contains("MILK") || allergens.contains("EGG")
                     || kinds.contains(IngredientKind.EGG) || kinds.contains(IngredientKind.DAIRY)
                     || kinds.contains(IngredientKind.HONEY);
-            case LOW_SODIUM -> false;
+            case LOW_SODIUM -> facts.unmeasured();
         };
+    }
+
+    /** Imported ingredients have kind OTHER; for fish sauce or oyster sauce only the allergen link tells. */
+    private static boolean hasMeatOrSeafood(CatalogueFacts facts) {
+        return facts.kinds().contains(IngredientKind.MEAT) || facts.kinds().contains(IngredientKind.SEAFOOD)
+                || facts.allergenCodes().contains("FISH") || facts.allergenCodes().contains("CRUSTACEAN")
+                || facts.allergenCodes().contains("MOLLUSC");
     }
 }

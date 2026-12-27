@@ -127,6 +127,33 @@ public class RecipeNutritionRepository {
                 """, new MapSqlParameterSource());
     }
 
+    /** On start-up: an attempt without an ending was running when the process stopped; its row says why it failed. */
+    public int closeInterruptedAttempts() {
+        return jdbc.update("""
+                UPDATE ai_requests SET reason = 'INTERRUPTED'
+                 WHERE feature = 'NUTRITION' AND outcome = 'FAILED' AND reason IS NULL
+                """, new MapSqlParameterSource());
+    }
+
+    /**
+     * On start-up: a recalculation asked for in the last 7 days (audit log) that never became an attempt was lost with
+     * the in-memory queue. It gets one failed attempt; the AI was not and is not called (FR-006).
+     */
+    public int recordLostRecalculations() {
+        return jdbc.update("""
+                INSERT INTO ai_requests (feature, recipe_id, actor_id, trigger, outcome, called_llm, counted, reason)
+                SELECT 'NUTRITION', asked.target_id, u.id, 'ADMIN_RECALC', 'FAILED', false, false, 'INTERRUPTED'
+                  FROM (SELECT DISTINCT ON (target_id) target_id, actor_id, created_at FROM audit_logs
+                         WHERE action = 'NUTRITION_RECALC_REQUESTED' AND created_at >= now() - interval '7 days'
+                         ORDER BY target_id, created_at DESC) asked
+                  JOIN recipes r ON r.id = asked.target_id
+                  LEFT JOIN users u ON u.id = asked.actor_id
+                 WHERE NOT EXISTS (SELECT 1 FROM ai_requests a
+                                    WHERE a.recipe_id = asked.target_id AND a.feature = 'NUTRITION'
+                                      AND a.trigger = 'ADMIN_RECALC' AND a.created_at >= asked.created_at)
+                """, new MapSqlParameterSource());
+    }
+
     private static String toArrayLiteral(List<DietLabel> labels) {
         return labels.stream().map(Enum::name).collect(Collectors.joining(",", "{", "}"));
     }
