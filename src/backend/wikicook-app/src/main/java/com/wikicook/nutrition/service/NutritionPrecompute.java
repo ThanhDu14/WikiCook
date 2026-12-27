@@ -15,6 +15,7 @@ import com.wikicook.ai.quota.AiFeature;
 import com.wikicook.ai.quota.AiOutcome;
 import com.wikicook.ai.quota.AiQuotaService;
 import com.wikicook.ai.quota.AiTrigger;
+import com.wikicook.ai.quota.Reservation;
 import com.wikicook.nutrition.domain.FailureReason;
 import com.wikicook.nutrition.repository.RecipeNutritionRepository;
 import com.wikicook.nutrition.service.ValidationResult.Accepted;
@@ -36,8 +37,8 @@ import org.springframework.transaction.support.TransactionTemplate;
  * Fills in the estimates of published recipes that have none (research R3), many recipes per LLM call so that a large
  * catalogue fits in the quota of one key. Every reply passes the same validator as a normal estimate. A provider
  * failure stores nothing, so the next run picks those recipes up again; a used-up quota ends the run.
- * An operator starts it on purpose ({@link NutritionPrecomputeRunner}); it is not held back by the app's daily cap,
- * but each call is written to {@code ai_requests} and counts towards it.
+ * An operator starts it on purpose ({@link NutritionPrecomputeRunner}); each send must first reserve a place in
+ * the same daily nutrition quota used by the worker (FR-020).
  */
 @Service
 public class NutritionPrecompute {
@@ -132,28 +133,46 @@ public class NutritionPrecompute {
         int rejected = 0;
         int calls = 0;
         int failedInARow = 0;
+        batches:
         for (int from = 0; from < items.size(); from += batchSize) {
             List<Item> batch = items.subList(from, Math.min(from + batchSize, items.size()));
+            LlmRequest request = prompts.buildBatch(batch.stream().map(Item::input).toList());
             Map<Integer, JsonNode> replies;
-            calls++;
-            try {
-                replies = byNumber(send(prompts.buildBatch(batch.stream().map(Item::input).toList())));
-            } catch (AiRateLimitedException e) {
-                record(batch.getFirst().recipeId(), AiOutcome.FAILED, true, FailureReason.AI_ERROR);
-                log.warn("Nutrition precompute: the quota of the key is used up; run it again later");
-                return new Summary(stored, rejected, calls, true);
-            } catch (AiUnavailableException e) {
-                record(batch.getFirst().recipeId(), AiOutcome.FAILED, true, FailureReason.AI_ERROR);
-                log.warn("Nutrition precompute: a batch of {} failed: {}", batch.size(), e.getMessage());
-                if (++failedInARow == MAX_FAILED_BATCHES) {
+            Reservation reservation;
+            for (int sends = 1; ; sends++) {
+                pacer.awaitTurn();
+                reservation = quota.reserveForRecipe(AiFeature.NUTRITION, AiTrigger.IMPORT,
+                        batch.getFirst().recipeId(), null);
+                if (!reservation.llmAllowed()) {
+                    markCapped(items.subList(from, items.size()), reservation);
+                    log.warn("Nutrition precompute: daily nutrition cap reached; no further calls");
                     return new Summary(stored, rejected, calls, true);
                 }
-                continue;
+                calls++;
+                try {
+                    replies = byNumber(llm.complete(request, timeout, CancellationToken.none()).text());
+                    break;
+                } catch (AiUnavailableException e) {
+                    quota.finish(reservation.requestRowId(), AiOutcome.FAILED, true, null, FailureReason.AI_ERROR.name());
+                    if (e instanceof AiOverloadedException && sends < MAX_SENDS) {
+                        sleeper.sleep(Duration.ofSeconds(5L * sends));
+                        continue;
+                    }
+                    if (e instanceof AiRateLimitedException && sends == 1) {
+                        sleeper.sleep(QUOTA_WAIT);
+                        continue;
+                    }
+                    log.warn("Nutrition precompute: a batch of {} failed: {}", batch.size(), e.getMessage());
+                    if (e instanceof AiRateLimitedException || ++failedInARow == MAX_FAILED_BATCHES) {
+                        return new Summary(stored, rejected, calls, true);
+                    }
+                    continue batches;
+                }
             }
             failedInARow = 0;
             for (int i = 0; i < batch.size(); i++) {
                 JsonNode reply = total(replies.get(i + 1), batch.get(i).input().included().size());
-                Boolean ok = store(batch.get(i), reply, i == 0);
+                Boolean ok = store(batch.get(i), reply, i == 0 ? reservation : null);
                 if (ok != null) {
                     stored += ok ? 1 : 0;
                     rejected += ok ? 0 : 1;
@@ -193,13 +212,13 @@ public class NutritionPrecompute {
     }
 
     /** @return null when the reply left the recipe out or the recipe changed meanwhile: nothing is stored */
-    private Boolean store(Item item, JsonNode reply, boolean firstOfCall) {
+    private Boolean store(Item item, JsonNode reply, Reservation reservation) {
         long id = item.recipeId();
         String fingerprint = item.input().fingerprint();
         boolean unchanged = inputs.build(id).filter(now -> now.fingerprint().equals(fingerprint)).isPresent();
         if (reply == null || !unchanged) {
-            if (firstOfCall) {
-                record(id, AiOutcome.FAILED, true, unchanged ? FailureReason.MALFORMED : FailureReason.STALE);
+            if (reservation != null) {
+                record(id, reservation, AiOutcome.FAILED, unchanged ? FailureReason.MALFORMED : FailureReason.STALE);
             }
             return null;
         }
@@ -208,39 +227,44 @@ public class NutritionPrecompute {
             rows.upsertCalculating(id, fingerprint);
             if (result instanceof Rejected rejected) {
                 rows.markFailedIfFingerprint(id, fingerprint, rejected.reason());
-                record(id, AiOutcome.REJECTED, firstOfCall, rejected.reason());
+                record(id, reservation, AiOutcome.REJECTED, rejected.reason());
                 return false;
             }
             rows.writeResultIfFingerprint(id, fingerprint, estimations.values(item.input(), (Accepted) result),
                     clock.instant());
-            record(id, AiOutcome.SUCCESS, firstOfCall, null);
+            record(id, reservation, AiOutcome.SUCCESS, null);
             return true;
         });
     }
 
-    /** One attempt per recipe for the administrator's history; only the first of a call counts as an LLM call. */
-    private void record(long recipeId, AiOutcome outcome, boolean calledLlm, FailureReason reason) {
-        long row = quota.reserveForRecipe(AiFeature.NUTRITION, AiTrigger.IMPORT, recipeId, null).requestRowId();
-        quota.finish(row, outcome, calledLlm, null, reason == null ? null : reason.name());
+    /** The first recipe owns the reservation. The others share its call and need only a history row. */
+    private void record(long id, Reservation reservation, AiOutcome outcome, FailureReason reason) {
+        String detail = reason == null ? null : reason.name();
+        if (reservation == null) {
+            quota.recordNutritionImport(id, outcome, detail);
+        } else {
+            quota.finish(reservation.requestRowId(), outcome, true, null, detail);
+        }
     }
 
-    private String send(LlmRequest request) throws InterruptedException {
-        for (int sends = 1; ; sends++) {
-            pacer.awaitTurn();
-            try {
-                return llm.complete(request, timeout, CancellationToken.none()).text();
-            } catch (AiOverloadedException e) {
-                if (sends >= MAX_SENDS) {
-                    throw e;
+    /** N18: mark the unsent remainder without overwriting a result produced since the run started. */
+    private void markCapped(List<Item> remaining, Reservation denied) {
+        transaction.executeWithoutResult(status -> {
+            quota.finish(denied.requestRowId(), AiOutcome.QUOTA_CAP, false, null, FailureReason.USAGE_CAP.name());
+            for (Item item : remaining) {
+                int updated = jdbc.update("""
+                        INSERT INTO recipe_nutrition (recipe_id, status, input_fingerprint, last_error)
+                        VALUES (?, 'FAILED', ?, 'USAGE_CAP')
+                        ON CONFLICT (recipe_id) DO UPDATE SET last_error = 'USAGE_CAP', updated_at = now()
+                         WHERE recipe_nutrition.status = 'FAILED'
+                           AND recipe_nutrition.input_fingerprint = EXCLUDED.input_fingerprint
+                           AND recipe_nutrition.last_error IN ('AI_ERROR', 'TIMEOUT', 'INTERRUPTED', 'USAGE_CAP', 'QUEUE_FULL')
+                        """, item.recipeId(), item.input().fingerprint());
+                if (updated == 1 && item.recipeId() != remaining.getFirst().recipeId()) {
+                    quota.recordNutritionImport(item.recipeId(), AiOutcome.QUOTA_CAP, FailureReason.USAGE_CAP.name());
                 }
-                sleeper.sleep(Duration.ofSeconds(5L * sends));
-            } catch (AiRateLimitedException e) {
-                if (sends >= 2) {
-                    throw e;
-                }
-                sleeper.sleep(QUOTA_WAIT);
             }
-        }
+        });
     }
 
     private Map<Integer, JsonNode> byNumber(String reply) {

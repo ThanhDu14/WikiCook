@@ -55,8 +55,9 @@ Prompt lập plan dùng tên của bản nháp CSDL cũ. Full-schema đã rút g
 - **Tính trước hàng loạt (2026-12-26)**: `tools/nutrition-precompute/run.sh` chạy `NutritionPrecompute` trong một
   container riêng cho công thức đã đăng chưa có số liệu, 10 món mỗi lần gọi LLM. AI trả số liệu **từng nguyên liệu**,
   code cộng lại (hỏi thẳng tổng lệch hơn 20% ở vài món), rồi qua cùng validator R8. HTTP 429 → chờ một lần rồi dừng,
-  không đổi key; chạy lại thì làm tiếp. Người vận hành chủ động chạy nên không bị daily cap chặn, nhưng mỗi lần gọi
-  vẫn được đếm vào cap trong ngày.
+  không đổi key. Trước mỗi lần gửi, kể cả gửi lại, đặt trước một lượt trong hạn mức dinh dưỡng chung (FR-020).
+  Một lô chỉ tính một lượt cho mỗi lần gửi. Hết hạn mức thì dừng, ghi `FAILED` / `USAGE_CAP` cho các món còn lại
+  và `QUOTA_CAP` với `called_llm=false` trong lịch sử. Người vận hành có thể chạy tiếp khi có hạn mức.
 - **Rationale**: Spec chọn "gọi một lần, không retry, không quét đêm"; lượng gọi vài lần/ngày; một
   instance (giống 031 R9). Mất việc khi restart được xử lý tường minh (R4), không cần bảng mới.
 - **Alternatives considered**: B – an toàn khi restart nhưng thêm bảng và vòng poll; `@Async` thuần

@@ -29,7 +29,9 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.support.TransactionTemplate;
 
 /** The operator's bulk run: many recipes per call, same checks, resumable, stops when the quota is used up. */
-@SpringBootTest(properties = "wikicook.ai.nutrition.worker-enabled=false")
+@SpringBootTest(properties = {
+        "wikicook.ai.nutrition.worker-enabled=false",
+        "wikicook.ai.daily-cap.total=7"}) // floor(7 × 0.3) = 2 provider calls
 class NutritionPrecomputeIT extends AbstractPostgresIT {
 
     /** Recipe A has three counted ingredients: 1600 kcal together, 400 per serving. */
@@ -75,11 +77,15 @@ class NutritionPrecomputeIT extends AbstractPostgresIT {
 
     @BeforeEach
     void setUp() {
+        jdbc.update("DELETE FROM ai_requests WHERE feature = 'NUTRITION'");
         NutritionSeed seed = new NutritionSeed(jdbc);
         a = seed.recipeA();
         b = seed.recipeB();
         LlmClient llm = (request, timeout, token) -> {
             requests.add(request);
+            assertThat(jdbc.queryForObject(
+                    "SELECT count(*) FROM ai_requests WHERE feature = 'NUTRITION' AND called_llm", Integer.class))
+                    .as("a place is reserved before each provider call").isEqualTo(requests.size());
             Object step = script.remove();
             if (step instanceof RuntimeException e) {
                 throw e;
@@ -89,6 +95,43 @@ class NutritionPrecomputeIT extends AbstractPostgresIT {
         precompute = new NutritionPrecompute(jdbc, inputs, prompts, llm, validator, estimations, rows, quota,
                 new LlmPacer(Duration.ZERO, Clock.systemUTC(), sleeps::add), ai, transaction, Clock.systemUTC(), json,
                 sleeps::add);
+    }
+
+    @Test
+    void exhaustedCapRefusesTheEntireRunWithoutCallingTheProvider() throws InterruptedException {
+        script.add("[" + A + "]");
+        script.add("[" + A + "]");
+        NutritionSeed seed = new NutritionSeed(jdbc);
+        long c = seed.recipeB();
+        assertThat(precompute.run(List.of(seed.recipeA(), seed.recipeA()), 1).stored()).isEqualTo(2);
+
+        assertThat(precompute.run(List.of(a, b, c), 2))
+                .isEqualTo(new NutritionPrecompute.Summary(0, 0, 0, true));
+        assertThat(requests).hasSize(2);
+        for (long id : List.of(a, b, c)) {
+            assertThat(rows.findById(id).orElseThrow()).satisfies(row -> {
+                assertThat(row.status()).isEqualTo(NutritionStatus.FAILED);
+                assertThat(row.lastError()).isEqualTo(FailureReason.USAGE_CAP);
+            });
+            assertThat(jdbc.queryForObject("""
+                    SELECT count(*) FROM ai_requests WHERE recipe_id = ? AND outcome = 'QUOTA_CAP'
+                    AND reason = 'USAGE_CAP' AND NOT called_llm
+                    """, Integer.class, id)).isEqualTo(1);
+        }
+        assertThat(precompute.pending(10_000)).contains(a, b, c);
+    }
+
+    @Test
+    void aRetryCannotExceedTheDailyCap() throws InterruptedException {
+        script.add("[" + A + "]");
+        script.add(new AiOverloadedException("HTTP 503"));
+        assertThat(precompute.run(List.of(a, b), 1))
+                .isEqualTo(new NutritionPrecompute.Summary(1, 0, 2, true));
+        assertThat(requests).hasSize(2);
+        assertThat(rows.findById(a).orElseThrow().status()).isEqualTo(NutritionStatus.AVAILABLE);
+        assertThat(rows.findById(b).orElseThrow().lastError()).isEqualTo(FailureReason.USAGE_CAP);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM ai_requests WHERE recipe_id IN (?, ?) AND called_llm",
+                Integer.class, a, b)).isEqualTo(2);
     }
 
     @Test

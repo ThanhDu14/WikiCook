@@ -65,6 +65,12 @@ public class AiQuotaService {
                 AiOutcome.FAILED, allowed, false, null, null, null, null, null, now), null);
     }
 
+    /** History for an import that shares a batch call or was refused. Never reserves a provider call. */
+    public void recordNutritionImport(long recipeId, AiOutcome outcome, String reason) {
+        repository.insert(new AiRequest(null, AiFeature.NUTRITION, null, recipeId, null, AiTrigger.IMPORT,
+                outcome, false, false, null, null, null, null, reason, clock.instant()));
+    }
+
     /** The advisory lock makes check and insert atomic across instances. */
     private Reservation reserveRow(AiFeature feature, BiFunction<Boolean, Instant, AiRequest> row, UUID requestId) {
         return transaction.execute(status -> {
