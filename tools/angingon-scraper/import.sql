@@ -65,7 +65,7 @@ END $$;
 
 -- ---------------------------------------------------------------- ingredients
 -- One row per normalized name, displayed with its most frequent spelling.
--- kind is OTHER until mappings/ingredients.csv exists; diet and allergen filters must not trust it yet.
+-- kind is OTHER until mappings/ingredients.csv exists; diet filters must not trust it yet.
 INSERT INTO ingredients (name, name_normalized, kind, status)
 SELECT DISTINCT ON (norm) name, norm, 'OTHER', 'APPROVED'
 FROM (
@@ -76,6 +76,16 @@ FROM (
 ) t
 WHERE NOT EXISTS (SELECT 1 FROM ingredients g WHERE g.name_normalized = t.norm AND g.status = 'APPROVED')
 ORDER BY norm, n DESC, name;
+
+-- Allergens go by the name (V509); ingredients that already have a link keep what a moderator entered.
+INSERT INTO ingredient_allergens (ingredient_id, allergen_id)
+SELECT i.id, a.id
+FROM ingredients i
+CROSS JOIN LATERAL allergen_codes_of(i.name) AS held(code)
+JOIN allergens a ON a.code = held.code
+WHERE i.status = 'APPROVED'
+  AND NOT EXISTS (SELECT 1 FROM ingredient_allergens ia WHERE ia.ingredient_id = i.id)
+ON CONFLICT DO NOTHING;
 
 -- ---------------------------------------------------------------- recipes
 CREATE TEMP TABLE new_recipes (id bigint PRIMARY KEY, doc jsonb NOT NULL) ON COMMIT DROP;
