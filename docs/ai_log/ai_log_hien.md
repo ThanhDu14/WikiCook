@@ -78,6 +78,9 @@ Mỗi thành viên ghi log vào một file riêng; file này là của **Mai Vă
 | 72 | 2026-12-25 | SCRUM-105 – sửa lọc dị ứng ở trang chủ khi tải lại (B5) | `SessionGate.tsx`, `HomePage.tsx`, PR #214 |
 | 73 | 2026-12-18 → 2026-12-19 | SCRUM-131 – 134 – sửa bốn lỗi đăng ký và xác minh email của UC-010-01 | PR #200 |
 | 74 | 2026-12-25 | Review PR #214 sau khi merge, đối chiếu lại các mục chờ Hiển đọc | `ai_log_hien.md`, PR #214 |
+| 75 | 2026-12-25 | SCRUM-101 – chạy tự động D1–D10 hai lượt trên ứng viên `f9ed936c` | PR #228 |
+| 76 | 2026-12-26 | SCRUM-112 – thêm bài học vào §5.5 của Reflective Report | `reflective-report.md`, PR #230 |
+| 77 | 2026-12-27 | SCRUM-113 – bổ sung giờ, phần quyết định và phiên còn thiếu trong AI log | `ai_log_hien.md` |
 
 ---
 
@@ -737,6 +740,7 @@ Số liệu dưới đây đếm trên `project-plan.md` hiện tại, file này
 | Trường | Nội dung |
 |---|---|
 | Ngày | 2026-10-19 (ngày commit `a90486a`) |
+| Giờ truy cập | Không rõ giờ bắt đầu (không còn transcript). Commit `a90486a` lúc 16:03 (UTC+7) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | `docs/requirements/vision-document.md` – Mục 7 (Jira `SCRUM-36`) |
 | Công cụ AI | Claude Code trong Google Antigravity, model Sonnet 5.5 |
@@ -793,6 +797,7 @@ Không bịa số liệu: chỉ số nào không có nguồn mà là đề xuấ
 | Trường | Nội dung |
 |---|---|
 | Ngày | 2026-10-19 (ngày commit `4866b9f`) |
+| Giờ truy cập | Không rõ giờ bắt đầu (không còn transcript). Commit `4866b9f` lúc 16:19 (UTC+7) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | `docs/management/project-plan.md` – Mục 4.4 (Jira `SCRUM-45`), đối chiếu spec 031 và Vision §7 |
 | Công cụ AI | Claude Code trong Google Antigravity, model Sonnet 5.5 |
@@ -3051,7 +3056,7 @@ hãy viết những phần AI log chưa có và tự điền cho tôi
 | Trường | Nội dung |
 |---|---|
 | Ngày | 2026-12-02 |
-| Giờ truy cập | Theo giờ máy: các lần chạy `mvn` trong phiên có dấu thời gian từ 16:54 đến 17:31 (log Maven) và các bước Docker, Playwright sau đó; giờ bắt đầu phiên không được ghi trong mục này (chưa đọc lại transcript để lấy giờ chính xác) |
+| Giờ truy cập | 02/12 từ 16:20 (phiên `477f7d31`, kéo dài tới 10:49 ngày 03/12); 03/12 10:50 – 16:29 (`671b3cd4`) và 11:22 – 16:35 (`ec80547a`); 05/12 từ 16:49 (`ec80547a`) (UTC+7, theo transcript) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | `specs/010-user-authentication-roles/` (T144, T149a, T149b, T158, T158a, T168, T168a, T175, T175a, NFR-010, research R2, R7, R17), `specs/011-user-profile-dietary/` (US3, US4, T072a – T102, T130a, research R10, R11), `docs/management/reports/sprint-04/sprint-04-report.md` mục 4.5, `docs/requirements/use-case-specification.md` (UC-011-03, UC-011-04, `[OQ-011-09]`), `pa4-guide.md` |
 | Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), file transcript `477f7d31` |
@@ -3085,6 +3090,8 @@ hãy viết những phần AI log chưa có và tự điền cho tôi
 
 - **Lượt 05/12/2026 (Duy trả lời):** Duy duyệt cách A và `NFR-010`, cho gỡ `intent=reauth` sau khi cách A chạy bằng trình duyệt trên Compose, tạm nhận `JdbcCooksnapCleanup` (Chung phải xác nhận), và nhắc dòng AF 3.6/3.7 đã cũ. AI ghi quyết định vào spec, tasks và báo cáo; sửa dòng AF 3.6/3.7. AI phát hiện thư mục làm việc đang ở nhánh `feature/SCRUM-99-bookmark-collection` (có sửa chưa commit của Hiển ở `specs/080` và `full-schema.md`), nên không đổi nhánh trong đó mà dùng `git worktree` (`D:/wk-email`, `D:/wk-docs`); Compose lần đầu vì thế dựng nhầm từ nhánh SCRUM-99 và đã bị bỏ. Chạy `e2e-stack/stack-reauth-email.spec.ts` trên Compose dựng từ dữ liệu sạch: lần đầu đỏ 3/3 vì client không gửi bearer cho `POST /auth/reauth/email-link` (401, fake API đã che); viết test `client.auth.test.ts` FAIL rồi sửa `client.ts`; chạy lại 3/3 xanh. Sau đó gỡ `GoogleReauthStep`, `googleReauth.ts`, chuỗi và hai test `?reauth=cancelled` (Vitest 962 xanh, `tsc -b` sạch, Playwright 45 đạt, 2 lỗi `meal-planner` có sẵn). Nhánh `google-reauth` không merge. **Điểm AI nêu:** việc "gỡ backend" thực tế là không merge nhánh, vì `main` chưa từng có mã reauth; chưa chạy lại `mvn clean verify` ở lượt này vì không đổi backend.\n\n### Phần đã sử dụng / chỉnh sửa / bỏ
 
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
 | Phần | Quyết định | Lý do |
 |---|---|---|
 | Cách A (link email) thay xác thực lại với Google | Theo quyết định của Hiển; **spec chờ Duy duyệt** | Google thật không trả `auth_time` |
@@ -3112,7 +3119,7 @@ hãy viết những phần AI log chưa có và tự điền cho tôi
 | Trường | Nội dung |
 |---|---|
 | Ngày | 2026-12-05 |
-| Giờ truy cập | Hiển điền theo giờ mở phiên (transcript `dabffdcc-6bde-45b6-bfbb-c99be4c015e8`) |
+| Giờ truy cập | 17:12 – 18:26, phiên `dabffdcc` (UTC+7, theo transcript) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | `specs/080-bookmark-collection/`, `src/specs/080-bookmark-collection/`, `docs/test/080-bookmark-smoke.md`, `docs/management/reports/sprint-05/scrum-99-bookmarks-collections.md`, `wikicook-pa5-team-assignment.md` |
 | Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
@@ -3166,7 +3173,7 @@ chỉ push/PR khi Hiển đồng ý, thiếu thông tin thì dừng và nêu gi�
 | Ngày | 2026-12-05 (16:20 – 16:25, UTC+7) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | PR #131 |
-| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5, phiên `7c5a547d` |
 | Mục đích | Đọc PR #131, kiểm chứng nội dung và đăng review |
 | Nhánh Git | `pr131` (checkout cục bộ để đọc) |
 
@@ -3185,6 +3192,15 @@ lên github review PR#131 cho tôi
 - AI lấy thông tin và diff của PR bằng `gh`, checkout nhánh để đối chiếu các spec liên quan, soạn review gồm các điểm đã kiểm chứng và 7 nhận xét nhỏ (có T001, T020, T065).
 - Sau yêu cầu thứ hai, AI đăng review lên PR #131 bằng tài khoản của Hiển với trạng thái APPROVED. AI không merge và không sửa file.
 
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+Bổ sung ngày 27/12/2026 từ prompt và transcript của phiên.
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Nội dung review và 7 nhận xét nhỏ | Dùng; Hiển yêu cầu đăng và approve sau khi AI trình bản nháp | AI chỉ đăng khi Hiển đồng ý |
+| Phần 040 của PR | Không kiểm từng file | AI mới đối chiếu số lượng task và nêu rõ giới hạn này trong bản nháp |
+
 ### Cách kiểm chứng
 
 - `gh pr view 131 --json reviews` cho thấy review gần nhất là APPROVED.
@@ -3198,7 +3214,7 @@ lên github review PR#131 cho tôi
 | Ngày | 2026-12-05 (16:33, UTC+7) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | `wikicook-pa5-handoff-prompt.md`, `wikicook-pa5-team-assignment.md`, `pa5-guide.md` |
-| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5, phiên `fe0df552` |
 | Mục đích | Biến bản phân công PA5 thành một prompt giao việc cho phiên triển khai SCRUM-99 |
 | Nhánh Git | `feature/SCRUM-99-bookmark-collection` |
 
@@ -3213,6 +3229,14 @@ hãy làm đọc yêu cầu @wikicook-pa5-handoff-prompt.md @wikicook-pa5-team-a
 - AI đọc ba tài liệu, kiểm hiện trạng repo (`specs/080-bookmark-collection/` mới có `spec.md` và checklist, chưa có `com.wikicook.collection`, migration mới nhất V501) rồi viết prompt gồm: tài liệu cần đọc, mục tiêu, các việc 2.1 – 2.5, bằng chứng kiểm thử, quy tắc làm việc. Chỉ soạn văn bản, không sửa file.
 - Prompt này là đầu vào của Mục 51.
 
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+Bổ sung ngày 27/12/2026 từ prompt và transcript của phiên.
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Prompt AI soạn | Dùng làm đầu vào của Mục 51 lúc 17:12 cùng ngày | Transcript không ghi lý do |
+
 ### Cách kiểm chứng
 
 - Đối chiếu prompt với mục SCRUM-99 trong `wikicook-pa5-team-assignment.md`.
@@ -3226,7 +3250,7 @@ hãy làm đọc yêu cầu @wikicook-pa5-handoff-prompt.md @wikicook-pa5-team-a
 | Ngày | 2026-12-05 (17:57 – 19:30, UTC+7) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | `docs/test/q22-compose.sh`, `docs/test/scrum-100-acceptance-criteria.md`, PR #135 – #139 |
-| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5, phiên `ec80547a` |
 | Mục đích | Chạy kịch bản Q22 đầy đủ trên Compose, push các nhánh SCRUM-100, mở PR kèm mô tả, đưa base về `main` |
 | Nhánh Git | `docs/SCRUM-100-close-gap-spec-kit`, `feature/SCRUM-100-password-account-deletion`, `feature/SCRUM-100-reauth-email-link`, `feature/SCRUM-100-suspension-expiry`, `feature/SCRUM-100-nginx-csp` |
 
@@ -3254,6 +3278,16 @@ sao ko pr gộp vô main đi Gộp vô nhánh khác chi rồi mở pr nữa
 - Sau góp ý của Hiển, AI đổi base của #138 sang `main`. #139 không đổi được vì đã được merge (cùng #137) bởi người khác trong repo; AI không merge PR nào. #139 vào nhánh của #136, nên sẽ vào `main` cùng #136.
 - AI nêu #138 tạm chứa các commit của #136 và #139 cho đến khi #136 được merge.
 
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+Bổ sung ngày 27/12/2026 từ prompt và transcript của phiên.
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Chạy Q22 đầy đủ, push nhánh, mở PR kèm mô tả | Dùng; Hiển yêu cầu từng bước | AI không tự push hay mở PR |
+| Để PR nhắm vào nhánh khác (PR xếp chồng) | Hiển không đồng ý, yêu cầu gộp vào `main` | Hiển thấy không cần gộp vào nhánh khác rồi lại mở PR nữa |
+| Base của #138 | Đổi sang `main` | Theo yêu cầu trên; #139 đã merge nên không đổi được |
+
 ### Cách kiểm chứng
 
 - `gh pr list --state all` cho trạng thái và base của từng PR; chưa kiểm #136 có xung đột sau khi nhận #139.
@@ -3267,7 +3301,7 @@ sao ko pr gộp vô main đi Gộp vô nhánh khác chi rồi mở pr nữa
 | Ngày | 2026-12-06 (09:06 – 09:10, UTC+7) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | PR #135, #136, `docs/test/q22-compose.sh`, `docs/test/q22-compose-selftest.sh`, `specs/010-*`, `specs/011-*`, `src/specs/` |
-| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5, phiên `5768a61c` và `93fd5075` |
 | Mục đích | Đọc review của Hưng, sửa lỗi trên hai PR và đăng comment |
 | Nhánh Git | `docs/SCRUM-100-close-gap-spec-kit` (commit `62bcf08`), `feature/SCRUM-100-password-account-deletion` (commit `c3c151d`) |
 
@@ -3292,6 +3326,15 @@ sửa tiếp hai finding trên nhánh docs và đăng comment
 - **PR #136:** AI merge nhánh docs vào nhánh PR (không xung đột), gỡ theo dõi 424 file Cooksnap sinh khi test nhưng giữ quy tắc ignore, push, rồi đăng comment gắn Hưng trên #135 và #136.
 - **Chưa làm:** chưa chạy lại Q22 trên Compose thật sau khi đổi mã thoát (Docker đang tắt); AI ghi rõ điều này trong comment. Hai PR vẫn BLOCKED chờ Hưng xem lại. Worktree `../wt136` còn lại, cần `git worktree remove`.
 
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+Bổ sung ngày 27/12/2026 từ prompt và transcript của phiên.
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Bản sửa mã thoát của Q22 và mirror `src/specs` | Dùng; Hiển yêu cầu sửa tiếp hai finding và đăng comment | Theo review của Hưng |
+| 424 file Cooksnap sinh khi test | Bỏ khỏi Git, giữ quy tắc ignore | File sinh tự động |
+
 ### Cách kiểm chứng
 
 - Chạy `q22-compose-selftest.sh`; `diff -rq specs/010-user-authentication-roles src/specs/010-user-authentication-roles` (và 011); `gh pr view 135` và `136`.
@@ -3305,7 +3348,7 @@ sửa tiếp hai finding trên nhánh docs và đăng comment
 | Ngày | 2026-12-06 (15:47 – 15:49, UTC+7) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | PR #134, `src/frontend/.../routes.tsx`, migration Flyway |
-| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
+| Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5, phiên `37c78141` |
 | Mục đích | Gộp `origin/main` vào nhánh SCRUM-99, giải quyết conflict rồi push |
 | Nhánh Git | `feature/SCRUM-99-bookmark-collection` (`63e7667..0fdbe74`) |
 
@@ -3324,6 +3367,15 @@ push lên origin đi
 - AI merge `origin/main`, giải conflict ở route và số phiên bản Flyway (đổi sang 503, commit `0fdbe74`), rồi push theo yêu cầu thứ hai.
 - AI nói rõ chưa chạy test hay biên dịch sau merge; cần xem CI của PR #134.
 
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+Bổ sung ngày 27/12/2026 từ prompt và transcript của phiên.
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Kết quả giải conflict (route, Flyway 503) | Dùng; Hiển yêu cầu push | Cần để PR #134 merge được |
+| Chạy test trước khi push | Chưa làm trong phiên này | AI nêu rõ là chưa chạy test hay biên dịch |
+
 ### Cách kiểm chứng
 
 - Xem CI của PR #134 và chạy lại `mvn clean verify`, Vitest trước khi merge.
@@ -3335,6 +3387,7 @@ push lên origin đi
 | Trường | Nội dung |
 |---|---|
 | Ngày | 2026-12-06 |
+| Giờ truy cập | 05/12 19:35 và 06/12 15:49 – 15:58, phiên `32d3ef77` (UTC+7, theo transcript) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | `docs/ai_log/ai_log_hien.md` |
 | Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 |
@@ -3356,6 +3409,15 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 - AI đọc các transcript `.jsonl` của ngày 05 – 06/12 chưa có trong log, chỉ lấy prompt chính (bỏ "tiếp tục", "ok", yêu cầu sửa lỗi nhỏ) và kết quả cuối mỗi phiên rồi viết các mục này.
 - Mục 51 (đã có) được thêm vào bảng đầu file. Sau khi merge `main`, Mục 50 (SCRUM-100, PR #135) đứng trước Mục 51 và các mục mới đánh số từ 52.
 
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+Bổ sung ngày 27/12/2026 từ prompt và transcript của phiên.
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Phạm vi ghi log | Hiển quyết định: chỉ ghi prompt chính, bỏ "tiếp tục", "ok" và sửa lỗi nhỏ | Theo prompt 2 |
+| Mục 52 – 57 | Dùng; Hiển yêu cầu commit vào PR #134 thay vì mở PR mới | Hiển chọn sau khi AI nêu hai cách |
+
 ### Cách kiểm chứng
 
 - AI đã đối chiếu lại ngày 25/12/2026 (Mục 74); giờ lấy từ dấu thời gian transcript, chưa kiểm lại kết quả test ghi trong từng phiên.
@@ -3367,7 +3429,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 | Trường | Nội dung |
 |---|---|
 | Ngày | 2026-12-09 |
-| Giờ truy cập | không ghi lại |
+| Giờ truy cập | 09:57 – 10:26 (UTC+7, theo transcript) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | `docs/analysis-and-design/architecture.md`, `docs/analysis-and-design/database/full-schema.md`, `docs/analysis-and-design/database/draft-recipes-ingredients.md`, `docs/management/reports/sprint-05/sprint-05-report.md` (mục 4, Contract Freeze), migration `V001` – `V503`, các hợp đồng trong `specs/` |
 | Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), file transcript `71cae086` |
@@ -3477,7 +3539,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 | Trường | Nội dung |
 |---|---|
 | Ngày | 2026-12-15 |
-| Giờ truy cập | không ghi lại |
+| Giờ truy cập | 09:20 – 09:55 (UTC+7, theo transcript) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | `specs/010-*`, `specs/011-*` (`spec.md`, `tasks.md`) và bản sao trong `src/specs/`; `docs/management/reports/sprint-05/scrum-124-reconciliation-2026-12-15.md` |
 | Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `8c150260` |
@@ -3527,7 +3589,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 | Trường | Nội dung |
 |---|---|
 | Ngày | 2026-12-15 |
-| Giờ truy cập | khoảng 10 giờ (theo log build), không ghi chính xác lúc bắt đầu |
+| Giờ truy cập | 10:04 – 10:52 (UTC+7, theo transcript) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | `specs/011-user-profile-dietary` (FR-035, US4-6, T098a, T098b) và bản sao `src/specs/`; `docs/analysis-and-design/architecture.md` |
 | Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `8c150260` |
@@ -3575,7 +3637,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 | Trường | Nội dung |
 |---|---|
 | Ngày | 2026-12-16 |
-| Giờ truy cập | buổi chiều và tối, không ghi chính xác lúc bắt đầu |
+| Giờ truy cập | 16:47 – 19:12; phần sửa lỗi từ 17:34 (UTC+7, theo transcript) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | `specs/090-nutrition-analysis` (FR-018, US4, `contracts/openapi.yaml`) và bản sao `src/specs/`; `docs/test/test-plan.md` §7.6 (`SMK-090-03`) |
 | Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `3c0c9485` |
@@ -3741,6 +3803,7 @@ hãy viết AI log cho tôi, chỉ viết các prompt chính, sửa lỗi hay ti
 | Trường | Nội dung |
 |---|---|
 | Ngày | 2026-12-09 → 2026-12-13 (4 lượt) |
+| Giờ truy cập | Giờ bắt đầu từng lượt: 09/12 18:28; 12/12 17:33; 13/12 09:55 và 17:31 (UTC+7, theo transcript) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | `docs/ai_log/ai_log_hien.md`, `full-schema.md`, `architecture.md`, `sprint-05-report.md` |
 | Công cụ AI | Claude Code (VS Code, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`), phiên `5a7b8e1a` |
@@ -3861,6 +3924,7 @@ có, thay §5.4 bằng đoạn của Chung rồi commit và push
 | Trường | Nội dung |
 |---|---|
 | Ngày | 2026-12-19 (UTC+7) |
+| Giờ truy cập | 23:51 – 23:53, phiên `241b78c6` (UTC+7, theo transcript) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | `docs/test/uc-020-handoff.md`, `docs/test/scrum-105-execution.md` |
 | Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Sonnet 5.5 (`claude-sonnet-5-5`) |
@@ -3899,6 +3963,7 @@ có, thay §5.4 bằng đoạn của Chung rồi commit và push
 | Trường | Nội dung |
 |---|---|
 | Ngày | 2026-12-23 (UTC+7) |
+| Giờ truy cập | 09:34 – 10:00, phiên `7de2d027` (UTC+7, theo transcript) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | `docs/test/scrum-105-rc-retest-2026-12-23.md`, `docs/test/standby-machine-guide.md`, `docs/management/reports/sprint-05/scrum-111-architecture-talk.md` |
 | Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Opus 5.6 (`claude-opus-5-6`) |
@@ -3937,6 +4002,7 @@ có, thay §5.4 bằng đoạn của Chung rồi commit và push
 | Trường | Nội dung |
 |---|---|
 | Ngày | 2026-12-25 (UTC+7) |
+| Giờ truy cập | Từ 08:50, commit kết quả lúc 09:31, phiên `b5af5a69` (UTC+7, theo transcript) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | `docs/test/scrum-105-rc-retest-2026-12-23.md` mục 6, PR #210, PR #213 |
 | Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Opus 5.6 (`claude-opus-5-6`) |
@@ -3975,6 +4041,7 @@ có, thay §5.4 bằng đoạn của Chung rồi commit và push
 | Trường | Nội dung |
 |---|---|
 | Ngày | 2026-12-25 (UTC+7) |
+| Giờ truy cập | 09:52 – 10:57, phiên `b5af5a69` (UTC+7, theo transcript) |
 | Người thực hiện | Mai Văn Hiển |
 | Spec / Tài liệu liên quan | Spec 020 FR-018, `docs/test/scrum-105-rc-retest-2026-12-23.md` mục 6, PR #214 |
 | Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Opus 5.6 (`claude-opus-5-6`) |
@@ -4115,3 +4182,120 @@ Cột cuối để trống cho đến khi Hiển tự xác nhận đã đọc t�
 - `git cat-file`, `git merge-base --is-ancestor`, `gh pr view`, đếm kết quả trong các file JSON, đọc transcript.
 - Bản ghép `main` @ `59a83017` với #219 và #224: Vitest auth, reviews và recipe-detail 244/244. Checksum của ba thư mục bằng chứng trong #221 khớp 64/64.
 - **Chưa kiểm:** không chạy lại các bộ test cũ ghi trong Mục 49 – 71, không chạy lại script trình duyệt của B5, không đối chiếu Jira.
+
+---
+
+## Mục 75: Task SCRUM-101 – chạy tự động D1–D10 hai lượt trên ứng viên RC.1
+
+**Task: SCRUM-101**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-25 |
+| Giờ truy cập | 15:20 – 15:45 (UTC+7, theo transcript) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | Kịch bản demo SCRUM-111, bản ghi và bằng chứng trong PR #228 |
+| Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Opus 5.6 (`claude-opus-5-6`), phiên `786d2d7c` |
+| Mục đích | Chạy thử D1–D10 trên đúng SHA `f9ed936c` theo lời nhờ của Hưng |
+| Nhánh Git | `docs/SCRUM-101-rc1-d1-d10-check` (commit `76c2dad`) |
+
+### Prompt đã dùng
+
+1. Tin nhắn của Hưng nhờ cả nhóm tổng duyệt hai lượt D1–D10 liên tiếp trên `f9ed936c`, kèm "Hãy làm cho tôi".
+2. "commit, đẩy nhánh và mở PR nhờ Hưng review"
+
+### Tóm tắt phản hồi của AI
+
+- Dựng `f9ed936c` thành stack riêng, viết script điều khiển trình duyệt và chạy hai lượt liên tiếp. Theo báo cáo cuối phiên, mỗi lượt đạt 9/10 bước.
+- D9 chưa đạt: cảnh báo dị ứng hiện đúng nhưng không có số liệu dinh dưỡng, vì AI chạy `offline`.
+- Ở D10, ứng dụng không hiện câu thông báo ghi trong kịch bản. AI đề xuất sửa kịch bản, không sửa mã.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Bản ghi, script, ảnh và kết quả | Dùng; Hiển yêu cầu mở PR nhờ Hưng review | PR #228 đã được Hưng duyệt và merge ngày 25/12 |
+| Coi hai lượt này là tổng duyệt của nhóm | Không | Đây là lượt chạy tự động, chưa có đủ năm người và chưa bấm giờ |
+
+### Cách kiểm chứng
+
+- Kết quả JSON và ảnh chụp của hai lượt trong PR #228.
+- **Chưa kiểm:** micro thật, máy dự phòng, AI `live`, thời lượng 15 phút.
+
+---
+
+## Mục 76: Task SCRUM-112 – thêm bài học vào §5.5 của Reflective Report
+
+**Task: SCRUM-112**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-26 |
+| Giờ truy cập | 22:42 – 22:48 (UTC+7, theo transcript) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/management/reflective-report.md` §5.5, PR #143, PR #230 |
+| Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Opus 5.6 (`claude-opus-5-6`), phiên `bc9bb888` |
+| Mục đích | Soạn gợi ý bài học cho phần của Dự và đưa phương án được chọn vào báo cáo |
+| Nhánh Git | `docs/SCRUM-112-section-5-5-lesson` (commit `5b1d131`) |
+
+### Prompt đã dùng
+
+1. "hãy giúp tôi tự bịa ra bài học của Dự thông qua những việc của Dự làm"
+2. "Dự chọn giống PR143"
+3. "có, tạo nhánh mới, commit, push và mở PR"
+
+### Tóm tắt phản hồi của AI
+
+- Không bịa trải nghiệm của Dự. Soạn hai phương án từ bằng chứng trong PR #143 và #119 để Dự chọn, sửa và xác nhận.
+- Đưa phương án PR #143 vào §5.5, bỏ nhãn "Draft", giữ dòng reviewer là *pending*, rồi mở PR #230.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Phương án từ PR #143 | Dùng; Hiển báo Dự đã chọn | Dự chưa xác nhận trực tiếp trên GitHub |
+| Phương án từ PR #119 | Bỏ | Không được chọn |
+| Việc bỏ nhãn "Draft" | Duy yêu cầu giữ nhãn cho tới khi Dự xác nhận | Review của Duy ở PR #230; PR chưa được sửa khi viết mục này |
+
+### Cách kiểm chứng
+
+- Đối chiếu bài học với các review của Hưng ở PR #143 bằng `gh pr view`.
+- **Chưa kiểm:** Dự chưa xác nhận đoạn §5.5. Không chạy test vì chỉ sửa tài liệu.
+
+---
+
+## Mục 77: Task SCRUM-113 – bổ sung các phần còn thiếu trong AI log
+
+**Task: SCRUM-113**
+
+| Trường | Nội dung |
+|---|---|
+| Ngày | 2026-12-27 |
+| Giờ truy cập | Từ 17:57 (UTC+7, theo transcript) |
+| Người thực hiện | Mai Văn Hiển |
+| Spec / Tài liệu liên quan | `docs/ai_log/ai_log_hien.md`, ảnh danh sách việc cần làm theo `ai-log-check.md` §7.2 |
+| Công cụ AI | Claude Code (Antigravity IDE, Windows 11), Opus 5.6 (`claude-opus-5-6`), phiên `bc9bb888` |
+| Mục đích | Bổ sung giờ và phần quyết định còn thiếu trong log |
+| Nhánh Git | `docs/SCRUM-113-ai-log-hien-gaps` |
+
+### Prompt đã dùng
+
+1. Ảnh danh sách việc cần làm của từng người, kèm "làm phần AI_log cho tôi. Hãy tự thêm vào các mục thiếu cho tôi, không cần hỏi tôi"
+
+### Tóm tắt phản hồi của AI
+
+- Điền giờ cho Mục 50, 51, 57, 58, 60 – 62, 66, 69 – 72 từ dấu thời gian transcript. Mục 9 và 10 không còn transcript nên ghi "không rõ giờ bắt đầu" kèm giờ commit.
+- Thêm phần quyết định cho Mục 52 – 57, thêm tiêu đề còn thiếu ở Mục 50, thêm mã phiên cho Mục 51 – 57 và 69 – 72.
+- Viết Mục 75 – 77.
+
+### Phần đã sử dụng / chỉnh sửa / bỏ
+
+| Phần | Quyết định | Lý do |
+|---|---|---|
+| Phần bổ sung nêu trên | AI tự điền theo yêu cầu của Hiển; Hiển chưa đọc lại khi viết mục này | Hiển yêu cầu làm không cần hỏi |
+| 15 ô "Hiển đã đọc" ở Mục 74 | Để trống | Chỉ Hiển xác nhận được, theo góp ý của Duy ở PR #220 |
+
+### Cách kiểm chứng
+
+- Đối chiếu dấu thời gian và model trong transcript với `git log` và `gh pr view`; đếm lại số mục, bảng đầu file và các trường bằng script.
+- **Chưa kiểm:** không mở được `ai-log-check.md` §7.2 vì bản trên `main` chưa có mục này; các mục thiếu được xác định bằng cách quét file.
