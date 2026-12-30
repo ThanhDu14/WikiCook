@@ -32,7 +32,7 @@ Edit `src/backend/.env` and set at least:
 | `WIKICOOK_BOOTSTRAP_ADMIN_EMAIL`, `WIKICOOK_BOOTSTRAP_ADMIN_PASSWORD` | the first administrator, created at start-up when no administrator exists |
 | `WIKICOOK_AI_MODE` | `mock` (default, no key and deterministic AI) or `live` with `WIKICOOK_AI_API_KEY` |
 
-Compose already sends e-mail to Mailpit. Never commit `.env`: it is git-ignored.
+Compose sends e-mail to Mailpit by default, which delivers nothing outside. To send real e-mail, set the SMTP variables as described in `src/backend/.env.example`. Never commit `.env`: it is git-ignored.
 
 ### 2. Start
 
