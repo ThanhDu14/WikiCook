@@ -8,7 +8,7 @@ import com.wikicook.auth.dto.VerificationResult.Status;
 import com.wikicook.auth.mail.LinkMailer;
 import com.wikicook.auth.repository.UserAccountRepository;
 import com.wikicook.auth.service.OneTimeTokenService.Consumption;
-import com.wikicook.auth.service.OneTimeTokenService.Issued;
+import com.wikicook.auth.service.VerificationCodeService.IssuedVerification;
 import com.wikicook.common.security.AccountStatus;
 import java.time.Clock;
 import java.util.Optional;
@@ -25,15 +25,17 @@ import org.springframework.transaction.annotation.Transactional;
 public class EmailVerificationService {
 
     private final OneTimeTokenService tokens;
+    private final VerificationCodeService codes;
     private final UserAccountRepository users;
     private final EmailRequestLimiter limiter;
     private final EmailHasher hasher;
     private final LinkMailer mailer;
     private final Clock clock;
 
-    public EmailVerificationService(OneTimeTokenService tokens, UserAccountRepository users,
-            EmailRequestLimiter limiter, EmailHasher hasher, LinkMailer mailer, Clock clock) {
+    public EmailVerificationService(OneTimeTokenService tokens, VerificationCodeService codes,
+            UserAccountRepository users, EmailRequestLimiter limiter, EmailHasher hasher, LinkMailer mailer, Clock clock) {
         this.tokens = tokens;
+        this.codes = codes;
         this.users = users;
         this.limiter = limiter;
         this.hasher = hasher;
@@ -71,7 +73,25 @@ public class EmailVerificationService {
     }
 
     /**
-     * Sends a new link to an unverified, active account. Identified by {@code email} (AU03) or by the token of an
+     * Verifies the account with the 6-digit code of the e-mail. A wrong, expired, used up or replaced code, an unknown
+     * address and a verified account all answer the same, so this does not tell which addresses exist.
+     *
+     * @throws AuthException 422 {@code OTP_INVALID}; the failed try stays counted (no rollback)
+     */
+    @Transactional(noRollbackFor = AuthException.class)
+    public VerificationResult confirmCode(String email, String code) {
+        UserAccount user = users.findByEmail(email).filter(account -> !account.isEmailVerified())
+                .orElseThrow(AuthException::otpInvalid);
+        if (!codes.consume(user.getId(), code)) {
+            throw AuthException.otpInvalid();
+        }
+        user.setEmailVerifiedAt(clock.instant());
+        users.save(user);
+        return new VerificationResult(Status.VERIFIED);
+    }
+
+    /**
+     * Sends a new code and link to an unverified, active account. Identified by {@code email} (AU03) or by the token of an
      * expired link (AU04).
      *
      * @throws AuthException 429 {@code EMAIL_RATE_LIMITED}
@@ -90,9 +110,9 @@ public class EmailVerificationService {
         }
         user.filter(account -> !account.isEmailVerified() && account.getStatus() == AccountStatus.ACTIVE)
                 .ifPresent(account -> {
-                    Issued link = tokens.issue(account.getId(), TokenPurpose.EMAIL_VERIFICATION,
-                            RegistrationService.VERIFICATION_TTL);
-                    mailer.sendVerification(account.getEmail(), account.getDisplayName(), link.token());
+                    IssuedVerification issued = codes.issue(account.getId());
+                    mailer.sendVerification(account.getEmail(), account.getDisplayName(), issued.token(),
+                            issued.code());
                 });
     }
 }

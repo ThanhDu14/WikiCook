@@ -13,7 +13,7 @@ class MailRendererTest {
     private final MailRenderer renderer = new MailRenderer();
 
     private static final Map<String, String> VARIABLES = Map.of("name", "An", "link",
-            "http://localhost:3000/verify-email#token=abc_DEF-123", "hours", "24");
+            "http://localhost:3000/verify-email#token=abc_DEF-123", "hours", "24", "code", "012345", "minutes", "10");
 
     @Test
     void verifyEmailHasAnHtmlAndAPlainTextVersionInVietnamese() {
@@ -35,9 +35,17 @@ class MailRendererTest {
     }
 
     @Test
+    void theCodeAndItsExpiryAreInBothVersions() {
+        Rendered mail = renderer.render("verify-email", VARIABLES);
+
+        assertThat(mail.html()).contains(">012345<").contains("10 phút");
+        assertThat(mail.text()).contains("\n012345").contains("10 phút");
+    }
+
+    @Test
     void variablesAreEscapedInHtmlButNotInPlainText() {
         Rendered mail = renderer.render("verify-email", Map.of("name", "<script>alert(1)</script> & \"Bé\"",
-                "link", "http://localhost:3000/verify-email#token=x", "hours", "24"));
+                "link", "http://localhost:3000/verify-email#token=x", "hours", "24", "code", "012345", "minutes", "10"));
 
         assertThat(mail.html()).doesNotContain("<script>").contains("&lt;script&gt;alert(1)&lt;/script&gt;")
                 .contains("&amp;").contains("&quot;Bé&quot;");
@@ -47,7 +55,7 @@ class MailRendererTest {
     @Test
     void aValueCannotSmuggleInAnotherPlaceholder() {
         Rendered mail = renderer.render("verify-email", Map.of("name", "${link}", "link",
-                "http://localhost:3000/verify-email#token=x", "hours", "24"));
+                "http://localhost:3000/verify-email#token=x", "hours", "24", "code", "012345", "minutes", "10"));
 
         assertThat(mail.html()).contains("Xin chào ${link}");
     }
@@ -62,7 +70,8 @@ class MailRendererTest {
 
     @Test
     void aMissingVariableIsAnErrorNotAnEmptyHole() {
-        assertThatThrownBy(() -> renderer.render("verify-email", Map.of("name", "An")))
+        assertThatThrownBy(() -> renderer.render("verify-email",
+                Map.of("name", "An", "code", "012345", "minutes", "10")))
                 .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("link");
     }
 

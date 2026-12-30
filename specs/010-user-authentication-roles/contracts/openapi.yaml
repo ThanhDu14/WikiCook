@@ -266,6 +266,34 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '410': { $ref: '#/components/responses/TokenGone' }
 
+  /auth/verification/confirm-code:
+    post:
+      tags: [verification]
+      summary: Xác nhận email bằng mã OTP 6 số (FR-005)
+      description: |
+        Mã nằm trong cùng email với link, dùng một lần, hết hạn sau 10 phút và cho nhập tối đa 5 lần.
+        Mọi trường hợp bị từ chối (mã sai, hết hạn, đã thay, email lạ hoặc đã xác minh) trả cùng một lỗi.
+        Không tạo phiên.
+      operationId: confirmVerificationCode
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ConfirmCodeRequest' }
+      responses:
+        '200':
+          description: VERIFIED
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VerificationResult' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '422':
+          description: OTP_INVALID
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+
   /auth/verification/resend:
     post:
       tags: [verification]
@@ -612,6 +640,12 @@ components:
       properties:
         password: { type: string, format: password, maxLength: 128, description: 'Tối đa 128 code point (research R3)' }
 
+    ConfirmCodeRequest:
+      type: object
+      required: [email, code]
+      properties:
+        email: { type: string, maxLength: 254 }
+        code: { type: string, pattern: '^[0-9]{6}$' }
     ConfirmTokenRequest:
       type: object
       required: [token]
@@ -737,6 +771,7 @@ components:
             - TOO_MANY_REQUESTS
             - TOKEN_EXPIRED
             - TOKEN_INVALID
+            - OTP_INVALID
             - EMAIL_NOT_VERIFIED
             - ACCESS_DENIED
             - REAUTH_REQUIRED

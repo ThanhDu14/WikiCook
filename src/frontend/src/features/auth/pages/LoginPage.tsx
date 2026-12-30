@@ -13,7 +13,7 @@ import { strings } from '../strings.vi';
 import type { AccountRestriction } from '../types';
 import { useAuth } from '../useAuth';
 
-/** W-AU01 Đăng nhập (US1): email, password, "Ghi nhớ (30 ngày)"; the error is the same for a wrong email or password (FR-008). */
+/** W-AU01 Đăng nhập (US1): email, password, "Ghi nhớ" (30 days); the error is the same for a wrong email or password (FR-008). */
 export function LoginPage() {
   const { signIn } = useAuth();
   const navigate = useNavigate();

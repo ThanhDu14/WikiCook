@@ -153,6 +153,10 @@ public class AuthException extends RuntimeException {
         return new AuthException(AuthErrorCode.TOKEN_INVALID, "This link is not valid");
     }
 
+    public static AuthException otpInvalid() {
+        return new AuthException(AuthErrorCode.OTP_INVALID, "This code is not valid or has expired");
+    }
+
     public static AuthException emailRateLimited(long retryAfterSeconds) {
         return new AuthException(AuthErrorCode.EMAIL_RATE_LIMITED, "Too many emails requested, try again later")
                 .with("retryAfterSeconds", retryAfterSeconds);

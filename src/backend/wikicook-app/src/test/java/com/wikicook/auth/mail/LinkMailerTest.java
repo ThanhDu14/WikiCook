@@ -32,7 +32,7 @@ class LinkMailerTest {
 
     @Test
     void sendsOneMultipartMailWithTheLinkBuiltFromThePublicBaseUrl() throws Exception {
-        mailer.sendVerification("an@mail.com", "An", "tok_en-123");
+        mailer.sendVerification("an@mail.com", "An", "tok_en-123", "012345");
 
         assertThat(smtp.messages()).hasSize(1);
         MimeMessage message = smtp.messages().get(0);
@@ -42,7 +42,7 @@ class LinkMailerTest {
         List<String> parts = Recorder.parts(message);
         assertThat(parts).hasSize(2);
         assertThat(parts).allSatisfy(part -> assertThat(part)
-                .contains("http://localhost:3000/verify-email#token=tok_en-123"));
+                .contains("http://localhost:3000/verify-email#token=tok_en-123").contains("012345").contains("10 phút"));
         assertThat(parts.get(0)).doesNotContain("<html"); // text first
         assertThat(parts.get(1)).contains("<html");
     }
@@ -59,7 +59,7 @@ class LinkMailerTest {
     void retriesUpToThreeTimesWhenSmtpFails() {
         smtp.failNext(2);
 
-        mailer.sendVerification("an@mail.com", "An", "tok");
+        mailer.sendVerification("an@mail.com", "An", "tok", "012345");
 
         assertThat(smtp.attempts()).isEqualTo(3);
         assertThat(smtp.messages()).hasSize(1);
@@ -69,7 +69,7 @@ class LinkMailerTest {
     void givesUpAfterThreeFailuresWithoutThrowing() {
         smtp.failNext(10);
 
-        mailer.sendVerification("an@mail.com", "An", "tok"); // must not throw: the request already succeeded
+        mailer.sendVerification("an@mail.com", "An", "tok", "012345"); // must not throw: the request already succeeded
 
         assertThat(smtp.attempts()).isEqualTo(3);
         assertThat(smtp.messages()).isEmpty();
@@ -79,7 +79,7 @@ class LinkMailerTest {
     void insideATransactionTheMailGoesOutOnlyAfterCommit() {
         TransactionSynchronizationManager.initSynchronization();
 
-        mailer.sendVerification("an@mail.com", "An", "tok");
+        mailer.sendVerification("an@mail.com", "An", "tok", "012345");
 
         assertThat(smtp.messages()).as("nothing before the commit").isEmpty();
         TransactionSynchronizationManager.getSynchronizations().forEach(TransactionSynchronization::afterCommit);
@@ -90,7 +90,7 @@ class LinkMailerTest {
     void aRolledBackTransactionSendsNothing() {
         TransactionSynchronizationManager.initSynchronization();
 
-        mailer.sendVerification("an@mail.com", "An", "tok");
+        mailer.sendVerification("an@mail.com", "An", "tok", "012345");
         TransactionSynchronizationManager.getSynchronizations()
                 .forEach(s -> s.afterCompletion(TransactionSynchronization.STATUS_ROLLED_BACK));
 
@@ -111,7 +111,7 @@ class LinkMailerTest {
             }
         }, Duration.ZERO);
 
-        async.sendVerification("an@mail.com", "An", "tok");
+        async.sendVerification("an@mail.com", "An", "tok", "012345");
 
         assertThat(threads).hasSize(1);
         assertThat(smtp.messages()).hasSize(1);

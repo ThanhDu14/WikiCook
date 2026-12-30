@@ -17,6 +17,7 @@ import java.time.Duration;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -39,6 +40,7 @@ import org.springframework.test.web.servlet.MockMvc;
 class EmailVerificationIT extends AbstractPostgresIT {
 
     private static final String PASSWORD = "abc12345";
+    private static final Pattern CODE = Pattern.compile("(?m)^([0-9]{6})\\r?$");
 
     @Autowired
     MockMvc mvc;
@@ -85,6 +87,27 @@ class EmailVerificationIT extends AbstractPostgresIT {
         return matcher.group(1);
     }
 
+    /** The 6-digit code of the {@code n}-th mail to this address; it stands alone on its line in the text version. */
+    private String nextCode(String email, int n) {
+        nextToken(email, n);
+        Matcher matcher = CODE.matcher(Recorder.parts(smtp.messagesTo(email).get(n - 1)).get(0));
+        assertThat(matcher.find()).isTrue();
+        return matcher.group(1);
+    }
+
+    private MockHttpServletResponse confirmCode(String email, String code) throws Exception {
+        return post("/api/v1/auth/verification/confirm-code", Map.of("email", email, "code", code));
+    }
+
+    private void assertCodeRefused(MockHttpServletResponse response) throws Exception {
+        assertThat(response.getStatus()).isEqualTo(422);
+        assertThat(body(response).get("code").asText()).isEqualTo("OTP_INVALID");
+    }
+
+    private static String wrong(String code) {
+        return code.equals("111111") ? "222222" : "111111";
+    }
+
     private MockHttpServletResponse confirm(String token) throws Exception {
         return post("/api/v1/auth/verification/confirm", Map.of("token", token));
     }
@@ -121,6 +144,118 @@ class EmailVerificationIT extends AbstractPostgresIT {
                 .isZero();
         MockHttpServletResponse login = post("/api/v1/auth/login", Map.of("email", email, "password", PASSWORD));
         assertThat(body(login).get("account").get("emailVerified").asBoolean()).isTrue();
+    }
+
+    @Test
+    @DisplayName("FR-005: the code of the e-mail verifies the account once, without signing in, and ends its link")
+    void codeVerifiesTheAccount() throws Exception {
+        String email = AuthTestSupport.uniqueEmail();
+        String token = registerAndGetToken(email);
+        String code = nextCode(email, 1);
+
+        MockHttpServletResponse response = confirmCode(" " + email.toUpperCase() + " ", code);
+
+        assertThat(response.getStatus()).isEqualTo(200);
+        assertThat(body(response).get("status").asText()).isEqualTo("VERIFIED");
+        assertThat(response.getHeader("Set-Cookie")).isNull();
+        assertThat(verified(email)).isTrue();
+        assertCodeRefused(confirmCode(email, code));
+        assertThat(body(confirm(token)).get("status").asText()).isEqualTo("ALREADY_VERIFIED");
+    }
+
+    @Test
+    @DisplayName("FR-005: the code ends after 10 minutes; the link of the same e-mail still works")
+    void codeExpiresBeforeTheLink() throws Exception {
+        String email = AuthTestSupport.uniqueEmail();
+        String token = registerAndGetToken(email);
+        String code = nextCode(email, 1);
+        clock.advance(Duration.ofMinutes(10).plusSeconds(1));
+
+        assertCodeRefused(confirmCode(email, code));
+        assertThat(verified(email)).isFalse();
+        assertThat(confirm(token).getStatus()).isEqualTo(200);
+    }
+
+    @Test
+    @DisplayName("FR-005: after 5 wrong tries the right code is refused too, and a new e-mail brings a working code")
+    void fiveWrongTriesEndTheCode() throws Exception {
+        String email = AuthTestSupport.uniqueEmail();
+        registerAndGetToken(email);
+        String code = nextCode(email, 1);
+        for (int i = 0; i < 5; i++) {
+            assertCodeRefused(confirmCode(email, wrong(code)));
+        }
+
+        assertCodeRefused(confirmCode(email, code));
+        assertThat(verified(email)).isFalse();
+
+        resendByEmail(email);
+        assertThat(confirmCode(email, nextCode(email, 2)).getStatus()).isEqualTo(200);
+    }
+
+    @Test
+    @DisplayName("FR-005: the right code still works on the 5th try")
+    void fifthTryStillWorks() throws Exception {
+        String email = AuthTestSupport.uniqueEmail();
+        registerAndGetToken(email);
+        String code = nextCode(email, 1);
+        for (int i = 0; i < 4; i++) {
+            assertCodeRefused(confirmCode(email, wrong(code)));
+        }
+
+        assertThat(confirmCode(email, code).getStatus()).isEqualTo(200);
+    }
+
+    @Test
+    @DisplayName("FR-005: a new e-mail replaces the older code, and a used link ends its code")
+    void replacedCodeAndCodeOfAUsedLinkAreRefused() throws Exception {
+        String email = AuthTestSupport.uniqueEmail();
+        registerAndGetToken(email);
+        String first = nextCode(email, 1);
+        resendByEmail(email);
+        String second = nextCode(email, 2);
+        if (!first.equals(second)) {
+            assertCodeRefused(confirmCode(email, first));
+        }
+
+        assertThat(confirm(nextToken(email, 2)).getStatus()).isEqualTo(200);
+        assertCodeRefused(confirmCode(email, second));
+    }
+
+    @Test
+    @DisplayName("Code: an unknown address answers like a wrong code, another user's code is refused, a malformed one is 400")
+    void codeAnswersAreNeutral() throws Exception {
+        String email = AuthTestSupport.uniqueEmail();
+        registerAndGetToken(email);
+        String code = nextCode(email, 1);
+        String other = AuthTestSupport.uniqueEmail();
+        registerAndGetToken(other);
+
+        MockHttpServletResponse unknown = confirmCode(AuthTestSupport.uniqueEmail(), code);
+        MockHttpServletResponse wrong = confirmCode(email, wrong(code));
+        assertCodeRefused(unknown);
+        assertThat(unknown.getContentAsString()).isEqualTo(wrong.getContentAsString());
+        if (!code.equals(nextCode(other, 1))) {
+            assertCodeRefused(confirmCode(other, code));
+        }
+        assertThat(confirmCode(email, "12345").getStatus()).isEqualTo(400);
+        assertThat(confirmCode(email, "12345a").getStatus()).isEqualTo(400);
+        assertThat(confirmCode("", code).getStatus()).isEqualTo(400);
+    }
+
+    @Test
+    @DisplayName("FR-005: the database holds neither the code nor a plain SHA-256 of it")
+    void codeIsStoredAsAKeyedHash() throws Exception {
+        String email = AuthTestSupport.uniqueEmail();
+        registerAndGetToken(email);
+        String code = nextCode(email, 1);
+
+        String stored = jdbc.queryForObject("""
+                SELECT code_hash FROM one_time_tokens t JOIN users u ON u.id = t.user_id WHERE u.email = ?
+                """, String.class, email);
+
+        assertThat(stored).hasSize(64).isNotEqualTo(java.util.HexFormat.of().formatHex(
+                java.security.MessageDigest.getInstance("SHA-256").digest(code.getBytes())));
     }
 
     @Test

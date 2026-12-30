@@ -38,6 +38,10 @@ export const me = () => api.get<CurrentAccount>('/auth/me');
 /** `POST /auth/verification/confirm`: the token comes from the `#token=` fragment of the e-mailed link (FR-005). */
 export const confirmVerification = (token: string) => api.post<VerificationResult>('/auth/verification/confirm', { token });
 
+/** `POST /auth/verification/confirm-code`: the 6-digit code of the same e-mail; 422 `OTP_INVALID` for every refusal. */
+export const confirmVerificationCode = (body: { email: string; code: string }) =>
+  api.post<VerificationResult>('/auth/verification/confirm-code', body);
+
 /** `POST /auth/verification/resend`: always 202, even for an unknown address; 429 after 3 sends in 15 minutes (FR-017). */
 export const resendVerification = (body: ResendVerificationRequest) => api.post<void>('/auth/verification/resend', body);
 

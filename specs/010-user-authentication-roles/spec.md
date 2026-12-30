@@ -147,8 +147,8 @@ received by email, and sign in successfully with the new credentials.
    **Then** registration is refused with a message suggesting to sign in or reset the password.
 3. **Given** a password that does not meet the password rules (FR-004), **When** the visitor submits,
    **Then** the form shows which rule failed and no account is created.
-4. **Given** a newly created, unverified account, **When** the user opens the verification link
-   within 24 hours, **Then** the account becomes verified.
+4. **Given** a newly created, unverified account, **When** the user enters the code of the email
+   within 10 minutes, or opens its link within 24 hours, **Then** the account becomes verified.
 5. **Given** an unverified account, **When** the user signs in, **Then** they are signed in but see a
    reminder to verify their email, and actions that publish content (submitting recipes, reviews,
    cooksnaps) are blocked until verification.
@@ -298,9 +298,11 @@ is reused.
 - **FR-003**: System MUST assign the **Member** role to every newly registered account.
 - **FR-004**: Passwords MUST be 8–128 characters and contain at least one letter and one digit;
   the system MUST reject passwords that equal the user's email.
-- **FR-005**: System MUST send a verification email whose link is single-use and expires after
-  24 hours, and MUST let the user request a new link, which invalidates earlier unused verification
-  links. Neither registering nor verifying signs the user in. An account that is still unverified
+- **FR-005**: System MUST send a verification email with a 6-digit code, typed on the "check your
+  email" page, and a link as a fallback. The code expires after 10 minutes and allows 5 tries; the
+  link expires after 24 hours. Both are single-use, using one ends the other, and a new email, which
+  the user MUST be able to request, invalidates the earlier code and link. A refused code MUST NOT
+  reveal whether the email is registered. Neither registering nor verifying signs the user in. An account that is still unverified
   7 days after registration MUST be deleted automatically and completely (account and all its data);
   the 7 days are counted from registration and requesting a new link does not extend them. The email
   is then free to register again immediately and is NOT added to the Blocked Email list, except when
