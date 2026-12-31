@@ -201,6 +201,7 @@ describe('EmailVerificationBanner (spec 010 T088, US2-5)', () => {
     await user.click(screen.getByRole('button', { name: 'Gửi lại email xác minh' }));
 
     expect(await screen.findByText(/Đã gửi lại email xác minh/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Nhập mã OTP' })).toHaveAttribute('href', '/check-email');
     expect(body).toEqual({ email: 'thanhdu@gmail.com' });
   });
 

@@ -66,7 +66,7 @@ describe('LoginPage (spec 010 T062)', () => {
     renderWithAuth(routes, '/login');
 
     await fill(user);
-    await user.click(screen.getByRole('checkbox', { name: 'Ghi nhớ (30 ngày)' }));
+    await user.click(screen.getByRole('checkbox', { name: 'Ghi nhớ' }));
     await user.click(screen.getByRole('button', { name: 'Đăng nhập' }));
 
     await screen.findByText('home page');

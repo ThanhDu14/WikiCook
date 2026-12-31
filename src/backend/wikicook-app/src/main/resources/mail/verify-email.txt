@@ -1,10 +1,16 @@
 Xin chào ${name},
 
-Cảm ơn bạn đã đăng ký tài khoản WikiCook. Để xác minh địa chỉ email, hãy mở liên kết sau:
+Cảm ơn bạn đã đăng ký tài khoản WikiCook. Mã OTP xác minh email của bạn là:
+
+${code}
+
+Hãy nhập mã này trên trang "Kiểm tra hộp thư". Mã hết hạn sau ${minutes} phút. Không chia sẻ mã cho bất kỳ ai.
+
+Nếu đã đóng trang đó, bạn có thể xác minh bằng liên kết sau:
 
 ${link}
 
-Liên kết chỉ dùng được một lần và hết hạn sau ${hours} giờ. Nếu liên kết hết hạn, bạn có thể yêu cầu gửi lại trên trang đăng ký.
+Liên kết chỉ dùng được một lần và hết hạn sau ${hours} giờ. Khi bạn yêu cầu gửi lại email, mã và liên kết cũ không còn dùng được.
 
 Nếu bạn không đăng ký tài khoản WikiCook, hãy bỏ qua email này.
 

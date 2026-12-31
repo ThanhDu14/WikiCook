@@ -7,7 +7,7 @@ import com.wikicook.auth.dto.RegisterResponse;
 import com.wikicook.auth.mail.LinkMailer;
 import com.wikicook.auth.security.BcryptBulkhead;
 import com.wikicook.auth.service.EmailRequestLimiter.Slot;
-import com.wikicook.auth.service.OneTimeTokenService.Issued;
+import com.wikicook.auth.service.VerificationCodeService.IssuedVerification;
 import java.sql.Timestamp;
 import java.time.Clock;
 import java.time.Duration;
@@ -28,7 +28,7 @@ import org.springframework.transaction.support.TransactionTemplate;
  * <li>An email on the Blocked Email list is refused with a neutral 422 (FR-026).
  * <li>The email limit (FR-017) never refuses a registration: above it the account is created without a token and
  *     without an email, and the response says how long to wait.
- * <li>The link is mailed after the commit by {@link LinkMailer}.
+ * <li>The code and the link are mailed after the commit by {@link LinkMailer}.
  * </ul>
  */
 @Service
@@ -43,13 +43,13 @@ public class RegistrationService {
     private final JdbcTemplate jdbc;
     private final EmailHasher hasher;
     private final EmailRequestLimiter limiter;
-    private final OneTimeTokenService tokens;
+    private final VerificationCodeService codes;
     private final LinkMailer mailer;
     private final Clock clock;
 
     public RegistrationService(BlockedEmails blockedEmails, PasswordEncoder encoder, BcryptBulkhead bulkhead,
             TransactionTemplate transaction, JdbcTemplate jdbc, EmailHasher hasher, EmailRequestLimiter limiter,
-            OneTimeTokenService tokens, LinkMailer mailer, Clock clock) {
+            VerificationCodeService codes, LinkMailer mailer, Clock clock) {
         this.blockedEmails = blockedEmails;
         this.encoder = encoder;
         this.bulkhead = bulkhead;
@@ -57,7 +57,7 @@ public class RegistrationService {
         this.jdbc = jdbc;
         this.hasher = hasher;
         this.limiter = limiter;
-        this.tokens = tokens;
+        this.codes = codes;
         this.mailer = mailer;
         this.clock = clock;
     }
@@ -88,9 +88,9 @@ public class RegistrationService {
             if (!slot.allowed()) {
                 return new RegisterResponse(email, false, null, slot.retryAfterSeconds());
             }
-            Issued link = tokens.issue(userId, TokenPurpose.EMAIL_VERIFICATION, VERIFICATION_TTL);
-            mailer.sendVerification(email, request.displayName(), link.token());
-            return new RegisterResponse(email, true, link.expiresAt(), null);
+            IssuedVerification issued = codes.issue(userId);
+            mailer.sendVerification(email, request.displayName(), issued.token(), issued.code());
+            return new RegisterResponse(email, true, issued.expiresAt(), null);
         });
     }
 }

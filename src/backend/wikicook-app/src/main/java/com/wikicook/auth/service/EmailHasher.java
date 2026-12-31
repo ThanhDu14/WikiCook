@@ -32,10 +32,19 @@ public class EmailHasher {
 
     /** Normalizes first, so {@code " An@Mail.com "} and {@code "an@mail.com"} give the same hash. */
     public String hash(String email) {
+        return hmac(EmailNormalizer.normalize(email));
+    }
+
+    /** Keyed hash of a 6-digit verification code. The prefix and the user id keep it apart from every email hash. */
+    public String hashVerificationCode(long userId, String code) {
+        return hmac("verification-code:" + userId + ":" + code);
+    }
+
+    private String hmac(String value) {
         try {
             Mac mac = Mac.getInstance(ALGORITHM);
             mac.init(key);
-            byte[] digest = mac.doFinal(EmailNormalizer.normalize(email).getBytes(StandardCharsets.UTF_8));
+            byte[] digest = mac.doFinal(value.getBytes(StandardCharsets.UTF_8));
             return HexFormat.of().formatHex(digest);
         } catch (GeneralSecurityException e) {
             throw new IllegalStateException("HmacSHA256 is not available", e);

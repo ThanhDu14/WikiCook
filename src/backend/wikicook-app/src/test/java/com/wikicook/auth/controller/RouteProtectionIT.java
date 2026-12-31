@@ -137,6 +137,7 @@ class RouteProtectionIT extends AbstractPostgresIT {
         assertThat(publicRoutes).contains("GET /api/v1/recipes/search", "GET /api/v1/recipes/search/options",
                 "GET /api/v1/recipes/featured", "POST /api/v1/auth/login", "POST /api/v1/auth/register",
                 "POST /api/v1/auth/refresh", "POST /api/v1/auth/logout", "POST /api/v1/auth/verification/confirm",
+                "POST /api/v1/auth/verification/confirm-code",
                 "POST /api/v1/auth/verification/resend");
         assertThat(publicRoutes).doesNotContain("GET /api/v1/auth/me", "POST /api/v1/auth/reauthenticate",
                 "POST /api/v1/auth/role-notice/ack");

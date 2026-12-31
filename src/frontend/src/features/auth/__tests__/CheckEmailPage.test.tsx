@@ -19,14 +19,58 @@ function renderPage(state: unknown) {
 }
 
 describe('CheckEmailPage (spec 010 T087)', () => {
-  it('names the address and the 24 hours, and warns that content cannot be posted yet (US2-4)', async () => {
+  it('names the address and the 10 minutes, and warns that content cannot be posted yet (US2-4)', async () => {
     renderPage({ email: 'thanhdu@gmail.com', verificationEmailSent: true });
 
     expect(await screen.findByRole('heading', { name: 'Kiểm tra hộp thư' })).toBeInTheDocument();
     expect(screen.getByText('thanhdu@gmail.com')).toBeInTheDocument();
-    expect(screen.getByText(/Link có hiệu lực trong 24 giờ/)).toBeInTheDocument();
+    expect(screen.getByText(/Mã có hiệu lực trong 10 phút/)).toBeInTheDocument();
     expect(screen.getByText('Chưa xác minh thì chưa đăng được nội dung')).toBeInTheDocument();
     expect(screen.queryByText('Đổi địa chỉ email')).not.toBeInTheDocument(); // OQ-010-09
+  });
+
+  it('verifies with the code of the e-mail, pasted with a space, and leads to sign-in', async () => {
+    const user = userEvent.setup();
+    let body: unknown;
+    server.use(
+      http.post('/api/v1/auth/verification/confirm-code', async ({ request }) => {
+        body = await request.json();
+        return HttpResponse.json({ status: 'VERIFIED' });
+      }),
+    );
+    renderPage({ email: 'thanhdu@gmail.com', verificationEmailSent: true, redirect: '/planner' });
+
+    await user.click(await screen.findByLabelText('Mã OTP'));
+    await user.paste('012 345');
+    await user.click(screen.getByRole('button', { name: 'Xác minh' }));
+
+    expect(await screen.findByText('Email đã được xác minh')).toBeInTheDocument();
+    expect(body).toEqual({ email: 'thanhdu@gmail.com', code: '012345' });
+    expect(screen.getByRole('link', { name: 'Đăng nhập' })).toHaveAttribute('href', '/login?redirect=%2Fplanner');
+  });
+
+  it('does not send an incomplete code, and explains a refused one', async () => {
+    const user = userEvent.setup();
+    let calls = 0;
+    server.use(
+      http.post('/api/v1/auth/verification/confirm-code', () => {
+        calls += 1;
+        return problem(422, 'OTP_INVALID');
+      }),
+    );
+    renderPage({ email: 'thanhdu@gmail.com', verificationEmailSent: true });
+
+    const input = await screen.findByLabelText('Mã OTP');
+    await user.type(input, '12a3');
+    expect(input).toHaveValue('123');
+    await user.click(screen.getByRole('button', { name: 'Xác minh' }));
+    expect(screen.getByText('Mã OTP gồm 6 chữ số')).toBeInTheDocument();
+    expect(calls).toBe(0);
+
+    await user.type(input, '456');
+    await user.click(screen.getByRole('button', { name: 'Xác minh' }));
+    expect(await screen.findByText(/Mã không đúng hoặc đã hết hạn/)).toBeInTheDocument();
+    expect(calls).toBe(1);
   });
 
   it('offers "Mở Gmail" only for a Gmail address (W-AU03)', async () => {
@@ -79,6 +123,7 @@ describe('CheckEmailPage (spec 010 T087)', () => {
       expect(await screen.findByRole('button', { name: 'Gửi lại email' })).toBeDisabled();
       expect(screen.getByText(/Gửi lại được sau 02:05/)).toBeInTheDocument();
       expect(screen.getByText(/chưa gửi được email xác minh/)).toBeInTheDocument();
+      expect(screen.queryByLabelText('Mã OTP')).not.toBeInTheDocument(); // no e-mail, no code
     } finally {
       vi.useRealTimers();
     }

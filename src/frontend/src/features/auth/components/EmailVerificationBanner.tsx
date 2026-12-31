@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import * as authApi from '../api/authApi';
 import { strings } from '../strings.vi';
 import { useAuth } from '../useAuth';
@@ -27,7 +28,12 @@ export function EmailVerificationBanner() {
         <strong>{strings.banner.unverifiedTitle}</strong>
         {strings.banner.unverifiedBody}{' '}
         {state === 'sent' ? (
-          strings.banner.resent
+          <>
+            {strings.banner.resent}{' '}
+            <Link className="wk-link" to="/check-email" state={{ email: account.email, verificationEmailSent: true }}>
+              {strings.banner.enterCode}
+            </Link>
+          </>
         ) : (
           <button type="button" className="wk-link" onClick={resend} disabled={state === 'sending'} aria-busy={state === 'sending' || undefined}>
             {strings.banner.resend}

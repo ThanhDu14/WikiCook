@@ -28,6 +28,8 @@ public class LinkMailer {
     private static final Logger log = LoggerFactory.getLogger(LinkMailer.class);
     private static final int ATTEMPTS = 3;
     private static final int VERIFICATION_HOURS = 24;
+    /** Matches {@code VerificationCodeService.CODE_TTL}. */
+    private static final int CODE_MINUTES = 10;
     /** Matches {@code PasswordResetService.RESET_TTL} (FR-015); the IT checks the mail against the real expiry. */
     private static final int RESET_MINUTES = 30;
     /** Matches {@code ReauthEmailLinkService.LINK_TTL} (FR-022b). */
@@ -53,11 +55,11 @@ public class LinkMailer {
         this.retryDelay = retryDelay;
     }
 
-    /** Mails the verification link; {@code token} is the raw one-time token. */
-    public void sendVerification(String toEmail, String displayName, String token) {
+    /** Mails the 6-digit code and the verification link; {@code token} is the raw one-time token. */
+    public void sendVerification(String toEmail, String displayName, String token, String code) {
         Rendered mail = renderer.render("verify-email", Map.of("name", displayName,
                 "link", verificationLink(properties.publicBaseUrl(), token), "hours",
-                Integer.toString(VERIFICATION_HOURS)));
+                Integer.toString(VERIFICATION_HOURS), "code", code, "minutes", Integer.toString(CODE_MINUTES)));
         afterCommit(() -> executor.execute(() -> deliver("verification", toEmail, mail)));
     }
 

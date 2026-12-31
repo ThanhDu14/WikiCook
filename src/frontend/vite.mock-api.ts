@@ -112,6 +112,9 @@ export function mockApi(): Plugin {
         }
         if (path === '/auth/me') return needAccount() && send(res, 200, account);
         if (path === '/auth/verification/resend') return send(res, 202);
+        if (path === '/auth/verification/confirm-code') {
+          return (json() as { code?: string }).code === '000000' ? problem(res, 422, 'OTP_INVALID') : send(res, 200, { status: 'VERIFIED' });
+        }
         if (path === '/auth/verification/confirm') {
           return (json() as { token?: string }).token === 'het-han' ? problem(res, 410, 'TOKEN_EXPIRED') : send(res, 200, { status: 'VERIFIED' });
         }

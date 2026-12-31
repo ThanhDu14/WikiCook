@@ -112,6 +112,7 @@ class AuthExceptionHandlerTest {
                 Arguments.of(AuthErrorCode.TOO_MANY_REQUESTS, HttpStatus.TOO_MANY_REQUESTS),
                 Arguments.of(AuthErrorCode.TOKEN_EXPIRED, HttpStatus.GONE),
                 Arguments.of(AuthErrorCode.TOKEN_INVALID, HttpStatus.GONE),
+                Arguments.of(AuthErrorCode.OTP_INVALID, HttpStatus.UNPROCESSABLE_ENTITY),
                 Arguments.of(AuthErrorCode.EMAIL_NOT_VERIFIED, HttpStatus.FORBIDDEN),
                 Arguments.of(AuthErrorCode.ACCESS_DENIED, HttpStatus.FORBIDDEN),
                 Arguments.of(AuthErrorCode.REAUTH_REQUIRED, HttpStatus.FORBIDDEN),
@@ -138,7 +139,7 @@ class AuthExceptionHandlerTest {
 
     @Test
     void theEnumHasExactlyTheCodesOfTheContract() {
-        assertThat(AuthErrorCode.values()).hasSize(24);
+        assertThat(AuthErrorCode.values()).hasSize(25);
     }
 
     @Test
