@@ -1,6 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { Banner } from '@/shared/ui/Banner';
 import { Icon } from '@/shared/ui/Icon';
 import { TextField } from '@/shared/ui/TextField';
 import * as authApi from '../api/authApi';
@@ -148,7 +147,6 @@ export function CheckEmailPage() {
               if (codeError) setCodeError(null);
             }}
             error={codeError}
-            helper={strings.checkEmail.codeHelper}
           />
           <button
             type="submit"
@@ -160,10 +158,6 @@ export function CheckEmailPage() {
           </button>
         </form>
       ) : null}
-
-      <Banner tone="warning" icon="info" title={strings.checkEmail.bannerTitle}>
-        {strings.checkEmail.bannerBody}
-      </Banner>
 
       {message ? (
         <p role={message.kind === 'error' ? 'alert' : 'status'} className={message.kind === 'error' ? 'wk-error' : 'wk-small'}>

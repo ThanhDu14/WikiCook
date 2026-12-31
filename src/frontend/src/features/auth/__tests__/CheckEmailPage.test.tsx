@@ -19,13 +19,14 @@ function renderPage(state: unknown) {
 }
 
 describe('CheckEmailPage (spec 010 T087)', () => {
-  it('names the address and the 10 minutes, and warns that content cannot be posted yet (US2-4)', async () => {
+  it('names the address and the 10 minutes, without extra notes (US2-4)', async () => {
     renderPage({ email: 'thanhdu@gmail.com', verificationEmailSent: true });
 
     expect(await screen.findByRole('heading', { name: 'Kiểm tra hộp thư' })).toBeInTheDocument();
     expect(screen.getByText('thanhdu@gmail.com')).toBeInTheDocument();
     expect(screen.getByText(/Mã có hiệu lực trong 10 phút/)).toBeInTheDocument();
-    expect(screen.getByText('Chưa xác minh thì chưa đăng được nội dung')).toBeInTheDocument();
+    expect(screen.queryByText(/Chưa xác minh thì chưa đăng được nội dung/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Không thấy email/)).not.toBeInTheDocument();
     expect(screen.queryByText('Đổi địa chỉ email')).not.toBeInTheDocument(); // OQ-010-09
   });
 

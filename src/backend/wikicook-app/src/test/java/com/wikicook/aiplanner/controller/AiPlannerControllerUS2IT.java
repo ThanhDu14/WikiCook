@@ -194,10 +194,23 @@ class AiPlannerControllerUS2IT extends AbstractPostgresIT {
     }
 
     @Test
+    void severalDishesOfOneMealAreSavedInOrder() throws Exception {
+        confirm(new ConfirmRequest(UUID.randomUUID(), List.of(
+                item(DayOfWeek.SATURDAY, Meal.LUNCH, seed.lunchDinner().get(0), ItemSource.AI),
+                item(DayOfWeek.SATURDAY, Meal.LUNCH, seed.lunchDinner().get(1), ItemSource.MANUAL))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.saved").value(2))
+                .andExpect(jsonPath("$.skippedOccupied").value(0));
+        week().andExpect(jsonPath("$.days[5].slots[1].items[0].recipeId").value(seed.lunchDinner().get(0)))
+                .andExpect(jsonPath("$.days[5].slots[1].items[1].recipeId").value(seed.lunchDinner().get(1)))
+                .andExpect(jsonPath("$.days[5].slots[1].items[1].source").value("MANUAL"));
+    }
+
+    @Test
     void invalidBodiesAre400() throws Exception {
         long recipe = seed.allDay().getFirst();
         List<ConfirmRequest.Item> tooMany = new ArrayList<>();
-        for (int i = 0; i < 22; i++) {
+        for (int i = 0; i < 85; i++) {
             tooMany.add(item(DayOfWeek.of(i % 7 + 1), Meal.values()[i % 3], recipe, ItemSource.AI));
         }
         UUID id = UUID.randomUUID();

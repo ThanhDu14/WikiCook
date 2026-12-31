@@ -68,7 +68,7 @@ export const aiPlannerApi = {
 export interface SuggestionQuery {
   day: Day;
   meal: Meal;
-  /** recipes of the open draft, at most 21 */
+  /** recipes of the open draft, at most 84 */
   exclude?: number[];
   /** the open draft's generation: its constraints apply (FR-040) */
   requestId?: string | null;

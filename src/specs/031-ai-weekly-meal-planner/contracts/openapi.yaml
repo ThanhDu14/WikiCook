@@ -148,7 +148,7 @@ paths:
           explode: false
           schema:
             type: array
-            maxItems: 21
+            maxItems: 84
             items: { type: integer, format: int64 }
         - name: requestId
           in: query
@@ -367,7 +367,7 @@ components:
         items:
           type: array
           minItems: 1
-          maxItems: 21
+          maxItems: 84
           items:
             type: object
             required: [day, meal, recipeId, source]
