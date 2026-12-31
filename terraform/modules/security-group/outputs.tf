@@ -17,8 +17,3 @@ output "sg_efs_id" {
   description = "Security group of the EFS mount target"
   value       = aws_security_group.efs.id
 }
-
-output "sg_endpoints_id" {
-  description = "Security group of the interface VPC endpoints"
-  value       = aws_security_group.endpoints.id
-}

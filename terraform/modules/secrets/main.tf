@@ -1,7 +1,7 @@
 # modules/secrets/main.tf
 # Secrets Manager cho backend, inject vào ECS dạng "<arn>:<KEY>::".
 #   - app    : JWT secret, email hash key (sinh ngẫu nhiên), SMTP, Google OAuth, admin đầu tiên
-#   - gemini : Gemini API key — tách riêng để chỉ Lambda AI (và ECS khi gọi trực tiếp) được đọc
+#   - gemini : Gemini API key — tách riêng khỏi secret của app, đổi key không đụng tới JWT và mail
 # Giá trị bên ngoài (Google, Gemini, admin) điền bằng scripts/set-secrets.sh, Terraform không ghi đè (ignore_changes).
 
 locals {

@@ -45,11 +45,6 @@ output "db_master_secret_arn" {
   value       = module.rds.master_user_secret_arn
 }
 
-output "ai_lambda_name" {
-  description = "Name of the AI proxy Lambda"
-  value       = module.lambda_ai.function_name
-}
-
 output "nat_public_ip" {
   description = "Outbound IP of the app"
   value       = module.vpc.nat_public_ip

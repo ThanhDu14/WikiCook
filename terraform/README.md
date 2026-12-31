@@ -10,8 +10,7 @@ Users → Route 53 → CloudFront (+ACM, WAF tuỳ chọn)
                                                       ├─ RDS PostgreSQL 16 + pgvector (lớp data)
                                                       ├─ EFS (ảnh bìa công thức)
                                                       ├─ S3 media qua Gateway Endpoint
-                                                      ├─ Lambda AI qua Interface Endpoint → Gemini
-                                                      └─ NAT → Google OAuth, ECR, Logs, Secrets, SES
+                                                      └─ NAT → Gemini, Google OAuth, ECR, Logs, Secrets, SES
 ```
 
 ## Cấu trúc
@@ -21,10 +20,10 @@ terraform/
 ├── bootstrap/                 # S3 bucket chứa state (chạy 1 lần, state local)
 ├── environments/
 │   ├── shared/                # sống lâu: ECR, ACM, SES, Secrets Manager, Budget
-│   └── demo/                  # dựng/huỷ theo buổi demo: VPC, ALB, ECS, RDS, EFS, Lambda, CloudFront…
+│   └── demo/                  # dựng/huỷ theo buổi demo: VPC, ALB, ECS, RDS, EFS, CloudFront…
 └── modules/
-    ├── vpc/  security-group/  vpc-endpoints/
-    ├── alb/  ecs/  efs/  rds/  lambda-ai/
+    ├── vpc/  security-group/
+    ├── alb/  ecs/  efs/  rds/
     ├── s3/  cloudfront/  route53/  waf/
     ├── acm/  ses/  ecr/  secrets/
     └── monitoring/  budget/
@@ -127,15 +126,14 @@ terraform -chdir=terraform/environments/demo destroy
 | ECS Fargate 1 vCPU / 2 GB | 4.5 |
 | ALB internal | 2.4 |
 | RDS db.t4g.micro + 20 GB gp3 | 2.1 |
-| Lambda interface endpoint | 1.0 |
 | EFS, S3, CloudFront, Route 53, Logs, Secrets | ~1.5 |
-| **Tổng** | **~16** |
+| **Tổng** | **~15** |
 
 WAF (`enable_waf = true`) thêm ~0.5–1 USD cho 3 ngày.
 
 ## Lưu ý
 
-- **Lambda AI**: hạ tầng (function, endpoint, quyền) đã sẵn, nhưng backend vẫn gọi Gemini trực tiếp qua NAT cho tới khi có `LambdaLlmClient` / `LambdaEmbeddingClient` trong `wikicook-ai`. Hợp đồng gọi: xem `modules/lambda-ai/src/handler.py`.
+- **AI**: `wikicook-ai` là thư viện nằm trong `wikicook-app`, gọi Gemini trực tiếp qua NAT Gateway.
 - **IP đăng nhập**: sau CloudFront + ALB app không thấy IP thật của người dùng, nên `sign_in_ip_limit` để 1000; bật WAF để chặn theo IP thật (rate rule).
 - **Mật khẩu RDS** do RDS quản lý và tự xoay vòng sau 7 ngày; task đang chạy giữ mật khẩu cũ → `aws ecs update-service --force-new-deployment` nếu stack sống quá 7 ngày.
 - **Flyway** chạy khi app khởi động bằng master user (cần `rds_superuser` cho `CREATE EXTENSION vector`).

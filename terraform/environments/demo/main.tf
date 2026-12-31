@@ -1,6 +1,6 @@
 # environments/demo/main.tf
 # Hạ tầng chạy app, dựng trước buổi demo và destroy ngay sau đó:
-#   VPC 3 lớp, ALB internal, ECS Fargate, RDS, EFS, Lambda AI, CloudFront, Route 53, alarm.
+#   VPC 3 lớp, ALB internal, ECS Fargate, RDS, EFS, CloudFront, Route 53, alarm.
 # Đọc output từ môi trường shared (ECR, ACM, secrets) qua terraform_remote_state.
 
 data "terraform_remote_state" "shared" {
@@ -82,16 +82,7 @@ module "efs" {
   security_group_ids = [module.security_group.sg_efs_id]
 }
 
-# 6. Lambda AI Module — proxy gọi Gemini, ngoài VPC
-module "lambda_ai" {
-  source = "../../modules/lambda-ai"
-
-  project_name      = var.project_name
-  environment       = var.environment
-  gemini_secret_arn = local.shared.gemini_secret_arn
-}
-
-# 7. ALB Module — internal, origin của CloudFront
+# 6. ALB Module — internal, origin của CloudFront
 module "alb" {
   source = "../../modules/alb"
 
@@ -102,7 +93,7 @@ module "alb" {
   security_group_ids = [module.security_group.sg_alb_id]
 }
 
-# 8. ECS Module — wikicook-app trên Fargate
+# 7. ECS Module — wikicook-app trên Fargate
 module "ecs" {
   source = "../../modules/ecs"
 
@@ -119,7 +110,6 @@ module "ecs" {
   media_dir          = local.media_dir
 
   media_bucket_arn     = module.s3_media.bucket_arn
-  ai_function_arn      = module.lambda_ai.function_arn
   efs_file_system_id   = module.efs.file_system_id
   efs_file_system_arn  = module.efs.file_system_arn
   efs_access_point_id  = module.efs.access_point_id
@@ -176,21 +166,7 @@ module "ecs" {
   depends_on = [module.alb]
 }
 
-# 9. VPC Endpoints Module — ECS → Lambda AI qua PrivateLink
-module "vpc_endpoints" {
-  source = "../../modules/vpc-endpoints"
-
-  project_name           = var.project_name
-  environment            = var.environment
-  aws_region             = var.aws_region
-  vpc_id                 = module.vpc.vpc_id
-  subnet_ids             = [module.vpc.app_subnet_ids[0]]
-  security_group_ids     = [module.security_group.sg_endpoints_id]
-  lambda_function_arn    = module.lambda_ai.function_arn
-  allowed_principal_arns = [module.ecs.task_role_arn]
-}
-
-# 10. WAF Module — tuỳ chọn (enable_waf)
+# 8. WAF Module — tuỳ chọn (enable_waf)
 module "waf" {
   source = "../../modules/waf"
   count  = var.enable_waf ? 1 : 0
@@ -203,7 +179,7 @@ module "waf" {
   environment  = var.environment
 }
 
-# 11. CloudFront Module — cửa vào duy nhất: /* S3 web, /media/* S3 media, /api/* ALB
+# 9. CloudFront Module — cửa vào duy nhất: /* S3 web, /media/* S3 media, /api/* ALB
 module "cloudfront" {
   source = "../../modules/cloudfront"
 
@@ -226,7 +202,7 @@ module "cloudfront" {
   alb_dns_name          = module.alb.alb_dns_name
 }
 
-# 12. Route 53 Module — wikicook.thanhdu.click → CloudFront
+# 10. Route 53 Module — wikicook.thanhdu.click → CloudFront
 module "route53" {
   source = "../../modules/route53"
 
@@ -236,7 +212,7 @@ module "route53" {
   target_hosted_zone_id = module.cloudfront.hosted_zone_id
 }
 
-# 13. Monitoring Module — alarm qua SNS email
+# 11. Monitoring Module — alarm qua SNS email
 module "monitoring" {
   source = "../../modules/monitoring"
 
@@ -246,5 +222,4 @@ module "monitoring" {
   alb_arn_suffix          = module.alb.alb_arn_suffix
   target_group_arn_suffix = module.alb.target_group_arn_suffix
   db_instance_id          = module.rds.instance_id
-  lambda_function_name    = module.lambda_ai.function_name
 }
