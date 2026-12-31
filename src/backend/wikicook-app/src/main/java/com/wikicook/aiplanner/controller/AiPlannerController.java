@@ -91,7 +91,7 @@ public class AiPlannerController {
             @PathVariable @MondayDate @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate weekStart,
             @RequestParam DayOfWeek day,
             @RequestParam Meal meal,
-            @RequestParam(required = false) @Size(max = 21) List<Long> exclude,
+            @RequestParam(required = false) @Size(max = 84) List<Long> exclude,
             @RequestParam(required = false) UUID requestId,
             @RequestParam(required = false) Long replacing) {
         return suggestions.suggest(userId(), weekStart, day, meal,

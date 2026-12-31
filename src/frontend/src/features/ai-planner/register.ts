@@ -14,7 +14,7 @@ import { LeaveDraftDialog } from './components/LeaveDraftDialog';
 import { SavedNotice } from './components/SavedNotice';
 import { SlotSuggestions } from './components/SlotSuggestions';
 import { toPickerResult } from './lib/suggestions';
-import { alternativesFor, draftSlot, useAiDraft } from './hooks/useAiDraft';
+import { alternativesFor, draftDish, draftSlot, useAiDraft } from './hooks/useAiDraft';
 import { useLeaveGuard } from './hooks/useLeaveGuard';
 import type { ConfirmResult, SlotKey } from './types';
 
@@ -23,7 +23,7 @@ import type { ConfirmResult, SlotKey } from './types';
  * go, the banner over it and the question before leaving. Runs as long as the page is open.
  */
 function usePlannerDraft(weekStart: string, page: AiPlannerPageContext = {}): AiPlannerDraft {
-  const { draft, draftItems, change } = useAiDraft(weekStart);
+  const { draft, draftItems, change, add } = useAiDraft(weekStart);
   const guard = useLeaveGuard(weekStart);
   const [picking, setPicking] = useState<(SlotKey & { key: string }) | null>(null);
   const [swapping, setSwapping] = useState<(SlotKey & { key: string }) | null>(null);
@@ -35,11 +35,13 @@ function usePlannerDraft(weekStart: string, page: AiPlannerPageContext = {}): Ai
         change(c);
         return;
       }
-      const slot = { key: c.key, ...draftSlot(c.key) };
+      const at = draft && draftSlot(draft, c.key);
+      if (!at) return;
+      const slot = { key: c.key, ...at };
       // "Đổi" offers the draft's alternatives for dishes AI or Auto chose and for "Chọn món" meals (FR-039); a dish
       // the user picked, or a meal without alternatives, goes straight to the picker
-      const dish = draft?.items.find((item) => item.day === slot.day && item.meal === slot.meal);
-      const swappable = draft && (c.type === 'choose' || (dish && dish.source !== 'MANUAL')) && alternativesFor(draft, slot).length > 0;
+      const dish = draftDish(draft, c.key);
+      const swappable = (c.type === 'choose' || (dish && dish.source !== 'MANUAL')) && alternativesFor(draft, slot).length > 0;
       if (swappable) setSwapping(slot);
       else setPicking(slot);
     },
@@ -56,6 +58,7 @@ function usePlannerDraft(weekStart: string, page: AiPlannerPageContext = {}): Ai
   return {
     draftItems,
     onDraftChange,
+    onAddDish: (day, meal, recipe, source) => add({ day, meal }, recipe, source),
     overlay,
     banner: createElement(DraftLayer, {
       weekStart,

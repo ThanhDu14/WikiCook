@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { RecipePicker } from '@/features/meal-planner/components/RecipePicker';
 import { aiPlannerApi, AiPlannerApiError } from '../api/aiPlannerApi';
 import { vi as mealPlannerStrings } from '@/features/meal-planner/strings.vi';
-import { alternativesFor, clearAiDraft, toConfirmRequest, useAiDraft } from '../hooks/useAiDraft';
+import { alternativesFor, clearAiDraft, draftDish, toConfirmRequest, useAiDraft } from '../hooks/useAiDraft';
 import { toPickerResult } from '../lib/suggestions';
 import { shoppingImportPath } from '../lib/paths';
 import { strings } from '../strings.vi';
@@ -125,7 +125,7 @@ export function DraftLayer({
               meal={picking.meal}
               exclude={draft.items.map((item) => item.recipeId)}
               requestId={draft.requestId}
-              replacing={draft.items.find((item) => item.day === picking.day && item.meal === picking.meal)?.recipeId ?? null}
+              replacing={draftDish(draft, picking.key)?.recipeId ?? null}
               onPick={(suggestion) => pick(toPickerResult(suggestion), 'AI')}
             />
           )}

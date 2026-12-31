@@ -1,5 +1,5 @@
 import { createElement, type ComponentType, type ReactNode } from 'react';
-import type { Day, DraftChange, DraftItem, Meal, PickerResult } from '../types';
+import type { Day, DraftChange, DraftItem, ItemSource, Meal, PickerResult } from '../types';
 
 /** The "Tạo bằng AI" button of spec 031: it enables, disables or hides itself and opens its own dialog. */
 export type AiGenerateButton = ComponentType<{ weekStart: string }>;
@@ -11,6 +11,8 @@ export type AiGenerateButton = ComponentType<{ weekStart: string }>;
 export interface AiPlannerDraft {
   draftItems?: DraftItem[];
   onDraftChange?: (change: DraftChange) => void;
+  /** while a draft is open: puts a dish added to a meal without saved dishes in the draft, to be saved with it */
+  onAddDish?: (day: Day, meal: Meal, recipe: PickerResult, source?: ItemSource) => void;
   banner?: ReactNode;
   /** dialogs of 031 shown whatever the state of the page (e.g. "Bỏ bản nháp?" before leaving) */
   overlay?: ReactNode;

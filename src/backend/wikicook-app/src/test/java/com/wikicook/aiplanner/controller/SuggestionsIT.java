@@ -292,11 +292,11 @@ class SuggestionsIT extends AbstractPostgresIT {
     }
 
     @Test
-    void excludedDraftDishesAreLeftOutAndMoreThan21IsRejected() throws Exception {
+    void excludedDraftDishesAreLeftOutAndMoreThan84IsRejected() throws Exception {
         List<Long> ids = ids(items(suggestions(DayOfWeek.TUESDAY, "exclude", comTam + "," + banhMiTrung)));
         assertThat(ids).doesNotContain(comTam, banhMiTrung);
 
-        String tooMany = String.join(",", java.util.stream.LongStream.rangeClosed(1, 22).mapToObj(String::valueOf)
+        String tooMany = String.join(",", java.util.stream.LongStream.rangeClosed(1, 85).mapToObj(String::valueOf)
                 .toList());
         suggestions(DayOfWeek.TUESDAY, "exclude", tooMany)
                 .andExpect(status().isBadRequest())

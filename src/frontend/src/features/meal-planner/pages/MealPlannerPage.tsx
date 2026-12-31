@@ -154,6 +154,13 @@ export function MealPlannerPage() {
           meal={picking.meal}
           onClose={() => setPicking(null)}
           onPick={async (recipe, source) => {
+            // saving it now would make the meal taken, and confirming the draft would then skip its dishes (031 FR-019);
+            // a meal with saved dishes is taken already, so there the dish is saved at once
+            if (aiDraft.onAddDish && picking.replaceItemId === undefined && mealAt(plan.week, picking.day, picking.meal).length === 0) {
+              aiDraft.onAddDish(picking.day, picking.meal, recipe, source);
+              setPicking(null);
+              return null;
+            }
             // replacing keeps the servings and the place of the dish that was there (US3-5); a suggestion of 031 is AI
             const opts = source ? { source } : {};
             const code =

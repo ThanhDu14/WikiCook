@@ -16,10 +16,13 @@ import java.util.UUID;
  * Body of {@code POST …/confirm} (openapi {@code ConfirmRequest}, FR-018): the draft as the user left it.
  *
  * @param requestId the generation the draft came from
+ * @param items     at most four dishes in each of the 21 meals; those of one meal are saved in list order
  */
 public record ConfirmRequest(
         @NotNull UUID requestId,
-        @NotEmpty @Size(max = 21) List<@NotNull @Valid Item> items) {
+        @NotEmpty @Size(max = MAX_ITEMS) List<@NotNull @Valid Item> items) {
+
+    private static final int MAX_ITEMS = 7 * 3 * Meal.MAX_DISHES;
 
     /**
      * One dish of the draft.

@@ -56,6 +56,8 @@ export interface DraftResponseItem {
   servings?: number | null;
   source: ItemSource;
   dietType?: DietType;
+  /** only here, never sent: a dish the user added to the draft, next to the generated one of the meal */
+  addedId?: number;
 }
 
 export type DraftMode = 'AI' | 'AUTO';
