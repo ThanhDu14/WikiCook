@@ -154,4 +154,34 @@ describe('ImportMealPlanDialog (US2 FR-004, Q10)', () => {
     await waitFor(() => expect(screen.getByText('1 món trong tuần')).toBeInTheDocument());
     expect(screen.queryByText('2 món trong tuần')).not.toBeInTheDocument();
   });
+
+  it('shows a clear offline notice without calling loadPreview, and reloads automatically when back online', async () => {
+    const originalOnline = navigator.onLine;
+    Object.defineProperty(navigator, 'onLine', { configurable: true, value: false });
+    const fetchPreview = vi.fn((week: string) => Promise.resolve(previewOf(week)));
+
+    try {
+      render(
+        <ImportMealPlanDialog
+          initialWeek="2026-11-23"
+          listHasItems={false}
+          onSubmit={vi.fn()}
+          onClose={vi.fn()}
+          loadPreview={fetchPreview}
+        />,
+      );
+
+      expect(screen.getByText('Cần kết nối mạng để nhập nguyên liệu từ thực đơn tuần.')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Nhập nguyên liệu' })).toBeDisabled();
+      expect(fetchPreview).not.toHaveBeenCalled();
+
+      Object.defineProperty(navigator, 'onLine', { configurable: true, value: true });
+      window.dispatchEvent(new Event('online'));
+
+      expect(await screen.findByText('2 món trong tuần')).toBeInTheDocument();
+      expect(fetchPreview).toHaveBeenCalledWith('2026-11-23');
+    } finally {
+      Object.defineProperty(navigator, 'onLine', { configurable: true, value: originalOnline });
+    }
+  });
 });

@@ -182,6 +182,28 @@ class ShoppingListControllerTest {
     }
 
     @Test
+    @DisplayName("DELETE /api/v1/shopping-lists/{id} deletes an archived list")
+    void deleteArchivedShoppingList_returns204AndUsesCurrentUser() throws Exception {
+        doNothing().when(shoppingListService).deleteArchivedList(userId, 7L);
+
+        mockMvc.perform(delete("/api/v1/shopping-lists/7"))
+                .andExpect(status().isNoContent());
+
+        verify(shoppingListService).deleteArchivedList(userId, 7L);
+    }
+
+    @Test
+    @DisplayName("DELETE /api/v1/shopping-lists/{id} returns 404 when deletion is rejected")
+    void deleteArchivedShoppingList_notFound_returns404() throws Exception {
+        doThrow(new ShoppingListNotFoundException("Only archived shopping lists can be deleted"))
+                .when(shoppingListService).deleteArchivedList(userId, 7L);
+
+        mockMvc.perform(delete("/api/v1/shopping-lists/7"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.detail").value("Only archived shopping lists can be deleted"));
+    }
+
+    @Test
     @DisplayName("POST /api/v1/shopping-lists/{id}/restore restores archived list")
     void restoreArchivedShoppingList_returns200() throws Exception {
         ShoppingListResponse response = createSampleResponse(1L, "Danh sách phục hồi", "ACTIVE");

@@ -187,6 +187,66 @@ class ShoppingListServiceTest {
     }
 
     @Test
+    @DisplayName("US1 FR-022: empty active list is archived and replaced with a new active list")
+    void archiveEmptyShoppingList_archivesCurrentAndCreatesNew() {
+        ShoppingList emptyActive = new ShoppingList(userId, "Danh sách trống");
+        emptyActive.setId(8L);
+        assertThat(emptyActive.getItems()).isEmpty();
+
+        when(shoppingListRepository.findByUserIdAndStatus(userId, ShoppingListStatus.ACTIVE))
+                .thenReturn(Optional.of(emptyActive));
+        when(shoppingListRepository.save(any(ShoppingList.class))).thenAnswer(invocation -> {
+            ShoppingList list = invocation.getArgument(0);
+            if (list != emptyActive) list.setId(9L);
+            return list;
+        });
+
+        ShoppingListResponse response = shoppingListService.archiveActiveShoppingList(userId);
+
+        assertThat(emptyActive.getStatus()).isEqualTo(ShoppingListStatus.ARCHIVED);
+        assertThat(emptyActive.getArchivedAt()).isNotNull();
+        assertThat(response.id()).isEqualTo(9L);
+        assertThat(response.status()).isEqualTo("ACTIVE");
+        assertThat(response.totalItems()).isZero();
+    }
+
+    @Test
+    @DisplayName("US1: deleteArchivedList deletes an owned archived list")
+    void deleteArchivedList_deletesOwnedArchivedList() {
+        ShoppingList archived = new ShoppingList(userId, "Danh sách cũ");
+        archived.setId(20L);
+        archived.setStatus(ShoppingListStatus.ARCHIVED);
+        when(shoppingListRepository.findByIdAndUserId(20L, userId)).thenReturn(Optional.of(archived));
+
+        shoppingListService.deleteArchivedList(userId, 20L);
+
+        verify(shoppingListRepository).delete(archived);
+    }
+
+    @Test
+    @DisplayName("US1: deleteArchivedList does not expose another user's list")
+    void deleteArchivedList_otherUserCannotDelete() {
+        when(shoppingListRepository.findByIdAndUserId(20L, userId)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> shoppingListService.deleteArchivedList(userId, 20L))
+                .isInstanceOf(ShoppingListNotFoundException.class);
+        verify(shoppingListRepository, never()).delete(any(ShoppingList.class));
+    }
+
+    @Test
+    @DisplayName("US1: deleteArchivedList rejects an active list")
+    void deleteArchivedList_activeListCannotBeDeleted() {
+        ShoppingList active = new ShoppingList(userId, "Danh sách hiện tại");
+        active.setId(21L);
+        active.setStatus(ShoppingListStatus.ACTIVE);
+        when(shoppingListRepository.findByIdAndUserId(21L, userId)).thenReturn(Optional.of(active));
+
+        assertThatThrownBy(() -> shoppingListService.deleteArchivedList(userId, 21L))
+                .isInstanceOf(ShoppingListNotFoundException.class);
+        verify(shoppingListRepository, never()).delete(any(ShoppingList.class));
+    }
+
+    @Test
     @DisplayName("US1 FR-022: restoreArchivedList resets isChecked=false and isCleared=false")
     void restoreArchivedList_resetsCheckedAndCleared() {
         ShoppingList currentActive = new ShoppingList(userId, "Active cũ");

@@ -102,10 +102,26 @@ export function ImportMealPlanDialog({
   const [servings, setServings] = useState<ReadonlyMap<number, number>>(new Map());
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [offline, setOffline] = useState(() => !navigator.onLine);
   const inFlight = useRef(false);
   const lastRequest = useRef<{ body: string; key: string } | null>(null);
 
   useEffect(() => {
+    const onOnline = () => {
+      setOffline(false);
+      setReloadToken((t) => t + 1);
+    };
+    const onOffline = () => setOffline(true);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (offline) return;
     // a preview of a week the user already left is ignored
     let current = true;
     const request = `${weekStart}#${reloadToken}`;
@@ -122,7 +138,7 @@ export function ImportMealPlanDialog({
     return () => {
       current = false;
     };
-  }, [weekStart, loadPreview, reloadToken]);
+  }, [weekStart, loadPreview, reloadToken, offline]);
 
   const dishes = useMemo(() => (preview.kind === 'ready' ? preview.data.dishes : []), [preview]);
   const servingsOf = (dish: Dish) => servings.get(dish.mealPlanItemId) ?? dish.servings;
@@ -197,19 +213,25 @@ export function ImportMealPlanDialog({
           </button>
         </div>
 
-        {preview.kind === 'loading' && (
+        {offline && (
+          <div className="wk-banner" role="status">
+            <Icon name="info" />
+            <div>Cần kết nối mạng để nhập nguyên liệu từ thực đơn tuần.</div>
+          </div>
+        )}
+        {!offline && preview.kind === 'loading' && (
           <div className="sx-stack" style={{ gap: 8 }} aria-busy="true" data-testid="import-preview-loading">
             <div className="wk-skel" style={{ height: 20 }} />
             <div className="wk-skel" style={{ height: 20, width: '70%' }} />
           </div>
         )}
-        {preview.kind === 'empty' && (
+        {!offline && preview.kind === 'empty' && (
           <div className="wk-banner" role="status">
             <Icon name="info" />
             <div>Thực đơn tuần này chưa có món nào để đi chợ.</div>
           </div>
         )}
-        {preview.kind === 'error' && (
+        {!offline && preview.kind === 'error' && (
           <div className="wk-banner wk-banner--danger" role="alert">
             <Icon name="info" />
             <div>
@@ -221,7 +243,7 @@ export function ImportMealPlanDialog({
           </div>
         )}
 
-        {preview.kind === 'ready' && (
+        {!offline && preview.kind === 'ready' && (
           <>
             <section className="sx-stack" style={{ gap: 8 }} aria-labelledby="import-dishes-heading">
               <h3 id="import-dishes-heading" className="wk-h3">
@@ -311,7 +333,7 @@ export function ImportMealPlanDialog({
         <button
           className={`wk-btn wk-btn--primary${busy ? ' is-loading' : ''}`}
           type="button"
-          disabled={busy || preview.kind !== 'ready' || selectedCount === 0}
+          disabled={offline || busy || preview.kind !== 'ready' || selectedCount === 0}
           aria-busy={busy || undefined}
           onClick={() => void submit()}
         >

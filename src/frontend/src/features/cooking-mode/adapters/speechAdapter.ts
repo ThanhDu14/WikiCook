@@ -1,4 +1,5 @@
 import { COOKING_VI } from '../i18n/vi';
+import { parseVoiceTimer } from '../domain/voiceTimerParser';
 import { getAudioSynth } from './browserCapabilities';
 
 export type VoiceCommand =
@@ -6,6 +7,7 @@ export type VoiceCommand =
   | 'PREV_STEP'
   | 'READ_STEP'
   | 'OPEN_TIMER'
+  | 'START_TIMER'
   | 'SILENCE_ALARM'
   | 'UNKNOWN';
 
@@ -45,15 +47,19 @@ function getRecognitionConstructor(): RecognitionConstructor | undefined {
   return browser.SpeechRecognition || browser.webkitSpeechRecognition;
 }
 
+const INTERIM_COMMAND_DEBOUNCE_MS = 180;
+const INTERIM_TIMER_DEBOUNCE_MS = 500;
+
 export class SpeechAdapter {
   private listening: boolean = false;
-  private idleTimeoutId: number | null = null;
   private callbacks: SpeechAdapterCallbacks = {};
 
   private recognition: BrowserRecognition | null = null;
   private permissionDenied = false;
   private clearPendingSpeech: (() => void) | null = null;
   private activeSynth: SpeechSynthesis | null = null;
+  private consumedLengthByIndex = new Map<number, number>();
+  private pendingInterimTimer: number | null = null;
   private readonly onOffline = (): void => {
     this.stopListening();
     this.callbacks.onOffline?.(COOKING_VI.voiceOfflineNotice);
@@ -77,10 +83,38 @@ export class SpeechAdapter {
       return 'UNKNOWN';
     }
 
-    const normalized = transcript.trim().toLowerCase();
+    const normalized = transcript
+      .trim()
+      .toLowerCase()
+      .replace(/[,.!?](?!\d)/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (normalized === 'bắt đầu' || normalized === 'bat dau') return 'START_TIMER';
+
+    if (
+      normalized === 'dừng' ||
+      normalized === 'dung' ||
+      normalized === 'dừng lại' ||
+      normalized === 'dung lai' ||
+      normalized.includes('tắt thông báo') ||
+      normalized.includes('tat thong bao') ||
+      normalized.includes('tắt chuông') ||
+      normalized.includes('tat chuong') ||
+      normalized.includes('dừng chuông') ||
+      normalized.includes('dung chuong') ||
+      normalized.includes('tắt báo') ||
+      normalized.includes('tat bao') ||
+      normalized.includes('tắt hẹn giờ') ||
+      normalized.includes('tat hen gio') ||
+      normalized.includes('dừng hẹn giờ') ||
+      normalized.includes('dung hen gio')
+    ) {
+      return 'SILENCE_ALARM';
+    }
 
     // A timer request may contain words used by other commands in its activity label.
-    if (/^(?:(?:đặt|bật) )?hẹn giờ(?:\s|$)/.test(normalized)) return 'OPEN_TIMER';
+    if (/(?:^|\s)(?:(?:đặt|bật)\s+)?hẹn giờ(?:\s|$)/.test(normalized)) return 'OPEN_TIMER';
 
     // Whitelist matching of the 5 standard Vietnamese commands
     if (
@@ -107,11 +141,7 @@ export class SpeechAdapter {
       return 'READ_STEP';
     }
 
-    if (
-      normalized.includes('hẹn giờ') ||
-      normalized.includes('đặt hẹn giờ') ||
-      normalized.includes('bật hẹn giờ')
-    ) {
+    if (normalized.includes('hẹn giờ')) {
       return 'OPEN_TIMER';
     }
 
@@ -143,39 +173,9 @@ export class SpeechAdapter {
     if (this.listening) return true;
 
     try {
-      const recognition = new Constructor();
-      this.recognition = recognition;
-      recognition.lang = 'vi-VN';
-      recognition.continuous = true;
-      recognition.interimResults = false;
-      recognition.onresult = (event) => {
-        if (this.recognition !== recognition || !this.listening) return;
-        for (let index = event.resultIndex; index < event.results.length; index++) {
-          const result = event.results[index];
-          if (!result.isFinal || !result[0]) continue;
-          this.resetIdleTimer();
-          const { transcript, confidence } = result[0];
-          this.callbacks.onCommand?.(this.classifyCommand(transcript, confidence), transcript);
-          if (this.recognition !== recognition) break;
-        }
-      };
-      recognition.onerror = ({ error }) => {
-        if (this.recognition !== recognition) return;
-        if (error === 'not-allowed' || error === 'service-not-allowed') {
-          this.permissionDenied = true;
-        }
-        this.stopListening();
-        if (error === 'network') this.callbacks.onOffline?.(COOKING_VI.voiceOfflineNotice);
-        else this.callbacks.onError?.(this.micBlockReason ?? error);
-      };
-      recognition.onend = () => {
-        if (this.recognition === recognition) this.stopListening();
-      };
       this.listening = true;
       window.addEventListener('offline', this.onOffline);
-      this.resetIdleTimer();
-      recognition.start();
-      return this.listening;
+      return this.attachRecognition(Constructor);
     } catch (error) {
       if (error instanceof DOMException && error.name === 'NotAllowedError') {
         this.permissionDenied = true;
@@ -186,11 +186,96 @@ export class SpeechAdapter {
     }
   }
 
+  private attachRecognition(Constructor: RecognitionConstructor): boolean {
+    this.clearPendingInterim();
+    this.consumedLengthByIndex.clear();
+    const recognition = new Constructor();
+    this.recognition = recognition;
+    recognition.lang = 'vi-VN';
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.onresult = (event) => {
+      if (this.recognition !== recognition || !this.listening) return;
+      for (let index = event.resultIndex; index < event.results.length; index++) {
+        const result = event.results[index];
+        if (!result || !result[0]) continue;
+        const { transcript, confidence } = result[0];
+        const consumed = this.consumedLengthByIndex.get(index) ?? 0;
+        const delta = consumed > 0 ? transcript.slice(consumed).trim() : transcript;
+        const hasMeaningfulDelta = delta.replace(/[,.!?\s]+/g, '').length > 0;
+        if (result.isFinal) {
+          this.clearPendingInterim();
+          this.consumedLengthByIndex.delete(index);
+          if (!hasMeaningfulDelta) continue;
+          this.callbacks.onCommand?.(this.classifyCommand(delta, confidence), delta);
+          if (this.recognition !== recognition) break;
+          continue;
+        }
+        if (!hasMeaningfulDelta) continue;
+        // Chrome reports confidence 0 on interim results; only reject explicit low non-zero confidence.
+        if (Number.isFinite(confidence) && confidence > 0 && confidence < 0.7) continue;
+        const cmd = this.classifyCommand(delta, 1);
+        if (cmd === 'UNKNOWN') continue;
+        if (cmd === 'OPEN_TIMER' && !parseVoiceTimer(delta)) continue;
+        const delay = cmd === 'OPEN_TIMER' ? INTERIM_TIMER_DEBOUNCE_MS : INTERIM_COMMAND_DEBOUNCE_MS;
+        const targetLength = transcript.length;
+        this.clearPendingInterim();
+        if (typeof window !== 'undefined') {
+          this.pendingInterimTimer = window.setTimeout(() => {
+            this.pendingInterimTimer = null;
+            if (this.recognition !== recognition || !this.listening) return;
+            this.consumedLengthByIndex.set(index, targetLength);
+            this.callbacks.onCommand?.(cmd, delta);
+          }, delay);
+        }
+      }
+    };
+    recognition.onerror = ({ error }) => {
+      if (this.recognition !== recognition) return;
+      if (error === 'no-speech' && this.listening) return;
+      if (error === 'not-allowed' || error === 'service-not-allowed') {
+        this.permissionDenied = true;
+      }
+      this.stopListening();
+      if (error === 'network') this.callbacks.onOffline?.(COOKING_VI.voiceOfflineNotice);
+      else this.callbacks.onError?.(this.micBlockReason ?? error);
+    };
+    recognition.onend = () => {
+      if (this.recognition !== recognition) return;
+      if (!this.listening) return;
+      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        this.stopListening();
+        this.callbacks.onOffline?.(COOKING_VI.voiceOfflineNotice);
+        return;
+      }
+      recognition.onresult = null;
+      recognition.onerror = null;
+      recognition.onend = null;
+      const NextConstructor = getRecognitionConstructor();
+      if (!NextConstructor || this.permissionDenied) {
+        this.stopListening();
+        return;
+      }
+      try {
+        this.attachRecognition(NextConstructor);
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'NotAllowedError') {
+          this.permissionDenied = true;
+        }
+        this.stopListening();
+        this.callbacks.onError?.(this.micBlockReason ?? (error instanceof Error ? error.message : String(error)));
+      }
+    };
+    recognition.start();
+    return this.listening;
+  }
+
   public stopListening(): void {
     const wasListening = this.listening;
     this.listening = false;
     if (wasListening) this.callbacks.onStopped?.();
-    this.clearIdleTimer();
+    this.clearPendingInterim();
+    this.consumedLengthByIndex.clear();
     if (typeof window !== 'undefined') window.removeEventListener('offline', this.onOffline);
     const recognition = this.recognition;
     this.recognition = null;
@@ -202,20 +287,10 @@ export class SpeechAdapter {
     }
   }
 
-  private resetIdleTimer(): void {
-    this.clearIdleTimer();
-    if (typeof window !== 'undefined') {
-      this.idleTimeoutId = window.setTimeout(() => {
-        this.stopListening();
-        this.callbacks.onIdleTimeout?.();
-      }, 30000);
-    }
-  }
-
-  private clearIdleTimer(): void {
-    if (this.idleTimeoutId !== null) {
-      clearTimeout(this.idleTimeoutId);
-      this.idleTimeoutId = null;
+  private clearPendingInterim(): void {
+    if (this.pendingInterimTimer !== null) {
+      clearTimeout(this.pendingInterimTimer);
+      this.pendingInterimTimer = null;
     }
   }
 

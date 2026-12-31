@@ -48,15 +48,18 @@ describe('VoiceNavigation & speechAdapter (T037 - US4)', () => {
     expect(adapter.classifyCommand('hôm nay ăn gì', 0.90)).toBe('UNKNOWN');
   });
 
-  it('stops listening after 30 seconds of idle timeout', () => {
+  it('keeps listening continuously until stopped manually', () => {
     vi.useFakeTimers();
     const handleTimeout = vi.fn();
 
     adapter.startListening({ onIdleTimeout: handleTimeout });
     expect(adapter.isListening()).toBe(true);
 
-    vi.advanceTimersByTime(30000);
-    expect(handleTimeout).toHaveBeenCalled();
+    vi.advanceTimersByTime(120000);
+    expect(handleTimeout).not.toHaveBeenCalled();
+    expect(adapter.isListening()).toBe(true);
+
+    adapter.stopListening();
     expect(adapter.isListening()).toBe(false);
 
     vi.useRealTimers();

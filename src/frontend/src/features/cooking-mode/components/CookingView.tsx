@@ -65,6 +65,7 @@ export function CookingView({
   const [isIngredientDrawerOpen, setIsIngredientDrawerOpen] = useState<boolean>(false);
   const [isCustomTimerDialogOpen, setIsCustomTimerDialogOpen] = useState<boolean>(false);
   const [voiceTimer, setVoiceTimer] = useState<{ durationSeconds: number; label: string } | null>(null);
+  const voiceTimerRef = useRef<{ durationSeconds: number; label: string } | null>(null);
   const [voiceTimerNotice, setVoiceTimerNotice] = useState<string | null>(null);
   const [showCompletionBanner, setShowCompletionBanner] = useState<boolean>(false);
   const [micBlock, setMicBlock] = useState(() => sharedSpeechAdapter.micBlockReason);
@@ -140,7 +141,7 @@ export function CookingView({
   const isHighContrast = theme === 'HIGH_CONTRAST_DARK';
 
   const handleVoiceCommand = (cmd: VoiceCommand, transcript: string) => {
-    if (cmd !== 'SILENCE_ALARM' && (voiceDialogGuard.current || document.querySelector('[role="dialog"]') || isIngredientDrawerOpen)) return;
+    if (cmd !== 'SILENCE_ALARM' && cmd !== 'START_TIMER' && (voiceDialogGuard.current || document.querySelector('[role="dialog"]') || isIngredientDrawerOpen)) return;
     switch (cmd) {
       case 'NEXT_STEP':
         runtime.nextStep();
@@ -158,13 +159,26 @@ export function CookingView({
       }
       case 'OPEN_TIMER': {
         voiceDialogGuard.current = true;
-        sharedSpeechAdapter.stopListening();
-        setIsListening(false);
         const parsed = parseVoiceTimer(transcript);
+        voiceTimerRef.current = parsed;
         setVoiceTimer(parsed);
         const bare = /^(?:(?:đặt|bật)\s+)?hẹn giờ\s*$/i.test(transcript.trim());
         setVoiceTimerNotice(parsed ? 'Kiểm tra thời gian và nhãn, sau đó nhấn Bắt đầu để xác nhận.' : bare ? null : 'Không xác định được thời gian. Vui lòng nhập thủ công.');
         setIsCustomTimerDialogOpen(true);
+        break;
+      }
+      case 'START_TIMER': {
+        const pending = voiceTimerRef.current;
+        if (!pending || pending.durationSeconds <= 0 || pending.durationSeconds > 86400) return;
+        const active = sessionRef.current;
+        const stepNumber = active?.snapshot.steps[active.currentStepIndex]?.stepNumber ?? 1;
+        voiceTimerRef.current = null;
+        setVoiceTimer(null);
+        setVoiceTimerNotice(null);
+        voiceDialogGuard.current = false;
+        setIsCustomTimerDialogOpen(false);
+        primeAudio();
+        runtime.addTimer(pending.label || 'Hẹn giờ tùy chỉnh', pending.durationSeconds, stepNumber);
         break;
       }
       case 'SILENCE_ALARM': {
@@ -201,8 +215,8 @@ export function CookingView({
           setVoiceNotice(sharedSpeechAdapter.micBlockReason ? null : message);
           setIsListening(false);
         },
-        onUnsupportedTts: (msg) => {
-          setVoiceNotice(msg);
+        onUnsupportedTts: () => {
+          setVoiceNotice('Trình duyệt không hỗ trợ đọc tiếng Việt.');
           setTimeout(() => setVoiceNotice(null), 4000);
         },
       });
@@ -409,13 +423,20 @@ export function CookingView({
             <button
               type="button"
               aria-label={isListening ? COOKING_VI.listeningActive : COOKING_VI.tapToSpeak}
+              aria-pressed={isListening}
               disabled={!!micNotice}
               title={micNotice ?? (isListening ? COOKING_VI.listeningActive : COOKING_VI.tapToSpeak)}
               aria-describedby={micNotice ? 'cooking-mic-notice' : undefined}
               onClick={toggleVoiceListening}
-              className={`wk-icon-btn${isListening ? ' is-listening' : ''}`}
+              className={`wk-icon-btn ck-mic-btn${isListening ? ' is-listening' : ''}`}
             >
+              {isListening && <span className="ck-listening-dot" aria-hidden="true" />}
               <Icon name="mic" size={24} />
+              {isListening && (
+                <span className="ck-mic-label" data-testid="voice-listening-indicator">
+                  Đang lắng nghe
+                </span>
+              )}
             </button>
             <button
               type="button"
@@ -597,8 +618,16 @@ export function CookingView({
         isOpen={isCustomTimerDialogOpen}
         initialValue={voiceTimer}
         notice={voiceTimerNotice}
-        onClose={() => { voiceDialogGuard.current = false; setIsCustomTimerDialogOpen(false); }}
+        onClose={() => {
+          voiceDialogGuard.current = false;
+          voiceTimerRef.current = null;
+          setVoiceTimer(null);
+          setVoiceTimerNotice(null);
+          setIsCustomTimerDialogOpen(false);
+        }}
         onStartTimer={({ label, durationSeconds }) => {
+          voiceTimerRef.current = null;
+          voiceDialogGuard.current = false;
           primeAudio();
           runtime.addTimer(label, durationSeconds, currentStep.stepNumber);
         }}

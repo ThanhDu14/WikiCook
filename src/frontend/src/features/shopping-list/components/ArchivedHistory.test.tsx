@@ -128,14 +128,39 @@ describe('ArchivedHistory (SL-07)', () => {
     expect(restored).toBe(true);
   });
 
-  it('keeps the dialog open and shows an error when restore fails', async () => {
-    server.use(http.post(`${BASE}/7/restore`, () => HttpResponse.json({ status: 404 }, { status: 404 })));
-    const { onRestored, user } = setup();
+  it('asks for confirmation before deleting an archived list and removes the card after success', async () => {
+    let deleted = false;
+    server.use(
+      http.delete(`${BASE}/7`, () => {
+        deleted = true;
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+    const { user } = setup();
+    const trip = await card(/Thực đơn tuần/);
 
-    await user.click(within(await card(/Thực đơn tuần/)).getByRole('button', { name: 'Dùng lại danh sách này' }));
-    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Dùng lại' }));
+    await user.click(within(trip).getByRole('button', { name: 'Xóa danh sách đã lưu trữ' }));
+    const dialog = screen.getByRole('dialog', { name: 'Xóa “Thực đơn tuần 14/12 – 20/12”?' });
+    expect(deleted).toBe(false);
+    expect(within(dialog).getByText(/bị xóa vĩnh viễn/)).toBeInTheDocument();
 
-    expect(await screen.findByText('Không khôi phục được danh sách. Vui lòng thử lại.')).toBeInTheDocument();
-    expect(onRestored).not.toHaveBeenCalled();
+    await user.click(within(dialog).getByRole('button', { name: 'Xóa danh sách' }));
+
+    await waitFor(() => expect(deleted).toBe(true));
+    expect(screen.queryByRole('heading', { name: 'Thực đơn tuần 14/12 – 20/12' })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Tiệc sinh nhật' })).toBeInTheDocument();
+  });
+
+  it('keeps an archived card and shows an error when deletion fails', async () => {
+    server.use(http.delete(`${BASE}/6`, () => HttpResponse.json({ status: 500 }, { status: 500 })));
+    const { user } = setup();
+    const trip = await card('Tiệc sinh nhật');
+
+    await user.click(within(trip).getByRole('button', { name: 'Xóa danh sách đã lưu trữ' }));
+    const dialog = screen.getByRole('dialog', { name: 'Xóa “Tiệc sinh nhật”?' });
+    await user.click(within(dialog).getByRole('button', { name: 'Xóa danh sách' }));
+
+    expect(await screen.findByText('Không xóa được danh sách. Vui lòng thử lại.')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Tiệc sinh nhật' })).toBeInTheDocument();
   });
 });

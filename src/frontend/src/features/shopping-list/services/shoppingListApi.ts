@@ -28,6 +28,8 @@ export const shoppingListApi = {
 
   getHistory: () => api.get<ShoppingList[]>(`${BASE}/history`),
 
+  deleteArchived: (id: number) => api.delete(`${BASE}/${id}`),
+
   getById: (id: number) => api.get<ShoppingList>(`${BASE}/${id}`),
 
   restore: (id: number) => api.post<ShoppingList>(`${BASE}/${id}/restore`, {}),
