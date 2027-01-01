@@ -43,7 +43,13 @@ function dishesOf(list: ShoppingList) {
 }
 
 /** One archived trip: date, dishes with their photos, how much was bought, and the two actions. */
-function TripCard({ list, onView, onRestore }: { list: ShoppingList; onView: () => void; onRestore: () => void }) {
+function TripCard({ list, onView, onRestore, onDelete, deleting }: {
+  list: ShoppingList;
+  onView: () => void;
+  onRestore: () => void;
+  onDelete: () => void;
+  deleting: boolean;
+}) {
   const dishes = dishesOf(list);
   const percent = list.totalItems === 0 ? 0 : Math.round((list.checkedItems / list.totalItems) * 100);
   const date = when(list);
@@ -102,6 +108,16 @@ function TripCard({ list, onView, onRestore }: { list: ShoppingList; onView: () 
         <button type="button" className="wk-btn wk-btn--secondary wk-btn--sm" onClick={onRestore} aria-label="Dùng lại danh sách này">
           Dùng lại
         </button>
+        <button
+          type="button"
+          className={`wk-btn wk-btn--ghost wk-btn--sm${deleting ? ' is-loading' : ''}`}
+          onClick={onDelete}
+          disabled={deleting}
+          aria-busy={deleting || undefined}
+          aria-label="Xóa danh sách đã lưu trữ"
+        >
+          Xóa
+        </button>
       </div>
     </article>
   );
@@ -114,6 +130,9 @@ export function ArchivedHistory({ onRestored }: { onRestored: (list: ShoppingLis
   const [restoring, setRestoring] = useState<ShoppingList | null>(null);
   const [busy, setBusy] = useState(false);
   const [restoreError, setRestoreError] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState<ShoppingList | null>(null);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const fetchHistory = useCallback(
     () =>
@@ -132,6 +151,10 @@ export function ArchivedHistory({ onRestored }: { onRestored: (list: ShoppingLis
     setRestoring(null);
     setRestoreError(null);
   }, []);
+  const closeDelete = useCallback(() => {
+    setDeleting(null);
+    setDeleteError(null);
+  }, []);
   const closeView = useCallback(() => setViewing(null), []);
 
   async function confirmRestore(list: ShoppingList) {
@@ -142,6 +165,21 @@ export function ArchivedHistory({ onRestored }: { onRestored: (list: ShoppingLis
       setRestoreError('Không khôi phục được danh sách. Vui lòng thử lại.');
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function confirmDelete(list: ShoppingList) {
+    setDeletingId(list.id);
+    try {
+      await shoppingListApi.deleteArchived(list.id);
+      setLoad((current) =>
+        current.state === 'ready' ? { state: 'ready', lists: current.lists.filter((item) => item.id !== list.id) } : current,
+      );
+      closeDelete();
+    } catch {
+      setDeleteError('Không xóa được danh sách. Vui lòng thử lại.');
+    } finally {
+      setDeletingId(null);
     }
   }
 
@@ -213,11 +251,47 @@ export function ArchivedHistory({ onRestored }: { onRestored: (list: ShoppingLis
           <h2 className="sl-week__title">{`Tuần ${weekLabel(week.start)}`}</h2>
           <div className="sl-trips">
             {week.lists.map((list) => (
-              <TripCard key={list.id} list={list} onView={() => setViewing(list)} onRestore={() => setRestoring(list)} />
+              <TripCard
+                key={list.id}
+                list={list}
+                onView={() => setViewing(list)}
+                onRestore={() => setRestoring(list)}
+                onDelete={() => {
+                  setDeleteError(null);
+                  setDeleting(list);
+                }}
+                deleting={deletingId === list.id}
+              />
             ))}
           </div>
         </section>
       ))}
+
+      {deleting && (
+        <Overlay title={`Xóa “${titleOf(deleting)}”?`} onClose={deletingId === null ? closeDelete : () => undefined}>
+          <p className="wk-muted">Danh sách đã lưu trữ và toàn bộ nguyên liệu liên quan sẽ bị xóa vĩnh viễn.</p>
+          {deleteError && (
+            <div className="wk-banner wk-banner--danger" role="alert">
+              <Icon name="info" />
+              <div>{deleteError}</div>
+            </div>
+          )}
+          <div className="wk-dialog__actions">
+            <button className="wk-btn wk-btn--secondary" type="button" onClick={closeDelete} disabled={deletingId !== null}>
+              Hủy
+            </button>
+            <button
+              className={`wk-btn wk-btn--danger${deletingId !== null ? ' is-loading' : ''}`}
+              type="button"
+              disabled={deletingId !== null}
+              aria-busy={deletingId !== null || undefined}
+              onClick={() => void confirmDelete(deleting)}
+            >
+              Xóa danh sách
+            </button>
+          </div>
+        </Overlay>
+      )}
 
       {viewing && (
         <Overlay

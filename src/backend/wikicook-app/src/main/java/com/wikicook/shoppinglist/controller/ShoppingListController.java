@@ -84,6 +84,13 @@ public class ShoppingListController {
         return ResponseEntity.ok(response);
     }
 
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public ResponseEntity<Void> deleteArchivedShoppingList(@PathVariable Long id) {
+        shoppingListService.deleteArchivedList(currentUser.id(), id);
+        return ResponseEntity.noContent().build();
+    }
+
     @PostMapping({"/items", "/active/items"})
     public ResponseEntity<ShoppingListResponse> createCustomItem(@Valid @RequestBody CreateCustomItemRequest request) {
         ShoppingListResponse response = shoppingListService.createCustomItem(currentUser.id(), request);

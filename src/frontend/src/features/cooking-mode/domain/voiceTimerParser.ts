@@ -18,9 +18,13 @@ function numberValue(text: string): number | null {
 
 export function parseVoiceTimer(transcript: string): { durationSeconds: number; label: string } | null {
   const text = transcript.trim().toLowerCase().replace(/[,.!?](?!\d)/g, ' ').replace(/\s+/g, ' ').trim();
-  const prefix = /^(?:(?:đặt|bật) )?hẹn giờ(?: |$)/.exec(text);
-  if (!prefix) return null;
-  let rest = text.slice(prefix[0].length);
+  const marker = /(?:^|\s)(?:(?:đặt|bật)\s+)?hẹn giờ(?:\s|$)/.exec(text);
+  if (!marker) return null;
+
+  const timerStart = marker.index + (marker[0][0] === ' ' ? 1 : 0);
+  const phrase = marker[0].trim();
+  const leadingLabel = text.slice(0, timerStart).trim();
+  let rest = text.slice(timerStart + phrase.length).trim();
   let total = 0;
   let previousUnit = 3601;
   let count = 0;
@@ -37,6 +41,6 @@ export function parseVoiceTimer(transcript: string): { durationSeconds: number; 
     rest = rest.slice(match[0].length).trim();
   }
   // Do not interpret ranges, alternatives, extra durations or numeric fragments as labels.
-  if (!count || total <= 0 || total > 86400 || /[\d\-–]/u.test(rest) || /(?:^|\s)(?:hoặc|đến|tới|giờ|phút|giây|rưỡi)(?=\s|$)/u.test(rest) || /(?:^|\s)(?:một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)(?=\s|$)/u.test(rest)) return null;
-  return { durationSeconds: total, label: rest };
+  if (!count || total <= 0 || total > 86400 || /[\d\-–]/u.test(rest) || /(?:^|\s)(?:hoặc|đến|tới|giờ|phút|giây|rưỡi)(?=\s|$)/u.test(rest) || /(?:^|\s)(?:một|hai|ba|bốn|năm|sáu|bảy|chín|mười)(?=\s|$)/u.test(rest)) return null;
+  return { durationSeconds: total, label: [leadingLabel, rest].filter(Boolean).join(' ') };
 }

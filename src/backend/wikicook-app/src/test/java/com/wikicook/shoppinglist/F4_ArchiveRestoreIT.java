@@ -97,4 +97,59 @@ class F4_ArchiveRestoreIT {
         );
         assertThat(intermediateListStatus).as("The list archived by restore must have status ARCHIVED").isEqualTo("ARCHIVED");
     }
+
+    @Test
+    @DisplayName("DELETE /{id} removes an owned ARCHIVED list along with its items and sources, and rejects ACTIVE list")
+    void deleteArchivedListCascadesItemsAndSources() {
+        Long archivedListId = 9402L;
+        jdbcTemplate.update(
+                "INSERT INTO shopping_lists (id, user_id, title, status, archived_at) OVERRIDING SYSTEM VALUE VALUES (?, ?, 'Archived To Delete', 'ARCHIVED', NOW())",
+                archivedListId, testUserId
+        );
+        Long itemId = jdbcTemplate.queryForObject(
+                "INSERT INTO shopping_list_items (list_id, client_uuid, custom_name, aisle_category_id) VALUES (?, gen_random_uuid(), 'Hành lá', 6) RETURNING id",
+                Long.class,
+                archivedListId
+        );
+        jdbcTemplate.update(
+                "INSERT INTO shopping_list_item_sources (item_id, recipe_title_snapshot, scaled_servings) VALUES (?, 'Phở bò', 2)",
+                itemId
+        );
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.set(HeaderCurrentUser.HEADER, String.valueOf(testUserId));
+        HttpEntity<Void> request = new HttpEntity<>(headers);
+
+        ResponseEntity<Void> activeDeleteResponse = http.exchange(
+                "/api/v1/shopping-lists/" + initialListId,
+                HttpMethod.DELETE,
+                request,
+                Void.class
+        );
+        assertThat(activeDeleteResponse.getStatusCode().is4xxClientError())
+                .as("Deleting an ACTIVE shopping list must be rejected with 4xx")
+                .isTrue();
+
+        ResponseEntity<Void> deleteResponse = http.exchange(
+                "/api/v1/shopping-lists/" + archivedListId,
+                HttpMethod.DELETE,
+                request,
+                Void.class
+        );
+        assertThat(deleteResponse.getStatusCode()).isEqualTo(HttpStatus.NO_CONTENT);
+
+        Integer listCount = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM shopping_lists WHERE id = ?", Integer.class, archivedListId);
+        Integer itemCount = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM shopping_list_items WHERE list_id = ?", Integer.class, archivedListId);
+        Integer sourceCount = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM shopping_list_item_sources WHERE item_id = ?", Integer.class, itemId);
+        Integer activeCount = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM shopping_lists WHERE id = ?", Integer.class, initialListId);
+
+        assertThat(listCount).isZero();
+        assertThat(itemCount).isZero();
+        assertThat(sourceCount).isZero();
+        assertThat(activeCount).isEqualTo(1);
+    }
 }

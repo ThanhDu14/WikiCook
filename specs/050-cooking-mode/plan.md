@@ -21,7 +21,7 @@ Frontend-first design, without tables/migrations/cooking-session write APIs or i
 **Target Platform**: mobile web ≥360 CSS px, tablet/desktop, secure context for capabilities requiring it. The support matrix must record actual versions after testing, without assuming Safari/Firefox/Chrome parity.
 **Project Type**: frontend feature in a layered client-server SPA; public recipe reads still use shared DTOs/APIs without bypassing service/backend security.
 **Performance Goals**: transition <100ms; drift <1s/60 minutes while the tab is open; foreground alarm within 1s; restored overdue accurate to the second; instruction contrast ≥7:1 in High Contrast, readable from 1.5m; voice ≥85% in environments ≤60dB when enabled.
-**Constraints**: Next/Previous ≥64×64px, one step/view, offline core after loading, audio at most 60s, mic idle timeout 30s; no alarm guarantee during OS suspension/browser closure, and no absolute wake guarantee.
+**Constraints**: Next/Previous ≥64×64px, one step/view, offline core after loading, audio at most 60s, explicit user toggle & exit cleanup for continuous mic listening; no alarm guarantee during OS suspension/browser closure, and no absolute wake guarantee.
 **Scale/Scope**: independent recipes across multiple tabs, multiple independent timers per session; the spec sets no timer cap, so do not add a business limit. 060 baseline: 1–30 steps/1–50 ingredient rows; the local fixture/mapper may tolerate 3,000-character text and multiple images, but this is not a verified 060 DTO contract. Storage budget is measured defensively; browser quotas vary and are not a fixed guarantee.
 
 ## Constitution Check
@@ -110,7 +110,7 @@ src/
 2. **Cooking UI**: Single step, progress, jump picker, scalable text, light/high-contrast dark, 64px navigation, focus-aware keyboard handling. Use step mappings only when actually supplied upstream; otherwise → all-ingredient drawer, with checklist persistence across steps/restoration.
 3. **Pure logic**: Deadline engine, not a tick counter; pure parser, agreed upper/lower range behavior, mandatory 1h30 compound; author timer precedence/deduplication A01. Numeric custom timers always available.
 4. **App-shell runtime**: Per-recipe session map, one shared scheduler; rendering/ticks do not write storage. Alarm coordinator uses one loop and prevents click-through; auto-mute differs from acknowledgement. Timers survive page unmount with Keep, without guarantees after document closure.
-5. **Capabilities**: Viewport is baseline, native Fullscreen optional; wake sentinel release/reacquire; independently catch audio/vibration/recognition/TTS errors without blocking core. Mic final confidence ≥0.70, 30s idle; output/mic arbitration prevents self-triggering.
+5. **Capabilities**: Viewport is baseline, native Fullscreen optional; wake sentinel release/reacquire; independently catch audio/vibration/recognition/TTS errors without blocking core. Mic final confidence ≥0.70, continuous listening with visible "Đang lắng nghe" indicator until manual Stop or leaving Cooking Mode.
 6. **Persistence**: Text/ingredient/timer/settings snapshots, versioning/validation/quota catches; semantic writes + lifecycle flush. A08 fixed startedAt TTL and A10 best-effort same-recipe tab conflict policy are selected; no binary/audio/PII storage.
 7. **Exit/completion**: Unresolved timers → Keep/Discard confirmation; Keep widget, no automatic completion. Finish with all timers resolved → release view capabilities, overview completion banner, exactly-once 070 callback; reviews do not require Cooking Mode.
 
@@ -130,7 +130,7 @@ This is the proposed technical sequence, **not creation of tasks.md or execution
 |---|---|---|
 | Browser suspension/clock change/blocked audio | Missed timely alarms; incorrect time if clock changes | Deadline/reconcile, unlock/fallback, scheduled audio stop, notice; no background-delivery guarantee |
 | Wake Lock OS release / absolute SC-002 | Cannot guarantee continuous illumination in every condition | Reacquire while visible, banner, real-device evidence, team approval of G06 handling |
-| Speech availability/confidence/noise/network | Command accuracy/latency falls short | Conservative whitelist/confidence, 30s idle, privacy notice, touch/keyboard baseline; manual ≤60dB |
+| Speech availability/confidence/noise/network | Command accuracy/latency falls short | Conservative whitelist/confidence, explicit toggle + visible listening indicator + exit cleanup, privacy notice, touch/keyboard baseline; manual ≤60dB |
 | Storage quota/disabled/large snapshots | Cannot restore 100% without storage | Validated envelope, continued runtime, warning per selected A09; no truncation |
 | 24h timer / 4h TTL | Recovery lost after 4h despite running timers | Fixed startedAt+4h recovery window selected; warn when timers exceed it, no recovery promise beyond TTL |
 | Same recipe in multiple tabs | Nonatomic, duplicate audio/races | Best-effort conflict/revision detection and single-writer policy selected; no atomicity guarantee |
@@ -233,7 +233,7 @@ USx-ACy IDs follow scenario order in the spec; each row has at least one propose
 | US4-AC2 | A-VOICE five-command-actions/vi-VN-full-step/confirmation | A+M05 response ≤1s; M03 UI <100ms |
 | US4-AC3 | A-VOICE confidence-0.69-ignore/amber-no-navigation | A+M05 noise |
 | US4-AC4 | A-VOICE offline-abort-exact-notice/core-still-works | A+M05/M07 |
-| US4-AC5 | A-VOICE idle-after-command-30s-deactivate/no-rearm | A+M05 |
+| US4-AC5 | A-VOICE continuous-listening-until-manual-stop-or-exit | A+M05 |
 | US4-AC6 | A-VOICE no-vi-voice-earcon-highlight-exact-toast | A+M05 |
 | US5-AC1 | A-STORE semantic-save-step/timer/mutations/start-time | A+M06 |
 | US5-AC2 | A-STORE valid-session-modal-step3/resume-start-over | A+M06 |

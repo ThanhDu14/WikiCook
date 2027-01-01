@@ -36,19 +36,69 @@ describe('browser speech lifecycle', () => {
     vi.useRealTimers();
   });
 
-  it('starts Vietnamese browser recognition and dispatches final results only', () => {
+  it('starts Vietnamese browser recognition, dispatches fast interim commands once, and checks final confidence', () => {
     const onCommand = vi.fn();
     expect(adapter.startListening({ onCommand })).toBe(true);
     expect(latest().start).toHaveBeenCalledOnce();
     expect(latest().lang).toBe('vi-VN');
-    latest().result('tiếp theo', 0.9, false);
+    expect(latest().interimResults).toBe(true);
+
+    // Interim short command fires quickly after debounce and is not duplicated on final
+    latest().result('tiếp theo', 0, false);
     expect(onCommand).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(180);
+    expect(onCommand).toHaveBeenCalledTimes(1);
+    expect(onCommand).toHaveBeenLastCalledWith('NEXT_STEP', 'tiếp theo');
+    latest().result('tiếp theo', 0.95, true);
+    expect(onCommand).toHaveBeenCalledTimes(1);
+
+    // Interim timer waits for valid parse + stability debounce
+    latest().result('nấu cháo hẹn giờ 10 giây', 0, false);
+    vi.advanceTimersByTime(499);
+    expect(onCommand).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(1);
+    expect(onCommand).toHaveBeenCalledTimes(2);
+    expect(onCommand).toHaveBeenLastCalledWith('OPEN_TIMER', 'nấu cháo hẹn giờ 10 giây');
+    latest().result('nấu cháo hẹn giờ 10 giây', 0.95, true);
+    expect(onCommand).toHaveBeenCalledTimes(2);
+
+    // Direct final results still enforce confidence >= 0.7
     latest().result('tiếp theo', 0.69);
     expect(onCommand).toHaveBeenLastCalledWith('UNKNOWN', 'tiếp theo');
     latest().result('tiếp theo', 0.7);
     expect(onCommand).toHaveBeenLastCalledWith('NEXT_STEP', 'tiếp theo');
     latest().result('tiếp theo', NaN);
     expect(onCommand).toHaveBeenLastCalledWith('UNKNOWN', 'tiếp theo');
+  });
+
+  it('dispatches back-to-back commands appended to the same interim resultIndex without waiting for final', () => {
+    const onCommand = vi.fn();
+    adapter.startListening({ onCommand });
+
+    latest().result('tiếp theo', 0, false);
+    vi.advanceTimersByTime(180);
+    expect(onCommand).toHaveBeenCalledTimes(1);
+    expect(onCommand).toHaveBeenNthCalledWith(1, 'NEXT_STEP', 'tiếp theo');
+
+    // User immediately speaks another command while Chrome appends to the same resultIndex
+    latest().result('tiếp theo bắt đầu', 0, false);
+    vi.advanceTimersByTime(180);
+    expect(onCommand).toHaveBeenCalledTimes(2);
+    expect(onCommand).toHaveBeenNthCalledWith(2, 'START_TIMER', 'bắt đầu');
+
+    // Final arrives with trailing punctuation — must not duplicate or emit UNKNOWN
+    latest().result('Tiếp theo bắt đầu.', 0.95, true);
+    expect(onCommand).toHaveBeenCalledTimes(2);
+  });
+
+  it('classifies expanded Vietnamese alarm-silencing phrases without breaking timer creation', () => {
+    expect(adapter.classifyCommand('tắt thông báo', 0.9)).toBe('SILENCE_ALARM');
+    expect(adapter.classifyCommand('tat thong bao', 0.9)).toBe('SILENCE_ALARM');
+    expect(adapter.classifyCommand('dừng', 0.9)).toBe('SILENCE_ALARM');
+    expect(adapter.classifyCommand('dừng lại', 0.9)).toBe('SILENCE_ALARM');
+    expect(adapter.classifyCommand('tắt hẹn giờ', 0.9)).toBe('SILENCE_ALARM');
+    expect(adapter.classifyCommand('dừng hẹn giờ', 0.9)).toBe('SILENCE_ALARM');
+    expect(adapter.classifyCommand('dừng lửa hẹn giờ 5 phút', 0.9)).toBe('OPEN_TIMER');
   });
 
   it('supports the webkit vendor constructor', () => {
@@ -89,17 +139,17 @@ describe('browser speech lifecycle', () => {
     expect(adapter.startListening()).toBe(false);
   });
 
-  it('resets the 30 second idle timeout on final speech', () => {
-    const onIdleTimeout = vi.fn();
-    adapter.startListening({ onIdleTimeout });
-    vi.advanceTimersByTime(20000);
-    latest().result();
-    vi.advanceTimersByTime(29999);
+  it('keeps listening continuously without an idle timeout until stopped manually', () => {
+    const onStopped = vi.fn();
+    adapter.startListening({ onStopped });
+    vi.advanceTimersByTime(120000);
     expect(adapter.isListening()).toBe(true);
-    vi.advanceTimersByTime(1);
+    expect(latest().stop).not.toHaveBeenCalled();
+    expect(onStopped).not.toHaveBeenCalled();
+    adapter.stopListening();
     expect(adapter.isListening()).toBe(false);
     expect(latest().stop).toHaveBeenCalledOnce();
-    expect(onIdleTimeout).toHaveBeenCalledOnce();
+    expect(onStopped).toHaveBeenCalledOnce();
   });
 
   it('stops on network loss and reports offline', () => {
@@ -111,28 +161,33 @@ describe('browser speech lifecycle', () => {
     expect(latest().stop).toHaveBeenCalledOnce();
   });
 
-  it('cleans handlers, microphone and timeout and ignores stale callbacks', () => {
+  it('cleans handlers, microphone and pending timers and ignores stale callbacks', () => {
     const onCommand = vi.fn();
-    const onIdleTimeout = vi.fn();
-    adapter.startListening({ onCommand, onIdleTimeout });
+    const onStopped = vi.fn();
+    adapter.startListening({ onCommand, onStopped });
     const recognition = latest();
     const staleResult = recognition.onresult;
     adapter.cleanup();
     expect(recognition.stop).toHaveBeenCalledOnce();
     expect(recognition.onresult).toBeNull();
+    expect(onStopped).toHaveBeenCalledOnce();
     staleResult?.({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: 'tiếp theo', confidence: 1 } }] });
     vi.runAllTimers();
     expect(onCommand).not.toHaveBeenCalled();
-    expect(onIdleTimeout).not.toHaveBeenCalled();
+    expect(onStopped).toHaveBeenCalledOnce();
   });
 
-  it('handles natural recognition end without leaving a live idle timer', () => {
-    const onIdleTimeout = vi.fn();
-    adapter.startListening({ onIdleTimeout });
+  it('auto-restarts recognition on natural end or no-speech while user has not stopped listening', () => {
+    const onStopped = vi.fn();
+    adapter.startListening({ onStopped });
+    expect(Recognition.instances).toHaveLength(1);
+    latest().onerror?.({ error: 'no-speech' });
+    expect(adapter.isListening()).toBe(true);
     latest().onend?.();
-    expect(adapter.isListening()).toBe(false);
-    vi.runAllTimers();
-    expect(onIdleTimeout).not.toHaveBeenCalled();
+    expect(adapter.isListening()).toBe(true);
+    expect(onStopped).not.toHaveBeenCalled();
+    expect(Recognition.instances).toHaveLength(2);
+    expect(latest().start).toHaveBeenCalledOnce();
   });
 
   it('does not create duplicate recognition sessions', () => {

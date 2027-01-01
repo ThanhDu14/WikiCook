@@ -177,6 +177,15 @@ public class ShoppingListService {
         return toShoppingListResponse(newActive);
     }
 
+    public void deleteArchivedList(Long userId, Long listId) {
+        ShoppingList list = shoppingListRepository.findByIdAndUserId(listId, userId)
+                .orElseThrow(() -> new ShoppingListNotFoundException("Shopping list not found with ID: " + listId));
+        if (list.getStatus() != ShoppingListStatus.ARCHIVED) {
+            throw new ShoppingListNotFoundException("Only archived shopping lists can be deleted");
+        }
+        shoppingListRepository.delete(list);
+    }
+
     @Transactional(readOnly = true)
     public List<ShoppingListResponse> getArchivedLists(Long userId) {
         return shoppingListRepository.findByUserIdAndStatusOrderByArchivedAtDesc(userId, ShoppingListStatus.ARCHIVED)

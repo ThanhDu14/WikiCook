@@ -91,7 +91,7 @@ interface CookingRuntimePort {
 | Fullscreen | request/exit/current + change listener | gesture/policy reject → viewport vẫn dùng được |
 | Alarm | unlock/startBatch/stop; stop audio ở audio clock | reject/block → visual + CTA; không loop âm thanh vô hạn |
 | Vibration | start pattern/stop | optional; không hỗ trợ không throw lên UI |
-| Recognition | start/abort; final transcript + confidence/error | generation token, permission/network handling, idle 30s, không lưu audio |
+| Recognition | start/stop; interim/final transcript + confidence/error | instance check, permission/network handling, continuous listening until manual Stop or exit, không lưu audio |
 | TTS | voices/listen voiceschanged/speak/cancel | vi-VN hoặc earcon/highlight/toast, ngắt mic trước output |
 | Persistence | load/save/remove + storage event | version/validation/quota; localStorage lỗi không dừng cooking |
 
