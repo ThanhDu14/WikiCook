@@ -34,6 +34,7 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 28 | 2026-12-16 – 2026-12-22 | QA Review chéo các PR chốt PA5 (`#189` / `SCRUM-98`, `#184` / `SCRUM-115`, `#193` / `SCRUM-113`, `#196`, `#198` / `SCRUM-108`, `#206`, `#207` / `SCRUM-101`) và điều phối tiến độ Jira trước RC | PR `#189`, `#184`, `#193`, `#196`, `#198`, `#206`, `#207`, `SCRUM-98`, `SCRUM-101`, `SCRUM-108`, `SCRUM-113`, `SCRUM-115` |
 | 29 | 2026-12-22 – 2026-12-24 | Thực thi 15 ca kiểm thử `UC-050-01` (`SCRUM-106`, ghi nhận `SCRUM-142`–`148`), kiểm tra `090 N29` và review PR `#210` (`SCRUM-108`) | `docs/test/test-cases.md` (§6), `docs/test/evidence/scrum-106-2026-12-22/`, PR `#211` (`6b52f178`), PR `#210` |
 | 30 | 2026-12-30 | Đối chiếu `main @ 4c3af8c0` với Jira Sprint 38 live, lập kế hoạch chốt PA5 và chuẩn hóa đầy đủ 30 mục nhật ký `ai_log_chung.md` (`SCRUM-108`, `SCRUM-113`; `SCRUM-116` chờ gói `PA5-Group05.zip` từ `SCRUM-117`) | `docs/ai_log/ai_log_chung.md`, `.local/PA5-ke-hoach-hanh-dong-30-12.md` |
+| 31 | 2027-01-01 | Cập nhật đặc tả & mirror 0-diff cô lập tài khoản `ADMINISTRATOR` vào khu vực `/admin/*` trên SPA (`010 FR-011`, `100 FR-021`, `T087`–`T095`) — Phiên 1 / Commit 1 (`63c7267d`) | `specs/010-user-authentication-roles/spec.md`, `specs/100-admin-moderation/{spec.md,plan.md,tasks.md}`, `src/specs/...` |
 
 > **Trạng thái phạm vi PA5 (`30/12/2026`):** Toàn bộ task PA5 có sử dụng AI của Chung (`SCRUM-95`, `SCRUM-102`, `SCRUM-106`, `SCRUM-108`, `SCRUM-128`, `SCRUM-129`, `SCRUM-130`, `SCRUM-135`–`139`) đã được ghi nhận từ Mục 19–30. Task `SCRUM-116` (`Final QA Audit of PA1–PA5 Package`) hiện ở trạng thái `To Do` do phụ thuộc `PA5-Group05.zip` (`SCRUM-117`) và sẽ được bổ sung mục nhật ký riêng ngay khi hoàn tất kiểm toán gói nộp.
 
@@ -1781,3 +1782,67 @@ Prompt 3 (2026-12-30 16:08 ICT):
 ### 30.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
 - **Xác nhận model thực tế (`Gemini Hydrogen`):** Sinh viên trực tiếp cung cấp và xác nhận tên model Antigravity đã sử dụng trong các phiên PA4–PA5 cho Mục `17–30`.
 - **Nguyên tắc trung thực dữ liệu (`SCRUM-113`):** Không bịa giờ bắt đầu cho các phiên tháng 10 (`Mục 1–9`) vốn không còn transcript cục bộ (chỉ ghi rõ không còn transcript và gắn mốc commit + ảnh tài khoản Antigravity); các mốc giờ ở `Mục 10–30` và các UUID phiên đều được đối chiếu 1-1 từ git commit (`weirdy_alien`), thư mục brain cục bộ và `transcript.jsonl` của `ec491113-f13c-450c-bd53-a683e373e51f`.
+
+---
+
+## Mục 31: Cập nhật đặc tả và mirror 0-diff cô lập tài khoản `ADMINISTRATOR` vào khu vực `/admin/*` (Phiên 1)
+
+### 31.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 31** \| **Ngày thực hiện:** 2027-01-01 (17:42 – 17:45 ICT — theo thời gian phiên làm việc và mốc commit `63c7267d`) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | Phiên 1 / Commit 1 (`fix/ADMIN`): Cập nhật đặc tả (`010 FR-011`, `100 FR-021`) và nhiệm vụ theo dõi (`T087`–`T095`) cho yêu cầu cô lập `ADMINISTRATOR` chỉ truy cập khu vực `/admin/*` trên SPA (không sửa mã nguồn) |
+| **Tài liệu & Mã nguồn liên quan** | `specs/010-user-authentication-roles/spec.md`, `specs/100-admin-moderation/{spec.md,plan.md,tasks.md}`, `src/specs/010-user-authentication-roles/spec.md`, `src/specs/100-admin-moderation/{spec.md,plan.md,tasks.md}` (đọc đối chiếu `src/constitution.md`, `docs/ai_log/ai_log_chung.md`, `.local/admin-dashboard-only-execution-plan.md`, `src/frontend/src/app/{routes.tsx,App.test.tsx}`, `src/frontend/src/features/admin/components/AdminLayout.tsx`, `src/frontend/src/shared/api/safeRedirect.ts`, `src/frontend/src/features/auth/{guards.tsx,hooks/useSignOut.ts,pages/ReauthConfirmPage.tsx}`) |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), PowerShell, Git CLI |
+| **Mục đích làm việc** | Cập nhật ngắn gọn, nhất quán yêu cầu cô lập SPA cho tài khoản `ADMINISTRATOR` (chuyển hướng vào `/admin` sau đăng nhập email/password hoặc Google OAuth, khi mở `/login`/`/register`, hoặc khi truy cập route ngoài `/admin/*`; sidebar `AdminLayout` có nút `"Đăng xuất"` về `/login`, ẩn `"Về trang công khai"`, logo trỏ `/admin`; giữ nguyên `MODERATOR`/role thấp hơn và giữ nguyên RBAC / `RoleHierarchy` ở Backend) vào spec `010` và `100`, đồng bộ 0-diff sang `src/specs/` trước khi sinh viên kiểm tra và commit. |
+| **Nhánh Git** | `fix/ADMIN` (commit `63c7267de77f0ade31536f35b5855dcf738bf53f`) |
+| **Minh chứng (Evidence)** | Commit `63c7267d` (`docs(spec): document ADMINISTRATOR admin-only portal isolation in specs 010 and 100`, 8 files `+200/-72` lúc `2027-01-01 17:45:38 +0700`); kiểm tra `git diff --no-index specs/010-user-authentication-roles src/specs/010-user-authentication-roles` và `git diff --no-index specs/100-admin-moderation src/specs/100-admin-moderation` cùng trả exit code `0` (0 khác biệt); phiên Antigravity cục bộ `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`; ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 01/01/2027 (17:42–17:45 ICT, phiên `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`); prompt: đọc `src/constitution.md`, `specs/010-user-authentication-roles/spec.md`, `specs/100-admin-moderation/{spec.md,plan.md,tasks.md}` và `docs/ai_log/ai_log_chung.md`, cập nhật đặc tả cô lập SPA cho `ADMINISTRATOR` vào `/admin/*` (giữ nguyên `MODERATOR` và backend RBAC / `RoleHierarchy`), đồng bộ 0-diff sang `src/specs/` và kiểm tra diff; AI biên tập 4 tệp spec và 4 tệp mirror tương ứng (không sửa mã nguồn); sinh viên đối chiếu kết quả `git diff --no-index` (0 khác biệt), kiểm tra lại 8 tệp thay đổi và trực tiếp thực hiện Commit 1 (`63c7267d`) trên nhánh `fix/ADMIN`.
+
+---
+
+### 31.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2027-01-01 17:42 ICT):
+Trên branch fix/ADMIN:
+Hãy đọc các file sau để nắm đầy đủ ngữ cảnh trước khi chỉnh sửa bất kỳ dòng nào:
+1. src/constitution.md
+2. specs/010-user-authentication-roles/spec.md (tìm các phần US1, US3, Edge Cases, FR-011, FR-020..FR-024a, Permission matrix)
+3. specs/100-admin-moderation/spec.md
+4. specs/100-admin-moderation/plan.md
+5. specs/100-admin-moderation/tasks.md
+6. docs/ai_log/ai_log_chung.md (xem 40 dòng đầu và mục cuối cùng để nắm đúng format 7 trường của AI Usage Guidelines)
+
+Nhiệm vụ (Commit 1 — CHỈ sửa spec và mirror, KHÔNG sửa code):
+Yêu cầu mới cho hệ thống WikiCook: Khi đăng nhập bằng tài khoản `ADMINISTRATOR`, hệ thống chỉ hiển thị và cho phép truy cập khu vực quản trị `/admin/*` (Dashboard quản lý trang web và các màn hình quản trị con trong sidebar). Cụ thể:
+- Sau khi đăng nhập (email/password hoặc Google OAuth) hoặc khi đang đăng nhập mà mở `/login`, `/register`: `ADMINISTRATOR` tự động chuyển hướng vào `/admin` (hoặc giữ nguyên `?redirect=/admin/...` nếu đang trỏ vào khu vực `/admin`; bỏ qua `?redirect=` trỏ ra ngoài `/admin`).
+- Nếu `ADMINISTRATOR` truy cập bất kỳ route công khai hoặc thành viên nào bên ngoài `/admin/*` (`/`, `/search`, `/meal-planner`, `/shopping-list`, `/saved`, `/recipes/*`, `/profiles/*`, `/profile/*`, `/cooking/*`, `/access-denied`, URL không tồn tại), SPA tự động chuyển hướng về `/admin`.
+- Sidebar `AdminLayout` của `ADMINISTRATOR` có nút "Đăng xuất" (sau khi đăng xuất chuyển về `/login`), ẩn liên kết "Về trang công khai" và logo trỏ về `/admin`.
+- Role `MODERATOR` và các role thấp hơn giữ nguyên hành vi cũ (vẫn dùng được trang công khai/thành viên và vẫn thấy "Về trang công khai" trong sidebar Admin).
+- Không thay đổi RBAC / RoleHierarchy ở Backend để bảo toàn hợp đồng API hiện có.
+
+Hãy:
+1. Cập nhật ngắn gọn, nhất quán yêu cầu trên vào `specs/010-user-authentication-roles/spec.md` (Clarifications/FR-011/Assumptions hoặc ghi chú cập nhật hành vi SPA cho `ADMINISTRATOR`) và vào `specs/100-admin-moderation/spec.md`, `specs/100-admin-moderation/plan.md`, `specs/100-admin-moderation/tasks.md` (bổ sung task theo dõi).
+2. Đồng bộ 0-diff sang `src/specs/010-user-authentication-roles/` và `src/specs/100-admin-moderation/`.
+3. Chạy lệnh kiểm tra diff giữa `specs/` và `src/specs/` để chứng minh 0 khác biệt.
+4. Dừng lại và báo cáo các file đã sửa để tôi tự commit (Commit 1). Sau khi tôi commit xong, tôi sẽ yêu cầu bạn ghi AI log (Commit 2).
+```
+
+---
+
+### 31.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- `specs/010-user-authentication-roles/spec.md` & `src/specs/010-user-authentication-roles/spec.md`: bổ sung `Clarifications` (`Session 2027-01-01`), cập nhật `US1` scenario 1, bổ sung `US3` scenario 7, cập nhật `Edge Cases` (`Already signed in`, `Redirect after sign-in`, `Administrator admin-only SPA isolation`), `FR-011`, ghi chú SPA dưới `Permission matrix` và mục `Assumptions`.
+- `specs/100-admin-moderation/spec.md` & `src/specs/100-admin-moderation/spec.md`: bổ sung `Clarifications` (`Session 2027-01-01`), `Edge Cases` mục 13 (`Administrator SPA Portal Isolation`), `FR-021` và cập nhật `Assumptions & Dependencies` (`Admin Panel Routing`).
+- `specs/100-admin-moderation/plan.md` & `src/specs/100-admin-moderation/plan.md`: cập nhật tham chiếu `FR-001..FR-021`, cấu trúc thư mục `frontend/`, bước 11 trong `Step-by-Step Implementation Strategy`, bảng `Traceability & Verification Matrix` (`FR-021 / 010 FR-011`) và kịch bản kiểm thử thủ công `TC-MAN-100-04`.
+- `specs/100-admin-moderation/tasks.md` & `src/specs/100-admin-moderation/tasks.md`: bổ sung mục `Post-Merge Feature Enhancement — ADMINISTRATOR Admin-Only SPA Isolation` với 9 task TDD theo dõi (`T087`–`T095`).
+
+---
+
+### 31.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+- **Xác định yêu cầu nghiệp vụ & ranh giới kiến trúc:** Sinh viên xác định quy tắc cô lập chỉ áp dụng tại tầng SPA cho `ADMINISTRATOR`, giữ nguyên hành vi cho `MODERATOR`/các role thấp hơn và không sửa RBAC / `RoleHierarchy` ở Backend, đồng thời yêu cầu tách commit đặc tả (Commit 1) trước khi viết test/code (Constitution Principle I).
+- **Kiểm chứng đồng bộ 0-diff & trực tiếp commit:** Kiểm tra kết quả chạy `git diff --no-index specs/010-user-authentication-roles src/specs/010-user-authentication-roles` và `git diff --no-index specs/100-admin-moderation src/specs/100-admin-moderation` (đều exit code `0`, không có sai khác), rà soát đúng 8 file thay đổi (`+200/-72`) và tự thực hiện `git add` + Commit 1 (`63c7267de77f0ade31536f35b5855dcf738bf53f`) trên nhánh `fix/ADMIN`.
