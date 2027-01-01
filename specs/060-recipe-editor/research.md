@@ -84,13 +84,15 @@ moderator decisions, edit after publishing, archive / restore / delete).
 
 - **Decision**: `POST /api/v1/recipes/{id}/cover` (multipart, field `file`). The server checks the
   **real** type from the first bytes (JPEG `FF D8 FF`, PNG `89 50 4E 47`, WebP `RIFF....WEBP`) and size
-  ≤ 5 MB, stores the bytes under `${WIKICOOK_MEDIA_DIR}/{uuid}.{ext}` (a Docker volume), and upserts the
+  ≤ 5 MB, writes the picture again as a JPEG (upright, longest side at most 1920 px, no EXIF), stores it under
+  `${WIKICOOK_MEDIA_DIR}/{uuid}.jpg` (a Docker volume), and upserts the
   `COVER` row of `recipe_media` with `storage_key`. Files are served by
   `GET /api/v1/media/{storageKey}`. Replacing a cover deletes the old file after commit.
 - **Rationale**: No object storage is set up (integration point "Image storage" with E is still open);
   a volume works in Docker Compose and the key layout can move to S3-compatible storage later without
   changing the API.
-- **Privacy note**: keys are random UUIDs, so draft covers are not guessable (NFR-004). Checking the
+- **Privacy note**: the media URL is public and a phone photo carries its GPS position, so the original bytes
+  are never stored. A file that does not decode, or has more than 6000 px on a side, is `UNSUPPORTED_MEDIA_TYPE`. Keys are random UUIDs, so draft covers are not guessable (NFR-004). Checking the
   owner on every media read is deferred to week 9 together with step photos.
 - **Alternatives rejected**: storing images in PostgreSQL `bytea` (bloats backups, slow to serve);
   accepting only external image URLs (spec requires upload).

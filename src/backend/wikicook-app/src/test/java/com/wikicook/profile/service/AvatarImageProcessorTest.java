@@ -121,6 +121,31 @@ class AvatarImageProcessorTest {
     }
 
     @Test
+    @DisplayName("withoutMetadata keeps the whole picture: a wide photo is only shrunk to 1920, a small one keeps its size")
+    void withoutMetadataKeepsTheProportions() throws IOException {
+        BufferedImage wide = decode(processor.withoutMetadata(png(4000, 1000, 0xFF336699)));
+        assertThat(wide.getWidth()).isEqualTo(1920);
+        assertThat(wide.getHeight()).isEqualTo(480);
+
+        BufferedImage small = decode(processor.withoutMetadata(png(300, 200, 0xFF336699)));
+        assertThat(small.getWidth()).isEqualTo(300);
+        assertThat(small.getHeight()).isEqualTo(200);
+    }
+
+    @Test
+    @DisplayName("withoutMetadata turns the photo upright before its EXIF is dropped")
+    void withoutMetadataAppliesTheOrientation() throws IOException {
+        BufferedImage stored = decode(sample("orientation6.jpg"));
+        BufferedImage image = decode(processor.withoutMetadata(sample("orientation6.jpg")));
+
+        assertThat(image.getWidth()).isEqualTo(stored.getHeight());
+        assertThat(image.getHeight()).isEqualTo(stored.getWidth());
+        int topRight = image.getRGB(image.getWidth() * 9 / 10, image.getHeight() / 25);
+        assertThat((topRight >> 16) & 0xFF).as("red channel top right").isGreaterThan(180);
+        assertThat((topRight >> 8) & 0xFF).as("green channel top right").isLessThan(90);
+    }
+
+    @Test
     @DisplayName("NFR-004: bytes hidden after a valid image (a polyglot) are not in the stored file")
     void appendedScriptIsDropped() throws IOException {
         byte[] jpeg = sample("plain.jpg");
