@@ -1,5 +1,5 @@
 import { IngredientGroups } from '@/features/recipe-detail/components/IngredientGroups';
-import { useId, useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useIngredientAggregation, type RecipeForImport } from '../hooks/useIngredientAggregation';
 import { formatQuantity } from '../services/format';
@@ -16,10 +16,12 @@ interface RecipeIngredientsPanelProps {
   onAdded?: () => void;
   /**
    * `button`: only the "Thêm vào danh sách đi chợ" button and its sheet; `list`: the ingredients to read, by group,
-   * without ticks, servings or button (the recipe page, design 2026-12-16), closed until the reader opens them.
+   * without ticks, serving selector or button (the recipe page).
    */
   variant?: 'panel' | 'button' | 'list';
-  /** `list` only: shown after the ingredients, inside the part that opens and closes. */
+  /** `list` only: the servings that the amounts are for; a draft may have none yet. */
+  servings?: number | null;
+  /** `list` only: shown after the ingredients. */
   children?: ReactNode;
 }
 
@@ -42,6 +44,7 @@ export function RecipeIngredientsPanel({
   importRecipe = defaultImport,
   onAdded,
   variant = 'panel',
+  servings,
   children,
 }: RecipeIngredientsPanelProps) {
   const preview = useIngredientAggregation({ baseServings: recipe.baseServings, ingredients: recipe.ingredients });
@@ -63,8 +66,6 @@ export function RecipeIngredientsPanel({
     });
     return result;
   }, [previewRows]);
-  const bodyId = useId();
-  const [open, setOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [addedCount, setAddedCount] = useState<number | null>(null);
@@ -111,24 +112,12 @@ export function RecipeIngredientsPanel({
       <section className="wx-panel wx-ingredients" aria-labelledby="ingredients-heading">
         <div className="sx-between">
           <h2 id="ingredients-heading" className="wk-h2">Nguyên liệu</h2>
-          <button
-            type="button"
-            className="wk-btn wk-btn--secondary wx-print-hide"
-            aria-expanded={open}
-            aria-controls={bodyId}
-            onClick={() => setOpen(!open)}
-          >
-            {open ? 'Ẩn nguyên liệu' : `Xem nguyên liệu (${recipe.ingredients.length})`}
-            <span className="wx-chevron"><Icon name="chevronDown" /></span>
-          </button>
+          {servings != null && <span className="wk-muted">{`Cho ${SERVINGS.format(servings)} phần`}</span>}
         </div>
-        {/* stays in the page while closed, so that printing still shows it */}
-        <div id={bodyId} className="wx-ingredients__body" hidden={!open}>
-          <IngredientGroups
-            groups={displayGroups.map((group) => (group.name && REPEATS_TITLE.test(group.name.trim()) ? { ...group, name: null } : group))}
-          />
-          {children}
-        </div>
+        <IngredientGroups
+          groups={displayGroups.map((group) => (group.name && REPEATS_TITLE.test(group.name.trim()) ? { ...group, name: null } : group))}
+        />
+        {children}
       </section>
     );
   }

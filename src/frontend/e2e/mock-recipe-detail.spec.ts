@@ -33,7 +33,6 @@ test('Vite mock serves the public detail and the actual guest/404 pages', async 
   });
   await page.goto('/recipes/101');
   await expect(page.getByRole('heading', { name: 'Gà kho gừng', level: 1 })).toBeVisible();
-  await page.getByRole('button', { name: /Xem nguyên liệu/ }).click();
   await expect(page.getByText('500 g', { exact: true })).toBeVisible();
   await expect(page.getByText('chặt miếng', { exact: true })).toBeVisible();
   await expect(page.locator('.wx-step__timer').getByText('15 phút', { exact: true })).toBeVisible();

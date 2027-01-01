@@ -122,7 +122,9 @@ describe('RecipeDetailPage (060 T037, W-NU01)', () => {
     expect(screen.getByText('88 đánh giá')).toBeInTheDocument();
     expect(screen.getByText('Sơ chế 10 phút')).toBeInTheDocument();
     expect(screen.getByText('Nấu 15 phút')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Bắt đầu nấu' })).toHaveAttribute('href', '/cooking/101');
+    // in the hero, and in the bar that stays in reach; CSS shows one of them at a time
+    const cook = screen.getAllByRole('link', { name: 'Bắt đầu nấu' });
+    expect(cook.map((link) => link.getAttribute('href'))).toEqual(['/cooking/101', '/cooking/101']);
   });
 
   it.each([null, '', '   '])('uses presentation labels for a draft title %j and null difficulty', async title => {
@@ -173,23 +175,41 @@ describe('RecipeDetailPage (060 T037, W-NU01)', () => {
     expect(screen.getAllByText(/Chưa có (đánh giá|điểm)/)).toHaveLength(1);
   });
 
-  it('keeps the ingredients closed until the reader opens them, and closes them again', async () => {
+  it('shows the ingredients at once, with the servings they are for', async () => {
     server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe())));
     renderPage();
-    const user = userEvent.setup();
 
-    const toggle = await screen.findByRole('button', { name: 'Xem nguyên liệu (3)' });
-    expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    const body = document.getElementById(toggle.getAttribute('aria-controls')!)!;
-    expect(within(body).getByText('500 g')).not.toBeVisible();
+    const panel = (await screen.findByRole('heading', { name: 'Nguyên liệu' })).closest('section')!;
+    expect(within(panel).getByText('500 g')).toBeVisible();
+    expect(within(panel).getByText('Cho 3 phần')).toBeInTheDocument();
+    expect(within(panel).queryByRole('button')).not.toBeInTheDocument();
+  });
 
-    await user.click(toggle);
-    expect(toggle).toHaveAccessibleName('Ẩn nguyên liệu');
-    expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    expect(within(body).getByText('500 g')).toBeVisible();
+  it('puts the nutrition after the steps and before the reviews', async () => {
+    server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe())));
+    renderPage();
 
-    await user.click(toggle);
-    expect(within(body).getByText('500 g')).not.toBeVisible();
+    const steps = await screen.findByRole('heading', { name: 'Các bước' });
+    const nutrition = screen.getByRole('region', { name: 'Dinh dưỡng' });
+    expect(steps.compareDocumentPosition(nutrition)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(nutrition.compareDocumentPosition(screen.getByRole('heading', { name: 'Đánh giá' }))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
+  it('links each section that the page has, and only those', async () => {
+    server.use(http.get(DETAIL_URL, ({ params }) =>
+      HttpResponse.json(params.id === '101' ? makeRecipe() : makeRecipe({ id: 102, status: 'DRAFT', isOwner: true, ingredientGroups: [] }))));
+    const labels = () => within(screen.getByRole('navigation', { name: 'Các phần của công thức' })).getAllByRole('link').map((link) => {
+      expect(document.getElementById(link.getAttribute('href')!.slice(1))).toBeInTheDocument();
+      return link.textContent;
+    });
+    const { unmount } = renderPage();
+    await screen.findByRole('heading', { level: 1 });
+    expect(labels()).toEqual(['Nguyên liệu', 'Các bước', 'Dinh dưỡng', 'Đánh giá']);
+    unmount();
+
+    renderPage('/recipes/102');
+    await screen.findByRole('heading', { level: 1 });
+    expect(labels()).toEqual(['Các bước', 'Đánh giá']);
   });
 
   it('lists the ingredients with their amounts and the steps with timer chips and photos', async () => {
@@ -375,7 +395,6 @@ describe('RecipeDetailPage (060 T037, W-NU01)', () => {
     renderPage();
 
     const panel = (await screen.findByRole('heading', { name: 'Nguyên liệu' })).closest('section')!;
-    await userEvent.click(within(panel).getByRole('button', { name: /Xem nguyên liệu/ }));
     expect(within(panel).getByRole('heading', { name: 'Phần gà' })).toBeInTheDocument();
     expect(within(within(panel).getByRole('list', { name: 'Nước sốt' })).getByText(/Nước mắm/)).toBeInTheDocument();
     expect(within(panel).getByText('chặt miếng vừa ăn')).toBeInTheDocument();
@@ -494,7 +513,6 @@ describe('RecipeDetailPage 090 nutrition and allergens (T088, W-NU02)', () => {
     );
     renderPage();
 
-    await userEvent.click(await screen.findByRole('button', { name: /Xem nguyên liệu/ }));
     const allergens = await screen.findByRole('region', { name: 'Chất gây dị ứng' });
     expect(await within(allergens).findByText('Cá')).toBeInTheDocument();
     const nutrition = screen.getByRole('region', { name: 'Dinh dưỡng' });
@@ -554,7 +572,6 @@ describe('RecipeDetailPage warns about the allergens of the reader (090 FR-018)'
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /Xem nguyên liệu/ }));
     expect(screen.getByText('Có trong hồ sơ dị ứng của bạn')).toBeVisible();
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
 
@@ -593,7 +610,7 @@ describe('RecipeDetailPage warns about the allergens of the reader (090 FR-018)'
       }),
     );
     open(id);
-    await userEvent.click(await screen.findByRole('button', { name: /Xem nguyên liệu/ }));
+    await screen.findByRole('heading', { name: 'Nguyên liệu' });
     await waitFor(() => expect(answered).toBeGreaterThan(0));
     await new Promise((resolve) => setTimeout(resolve, 50));
 
@@ -615,7 +632,7 @@ describe('RecipeDetailPage warns about the allergens of the reader (090 FR-018)'
   });
 });
 
-it('requests audio and fullscreen during the launch click and still enters if refused', async () => {
+it.each([['hero', 0], ['bar', 1]])('requests audio and fullscreen during the launch click in the %s and still enters if refused', async (_where, index) => {
   server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe())));
   const audio = vi.spyOn(getAudioSynth(), 'unlock').mockResolvedValue(false);
   const fullscreen = vi.spyOn(fullscreenAdapter, 'request').mockResolvedValue(false);
@@ -624,7 +641,7 @@ it('requests audio and fullscreen during the launch click and still enters if re
     { path: '/cooking/:id', element: <p>Cooking</p> },
   ], { initialEntries: ['/recipes/101'] });
   render(<AuthContext.Provider value={guest}><RouterProvider router={router} /></AuthContext.Provider>);
-  await userEvent.click(await screen.findByRole('link', { name: 'Bắt đầu nấu' }));
+  await userEvent.click((await screen.findAllByRole('link', { name: 'Bắt đầu nấu' }))[index]);
   expect(audio).toHaveBeenCalledOnce();
   expect(fullscreen).toHaveBeenCalledOnce();
   expect(router.state.location.pathname).toBe('/cooking/101');
@@ -652,6 +669,6 @@ it('does not repeat the completion banner after moving to another recipe and bac
   await act(() => router.navigate('/recipes/102'));
   await waitFor(() => expect(screen.queryByText('Chúc mừng bạn đã hoàn thành món ăn!')).not.toBeInTheDocument());
   await act(() => router.navigate('/recipes/101'));
-  await screen.findByRole('link', { name: 'Bắt đầu nấu' });
+  await screen.findAllByRole('link', { name: 'Bắt đầu nấu' });
   expect(screen.queryByText('Chúc mừng bạn đã hoàn thành món ăn!')).not.toBeInTheDocument();
 });

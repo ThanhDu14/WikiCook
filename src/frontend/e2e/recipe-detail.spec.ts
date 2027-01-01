@@ -156,12 +156,28 @@ test('keyboard reaches ingredients/save/import/plan controls and returns from di
   await tabTo(page, plan); await page.keyboard.press('Enter');
   const planDialog = page.getByRole('dialog'); await expect(planDialog).toBeVisible();
   await trap(page, planDialog); await page.keyboard.press('Escape'); await expect(plan).toBeFocused();
-  // the page lists the ingredients to read, closed until asked for; ticks and servings live in the import dialog
-  const ingredients = page.getByRole('button', { name: 'Xem nguyên liệu (3)' });
-  await tabTo(page, ingredients); await page.keyboard.press('Enter');
+  // the page lists the ingredients to read; ticks and servings live in the import dialog
   await expect(page.getByText('Thịt gà', { exact: false }).first()).toBeVisible();
-  const hide = page.getByRole('button', { name: 'Ẩn nguyên liệu' });
-  await expect(hide).toBeFocused(); await page.keyboard.press('Space'); await expect(ingredients).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('the section links and "Bắt đầu nấu" stay in reach while scrolling', async ({ page }) => {
+  const value = recipe();
+  value.steps = Array.from({ length: 8 }, (_, index) => ({ ...value.steps[0], position: index + 1 }));
+  await setup(page, value);
+  await page.goto('/recipes/101');
+  // one way into Cooking Mode at a time: the big one, then the one in the bar once the big one has scrolled away
+  const cook = page.getByRole('link', { name: 'Bắt đầu nấu' });
+  await expect(cook).toHaveCount(1); await expect(cook).toHaveClass(/wx-detail__cook/);
+  const sections = page.getByRole('navigation', { name: 'Các phần của công thức' });
+  await tabTo(page, sections.getByRole('link', { name: 'Đánh giá' })); await page.keyboard.press('Enter');
+  const reviews = page.getByRole('heading', { name: 'Đánh giá', exact: true });
+  await expect(reviews).toBeFocused(); await expect(reviews).toBeInViewport();
+  await expect(sections.getByRole('link', { name: 'Đánh giá' })).toHaveAttribute('aria-current', 'location');
+  await expect(cook.last()).not.toHaveClass(/wx-detail__cook/); await expect(cook.last()).toBeInViewport();
+  // the ingredients stay on screen beside the steps, yet their link goes back to where both start
+  await sections.getByRole('link', { name: 'Nguyên liệu' }).click();
+  await expect(page.getByRole('heading', { name: 'Các bước' })).toBeInViewport();
+  await expect(sections.getByRole('link', { name: 'Nguyên liệu' })).toHaveAttribute('aria-current', 'location');
 });
 
 test('"Thành phẩm" shows one sentence, opens by keyboard and prints in full', async ({ page }) => {
