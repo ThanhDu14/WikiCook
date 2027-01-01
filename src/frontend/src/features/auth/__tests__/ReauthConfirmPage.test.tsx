@@ -4,7 +4,8 @@ import { http, HttpResponse } from 'msw';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { server } from '@/test/server';
 import { ReauthConfirmPage } from '../pages/ReauthConfirmPage';
-import { problem } from './handlers';
+import { problem, signedInHandler } from './handlers';
+import { renderWithAuth } from './helpers';
 
 function renderPage(hash = '#token=abc123') {
   window.history.replaceState(null, '', `/reauth/confirm${hash}`);
@@ -12,6 +13,17 @@ function renderPage(hash = '#token=abc123') {
     initialEntries: ['/reauth/confirm'],
   });
   render(<RouterProvider router={router} />);
+}
+
+function renderWithAuthSession(hash = '#token=abc123') {
+  window.history.replaceState(null, '', `/reauth/confirm${hash}`);
+  return renderWithAuth(
+    [
+      { path: '/reauth/confirm', element: <ReauthConfirmPage /> },
+      { path: '/admin', element: <p>admin dashboard</p> },
+    ],
+    '/reauth/confirm',
+  );
 }
 
 afterEach(() => window.history.replaceState(null, '', '/'));
@@ -76,5 +88,40 @@ describe('ReauthConfirmPage (spec 010 T194): the page of the e-mailed re-authent
     await user.click(await screen.findByRole('button', { name: 'Xác nhận' }));
 
     expect(await screen.findByRole('heading', { name: 'Đã xác nhận' })).toBeInTheDocument();
+  });
+
+  it('links ADMINISTRATOR back to /admin after confirmation instead of /profile', async () => {
+    const user = userEvent.setup();
+    server.use(
+      signedInHandler({ role: 'ADMINISTRATOR' }),
+      http.post('/api/v1/auth/reauth/email-link/confirm', () => new HttpResponse(null, { status: 204 })),
+    );
+    renderWithAuthSession();
+
+    await user.click(await screen.findByRole('button', { name: 'Xác nhận' }));
+
+    expect(await screen.findByRole('heading', { name: 'Đã xác nhận' })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'Về bảng điều khiển' })).toHaveAttribute('href', '/admin');
+    expect(screen.queryByRole('link', { name: 'Về tài khoản của tôi' })).not.toBeInTheDocument();
+  });
+
+  it('links ADMINISTRATOR back to /admin when the token is invalid or missing instead of /profile', async () => {
+    const user = userEvent.setup();
+    server.use(
+      signedInHandler({ role: 'ADMINISTRATOR' }),
+      http.post('/api/v1/auth/reauth/email-link/confirm', () => problem(410, 'TOKEN_INVALID')),
+    );
+    const { unmount } = renderWithAuthSession();
+
+    await user.click(await screen.findByRole('button', { name: 'Xác nhận' }));
+    expect(await screen.findByRole('heading', { name: 'Link không dùng được' })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'Về bảng điều khiển' })).toHaveAttribute('href', '/admin');
+    expect(screen.queryByRole('link', { name: 'Về tài khoản của tôi' })).not.toBeInTheDocument();
+    unmount();
+
+    server.use(signedInHandler({ role: 'ADMINISTRATOR' }));
+    renderWithAuthSession('');
+    expect(await screen.findByRole('heading', { name: 'Link không hợp lệ' })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'Về bảng điều khiển' })).toHaveAttribute('href', '/admin');
   });
 });
