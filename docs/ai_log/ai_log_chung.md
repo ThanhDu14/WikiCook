@@ -36,6 +36,7 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 30 | 2026-12-30 | Đối chiếu `main @ 4c3af8c0` với Jira Sprint 38 live, lập kế hoạch chốt PA5 và chuẩn hóa đầy đủ 30 mục nhật ký `ai_log_chung.md` (`SCRUM-108`, `SCRUM-113`; `SCRUM-116` chờ gói `PA5-Group05.zip` từ `SCRUM-117`) | `docs/ai_log/ai_log_chung.md`, `.local/PA5-ke-hoach-hanh-dong-30-12.md` |
 | 31 | 2027-01-01 | Cập nhật đặc tả & mirror 0-diff cô lập tài khoản `ADMINISTRATOR` vào khu vực `/admin/*` trên SPA (`010 FR-011`, `100 FR-021`, `T087`–`T095`) — Phiên 1 / Commit 1 (`63c7267d`) | `specs/010-user-authentication-roles/spec.md`, `specs/100-admin-moderation/{spec.md,plan.md,tasks.md}`, `src/specs/...` |
 | 32 | 2027-01-01 | Thêm `isAdminAreaPath`, `postSignInPath`, cập nhật `RedirectIfAuthenticated` và thêm `RedirectAdminToDashboard` theo quy trình TDD Red → Green (`T087`, `T088`) — Phiên 2 / Commit 3 (`2208c8d2`) & Commit 4 (`0266a27f`) | `src/frontend/src/shared/api/safeRedirect{.test.ts,.ts}`, `src/frontend/src/features/auth/{__tests__/guards.test.tsx,guards.tsx}` |
+| 33 | 2027-01-01 | Điều hướng `ADMINISTRATOR` về `/admin` sau đăng nhập, Google OAuth callback, `useSignOut` linh hoạt và `ReauthConfirmPage` theo TDD Red → Green (`T089`, `T090`) — Phiên 3 / Commit 6 (`9d25fcbe`) & Commit 7 (`74bb9e23`) | `src/frontend/src/features/auth/{pages/{LoginPage,AuthCallbackPage,ReauthConfirmPage}.tsx,hooks/useSignOut.ts,strings.vi.ts,__tests__/{LoginPage,AuthCallbackPage,ReauthConfirmPage}.test.tsx}` |
 
 > **Trạng thái phạm vi PA5 (`30/12/2026`):** Toàn bộ task PA5 có sử dụng AI của Chung (`SCRUM-95`, `SCRUM-102`, `SCRUM-106`, `SCRUM-108`, `SCRUM-128`, `SCRUM-129`, `SCRUM-130`, `SCRUM-135`–`139`) đã được ghi nhận từ Mục 19–30. Task `SCRUM-116` (`Final QA Audit of PA1–PA5 Package`) hiện ở trạng thái `To Do` do phụ thuộc `PA5-Group05.zip` (`SCRUM-117`) và sẽ được bổ sung mục nhật ký riêng ngay khi hoàn tất kiểm toán gói nộp.
 
@@ -1933,3 +1934,88 @@ Bây giờ hãy thực hiện bước TDD GREEN (Commit 4):
 ### 32.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
 - **Kiểm chứng trạng thái RED trước khi cài đặt:** Sau khi AI sửa 2 file test, sinh viên tự chạy lại `npx vitest run src/shared/api/safeRedirect.test.ts src/features/auth/__tests__/guards.test.tsx` lúc `17:50:56 ICT` xác nhận đúng `2 failed | 33 failed | 26 passed (59)` (`safeRedirect.test.ts`: 27 failed do thiếu `isAdminAreaPath`/`postSignInPath`; `guards.test.tsx`: 1 failed ở `RedirectIfAuthenticated` + 5 failed với `Element type is invalid ... got: undefined` do chưa export `RedirectAdminToDashboard`), sau đó thực hiện Commit 3 (`2208c8d2082a7dba6a8b18edd392522e27d0bcb5`).
 - **Kiểm chứng trạng thái GREEN & ESLint:** Sau bước cài đặt, kiểm tra Vitest đạt `2 passed (2) | 59 passed (59)` (`40/40` ở `safeRedirect.test.ts`, `19/19` ở `guards.test.tsx`) và `npm run lint` đạt `0 errors` (`4 warnings` có sẵn ở 3 file không liên quan), sau đó tự thực hiện Commit 4 (`0266a27f84bbb57b8c60c645b8c17e406cfa6044`).
+
+---
+
+## Mục 33: Điều hướng `ADMINISTRATOR` ở `LoginPage`, `AuthCallbackPage`, `useSignOut` và `ReauthConfirmPage` theo TDD Red → Green (Phiên 3)
+
+### 33.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 33** \| **Ngày thực hiện:** 2027-01-01 (17:55 – 18:00 ICT — theo thời gian phiên làm việc và 2 mốc commit `9d25fcbe`, `74bb9e23`) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | Phiên 3 / Commit 6 (RED) & Commit 7 (GREEN) (`fix/ADMIN`, tasks `T089`, `T090` trong `specs/100-admin-moderation/tasks.md`): Cập nhật luồng sau đăng nhập, Google OAuth callback, `useSignOut(redirectTo)` và `ReauthConfirmPage` cho `ADMINISTRATOR` |
+| **Tài liệu & Mã nguồn liên quan** | `src/frontend/src/features/auth/__tests__/{LoginPage,AuthCallbackPage,ReauthConfirmPage}.test.tsx`, `src/frontend/src/features/auth/pages/{LoginPage,AuthCallbackPage,ReauthConfirmPage}.tsx`, `src/frontend/src/features/auth/hooks/useSignOut.ts`, `src/frontend/src/features/auth/strings.vi.ts` (đọc ngữ cảnh từ `safeRedirect.ts`, `authContext.ts`, `lib/roles.ts`) |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Vitest `v3.2.7`, ESLint, Git CLI |
+| **Mục đích làm việc** | Dùng `postSignInPath` tại `LoginPage` và `AuthCallbackPage` để đưa `ADMINISTRATOR` về `/admin` (chỉ giữ `?redirect=/admin/...`), thêm tham số `redirectTo = '/'` cho `useSignOut`, và cập nhật `ReauthConfirmPage` đọc `AuthContext` tùy chọn (giữ tương thích khi không bọc `<AuthProvider>`) để trỏ về `/admin` (`"Về bảng điều khiển"`) khi tài khoản là `ADMINISTRATOR`. |
+| **Nhánh Git** | `fix/ADMIN` (Commit 6 RED: `9d25fcbe81ebb57005d02831065bdf12aca26915`; Commit 7 GREEN: `74bb9e2348c5f7ff01f45beedcafb021c8cdc2fb`) |
+| **Minh chứng (Evidence)** | Commit 6 (`9d25fcbe` lúc `2027-01-01 17:57:10 +0700`, 3 file test `+108/-1`); Commit 7 (`74bb9e23` lúc `2027-01-01 18:00:26 +0700`, 5 file source `+19/-12`); Vitest RED (`3 failed (3) \| 5 failed \| 29 passed (34)`); Vitest GREEN toàn bộ `src/features/auth` (`14 passed (14) \| 134 passed (134)`) và `npm run lint` (`0 errors`, `4 warnings` có sẵn ngoài phạm vi); phiên Antigravity cục bộ `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`; ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 01/01/2027 (17:55–18:00 ICT, phiên `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`); prompt: bổ sung test TDD RED vào `LoginPage.test.tsx`, `AuthCallbackPage.test.tsx` và `ReauthConfirmPage.test.tsx` rồi xác nhận FAIL, sau Commit 6 thì cập nhật `LoginPage.tsx`, `AuthCallbackPage.tsx`, `useSignOut.ts`, `ReauthConfirmPage.tsx` và `auth/strings.vi.ts` rồi chạy toàn bộ `src/features/auth` và `npm run lint`; AI viết các ca test RED (điều chỉnh `LoginPage.test.tsx` dùng `directLoginRoutes` để test đúng hành vi của `LoginPage` không bị `RedirectIfAuthenticated` che) và triển khai bước GREEN tương ứng; sinh viên kiểm chứng kết quả RED (`3 failed (3) | 5 failed | 29 passed`), commit `9d25fcbe`, kiểm chứng GREEN (`14/14` file, `134/134` test PASS, ESLint `0 errors`) và commit `74bb9e23` trên nhánh `fix/ADMIN`.
+
+---
+
+### 33.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2027-01-01 17:55 ICT — Bước TDD RED, Commit 6):
+Hãy đọc các file sau để nắm đầy đủ context trước khi sửa:
+1. src/frontend/src/shared/api/safeRedirect.ts (đã cập nhật ở phiên trước)
+2. src/frontend/src/features/auth/authContext.ts
+3. src/frontend/src/features/auth/hooks/useSignOut.ts
+4. src/frontend/src/features/auth/pages/LoginPage.tsx
+5. src/frontend/src/features/auth/__tests__/LoginPage.test.tsx
+6. src/frontend/src/features/auth/pages/AuthCallbackPage.tsx
+7. src/frontend/src/features/auth/__tests__/AuthCallbackPage.test.tsx
+8. src/frontend/src/features/auth/pages/ReauthConfirmPage.tsx
+9. src/frontend/src/features/auth/__tests__/ReauthConfirmPage.test.tsx
+10. src/frontend/src/features/auth/strings.vi.ts
+
+Nhiệm vụ (Bước TDD RED — Commit 6 — CHỈ sửa file test, CHƯA sửa production code):
+1. Trong `LoginPage.test.tsx`:
+   - Thêm test: khi `POST /api/v1/auth/login` trả về `role: 'ADMINISTRATOR'` và không có `?redirect=`, sau đăng nhập sẽ chuyển hướng đến `/admin`.
+   - Thêm test: khi đăng nhập `ADMINISTRATOR` từ `/login?redirect=%2Fmeal-planner`, vẫn chuyển đến `/admin`; còn từ `/login?redirect=%2Fadmin%2Fusers` thì giữ `/admin/users`.
+2. Trong `AuthCallbackPage.test.tsx`:
+   - Thêm test: khi `POST /api/v1/auth/refresh` trả về `role: 'ADMINISTRATOR'`, không có `?redirect=` hoặc `?redirect=/meal-planner` → chuyển về `/admin`; `?redirect=/admin/reports` → giữ `/admin/reports`.
+3. Trong `ReauthConfirmPage.test.tsx`:
+   - Giữ nguyên toàn bộ test hiện có (vốn render `<ReauthConfirmPage />` không có `<AuthProvider>` để test trường hợp public từ trình duyệt khác!).
+   - Thêm test với `renderWithAuth` (có `<AuthProvider>` + `signedInHandler({ role: 'ADMINISTRATOR' })`): sau khi xác nhận thành công (hoặc lỗi link), nút liên kết điều hướng trỏ về `/admin` (không trỏ `/profile`).
+
+Chạy:
+`cd src/frontend; npx vitest run src/features/auth/__tests__/LoginPage.test.tsx src/features/auth/__tests__/AuthCallbackPage.test.tsx src/features/auth/__tests__/ReauthConfirmPage.test.tsx`
+Xác nhận các test mới FAIL đúng dự kiến, rồi dừng lại để tôi commit RED (Commit 6).
+
+Prompt 2 (2027-01-01 17:59 ICT — Bước TDD GREEN, Commit 7):
+Bây giờ hãy thực hiện bước TDD GREEN (Commit 7):
+1. Trong `src/frontend/src/features/auth/pages/LoginPage.tsx`:
+   - Thay `navigate(safeRedirect(redirect), { replace: true })` bằng `navigate(postSignInPath(auth.account.role, redirect), { replace: true })` (dọn import thừa nếu có).
+2. Trong `src/frontend/src/features/auth/pages/AuthCallbackPage.tsx`:
+   - Thay `navigate(safeRedirect(redirect), { replace: true })` bằng `navigate(postSignInPath(result.auth.account.role, redirect), { replace: true })` (dọn import thừa nếu có).
+3. Trong `src/frontend/src/features/auth/hooks/useSignOut.ts`:
+   - Cho phép truyền `redirectTo = '/'`: `export function useSignOut(redirectTo = '/')` và gọi `leaveTo(redirectTo)` để không ảnh hưởng `AccountLayout.tsx` (vẫn thoát về `'/'`), đồng thời cho phép `AdminLayout` thoát về `'/login'` khi Admin đăng xuất.
+4. Trong `src/frontend/src/features/auth/strings.vi.ts` và `ReauthConfirmPage.tsx`:
+   - Thêm nhãn `toAdmin: 'Về bảng điều khiển'` trong `strings.reauthConfirm` (tiếng Việt).
+   - Trong `ReauthConfirmPage.tsx`: đọc `const auth = useContext(AuthContext);` (KHÔNG dùng `useAuth()` để tránh crash khi page render độc lập không có `<AuthProvider>`). Nếu `hasRole(auth?.account ?? null, 'ADMINISTRATOR')` thì nút Link trỏ `to="/admin"` với nhãn `t.toAdmin`; ngược lại giữ nguyên `to="/profile"` và `t.toAccount`.
+5. Chạy kiểm tra trong `src/frontend`:
+   - `npx vitest run src/features/auth`
+   - `npm run lint`
+6. Dừng lại báo cáo kết quả thực tế để tôi commit GREEN (Commit 7).
+```
+
+---
+
+### 33.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- `src/frontend/src/features/auth/__tests__/LoginPage.test.tsx`: bổ sung `directLoginRoutes` (không bọc `RedirectIfAuthenticated`) và 2 ca kiểm thử điều hướng sau đăng nhập của `ADMINISTRATOR`.
+- `src/frontend/src/features/auth/__tests__/AuthCallbackPage.test.tsx`: bổ sung 2 ca kiểm thử cho `ADMINISTRATOR` sau Google OAuth callback (`/admin` mặc định/khi redirect ngoài `/admin/*`, giữ `/admin/reports`).
+- `src/frontend/src/features/auth/__tests__/ReauthConfirmPage.test.tsx`: giữ nguyên 5 ca standalone không có `<AuthProvider>` và bổ sung 2 ca dùng `renderWithAuth` + `signedInHandler({ role: 'ADMINISTRATOR' })` kiểm tra link về `/admin`.
+- `src/frontend/src/features/auth/pages/LoginPage.tsx` & `src/frontend/src/features/auth/pages/AuthCallbackPage.tsx`: chuyển sang `postSignInPath(..., redirect)` và bỏ import `safeRedirect` thừa.
+- `src/frontend/src/features/auth/hooks/useSignOut.ts`: thêm tham số `redirectTo = '/'` gọi `leaveTo(redirectTo)`.
+- `src/frontend/src/features/auth/strings.vi.ts` & `src/frontend/src/features/auth/pages/ReauthConfirmPage.tsx`: thêm `strings.reauthConfirm.toAdmin` (`'Về bảng điều khiển'`) và dùng `useContext(AuthContext)` + `hasRole` điều hướng `ADMINISTRATOR` về `/admin`.
+
+---
+
+### 33.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+- **Kiểm chứng RED thực chất:** Phát hiện lần chạy RED đầu (`task-169`) có `LoginPage.test.tsx` PASS do `RedirectIfAuthenticated` đã tự chuyển hướng khi `signIn(auth)` cập nhật context; tách `directLoginRoutes` cho 2 test mới của `LoginPage` để xác minh cả 3 file test đều FAIL đúng nguyên nhân (`3 failed (3) | 5 failed | 29 passed (34)`) trước khi thực hiện Commit 6 (`9d25fcbe81ebb57005d02831065bdf12aca26915`).
+- **Kiểm chứng GREEN & Lint toàn module `auth`:** Xác nhận `npx vitest run src/features/auth` đạt `14 passed (14) | 134 passed (134)` và `npm run lint` đạt `0 errors` (`4 warnings` có sẵn ngoài phạm vi), sau đó thực hiện Commit 7 (`74bb9e2348c5f7ff01f45beedcafb021c8cdc2fb`).
