@@ -1,6 +1,6 @@
 import { lazy, Suspense, type ComponentType } from 'react';
 import { Navigate, type RouteObject } from 'react-router-dom';
-import { RedirectIfAuthenticated, RequireAuth, RequireRole } from '@/features/auth/guards';
+import { RedirectAdminToDashboard, RedirectIfAuthenticated, RequireAuth, RequireRole } from '@/features/auth/guards';
 import { registerNutritionAdminPage } from '@/features/admin/lib/adminSlotRegistry';
 import { ShoppingListImportRedirect } from '@/features/shopping-list/ShoppingListImportRedirect';
 import { AppLayout } from './AppLayout';
@@ -72,8 +72,8 @@ export const routerFuture = {
 // One route per feature; each feature owns its page under src/features/<feature>/.
 export const routes: RouteObject[] = [
   {
-    path: 'cooking/:recipeId',
-    element: <CookingPage />,
+    element: <RedirectAdminToDashboard />,
+    children: [{ path: 'cooking/:recipeId', element: <CookingPage /> }],
   },
   // Admin Dashboard & Content Moderation (spec 100): RequireRole defense-in-depth at both /admin and Admin-only sections.
   {
@@ -100,6 +100,7 @@ export const routes: RouteObject[] = [
               { path: 'audit', element: <Navigate to="/admin/audit-logs" replace /> },
             ],
           },
+          { path: '*', element: <Navigate to="/admin" replace /> },
         ],
       },
     ],
@@ -124,45 +125,50 @@ export const routes: RouteObject[] = [
   { path: 'account-closure', element: <AccountClosurePage /> },
   { path: 'goodbye', element: <GoodbyePage /> },
   {
-    element: <AppLayout />,
+    element: <RedirectAdminToDashboard />,
     children: [
-      { index: true, lazy: async () => ({ Component: (await import('@/features/search/pages/HomePage')).HomePage }) },
-      { path: 'search', lazy: async () => ({ Component: (await import('@/features/search/pages/SearchResultsPage')).SearchResultsPage }) },
-      { path: 'access-denied', element: <AccessDeniedPage /> },
-      // Recipe detail (060), which mounts the reviews & Cooksnap (070), add-to-plan and shopping blocks.
-      { path: 'recipes/:id', element: <RecipeDetailPage /> },
-      // The public page of a person (011 FR-005): a guest may open it, so it is outside the member routes.
-      { path: 'profiles/:id', element: <PublicProfilePage /> },
-      // Member pages: a guest is sent to /login?redirect=; an expired session keeps the page (SessionExpiredDialog).
       {
-        element: <RequireAuth />,
+        element: <AppLayout />,
         children: [
-          { path: 'meal-planner', lazy: async () => ({ Component: (await import('./PlannerRoute')).MealPlannerPage }) },
-          // Saved recipes and collections (080): "Đã lưu" is /saved/:id like any collection.
-          { path: 'saved', lazy: async () => ({ Component: (await import('@/features/collections/pages/CollectionsPage')).CollectionsPage }) },
-          { path: 'saved/:id', element: <CollectionDetailPage /> },
-          { path: 'profile', element: <MyAccountPage /> },
-          { path: 'profile/edit', element: <EditProfilePage /> },
-          { path: 'profile/dietary', element: <DietaryProfilePage /> },
-          { path: 'me/recipes', element: <MyRecipesPage /> },
-          { path: 'recipes/new', element: <RecipeWizardPage /> },
-          { path: 'recipes/:id/edit', element: <RecipeWizardPage /> },
-          { path: 'profile/security', element: <SecurityPage /> },
-          { path: 'profile/delete', element: <DeleteAccountPage /> },
+          { index: true, lazy: async () => ({ Component: (await import('@/features/search/pages/HomePage')).HomePage }) },
+          { path: 'search', lazy: async () => ({ Component: (await import('@/features/search/pages/SearchResultsPage')).SearchResultsPage }) },
+          { path: 'access-denied', element: <AccessDeniedPage /> },
+          // Recipe detail (060), which mounts the reviews & Cooksnap (070), add-to-plan and shopping blocks.
+          { path: 'recipes/:id', element: <RecipeDetailPage /> },
+          // The public page of a person (011 FR-005): a guest may open it, so it is outside the member routes.
+          { path: 'profiles/:id', element: <PublicProfilePage /> },
+          // Member pages: a guest is sent to /login?redirect=; an expired session keeps the page (SessionExpiredDialog).
+          {
+            element: <RequireAuth />,
+            children: [
+              { path: 'meal-planner', lazy: async () => ({ Component: (await import('./PlannerRoute')).MealPlannerPage }) },
+              // Saved recipes and collections (080): "Đã lưu" is /saved/:id like any collection.
+              { path: 'saved', lazy: async () => ({ Component: (await import('@/features/collections/pages/CollectionsPage')).CollectionsPage }) },
+              { path: 'saved/:id', element: <CollectionDetailPage /> },
+              { path: 'profile', element: <MyAccountPage /> },
+              { path: 'profile/edit', element: <EditProfilePage /> },
+              { path: 'profile/dietary', element: <DietaryProfilePage /> },
+              { path: 'me/recipes', element: <MyRecipesPage /> },
+              { path: 'recipes/new', element: <RecipeWizardPage /> },
+              { path: 'recipes/:id/edit', element: <RecipeWizardPage /> },
+              { path: 'profile/security', element: <SecurityPage /> },
+              { path: 'profile/delete', element: <DeleteAccountPage /> },
+            ],
+          },
+          // Offline-first pages (040): the list stays usable without a session, so no dialog covers it.
+          {
+            element: <RequireAuth />,
+            handle: { offlineFirst: true },
+            children: [
+              { path: 'shopping-list', lazy: async () => ({ Component: (await import('@/features/shopping-list/ShoppingListPage')).ShoppingListPage }) },
+              { path: 'shopping-list/history', element: <ShoppingHistoryPage /> },
+            ],
+          },
+          // The import of a week (030 "Đi chợ", 031 "Lưu thực đơn"): the list opens its import dialog for ?weekStart=.
+          { path: 'shopping-list/import', element: <ShoppingListImportRedirect /> },
+          { path: '*', element: <NotFoundPage /> },
         ],
       },
-      // Offline-first pages (040): the list stays usable without a session, so no dialog covers it.
-      {
-        element: <RequireAuth />,
-        handle: { offlineFirst: true },
-        children: [
-          { path: 'shopping-list', lazy: async () => ({ Component: (await import('@/features/shopping-list/ShoppingListPage')).ShoppingListPage }) },
-          { path: 'shopping-list/history', element: <ShoppingHistoryPage /> },
-        ],
-      },
-      // The import of a week (030 "Đi chợ", 031 "Lưu thực đơn"): the list opens its import dialog for ?weekStart=.
-      { path: 'shopping-list/import', element: <ShoppingListImportRedirect /> },
-      { path: '*', element: <NotFoundPage /> },
     ],
   },
 ];
