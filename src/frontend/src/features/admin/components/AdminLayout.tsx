@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { SessionExpiredDialog } from '@/features/auth/components/SessionExpiredDialog';
+import { useSignOut } from '@/features/auth/hooks/useSignOut';
 import { hasRole } from '@/features/auth/lib/roles';
 import { useAuth } from '@/features/auth/useAuth';
+import { Icon } from '@/shared/ui/Icon';
 import { adminApi } from '../api/adminApi';
 import { strings } from '../strings.vi';
 import type { DashboardMetricsDto } from '../types';
@@ -109,6 +111,7 @@ export function AdminLayout() {
   const location = useLocation();
   const [metrics, setMetrics] = useState<DashboardMetricsDto | null>(null);
   const isAdministrator = hasRole(account, 'ADMINISTRATOR');
+  const handleSignOut = useSignOut(isAdministrator ? '/login' : '/');
 
   const refreshBadges = useCallback(() => {
     let active = true;
@@ -143,7 +146,7 @@ export function AdminLayout() {
     <div className="admin-layout min-h-screen flex flex-col">
       <div className="wk-desktop sx-desk flex-1">
         <aside className="sx-side" aria-label={strings.sidebar.ariaLabel}>
-          <Link className="wk-logo" to="/" style={{ padding: '0 12px 16px' }}>
+          <Link className="wk-logo" to={isAdministrator ? '/admin' : '/'} style={{ padding: '0 12px 16px' }}>
             Wiki<span>Cook</span>
           </Link>
           <p className="wk-eyebrow" style={{ padding: '0 12px 8px' }}>
@@ -172,9 +175,15 @@ export function AdminLayout() {
                 {account.displayName} · {account.role}
               </p>
             ) : null}
-            <Link to="/" className="wk-navlink">
-              {strings.sidebar.backToSite}
-            </Link>
+            {!isAdministrator ? (
+              <Link to="/" className="wk-navlink">
+                {strings.sidebar.backToSite}
+              </Link>
+            ) : null}
+            <button type="button" className="wk-navlink admin-layout__logout" onClick={handleSignOut}>
+              <Icon name="logout" />
+              {strings.sidebar.signOut}
+            </button>
           </div>
         </aside>
         <main id="main-content" className="sx-main">
