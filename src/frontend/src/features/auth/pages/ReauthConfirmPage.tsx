@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '@/shared/ui/Icon';
 import * as authApi from '../api/authApi';
+import { AuthContext } from '../authContext';
 import { AuthShell } from '../components/AuthShell';
 import { problemCode } from '../lib/problem';
+import { hasRole } from '../lib/roles';
 import { strings } from '../strings.vi';
 
 type Phase = 'ready' | 'confirming' | 'done' | 'invalid' | 'missing' | 'failed';
@@ -22,6 +24,10 @@ function tokenFromFragment(): string | null {
  * and nothing is sent until the user presses "Xác nhận", so a mail scanner that only opens the page does not use the link up.
  */
 export function ReauthConfirmPage() {
+  const auth = useContext(AuthContext);
+  const isAdministrator = hasRole(auth?.account ?? null, 'ADMINISTRATOR');
+  const backTo = isAdministrator ? '/admin' : '/profile';
+  const backLabel = isAdministrator ? t.toAdmin : t.toAccount;
   const [token] = useState(tokenFromFragment);
   const [phase, setPhase] = useState<Phase>(token ? 'ready' : 'missing');
   const inFlight = useRef(false);
@@ -67,8 +73,8 @@ export function ReauthConfirmPage() {
           </div>
           <h2 className="wk-h3">{t.doneTitle}</h2>
           <p className="wk-muted">{t.doneBody}</p>
-          <Link className="wk-btn wk-btn--primary" to="/profile">
-            {t.toAccount}
+          <Link className="wk-btn wk-btn--primary" to={backTo}>
+            {backLabel}
           </Link>
         </div>
       ) : null}
@@ -79,8 +85,8 @@ export function ReauthConfirmPage() {
           </div>
           <h2 className="wk-h3">{phase === 'invalid' ? t.invalidTitle : t.missingTitle}</h2>
           <p className="wk-muted">{phase === 'invalid' ? t.invalidBody : t.missingBody}</p>
-          <Link className="wk-btn wk-btn--primary" to="/profile">
-            {t.toAccount}
+          <Link className="wk-btn wk-btn--primary" to={backTo}>
+            {backLabel}
           </Link>
         </div>
       ) : null}

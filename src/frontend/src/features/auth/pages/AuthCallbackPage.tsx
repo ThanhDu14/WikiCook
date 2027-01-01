@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { safeRedirect } from '@/shared/api/safeRedirect';
+import { postSignInPath } from '@/shared/api/safeRedirect';
 import * as authApi from '../api/authApi';
 import { AuthShell } from '../components/AuthShell';
 import { strings } from '../strings.vi';
@@ -18,7 +18,7 @@ export function AuthCallbackPage() {
     let cancelled = false;
     authApi.refresh().then((result) => {
       if (cancelled) return;
-      if (result.status === 'ok') navigate(safeRedirect(redirect), { replace: true });
+      if (result.status === 'ok') navigate(postSignInPath(result.auth.account.role, redirect), { replace: true });
       else navigate('/login?error=google_unavailable', { replace: true });
     });
     return () => {

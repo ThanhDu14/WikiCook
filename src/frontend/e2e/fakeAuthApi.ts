@@ -5,11 +5,13 @@ import { NOW } from './fakeApi';
 const PIXEL = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 export const AVATAR_URL = '/api/v1/media/avatars/e2e-avatar.png';
 
+export type Role = 'MEMBER' | 'CONTRIBUTOR' | 'MODERATOR' | 'ADMINISTRATOR';
+
 export interface Account {
   id: number;
   displayName: string;
   email: string;
-  role: string;
+  role: Role;
   emailVerified: boolean;
   avatarUrl?: string | null;
 }
@@ -38,6 +40,8 @@ export const COOK = { id: 2, displayName: 'Minh Anh', avatarUrl: null, bio: 'Th√
 interface Options {
   /** Signed in at start-up (the refresh cookie is valid). Default: a guest. */
   signedIn?: boolean;
+  /** Role of the mock account. Defaults to `'MEMBER'` so existing E2E specs remain unchanged. */
+  role?: Role;
   /** `false`: an account that signs in only with Google (no password), for the e-mail re-authentication. */
   hasPassword?: boolean;
   login?: LoginOutcome;
@@ -68,9 +72,11 @@ export class FakeAuthApi {
   };
 
   private readonly hasPassword: boolean;
+  private readonly role: Role;
 
   constructor(options: Options = {}) {
-    this.account = options.signedIn ? { ...MEMBER } : null;
+    this.role = options.role ?? 'MEMBER';
+    this.account = options.signedIn ? { ...MEMBER, role: this.role } : null;
     this.hasPassword = options.hasPassword ?? true;
     this.login = options.login ?? 'ok';
   }
@@ -100,7 +106,7 @@ export class FakeAuthApi {
     if (method === 'POST' && path === '/auth/login') {
       if (this.login === 'suspended') return problem(403, 'ACCOUNT_SUSPENDED', SUSPENDED);
       if (this.login === 'banned') return problem(403, 'ACCOUNT_BANNED', BANNED);
-      this.account = { ...MEMBER, displayName: this.profile.displayName, avatarUrl: this.profile.avatarUrl };
+      this.account = { ...MEMBER, role: this.role, displayName: this.profile.displayName, avatarUrl: this.profile.avatarUrl };
       return route.fulfill({ json: this.session() });
     }
     if (method === 'POST' && path === '/auth/logout') {
@@ -126,7 +132,7 @@ export class FakeAuthApi {
         json: {
           id: 1,
           ...this.profile,
-          account: { email: MEMBER.email, role: 'MEMBER', status: 'ACTIVE', emailVerified: true, hasPassword: this.hasPassword, googleLinked: !this.hasPassword, createdAt: '2026-10-01T00:00:00Z' },
+          account: { email: MEMBER.email, role: this.role, status: 'ACTIVE', emailVerified: true, hasPassword: this.hasPassword, googleLinked: !this.hasPassword, createdAt: '2026-10-01T00:00:00Z' },
         },
       });
     }

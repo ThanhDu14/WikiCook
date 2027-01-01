@@ -45,6 +45,10 @@ As WikiCook grows from an initial recipe catalog into a community-driven culinar
 
 ## Clarifications
 
+### Session 2027-01-01
+- Q: Khi đăng nhập bằng tài khoản `ADMINISTRATOR`, người dùng có được truy cập các trang công khai/thành viên bên ngoài `/admin/*` không?
+  → A: **Không (tại tầng SPA).** Để cô lập vai trò quản trị hệ thống, khi đăng nhập bằng `ADMINISTRATOR` (email/password hoặc Google OAuth) hoặc khi đang đăng nhập mà mở `/login`, `/register`, SPA tự động chuyển hướng vào `/admin` (chỉ giữ nguyên `?redirect=/admin/...` nếu đang trỏ trong khu vực `/admin`, bỏ qua `?redirect=` trỏ ra ngoài `/admin`). Nếu `ADMINISTRATOR` truy cập bất kỳ route công khai/thành viên/lỗi/không tồn tại nào bên ngoài `/admin/*` (`/`, `/search`, `/meal-planner`, `/shopping-list`, `/saved`, `/recipes/*`, `/profiles/*`, `/profile/*`, `/cooking/*`, `/access-denied`, URL không tồn tại), SPA tự động chuyển hướng về `/admin`. Sidebar `AdminLayout` của `ADMINISTRATOR` có nút **"Đăng xuất"** (chuyển về `/login` sau khi đăng xuất), ẩn liên kết **"Về trang công khai"** và logo trỏ về `/admin`. Role `MODERATOR` và các role thấp hơn giữ nguyên hành vi cũ (vẫn dùng được trang công khai/thành viên và vẫn thấy **"Về trang công khai"** trong sidebar Admin). Không thay đổi RBAC / `RoleHierarchy` ở Backend để bảo toàn hợp đồng API hiện có.
+
 ### Session 2026-11-09
 - Q: Moderator có được phép đình chỉ tài khoản vĩnh viễn hoặc thay đổi vai trò (Role) của người dùng không? [OQ-100-01]
   → A: Không. Moderator chỉ được quyền đình chỉ tạm thời tối đa 30 ngày (`kind = 'SUSPENSION'`). Quyền cấm vĩnh viễn (`kind = 'BAN'`), gỡ cấm/gỡ đình chỉ, và thay đổi vai trò người dùng (Member ↔ Contributor ↔ Moderator) bắt buộc phải do Administrator thực hiện.
@@ -212,6 +216,7 @@ As an **Administrator**, I want to view a real-time dashboard of platform health
 10. **Empty Queue States**: When the moderation queue has zero pending recipes, the page displays: "Không có công thức nào chờ duyệt. Tốt lắm! 🎉". When the report queue is empty: "Không có báo cáo nào cần xử lý."
 11. **GDPR Account Deletion & Audit Integrity**: When a user account is deleted via GDPR Right-to-be-Forgotten (`UC-011-04`), the `users` row is removed by spec 011 (no placeholder row, no "deleted" status). Historical rows in `audit_logs` are preserved intact (Append-Only) with their original `actor_id` or `target_id` and timestamps to ensure forensic evidence and judicial audit compliance.
 12. **Auto-Quarantine Resolution Consistency**: When a moderator resolves reports on an auto-quarantined item ($\ge 10$ reports) by dismissing them, restoring visibility (`status = 'VISIBLE'`) synchronously recalculates the associated recipe's `rating_avg` and `review_count`.
+13. **Administrator SPA Portal Isolation**: Signed-in `ADMINISTRATOR` accounts are restricted in the SPA exclusively to `/admin/*`: post-login (email/password or Google OAuth) and `/login`/`/register` redirect to `/admin` (preserving `?redirect=/admin/...` only when targeting `/admin/*`); navigating to any route outside `/admin/*` (including `/`, `/search`, `/meal-planner`, `/shopping-list`, `/saved`, `/recipes/*`, `/profiles/*`, `/profile/*`, `/cooking/*`, `/access-denied`, and unknown URLs) or an unknown subpath under `/admin/*` redirects to `/admin`; the `AdminLayout` sidebar provides a "Đăng xuất" button (redirecting to `/login`), hides "Về trang công khai", and links the brand logo to `/admin`. `MODERATOR` and lower roles retain full public/member access and "Về trang công khai", and backend RBAC / `RoleHierarchy` remains unchanged.
 
 ---
 
@@ -239,6 +244,7 @@ As an **Administrator**, I want to view a real-time dashboard of platform health
 - **FR-018**: System MUST emit a `RECIPE_PUBLISHED` / `RecipePublishedEvent` application event when a recipe transitions to `PUBLISHED` status, triggering downstream AI processes (embedding generation, nutritional analysis) in a non-blocking manner.
 - **FR-019**: System MUST preserve all historical entries in `audit_logs` in an immutable, append-only manner when a user exercises their right-to-be-forgotten (GDPR deletion), retaining `actor_id` and `target_id` (plain numbers, no foreign key) for forensic integrity; `details` never holds an email or display name (spec 010 FR-025).
 - **FR-020**: System MUST surface auto-quarantined content ($\ge 10$ community reports with `status = 'OPEN'`) in the reports queue, allowing moderators to confirm violation (delete/keep hidden) or dismiss reports and restore visibility (`status = 'VISIBLE'`), which synchronously recalculates aggregate ratings.
+- **FR-021**: The SPA MUST isolate signed-in `ADMINISTRATOR` accounts to `/admin/*`: (a) after sign-in (email/password or Google OAuth) or when visiting `/login`/`/register` while authenticated, redirect to `/admin` (preserving `?redirect=/admin/...` only when inside `/admin/*` and ignoring redirects outside `/admin`); (b) redirect any visit outside `/admin/*` (and unknown subpaths under `/admin/*`) to `/admin`; (c) in `AdminLayout` for `ADMINISTRATOR`, display a "Đăng xuất" button (redirecting to `/login`), hide "Về trang công khai", and link the sidebar logo to `/admin`; (d) preserve existing public/member access and "Về trang công khai" for `MODERATOR` and lower roles; and (e) keep backend RBAC / `RoleHierarchy` unchanged.
 
 ### Non-Functional Requirements
 
@@ -325,7 +331,7 @@ As an **Administrator**, I want to view a real-time dashboard of platform health
 ## Assumptions & Dependencies
 
 ### Technical & Platform Assumptions
-- **Admin Panel Routing**: The admin panel is accessible via a dedicated route prefix (e.g., `/admin/`) protected by route guards checking for Moderator or Administrator roles. The admin panel shares the same React SPA and design system as the public-facing application.
+- **Admin Panel Routing**: The admin panel is accessible via `/admin/*` protected by route guards checking for Moderator or Administrator roles in the same React SPA and design system. For signed-in `ADMINISTRATOR` accounts, the SPA enforces admin-only isolation: sign-in redirects, router guards (`/` and all non-`/admin/*` routes redirect to `/admin`), and `AdminLayout` sidebar navigation (hiding "Về trang công khai", linking logo to `/admin`, and providing "Đăng xuất" to `/login`) keep `ADMINISTRATOR` inside `/admin/*`, whereas `MODERATOR` retains public/member access and "Về trang công khai". Backend RBAC / `RoleHierarchy` remains unchanged.
 - **Recipe State Machine Ownership**: The recipe status field and valid transition logic are defined in spec `060-recipe-editor`. This spec consumes and triggers transitions via the service layer but does not redefine the state machine.
 - **Notification System**: The current spec assumes in-app notification delivery for moderation results and report acknowledgments. Email notification is a post-MVP enhancement.
 

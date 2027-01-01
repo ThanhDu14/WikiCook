@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ApiError } from '@/shared/api/client';
-import { safeRedirect } from '@/shared/api/safeRedirect';
+import { postSignInPath } from '@/shared/api/safeRedirect';
 import { Banner } from '@/shared/ui/Banner';
 import { PasswordField } from '@/shared/ui/PasswordField';
 import { TextField } from '@/shared/ui/TextField';
@@ -48,7 +48,7 @@ export function LoginPage() {
     try {
       const auth = await authApi.login({ email: email.trim(), password, rememberMe });
       signIn(auth);
-      navigate(safeRedirect(redirect), { replace: true });
+      navigate(postSignInPath(auth.account.role, redirect), { replace: true });
     } catch (error) {
       setPassword('');
       const code = problemCode(error);

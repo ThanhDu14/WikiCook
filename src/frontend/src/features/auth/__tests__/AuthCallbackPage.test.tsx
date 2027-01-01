@@ -14,6 +14,8 @@ function Where() {
 const routes = [
   { path: '/auth/callback', element: <AuthCallbackPage /> },
   { path: '/meal-planner', element: <Where /> },
+  { path: '/admin', element: <Where /> },
+  { path: '/admin/reports', element: <Where /> },
   { path: '/', element: <Where /> },
   { path: '/login', element: <Where /> },
 ];
@@ -38,5 +40,23 @@ describe('AuthCallbackPage (spec 010 T145, US5)', () => {
     renderWithAuth(routes, '/auth/callback');
 
     expect(await screen.findByTestId('where')).toHaveTextContent('/login?error=google_unavailable');
+  });
+
+  it('routes ADMINISTRATOR to /admin when ?redirect= is absent or outside /admin/*', async () => {
+    server.use(signedInHandler({ role: 'ADMINISTRATOR' }));
+
+    const { unmount } = renderWithAuth(routes, '/auth/callback');
+    expect(await screen.findByTestId('where')).toHaveTextContent('/admin');
+    unmount();
+
+    renderWithAuth(routes, `/auth/callback?redirect=${encodeURIComponent('/meal-planner')}`);
+    expect(await screen.findByTestId('where')).toHaveTextContent('/admin');
+  });
+
+  it('preserves /admin/* ?redirect= for ADMINISTRATOR after Google OAuth callback', async () => {
+    server.use(signedInHandler({ role: 'ADMINISTRATOR' }));
+    renderWithAuth(routes, `/auth/callback?redirect=${encodeURIComponent('/admin/reports')}`);
+
+    expect(await screen.findByTestId('where')).toHaveTextContent('/admin/reports');
   });
 });

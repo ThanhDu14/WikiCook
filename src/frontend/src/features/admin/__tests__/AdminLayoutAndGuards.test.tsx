@@ -1,12 +1,16 @@
 import { screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import type { RouteObject } from 'react-router-dom';
 import { AppLayout } from '@/app/AppLayout';
 import { routes } from '@/app/routes';
 import { signedInHandler } from '@/features/auth/__tests__/handlers';
 import { renderWithAuth } from '@/features/auth/__tests__/helpers';
+import * as navigation from '@/features/auth/lib/navigation';
 import { server } from '@/test/server';
 import { registerNutritionAdminPage } from '../lib/adminSlotRegistry';
+
+vi.mock('@/features/auth/lib/navigation', () => ({ leaveTo: vi.fn() }));
 
 const mockMetrics = {
   publishedRecipes: 1284,
@@ -48,6 +52,10 @@ const headerRoutes: RouteObject[] = [
 ];
 
 describe('AdminLayout, header entry & RequireRole guards (spec 100)', () => {
+  beforeEach(() => {
+    vi.mocked(navigation.leaveTo).mockReset();
+  });
+
   afterEach(() => {
     registerNutritionAdminPage(null);
   });
@@ -118,5 +126,56 @@ describe('AdminLayout, header entry & RequireRole guards (spec 100)', () => {
 
     renderWithAuth(routes, '/admin/nutrition');
     expect(await screen.findByTestId('spec-090-slot')).toBeInTheDocument();
+  });
+
+  it('isolates AdminLayout sidebar for ADMINISTRATOR: /admin logo, hidden public link, and sign-out to /login (FR-021)', async () => {
+    const user = userEvent.setup();
+    let loggedOut = false;
+    server.use(
+      signedInHandler({ role: 'ADMINISTRATOR' }),
+      http.post('/api/v1/auth/logout', () => {
+        loggedOut = true;
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+    stubAdminLayoutApis();
+
+    renderWithAuth(routes, '/admin');
+    const side = await screen.findByRole('complementary', { name: 'Điều hướng khu vực quản trị' });
+
+    expect(within(side).getByRole('link', { name: /Wiki\s*Cook/i })).toHaveAttribute('href', '/admin');
+    expect(within(side).queryByRole('link', { name: 'Về trang công khai' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Về trang công khai' })).not.toBeInTheDocument();
+
+    const signOutBtn = within(side).getByRole('button', { name: 'Đăng xuất' });
+    await user.click(signOutBtn);
+
+    await waitFor(() => expect(navigation.leaveTo).toHaveBeenCalledWith('/login'));
+    expect(loggedOut).toBe(true);
+  });
+
+  it('keeps "/" logo, "Về trang công khai", and signs out to "/" for MODERATOR (FR-021)', async () => {
+    const user = userEvent.setup();
+    let loggedOut = false;
+    server.use(
+      signedInHandler({ role: 'MODERATOR' }),
+      http.post('/api/v1/auth/logout', () => {
+        loggedOut = true;
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+    stubAdminLayoutApis();
+
+    renderWithAuth(routes, '/admin');
+    const side = await screen.findByRole('complementary', { name: 'Điều hướng khu vực quản trị' });
+
+    expect(within(side).getByRole('link', { name: /Wiki\s*Cook/i })).toHaveAttribute('href', '/');
+    expect(within(side).getByRole('link', { name: 'Về trang công khai' })).toHaveAttribute('href', '/');
+
+    const signOutBtn = within(side).getByRole('button', { name: 'Đăng xuất' });
+    await user.click(signOutBtn);
+
+    await waitFor(() => expect(navigation.leaveTo).toHaveBeenCalledWith('/'));
+    expect(loggedOut).toBe(true);
   });
 });

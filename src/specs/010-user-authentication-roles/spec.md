@@ -92,6 +92,10 @@ authentication, the admin dashboard UI itself (Module 3.10).
 - Q: (Analysis I11) What happens on a page that is not offline-first when the session ends while the person is signed in? → A: The person stays on the page. A dialog asks them to sign in again, unsaved form content is kept, and leaving the page warns first (Edge Cases).
 - Q: (Analysis U12) Must the app itself open without a connection? → A: Not in this spec. The "No connection when the app opens" edge case applies once the app has loaded: an open tab, or a page served while the backend is unreachable. Loading the app with no connection at all needs an offline app shell, which belongs to the offline features (specs 040, 050) (Assumptions).
 
+### Session 2027-01-01
+
+- Q: Where does an `ADMINISTRATOR` go after signing in or when navigating outside `/admin/*`? → A: In the SPA, signed-in `ADMINISTRATOR` accounts are isolated exclusively to the `/admin/*` admin portal. After signing in (email/password or Google OAuth) or when already signed in and opening `/login` or `/register`, `ADMINISTRATOR` automatically redirects to `/admin` (preserving `?redirect=/admin/...` only when it targets `/admin/*`; ignoring any `?redirect=` outside `/admin`). Accessing any public, member, or unknown route outside `/admin/*` (`/`, `/search`, `/meal-planner`, `/shopping-list`, `/saved`, `/recipes/*`, `/profiles/*`, `/profile/*`, `/cooking/*`, `/access-denied`, unknown URLs) automatically redirects `ADMINISTRATOR` back to `/admin`. Signing out from the admin sidebar returns `ADMINISTRATOR` to `/login`. `MODERATOR` and lower roles keep their existing public/member access, and backend RBAC / `RoleHierarchy` remains unchanged to preserve existing API contracts (FR-011, US1, US3, Edge Cases, Assumptions).
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Sign in with email and password (Priority: P1)
@@ -110,7 +114,8 @@ confirm member-only pages are no longer reachable.
 
 1. **Given** a verified, active account, **When** the user enters the correct email and password
    and submits, **Then** the user is signed in and redirected to the page they originally
-   requested (or the home page if none).
+   requested (or the home page if none; for an **Administrator**, redirected to `/admin`,
+   preserving `?redirect=/admin/...` only when targeting `/admin/*`).
 2. **Given** a verified, active account, **When** the user enters a wrong password, **Then** sign-in
    is refused with the generic message "Email or password is incorrect" and the password field
    is cleared.
@@ -185,6 +190,13 @@ each role; confirm allowed actions succeed and disallowed ones are refused.
    **Then** the suspension takes effect no later than that user's next request and is audited;
    **When** they ask for more than 30 days, lift a suspension, ban a user, or target a Moderator or
    an Administrator, **Then** access is refused.
+7. **Given** an **Administrator**, **When** they sign in (email/password or Google), open `/login`
+   or `/register` while already signed in, or navigate to any public, member, or unknown route
+   outside `/admin/*` (`/`, `/search`, `/meal-planner`, `/shopping-list`, `/saved`, `/recipes/*`,
+   `/profiles/*`, `/profile/*`, `/cooking/*`, `/access-denied`, unknown paths), **Then** the SPA
+   automatically redirects them to `/admin` (preserving `?redirect=/admin/...` on sign-in only when
+   inside `/admin/*`), while `MODERATOR` and lower roles retain full public/member access and
+   backend RBAC / `RoleHierarchy` remains unchanged.
 
 ---
 
@@ -246,12 +258,18 @@ is reused.
 - **Suspended / banned account**: correct credentials still do not sign the user in; they see a
   message that the account is suspended (with end date if temporary) or banned. Active sessions
   of a user who gets suspended end on their next request.
-- **Already signed in** user opens the sign-in or sign-up page → redirected to the home page.
+- **Already signed in** user opens the sign-in or sign-up page → redirected to the home page
+  (or `/admin` for `ADMINISTRATOR`, preserving `?redirect=/admin/...` only when targeting `/admin/*`).
 - **Session expires while filling a form** (e.g. writing a recipe) → the user stays on the page and
   a dialog asks them to sign in again; the unsaved form content is not silently lost (user is warned
   before leaving).
 - **Redirect after sign-in** only goes to pages inside WikiCook; links pointing to external sites
-  are ignored and the user goes to the home page.
+  are ignored and the user goes to the home page (for `ADMINISTRATOR`, any `?redirect=` outside
+  `/admin/*` is ignored and defaults to `/admin`).
+- **Administrator admin-only SPA isolation** → a signed-in `ADMINISTRATOR` opening any route
+  outside `/admin/*` (public, member, cooking, access-denied, or unknown paths) is redirected to
+  `/admin`, and signing out from the admin sidebar returns to `/login`. `MODERATOR` and lower roles
+  keep normal public/member access.
 - **Email with leading/trailing spaces or mixed case** is normalized for both sign-up and sign-in.
 - **Password with leading/trailing spaces** is kept exactly as typed (not trimmed).
 - **Very long input** (email > 254 characters, password > 128 characters, display name > 50 characters) is rejected with a clear validation message.
@@ -320,7 +338,12 @@ is reused.
   session ends after 24 hours of inactivity or when the browser is closed.
 - **FR-010**: Users MUST be able to sign out; signing out MUST end the session immediately.
 - **FR-011**: After sign-in, the system MUST return the user to the originally requested internal
-  page, or to the home page.
+  page, or to the home page. Exception for **Administrator**: after sign-in (email/password or Google
+  OAuth) or when already signed in on `/login` or `/register`, the SPA MUST redirect to `/admin`
+  (preserving `?redirect=/admin/...` only when pointing inside `/admin/*` and ignoring any redirect
+  outside `/admin`), and MUST redirect any navigation outside `/admin/*` back to `/admin`.
+  `MODERATOR` and lower roles MUST retain their existing redirect and public/member behavior, and
+  backend RBAC / `RoleHierarchy` MUST remain unchanged.
 - **FR-012**: System MUST lock email-and-password sign-in for 15 minutes after 5 consecutive failed
   attempts within 15 minutes, counted per normalized email whether or not it is registered. The lock
   screen MUST be the same in both cases (retry time and a neutral note). Only the owner of a
@@ -435,6 +458,8 @@ is reused.
 | Suspend users *(Moderator: FR-022, FR-022a)*        |       |        |             |     ✓     |       ✓       |
 | Change roles, ban users, lift suspensions or bans   |       |        |             |           |       ✓       |
 
+*SPA routing note (2027-01-01): Backend RBAC / `RoleHierarchy` remains unchanged to preserve existing API contracts, while the frontend SPA restricts signed-in `ADMINISTRATOR` sessions exclusively to `/admin/*` (redirecting non-`/admin/*` routes to `/admin`). `MODERATOR` and lower roles retain public/member UI access.*
+
 ### Non-Functional Requirements
 
 - **NFR-001 (Security – credentials)**: Passwords MUST never be stored or logged in readable form
@@ -518,6 +543,11 @@ account is simply absent (its public content shows "Người dùng đã xóa").*
 - SCRUM-27 is the Sprint Planning task on Jira, not this feature. Sprint 04 (`pa4-guide.md`) assigns
   SCRUM-72 to these Spec Kit artifacts, SCRUM-74 to the 010 backend and SCRUM-76 to the 010 + 011
   frontend; branch names and commits carry these keys (constitution Principle I).
+- **Administrator admin-only SPA isolation**: At the frontend router and UI layer, signed-in
+  `ADMINISTRATOR` accounts are dedicated exclusively to `/admin/*` (auto-redirecting on sign-in,
+  `/login`, `/register`, and any route outside `/admin/*` back to `/admin`, and returning to `/login`
+  on admin sign-out). Backend `RoleHierarchy` and API permissions remain unchanged to preserve
+  existing contracts, and `MODERATOR` continues to access both public/member routes and `/admin/*`.
 
 ## Integration Points
 

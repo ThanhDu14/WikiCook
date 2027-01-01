@@ -34,6 +34,12 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 28 | 2026-12-16 – 2026-12-22 | QA Review chéo các PR chốt PA5 (`#189` / `SCRUM-98`, `#184` / `SCRUM-115`, `#193` / `SCRUM-113`, `#196`, `#198` / `SCRUM-108`, `#206`, `#207` / `SCRUM-101`) và điều phối tiến độ Jira trước RC | PR `#189`, `#184`, `#193`, `#196`, `#198`, `#206`, `#207`, `SCRUM-98`, `SCRUM-101`, `SCRUM-108`, `SCRUM-113`, `SCRUM-115` |
 | 29 | 2026-12-22 – 2026-12-24 | Thực thi 15 ca kiểm thử `UC-050-01` (`SCRUM-106`, ghi nhận `SCRUM-142`–`148`), kiểm tra `090 N29` và review PR `#210` (`SCRUM-108`) | `docs/test/test-cases.md` (§6), `docs/test/evidence/scrum-106-2026-12-22/`, PR `#211` (`6b52f178`), PR `#210` |
 | 30 | 2026-12-30 | Đối chiếu `main @ 4c3af8c0` với Jira Sprint 38 live, lập kế hoạch chốt PA5 và chuẩn hóa đầy đủ 30 mục nhật ký `ai_log_chung.md` (`SCRUM-108`, `SCRUM-113`; `SCRUM-116` chờ gói `PA5-Group05.zip` từ `SCRUM-117`) | `docs/ai_log/ai_log_chung.md`, `.local/PA5-ke-hoach-hanh-dong-30-12.md` |
+| 31 | 2027-01-01 | Cập nhật đặc tả & mirror 0-diff cô lập tài khoản `ADMINISTRATOR` vào khu vực `/admin/*` trên SPA (`010 FR-011`, `100 FR-021`, `T087`–`T095`) — Phiên 1 / Commit 1 (`63c7267d`) | `specs/010-user-authentication-roles/spec.md`, `specs/100-admin-moderation/{spec.md,plan.md,tasks.md}`, `src/specs/...` |
+| 32 | 2027-01-01 | Thêm `isAdminAreaPath`, `postSignInPath`, cập nhật `RedirectIfAuthenticated` và thêm `RedirectAdminToDashboard` theo quy trình TDD Red → Green (`T087`, `T088`) — Phiên 2 / Commit 3 (`2208c8d2`) & Commit 4 (`0266a27f`) | `src/frontend/src/shared/api/safeRedirect{.test.ts,.ts}`, `src/frontend/src/features/auth/{__tests__/guards.test.tsx,guards.tsx}` |
+| 33 | 2027-01-01 | Điều hướng `ADMINISTRATOR` về `/admin` sau đăng nhập, Google OAuth callback, `useSignOut` linh hoạt và `ReauthConfirmPage` theo TDD Red → Green (`T089`, `T090`) — Phiên 3 / Commit 6 (`9d25fcbe`) & Commit 7 (`74bb9e23`) | `src/frontend/src/features/auth/{pages/{LoginPage,AuthCallbackPage,ReauthConfirmPage}.tsx,hooks/useSignOut.ts,strings.vi.ts,__tests__/{LoginPage,AuthCallbackPage,ReauthConfirmPage}.test.tsx}` |
+| 34 | 2027-01-01 | Cập nhật sidebar `AdminLayout` (logo `/admin`, ẩn `"Về trang công khai"`, thêm nút `"Đăng xuất"` & CSS `360px+` cho `ADMINISTRATOR`; giữ nguyên `MODERATOR`) theo TDD Red → Green (`T091`, `T092`) — Phiên 4 / Commit 9 (`267cddeb`) & Commit 10 (`0f7c23a2`) | `src/frontend/src/features/admin/{__tests__/AdminLayoutAndGuards.test.tsx,components/AdminLayout.tsx,strings.vi.ts}`, `src/frontend/src/styles/wikicook-web.css` |
+| 35 | 2027-01-01 | Cô lập router ứng dụng cho `ADMINISTRATOR` vào `/admin/*` (`RedirectAdminToDashboard` bọc `cooking/:recipeId` & `AppLayout`, catch-all `*` trong `/admin`, kiểm tra toàn bộ cổng chất lượng Frontend) theo TDD Red → Green (`T093`, `T094`) — Phiên 5 / Commit 12 (`f3e22da4`) & Commit 13 (`62fe2245`) | `src/frontend/src/app/{App.test.tsx,routes.tsx}` |
+| 36 | 2027-01-01 | Bổ sung kiểm thử E2E Playwright (`admin-isolation.spec.ts`, mở rộng `Role` trong `fakeAuthApi.ts`) và nghiệm thu cuối nhánh `fix/ADMIN` (`T095`, `lint`, `tsc`, E2E, `specs` mirror diff, `git log --oneline -n 16`) — Phiên 6 / Commit 15 (`5d2b723b`) | `src/frontend/e2e/{fakeAuthApi.ts,admin-isolation.spec.ts}` |
 
 > **Trạng thái phạm vi PA5 (`30/12/2026`):** Toàn bộ task PA5 có sử dụng AI của Chung (`SCRUM-95`, `SCRUM-102`, `SCRUM-106`, `SCRUM-108`, `SCRUM-128`, `SCRUM-129`, `SCRUM-130`, `SCRUM-135`–`139`) đã được ghi nhận từ Mục 19–30. Task `SCRUM-116` (`Final QA Audit of PA1–PA5 Package`) hiện ở trạng thái `To Do` do phụ thuộc `PA5-Group05.zip` (`SCRUM-117`) và sẽ được bổ sung mục nhật ký riêng ngay khi hoàn tất kiểm toán gói nộp.
 
@@ -1781,3 +1787,462 @@ Prompt 3 (2026-12-30 16:08 ICT):
 ### 30.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
 - **Xác nhận model thực tế (`Gemini Hydrogen`):** Sinh viên trực tiếp cung cấp và xác nhận tên model Antigravity đã sử dụng trong các phiên PA4–PA5 cho Mục `17–30`.
 - **Nguyên tắc trung thực dữ liệu (`SCRUM-113`):** Không bịa giờ bắt đầu cho các phiên tháng 10 (`Mục 1–9`) vốn không còn transcript cục bộ (chỉ ghi rõ không còn transcript và gắn mốc commit + ảnh tài khoản Antigravity); các mốc giờ ở `Mục 10–30` và các UUID phiên đều được đối chiếu 1-1 từ git commit (`weirdy_alien`), thư mục brain cục bộ và `transcript.jsonl` của `ec491113-f13c-450c-bd53-a683e373e51f`.
+
+---
+
+## Mục 31: Cập nhật đặc tả và mirror 0-diff cô lập tài khoản `ADMINISTRATOR` vào khu vực `/admin/*` (Phiên 1)
+
+### 31.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 31** \| **Ngày thực hiện:** 2027-01-01 (17:42 – 17:45 ICT — theo thời gian phiên làm việc và mốc commit `63c7267d`) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | Phiên 1 / Commit 1 (`fix/ADMIN`): Cập nhật đặc tả (`010 FR-011`, `100 FR-021`) và nhiệm vụ theo dõi (`T087`–`T095`) cho yêu cầu cô lập `ADMINISTRATOR` chỉ truy cập khu vực `/admin/*` trên SPA (không sửa mã nguồn) |
+| **Tài liệu & Mã nguồn liên quan** | `specs/010-user-authentication-roles/spec.md`, `specs/100-admin-moderation/{spec.md,plan.md,tasks.md}`, `src/specs/010-user-authentication-roles/spec.md`, `src/specs/100-admin-moderation/{spec.md,plan.md,tasks.md}` (đọc đối chiếu `src/constitution.md`, `docs/ai_log/ai_log_chung.md`, `.local/admin-dashboard-only-execution-plan.md`, `src/frontend/src/app/{routes.tsx,App.test.tsx}`, `src/frontend/src/features/admin/components/AdminLayout.tsx`, `src/frontend/src/shared/api/safeRedirect.ts`, `src/frontend/src/features/auth/{guards.tsx,hooks/useSignOut.ts,pages/ReauthConfirmPage.tsx}`) |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), PowerShell, Git CLI |
+| **Mục đích làm việc** | Cập nhật ngắn gọn, nhất quán yêu cầu cô lập SPA cho tài khoản `ADMINISTRATOR` (chuyển hướng vào `/admin` sau đăng nhập email/password hoặc Google OAuth, khi mở `/login`/`/register`, hoặc khi truy cập route ngoài `/admin/*`; sidebar `AdminLayout` có nút `"Đăng xuất"` về `/login`, ẩn `"Về trang công khai"`, logo trỏ `/admin`; giữ nguyên `MODERATOR`/role thấp hơn và giữ nguyên RBAC / `RoleHierarchy` ở Backend) vào spec `010` và `100`, đồng bộ 0-diff sang `src/specs/` trước khi sinh viên kiểm tra và commit. |
+| **Nhánh Git** | `fix/ADMIN` (commit `63c7267de77f0ade31536f35b5855dcf738bf53f`) |
+| **Minh chứng (Evidence)** | Commit `63c7267d` (`docs(spec): document ADMINISTRATOR admin-only portal isolation in specs 010 and 100`, 8 files `+200/-72` lúc `2027-01-01 17:45:38 +0700`); kiểm tra `git diff --no-index specs/010-user-authentication-roles src/specs/010-user-authentication-roles` và `git diff --no-index specs/100-admin-moderation src/specs/100-admin-moderation` cùng trả exit code `0` (0 khác biệt); phiên Antigravity cục bộ `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`; ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 01/01/2027 (17:42–17:45 ICT, phiên `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`); prompt: đọc `src/constitution.md`, `specs/010-user-authentication-roles/spec.md`, `specs/100-admin-moderation/{spec.md,plan.md,tasks.md}` và `docs/ai_log/ai_log_chung.md`, cập nhật đặc tả cô lập SPA cho `ADMINISTRATOR` vào `/admin/*` (giữ nguyên `MODERATOR` và backend RBAC / `RoleHierarchy`), đồng bộ 0-diff sang `src/specs/` và kiểm tra diff; AI biên tập 4 tệp spec và 4 tệp mirror tương ứng (không sửa mã nguồn); sinh viên đối chiếu kết quả `git diff --no-index` (0 khác biệt), kiểm tra lại 8 tệp thay đổi và trực tiếp thực hiện Commit 1 (`63c7267d`) trên nhánh `fix/ADMIN`.
+
+---
+
+### 31.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2027-01-01 17:42 ICT):
+Trên branch fix/ADMIN:
+Hãy đọc các file sau để nắm đầy đủ ngữ cảnh trước khi chỉnh sửa bất kỳ dòng nào:
+1. src/constitution.md
+2. specs/010-user-authentication-roles/spec.md (tìm các phần US1, US3, Edge Cases, FR-011, FR-020..FR-024a, Permission matrix)
+3. specs/100-admin-moderation/spec.md
+4. specs/100-admin-moderation/plan.md
+5. specs/100-admin-moderation/tasks.md
+6. docs/ai_log/ai_log_chung.md (xem 40 dòng đầu và mục cuối cùng để nắm đúng format 7 trường của AI Usage Guidelines)
+
+Nhiệm vụ (Commit 1 — CHỈ sửa spec và mirror, KHÔNG sửa code):
+Yêu cầu mới cho hệ thống WikiCook: Khi đăng nhập bằng tài khoản `ADMINISTRATOR`, hệ thống chỉ hiển thị và cho phép truy cập khu vực quản trị `/admin/*` (Dashboard quản lý trang web và các màn hình quản trị con trong sidebar). Cụ thể:
+- Sau khi đăng nhập (email/password hoặc Google OAuth) hoặc khi đang đăng nhập mà mở `/login`, `/register`: `ADMINISTRATOR` tự động chuyển hướng vào `/admin` (hoặc giữ nguyên `?redirect=/admin/...` nếu đang trỏ vào khu vực `/admin`; bỏ qua `?redirect=` trỏ ra ngoài `/admin`).
+- Nếu `ADMINISTRATOR` truy cập bất kỳ route công khai hoặc thành viên nào bên ngoài `/admin/*` (`/`, `/search`, `/meal-planner`, `/shopping-list`, `/saved`, `/recipes/*`, `/profiles/*`, `/profile/*`, `/cooking/*`, `/access-denied`, URL không tồn tại), SPA tự động chuyển hướng về `/admin`.
+- Sidebar `AdminLayout` của `ADMINISTRATOR` có nút "Đăng xuất" (sau khi đăng xuất chuyển về `/login`), ẩn liên kết "Về trang công khai" và logo trỏ về `/admin`.
+- Role `MODERATOR` và các role thấp hơn giữ nguyên hành vi cũ (vẫn dùng được trang công khai/thành viên và vẫn thấy "Về trang công khai" trong sidebar Admin).
+- Không thay đổi RBAC / RoleHierarchy ở Backend để bảo toàn hợp đồng API hiện có.
+
+Hãy:
+1. Cập nhật ngắn gọn, nhất quán yêu cầu trên vào `specs/010-user-authentication-roles/spec.md` (Clarifications/FR-011/Assumptions hoặc ghi chú cập nhật hành vi SPA cho `ADMINISTRATOR`) và vào `specs/100-admin-moderation/spec.md`, `specs/100-admin-moderation/plan.md`, `specs/100-admin-moderation/tasks.md` (bổ sung task theo dõi).
+2. Đồng bộ 0-diff sang `src/specs/010-user-authentication-roles/` và `src/specs/100-admin-moderation/`.
+3. Chạy lệnh kiểm tra diff giữa `specs/` và `src/specs/` để chứng minh 0 khác biệt.
+4. Dừng lại và báo cáo các file đã sửa để tôi tự commit (Commit 1). Sau khi tôi commit xong, tôi sẽ yêu cầu bạn ghi AI log (Commit 2).
+```
+
+---
+
+### 31.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- `specs/010-user-authentication-roles/spec.md` & `src/specs/010-user-authentication-roles/spec.md`: bổ sung `Clarifications` (`Session 2027-01-01`), cập nhật `US1` scenario 1, bổ sung `US3` scenario 7, cập nhật `Edge Cases` (`Already signed in`, `Redirect after sign-in`, `Administrator admin-only SPA isolation`), `FR-011`, ghi chú SPA dưới `Permission matrix` và mục `Assumptions`.
+- `specs/100-admin-moderation/spec.md` & `src/specs/100-admin-moderation/spec.md`: bổ sung `Clarifications` (`Session 2027-01-01`), `Edge Cases` mục 13 (`Administrator SPA Portal Isolation`), `FR-021` và cập nhật `Assumptions & Dependencies` (`Admin Panel Routing`).
+- `specs/100-admin-moderation/plan.md` & `src/specs/100-admin-moderation/plan.md`: cập nhật tham chiếu `FR-001..FR-021`, cấu trúc thư mục `frontend/`, bước 11 trong `Step-by-Step Implementation Strategy`, bảng `Traceability & Verification Matrix` (`FR-021 / 010 FR-011`) và kịch bản kiểm thử thủ công `TC-MAN-100-04`.
+- `specs/100-admin-moderation/tasks.md` & `src/specs/100-admin-moderation/tasks.md`: bổ sung mục `Post-Merge Feature Enhancement — ADMINISTRATOR Admin-Only SPA Isolation` với 9 task TDD theo dõi (`T087`–`T095`).
+
+---
+
+### 31.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+- **Xác định yêu cầu nghiệp vụ & ranh giới kiến trúc:** Sinh viên xác định quy tắc cô lập chỉ áp dụng tại tầng SPA cho `ADMINISTRATOR`, giữ nguyên hành vi cho `MODERATOR`/các role thấp hơn và không sửa RBAC / `RoleHierarchy` ở Backend, đồng thời yêu cầu tách commit đặc tả (Commit 1) trước khi viết test/code (Constitution Principle I).
+- **Kiểm chứng đồng bộ 0-diff & trực tiếp commit:** Kiểm tra kết quả chạy `git diff --no-index specs/010-user-authentication-roles src/specs/010-user-authentication-roles` và `git diff --no-index specs/100-admin-moderation src/specs/100-admin-moderation` (đều exit code `0`, không có sai khác), rà soát đúng 8 file thay đổi (`+200/-72`) và tự thực hiện `git add` + Commit 1 (`63c7267de77f0ade31536f35b5855dcf738bf53f`) trên nhánh `fix/ADMIN`.
+
+---
+
+## Mục 32: Thêm `postSignInPath` và `RedirectAdminToDashboard` theo TDD Red → Green (Phiên 2)
+
+### 32.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 32** \| **Ngày thực hiện:** 2027-01-01 (17:49 – 17:53 ICT — theo thời gian phiên làm việc và 2 mốc commit `2208c8d2`, `0266a27f`) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | Phiên 2 / Commit 3 (RED) & Commit 4 (GREEN) (`fix/ADMIN`, tasks `T087`, `T088` trong `specs/100-admin-moderation/tasks.md`): Thêm `isAdminAreaPath`, `postSignInPath` và guard `RedirectAdminToDashboard` |
+| **Tài liệu & Mã nguồn liên quan** | `src/frontend/src/shared/api/safeRedirect.test.ts`, `src/frontend/src/features/auth/__tests__/guards.test.tsx`, `src/frontend/src/shared/api/safeRedirect.ts`, `src/frontend/src/features/auth/guards.tsx` (đọc ngữ cảnh từ `src/frontend/src/features/auth/{types.ts,useAuth.ts,__tests__/handlers.ts,__tests__/helpers.tsx}`) |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Vitest `v3.2.7`, ESLint, Git CLI |
+| **Mục đích làm việc** | Bổ sung `isAdminAreaPath`, `postSignInPath` và `RedirectAdminToDashboard` (cùng cập nhật `RedirectIfAuthenticated`) theo đúng quy trình TDD Red → Green để chuyển hướng `ADMINISTRATOR` về `/admin` (chỉ giữ `?redirect=/admin/...`) và giữ nguyên hành vi cho `MODERATOR`, `MEMBER`, `CONTRIBUTOR`, `guest`, `offline`. |
+| **Nhánh Git** | `fix/ADMIN` (Commit 3 RED: `2208c8d2082a7dba6a8b18edd392522e27d0bcb5`; Commit 4 GREEN: `0266a27f84bbb57b8c60c645b8c17e406cfa6044`) |
+| **Minh chứng (Evidence)** | Commit 3 (`2208c8d2` lúc `2027-01-01 17:51:49 +0700`, 2 file test `+105/-2`); Commit 4 (`0266a27f` lúc `2027-01-01 17:53:12 +0700`, 2 file source `+42/-11`); kết quả Vitest RED (`2 failed \| 33 failed \| 26 passed (59)`); kết quả Vitest GREEN (`2 passed (2) \| 59 passed (59)`) và `npm run lint` (`0 errors`, `4 warnings` có sẵn ngoài phạm vi); phiên Antigravity cục bộ `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`; ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 01/01/2027 (17:49–17:53 ICT, phiên `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`); prompt: viết test TDD RED vào `safeRedirect.test.ts` và `guards.test.tsx` rồi chạy Vitest xác nhận FAIL đúng lý do thiếu hàm/guard mới, sau khi commit RED thì cài đặt `isAdminAreaPath`, `postSignInPath`, cập nhật `RedirectIfAuthenticated` và thêm `RedirectAdminToDashboard` ở `safeRedirect.ts` và `guards.tsx`, chạy lại Vitest và ESLint xác nhận xanh; AI tạo các ca test và phần cài đặt tương ứng qua 2 bước tách biệt; sinh viên trực tiếp chạy lại kiểm tra RED lúc `17:50:56 ICT` (`33 failed | 26 passed`), commit `2208c8d2`, rà soát kết quả GREEN (`59/59 passed`, `0 errors` ESLint) và commit `0266a27f` trên nhánh `fix/ADMIN`.
+
+---
+
+### 32.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2027-01-01 17:49 ICT — Bước TDD RED, Commit 3):
+Hãy đọc các file sau để nắm chính xác kiến trúc và quy ước test trước khi viết code:
+1. src/frontend/src/shared/api/safeRedirect.ts
+2. src/frontend/src/shared/api/safeRedirect.test.ts
+3. src/frontend/src/features/auth/types.ts
+4. src/frontend/src/features/auth/useAuth.ts
+5. src/frontend/src/features/auth/guards.tsx
+6. src/frontend/src/features/auth/__tests__/guards.test.tsx
+7. src/frontend/src/features/auth/__tests__/handlers.ts
+8. src/frontend/src/features/auth/__tests__/helpers.tsx
+
+Nhiệm vụ (Bước TDD RED — Commit 3 — CHỈ sửa file test, CHƯA sửa production code):
+Thiết kế cần bổ sung:
+1. Trong `safeRedirect.ts`: sẽ thêm hàm `isAdminAreaPath(path: string): boolean` và `postSignInPath(role: Role | string | null | undefined, redirect: string | null | undefined): string`:
+   - Nếu `role === 'ADMINISTRATOR'`: gọi `safeRedirect(redirect, '/admin')`; nếu kết quả là `'/admin'` hoặc bắt đầu bằng `'/admin/'` hoặc `'/admin?'` thì trả về kết quả đó, ngược lại trả về `'/admin'`.
+   - Nếu `role !== 'ADMINISTRATOR'`: trả về `safeRedirect(redirect)` (mặc định `'/'`).
+2. Trong `guards.tsx`:
+   - `RedirectIfAuthenticated` sẽ dùng `postSignInPath(account?.role, params.get('redirect'))`.
+   - Thêm guard mới `RedirectAdminToDashboard({ children }: { children?: ReactNode })`:
+     * Nếu `status === 'loading'` → hiển thị trạng thái chờ `<Waiting />` (role="status", "Đang tải…") để không nhấp nháy nội dung trang public trước khi xác định role.
+     * Nếu `status === 'authenticated' && account?.role === 'ADMINISTRATOR'` → `<Navigate to="/admin" replace />`.
+     * Các trường hợp còn lại (`guest`, `offline`, `expired`, `MEMBER`, `CONTRIBUTOR`, `MODERATOR`) → render `<>{children ?? <Outlet />}</>`.
+
+Hãy bổ sung các unit test FAIL (RED) vào:
+- `src/frontend/src/shared/api/safeRedirect.test.ts`: test `postSignInPath` cho `ADMINISTRATOR` (null, `''`, `'/'`, `'/meal-planner'`, `'https://evil.com'` -> `'/admin'`; `'/admin'`, `'/admin/users?page=1'`, `'/admin?tab=1'` -> giữ nguyên; không nhầm `'/admin-fake'` thành admin path) và cho `MEMBER` / `MODERATOR` / `null` (giữ hành vi `safeRedirect`).
+- `src/frontend/src/features/auth/__tests__/guards.test.tsx`:
+  * `RedirectIfAuthenticated`: test `ADMINISTRATOR` vào `/signin` -> `/admin`; `/signin?redirect=/meal-planner` -> `/admin`; `/signin?redirect=/admin/users` -> `/admin/users`.
+  * `RedirectAdminToDashboard`: test `ADMINISTRATOR` bị chuyển về `/admin` (không render trang con); `MODERATOR`, `MEMBER`, `guest`, và `offline` (503) vẫn render được trang con.
+
+Sau khi viết test, chạy:
+`cd src/frontend; npx vitest run src/shared/api/safeRedirect.test.ts src/features/auth/__tests__/guards.test.tsx`
+Xác nhận các test mới FAIL đúng lý do chưa có `postSignInPath` / `RedirectAdminToDashboard`, rồi dừng lại để tôi commit RED (Commit 3).
+
+Prompt 2 (2027-01-01 17:51 ICT — Bước TDD GREEN, Commit 4):
+Bây giờ hãy thực hiện bước TDD GREEN (Commit 4):
+1. Trong `src/frontend/src/shared/api/safeRedirect.ts`:
+   - Export `isAdminAreaPath(path: string): boolean`: trả `true` khi path (trước `?`/`#` hoặc kiểm tra regex/prefix chuẩn) là `/admin`, `/admin/...`, hoặc `/admin?...` (chú ý `/admin-fake` phải trả `false`).
+   - Export `postSignInPath(role: string | null | undefined, redirect: string | null | undefined): string`: dùng `safeRedirect` và `isAdminAreaPath` đúng theo đặc tả ở bước trước.
+2. Trong `src/frontend/src/features/auth/guards.tsx`:
+   - Cập nhật `RedirectIfAuthenticated` để đọc `account` từ `useAuth()` và điều hướng bằng `postSignInPath(account?.role, params.get('redirect'))`.
+   - Export `RedirectAdminToDashboard({ children }: { children?: ReactNode })` theo đúng đặc tả: chờ khi `status === 'loading'` (`<Waiting />`), chuyển hướng `<Navigate to="/admin" replace />` khi `status === 'authenticated' && account?.role === 'ADMINISTRATOR'`, còn lại render `{children ?? <Outlet />}`.
+3. Chạy kiểm tra trong `src/frontend`:
+   - `npx vitest run src/shared/api/safeRedirect.test.ts src/features/auth/__tests__/guards.test.tsx`
+   - `npm run lint`
+4. Dừng lại báo cáo kết quả thực tế để tôi commit GREEN (Commit 4).
+```
+
+---
+
+### 32.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- `src/frontend/src/shared/api/safeRedirect.test.ts`: bổ sung suite kiểm thử `isAdminAreaPath` (11 ca cho `/admin*` và non-admin paths gồm `/admin-fake`, `/administrator`) và `postSignInPath` (11 ca cho `ADMINISTRATOR`, 5 nhóm role giữ nguyên `safeRedirect`).
+- `src/frontend/src/features/auth/__tests__/guards.test.tsx`: bổ sung test `RedirectIfAuthenticated` cho `ADMINISTRATOR` (`/signin`, `/signin?redirect=/meal-planner`, `/signin?redirect=/admin/users?page=2`) và suite `RedirectAdminToDashboard` (`loading`, `ADMINISTRATOR`, `MODERATOR`, `MEMBER`, `guest`, `offline` `503`).
+- `src/frontend/src/shared/api/safeRedirect.ts`: tách helper nội bộ `parseInternalUrl`, export `isAdminAreaPath` và `postSignInPath`.
+- `src/frontend/src/features/auth/guards.tsx`: cập nhật `RedirectIfAuthenticated` sử dụng `postSignInPath(account?.role, params.get('redirect'))` và export `RedirectAdminToDashboard`.
+
+---
+
+### 32.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+- **Kiểm chứng trạng thái RED trước khi cài đặt:** Sau khi AI sửa 2 file test, sinh viên tự chạy lại `npx vitest run src/shared/api/safeRedirect.test.ts src/features/auth/__tests__/guards.test.tsx` lúc `17:50:56 ICT` xác nhận đúng `2 failed | 33 failed | 26 passed (59)` (`safeRedirect.test.ts`: 27 failed do thiếu `isAdminAreaPath`/`postSignInPath`; `guards.test.tsx`: 1 failed ở `RedirectIfAuthenticated` + 5 failed với `Element type is invalid ... got: undefined` do chưa export `RedirectAdminToDashboard`), sau đó thực hiện Commit 3 (`2208c8d2082a7dba6a8b18edd392522e27d0bcb5`).
+- **Kiểm chứng trạng thái GREEN & ESLint:** Sau bước cài đặt, kiểm tra Vitest đạt `2 passed (2) | 59 passed (59)` (`40/40` ở `safeRedirect.test.ts`, `19/19` ở `guards.test.tsx`) và `npm run lint` đạt `0 errors` (`4 warnings` có sẵn ở 3 file không liên quan), sau đó tự thực hiện Commit 4 (`0266a27f84bbb57b8c60c645b8c17e406cfa6044`).
+
+---
+
+## Mục 33: Điều hướng `ADMINISTRATOR` ở `LoginPage`, `AuthCallbackPage`, `useSignOut` và `ReauthConfirmPage` theo TDD Red → Green (Phiên 3)
+
+### 33.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 33** \| **Ngày thực hiện:** 2027-01-01 (17:55 – 18:00 ICT — theo thời gian phiên làm việc và 2 mốc commit `9d25fcbe`, `74bb9e23`) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | Phiên 3 / Commit 6 (RED) & Commit 7 (GREEN) (`fix/ADMIN`, tasks `T089`, `T090` trong `specs/100-admin-moderation/tasks.md`): Cập nhật luồng sau đăng nhập, Google OAuth callback, `useSignOut(redirectTo)` và `ReauthConfirmPage` cho `ADMINISTRATOR` |
+| **Tài liệu & Mã nguồn liên quan** | `src/frontend/src/features/auth/__tests__/{LoginPage,AuthCallbackPage,ReauthConfirmPage}.test.tsx`, `src/frontend/src/features/auth/pages/{LoginPage,AuthCallbackPage,ReauthConfirmPage}.tsx`, `src/frontend/src/features/auth/hooks/useSignOut.ts`, `src/frontend/src/features/auth/strings.vi.ts` (đọc ngữ cảnh từ `safeRedirect.ts`, `authContext.ts`, `lib/roles.ts`) |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Vitest `v3.2.7`, ESLint, Git CLI |
+| **Mục đích làm việc** | Dùng `postSignInPath` tại `LoginPage` và `AuthCallbackPage` để đưa `ADMINISTRATOR` về `/admin` (chỉ giữ `?redirect=/admin/...`), thêm tham số `redirectTo = '/'` cho `useSignOut`, và cập nhật `ReauthConfirmPage` đọc `AuthContext` tùy chọn (giữ tương thích khi không bọc `<AuthProvider>`) để trỏ về `/admin` (`"Về bảng điều khiển"`) khi tài khoản là `ADMINISTRATOR`. |
+| **Nhánh Git** | `fix/ADMIN` (Commit 6 RED: `9d25fcbe81ebb57005d02831065bdf12aca26915`; Commit 7 GREEN: `74bb9e2348c5f7ff01f45beedcafb021c8cdc2fb`) |
+| **Minh chứng (Evidence)** | Commit 6 (`9d25fcbe` lúc `2027-01-01 17:57:10 +0700`, 3 file test `+108/-1`); Commit 7 (`74bb9e23` lúc `2027-01-01 18:00:26 +0700`, 5 file source `+19/-12`); Vitest RED (`3 failed (3) \| 5 failed \| 29 passed (34)`); Vitest GREEN toàn bộ `src/features/auth` (`14 passed (14) \| 134 passed (134)`) và `npm run lint` (`0 errors`, `4 warnings` có sẵn ngoài phạm vi); phiên Antigravity cục bộ `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`; ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 01/01/2027 (17:55–18:00 ICT, phiên `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`); prompt: bổ sung test TDD RED vào `LoginPage.test.tsx`, `AuthCallbackPage.test.tsx` và `ReauthConfirmPage.test.tsx` rồi xác nhận FAIL, sau Commit 6 thì cập nhật `LoginPage.tsx`, `AuthCallbackPage.tsx`, `useSignOut.ts`, `ReauthConfirmPage.tsx` và `auth/strings.vi.ts` rồi chạy toàn bộ `src/features/auth` và `npm run lint`; AI viết các ca test RED (điều chỉnh `LoginPage.test.tsx` dùng `directLoginRoutes` để test đúng hành vi của `LoginPage` không bị `RedirectIfAuthenticated` che) và triển khai bước GREEN tương ứng; sinh viên kiểm chứng kết quả RED (`3 failed (3) | 5 failed | 29 passed`), commit `9d25fcbe`, kiểm chứng GREEN (`14/14` file, `134/134` test PASS, ESLint `0 errors`) và commit `74bb9e23` trên nhánh `fix/ADMIN`.
+
+---
+
+### 33.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2027-01-01 17:55 ICT — Bước TDD RED, Commit 6):
+Hãy đọc các file sau để nắm đầy đủ context trước khi sửa:
+1. src/frontend/src/shared/api/safeRedirect.ts (đã cập nhật ở phiên trước)
+2. src/frontend/src/features/auth/authContext.ts
+3. src/frontend/src/features/auth/hooks/useSignOut.ts
+4. src/frontend/src/features/auth/pages/LoginPage.tsx
+5. src/frontend/src/features/auth/__tests__/LoginPage.test.tsx
+6. src/frontend/src/features/auth/pages/AuthCallbackPage.tsx
+7. src/frontend/src/features/auth/__tests__/AuthCallbackPage.test.tsx
+8. src/frontend/src/features/auth/pages/ReauthConfirmPage.tsx
+9. src/frontend/src/features/auth/__tests__/ReauthConfirmPage.test.tsx
+10. src/frontend/src/features/auth/strings.vi.ts
+
+Nhiệm vụ (Bước TDD RED — Commit 6 — CHỈ sửa file test, CHƯA sửa production code):
+1. Trong `LoginPage.test.tsx`:
+   - Thêm test: khi `POST /api/v1/auth/login` trả về `role: 'ADMINISTRATOR'` và không có `?redirect=`, sau đăng nhập sẽ chuyển hướng đến `/admin`.
+   - Thêm test: khi đăng nhập `ADMINISTRATOR` từ `/login?redirect=%2Fmeal-planner`, vẫn chuyển đến `/admin`; còn từ `/login?redirect=%2Fadmin%2Fusers` thì giữ `/admin/users`.
+2. Trong `AuthCallbackPage.test.tsx`:
+   - Thêm test: khi `POST /api/v1/auth/refresh` trả về `role: 'ADMINISTRATOR'`, không có `?redirect=` hoặc `?redirect=/meal-planner` → chuyển về `/admin`; `?redirect=/admin/reports` → giữ `/admin/reports`.
+3. Trong `ReauthConfirmPage.test.tsx`:
+   - Giữ nguyên toàn bộ test hiện có (vốn render `<ReauthConfirmPage />` không có `<AuthProvider>` để test trường hợp public từ trình duyệt khác!).
+   - Thêm test với `renderWithAuth` (có `<AuthProvider>` + `signedInHandler({ role: 'ADMINISTRATOR' })`): sau khi xác nhận thành công (hoặc lỗi link), nút liên kết điều hướng trỏ về `/admin` (không trỏ `/profile`).
+
+Chạy:
+`cd src/frontend; npx vitest run src/features/auth/__tests__/LoginPage.test.tsx src/features/auth/__tests__/AuthCallbackPage.test.tsx src/features/auth/__tests__/ReauthConfirmPage.test.tsx`
+Xác nhận các test mới FAIL đúng dự kiến, rồi dừng lại để tôi commit RED (Commit 6).
+
+Prompt 2 (2027-01-01 17:59 ICT — Bước TDD GREEN, Commit 7):
+Bây giờ hãy thực hiện bước TDD GREEN (Commit 7):
+1. Trong `src/frontend/src/features/auth/pages/LoginPage.tsx`:
+   - Thay `navigate(safeRedirect(redirect), { replace: true })` bằng `navigate(postSignInPath(auth.account.role, redirect), { replace: true })` (dọn import thừa nếu có).
+2. Trong `src/frontend/src/features/auth/pages/AuthCallbackPage.tsx`:
+   - Thay `navigate(safeRedirect(redirect), { replace: true })` bằng `navigate(postSignInPath(result.auth.account.role, redirect), { replace: true })` (dọn import thừa nếu có).
+3. Trong `src/frontend/src/features/auth/hooks/useSignOut.ts`:
+   - Cho phép truyền `redirectTo = '/'`: `export function useSignOut(redirectTo = '/')` và gọi `leaveTo(redirectTo)` để không ảnh hưởng `AccountLayout.tsx` (vẫn thoát về `'/'`), đồng thời cho phép `AdminLayout` thoát về `'/login'` khi Admin đăng xuất.
+4. Trong `src/frontend/src/features/auth/strings.vi.ts` và `ReauthConfirmPage.tsx`:
+   - Thêm nhãn `toAdmin: 'Về bảng điều khiển'` trong `strings.reauthConfirm` (tiếng Việt).
+   - Trong `ReauthConfirmPage.tsx`: đọc `const auth = useContext(AuthContext);` (KHÔNG dùng `useAuth()` để tránh crash khi page render độc lập không có `<AuthProvider>`). Nếu `hasRole(auth?.account ?? null, 'ADMINISTRATOR')` thì nút Link trỏ `to="/admin"` với nhãn `t.toAdmin`; ngược lại giữ nguyên `to="/profile"` và `t.toAccount`.
+5. Chạy kiểm tra trong `src/frontend`:
+   - `npx vitest run src/features/auth`
+   - `npm run lint`
+6. Dừng lại báo cáo kết quả thực tế để tôi commit GREEN (Commit 7).
+```
+
+---
+
+### 33.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- `src/frontend/src/features/auth/__tests__/LoginPage.test.tsx`: bổ sung `directLoginRoutes` (không bọc `RedirectIfAuthenticated`) và 2 ca kiểm thử điều hướng sau đăng nhập của `ADMINISTRATOR`.
+- `src/frontend/src/features/auth/__tests__/AuthCallbackPage.test.tsx`: bổ sung 2 ca kiểm thử cho `ADMINISTRATOR` sau Google OAuth callback (`/admin` mặc định/khi redirect ngoài `/admin/*`, giữ `/admin/reports`).
+- `src/frontend/src/features/auth/__tests__/ReauthConfirmPage.test.tsx`: giữ nguyên 5 ca standalone không có `<AuthProvider>` và bổ sung 2 ca dùng `renderWithAuth` + `signedInHandler({ role: 'ADMINISTRATOR' })` kiểm tra link về `/admin`.
+- `src/frontend/src/features/auth/pages/LoginPage.tsx` & `src/frontend/src/features/auth/pages/AuthCallbackPage.tsx`: chuyển sang `postSignInPath(..., redirect)` và bỏ import `safeRedirect` thừa.
+- `src/frontend/src/features/auth/hooks/useSignOut.ts`: thêm tham số `redirectTo = '/'` gọi `leaveTo(redirectTo)`.
+- `src/frontend/src/features/auth/strings.vi.ts` & `src/frontend/src/features/auth/pages/ReauthConfirmPage.tsx`: thêm `strings.reauthConfirm.toAdmin` (`'Về bảng điều khiển'`) và dùng `useContext(AuthContext)` + `hasRole` điều hướng `ADMINISTRATOR` về `/admin`.
+
+---
+
+### 33.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+- **Kiểm chứng RED thực chất:** Phát hiện lần chạy RED đầu (`task-169`) có `LoginPage.test.tsx` PASS do `RedirectIfAuthenticated` đã tự chuyển hướng khi `signIn(auth)` cập nhật context; tách `directLoginRoutes` cho 2 test mới của `LoginPage` để xác minh cả 3 file test đều FAIL đúng nguyên nhân (`3 failed (3) | 5 failed | 29 passed (34)`) trước khi thực hiện Commit 6 (`9d25fcbe81ebb57005d02831065bdf12aca26915`).
+- **Kiểm chứng GREEN & Lint toàn module `auth`:** Xác nhận `npx vitest run src/features/auth` đạt `14 passed (14) | 134 passed (134)` và `npm run lint` đạt `0 errors` (`4 warnings` có sẵn ngoài phạm vi), sau đó thực hiện Commit 7 (`74bb9e2348c5f7ff01f45beedcafb021c8cdc2fb`).
+
+---
+
+## Mục 34: Cập nhật sidebar `AdminLayout` (nút Đăng xuất, ẩn link công khai, logo `/admin`) theo TDD Red → Green (Phiên 4)
+
+### 34.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 34** \| **Ngày thực hiện:** 2027-01-01 (18:02 – 18:04 ICT — theo thời gian phiên làm việc và 2 mốc commit `267cddeb`, `0f7c23a2`) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | Phiên 4 / Commit 9 (RED) & Commit 10 (GREEN) (`fix/ADMIN`, tasks `T091`, `T092` trong `specs/100-admin-moderation/tasks.md`): Cô lập sidebar `AdminLayout` cho `ADMINISTRATOR` và thêm nút `"Đăng xuất"` responsive |
+| **Tài liệu & Mã nguồn liên quan** | `src/frontend/src/features/admin/__tests__/AdminLayoutAndGuards.test.tsx`, `src/frontend/src/features/admin/strings.vi.ts`, `src/frontend/src/features/admin/components/AdminLayout.tsx`, `src/frontend/src/styles/wikicook-web.css` (đọc ngữ cảnh từ `useSignOut.ts`, `navigation.ts`, `AppLayout.auth.test.tsx`, `Icon.tsx`) |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Vitest `v3.2.7`, ESLint, Git CLI |
+| **Mục đích làm việc** | Cập nhật `AdminLayout` để tài khoản `ADMINISTRATOR` có nút `"Đăng xuất"` (sau đăng xuất chuyển về `/login`), ẩn liên kết `"Về trang công khai"` và logo trỏ về `/admin`, đồng thời giữ nguyên logo `/`, `"Về trang công khai"` (và đăng xuất về `/`) cho `MODERATOR`, kèm CSS `.admin-layout__logout` tương thích màn hình hẹp. |
+| **Nhánh Git** | `fix/ADMIN` (Commit 9 RED: `267cddeb8798838ecf24476d34e239de2671c0a3`; Commit 10 GREEN: `0f7c23a2646fc33feab17bc793919d9be617e94c`) |
+| **Minh chứng (Evidence)** | Commit 9 (`267cddeb` lúc `2027-01-01 18:03:06 +0700`, 1 file test `+59`); Commit 10 (`0f7c23a2` lúc `2027-01-01 18:04:49 +0700`, 3 file source `+16/-4`); Vitest RED (`1 failed (1) \| 2 failed \| 4 passed (6)`); Vitest GREEN toàn bộ `src/features/admin` (`6 passed (6) \| 18 passed (18)`) và `npm run lint` (`0 errors`, `4 warnings` có sẵn ngoài phạm vi); phiên Antigravity cục bộ `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`; ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 01/01/2027 (18:02–18:04 ICT, phiên `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`); prompt: bổ sung test TDD RED cho sidebar `AdminLayout` (`ADMINISTRATOR` và `MODERATOR`) vào `AdminLayoutAndGuards.test.tsx` và xác nhận FAIL đúng dự kiến, sau Commit 9 thì cập nhật `admin/strings.vi.ts`, `AdminLayout.tsx` và `wikicook-web.css` rồi chạy `src/features/admin` và `npm run lint`; AI viết bộ test mock `leaveTo` (tinh chỉnh matcher `/Wiki\s*Cook/i` khớp accessible name thực tế) và cài đặt các thay đổi UI/CSS tương ứng; sinh viên kiểm chứng kết quả RED (`2 failed | 4 passed`), commit `267cddeb`, kiểm chứng GREEN (`6/6` file, `18/18` test PASS, ESLint `0 errors`) và commit `0f7c23a2` trên nhánh `fix/ADMIN`.
+
+---
+
+### 34.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2027-01-01 18:02 ICT — Bước TDD RED, Commit 9):
+Hãy đọc các file sau để nắm chính xác code hiện tại và chuẩn giao diện/test của Admin:
+1. src/frontend/src/features/admin/strings.vi.ts
+2. src/frontend/src/features/admin/components/AdminLayout.tsx
+3. src/frontend/src/features/admin/__tests__/AdminLayoutAndGuards.test.tsx
+4. src/frontend/src/features/auth/hooks/useSignOut.ts
+5. src/frontend/src/features/auth/lib/navigation.ts
+6. src/frontend/src/features/auth/__tests__/AppLayout.auth.test.tsx (xem cách mock `../lib/navigation` với `leaveTo`)
+7. src/frontend/src/shared/ui/Icon.tsx
+8. src/frontend/src/styles/wikicook-web.css (dòng 180–215 về `.admin-layout` và `.admin-layout__account`)
+
+Nhiệm vụ (Bước TDD RED — Commit 9 — CHỈ sửa `AdminLayoutAndGuards.test.tsx`, CHƯA sửa production code):
+Trong `src/frontend/src/features/admin/__tests__/AdminLayoutAndGuards.test.tsx`:
+- Mock `@/features/auth/lib/navigation` (`leaveTo: vi.fn()`).
+- Bổ sung kiểm chứng cho `ADMINISTRATOR`:
+  1. Trong sidebar (`complementary`), logo `WikiCook` có `href="/admin"` (không phải `/`).
+  2. Link `"Về trang công khai"` KHÔNG xuất hiện trong DOM khi đăng nhập bằng `ADMINISTRATOR`.
+  3. Có nút `"Đăng xuất"` trong sidebar; khi bấm nút `"Đăng xuất"`, gọi `POST /api/v1/auth/logout` và gọi `leaveTo('/login')`.
+- Bổ sung kiểm chứng cho `MODERATOR`:
+  1. Vẫn thấy logo `href="/"` và vẫn thấy link `"Về trang công khai"` (`href="/"`).
+  2. Có nút `"Đăng xuất"` trong sidebar; khi bấm sẽ gọi `POST /api/v1/auth/logout` và gọi `leaveTo('/')`.
+
+Chạy:
+`cd src/frontend; npx vitest run src/features/admin/__tests__/AdminLayoutAndGuards.test.tsx`
+Xác nhận các assertion mới FAIL đúng như mong đợi, rồi dừng lại để tôi commit RED (Commit 9).
+
+Prompt 2 (2027-01-01 18:03 ICT — Bước TDD GREEN, Commit 10):
+Bây giờ hãy thực hiện bước TDD GREEN (Commit 10):
+1. Trong `src/frontend/src/features/admin/strings.vi.ts`:
+   - Thêm `signOut: 'Đăng xuất',` vào `strings.sidebar`.
+2. Trong `src/frontend/src/features/admin/components/AdminLayout.tsx`:
+   - Import `useSignOut` từ `@/features/auth/hooks/useSignOut` và `Icon` từ `@/shared/ui/Icon`.
+   - Khởi tạo `const handleSignOut = useSignOut(isAdministrator ? '/login' : '/');`.
+   - Đổi logo ở đầu sidebar: `<Link className="wk-logo" to={isAdministrator ? '/admin' : '/'} style={{ padding: '0 12px 16px' }}>Wiki<span>Cook</span></Link>`.
+   - Trong `.admin-layout__account`:
+     * Giữ hiển thị `{account.displayName} · {account.role}`.
+     * Chỉ hiển thị `<Link to="/" className="wk-navlink">{strings.sidebar.backToSite}</Link>` khi `!isAdministrator`.
+     * Luôn hiển thị nút `<button type="button" className="wk-navlink admin-layout__logout" onClick={handleSignOut}><Icon name="logout" />{strings.sidebar.signOut}</button>`.
+3. Trong `src/frontend/src/styles/wikicook-web.css`:
+   - Thêm CSS cho `.admin-layout__logout` (`width: 100%; background: none; border: 0; text-align: left; cursor: pointer; font: inherit;`) để giống hệt `.wk-navlink` trên desktop, và trong `@media (max-width:900px)` thêm `.admin-layout__account .admin-layout__logout{width:auto}` để không chiếm hết hàng trên mobile `360px`.
+4. Chạy kiểm tra trong `src/frontend`:
+   - `npx vitest run src/features/admin`
+   - `npm run lint`
+5. Dừng lại báo cáo kết quả thực tế để tôi commit GREEN (Commit 10).
+```
+
+---
+
+### 34.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- `src/frontend/src/features/admin/__tests__/AdminLayoutAndGuards.test.tsx`: mock `@/features/auth/lib/navigation` (`leaveTo: vi.fn()`) và bổ sung 2 test kiểm chứng sidebar `AdminLayout` cho `ADMINISTRATOR` và `MODERATOR`.
+- `src/frontend/src/features/admin/strings.vi.ts`: thêm nhãn `sidebar.signOut: 'Đăng xuất'`.
+- `src/frontend/src/features/admin/components/AdminLayout.tsx`: gắn `useSignOut(isAdministrator ? '/login' : '/')`, đổi `to` của logo theo `isAdministrator`, ẩn link `"Về trang công khai"` khi `isAdministrator`, và thêm nút `"Đăng xuất"` kèm `<Icon name="logout" />`.
+- `src/frontend/src/styles/wikicook-web.css`: bổ sung style `.admin-layout__logout` và `.admin-layout__account .admin-layout__logout` trong `@media (max-width:900px)`.
+
+---
+
+### 34.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+- **Kiểm chứng RED đúng nguyên nhân:** Lần chạy đầu (`18:02:32 ICT`) cho thấy `<Link className="wk-logo">Wiki<span>Cook</span></Link>` có accessible name `"Wiki Cook"`; sau khi chỉnh selector `/Wiki\s*Cook/i`, lần chạy lại (`18:02:50 ICT`) xác nhận FAIL đúng `href="/"` thay vì `"/admin"` ở `ADMINISTRATOR` và thiếu nút `"Đăng xuất"` ở `MODERATOR` (`1 failed | 2 failed | 4 passed (6)`), sau đó thực hiện Commit 9 (`267cddeb8798838ecf24476d34e239de2671c0a3`).
+- **Kiểm chứng GREEN & ESLint toàn module `admin`:** Xác nhận `npx vitest run src/features/admin` đạt `6 passed (6) | 18 passed (18)` và `npm run lint` đạt `0 errors` (`4 warnings` có sẵn ngoài phạm vi), sau đó thực hiện Commit 10 (`0f7c23a2646fc33feab17bc793919d9be617e94c`).
+
+---
+
+## Mục 35: Cô lập router ứng dụng cho `ADMINISTRATOR` (`App.test.tsx` & `routes.tsx`) theo TDD Red → Green (Phiên 5)
+
+### 35.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 35** \| **Ngày thực hiện:** 2027-01-01 (18:06 – 18:13 ICT — theo thời gian phiên làm việc và 2 mốc commit `f3e22da4`, `62fe2245`) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | Phiên 5 / Commit 12 (RED) & Commit 13 (GREEN) (`fix/ADMIN`, tasks `T093`, `T094` trong `specs/100-admin-moderation/tasks.md`): Khóa toàn bộ route ngoài `/admin/*` và URL sai bên trong `/admin/*` cho `ADMINISTRATOR` |
+| **Tài liệu & Mã nguồn liên quan** | `src/frontend/src/app/App.test.tsx`, `src/frontend/src/app/routes.tsx` (đọc đối chiếu `AppLayout.tsx`, `NotFoundPage.tsx`, `guards.tsx`, `AdminLayoutAndGuards.test.tsx`, `AdminDashboardPage.tsx`, `test/setup.ts`) |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Vitest `v3.2.7`, ESLint, TypeScript `tsc -b`, Vite `6.4.5`, Git CLI |
+| **Mục đích làm việc** | Kiểm chứng và hiện thực cơ chế cô lập `ADMINISTRATOR` ở tầng router (`RedirectAdminToDashboard` bọc `cooking/:recipeId` và `AppLayout`, kèm route catch-all `*` trong `/admin` chuyển về `/admin`), đảm bảo không gây regression ở toàn bộ các module `010`–`100` và giữ nguyên truy cập cho `MODERATOR`. |
+| **Nhánh Git** | `fix/ADMIN` (Commit 12 RED: `f3e22da45dfeaeddf8412fc07ccf99c943cdce66`; Commit 13 GREEN: `62fe224535011851c418dd0474961a5364b5b412`) |
+| **Minh chứng (Evidence)** | Commit 12 (`f3e22da4` lúc `2027-01-01 18:09:52 +0700`, 1 file test `+65/-1`); Commit 13 (`62fe2245` lúc `2027-01-01 18:13:43 +0700`, 1 file source `+43/-37`); Vitest RED `App.test.tsx` (`1 failed (1) \| 12 failed \| 16 passed (28)`); kết quả GREEN toàn bộ cổng Frontend: `npm run lint` (`0 errors`, `4 warnings` có sẵn ngoài phạm vi), `npm test` (`171 passed (171)` file \| `1478 passed (1478)` test), `npm run build` (`✓ built in 3.27s`, exit code `0`); phiên Antigravity cục bộ `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`; ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 01/01/2027 (18:06–18:13 ICT, phiên `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`); prompt: bổ sung suite `ADMINISTRATOR isolation to /admin/*` vào `App.test.tsx` (11 route ngoài admin, `/admin/khong-ton-tai`, và parity cho `MODERATOR`) và xác nhận FAIL, sau Commit 12 thì bọc `cooking/:recipeId` và `AppLayout` bằng `RedirectAdminToDashboard` kèm catch-all `*` trong `/admin` tại `routes.tsx`, rồi chạy toàn bộ `npm run lint`, `npm test` và `npm run build`; AI viết test (bổ sung fallback MSW `/api/v1/*` trong `beforeEach` do `test/setup.ts` bật `onUnhandledRequest: 'error'` ở bước RED) và cập nhật `routes.tsx`; sinh viên kiểm chứng RED (`12 failed | 16 passed`), commit `f3e22da4`, kiểm chứng xanh toàn repo Frontend (`171/171` file, `1478/1478` test PASS, lint `0 errors`, build `3.27s`) và commit `62fe2245` trên nhánh `fix/ADMIN`.
+
+---
+
+### 35.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2027-01-01 18:06 ICT — Bước TDD RED, Commit 12):
+Hãy đọc các file sau để nắm chính xác cấu trúc routing và test của ứng dụng:
+1. src/frontend/src/app/routes.tsx
+2. src/frontend/src/app/AppLayout.tsx
+3. src/frontend/src/app/NotFoundPage.tsx
+4. src/frontend/src/app/App.test.tsx
+5. src/frontend/src/features/auth/guards.tsx
+6. src/frontend/src/features/admin/__tests__/AdminLayoutAndGuards.test.tsx
+
+Nhiệm vụ (Bước TDD RED — Commit 12 — CHỈ sửa test, CHƯA sửa `routes.tsx`):
+Trong `src/frontend/src/app/App.test.tsx`, thêm một `describe('ADMINISTRATOR isolation to /admin/*')` dùng `signedInHandler({ role: 'ADMINISTRATOR' })` và mock `GET /api/v1/admin/dashboard` (và các API admin tối thiểu nếu cần) để kiểm tra:
+1. Khi `ADMINISTRATOR` mở các URL ngoài admin gồm: `'/'`, `'/search?q=pho'`, `'/meal-planner'`, `'/shopping-list'`, `'/saved'`, `'/profile'`, `'/recipes/1'`, `'/profiles/2'`, `'/cooking/1'`, `'/access-denied'`, `'/khong-ton-tai'` → `router.state.location.pathname` chuyển ngay về `'/admin'` và hiển thị heading `'Bảng điều khiển'` (KHÔNG render `'Hôm nay nấu gì?'` hay header `'Điều hướng chính'` của `AppLayout`).
+2. Khi `ADMINISTRATOR` mở URL sai trong admin như `'/admin/khong-ton-tai'` → chuyển về `'/admin'` (không rơi xuống `NotFoundPage` có link `'Về trang chủ'`).
+3. Khi `MODERATOR` mở `'/'` → vẫn vào được `'Hôm nay nấu gì?'` và vẫn thấy link `'Quản trị'` trên `AppLayout` (không bị ảnh hưởng bởi khóa dành riêng cho `ADMINISTRATOR`).
+
+Chạy:
+`cd src/frontend; npx vitest run src/app/App.test.tsx`
+Xác nhận các test mới FAIL đúng dự kiến (do `routes.tsx` chưa bọc `RedirectAdminToDashboard`), rồi dừng lại để tôi commit RED (Commit 12).
+
+Prompt 2 (2027-01-01 18:10 ICT — Bước TDD GREEN, Commit 13):
+Bây giờ hãy thực hiện bước TDD GREEN (Commit 13):
+1. Trong `src/frontend/src/app/routes.tsx`:
+   - Import `RedirectAdminToDashboard` từ `@/features/auth/guards`.
+   - Bọc route `cooking/:recipeId` bằng `<RedirectAdminToDashboard />` (dạng layout route `{ element: <RedirectAdminToDashboard />, children: [{ path: 'cooking/:recipeId', element: <CookingPage /> }] }`).
+   - Bọc route `<AppLayout />` bằng `<RedirectAdminToDashboard />` (dạng layout route `{ element: <RedirectAdminToDashboard />, children: [{ element: <AppLayout />, children: [...] }] }`).
+   - Bên trong `path: 'admin'` -> `<AdminLayout />` children, thêm `{ path: '*', element: <Navigate to="/admin" replace /> }` để URL sai dạng `/admin/...` không rơi ra `NotFoundPage` bên ngoài.
+2. Chạy toàn bộ cổng chất lượng Frontend trong `src/frontend`:
+   - `npm run lint`
+   - `npm test` (chạy TOÀN BỘ bộ test Vitest của toàn repo frontend để đảm bảo không có bất kỳ regression nào ở các module 010..100)
+   - `npm run build`
+3. Nếu phát hiện bất kỳ test cũ nào bị ảnh hưởng (nếu có), phân tích nguyên nhân trước khi xử lý và báo cáo trung thực. Dừng lại để tôi commit GREEN (Commit 13).
+```
+
+---
+
+### 35.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- `src/frontend/src/app/App.test.tsx`: bổ sung suite `ADMINISTRATOR isolation to /admin/*` kiểm tra 11 đường dẫn ngoài admin, đường dẫn sai `/admin/khong-ton-tai`, và parity cho `MODERATOR` trên `/`.
+- `src/frontend/src/app/routes.tsx`: import `RedirectAdminToDashboard`, bọc `cooking/:recipeId` và `<AppLayout />` bằng `<RedirectAdminToDashboard />`, và bổ sung `{ path: '*', element: <Navigate to="/admin" replace /> }` trong `<AdminLayout />`.
+
+---
+
+### 35.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+- **Kiểm chứng RED cô lập router:** Xác nhận `npx vitest run src/app/App.test.tsx` ở bước RED trả về `1 failed (1) | 12 failed | 16 passed (28)` (`15` test cũ `app shell` và `1` test `MODERATOR` PASS; đúng `12` test cô lập `ADMINISTRATOR` FAIL vì thiếu guard trên `routes.tsx`), sau đó thực hiện Commit 12 (`f3e22da45dfeaeddf8412fc07ccf99c943cdce66`).
+- **Kiểm chứng toàn bộ cổng chất lượng Frontend (0 regression):** Sau khi cập nhật `routes.tsx`, chạy và xác nhận đạt cả 3 cổng: `npm run lint` (`0 errors`, `4 warnings` có sẵn ngoài phạm vi), `npm test` (`171 passed (171)` file test | `1478 passed (1478)` test cases), và `npm run build` (`✓ built in 3.27s`), sau đó thực hiện Commit 13 (`62fe224535011851c418dd0474961a5364b5b412`).
+
+---
+
+## Mục 36: Kiểm thử E2E Playwright cô lập `ADMINISTRATOR` vào `/admin/*` và nghiệm thu cuối nhánh `fix/ADMIN` (Phiên 6)
+
+### 36.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 36** \| **Ngày thực hiện:** 2027-01-01 (trong khoảng sau commit `474c3197` lúc 18:18:49 +0700 đến commit `5d2b723b` lúc 18:26:05 +0700 — ICT) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | Phiên 6 / Commit 15 (`fix/ADMIN`, task `T095` trong `specs/100-admin-moderation/tasks.md`): Mở rộng `FakeAuthApi` hỗ trợ khởi tạo theo `role`, viết Playwright E2E `admin-isolation.spec.ts` kiểm chứng trực tiếp trên trình duyệt desktop & `360 x 640`, và đối soát cổng chất lượng cuối nhánh |
+| **Tài liệu & Mã nguồn liên quan** | `src/frontend/e2e/fakeAuthApi.ts`, `src/frontend/e2e/admin-isolation.spec.ts` (đối chiếu `src/frontend/e2e/auth-profile.spec.ts`, `src/frontend/playwright.config.ts`, `src/frontend/src/app/routes.tsx`, `src/frontend/src/features/admin/components/AdminLayout.tsx`) |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Playwright (Chromium v1248), ESLint, TypeScript `tsc -p tsconfig.e2e.json`, Git CLI |
+| **Mục đích làm việc** | Bổ sung kiểm thử E2E trình duyệt thực tế cho toàn bộ luồng cô lập `ADMINISTRATOR` (đăng nhập từ `/login?redirect=%2Fmeal-planner`, điều hướng sidebar 9 màn hình, ẩn `"Về trang công khai"`, logo về `/admin`, chặn truy cập các route ngoài `/admin/*` và `/admin/khong-ton-tai`, đăng xuất về `/login`, hiển thị trên viewport `360 x 640`), đồng thời đảm bảo `MODERATOR` giữ nguyên hành vi cũ và không gây hồi quy cho `auth-profile.spec.ts`. |
+| **Nhánh Git** | `fix/ADMIN` (Commit 15 E2E: `5d2b723bf3da95edf4a124d0056a942bf36bb686`) |
+| **Minh chứng (Evidence)** | Commit 15 (`5d2b723b` lúc `2027-01-01 18:26:05 +0700`, 2 file `+202/-4`); `npm run lint` (`0 errors`, `4 warnings` có sẵn ngoài phạm vi); `npx tsc -p tsconfig.e2e.json --noEmit` (mã thoát `0`); `npx playwright test e2e/admin-isolation.spec.ts e2e/auth-profile.spec.ts` ngoài sandbox đạt `29 passed (14.6s), 1 skipped` (`6/6` passed trong `admin-isolation.spec.ts`; `23 passed, 1 skipped` trong `auth-profile.spec.ts` với `1 skipped` là `test.fixme` có sẵn tại dòng 216); `git diff --no-index -- specs src/specs` (`0` diff, mã thoát `0`); `git log --oneline -n 16` xác nhận chuỗi 15 commit sạch phía trên `54b4ce99`; phiên Antigravity cục bộ `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`; ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 01/01/2027 (sau commit `474c3197` lúc 18:18:49 ICT đến commit `5d2b723b` lúc 18:26:05 ICT, phiên `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`); prompt: mở rộng `FakeAuthApi` trong `src/frontend/e2e/fakeAuthApi.ts` với tùy chọn `role`, tạo `src/frontend/e2e/admin-isolation.spec.ts` kiểm tra trực tiếp hành vi `ADMINISTRATOR` và `MODERATOR` trên desktop và `360 x 640`, sau đó chạy `npm run lint` và Playwright E2E cho cả `admin-isolation.spec.ts` lẫn `auth-profile.spec.ts`; AI cập nhật `fakeAuthApi.ts` (giữ mặc định `MEMBER`), viết 6 ca E2E trong `admin-isolation.spec.ts` kèm mock API quản trị/công thức, tải Chromium cục bộ ngoài repo và chạy kiểm thử ngoài sandbox do sandbox Windows chặn loopback; sinh viên nghiệm thu, commit `5d2b723b` và kiểm chứng cuối nhánh (`lint` `0 errors`, `tsc` E2E mã thoát `0`, Playwright `29 passed, 1 skipped`, `specs/` mirror `0` diff, `git log --oneline -n 16`).
+
+---
+
+### 36.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2027-01-01, Phiên 6 — Kiểm thử E2E Playwright, Commit 15):
+Hãy đọc các file E2E hiện có để viết bài kiểm thử Playwright đúng chuẩn repo:
+1. src/frontend/e2e/fakeAuthApi.ts
+2. src/frontend/e2e/auth-profile.spec.ts
+3. src/frontend/playwright.config.ts (nếu có trong `src/frontend/` — hãy kiểm tra cấu hình chạy `npm run e2e`)
+4. src/frontend/src/app/routes.tsx
+5. src/frontend/src/features/admin/components/AdminLayout.tsx
+
+Nhiệm vụ (Commit 15):
+1. Kiểm tra `FakeAuthApi` trong `src/frontend/e2e/fakeAuthApi.ts`: nếu cần hỗ trợ khởi tạo theo `role?: 'MEMBER' | 'CONTRIBUTOR' | 'MODERATOR' | 'ADMINISTRATOR'` (mặc định vẫn là `'MEMBER'` để không đổi hành vi các spec E2E cũ!), hãy mở rộng nhẹ `Options` của `FakeAuthApi` và trả payload phù hợp (hoặc route mock `/api/v1/admin/**` trực tiếp trong file spec mới).
+2. Tạo `src/frontend/e2e/admin-isolation.spec.ts` kiểm tra trực tiếp trên trình duyệt:
+   - Đăng nhập bằng tài khoản `ADMINISTRATOR` từ `/login` → tự động vào `/admin` (hiển thị `'Bảng điều khiển'`).
+   - Có đủ các mục quản trị trong sidebar và chuyển qua lại được (vd `/admin/users`, `/admin/taxonomy`, `/admin/audit-logs`).
+   - Không có link `'Về trang công khai'` trong sidebar; bấm logo `WikiCook` vẫn ở `/admin`.
+   - Thử điều hướng trực tiếp tới `/`, `/search`, `/meal-planner`, `/profile`, `/cooking/1` → đều tự động chuyển về `/admin`.
+   - Bấm nút `'Đăng xuất'` trong sidebar Admin → gọi `POST /api/v1/auth/logout` và chuyển về `/login`.
+   - Trên viewport `360 x 640`, nút `'Đăng xuất'` hiển thị gọn gàng và không gây tràn ngang (`scrollWidth <= clientWidth`).
+   - Với tài khoản `MODERATOR`, vẫn thấy `'Về trang công khai'` và vẫn vào được `/`.
+3. Chạy kiểm tra:
+   - `cd src/frontend; npm run lint`
+   - `npx playwright test e2e/admin-isolation.spec.ts` (và chạy lại `e2e/auth-profile.spec.ts` để chắc chắn không hồi quy).
+4. Dừng lại báo cáo kết quả thực tế để tôi commit (Commit 15).
+```
+
+---
+
+### 36.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- `src/frontend/e2e/fakeAuthApi.ts`: export `Role = 'MEMBER' | 'CONTRIBUTOR' | 'MODERATOR' | 'ADMINISTRATOR'`, gán kiểu `role: Role` trong `Account`, thêm `role?: Role` vào `Options` (mặc định `'MEMBER'`), khởi tạo `this.role` trong constructor và trả `this.role` trong `POST /auth/login` và `/me/profile`.
+- `src/frontend/e2e/admin-isolation.spec.ts` (`192` dòng): tạo helper `setupAdminE2E` lắp `FakeAuthApi` cùng route mock cho `**/api/v1/admin/**` và `**/api/v1/recipes/**`, bổ sung `5` ca `[desktop]` (đăng nhập từ `/login?redirect=%2Fmeal-planner` → `/admin`; kiểm tra 9 liên kết sidebar, vắng mặt `"Về trang công khai"`, điều hướng `/admin/users` · `/admin/taxonomy` · `/admin/audit-logs`, click `a.wk-logo` giữ ở `/admin`; điều hướng trực tiếp `/`, `/search?q=pho`, `/meal-planner`, `/profile`, `/cooking/1`, `/admin/khong-ton-tai` đều chuyển về `/admin` và không gọi `GET /me/profile`; đăng xuất gọi `POST /auth/logout` → `/login`; parity cho `MODERATOR` thấy `"Về trang công khai"` và truy cập `/`) cùng `1` ca `[phone]` gắn tag `@phone` kiểm tra trên `360 x 640` (`overflow <= 0`, `boundingBox` trong `360px` và đăng xuất về `/login`).
+
+---
+
+### 36.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+- **Môi trường trình duyệt Playwright & kiểm tra hồi quy E2E:** Khi chạy Playwright lần đầu phát hiện máy chưa có binary trình duyệt và sandbox Windows chặn loopback tới `http://localhost:5175`; đã tải Chromium (`npx playwright install chromium` vào `C:\Users\ADMIN\AppData\Local\ms-playwright\chromium-1248`, ngoài repo), dọn file `src/frontend/debug.log` tạm sinh ra từ lần thử trong sandbox, và chạy `npx playwright test e2e/admin-isolation.spec.ts e2e/auth-profile.spec.ts` ngoài sandbox trên mã nguồn Commit 15 (`5d2b723b`) đạt **29 passed (14.6s), 1 skipped** (`6/6` passed ở `admin-isolation.spec.ts`; `23 passed, 1 skipped` ở `auth-profile.spec.ts` với `1` ca skip là `test.fixme` có sẵn tại dòng 216 cho `FR-024a role change notice`).
+- **Kiểm chứng ESLint & TypeScript E2E:** Sau Commit 15 (`5d2b723b`), `npm run lint` đạt **0 errors, 4 warnings** (`react-refresh/only-export-components` có sẵn ngoài phạm vi tại `src/app/CookingRuntimeProvider.tsx`, `src/features/collections/__tests__/helpers.tsx`, `src/features/cooking-mode/runtime/CookingRuntimeProvider.tsx`) và `npx tsc -p tsconfig.e2e.json --noEmit` đạt mã thoát `0` (bộ Vitest `171 passed (171)` file \| `1478 passed (1478)` test và `npm run build` `3.27s` đã được xác nhận xanh tại Commit 13 `62fe2245`).
+- **Kiểm tra cuối nhánh `fix/ADMIN`:** `git diff --no-index -- specs src/specs` trả về `0` khác biệt (mã thoát `0`), và `git log --oneline -n 16` xác nhận đầy đủ chuỗi 15 commit sạch phía trên `54b4ce99 Merge pull request #240 from ThanhDu14/chore/remove-ai-lambda`:
+  - `63c7267d` (Commit 1: cập nhật spec `010`/`100` & mirror 0-diff) → `5fa07ee4` (Commit 2: AI log Phiên 1)
+  - `2208c8d2` (Commit 3: TDD RED `safeRedirect`/`guards`) → `0266a27f` (Commit 4: TDD GREEN `postSignInPath`/`RedirectAdminToDashboard`) → `87ac5dcd` (Commit 5: AI log Phiên 2)
+  - `9d25fcbe` (Commit 6: TDD RED `LoginPage`/`AuthCallbackPage`/`ReauthConfirmPage`) → `74bb9e23` (Commit 7: TDD GREEN điều hướng auth & `useSignOut`) → `1d7ffafd` (Commit 8: AI log Phiên 3)
+  - `267cddeb` (Commit 9: TDD RED `AdminLayout` sidebar) → `0f7c23a2` (Commit 10: TDD GREEN nút `"Đăng xuất"`, logo `/admin`, ẩn link công khai) → `44e0557e` (Commit 11: AI log Phiên 4)
+  - `f3e22da4` (Commit 12: TDD RED `App.test.tsx`) → `62fe2245` (Commit 13: TDD GREEN cô lập `routes.tsx`) → `474c3197` (Commit 14: AI log Phiên 5)
+  - `5d2b723b` (Commit 15: Playwright E2E `fakeAuthApi.ts` & `admin-isolation.spec.ts`), chuẩn bị Commit 16 là nhật ký AI này.
+  - Không thay đổi RBAC / `RoleHierarchy` ở Backend trong toàn bộ nhánh `fix/ADMIN`.

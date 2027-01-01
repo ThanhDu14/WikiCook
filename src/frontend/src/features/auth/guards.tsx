@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Navigate, Outlet, useLocation, useSearchParams } from 'react-router-dom';
-import { loginPathFor, safeRedirect } from '@/shared/api/safeRedirect';
+import { loginPathFor, postSignInPath } from '@/shared/api/safeRedirect';
 import { useAuth } from './useAuth';
 import { hasRole } from './lib/roles';
 import type { Role } from './types';
@@ -42,12 +42,25 @@ export function RequireRole({ minRole, children }: { minRole: Role; children?: R
   );
 }
 
-/** For `/login` and `/register`: a user who is already signed in goes where `?redirect=` says, or home (Edge: Already signed in). */
+/** For `/login` and `/register`: a user who is already signed in goes where `?redirect=` says, or home (`ADMINISTRATOR` goes to `/admin`). */
 export function RedirectIfAuthenticated({ children }: { children?: ReactNode }) {
-  const { status } = useAuth();
+  const { status, account } = useAuth();
   const [params] = useSearchParams();
 
   if (status === 'loading') return <Waiting />;
-  if (status === 'authenticated') return <Navigate to={safeRedirect(params.get('redirect'))} replace />;
+  if (status === 'authenticated') {
+    return <Navigate to={postSignInPath(account?.role, params.get('redirect'))} replace />;
+  }
+  return <>{children ?? <Outlet />}</>;
+}
+
+/** Keeps signed-in `ADMINISTRATOR` accounts inside `/admin/*` while leaving `MODERATOR`, lower roles, guests, and offline sessions untouched. */
+export function RedirectAdminToDashboard({ children }: { children?: ReactNode }) {
+  const { status, account } = useAuth();
+
+  if (status === 'loading') return <Waiting />;
+  if (status === 'authenticated' && account?.role === 'ADMINISTRATOR') {
+    return <Navigate to="/admin" replace />;
+  }
   return <>{children ?? <Outlet />}</>;
 }

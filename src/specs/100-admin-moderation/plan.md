@@ -78,7 +78,7 @@ The **100-admin-moderation** module delivers WikiCook's centralized content mode
 
 ```text
 specs/100-admin-moderation/
-├── spec.md                     # Clarified feature requirements (US1-US6, FR-001..FR-020, SC-001..SC-006)
+├── spec.md                     # Clarified feature requirements (US1-US6, FR-001..FR-021, SC-001..SC-006)
 ├── research.md                 # Phase 0/1 technical decisions R1-R7 aligned with origin/main
 ├── data-model.md               # V503__admin.sql DDL, domain models, Record DTOs, TypeScript types
 ├── plan.md                     # Implementation plan, Constitution Check & Traceability Matrix
@@ -224,39 +224,50 @@ src/
 │                       ├── AdminFeaturedRecipeControllerIT.java
 │                       └── AdminDashboardAndAuditIT.java
 └── frontend/
+    ├── e2e/
+    │   ├── fakeAuthApi.ts                                              # Optional role support for E2E isolation tests
+    │   └── admin-isolation.spec.ts                                     # Playwright E2E for ADMINISTRATOR admin-only flow
     └── src/
+        ├── shared/api/safeRedirect.ts                                  # Add isAdminAreaPath & postSignInPath
+        ├── styles/wikicook-web.css                                     # Responsive .admin-layout__logout styles (360px+)
         ├── app/
+        │   ├── App.test.tsx                                            # Verify ADMINISTRATOR isolation & MODERATOR parity
         │   ├── AppLayout.tsx                                           # Add "Quản trị" nav link for Moderator/Administrator
-        │   └── routes.tsx                                              # Mount /admin/* routes with RequireRole guards
-        └── features/admin/
-            ├── strings.vi.ts                                           # 100% centralized Vietnamese UI strings
-            ├── types.ts
-            ├── api/
-            │   └── adminApi.ts                                         # Calls shared/api/client.ts exclusively
-            ├── lib/
-            │   └── adminSlotRegistry.ts                                # Extension slot for Spec 090 /admin/nutrition
-            ├── components/
-            │   ├── AdminLayout.tsx                                     # 9-link sidebar with RBAC visibility & queue badges
-            │   └── RejectOrRevisionDialog.tsx                          # AD04 modal for reject / request-revision
-            ├── pages/
-            │   ├── AdminDashboardPage.tsx                              # AD01
-            │   ├── ModerationQueuePage.tsx                             # AD02
-            │   ├── ModerationDetailPage.tsx                            # AD03
-            │   ├── ReportsQueuePage.tsx                                # AD05
-            │   ├── ReportDetailPage.tsx                                # AD06
-            │   ├── IngredientProposalsPage.tsx                         # AD11
-            │   ├── AdminUsersPage.tsx                                  # AD07
-            │   ├── AdminTaxonomyPage.tsx                               # AD08
-            │   ├── AdminFeaturedPage.tsx                               # AD09
-            │   ├── AdminNutritionSlotPage.tsx                          # 090 Sidebar Slot
-            │   └── AdminAuditLogsPage.tsx                              # AD10
-            └── __tests__/
-                ├── AdminLayoutAndGuards.test.tsx
-                ├── ModerationQueueAndDetail.test.tsx
-                ├── ReportsAndProposals.test.tsx
-                ├── AdminUsersPage.test.tsx
-                ├── AdminTaxonomyAndFeatured.test.tsx
-                └── AdminDashboardAndAudit.test.tsx
+        │   └── routes.tsx                                              # Mount /admin/* RequireRole guards, RedirectAdminToDashboard, /admin/* catch-all
+        └── features/
+            ├── auth/
+            │   ├── guards.tsx                                          # Update RedirectIfAuthenticated; add RedirectAdminToDashboard
+            │   ├── hooks/useSignOut.ts                                 # Support configurable redirectTo (e.g., '/login')
+            │   └── pages/                                              # LoginPage, AuthCallbackPage, ReauthConfirmPage -> /admin for ADMINISTRATOR
+            └── admin/
+                ├── strings.vi.ts                                       # 100% centralized Vietnamese UI strings (incl. sidebar.signOut)
+                ├── types.ts
+                ├── api/
+                │   └── adminApi.ts                                     # Calls shared/api/client.ts exclusively
+                ├── lib/
+                │   └── adminSlotRegistry.ts                            # Extension slot for Spec 090 /admin/nutrition
+                ├── components/
+                │   ├── AdminLayout.tsx                                 # 9-link sidebar, role badges, ADMIN sign-out & hidden public exits
+                │   └── RejectOrRevisionDialog.tsx                      # AD04 modal for reject / request-revision
+                ├── pages/
+                │   ├── AdminDashboardPage.tsx                          # AD01
+                │   ├── ModerationQueuePage.tsx                         # AD02
+                │   ├── ModerationDetailPage.tsx                        # AD03
+                │   ├── ReportsQueuePage.tsx                            # AD05
+                │   ├── ReportDetailPage.tsx                            # AD06
+                │   ├── IngredientProposalsPage.tsx                     # AD11
+                │   ├── AdminUsersPage.tsx                              # AD07
+                │   ├── AdminTaxonomyPage.tsx                           # AD08
+                │   ├── AdminFeaturedPage.tsx                           # AD09
+                │   ├── AdminNutritionSlotPage.tsx                      # 090 Sidebar Slot
+                │   └── AdminAuditLogsPage.tsx                          # AD10
+                └── __tests__/
+                    ├── AdminLayoutAndGuards.test.tsx
+                    ├── ModerationQueueAndDetail.test.tsx
+                    ├── ReportsAndProposals.test.tsx
+                    ├── AdminUsersPage.test.tsx
+                    ├── AdminTaxonomyAndFeatured.test.tsx
+                    └── AdminDashboardAndAudit.test.tsx
 ```
 
 **Structure Decision**: Modular monolith feature package `com.wikicook.admin` on the backend and `src/features/admin/` on the frontend, matching `architecture.md` Sections 5.4 and 6.4.
@@ -275,6 +286,7 @@ src/
 8. **Phase 8 — `US6` Analytics Dashboard & Audit Trail (`AD01`, `AD10`, P3)**: TDD unit + Testcontainers ITs first, then `AuditService`/`AuditLogController` filter extensions (`actorId`, `targetType` while preserving `AuditLogDto` 100% unchanged), `GET /api/v1/admin/users/actors?ids=...` (`@AdministratorOnly`) actor lookup, `AdminDashboardRepository`, `AdminDashboardService`, and `AdminDashboardController`.
 9. **Phase 9 — Frontend Admin SPA (`AD01`–`AD11` + `090` Slot) & Vitest Suite**: TDD Vitest component/flow suites first, then `strings.vi.ts`, `types.ts`, `adminApi.ts`, `adminSlotRegistry.ts`, `AdminLayout.tsx`, all 11 screens, `AppLayout.tsx` `"Quản trị"` link, and `routes.tsx` guards.
 10. **Phase 10 — Full Quality Gate Verification & Mirror Sync**: Run `mvn verify` (Surefire + Failsafe Testcontainers + JaCoCo $\ge 70\%$), `npm run lint`, `npm test`, `npm run build`, and verify 0-diff sync with `src/specs/100-admin-moderation/`.
+11. **Follow-up — `ADMINISTRATOR` Admin-Only SPA Isolation (`FR-021`, `010 FR-011`)**: Enforce frontend-only isolation without altering backend RBAC / `RoleHierarchy`: add `isAdminAreaPath` and `postSignInPath` in `safeRedirect.ts`; update `RedirectIfAuthenticated` and add `RedirectAdminToDashboard` in `guards.tsx`; route `LoginPage`, `AuthCallbackPage`, and `ReauthConfirmPage` to `/admin` for `ADMINISTRATOR`; support configurable `redirectTo` in `useSignOut` and add sidebar `"Đăng xuất"` (returning `ADMINISTRATOR` to `/login`), hide `"Về trang công khai"`, and point the logo to `/admin` in `AdminLayout.tsx` (preserving existing behavior for `MODERATOR` and lower roles); wrap public/member/cooking routes with `RedirectAdminToDashboard` and add `/admin/*` catch-all in `routes.tsx`, verified via Vitest TDD and Playwright E2E.
 
 ---
 
@@ -316,6 +328,7 @@ Key architectural trade-offs documented for reviewer clarity:
 | **FR-018** | Non-blocking `RecipePublishedEvent` on `AI_TASK_EXECUTOR` | `RecipeModerationService`, `RecipeEmbeddingEventListener` | `RecipeEmbeddingEventListenerTest`, `AdminModerationControllerIT` |
 | **FR-019** | Forensic `audit_logs` retention + 0% PII + `"Người dùng đã xóa"` | `AuditService` (`AuditLogDto` unchanged), `AdminUserController#lookupActors`, `V102` trigger | `AuditLogIT`, `AdminMigrationAndImmutabilityIT`, `AdminDashboardAndAuditIT` |
 | **FR-020** | Auto-quarantined (`>= 10`) priority & restore rating sync (`UC-070-08`) | `ReviewReportService`, `CommunityModerationService`, `ReportModerationService` | `CommunityModerationServiceTest`, `AdminReportControllerIT` |
+| **FR-021 / 010 FR-011** | `ADMINISTRATOR` SPA isolation to `/admin/*`, sidebar sign-out, `MODERATOR` & backend RBAC unchanged | `safeRedirect.ts`, `guards.tsx`, `LoginPage.tsx`, `AuthCallbackPage.tsx`, `useSignOut.ts`, `ReauthConfirmPage.tsx`, `AdminLayout.tsx`, `routes.tsx` | `safeRedirect.test.ts`, `guards.test.tsx`, `LoginPage.test.tsx`, `AuthCallbackPage.test.tsx`, `ReauthConfirmPage.test.tsx`, `AdminLayoutAndGuards.test.tsx`, `App.test.tsx`, `admin-isolation.spec.ts` |
 | **060 FR-007 / AD11** | Proposed ingredient Approve / Merge (`dietary_notices`) / Reject | `IngredientProposalService`, `IngredientProposalsPage.tsx` | `IngredientProposalServiceTest`, `AdminIngredientProposalControllerIT`, `ReportsAndProposals.test.tsx` |
 | **SC-001..SC-006** | Latency $< 800\text{ms}$, batch $\le 20$, 100% audit, RBAC & OCC `409` | Indexed SQL (`V503`), `@ModeratorOnly` / `@AdministratorOnly` | Full `*IT.java` & Vitest suites |
 
@@ -326,3 +339,4 @@ Key architectural trade-offs documented for reviewer clarity:
 1. **`TC-MAN-100-01` (Concurrent Moderation OCC Conflict — `AD03`)**: Open the same `PENDING` recipe in two browser profiles signed in as Moderator A and Moderator B. Approve in Moderator A's window, then click Reject in Moderator B's window → verify non-blocking `409` banner (*"Nội dung này đã được xử lý bởi Moderator khác..."*) and automatic queue refresh.
 2. **`TC-MAN-100-02` (Append-Only Audit Immutability & GDPR Deletion)**: Run `UPDATE audit_logs SET action = 'TAMPER'` in `psql` → verify PostgreSQL trigger raises `'audit_logs is append-only and cannot be updated or deleted'`. Delete a user row and open `/admin/audit-logs` as Administrator → verify historical rows render `"Người dùng đã xóa"` with zero email/displayName in `details`.
 3. **`TC-MAN-100-03` (Moderator vs Administrator Defense-in-Depth)**: Sign in as Moderator → verify sidebar hides `Danh mục`, `Nổi bật`, `Ước tính dinh dưỡng`, `Nhật ký kiểm toán`; verify `AD11` (`Nguyên liệu đề xuất`) is accessible; verify `AD07` hides role dropdown, permanent ban, and reinstatement buttons; verify direct URL `/admin/taxonomy` redirects to `/access-denied`.
+4. **`TC-MAN-100-04` (`ADMINISTRATOR` Admin-Only SPA Isolation & `MODERATOR` Parity)**: Sign in as `ADMINISTRATOR` (email/password or Google OAuth) → verify auto-redirect to `/admin` (ignoring `?redirect=/meal-planner`, preserving `?redirect=/admin/users`); verify sidebar hides `"Về trang công khai"`, logo points to `/admin`, and `"Đăng xuất"` returns to `/login`; verify navigating to `/`, `/search`, `/meal-planner`, `/profile`, `/cooking/1`, `/access-denied`, or unknown paths redirects back to `/admin`; verify `MODERATOR` retains public/member access and `"Về trang công khai"`.

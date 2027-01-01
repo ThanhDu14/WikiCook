@@ -13,6 +13,7 @@ export const strings = {
     nutrition: 'Ước tính dinh dưỡng',
     auditLogs: 'Nhật ký kiểm toán',
     backToSite: 'Về trang công khai',
+    signOut: 'Đăng xuất',
   },
   common: {
     loading: 'Đang tải dữ liệu…',

@@ -20,10 +20,20 @@ function Landing({ label }: { label: string }) {
   );
 }
 
+const directLoginRoutes: RouteObject[] = [
+  { path: '/login', element: <LoginPage /> },
+  { path: '/', element: <Landing label="home page" /> },
+  { path: '/meal-planner', element: <Landing label="planner page" /> },
+  { path: '/admin', element: <Landing label="admin dashboard" /> },
+  { path: '/admin/users', element: <Landing label="admin users" /> },
+];
+
 const routes: RouteObject[] = [
   { element: <RedirectIfAuthenticated />, children: [{ path: '/login', element: <LoginPage /> }] },
   { path: '/', element: <Landing label="home page" /> },
   { path: '/meal-planner', element: <Landing label="planner page" /> },
+  { path: '/admin', element: <Landing label="admin dashboard" /> },
+  { path: '/admin/users', element: <Landing label="admin users" /> },
   { path: '/account-status', element: <Landing label="status page" /> },
   { path: '/register', element: <Landing label="register page" /> },
 ];
@@ -242,6 +252,36 @@ describe('LoginPage (spec 010 T062)', () => {
     renderWithAuth(routes, '/login');
 
     expect(await screen.findByRole('link', { name: 'Quên mật khẩu?' })).toHaveAttribute('href', '/forgot-password');
+  });
+
+  it('redirects ADMINISTRATOR to /admin after login when no ?redirect= is given (FR-021, 010 FR-011)', async () => {
+    const user = userEvent.setup();
+    server.use(http.post('/api/v1/auth/login', () => authResponse({ role: 'ADMINISTRATOR' })));
+    renderWithAuth(directLoginRoutes, '/login');
+
+    await fill(user);
+    await user.click(screen.getByRole('button', { name: 'Đăng nhập' }));
+
+    expect(await screen.findByText('admin dashboard')).toBeInTheDocument();
+    expect(screen.getByTestId('where')).toHaveTextContent('/admin');
+  });
+
+  it('ignores non-admin ?redirect= for ADMINISTRATOR and preserves /admin/* ?redirect=', async () => {
+    const user = userEvent.setup();
+    server.use(http.post('/api/v1/auth/login', () => authResponse({ role: 'ADMINISTRATOR' })));
+
+    const { unmount } = renderWithAuth(directLoginRoutes, `/login?redirect=${encodeURIComponent('/meal-planner')}`);
+    await fill(user);
+    await user.click(screen.getByRole('button', { name: 'Đăng nhập' }));
+    expect(await screen.findByText('admin dashboard')).toBeInTheDocument();
+    expect(screen.getByTestId('where')).toHaveTextContent('/admin');
+    unmount();
+
+    renderWithAuth(directLoginRoutes, `/login?redirect=${encodeURIComponent('/admin/users')}`);
+    await fill(user);
+    await user.click(screen.getByRole('button', { name: 'Đăng nhập' }));
+    expect(await screen.findByText('admin users')).toBeInTheDocument();
+    expect(screen.getByTestId('where')).toHaveTextContent('/admin/users');
   });
 });
 

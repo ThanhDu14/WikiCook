@@ -103,6 +103,7 @@ export const strings = {
     missingBody: 'Hãy mở lại link trong email, hoặc gửi link mới từ trang bạn đang dùng.',
     failed: 'Chưa xác nhận được. Hãy thử lại.',
     toAccount: 'Về tài khoản của tôi',
+    toAdmin: 'Về bảng điều khiển',
   },
   banner: {
     unverifiedTitle: 'Email của bạn chưa được xác minh',
