@@ -228,6 +228,43 @@ describe('ReviewForm (T058, T061, US1, US2, W-RV02)', () => {
     expect(onSubmit.mock.calls[1][0]).toMatchObject({ rating: 4, comment: 'Món này rất ngon, gia vị vừa vặn!' });
   });
 
+  it.each([
+    ['the scrim', (u: ReturnType<typeof user>) => u.click(screen.getByRole('presentation'))],
+    ['Escape', (u: ReturnType<typeof user>) => u.keyboard('{Escape}')],
+    ['"Đóng"', (u: ReturnType<typeof user>) => u.click(screen.getByRole('button', { name: 'Đóng' }))],
+    ['"Hủy"', (u: ReturnType<typeof user>) => u.click(screen.getByRole('button', { name: 'Hủy' }))],
+  ])('asks before %s throws away what was typed', async (_, leave) => {
+    const { onCancel } = renderForm();
+    const u = user();
+    await u.type(comment(), 'Đang viết dở');
+
+    await leave(u);
+    expect(onCancel).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert')).toHaveTextContent('Bỏ nội dung đang viết?');
+    expect(screen.getByRole('button', { name: 'Viết tiếp' })).toHaveFocus();
+
+    await u.click(screen.getByRole('button', { name: 'Viết tiếp' }));
+    expect(comment()).toHaveValue('Đang viết dở');
+    expect(comment()).toHaveFocus();
+
+    await leave(u);
+    await u.click(screen.getByRole('button', { name: 'Bỏ nội dung' }));
+    expect(onCancel).toHaveBeenCalledTimes(1);
+  });
+
+  it('closes an edit form at once while nothing was changed, and asks after a photo was removed', async () => {
+    const { onCancel } = renderForm({ review: makeReview({ isOwner: true, cooksnaps: [makeCooksnap()] }) });
+    const u = user();
+
+    await u.keyboard('{Escape}');
+    expect(onCancel).toHaveBeenCalledTimes(1);
+
+    await u.click(screen.getByRole('button', { name: 'Xóa ảnh 1' }));
+    await u.keyboard('{Escape}');
+    expect(onCancel).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: 'Viết tiếp' })).toBeInTheDocument();
+  });
+
   it('cancels with "Hủy"', async () => {
     const { onCancel } = renderForm();
 

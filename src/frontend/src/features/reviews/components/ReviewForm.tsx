@@ -25,7 +25,8 @@ interface SubmitError {
 
 /**
  * "Viết đánh giá" / "Chỉnh sửa đánh giá" dialog of W-RV02 (T058, US1-US3): star selector, comment with a live
- * 10..2000 counter, optional tip, Cooksnap uploader. Errors show inline; what the user typed survives a failed submit.
+ * 10..2000 counter, optional tip, Cooksnap uploader. Errors show inline; what the user typed survives a failed submit,
+ * and closing the dialog in any way asks first when something was changed.
  */
 export function ReviewForm({ recipeTitle, review, onSubmit, onCancel }: ReviewFormProps) {
   const ids = useId();
@@ -38,6 +39,15 @@ export function ReviewForm({ recipeTitle, review, onSubmit, onCancel }: ReviewFo
   const [errors, setErrors] = useState<ReviewFormErrors>({});
   const [submitError, setSubmitError] = useState<SubmitError | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [asking, setAsking] = useState(false);
+
+  const dirty =
+    rating !== (review?.rating ?? null) ||
+    comment !== (review?.comment ?? '') ||
+    tip !== (review?.substitutionTip ?? '') ||
+    files.length > 0 ||
+    kept.length !== (review?.cooksnaps ?? []).length;
+  const close = () => (dirty ? setAsking(true) : onCancel());
 
   const submit = async () => {
     const found = validateReview(rating, comment, tip);
@@ -85,7 +95,7 @@ export function ReviewForm({ recipeTitle, review, onSubmit, onCancel }: ReviewFo
   const photosLabel = `${ids}-photos`;
 
   return (
-    <Modal label={title} title={title} subtitle={recipeTitle} onClose={onCancel}>
+    <Modal label={title} title={title} subtitle={recipeTitle} onClose={close}>
       <form className="sx-stack" style={{ gap: 16 }} onSubmit={onFormSubmit} noValidate>
         <div className={`wk-field${errors.rating ? ' is-error' : ''}`}>
           <span className="wk-label" id={ratingLabel}>
@@ -175,23 +185,48 @@ export function ReviewForm({ recipeTitle, review, onSubmit, onCancel }: ReviewFo
           </div>
         )}
 
-        <div className="wk-dialog__actions">
-          <button className="wk-btn wk-btn--secondary" type="button" onClick={onCancel}>
-            {strings.form.cancel}
-          </button>
-          <button
-            className={`wk-btn wk-btn--primary${submitting ? ' is-loading' : ''}`}
-            type="submit"
-            disabled={submitting}
-            aria-busy={submitting || undefined}
-          >
-            {submitting ? strings.form.submitting : editing ? strings.form.save : strings.form.submit}
-          </button>
-        </div>
+        {asking ? (
+          <div className="wk-dialog__actions" key="discard">
+            <p role="alert" style={{ flexBasis: '100%', font: 'var(--text-body-strong)' }}>
+              {strings.form.discardQuestion}
+            </p>
+            <button
+              className="wk-btn wk-btn--secondary"
+              type="button"
+              ref={focusOnMount}
+              onClick={() => {
+                setAsking(false);
+                document.getElementById(commentId)?.focus();
+              }}
+            >
+              {strings.form.keepWriting}
+            </button>
+            <button className="wk-btn wk-btn--danger" type="button" onClick={onCancel}>
+              {strings.form.discard}
+            </button>
+          </div>
+        ) : (
+          <div className="wk-dialog__actions" key="submit">
+            <button className="wk-btn wk-btn--secondary" type="button" onClick={close}>
+              {strings.form.cancel}
+            </button>
+            <button
+              className={`wk-btn wk-btn--primary${submitting ? ' is-loading' : ''}`}
+              type="submit"
+              disabled={submitting}
+              aria-busy={submitting || undefined}
+            >
+              {submitting ? strings.form.submitting : editing ? strings.form.save : strings.form.submit}
+            </button>
+          </div>
+        )}
       </form>
     </Modal>
   );
 }
+
+/** Stable, so a later render does not take the focus back. */
+const focusOnMount = (button: HTMLButtonElement | null) => button?.focus();
 
 function FieldError({ id, message }: { id: string; message: string }) {
   return (

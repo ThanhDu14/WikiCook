@@ -58,7 +58,9 @@ export function Modal({ label, title, subtitle, onClose, children }: ModalProps)
       role="presentation"
       className="wx-overlay"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target !== event.currentTarget) return;
+        event.preventDefault(); // else the browser takes the focus away from what onClose focuses
+        onClose();
       }}
     >
       <div ref={panel} className="wx-modal" role="dialog" aria-modal="true" aria-label={label} tabIndex={-1}>

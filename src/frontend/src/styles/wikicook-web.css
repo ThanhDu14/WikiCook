@@ -931,12 +931,12 @@ a.ac-link:hover{border-color:var(--color-border-strong)}
 .wx-drawer{overscroll-behavior:contain;outline:none}
 .wx-modal__head>.sx-stack{min-width:0;overflow-wrap:anywhere}
 .wx-modal__head>.wk-icon-btn{flex:none;margin:calc(-1*var(--space-2)) calc(-1*var(--space-2)) 0 0}
-.wx-modal>.wk-dialog__actions{position:sticky;bottom:calc(-1*var(--modal-pad));z-index:1;margin:0 calc(-1*var(--modal-pad)) calc(-1*var(--modal-pad));padding:var(--space-4) var(--modal-pad);background:var(--color-surface)}
+.wx-modal>.wk-dialog__actions,.wx-modal>form>.wk-dialog__actions{position:sticky;bottom:calc(-1*var(--modal-pad));z-index:1;margin:0 calc(-1*var(--modal-pad)) calc(-1*var(--modal-pad));padding:var(--space-4) var(--modal-pad);background:var(--color-surface)}
 @media (max-width:600px){
   .wx-overlay:has(>:is(.wx-modal,.wx-drawer)){align-items:flex-end;padding:0}
   .wx-overlay>:is(.wx-modal,.wx-drawer){--modal-pad:var(--space-4);width:100%;height:auto;max-height:92%;padding:var(--space-5) var(--modal-pad);border-radius:var(--radius-lg) var(--radius-lg) 0 0;animation-name:wk-sheet-in}
-  .wx-modal>.wk-dialog__actions{bottom:calc(-1*var(--space-5));margin-bottom:calc(-1*var(--space-5))}
-  .wx-modal>.wk-dialog__actions>.wk-btn{flex:1}
+  .wx-modal>.wk-dialog__actions,.wx-modal>form>.wk-dialog__actions{bottom:calc(-1*var(--space-5));margin-bottom:calc(-1*var(--space-5))}
+  .wx-modal>.wk-dialog__actions>.wk-btn,.wx-modal>form>.wk-dialog__actions>.wk-btn{flex:1}
 }
 /* the desktop type scale is too large for a phone */
 @media (max-width:600px){
