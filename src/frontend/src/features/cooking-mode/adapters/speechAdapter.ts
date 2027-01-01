@@ -15,7 +15,6 @@ export interface SpeechAdapterCallbacks {
   onCommand?: (command: VoiceCommand, rawTranscript: string) => void;
   onError?: (errorMessage: string) => void;
   onOffline?: (message: string) => void;
-  onIdleTimeout?: () => void;
   onStopped?: () => void;
   onUnsupportedTts?: (message: string) => void;
 }

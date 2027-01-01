@@ -208,7 +208,6 @@ export function CookingView({
           setVoiceNotice(msg);
           setTimeout(() => setVoiceNotice(null), 4000);
         },
-        onIdleTimeout: () => setIsListening(false),
         onStopped: () => setIsListening(false),
         onError: (message) => {
           setMicBlock(sharedSpeechAdapter.micBlockReason);

@@ -162,17 +162,17 @@ PR #86 was approved by Duy and merged on 2026-11-12. The pre-implementation appr
 
 ## Phase 6: User Story 4 — Voice-Assisted Hands-Free Navigation (Priority: P3 - Enhancement)
 
-**Goal**: Provide optional Push-to-Talk Vietnamese voice navigation for 5 standard commands ("Tiếp theo", "Quay lại", "Đọc lại", "Hẹn giờ", "Tắt chuông"), filtering acoustic noise with confidence <0.70, 30s idle timeout, and Vietnamese Text-to-Speech reading with fallback earcon.
+**Goal**: Provide optional user-toggled Vietnamese voice navigation for standard commands ("Tiếp theo", "Quay lại", "Đọc lại", "Hẹn giờ" + "Bắt đầu", "Tắt chuông"/"Tắt thông báo"/"Dừng"), filtering acoustic noise with confidence <0.70, continuous listening with visible "Đang lắng nghe" indicator until manual Stop or exit, and Vietnamese Text-to-Speech reading with fallback earcon.
 
 **Independent Test**: Enable microphone permissions and tap the Push-to-Talk microphone button. Speak "Tiếp theo" in a normal tone; verify the system advances to the next step. Speak background chatter or kitchen noise; verify the system ignores ambiguous inputs without false transitions.
 
 ### Tests for User Story 4 (Test-First: Write FIRST, ensure they FAIL before implementation) ⚠️
 
-- [X] T037 [P] [US4] Create unit and interaction tests for `VoiceNavigation` and `speechAdapter` (verifying Push-to-Talk activation, whitelist of 5 Vietnamese commands, confidence <0.70 rejection with "Không rõ khẩu lệnh", 30s idle auto-off, offline handling with "Tính năng giọng nói tạm ngừng do mất kết nối mạng", and vi-VN TTS reading with fallback earcon and "Thiết bị chưa hỗ trợ giọng đọc tiếng Việt") in `src/frontend/src/features/cooking-mode/__tests__/VoiceNavigation.test.tsx`
+- [X] T037 [P] [US4] Create unit and interaction tests for `VoiceNavigation` and `speechAdapter` (verifying voice activation, whitelist of Vietnamese commands, confidence <0.70 rejection with "Không rõ khẩu lệnh", continuous listening until manual Stop/exit, offline handling with "Tính năng giọng nói tạm ngừng do mất kết nối mạng", and vi-VN TTS reading with fallback earcon and "Thiết bị chưa hỗ trợ giọng đọc tiếng Việt") in `src/frontend/src/features/cooking-mode/__tests__/VoiceNavigation.test.tsx`
 
 ### Implementation for User Story 4
 
-- [X] T038 [US4] Implement `speechAdapter` wrapping Web Speech Recognition and Web Speech Synthesis (SpeechSynthesisUtterance with vi-VN voice, confidence threshold $\ge 0.70$, mutual audio exclusion to prevent mic hearing TTS/alarms, and 30s idle timer) in `src/frontend/src/features/cooking-mode/adapters/speechAdapter.ts` (depends on T037) [A07 selected; local picker action, voice contract integration deferred]
+- [X] T038 [US4] Implement `speechAdapter` wrapping Web Speech Recognition and Web Speech Synthesis (SpeechSynthesisUtterance with vi-VN voice, confidence threshold $\ge 0.70$, fast interim command dispatch, and continuous listening with auto-restart until manual Stop or exit) in `src/frontend/src/features/cooking-mode/adapters/speechAdapter.ts` (depends on T037) [A07 selected; local picker action, voice contract integration deferred]
 - [X] T039 [US4] Integrate Push-to-Talk microphone button, listening visual pulses, and voice command dispatch into `CookingView.tsx` in `src/frontend/src/features/cooking-mode/components/CookingView.tsx` (depends on T035, T038)
 - [X] T040 [US4] Verify User Story 4 acceptance scenarios and run independent test (`Run: npm test -- run VoiceNavigation`)
 
@@ -346,7 +346,7 @@ Task: "T025 IngredientDrawer.test.tsx"
 | **US4-AC2** | Thực thi 5 khẩu lệnh chuẩn; lệnh "Đọc lại" gọi Text-to-Speech tiếng Việt `vi-VN` | `T037` | `T038`, `T039` |
 | **US4-AC3** | Tiếng ồn bếp có độ tin cậy recognition $< 70\%$ hiển thị "Không rõ khẩu lệnh" | `T037` | `T038` |
 | **US4-AC4** | Mất mạng: hiển thị "Tính năng giọng nói tạm ngừng do mất kết nối mạng" | `T037` | `T038`, `T039` |
-| **US4-AC5** | Tự động tắt micro sau 30 giây không tương tác (idle timeout) | `T037` | `T038` |
+| **US4-AC5** | Giữ micro lắng nghe liên tục kèm trạng thái "Đang lắng nghe" cho đến khi người dùng bấm tắt hoặc thoát chế độ nấu | `T037` | `T038`, `T039` |
 | **US4-AC6** | Trình duyệt thiếu voice vi-VN: phát earcon chime, nháy viền và toast nhẹ | `T037` | `T038`, `T039` |
 | **US5-AC1** | Lưu trạng thái phiên liên tục vào `localStorage` key `cooking_session_{recipe_id}` | `T041` | `T044`, `T047` |
 | **US5-AC2** | Mở lại trong 4h: modal hỏi "Tiếp tục" hay "Bắt đầu lại" | `T042` | `T045`, `T047` |
@@ -377,7 +377,7 @@ Task: "T025 IngredientDrawer.test.tsx"
 | **FR-013** | Repeating audio alarm $\le 60\text{s}$ + overdue badge | `T008`, `T030` | `T014`, `T032`, `T034` |
 | **FR-014** | Alarm silencing via tap or Space without click-through | `T030` | `T032`, `T035` |
 | **FR-015** | Push-to-Talk Vietnamese voice navigation (5 phrases) | `T037` | `T038`, `T039` |
-| **FR-016** | Noise rejection ($<70\%$) & 30s idle timeout | `T037` | `T038` |
+| **FR-016** | Noise rejection ($<70\%$) & explicit stop / exit cleanup | `T037` | `T038` |
 | **FR-017** | Vietnamese TTS step reading & fallback earcon | `T037` | `T038`, `T039` |
 | **FR-018** | Local storage session recovery (4-hour TTL) | `T041` | `T044`, `T047` |
 | **FR-019** | Resume prompt & floating background widget on exit | `T042`, `T043` | `T045`, `T046` |

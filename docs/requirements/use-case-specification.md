@@ -928,12 +928,12 @@ Provides an optional online progressive enhancement allowing the cook to advance
     1. `speechSynthesis.getVoices()` reveals zero `vi-VN` voices.
     2. The system triggers fallback behavior: plays an audible earcon chime, flashes the step text border in blue, and displays an informational toast: *"Thiết bị chưa hỗ trợ giọng đọc tiếng Việt"* (Clarification Q3, Edge Case 7).
   - *Outcome:* Fallback succeeds without throwing uncaught exceptions.
-- **AF 4.4: 30-Second Inactivity Auto-Sleep:**
-  - *Trigger:* The cook does not issue any voice command for 30 seconds after activating.
+- **AF 4.4: Continuous Listening & Manual Stop / Exit Deactivation:**
+  - *Trigger:* The cook pauses between commands while voice listening is enabled, or taps the microphone toggle / exits Cooking Mode.
   - *Steps:*
-    1. An idle timer reaches 30 seconds.
-    2. The system automatically deactivates the microphone to preserve battery and respect household audio privacy (Acceptance Scenario 4.5).
-  - *Outcome:* Microphone does not remain open indefinitely.
+    1. While active, the microphone button shows a visible *"Đang lắng nghe"* pill indicator and automatically restarts browser recognition if the engine ends on silence (`no-speech` / `onend`).
+    2. When the cook taps the microphone button again or leaves Cooking Mode, the system immediately stops recognition and releases the microphone (Acceptance Scenario 4.5).
+  - *Outcome:* Hands-free commands stay available across pauses without surprise cutoffs, while giving the cook clear visual feedback and one-tap deactivation.
 - **AF 4.5: Microphone Permission Denied:**
   - *Trigger:* User denies browser microphone prompt.
   - *Steps:*
@@ -942,7 +942,7 @@ Provides an optional online progressive enhancement allowing the cook to advance
 
 #### 7. Postconditions
 - Voice commands execute respective state changes.
-- Microphone deactivates upon timeout or completion.
+- Microphone deactivates upon manual Stop, leaving Cooking Mode, network loss, or permission denial.
 
 #### 8. Special Requirements
 - **Confidence Gate:** Voice commands MUST be discarded if acoustic confidence is $< 70\%$ (FR-016).

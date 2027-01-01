@@ -140,15 +140,16 @@ describe('browser speech lifecycle', () => {
   });
 
   it('keeps listening continuously without an idle timeout until stopped manually', () => {
-    const onIdleTimeout = vi.fn();
-    adapter.startListening({ onIdleTimeout });
+    const onStopped = vi.fn();
+    adapter.startListening({ onStopped });
     vi.advanceTimersByTime(120000);
     expect(adapter.isListening()).toBe(true);
     expect(latest().stop).not.toHaveBeenCalled();
-    expect(onIdleTimeout).not.toHaveBeenCalled();
+    expect(onStopped).not.toHaveBeenCalled();
     adapter.stopListening();
     expect(adapter.isListening()).toBe(false);
     expect(latest().stop).toHaveBeenCalledOnce();
+    expect(onStopped).toHaveBeenCalledOnce();
   });
 
   it('stops on network loss and reports offline', () => {
@@ -160,19 +161,20 @@ describe('browser speech lifecycle', () => {
     expect(latest().stop).toHaveBeenCalledOnce();
   });
 
-  it('cleans handlers, microphone and timeout and ignores stale callbacks', () => {
+  it('cleans handlers, microphone and pending timers and ignores stale callbacks', () => {
     const onCommand = vi.fn();
-    const onIdleTimeout = vi.fn();
-    adapter.startListening({ onCommand, onIdleTimeout });
+    const onStopped = vi.fn();
+    adapter.startListening({ onCommand, onStopped });
     const recognition = latest();
     const staleResult = recognition.onresult;
     adapter.cleanup();
     expect(recognition.stop).toHaveBeenCalledOnce();
     expect(recognition.onresult).toBeNull();
+    expect(onStopped).toHaveBeenCalledOnce();
     staleResult?.({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: 'tiếp theo', confidence: 1 } }] });
     vi.runAllTimers();
     expect(onCommand).not.toHaveBeenCalled();
-    expect(onIdleTimeout).not.toHaveBeenCalled();
+    expect(onStopped).toHaveBeenCalledOnce();
   });
 
   it('auto-restarts recognition on natural end or no-speech while user has not stopped listening', () => {

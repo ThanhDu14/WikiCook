@@ -14,6 +14,7 @@ async function renderLoaded() {
 
 describe('useShoppingList', () => {
   beforeEach(() => {
+    localStorage.clear();
     server.use(http.get(`${BASE}/active`, () => HttpResponse.json(makeList())));
   });
 
@@ -237,6 +238,77 @@ describe('useShoppingList', () => {
     expect(result.current.list?.aisleGroups[0].items[0].isChecked).toBe(true);
     expect(result.current.error).toBeNull();
     Object.defineProperty(navigator, 'onLine', { configurable: true, value: originalOnline });
+  });
+
+  it('persists offline ticks and added items across a reload and syncs them when reopening online', async () => {
+    const originalOnline = navigator.onLine;
+    const synced: string[] = [];
+    let offline = false;
+    const initialList = makeList({
+      aisleGroups: [makeGroup([makeItem({ clientUuid: 'existing-1', displayName: 'Hành lá', isChecked: false })])],
+    });
+    server.use(
+      http.get(`${BASE}/active`, () => (offline ? HttpResponse.error() : HttpResponse.json(initialList))),
+      http.post(`${BASE}/active/items`, async ({ request }) => {
+        if (offline) return HttpResponse.error();
+        const body = (await request.json()) as { clientUuid: string; customName: string; quantity?: number; unitName?: string; aisleCategoryId?: number };
+        synced.push(`add:${body.customName}`);
+        return HttpResponse.json(
+          makeList({
+            aisleGroups: [
+              makeGroup([
+                makeItem({ clientUuid: 'existing-1', displayName: 'Hành lá', isChecked: false }),
+                makeItem({
+                  clientUuid: body.clientUuid,
+                  displayName: body.customName,
+                  displayQuantity: body.quantity ?? null,
+                  displayUnit: body.unitName ?? null,
+                  aisleCategoryId: body.aisleCategoryId ?? 1,
+                  isChecked: false,
+                }),
+              ]),
+            ],
+          }),
+          { status: 201 },
+        );
+      }),
+      http.patch(`${BASE}/active/items/:uuid`, ({ params }) => {
+        if (offline) return HttpResponse.error();
+        synced.push(`check:${String(params.uuid)}`);
+        return HttpResponse.json(makeItem({ clientUuid: String(params.uuid), isChecked: true }));
+      }),
+    );
+
+    try {
+      // 1. Load online, then drop offline and make changes
+      const firstMount = await renderLoaded();
+      offline = true;
+      Object.defineProperty(navigator, 'onLine', { configurable: true, value: false });
+
+      await act(() => firstMount.result.current.setChecked('existing-1', true));
+      await act(() => firstMount.result.current.addItem({ name: 'Cà chua', quantity: 3, unit: 'quả', aisleId: 1 }));
+      firstMount.unmount();
+
+      // 2. Reload while STILL offline: list, checked state, and added item are preserved from localStorage
+      const offlineReload = await renderLoaded();
+      const offlineItems = offlineReload.result.current.list?.aisleGroups.flatMap(g => g.items) ?? [];
+      expect(offlineItems.find(i => i.clientUuid === 'existing-1')?.isChecked).toBe(true);
+      expect(offlineItems.find(i => i.displayName === 'Cà chua')).toBeDefined();
+      expect(offlineReload.result.current.error).toMatch(/sẽ đồng bộ khi có mạng/);
+      offlineReload.unmount();
+
+      // 3. Reopen while online: persisted queues flush automatically (add before check)
+      offline = false;
+      Object.defineProperty(navigator, 'onLine', { configurable: true, value: true });
+      const onlineReload = await renderLoaded();
+      await waitFor(() => expect(synced).toEqual(['add:Cà chua', 'check:existing-1']));
+      const syncedItems = onlineReload.result.current.list?.aisleGroups.flatMap(g => g.items) ?? [];
+      expect(syncedItems.find(i => i.clientUuid === 'existing-1')?.isChecked).toBe(true);
+      expect(syncedItems.find(i => i.displayName === 'Cà chua')).toBeDefined();
+      expect(onlineReload.result.current.error).toBeNull();
+    } finally {
+      Object.defineProperty(navigator, 'onLine', { configurable: true, value: originalOnline });
+    }
   });
 
   it('keeps the existing online failure rollback behavior', async () => {

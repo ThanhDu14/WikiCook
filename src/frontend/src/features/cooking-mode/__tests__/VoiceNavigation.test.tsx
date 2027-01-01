@@ -50,17 +50,18 @@ describe('VoiceNavigation & speechAdapter (T037 - US4)', () => {
 
   it('keeps listening continuously until stopped manually', () => {
     vi.useFakeTimers();
-    const handleTimeout = vi.fn();
+    const handleStopped = vi.fn();
 
-    adapter.startListening({ onIdleTimeout: handleTimeout });
+    adapter.startListening({ onStopped: handleStopped });
     expect(adapter.isListening()).toBe(true);
 
     vi.advanceTimersByTime(120000);
-    expect(handleTimeout).not.toHaveBeenCalled();
+    expect(handleStopped).not.toHaveBeenCalled();
     expect(adapter.isListening()).toBe(true);
 
     adapter.stopListening();
     expect(adapter.isListening()).toBe(false);
+    expect(handleStopped).toHaveBeenCalledOnce();
 
     vi.useRealTimers();
   });
