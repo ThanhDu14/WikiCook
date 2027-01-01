@@ -8,23 +8,41 @@ const AUTH_PAGES = new Set(['/login', '/register']);
 // eslint-disable-next-line no-control-regex
 const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f]/;
 
-export function safeRedirect(value: string | null | undefined, fallback = '/'): string {
+function parseInternalUrl(value: string | null | undefined): URL | null {
   if (!value || value.length > 2048 || CONTROL_CHARACTERS.test(value)) {
-    return fallback;
+    return null;
   }
   if (!value.startsWith('/') || value.startsWith('//') || value.includes('\\')) {
-    return fallback;
+    return null;
   }
-  let url: URL;
   try {
-    url = new URL(value, 'http://wikicook.invalid');
+    const url = new URL(value, 'http://wikicook.invalid');
+    return url.origin === 'http://wikicook.invalid' ? url : null;
   } catch {
-    return fallback;
+    return null;
   }
-  if (url.origin !== 'http://wikicook.invalid' || AUTH_PAGES.has(url.pathname)) {
+}
+
+export function safeRedirect(value: string | null | undefined, fallback = '/'): string {
+  const url = parseInternalUrl(value);
+  if (!value || !url || AUTH_PAGES.has(url.pathname)) {
     return fallback;
   }
   return value;
+}
+
+export function isAdminAreaPath(path: string): boolean {
+  const url = parseInternalUrl(path);
+  return url !== null && (url.pathname === '/admin' || url.pathname.startsWith('/admin/'));
+}
+
+/** Post-sign-in destination (010 FR-011, 100 FR-021): ADMINISTRATOR only lands inside `/admin/*`. */
+export function postSignInPath(role: string | null | undefined, redirect: string | null | undefined): string {
+  if (role === 'ADMINISTRATOR') {
+    const target = safeRedirect(redirect, '/admin');
+    return isAdminAreaPath(target) ? target : '/admin';
+  }
+  return safeRedirect(redirect);
 }
 
 /** `/login?redirect=…` for a page the visitor tried to open: the same `encodeURIComponent(path + search)` as 030. */
