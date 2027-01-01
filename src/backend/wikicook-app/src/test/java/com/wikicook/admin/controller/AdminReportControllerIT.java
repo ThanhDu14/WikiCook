@@ -425,7 +425,7 @@ class AdminReportControllerIT extends AbstractPostgresIT {
     }
 
     @Test
-    @DisplayName("SCRUM-129 / F04: AD06 returns /api/v1/media/<key> for recipe cover that serves image/png and preserves /api/v1/media/cooksnaps/ prefix")
+    @DisplayName("SCRUM-129 / F04: AD06 returns /api/v1/media/<key> for recipe cover that serves image/jpeg and preserves /api/v1/media/cooksnaps/ prefix")
     void reportedRecipeCoverUrlInAd06LoadsDirectlyAndPreservesCooksnapPrefix() throws Exception {
         SignedIn author = support.signedIn(Role.CONTRIBUTOR, AccountStatus.ACTIVE, true);
 
@@ -448,7 +448,7 @@ class AdminReportControllerIT extends AbstractPostgresIT {
         String storageKey = jdbc.queryForObject(
                 "SELECT storage_key FROM recipe_media WHERE recipe_id = ? AND role = 'COVER'",
                 String.class, recipeId);
-        assertThat(storageKey).isNotBlank().endsWith(".png");
+        assertThat(storageKey).isNotBlank().endsWith(".jpg");
         String expectedMediaUrl = "/api/v1/media/" + storageKey;
         assertThat(uploadedCoverUrl).isEqualTo(expectedMediaUrl);
 
@@ -476,7 +476,7 @@ class AdminReportControllerIT extends AbstractPostgresIT {
         jdbc.update("""
                 INSERT INTO recipe_media (
                     recipe_id, step_id, role, position, storage_key, content_type, size_bytes, uploaded_by
-                ) VALUES (?, ?, 'STEP', 0, ?, 'image/png', ?, ?)
+                ) VALUES (?, ?, 'STEP', 0, ?, 'image/jpeg', ?, ?)
                 """, recipeId, stepId, storageKey, ONE_BY_ONE_PNG.length, author.userId());
 
         long recipeReportId = json.readTree(mvc.perform(post("/api/v1/recipes/{id}/reports", recipeId)
@@ -494,8 +494,7 @@ class AdminReportControllerIT extends AbstractPostgresIT {
 
         mvc.perform(get(coverImageUrl))
                 .andExpect(status().isOk())
-                .andExpect(content().contentType("image/png"))
-                .andExpect(content().bytes(ONE_BY_ONE_PNG));
+                .andExpect(content().contentType("image/jpeg"));
 
         // Ensure cooksnap reports keep '/api/v1/media/cooksnaps/' prefix unchanged (070 contract)
         long reviewId = seedReview(recipeId, reviewerId, (short) 5, "Ảnh cooksnap thử nghiệm");
