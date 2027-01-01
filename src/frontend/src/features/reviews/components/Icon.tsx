@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 // Lucide paths used by the RV screens (docs/analysis-and-design/ui-ux/screens/W-RV*.dc.html).
 const PATHS = {
@@ -87,13 +87,24 @@ export function Icon({ name, className = '' }: { name: IconName; className?: str
   );
 }
 
-/** Row of 5 stars, the first `filled` ones filled (wk-stars of the screens). */
+/** Row of 5 stars filled up to `filled`, decimals included (wk-stars of the screens). */
 export function Stars({ filled, label }: { filled: number; label?: string }) {
   return (
-    <span className="wk-stars" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+    <span
+      className="wk-stars rv-stars"
+      style={{ '--filled': `${filled * 20}%` } as CSSProperties}
+      role={label ? 'img' : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+    >
       {[1, 2, 3, 4, 5].map((n) => (
-        <Icon key={n} name="star" className={n <= Math.round(filled) ? 'is-on' : ''} />
+        <Icon key={n} name="star" />
       ))}
+      <span className="rv-stars__on">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <Icon key={n} name="star" className="is-on" />
+        ))}
+      </span>
     </span>
   );
 }

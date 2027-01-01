@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { Toast } from '@/features/collections/components/Toast';
 import { useShoppingList } from '../hooks/useShoppingList';
+import { useUndoDelete } from '../hooks/useUndoDelete';
 import { listToPlainText } from '../services/exportText';
 import { groupByDay } from '../services/byDay';
 import type { ShoppingListItem } from '../services/types';
@@ -87,7 +89,12 @@ interface ImportRequestState {
 
 /** `/shopping-list`: the list grouped by dish (design 2026-11-24), SL-02 when empty, US1 + US2 + US5 (copy, print). */
 export function ChecklistScreen() {
-  const { list, loading, error, pendingChecked, setChecked, reload, rename, addItem, deleteItem, archive, importMealPlan } = useShoppingList();
+  const { list: saved, loading, error, pendingChecked, setChecked, reload, rename, addItem, deleteItem, archive, importMealPlan } = useShoppingList();
+  const { hidden, removed, remove, undo, flush, flushQuietly } = useUndoDelete(deleteItem);
+  const list = saved && {
+    ...saved,
+    aisleGroups: saved.aisleGroups.map((g) => ({ ...g, items: g.items.filter((i) => !hidden.includes(i.clientUuid)) })),
+  };
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
   // "Đi chợ" of the planner (030) lands here with ?weekStart=: the import of that week opens straight away
@@ -208,6 +215,7 @@ export function ChecklistScreen() {
   async function doArchive() {
     setArchiving(true);
     try {
+      await flush();
       await archive();
       setConfirmArchive(false);
     } catch {
@@ -399,7 +407,15 @@ export function ChecklistScreen() {
         />
       )}
 
-      {adding && <AddCustomItemDialog onSubmit={addItem} onClose={closeAdd} />}
+      {adding && (
+        <AddCustomItemDialog
+          onSubmit={async (input) => {
+            await flush();
+            return addItem(input);
+          }}
+          onClose={closeAdd}
+        />
+      )}
 
       {importing && (
         <ImportMealPlanDialog
@@ -409,6 +425,7 @@ export function ChecklistScreen() {
           error={error}
           onSubmit={async (request, idempotencyKey) => {
             setNotice(null);
+            await flush();
             await importMealPlan(request, idempotencyKey);
           }}
           onClose={closeImport}
@@ -438,7 +455,16 @@ export function ChecklistScreen() {
       )}
 
       {opened && (
-        <ItemProvenanceModal item={opened.item} aisleName={opened.aisleName} onDelete={deleteItem} onClose={closeItem} />
+        <ItemProvenanceModal
+          item={opened.item}
+          aisleName={opened.aisleName}
+          onDelete={async () => remove(opened.item)}
+          onClose={closeItem}
+        />
+      )}
+
+      {removed && (
+        <Toast text={`Đã xóa “${removed.displayName}”`} actionLabel="Hoàn tác" onAction={undo} onClose={flushQuietly} />
       )}
     </div>
   );

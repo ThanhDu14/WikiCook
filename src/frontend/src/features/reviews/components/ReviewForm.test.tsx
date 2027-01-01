@@ -40,6 +40,25 @@ describe('ReviewForm (T058, T061, US1, US2, W-RV02)', () => {
     expect(screen.getByRole('button', { name: 'Gửi đánh giá' })).toBeInTheDocument();
   });
 
+  it('tells the minimum length before the first try, and drops the error once the text changes', async () => {
+    renderForm();
+    const u = user();
+
+    expect(comment()).toHaveAccessibleDescription('Ít nhất 10 ký tự');
+    await u.click(screen.getByRole('button', { name: 'Gửi đánh giá' }));
+    expect(comment()).toHaveAccessibleDescription(/Vui lòng viết nhận xét/);
+    await u.type(comment(), 'N');
+    expect(screen.queryByText('Vui lòng viết nhận xét')).not.toBeInTheDocument();
+    expect(comment()).not.toBeInvalid();
+  });
+
+  it('says what the chosen number of stars means', async () => {
+    renderForm();
+
+    await user().click(screen.getByRole('radio', { name: '4 sao' }));
+    expect(screen.getByText('4 sao · Ngon')).toBeInTheDocument();
+  });
+
   it('shows the missing star and empty comment errors without submitting (US1-AS6)', async () => {
     const { onSubmit } = renderForm();
 

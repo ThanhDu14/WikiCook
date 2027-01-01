@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { makeCooksnap, makeReview } from '../__tests__/fixtures';
 import { CooksnapLightbox } from './CooksnapLightbox';
@@ -68,5 +68,25 @@ describe('CooksnapLightbox (T057, T062, W-RV03)', () => {
 
     render(<CooksnapLightbox review={{ ...review, isOwner: true }} startIndex={0} onClose={() => {}} onReport={onReport} />);
     expect(screen.queryByRole('button', { name: 'Báo cáo ảnh' })).not.toBeInTheDocument();
+  });
+
+  it('moves with a horizontal swipe, not with a vertical one or a pinch (RV03)', () => {
+    render(<CooksnapLightbox review={review} startIndex={0} onClose={() => {}} />);
+    const swipe = (from: [number, number], to: [number, number], fingers = 1) => {
+      const touch = ([clientX, clientY]: [number, number]) => ({ clientX, clientY });
+      fireEvent.touchStart(mainImage(), { touches: Array.from({ length: fingers }, () => touch(from)) });
+      fireEvent.touchEnd(mainImage(), { changedTouches: [touch(to)] });
+    };
+
+    swipe([300, 200], [120, 220]);
+    expect(mainImage()).toHaveAttribute('src', snaps[1].url);
+    swipe([120, 200], [300, 220]);
+    expect(mainImage()).toHaveAttribute('src', snaps[0].url);
+
+    swipe([300, 200], [240, 500]);
+    swipe([300, 200], [290, 200]);
+    swipe([300, 200], [120, 220], 2);
+    expect(mainImage()).toHaveAttribute('src', snaps[0].url);
+    expect(screen.getByText('Vuốt để xem ảnh khác')).toBeInTheDocument();
   });
 });

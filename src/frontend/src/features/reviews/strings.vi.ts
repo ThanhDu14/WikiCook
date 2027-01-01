@@ -90,7 +90,9 @@ export const strings = {
     editTitle: 'Chỉnh sửa đánh giá',
     ratingLabel: 'Bạn chấm mấy sao?',
     star: (n: number) => `${n} sao`,
+    starMeaning: ['Tệ', 'Chưa ngon', 'Tạm được', 'Ngon', 'Tuyệt vời'],
     commentLabel: 'Nhận xét',
+    commentMin: 'Ít nhất 10 ký tự',
     tipLabel: 'Mẹo nấu / thay thế nguyên liệu',
     optional: 'Không bắt buộc',
     counter: (n: number, max: number) => `${n}/${max}`,
@@ -127,6 +129,7 @@ export const strings = {
     position: (index: number, total: number) => `${index} / ${total}`,
     thumb: (index: number) => `Xem ảnh ${index}`,
     hint: 'Dùng phím ← → để chuyển ảnh, Esc để đóng',
+    swipeHint: 'Vuốt để xem ảnh khác',
     report: 'Báo cáo ảnh',
   },
 

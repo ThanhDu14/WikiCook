@@ -109,7 +109,7 @@ export function ReviewCard({
         </p>
       )}
       {review.cooksnaps.length > 0 && (
-        <div className="wk-snaps" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(96px, 120px))' }}>
+        <div className="wk-snaps" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 120px))' }}>
           {review.cooksnaps.map((snap, index) => (
             <button
               key={snap.id}
@@ -138,17 +138,19 @@ export function ReviewCard({
         />
       )}
       {menuOpen && (
-        <div className="wx-modal" role="menu" style={{ position: 'absolute', top: 56, right: 0, width: 220, padding: 8, zIndex: 5 }}>
-          <div className="sx-list">
-            <button ref={firstItem} type="button" role="menuitem" onClick={() => choose(onEdit)}>
-              <Icon name="pencil" />
-              {strings.card.edit}
-            </button>
-            <button type="button" role="menuitem" style={{ color: 'var(--color-danger)' }} onClick={() => choose(onDelete)}>
-              <Icon name="trash" />
-              {strings.card.delete}
-            </button>
-          </div>
+        <div
+          className="sx-list"
+          role="menu"
+          style={{ position: 'absolute', top: 56, right: 0, width: 220, zIndex: 5, boxShadow: 'var(--shadow-2)' }}
+        >
+          <button ref={firstItem} type="button" role="menuitem" onClick={() => choose(onEdit)}>
+            <Icon name="pencil" />
+            {strings.card.edit}
+          </button>
+          <button type="button" role="menuitem" style={{ color: 'var(--color-danger)' }} onClick={() => choose(onDelete)}>
+            <Icon name="trash" />
+            {strings.card.delete}
+          </button>
         </div>
       )}
     </article>

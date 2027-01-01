@@ -244,7 +244,10 @@
 /* Search results: the only search box of the page, the filters beside the dishes (over them on a phone). */
 .wx-search{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-5)}
 .wx-search__head{display:flex;align-items:center;gap:var(--space-3)}
-.wx-search__head .wk-icon-btn{flex:none;margin-left:calc(-1*var(--space-3))}
+.wx-search__head .wk-icon-btn{flex:none}
+.wx-search__head .wk-icon-btn--plain{margin-left:calc(-1*var(--space-3))}
+.wx-search__filter{position:relative;margin-left:var(--space-1)}
+.wx-search__filter .wx-count{position:absolute;top:-6px;right:-6px}
 .wx-search__box{flex:1;min-width:0}
 .wx-search__layout{display:flex;gap:var(--space-5)}
 .wx-search__side{flex:0 0 280px}
@@ -257,8 +260,19 @@
   .wx-search{gap:var(--space-4)}
   .wx-search__head{gap:var(--space-1)}
   .wx-search__side{display:none}
-  .wx-search__count{flex-basis:100%}
+  .wx-search__count{flex:1 1 0;min-width:0}
+  /* the first dish large, the others one line each (SR02) */
+  .wx-results>.wk-card:not(:first-child){flex-direction:row}
+  .wx-results>.wk-card:not(:first-child)>.wk-photo{flex:none;width:38%;min-height:132px;aspect-ratio:auto}
+  .wx-results>.wk-card:not(:first-child)>.wk-card__save{top:var(--space-2);right:auto;left:var(--space-2)}
+  .wx-results>.wk-card:not(:first-child) .wx-card-kcal{left:var(--space-2);bottom:var(--space-2);padding-block:2px;border-radius:var(--radius-sm)}
+  .wx-results>.wk-card:not(:first-child) .wx-card-kcal .wk-icon{display:none}
+  .wx-results>.wk-card:not(:first-child) .wk-calorie{display:grid}
 }
+/* one line where it fits */
+.wx-hidden-notice{align-items:center}
+.wx-hidden-notice>div{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--space-3)}
+.wx-hidden-notice .wk-link{margin-left:-4px}
 
 /* Recipe card: the calories on the photo, the facts on the last line, so the cards of a row match. */
 .wx-photo-empty{display:grid;place-items:center;width:100%;height:100%}
@@ -316,6 +330,8 @@
 .sl-progress__left strong{font:var(--text-h3);line-height:1}
 .sl-progress__left.is-done{align-items:center;color:var(--color-primary-strong)}
 .wk-cook__progress.sl-progress__bar{grid-column:1/-1;height:6px;margin:0;background:var(--color-border)}
+/* stays in sight under the progress, wherever the tick that failed is */
+.sl-error{position:sticky;top:56px;z-index:4}
 .sl-viewbar{display:flex}
 .sl-viewbar button{flex:1;padding:0 var(--space-5);white-space:nowrap}
 .sl-plan{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
@@ -395,6 +411,7 @@ h2.sl-dish__title{font:var(--text-h3)}
   .wk-state .sl-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sl-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:var(--space-5);margin-block:calc(-1*var(--space-2));padding-block:var(--space-2);background:var(--color-bg)}
   .sl-progress{position:static;flex:0 1 360px;margin:0;padding:0}
+  .sl-error{top:72px}
 }
 @media (min-width:700px){
   /* columns, not rows: dishes and aisles are of very different lengths */
@@ -409,13 +426,14 @@ h2.sl-dish__title{font:var(--text-h3)}
 }
 @media (min-width:1101px){
   .sl-title,.wk-input.sl-title-input{font:var(--text-h1)}
-  .sl-aisles,.sl-dish__items--flow{columns:3}
+  .sl-aisles{columns:3}
   /* a day is breakfast, lunch and dinner: one row of three */
   .sl-page .sl-group__dishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:0}
   .sl-page .sl-group__dishes>*{margin-bottom:0}
   .sl-page .sl-group__dishes:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
   .sl-page .sl-group__dishes:has(>:only-child){grid-template-columns:minmax(0,1fr)}
-  .sl-page .sl-dish:only-child>.sl-dish__items{columns:3}
+  /* four rows (or two) in three columns would leave the last one empty */
+  .sl-page :is(.sl-dish:only-child>.sl-dish__items,.sl-dish__items--flow):is(:has(>:nth-child(5)),:has(>:nth-child(3):last-child)){columns:3}
 }
 @media print{
   .sl-page,.sl-plan{display:block}
@@ -786,6 +804,29 @@ a.ac-link:hover{border-color:var(--color-border-strong)}
 .rv-summary .wk-bars{gap:0}
 .rv-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin-bottom:var(--space-3)}
 .rv-toolbar .wk-select{padding-inline:var(--space-3)}
+@media (max-width:600px){
+  .rv-summary{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-4)}
+  .rv-summary__score{flex-direction:column;align-items:flex-start;gap:var(--space-2)}
+}
+.rv-stars{position:relative}
+/* as wide as its stars, not as the row: the share is counted on the stars */
+.rv-stars__on{position:absolute;top:0;bottom:0;left:0;display:inherit;gap:inherit;clip-path:inset(0 calc(100% - var(--filled)) 0 0)}
+.rv-lightbox{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:rgba(23,20,17,.96);color:#F1E9DC}
+.rv-lightbox__head{padding:20px 32px}
+/* minmax(0,…): without a bounded row the photo's max-height has nothing to resolve against and it overflows down */
+.rv-lightbox__stage{display:grid;grid-template:"prev photo next" minmax(0,1fr) / auto minmax(0,1fr) auto;align-items:center;gap:32px;min-height:0;padding:0 32px}
+.rv-lightbox__prev{grid-area:prev}
+.rv-lightbox__next{grid-area:next}
+.rv-lightbox__photo{grid-area:photo;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;height:100%;min-height:0;touch-action:pan-y pinch-zoom}
+.rv-lightbox__photo img{max-width:100%;max-height:min(640px,100%);border-radius:16px;object-fit:contain}
+.rv-lightbox__keys{margin-left:16px;opacity:.7}
+.rv-lightbox__swipe{display:none}
+@media (max-width:767px){
+  .rv-lightbox__head{padding:12px 16px}
+  .rv-lightbox__stage{grid-template:"photo photo photo" minmax(0,1fr) "prev swipe next" auto / auto minmax(0,1fr) auto;gap:12px;padding:0 16px}
+  .rv-lightbox__swipe{display:block;grid-area:swipe;text-align:center}
+  .rv-lightbox__keys{display:none}
+}
 @media (max-width:600px){.rv-toolbar .wk-select,.rv-toolbar .wk-chip{padding-inline:var(--space-2);font:var(--text-small)}}
 
 /* Cooking mode: read from across the kitchen. Colours come from the cook-light and cook-hc tokens. */

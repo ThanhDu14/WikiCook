@@ -130,6 +130,21 @@ function SearchResults() {
         </Link>
         <h1 className="wk-h2 max-md:sr-only">{strings.search.title}</h1>
         <SearchBox className="wx-search__box" initialValue={searchState.q ?? ''} onSearch={handleSearch} />
+        <button
+          className="wk-icon-btn wx-search__filter md:!hidden"
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => setIsFilterSheetOpen(true)}
+        >
+          <Icon name="sliders" />
+          <span className="sr-only">{strings.search.filterButton} </span>
+          {filterCount > 0 && (
+            <span className="wx-count">
+              {filterCount}
+              <span className="sr-only"> {strings.filters.chosen}</span>
+            </span>
+          )}
+        </button>
       </header>
 
       <div className="wx-search__layout">
@@ -139,7 +154,7 @@ function SearchResults() {
         </div>
 
         <div className="sx-stack w-full" style={{ gap: '16px', flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
-          {/* Results count, filters (< 768px) and sort select (T039, US4) */}
+          {/* Results count and sort select (T039, US4) */}
           <div className="wx-search__bar">
             {data && (
               <p className="wx-search__count" role="status" aria-live="polite">
@@ -147,21 +162,6 @@ function SearchResults() {
                 {data.keywordTruncated && <span className="wk-muted wk-small block">{strings.search.keywordTruncated}</span>}
               </p>
             )}
-            <button
-              className="wk-btn wk-btn--secondary wk-btn--sm md:!hidden"
-              type="button"
-              aria-haspopup="dialog"
-              onClick={() => setIsFilterSheetOpen(true)}
-            >
-              <Icon name="sliders" />
-              {strings.search.filterButton}
-              {filterCount > 0 && (
-                <span className="wx-count">
-                  {filterCount}
-                  <span className="sr-only"> {strings.filters.chosen}</span>
-                </span>
-              )}
-            </button>
             {data && data.totalItems > 0 && (
               <SortSelect
                 className="wx-search__sort"

@@ -5,13 +5,13 @@ export interface PaginationProps {
   className?: string;
 }
 
-/** Pages on each side of the current one; the first and the last are always shown. */
-const SIBLINGS = 2;
+/** Pages on each side of the current one, next to the first and the last: none on a phone, to stay on one line. */
+const siblingsHere = () => (window.matchMedia('(max-width: 600px)').matches ? 0 : 2);
 
 /** `1 … 5 6 [7] 8 9 … 292`: a short run around the current page instead of a button for every page. */
-function pageItems(current: number, total: number): Array<number | 'gap'> {
-  const first = Math.max(2, current - SIBLINGS);
-  const last = Math.min(total - 1, current + SIBLINGS);
+function pageItems(current: number, total: number, siblings: number): Array<number | 'gap'> {
+  const first = Math.max(2, current - siblings);
+  const last = Math.min(total - 1, current + siblings);
   const items: Array<number | 'gap'> = [1];
   if (first > 2) items.push(first === 3 ? 2 : 'gap');
   for (let p = first; p <= last; p += 1) items.push(p);
@@ -45,7 +45,7 @@ export function Pagination({ currentPage, totalPages, onPageChange, className = 
       >
         ‹
       </button>
-      {pageItems(currentPage, totalPages).map((item, index) =>
+      {pageItems(currentPage, totalPages, siblingsHere()).map((item, index) =>
         item === 'gap' ? (
           <span key={`gap-${index}`} className="wx-pagination__gap" aria-hidden="true">
             …

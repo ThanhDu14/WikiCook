@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
@@ -102,6 +102,88 @@ describe('ChecklistScreen (SL-01 / SL-02)', () => {
 
     expect(within(screen.getByRole('region', { name: 'Bò xào' })).getByRole('checkbox', { name: 'Thịt bò' })).toBeChecked();
     expect(screen.getByText('Đã mua 2/2 món')).toBeInTheDocument();
+  });
+
+  describe('deleting an item', () => {
+    async function removeBeef() {
+      const deleted: string[] = [];
+      let current = fullList;
+      const user = setup();
+      server.use(
+        http.get(`${BASE}/active`, () => HttpResponse.json(current)),
+        http.get(`${BASE}/beef/provenance`, () => HttpResponse.json([])),
+        http.delete(`${BASE}/active/items/:uuid`, ({ params }) => {
+          deleted.push(String(params.uuid));
+          current = makeList({ aisleGroups: [makeGroup([fishSauce])] });
+          return new HttpResponse(null, { status: 204 });
+        }),
+      );
+      await user.click((await screen.findAllByRole('button', { name: 'Chi tiết: Thịt bò' }))[0]);
+      await user.click(screen.getByRole('button', { name: 'Xóa' }));
+      return { user, deleted };
+    }
+
+    afterEach(() => vi.useRealTimers());
+
+    it('hides it at once and "Hoàn tác" brings it back without a request', async () => {
+      const { user, deleted } = await removeBeef();
+
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(screen.queryByText('Thịt bò')).not.toBeInTheDocument();
+      expect(screen.getByText('Đã mua 1/1 món')).toBeInTheDocument();
+      expect(screen.getByText('Đã xóa “Thịt bò”')).toBeInTheDocument();
+
+      await user.click(screen.getByRole('button', { name: 'Hoàn tác' }));
+      expect(screen.getAllByText('Thịt bò')).toHaveLength(2);
+      expect(screen.queryByRole('button', { name: 'Hoàn tác' })).not.toBeInTheDocument();
+      cleanup();
+      await act(async () => {});
+      expect(deleted).toEqual([]);
+    });
+
+    it('deletes it after 5 seconds', async () => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true });
+      const { deleted } = await removeBeef();
+
+      await act(() => vi.advanceTimersByTimeAsync(4000));
+      expect(deleted).toEqual([]);
+      await act(() => vi.advanceTimersByTimeAsync(1500));
+      await waitFor(() => expect(deleted).toEqual(['beef']));
+      expect(screen.queryByRole('button', { name: 'Hoàn tác' })).not.toBeInTheDocument();
+      expect(screen.queryByText('Thịt bò')).not.toBeInTheDocument();
+    });
+
+    it('deletes it right away when the page is left', async () => {
+      const { deleted } = await removeBeef();
+
+      cleanup();
+      await waitFor(() => expect(deleted).toEqual(['beef']));
+    });
+
+    it('deletes it before the list is archived', async () => {
+      const { user, deleted } = await removeBeef();
+      let deletedAtArchive: string[] | null = null;
+      server.use(
+        http.post(`${BASE}/active/archive`, () => {
+          deletedAtArchive = [...deleted];
+          return HttpResponse.json(makeList());
+        }),
+      );
+
+      await user.click(screen.getByRole('button', { name: 'Tùy chọn' }));
+      await user.click(screen.getByRole('menuitem', { name: 'Lưu trữ danh sách' }));
+      await user.click(screen.getByRole('button', { name: 'Lưu trữ' }));
+      await waitFor(() => expect(deletedAtArchive).toEqual(['beef']));
+    });
+
+    it('brings it back with the error when the delete fails', async () => {
+      const { user } = await removeBeef();
+      server.use(http.delete(`${BASE}/active/items/:uuid`, () => new HttpResponse(null, { status: 500 })));
+
+      await user.click(screen.getByRole('button', { name: 'Đóng' }));
+      expect(await screen.findByRole('alert')).toBeInTheDocument();
+      expect(screen.getAllByText('Thịt bò')).toHaveLength(2);
+    });
   });
 
   it('adds a custom item into "Đồ tự thêm"', async () => {

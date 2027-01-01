@@ -1,6 +1,6 @@
 import { useDraftPrivacy } from '@/features/recipe-editor/useDraftPrivacy';
-import type { ReactNode } from 'react';
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import type { ComponentProps, ReactNode } from 'react';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { AccountMenu } from '@/features/auth/components/AccountMenu';
 import { EmailVerificationBanner } from '@/features/auth/components/EmailVerificationBanner';
 import { SessionExpiredDialog } from '@/features/auth/components/SessionExpiredDialog';
@@ -43,6 +43,13 @@ function Logo({ small }: { small?: boolean }) {
 }
 
 /** Desktop header of W-MP01: logo, main links, search, "Viết công thức", notifications and account. */
+/** "Khám phá" also covers the search results, which have an address of their own. */
+function MainLink(props: ComponentProps<typeof Link>) {
+  const { pathname } = useLocation();
+  if (props.to === '/' && pathname === '/search') return <Link {...props} aria-current="page" />;
+  return <NavLink {...props} end={props.to === '/'} />;
+}
+
 function Header() {
   const { account } = useAuth();
   const canAccessAdmin = hasRole(account, 'MODERATOR');
@@ -53,10 +60,10 @@ function Header() {
         <nav className="wx-nav__links" aria-label="Điều hướng chính">
           {MAIN.map(({ label, icon: ItemIcon, to }) =>
             to ? (
-              <NavLink key={label} to={to} end={to === '/'} className="wk-navlink">
+              <MainLink key={label} to={to} className="wk-navlink">
                 <ItemIcon />
                 {label}
-              </NavLink>
+              </MainLink>
             ) : (
               <span key={label} className="wk-navlink cursor-default" aria-disabled="true" title={SOON}>
                 <ItemIcon />
@@ -141,10 +148,10 @@ function BottomNav() {
     <nav className="wk-bottomnav fixed inset-x-0 bottom-0 z-40 min-[901px]:!hidden" aria-label="Điều hướng chính">
       {MOBILE.map(({ label, icon: ItemIcon, to }) =>
         to ? (
-          <NavLink key={label} to={to} end={to === '/'}>
+          <MainLink key={label} to={to}>
             <ItemIcon size={24} />
             {label}
-          </NavLink>
+          </MainLink>
         ) : (
           <span key={label} style={SOON_TAB} aria-disabled="true" title={SOON}>
             <ItemIcon size={24} />

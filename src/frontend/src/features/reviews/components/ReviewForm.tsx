@@ -90,6 +90,7 @@ export function ReviewForm({ recipeTitle, review, onSubmit, onCancel }: ReviewFo
   const ratingError = `${ids}-rating-error`;
   const commentId = `${ids}-comment`;
   const commentError = `${ids}-comment-error`;
+  const commentHint = `${ids}-comment-hint`;
   const tipId = `${ids}-tip`;
   const tipError = `${ids}-tip-error`;
   const photosLabel = `${ids}-photos`;
@@ -111,6 +112,9 @@ export function ReviewForm({ recipeTitle, review, onSubmit, onCancel }: ReviewFo
             invalid={Boolean(errors.rating)}
             describedBy={errors.rating ? ratingError : undefined}
           />
+          {rating !== null && (
+            <p className="wk-small wk-muted">{`${strings.form.star(rating)} · ${strings.form.starMeaning[rating - 1]}`}</p>
+          )}
           {errors.rating && <FieldError id={ratingError} message={errors.rating} />}
         </div>
 
@@ -124,12 +128,15 @@ export function ReviewForm({ recipeTitle, review, onSubmit, onCancel }: ReviewFo
             value={comment}
             maxLength={REVIEW_LIMITS.commentMax}
             aria-invalid={Boolean(errors.comment)}
-            aria-describedby={errors.comment ? commentError : undefined}
-            onChange={(event) => setComment(event.target.value)}
+            aria-describedby={errors.comment ? `${commentError} ${commentHint}` : commentHint}
+            onChange={(event) => {
+              setComment(event.target.value);
+              setErrors((e) => ({ ...e, comment: undefined }));
+            }}
           />
           {errors.comment && <FieldError id={commentError} message={errors.comment} />}
           <p className="wk-helper">
-            <span />
+            <span id={commentHint}>{strings.form.commentMin}</span>
             <span>{strings.form.counter(comment.length, REVIEW_LIMITS.commentMax)}</span>
           </p>
         </div>

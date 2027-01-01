@@ -49,6 +49,15 @@ describe('app shell', { timeout: 15_000 }, () => {
     expect(within(header).getByRole('link', { name: 'Khám phá' })).toHaveAttribute('aria-current', 'page');
   });
 
+  it('keeps "Khám phá" highlighted on the search results', async () => {
+    renderAt('/search?q=ga');
+
+    await screen.findAllByRole('searchbox');
+    const links = screen.getAllByRole('link', { name: 'Khám phá' });
+    expect(links).toHaveLength(2); // header + mobile bar
+    links.forEach((link) => expect(link).toHaveAttribute('aria-current', 'page'));
+  });
+
   it('has the header of the screens: logo, main links, search and account (W-MP01)', async () => {
     renderAt('/shopping-list');
     await activeTitle();
