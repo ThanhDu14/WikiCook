@@ -39,6 +39,7 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 33 | 2027-01-01 | Điều hướng `ADMINISTRATOR` về `/admin` sau đăng nhập, Google OAuth callback, `useSignOut` linh hoạt và `ReauthConfirmPage` theo TDD Red → Green (`T089`, `T090`) — Phiên 3 / Commit 6 (`9d25fcbe`) & Commit 7 (`74bb9e23`) | `src/frontend/src/features/auth/{pages/{LoginPage,AuthCallbackPage,ReauthConfirmPage}.tsx,hooks/useSignOut.ts,strings.vi.ts,__tests__/{LoginPage,AuthCallbackPage,ReauthConfirmPage}.test.tsx}` |
 | 34 | 2027-01-01 | Cập nhật sidebar `AdminLayout` (logo `/admin`, ẩn `"Về trang công khai"`, thêm nút `"Đăng xuất"` & CSS `360px+` cho `ADMINISTRATOR`; giữ nguyên `MODERATOR`) theo TDD Red → Green (`T091`, `T092`) — Phiên 4 / Commit 9 (`267cddeb`) & Commit 10 (`0f7c23a2`) | `src/frontend/src/features/admin/{__tests__/AdminLayoutAndGuards.test.tsx,components/AdminLayout.tsx,strings.vi.ts}`, `src/frontend/src/styles/wikicook-web.css` |
 | 35 | 2027-01-01 | Cô lập router ứng dụng cho `ADMINISTRATOR` vào `/admin/*` (`RedirectAdminToDashboard` bọc `cooking/:recipeId` & `AppLayout`, catch-all `*` trong `/admin`, kiểm tra toàn bộ cổng chất lượng Frontend) theo TDD Red → Green (`T093`, `T094`) — Phiên 5 / Commit 12 (`f3e22da4`) & Commit 13 (`62fe2245`) | `src/frontend/src/app/{App.test.tsx,routes.tsx}` |
+| 36 | 2027-01-01 | Bổ sung kiểm thử E2E Playwright (`admin-isolation.spec.ts`, mở rộng `Role` trong `fakeAuthApi.ts`) và nghiệm thu cuối nhánh `fix/ADMIN` (`T095`, `lint`, `tsc`, E2E, `specs` mirror diff, `git log --oneline -n 16`) — Phiên 6 / Commit 15 (`5d2b723b`) | `src/frontend/e2e/{fakeAuthApi.ts,admin-isolation.spec.ts}` |
 
 > **Trạng thái phạm vi PA5 (`30/12/2026`):** Toàn bộ task PA5 có sử dụng AI của Chung (`SCRUM-95`, `SCRUM-102`, `SCRUM-106`, `SCRUM-108`, `SCRUM-128`, `SCRUM-129`, `SCRUM-130`, `SCRUM-135`–`139`) đã được ghi nhận từ Mục 19–30. Task `SCRUM-116` (`Final QA Audit of PA1–PA5 Package`) hiện ở trạng thái `To Do` do phụ thuộc `PA5-Group05.zip` (`SCRUM-117`) và sẽ được bổ sung mục nhật ký riêng ngay khi hoàn tất kiểm toán gói nộp.
 
@@ -2176,3 +2177,72 @@ Bây giờ hãy thực hiện bước TDD GREEN (Commit 13):
 ### 35.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
 - **Kiểm chứng RED cô lập router:** Xác nhận `npx vitest run src/app/App.test.tsx` ở bước RED trả về `1 failed (1) | 12 failed | 16 passed (28)` (`15` test cũ `app shell` và `1` test `MODERATOR` PASS; đúng `12` test cô lập `ADMINISTRATOR` FAIL vì thiếu guard trên `routes.tsx`), sau đó thực hiện Commit 12 (`f3e22da45dfeaeddf8412fc07ccf99c943cdce66`).
 - **Kiểm chứng toàn bộ cổng chất lượng Frontend (0 regression):** Sau khi cập nhật `routes.tsx`, chạy và xác nhận đạt cả 3 cổng: `npm run lint` (`0 errors`, `4 warnings` có sẵn ngoài phạm vi), `npm test` (`171 passed (171)` file test | `1478 passed (1478)` test cases), và `npm run build` (`✓ built in 3.27s`), sau đó thực hiện Commit 13 (`62fe224535011851c418dd0474961a5364b5b412`).
+
+---
+
+## Mục 36: Kiểm thử E2E Playwright cô lập `ADMINISTRATOR` vào `/admin/*` và nghiệm thu cuối nhánh `fix/ADMIN` (Phiên 6)
+
+### 36.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 36** \| **Ngày thực hiện:** 2027-01-01 (trong khoảng sau commit `474c3197` lúc 18:18:49 +0700 đến commit `5d2b723b` lúc 18:26:05 +0700 — ICT) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | Phiên 6 / Commit 15 (`fix/ADMIN`, task `T095` trong `specs/100-admin-moderation/tasks.md`): Mở rộng `FakeAuthApi` hỗ trợ khởi tạo theo `role`, viết Playwright E2E `admin-isolation.spec.ts` kiểm chứng trực tiếp trên trình duyệt desktop & `360 x 640`, và đối soát cổng chất lượng cuối nhánh |
+| **Tài liệu & Mã nguồn liên quan** | `src/frontend/e2e/fakeAuthApi.ts`, `src/frontend/e2e/admin-isolation.spec.ts` (đối chiếu `src/frontend/e2e/auth-profile.spec.ts`, `src/frontend/playwright.config.ts`, `src/frontend/src/app/routes.tsx`, `src/frontend/src/features/admin/components/AdminLayout.tsx`) |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Playwright (Chromium v1248), ESLint, TypeScript `tsc -p tsconfig.e2e.json`, Git CLI |
+| **Mục đích làm việc** | Bổ sung kiểm thử E2E trình duyệt thực tế cho toàn bộ luồng cô lập `ADMINISTRATOR` (đăng nhập từ `/login?redirect=%2Fmeal-planner`, điều hướng sidebar 9 màn hình, ẩn `"Về trang công khai"`, logo về `/admin`, chặn truy cập các route ngoài `/admin/*` và `/admin/khong-ton-tai`, đăng xuất về `/login`, hiển thị trên viewport `360 x 640`), đồng thời đảm bảo `MODERATOR` giữ nguyên hành vi cũ và không gây hồi quy cho `auth-profile.spec.ts`. |
+| **Nhánh Git** | `fix/ADMIN` (Commit 15 E2E: `5d2b723bf3da95edf4a124d0056a942bf36bb686`) |
+| **Minh chứng (Evidence)** | Commit 15 (`5d2b723b` lúc `2027-01-01 18:26:05 +0700`, 2 file `+202/-4`); `npm run lint` (`0 errors`, `4 warnings` có sẵn ngoài phạm vi); `npx tsc -p tsconfig.e2e.json --noEmit` (mã thoát `0`); `npx playwright test e2e/admin-isolation.spec.ts e2e/auth-profile.spec.ts` ngoài sandbox đạt `29 passed (14.6s), 1 skipped` (`6/6` passed trong `admin-isolation.spec.ts`; `23 passed, 1 skipped` trong `auth-profile.spec.ts` với `1 skipped` là `test.fixme` có sẵn tại dòng 216); `git diff --no-index -- specs src/specs` (`0` diff, mã thoát `0`); `git log --oneline -n 16` xác nhận chuỗi 15 commit sạch phía trên `54b4ce99`; phiên Antigravity cục bộ `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`; ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 01/01/2027 (sau commit `474c3197` lúc 18:18:49 ICT đến commit `5d2b723b` lúc 18:26:05 ICT, phiên `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`); prompt: mở rộng `FakeAuthApi` trong `src/frontend/e2e/fakeAuthApi.ts` với tùy chọn `role`, tạo `src/frontend/e2e/admin-isolation.spec.ts` kiểm tra trực tiếp hành vi `ADMINISTRATOR` và `MODERATOR` trên desktop và `360 x 640`, sau đó chạy `npm run lint` và Playwright E2E cho cả `admin-isolation.spec.ts` lẫn `auth-profile.spec.ts`; AI cập nhật `fakeAuthApi.ts` (giữ mặc định `MEMBER`), viết 6 ca E2E trong `admin-isolation.spec.ts` kèm mock API quản trị/công thức, tải Chromium cục bộ ngoài repo và chạy kiểm thử ngoài sandbox do sandbox Windows chặn loopback; sinh viên nghiệm thu, commit `5d2b723b` và kiểm chứng cuối nhánh (`lint` `0 errors`, `tsc` E2E mã thoát `0`, Playwright `29 passed, 1 skipped`, `specs/` mirror `0` diff, `git log --oneline -n 16`).
+
+---
+
+### 36.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2027-01-01, Phiên 6 — Kiểm thử E2E Playwright, Commit 15):
+Hãy đọc các file E2E hiện có để viết bài kiểm thử Playwright đúng chuẩn repo:
+1. src/frontend/e2e/fakeAuthApi.ts
+2. src/frontend/e2e/auth-profile.spec.ts
+3. src/frontend/playwright.config.ts (nếu có trong `src/frontend/` — hãy kiểm tra cấu hình chạy `npm run e2e`)
+4. src/frontend/src/app/routes.tsx
+5. src/frontend/src/features/admin/components/AdminLayout.tsx
+
+Nhiệm vụ (Commit 15):
+1. Kiểm tra `FakeAuthApi` trong `src/frontend/e2e/fakeAuthApi.ts`: nếu cần hỗ trợ khởi tạo theo `role?: 'MEMBER' | 'CONTRIBUTOR' | 'MODERATOR' | 'ADMINISTRATOR'` (mặc định vẫn là `'MEMBER'` để không đổi hành vi các spec E2E cũ!), hãy mở rộng nhẹ `Options` của `FakeAuthApi` và trả payload phù hợp (hoặc route mock `/api/v1/admin/**` trực tiếp trong file spec mới).
+2. Tạo `src/frontend/e2e/admin-isolation.spec.ts` kiểm tra trực tiếp trên trình duyệt:
+   - Đăng nhập bằng tài khoản `ADMINISTRATOR` từ `/login` → tự động vào `/admin` (hiển thị `'Bảng điều khiển'`).
+   - Có đủ các mục quản trị trong sidebar và chuyển qua lại được (vd `/admin/users`, `/admin/taxonomy`, `/admin/audit-logs`).
+   - Không có link `'Về trang công khai'` trong sidebar; bấm logo `WikiCook` vẫn ở `/admin`.
+   - Thử điều hướng trực tiếp tới `/`, `/search`, `/meal-planner`, `/profile`, `/cooking/1` → đều tự động chuyển về `/admin`.
+   - Bấm nút `'Đăng xuất'` trong sidebar Admin → gọi `POST /api/v1/auth/logout` và chuyển về `/login`.
+   - Trên viewport `360 x 640`, nút `'Đăng xuất'` hiển thị gọn gàng và không gây tràn ngang (`scrollWidth <= clientWidth`).
+   - Với tài khoản `MODERATOR`, vẫn thấy `'Về trang công khai'` và vẫn vào được `/`.
+3. Chạy kiểm tra:
+   - `cd src/frontend; npm run lint`
+   - `npx playwright test e2e/admin-isolation.spec.ts` (và chạy lại `e2e/auth-profile.spec.ts` để chắc chắn không hồi quy).
+4. Dừng lại báo cáo kết quả thực tế để tôi commit (Commit 15).
+```
+
+---
+
+### 36.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- `src/frontend/e2e/fakeAuthApi.ts`: export `Role = 'MEMBER' | 'CONTRIBUTOR' | 'MODERATOR' | 'ADMINISTRATOR'`, gán kiểu `role: Role` trong `Account`, thêm `role?: Role` vào `Options` (mặc định `'MEMBER'`), khởi tạo `this.role` trong constructor và trả `this.role` trong `POST /auth/login` và `/me/profile`.
+- `src/frontend/e2e/admin-isolation.spec.ts` (`192` dòng): tạo helper `setupAdminE2E` lắp `FakeAuthApi` cùng route mock cho `**/api/v1/admin/**` và `**/api/v1/recipes/**`, bổ sung `5` ca `[desktop]` (đăng nhập từ `/login?redirect=%2Fmeal-planner` → `/admin`; kiểm tra 9 liên kết sidebar, vắng mặt `"Về trang công khai"`, điều hướng `/admin/users` · `/admin/taxonomy` · `/admin/audit-logs`, click `a.wk-logo` giữ ở `/admin`; điều hướng trực tiếp `/`, `/search?q=pho`, `/meal-planner`, `/profile`, `/cooking/1`, `/admin/khong-ton-tai` đều chuyển về `/admin` và không gọi `GET /me/profile`; đăng xuất gọi `POST /auth/logout` → `/login`; parity cho `MODERATOR` thấy `"Về trang công khai"` và truy cập `/`) cùng `1` ca `[phone]` gắn tag `@phone` kiểm tra trên `360 x 640` (`overflow <= 0`, `boundingBox` trong `360px` và đăng xuất về `/login`).
+
+---
+
+### 36.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+- **Môi trường trình duyệt Playwright & kiểm tra hồi quy E2E:** Khi chạy Playwright lần đầu phát hiện máy chưa có binary trình duyệt và sandbox Windows chặn loopback tới `http://localhost:5175`; đã tải Chromium (`npx playwright install chromium` vào `C:\Users\ADMIN\AppData\Local\ms-playwright\chromium-1248`, ngoài repo), dọn file `src/frontend/debug.log` tạm sinh ra từ lần thử trong sandbox, và chạy `npx playwright test e2e/admin-isolation.spec.ts e2e/auth-profile.spec.ts` ngoài sandbox trên mã nguồn Commit 15 (`5d2b723b`) đạt **29 passed (14.6s), 1 skipped** (`6/6` passed ở `admin-isolation.spec.ts`; `23 passed, 1 skipped` ở `auth-profile.spec.ts` với `1` ca skip là `test.fixme` có sẵn tại dòng 216 cho `FR-024a role change notice`).
+- **Kiểm chứng ESLint & TypeScript E2E:** Sau Commit 15 (`5d2b723b`), `npm run lint` đạt **0 errors, 4 warnings** (`react-refresh/only-export-components` có sẵn ngoài phạm vi tại `src/app/CookingRuntimeProvider.tsx`, `src/features/collections/__tests__/helpers.tsx`, `src/features/cooking-mode/runtime/CookingRuntimeProvider.tsx`) và `npx tsc -p tsconfig.e2e.json --noEmit` đạt mã thoát `0` (bộ Vitest `171 passed (171)` file \| `1478 passed (1478)` test và `npm run build` `3.27s` đã được xác nhận xanh tại Commit 13 `62fe2245`).
+- **Kiểm tra cuối nhánh `fix/ADMIN`:** `git diff --no-index -- specs src/specs` trả về `0` khác biệt (mã thoát `0`), và `git log --oneline -n 16` xác nhận đầy đủ chuỗi 15 commit sạch phía trên `54b4ce99 Merge pull request #240 from ThanhDu14/chore/remove-ai-lambda`:
+  - `63c7267d` (Commit 1: cập nhật spec `010`/`100` & mirror 0-diff) → `5fa07ee4` (Commit 2: AI log Phiên 1)
+  - `2208c8d2` (Commit 3: TDD RED `safeRedirect`/`guards`) → `0266a27f` (Commit 4: TDD GREEN `postSignInPath`/`RedirectAdminToDashboard`) → `87ac5dcd` (Commit 5: AI log Phiên 2)
+  - `9d25fcbe` (Commit 6: TDD RED `LoginPage`/`AuthCallbackPage`/`ReauthConfirmPage`) → `74bb9e23` (Commit 7: TDD GREEN điều hướng auth & `useSignOut`) → `1d7ffafd` (Commit 8: AI log Phiên 3)
+  - `267cddeb` (Commit 9: TDD RED `AdminLayout` sidebar) → `0f7c23a2` (Commit 10: TDD GREEN nút `"Đăng xuất"`, logo `/admin`, ẩn link công khai) → `44e0557e` (Commit 11: AI log Phiên 4)
+  - `f3e22da4` (Commit 12: TDD RED `App.test.tsx`) → `62fe2245` (Commit 13: TDD GREEN cô lập `routes.tsx`) → `474c3197` (Commit 14: AI log Phiên 5)
+  - `5d2b723b` (Commit 15: Playwright E2E `fakeAuthApi.ts` & `admin-isolation.spec.ts`), chuẩn bị Commit 16 là nhật ký AI này.
+  - Không thay đổi RBAC / `RoleHierarchy` ở Backend trong toàn bộ nhánh `fix/ADMIN`.
