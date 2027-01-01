@@ -3,7 +3,7 @@ import { http } from 'msw';
 import { Link, useLocation, type RouteObject } from 'react-router-dom';
 import { AUTH_EVENTS } from '@/shared/api/client';
 import { server } from '@/test/server';
-import { RedirectIfAuthenticated, RequireAuth, RequireRole } from '../guards';
+import { RedirectAdminToDashboard, RedirectIfAuthenticated, RequireAuth, RequireRole } from '../guards';
 import { problem, signedInHandler } from './handlers';
 import { renderWithAuth } from './helpers';
 
@@ -18,6 +18,12 @@ const routes: RouteObject[] = [
   { path: '/register', element: <p>register page</p> },
   { path: '/account-status', element: <><Where /><p>status page</p></> },
   { path: '/access-denied', element: <p>denied page</p> },
+  { path: '/admin', element: <><Where /><p>admin dashboard</p></> },
+  { path: '/admin/users', element: <><Where /><p>admin users</p></> },
+  {
+    element: <RedirectAdminToDashboard />,
+    children: [{ path: '/public-home', element: <><Where /><p>public content</p></> }],
+  },
   {
     element: <RequireAuth />,
     children: [{ path: '/meal-planner', element: <><Where /><p>planner</p></> }],
@@ -123,6 +129,59 @@ describe('RedirectIfAuthenticated (Edge: Already signed in)', () => {
 
     renderWithAuth(routes, `/signin?redirect=${encodeURIComponent('https://evil.com')}`);
     expect(await screen.findByText('home')).toBeInTheDocument();
+  });
+
+  it('sends ADMINISTRATOR to /admin by default and ignores non-admin redirects', async () => {
+    server.use(signedInHandler({ role: 'ADMINISTRATOR' }));
+    const { unmount } = renderWithAuth(routes, '/signin');
+    expect(await screen.findByText('admin dashboard')).toBeInTheDocument();
+    expect(screen.getByTestId('where')).toHaveTextContent('/admin');
+    unmount();
+
+    renderWithAuth(routes, `/signin?redirect=${encodeURIComponent('/meal-planner')}`);
+    expect(await screen.findByText('admin dashboard')).toBeInTheDocument();
+    expect(screen.getByTestId('where')).toHaveTextContent('/admin');
+  });
+
+  it('preserves /admin/* redirect for ADMINISTRATOR when already signed in', async () => {
+    server.use(signedInHandler({ role: 'ADMINISTRATOR' }));
+    renderWithAuth(routes, `/signin?redirect=${encodeURIComponent('/admin/users?page=2')}`);
+    expect(await screen.findByText('admin users')).toBeInTheDocument();
+    expect(screen.getByTestId('where')).toHaveTextContent('/admin/users?page=2');
+  });
+});
+
+describe('RedirectAdminToDashboard (FR-021)', () => {
+  it('waits while auth status is loading and redirects ADMINISTRATOR to /admin without rendering child content', async () => {
+    server.use(signedInHandler({ role: 'ADMINISTRATOR' }));
+    renderWithAuth(routes, '/public-home');
+
+    expect(screen.queryByText('public content')).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Đang tải…');
+    expect(await screen.findByText('admin dashboard')).toBeInTheDocument();
+    expect(screen.queryByText('public content')).not.toBeInTheDocument();
+    expect(screen.getByTestId('where')).toHaveTextContent('/admin');
+  });
+
+  it.each(['MODERATOR', 'MEMBER'] as const)('lets %s render non-admin pages', async (role) => {
+    server.use(signedInHandler({ role }));
+    renderWithAuth(routes, '/public-home');
+
+    expect(await screen.findByText('public content')).toBeInTheDocument();
+    expect(screen.queryByText('admin dashboard')).not.toBeInTheDocument();
+  });
+
+  it('lets a guest render non-admin pages', async () => {
+    renderWithAuth(routes, '/public-home');
+
+    expect(await screen.findByText('public content')).toBeInTheDocument();
+  });
+
+  it('keeps non-admin pages rendered when backend refresh is offline (503)', async () => {
+    server.use(http.post('/api/v1/auth/refresh', () => problem(503, 'UNAVAILABLE')));
+    renderWithAuth(routes, '/public-home');
+
+    expect(await screen.findByText('public content')).toBeInTheDocument();
   });
 });
 
