@@ -14,7 +14,7 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 8 | 2026-10-21 | Tiến hành kiểm thử chất lượng (QA Audit) hệ thống tài liệu Markdown (`SCRUM-42`) | Toàn bộ `docs/` (`SCRUM-42`) |
 | 9 | 2026-10-31 | Soạn thảo Use-Case Specifications chi tiết cho Feature 070 & 100 (`SCRUM-54`, chuẩn bị `SCRUM-58`) | `docs/requirements/use-case-specification.md` |
 | 10 | 2026-11-01 – 2026-11-04 | Tổng hợp, trích xuất và nhúng 70+ Prototype Screenshots vào từng Use Case (`SCRUM-58`) | `docs/requirements/use-case-specification.md`, PR #69 (commit `a74eae8`) |
-| 11 | 2026-11-03 – 2026-11-06 | Tiến hành QA Cross-Audit 9 chiều toàn bộ gói nộp PA3 và soạn thảo Section 6 (`SCRUM-62`) | `sprint-03-report.md` Section 6, `.local/scrum-62-63-qa-audit-and-ai-report.md` |
+| 11 | 2026-11-03 – 2026-11-06 | Tiến hành QA Cross-Audit 9 chiều toàn bộ gói nộp PA3 và soạn thảo Section 6 (`SCRUM-62`) | `docs/management/reports/sprint-03/sprint-03-report.md` (Section 6), PR #74 (`c8665418`) |
 | 12 | 2026-11-05 – 2026-11-06 | Thanh tra 5 file nhật ký AI toàn nhóm và chốt Báo cáo Tuân thủ Section 4 (`SCRUM-63`) | `docs/ai_log/`, `sprint-03-report.md` Section 4 |
 | 13 | 2026-11-16 | Thiết lập rào chắn kiến trúc, chỉ đạo TDD và hiện thực mã nguồn Backend Feature 070 (`SCRUM-77`) | `src/backend/`, `specs/070-review-cooksnap/` |
 | 14 | 2026-11-16 – 2026-11-18 | Chỉ huy gỡ lỗi CI Integration Test, xử lý xung đột Spring Security filter chain và thẩm định conflict PR #98 (`SCRUM-77`, `SCRUM-78`) | `src/backend/`, `src/frontend/`, PR #93, PR #98 |
@@ -31,6 +31,11 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 25 | 2026-12-16 | Sửa lỗi giả mạo `X-Forwarded-For` vượt rate limit `G-070-01-03` / `TC-UC-070-01-15` (`SCRUM-136`) theo 3 commit TDD: khóa `RateLimitingService` theo `userId`, bỏ tự cắt `X-Forwarded-For` trong `ReviewController.resolveClientIp`, xác nhận xanh `17/17` unit test và đồng bộ mirror `tasks.md` | `com.wikicook.review.{service,controller}`, `specs/070-review-cooksnap/tasks.md`, `src/specs/070-review-cooksnap/tasks.md`, `docs/ai_log/ai_log_chung.md` |
 | 26 | 2026-12-16 | Sửa hợp đồng lỗi `400 BadRequest` (`G-070-01-04` / `TC-UC-070-01-19`, `SCRUM-137`) theo 3 commit TDD: khóa scope `ReviewExceptionHandler` theo `ReviewController`, trả RFC 7807 `validation-error` + `invalidParams` cho cả JSON & multipart (giữ `cooksnap-processing-error` cho lỗi ảnh), xác nhận `44/44` PASS (0 regression `auth`/`admin`) và đồng bộ mirror `tasks.md` | `com.wikicook.review.{controller,exception}`, `specs/070-review-cooksnap/tasks.md`, `src/specs/070-review-cooksnap/tasks.md`, `docs/ai_log/ai_log_chung.md` |
 | 27 | 2026-12-19 – 2026-12-20 | Sửa lỗi badge `openReports` lệch hàng đợi theo quyền (`SCRUM-138`) và bảng quản trị vỡ chữ trên màn hình hẹp (`SCRUM-139`) theo quy trình TDD (`a251c3a5` → `aadab296` → `6df2969`), xác nhận `AdminDashboardServiceTest` (4/4), `ReportModerationServiceTest` (10/10), ESLint (0 errors), Vitest `admin` (16/16), Vite build, và đồng bộ mirror Spec Kit `100` 0-diff | `com.wikicook.admin`, `src/frontend/src/features/admin/`, `src/frontend/src/styles/wikicook-web.css`, `specs/100-admin-moderation/tasks.md`, `src/specs/100-admin-moderation/tasks.md`, `docs/ai_log/ai_log_chung.md` |
+| 28 | 2026-12-16 – 2026-12-22 | QA Review chéo các PR chốt PA5 (`#189` / `SCRUM-98`, `#184` / `SCRUM-115`, `#193` / `SCRUM-113`, `#196`, `#198` / `SCRUM-108`, `#206`, `#207` / `SCRUM-101`) và điều phối tiến độ Jira trước RC | PR `#189`, `#184`, `#193`, `#196`, `#198`, `#206`, `#207`, `SCRUM-98`, `SCRUM-101`, `SCRUM-108`, `SCRUM-113`, `SCRUM-115` |
+| 29 | 2026-12-22 – 2026-12-24 | Thực thi 15 ca kiểm thử `UC-050-01` (`SCRUM-106`, ghi nhận `SCRUM-142`–`148`), kiểm tra `090 N29` và review PR `#210` (`SCRUM-108`) | `docs/test/test-cases.md` (§6), `docs/test/evidence/scrum-106-2026-12-22/`, PR `#211` (`6b52f178`), PR `#210` |
+| 30 | 2026-12-30 | Đối chiếu `main @ 4c3af8c0` với Jira Sprint 38 live, lập kế hoạch chốt PA5 và chuẩn hóa đầy đủ 30 mục nhật ký `ai_log_chung.md` (`SCRUM-108`, `SCRUM-113`; `SCRUM-116` chờ gói `PA5-Group05.zip` từ `SCRUM-117`) | `docs/ai_log/ai_log_chung.md`, `.local/PA5-ke-hoach-hanh-dong-30-12.md` |
+
+> **Trạng thái phạm vi PA5 (`30/12/2026`):** Toàn bộ task PA5 có sử dụng AI của Chung (`SCRUM-95`, `SCRUM-102`, `SCRUM-106`, `SCRUM-108`, `SCRUM-128`, `SCRUM-129`, `SCRUM-130`, `SCRUM-135`–`139`) đã được ghi nhận từ Mục 19–30. Task `SCRUM-116` (`Final QA Audit of PA1–PA5 Package`) hiện ở trạng thái `To Do` do phụ thuộc `PA5-Group05.zip` (`SCRUM-117`) và sẽ được bổ sung mục nhật ký riêng ngay khi hoàn tất kiểm toán gói nộp.
 
 ---
 
@@ -38,12 +43,14 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 
 | Trường | Nội dung |
 |---|---|
-| **Ngày** | 2026-10-19 |
+| **Ngày** | 2026-10-19 (không rõ giờ mở phiên do không còn transcript cục bộ; commit `f89cd97c` lúc 15:35 UTC+7) |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn`) |
+| **Nhiệm vụ / Task Jira** | Không gắn key Jira (công việc Week 1 Spec Design trước Sprint 02 Jira backlog, theo `docs/management/w1-spec-design-assignment.md`) |
 | **Tài liệu liên quan** | Toàn bộ repo WikiCook: `README.md`, `docs/`, `specs/`, `src/`, `.specify/` |
 | **Công cụ AI** | Google Antigravity (Gemini 3.8 Flash) |
 | **Mục đích** | Hiểu tổng quan cấu trúc dự án, tech stack, vai trò thành viên, và tiến độ hiện tại của repository để xác định khối lượng công việc thành viên E cần hoàn thành trong tuần. |
 | **Nhánh Git** | `Chung` |
+| **Tham chiếu hội thoại / Ảnh chụp** | Không còn transcript cục bộ (phiên thực hiện trước khi lưu UUID hội thoại); ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`; commit `f89cd97c` |
 
 ### Prompt đã dùng
 
@@ -51,10 +58,12 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 Hãy duyệt qua toàn bộ repository WikiCook này giúp tôi. Tôi muốn nắm tổng quan về cấu trúc thư mục, tech stack (Backend, Frontend, Database), các tài liệu quan trọng trong thư mục docs/ và danh sách các spec hiện có để bắt đầu công việc của mình.
 ```
 
-### Tóm tắt kết quả & Hiệu chỉnh của sinh viên:
-- AI quét toàn bộ cấu trúc thư mục, phân tích tài liệu kiến trúc, bản đề xuất dự án (`project-proposal.md`) và constitution.
-- AI tổng hợp chuẩn xác tech stack: Spring Boot 3 / Java 21 (Backend), React 18 + Vite (Frontend), PostgreSQL 16 với pgvector, Redis Cache, và Flyway quản lý migration.
-- Sinh viên kiểm chứng cấu trúc các nhánh, nhận diện danh sách 7 spec đã có trong `specs/` và xác nhận vai trò QA Lead của mình trong team contract.
+### Nội dung do AI tạo ra
+- Quét toàn bộ cấu trúc thư mục, đọc tài liệu kiến trúc, bản đề xuất dự án (`project-proposal.md`) và constitution.
+- Tổng hợp mô tả tech stack: Spring Boot 3 / Java 21 (Backend), React 18 + Vite (Frontend), PostgreSQL 16 với pgvector, Redis Cache, và Flyway quản lý migration.
+
+### Sự can thiệp chuyên môn & Kiểm chứng của sinh viên
+- Sinh viên tự kiểm chứng cấu trúc các nhánh thực tế trên repository, đối chiếu danh sách 7 spec đã có trong `specs/` và xác nhận phạm vi công việc QA Lead của thành viên E trong team contract trước khi sang bước thiết kế spec.
 
 ---
 
@@ -62,16 +71,27 @@ Hãy duyệt qua toàn bộ repository WikiCook này giúp tôi. Tôi muốn n�
 
 | Trường | Nội dung |
 |---|---|
-| **Ngày** | 2026-10-19 |
+| **Ngày** | 2026-10-19 (không rõ giờ mở phiên do không còn transcript cục bộ; commit `f89cd97c` lúc 15:35 UTC+7) |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn`) |
+| **Nhiệm vụ / Task Jira** | Không gắn key Jira (công việc Week 1 Spec Design trước Sprint 02 Jira backlog, theo `docs/management/w1-spec-design-assignment.md`) |
 | **Tài liệu liên quan** | `docs/management/w1-spec-design-assignment.md`, `.agents/rules/spec-authoring-rule.md`, `docs/ai_log/` |
 | **Công cụ AI** | Google Antigravity (Gemini 3.8 Flash) |
 | **Mục đích** | Rà soát phân công chi tiết cho thành viên E: 2 spec bắt buộc (`070`, `100`), 7 bảng CSDL phụ trách, các điểm giao chéo giữa các thành viên, quy chuẩn viết AI log (`SCRUM-41`), và tạo file rule cục bộ để AI tuân thủ. |
 | **Nhánh Git** | `Chung` |
+| **Tham chiếu hội thoại / Ảnh chụp** | Không còn transcript cục bộ (phiên thực hiện trước khi lưu UUID hội thoại); ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`; commit `f89cd97c` |
 
-### Quá trình phân tích & Đánh giá:
-- Sinh viên yêu cầu AI đọc `w1-spec-design-assignment.md` và kiểm tra nghĩa vụ viết AI log theo `project-plan.md` (nhiệm vụ `SCRUM-41`, rủi ro `RSK-04`).
-- Thống nhất các nguyên tắc kỹ thuật trong `.agents/rules/spec-authoring-rule.md`: không rò rỉ chi tiết cài đặt code vào spec, dùng tiếng Anh chuyên ngành chuẩn mực, tuân thủ cấu trúc thư mục cấp sẵn (`NN0`), và ghi nhật ký AI đầy đủ.
+### Prompt đã dùng (Tái dựng từ ngữ cảnh phiên & kết quả quy tắc)
+
+```text
+Đọc docs/management/w1-spec-design-assignment.md và project-plan.md. Tóm tắt toàn bộ đầu việc của Thành viên E (2 spec 070 và 100, 7 bảng CSDL, các điểm giao chéo với các thành viên khác và nghĩa vụ ghi AI log), đồng thời tạo file rule tại .agents/rules/spec-authoring-rule.md để khóa chuẩn tiếng Anh kỹ thuật, cấu trúc thư mục và quy tắc không rò rỉ chi tiết cài đặt vào spec.
+```
+
+### Nội dung do AI tạo ra
+- Bản tổng hợp danh mục phân công của thành viên E từ `w1-spec-design-assignment.md` và các điểm nhắc về `SCRUM-41` / rủi ro `RSK-04` trong `project-plan.md`.
+- Dự thảo bộ quy tắc cục bộ trong `.agents/rules/spec-authoring-rule.md`.
+
+### Sự can thiệp chuyên môn & Kiểm chứng của sinh viên
+- Sinh viên kiểm tra đối chiếu từng đầu bảng CSDL phụ trách với 2 module `070` và `100`, siết lại các quy tắc trong `.agents/rules/spec-authoring-rule.md` (cấm rò rỉ tên class/chi tiết code vào spec, bắt buộc dùng đúng prefix `NN0`, chuẩn hóa tiếng Anh kỹ thuật và ghi nhận AI log đầy đủ).
 
 ---
 
@@ -79,12 +99,14 @@ Hãy duyệt qua toàn bộ repository WikiCook này giúp tôi. Tôi muốn n�
 
 | Trường | Nội dung |
 |---|---|
-| **Ngày** | 2026-10-19 |
+| **Ngày** | 2026-10-19 (không rõ giờ mở phiên do không còn transcript cục bộ; commit `f89cd97c` lúc 15:35 UTC+7) |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn`) |
+| **Nhiệm vụ / Task Jira** | Không gắn key Jira (công việc Week 1 Spec Design trước Sprint 02 Jira backlog, theo `docs/management/w1-spec-design-assignment.md`) |
 | **Spec liên quan** | 070 – Đánh giá cộng đồng, Ảnh thực hành Cooksnap & Xếp hạng tương tác (`specs/070-review-cooksnap/`) |
 | **Công cụ AI** | Google Antigravity (Claude Opus 4.6 Thinking), lệnh Spec Kit `/speckit-specify` |
 | **Mục đích** | Soạn thảo bản đặc tả yêu cầu chức năng (`spec.md`) và checklist chất lượng (`checklists/requirements.md`) cho Module 3.7 theo đúng template Spec Kit. |
 | **Nhánh Git** | `Chung` (chuẩn bị cho branch `feature/070-review-cooksnap`) |
+| **Tham chiếu hội thoại / Ảnh chụp** | Không còn transcript cục bộ (phiên thực hiện trước khi lưu UUID hội thoại); ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`; commit `f89cd97c` |
 
 ### Quá trình phân tích & Đánh giá 6 bài toán nghiệp vụ trước khi sinh spec:
 1. **Toàn vẹn điểm đánh giá & Chống nghẽn ghi (`rating_avg`):** Điểm trung bình và tổng số review phải được lưu denormalize trên bảng `recipes` để trang tìm kiếm/lọc (spec `020`) không phải chạy truy vấn aggregate tốn kém. Việc cập nhật điểm phải được thiết kế dạng transaction atomic hoặc trigger để chống race condition khi nhiều người cùng đánh giá.
@@ -130,13 +152,13 @@ Người dùng cần tham khảo đánh giá thực tế và xem ảnh món ăn 
 - SC-005: Xử lý giao diện mượt mà với công thức có hơn 1,000 lượt đánh giá.
 ```
 
-### Kết quả do AI sinh ra & Kiểm chứng của sinh viên:
-- File đặc tả đã tạo: `specs/070-review-cooksnap/spec.md`.
-- File checklist chất lượng: `specs/070-review-cooksnap/checklists/requirements.md`.
-- Sinh viên kiểm tra:
-  + Cấu trúc tiếng Anh chuyên ngành chuẩn mực, bao phủ 6 User Stories, 19 FR, 6 NFR.
-  + Toàn bộ kịch bản chấp nhận viết theo chuẩn Gherkin Given-When-Then.
-  + Ma trận phân quyền RBAC 5 vai trò × 8 hành vi rành mạch.
+### Nội dung do AI tạo ra
+- File đặc tả `specs/070-review-cooksnap/spec.md` với 6 User Stories, 19 Functional Requirements (`FR`), 6 Non-Functional Requirements (`NFR`), các kịch bản Gherkin Given-When-Then và ma trận RBAC 5 vai trò × 8 hành vi.
+- File checklist chất lượng `specs/070-review-cooksnap/checklists/requirements.md`.
+
+### Sự can thiệp chuyên môn & Kiểm chứng của sinh viên
+- Sinh viên tự thiết kế 6 bài toán nghiệp vụ đầu vào (chống race condition `rating_avg`, bóc tách EXIF, ràng buộc `UNIQUE(recipe_id, user_id)`, phân quyền Guest vs Member, độc lập với `050`, soft/cascade delete) trước khi chạy lệnh `/speckit-specify`.
+- Rà soát toàn bộ `spec.md` đã sinh, xác nhận thuật ngữ tiếng Anh chuyên ngành chuẩn mực, không có chi tiết cài đặt lọt vào spec và kiểm tra ma trận RBAC 5 vai trò khớp thiết kế.
 
 ---
 
@@ -144,38 +166,35 @@ Người dùng cần tham khảo đánh giá thực tế và xem ảnh món ăn 
 
 | Trường | Nội dung |
 |---|---|
-| **Ngày** | 2026-10-19 |
+| **Ngày** | 2026-10-19 (không rõ giờ mở phiên do không còn transcript cục bộ; commit `f89cd97c` lúc 15:35 UTC+7) |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn`) |
+| **Nhiệm vụ / Task Jira** | Không gắn key Jira (công việc Week 1 Spec Design trước Sprint 02 Jira backlog, theo `docs/management/w1-spec-design-assignment.md`) |
 | **Spec liên quan** | 070 – Community Reviews, Cooksnaps & Interactive Ratings (`specs/070-review-cooksnap/`) |
 | **Công cụ AI** | Google Antigravity (Gemini 3.8 Flash), lệnh Spec Kit `/speckit-clarify` |
 | **Mục đích** | Rà soát toàn diện các điểm mập mờ trong tài liệu đặc tả, tiến hành vòng lặp hỏi đáp tương tác để chuẩn hóa hành vi biên trước khi chuyển sang bước thiết kế CSDL và kiến trúc. |
 | **Nhánh Git** | `Chung` (chuẩn bị cho branch `feature/070-review-cooksnap`) |
+| **Tham chiếu hội thoại / Ảnh chụp** | Không còn transcript cục bộ (phiên thực hiện trước khi lưu UUID hội thoại); ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`; commit `f89cd97c` |
 
-### Quá trình làm rõ & Quyết định kỹ thuật:
-- **Câu hỏi 1 (Tần suất đánh giá của một người dùng):** Làm rõ việc một người dùng có thể gửi nhiều đánh giá cho cùng một món ăn hay không.
-  + *Quyết định chọn:* Mỗi người dùng chỉ được viết **duy nhất một đánh giá** cho mỗi công thức. Muốn thay đổi điểm hoặc nhận xét thì dùng tính năng chỉnh sửa bài cũ. Ràng buộc `UNIQUE(recipe_id, user_id)`.
-  + *Cập nhật vào Spec:* Bổ sung mục `## Clarifications`, cập nhật `FR-001` và `Edge Case 1`.
-- **Câu hỏi 2 (Quy tắc xóa đánh giá kèm ảnh Cooksnap):** Khi người dùng xóa bài đánh giá, các ảnh Cooksnap đính kèm sẽ được xử lý ra sao?
-  + *Quyết định chọn:* Xóa bài đánh giá sẽ **xóa toàn bộ** ảnh Cooksnap liên kết (`CASCADE` logic ở tầng ứng dụng/DB). Tệp trên cloud storage được gắn cờ xóa mềm (soft delete) và dọn sạch sau 30 ngày.
-  + *Cập nhật vào Spec:* Bổ sung mục `## Clarifications`, cập nhật User Story 2 (Scenario 3) và `FR-005`.
-- **Câu hỏi 3 (Quyền hạn của khách vãng lai - Guest):** Khách chưa đăng nhập có được xem và tương tác với đánh giá không?
-  + *Quyết định chọn:* Khách vãng lai có quyền **xem 100%** đánh giá và ảnh Cooksnap công khai; tuy nhiên các nút "Viết đánh giá", "Tải ảnh", "Hữu ích", "Báo cáo" yêu cầu đăng nhập (điều hướng sang trang Login với redirect URL trở lại món ăn).
-  + *Cập nhật vào Spec:* Bổ sung mục `## Clarifications`, hoàn thiện ma trận RBAC và `FR-007`.
-- **Câu hỏi 4 (Định lượng upload ảnh Cooksnap):** Giới hạn số lượng và dung lượng tệp tải lên cho mỗi bài đánh giá.
-  + *Quyết định chọn:* Tối đa **3 ảnh / bài đánh giá**, dung lượng mỗi tệp $\le 5\text{ MB}$, định dạng hỗ trợ JPEG, PNG, WebP. Tự động chuyển đổi và nén WebP thumbnail.
-  + *Cập nhật vào Spec:* Bổ sung mục `## Clarifications`, cập nhật `FR-002`, `NFR-003`, `Edge Case 3`.
-- **Câu hỏi 5 (Phương thức tính và lưu trữ `rating_avg`):** Cách tính toán điểm trung bình để tối ưu hiệu năng trang chủ và tìm kiếm.
-  + *Quyết định chọn:* Lưu cứng hai cột `rating_avg NUMERIC(2,1)` và `review_count INTEGER` trên bảng `recipes`. Cập nhật bằng giao thức khóa hàng (`SELECT FOR UPDATE`) tại Service layer khi có biến động đánh giá. Phối hợp với Thành viên B (phụ trách spec `060-recipe-editor`).
-  + *Cập nhật vào Spec:* Bổ sung mục `## Clarifications`, cập nhật `FR-014` và ghi chú thống nhất điểm giao với B.
-- **Câu hỏi 6 (Số phận đánh giá khi công thức bị xóa/lưu trữ):** Xử lý đánh giá khi tác giả chuyển công thức sang `ARCHIVED`.
-  + *Quyết định chọn:* Đánh giá được **giữ nguyên trong CSDL** (không xóa vật lý) nhưng ẩn khỏi giao diện công chúng vì trang chi tiết công thức `ARCHIVED` chỉ có tác giả và Admin truy cập được.
-  + *Cập nhật vào Spec:* Bổ sung mục `## Clarifications`, cập nhật `Edge Case 4` và `FR-015`.
+### Prompt đã dùng (Tái dựng từ lệnh Spec Kit `/speckit-clarify`)
 
-### Kết quả phiên làm rõ & Đánh giá chất lượng:
-- **Số câu hỏi hoàn thành:** 6 câu hỏi kỹ thuật chuyên sâu.
-- **File đặc tả đã cập nhật:** `specs/070-review-cooksnap/spec.md`.
-- **Checklist chất lượng yêu cầu:** `specs/070-review-cooksnap/checklists/requirements.md` đạt 16/16 tiêu chí (100% PASSED).
-- **Trạng thái:** Không còn điểm mù (`[NEEDS CLARIFICATION]`). Đạt chuẩn 100% sẵn sàng cho bước `/speckit-plan`.
+```text
+/speckit-clarify SPECIFY_FEATURE_DIRECTORY=specs/070-review-cooksnap
+Rà soát toàn bộ các điểm còn mập mờ trong specs/070-review-cooksnap/spec.md (tần suất đánh giá/người, xóa đánh giá kèm ảnh Cooksnap, quyền Guest, giới hạn 3 ảnh <= 5MB, cơ chế cập nhật rating_avg và số phận review khi công thức bị ARCHIVED) và đặt câu hỏi làm rõ từng điểm để tôi chốt quyết định.
+```
+
+### Nội dung do AI tạo ra
+- Danh sách 6 câu hỏi kỹ thuật khoanh vùng các điểm mập mờ trong `specs/070-review-cooksnap/spec.md`.
+- Phần cập nhật mục `## Clarifications`, điều chỉnh `FR-001`, `FR-002`, `FR-005`, `FR-007`, `FR-014`, `FR-015`, `NFR-003` và các `Edge Case` trong `spec.md` dựa theo phương án sinh viên chọn.
+
+### Sự can thiệp chuyên môn & Kiểm chứng của sinh viên
+- Sinh viên trực tiếp trả lời và chốt cả 6 quyết định kỹ thuật:
+  1. Mỗi người dùng **duy nhất 1 đánh giá** / công thức (`UNIQUE(recipe_id, user_id)`), muốn đổi thì sửa bài cũ (`FR-001`, `Edge Case 1`).
+  2. Xóa review sẽ xóa liên kết Cooksnap và gắn cờ dọn tệp lưu trữ sau 30 ngày (`FR-005`).
+  3. Khách vãng lai (Guest) xem công khai 100%, mọi tương tác ghi dữ liệu phải đăng nhập (`FR-007`).
+  4. Tối đa **3 ảnh / đánh giá**, $\le 5\text{ MB}$/ảnh (JPEG, PNG, WebP), tự tạo thumbnail WebP (`FR-002`, `NFR-003`).
+  5. Lưu `rating_avg` và `review_count` trên `recipes`, đồng bộ bằng khóa dòng (`SELECT FOR UPDATE`) tại Service layer và phối hợp với Thành viên B ở `060` (`FR-014`).
+  6. Khi công thức `ARCHIVED`, giữ review trong DB nhưng ẩn khỏi giao diện công chúng (`FR-015`).
+- Kiểm tra `specs/070-review-cooksnap/checklists/requirements.md` đạt 16/16 tiêu chí (100% PASSED), không còn `[NEEDS CLARIFICATION]`.
 
 ---
 
@@ -183,12 +202,14 @@ Người dùng cần tham khảo đánh giá thực tế và xem ảnh món ăn 
 
 | Trường | Nội dung |
 |---|---|
-| **Ngày** | 2026-10-19 |
+| **Ngày** | 2026-10-19 (không rõ giờ mở phiên do không còn transcript cục bộ; commit `f89cd97c` lúc 15:35 UTC+7) |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn`) |
+| **Nhiệm vụ / Task Jira** | Không gắn key Jira (công việc Week 1 Spec Design trước Sprint 02 Jira backlog, theo `docs/management/w1-spec-design-assignment.md`) |
 | **Spec liên quan** | 100 – Bảng điều khiển Quản trị & Kiểm duyệt nội dung (`specs/100-admin-moderation/`) |
 | **Công cụ AI** | Google Antigravity (Claude Opus 4.6 Thinking), lệnh Spec Kit `/speckit-specify` |
 | **Mục đích** | Soạn thảo bản đặc tả yêu cầu chức năng (`spec.md`) và checklist chất lượng (`checklists/requirements.md`) cho Module 3.10 theo phân công. |
 | **Nhánh Git** | `Chung` (chuẩn bị cho branch `feature/100-admin-moderation`) |
+| **Tham chiếu hội thoại / Ảnh chụp** | Không còn transcript cục bộ (phiên thực hiện trước khi lưu UUID hội thoại); ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`; commit `f89cd97c` |
 
 ### Quá trình phân tích & Đánh giá 6 bài toán quản trị trước khi sinh spec:
 1. **Quy tắc máy trạng thái công thức (Recipe State Machine):** Phối hợp chặt chẽ với spec `060` của B. Công thức chỉ có thể duyệt nếu đang ở `PENDING`. Moderator có 3 hành động: Phê duyệt (`PUBLISHED`), Từ chối (`REJECTED`), hoặc Yêu cầu chỉnh sửa (`REVISION_REQUESTED`).
@@ -237,13 +258,13 @@ Cung cấp cổng thông tin quản trị tập trung cho Quản trị viên (Ad
 - SC-005: Sự cố dịch vụ AI không làm gián đoạn luồng xuất bản công thức.
 ```
 
-### Kết quả do AI sinh ra & Kiểm chứng của sinh viên:
-- File đặc tả đã tạo: `specs/100-admin-moderation/spec.md`.
-- File checklist chất lượng: `specs/100-admin-moderation/checklists/requirements.md`.
-- Sinh viên kiểm tra:
-  + Cấu trúc tiếng Anh chuyên ngành chuẩn mực, bao phủ 6 User Stories, 18 FR, 6 NFR.
-  + Ma trận RBAC phân định 5 vai trò × 14 hành động quản trị cực kỳ chặt chẽ.
-  + Toàn bộ 10 Edge Cases được bao bọc đầy đủ giải pháp xử lý.
+### Nội dung do AI tạo ra
+- File đặc tả `specs/100-admin-moderation/spec.md` bao phủ 6 User Stories, 18 FR, 6 NFR, 10 Edge Cases và ma trận RBAC 5 vai trò × 14 hành động quản trị.
+- File checklist chất lượng `specs/100-admin-moderation/checklists/requirements.md`.
+
+### Sự can thiệp chuyên môn & Kiểm chứng của sinh viên
+- Sinh viên phân tích trước 6 bài toán quản trị (máy trạng thái `060`, phân định Moderator vs Admin, chống tự kiểm duyệt, Append-Only `audit_logs`, non-blocking AI event, xung đột kiểm duyệt đồng thời) làm ràng buộc đầu vào cho prompt `/speckit-specify`.
+- Rà soát từng ma trận phân quyền RBAC 5 vai trò × 14 hành động và 10 Edge Cases trong bản thảo do AI sinh ra để bảo đảm tính nhất quán với `060` và `070`.
 
 ---
 
@@ -251,38 +272,35 @@ Cung cấp cổng thông tin quản trị tập trung cho Quản trị viên (Ad
 
 | Trường | Nội dung |
 |---|---|
-| **Ngày** | 2026-10-19 |
+| **Ngày** | 2026-10-19 (không rõ giờ mở phiên do không còn transcript cục bộ; commit `f89cd97c` lúc 15:35 UTC+7) |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn`) |
+| **Nhiệm vụ / Task Jira** | Không gắn key Jira (công việc Week 1 Spec Design trước Sprint 02 Jira backlog, theo `docs/management/w1-spec-design-assignment.md`) |
 | **Spec liên quan** | 100 – Bảng điều khiển Quản trị & Kiểm duyệt nội dung (`specs/100-admin-moderation/`) |
 | **Công cụ AI** | Google Antigravity (Gemini 3.8 Flash), lệnh Spec Kit `/speckit-clarify` |
 | **Mục đích** | Rà soát toàn diện các điểm mù kỹ thuật trong đặc tả spec 100, giải quyết câu hỏi nghiệp vụ kiểm duyệt và phân quyền để hoàn thiện tài liệu theo đúng ngân sách Spec Kit. |
 | **Nhánh Git** | `Chung` (chuẩn bị cho branch `feature/100-admin-moderation`) |
+| **Tham chiếu hội thoại / Ảnh chụp** | Không còn transcript cục bộ (phiên thực hiện trước khi lưu UUID hội thoại); ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`; commit `f89cd97c` |
 
-### Quá trình làm rõ & Quyết định kỹ thuật:
-- **Câu hỏi 1 (Lưu trữ và hiển thị ghi chú `REVISION_REQUESTED`):** Khi Moderator yêu cầu chỉnh sửa, lý do được lưu ở đâu và tác giả xem như thế nào?
-  + *Quyết định chọn:* Lưu trong bảng `moderation_actions` (cột `notes` TEXT). Tác giả nhìn thấy ghi chú giải thích trực tiếp trên trang quản lý công thức cá nhân (spec `060-recipe-editor`), kèm theo nút bấm kích hoạt lại chế độ chỉnh sửa và nút "Gửi duyệt lại".
-  + *Cập nhật vào Spec:* Bổ sung mục `## Clarifications`, cập nhật `FR-003` và Scenario 4 của User Story 1.
-- **Câu hỏi 2 (Quyền can thiệp nội dung của Admin):** Admin/Moderator có quyền trực tiếp chỉnh sửa câu chữ trong công thức của người dùng hay không?
-  + *Quyết định chọn:* **Tuyệt đối không.** Admin/Moderator chỉ có quyền Phê duyệt, Từ chối hoặc Yêu cầu sửa. Nếu nội dung có sai sót, phải gửi `REVISION_REQUESTED` kèm hướng dẫn để tác giả tự sửa. Quyết định này nhằm bảo toàn quyền sở hữu trí tuệ và chống tranh chấp nội dung.
-  + *Cập nhật vào Spec:* Bổ sung mục `## Clarifications`, cập nhật `Assumptions & Dependencies`.
-- **Câu hỏi 3 (Khả năng nộp lại sau khi bị từ chối `REJECTED`):** Tác giả có được sửa và gửi duyệt lại một công thức đã bị `REJECTED` không?
-  + *Quyết định chọn:* Có. Tác giả được phép mở lại bản nháp, khắc phục các vi phạm được ghi trong lý do từ chối và bấm "Gửi duyệt". Khi đó trạng thái công thức quay lại `PENDING`. Lịch sử lý do từ chối cũ vẫn được lưu trong `moderation_actions` để đối chiếu.
-  + *Cập nhật vào Spec:* Bổ sung mục `## Clarifications`, cập nhật `Edge Case 3` và `FR-004`.
-- **Câu hỏi 4 (Giới hạn quyền xử phạt giữa Moderator và Admin):** Ranh giới quyền xử lý tài khoản vi phạm giữa 2 cấp quản trị.
-  + *Quyết định chọn:* **Moderator** chỉ được phép đình chỉ tài khoản tạm thời tối đa 30 ngày. Quyền cấm vĩnh viễn (`BANNED`) và quyền thay đổi vai trò (Role assignment) là đặc quyền duy nhất của **Administrator**.
-  + *Cập nhật vào Spec:* Bổ sung mục `## Clarifications`, cập nhật ma trận RBAC và `FR-008`.
-- **Câu hỏi 5 (Cơ chế thu hồi quyền truy cập khi tài khoản bị đình chỉ/cấm):** Người dùng bị cấm khi đang đăng nhập có bị kick văng ngay lập tức không?
-  + *Quyết định chọn:* Do hệ thống sử dụng stateless JWT, người dùng sẽ không bị ngắt kết nối ngay tức thì mà quyền sẽ bị chặn khi JWT hết hạn (thời gian sống 15–30 phút) và client gọi refresh token (lúc này Server kiểm tra cờ trạng thái tài khoản và từ chối cấp token mới, buộc đăng xuất). Đối với các thao tác nhạy cảm (đăng công thức, bình luận), backend kiểm tra trạng thái tài khoản trực tiếp trong CSDL tại thời điểm gọi API.
-  + *Cập nhật vào Spec:* Bổ sung mục `## Clarifications`, cập nhật `FR-009` và `Edge Case 5`.
-- **Câu hỏi 6 (Tính bất biến của Audit Log):** Admin cấp cao có thể chỉnh sửa hoặc xóa nhật ký kiểm toán trong trường hợp đặc biệt không?
-  + *Quyết định chọn:* **Tuyệt đối không.** Bảng `audit_logs` được cấu hình cơ chế chỉ ghi (Append-Only). Backend không cung cấp bất kỳ API nào cho phép `UPDATE` hoặc `DELETE` trên bảng này nhằm đảm bảo tính toàn vẹn và giá trị chứng thực kiểm toán.
-  + *Cập nhật vào Spec:* Bổ sung mục `## Clarifications`, cập nhật `NFR-005` và `FR-015`.
+### Prompt đã dùng (Tái dựng từ lệnh Spec Kit `/speckit-clarify`)
 
-### Kết quả phiên làm rõ & Đánh giá chất lượng:
-- **Số câu hỏi hoàn thành:** 6 câu hỏi kỹ thuật kiểm toán và an toàn hệ thống.
-- **File đặc tả đã cập nhật:** `specs/100-admin-moderation/spec.md`.
-- **Checklist chất lượng yêu cầu:** `specs/100-admin-moderation/checklists/requirements.md` đạt 16/16 tiêu chí (100% PASSED).
-- **Trạng thái:** Không còn bất kỳ điểm mù nào. Sẵn sàng 100% để bước vào giai đoạn thiết kế CSDL và lập kế hoạch kỹ thuật (`/speckit-plan`).
+```text
+/speckit-clarify SPECIFY_FEATURE_DIRECTORY=specs/100-admin-moderation
+Kiểm tra các điểm chưa rõ trong specs/100-admin-moderation/spec.md (nơi lưu và hiển thị ghi chú REVISION_REQUESTED, quyền sửa nội dung công thức của Admin, nộp lại bài sau REJECTED, giới hạn xử phạt Moderator <= 30 ngày so với Admin, thu hồi quyền JWT khi bị cấm và tính bất biến của audit_logs) rồi hỏi đáp tương tác để chốt đặc tả.
+```
+
+### Nội dung do AI tạo ra
+- Danh sách 6 câu hỏi kỹ thuật về kiểm duyệt, phân quyền và kiểm toán cho `specs/100-admin-moderation/spec.md`.
+- Phần cập nhật mục `## Clarifications`, cập nhật `FR-003`, `FR-004`, `FR-008`, `FR-009`, `FR-015`, `NFR-005`, `Edge Case 3/5` và `Assumptions & Dependencies`.
+
+### Sự can thiệp chuyên môn & Kiểm chứng của sinh viên
+- Sinh viên trực tiếp chốt 6 quy tắc an toàn và kiểm toán cho `spec 100`:
+  1. Lưu `REVISION_REQUESTED` trong `moderation_actions.notes` và hiển thị trên trang quản lý cá nhân `060`.
+  2. Admin/Moderator **không** chỉnh sửa trực tiếp nội dung công thức của người dùng để bảo toàn quyền tác giả.
+  3. Tác giả được mở lại và gửi duyệt lại bài bị `REJECTED` (quay lại `PENDING`), vẫn giữ lịch sử `moderation_actions`.
+  4. Moderator chỉ đình chỉ tạm thời $\le 30$ ngày; cấm vĩnh viễn (`BANNED`) và đổi Role chỉ dành cho Administrator.
+  5. Với stateless JWT (15–30 phút), chặn làm mới token ở refresh endpoint và kiểm tra trạng thái tài khoản trực tiếp tại các thao tác nhạy cảm (`FR-009`).
+  6. Bảng `audit_logs` thiết kế chỉ ghi (Append-Only), không cung cấp API `UPDATE` hay `DELETE` (`NFR-005`, `FR-015`).
+- Kiểm tra `specs/100-admin-moderation/checklists/requirements.md` đạt 16/16 tiêu chí (100% PASSED), sẵn sàng cho bước `/speckit-plan`.
 
 ---
 
@@ -290,14 +308,16 @@ Cung cấp cổng thông tin quản trị tập trung cho Quản trị viên (Ad
 
 | Trường | Nội dung |
 |---|---|
-| **Ngày** | 2026-10-21 |
+| **Ngày** | 2026-10-21 (không rõ giờ mở phiên do không còn transcript cục bộ; commit `7021e9a4` lúc 16:20 UTC+7) |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn`) |
+| **Nhiệm vụ / Task Jira** | `SCRUM-41` — `[Compliance]` Compile AI Usage Declaration Appendix (AI Usage Notes) |
 | **Tài liệu liên quan** | `docs/management/reports/sprint-02/sprint-02-report.md` (Mục 4), `docs/ai_log/`, `docs/assets/jira/ai_accounts/` |
 | **Công cụ AI** | Google Antigravity (Gemini 3.8 Flash) |
 | **Mục đích** | Đóng vai trò Consolidator & QA Auditor, trích xuất dữ liệu từ các file nhật ký AI của 5 thành viên để tổng hợp thành bảng Phụ lục (Appendix - Mục 4) trong `sprint-02-report.md`, đối soát 100% tính xác thực của link log và ảnh môi trường làm việc theo quy chế `AI Usage Guidelines.pdf`. |
 | **Nhánh Git** | `Chung` |
+| **Tham chiếu hội thoại / Ảnh chụp** | Không còn transcript cục bộ (phiên thực hiện trước khi lưu UUID hội thoại); ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`; commit `7021e9a4` |
 
-### Prompt đã dùng:
+### Prompt đã dùng
 
 ```text
 Hãy hỗ trợ tôi rà soát toàn bộ 5 file nhật ký sử dụng AI trong docs/ai_log/ của 5 thành viên (Hưng, Duy, Hiển, Dự, Chung).
@@ -306,13 +326,15 @@ Tổng hợp thành bảng 9 cột theo đúng quy chuẩn: Interaction ID (AI-S
 Kiểm tra tính nhất quán giữa các liên kết log tương đối và đường dẫn ảnh xác thực tài khoản trong docs/assets/jira/ai_accounts/.
 ```
 
-### Tóm tắt kết quả do AI sinh ra & Kiểm chứng của sinh viên:
-- AI hỗ trợ quét và tổng hợp dữ liệu thô từ 5 file log thành khung bảng 9 cột chuẩn.
-- Sinh viên tiến hành kiểm toán độc lập (Human Verification):
-  1. Kiểm tra chéo 100% các phiên tương tác, loại bỏ các chi tiết thừa, làm nổi bật phần sinh viên tự làm độc lập (Human-in-the-loop).
-  2. Rà soát chuẩn hóa đường dẫn tương đối từ `docs/management/reports/sprint-02/sprint-02-report.md` đến `../../../ai_log/` và `../../../assets/jira/ai_accounts/`.
-  3. Bổ sung các quyết định kỹ thuật then chốt của từng thành viên (như việc tách riêng module manual planner khi AI outage, khống chế 50 nguyên liệu loại trừ, bỏ EXIF ảnh, Append-Only audit log).
-  4. Ký duyệt biên bản kiểm toán chất lượng (QA Audit Verdict: PASSED), cập nhật `SCRUM-41` từ `TO DO` sang `DONE` và nâng phiên bản báo cáo lên `v1.3`.
+### Nội dung do AI tạo ra
+- Bản nháp bảng 9 cột (`AI-S2-01` đến `AI-S2-10`) trích xuất từ 5 tệp nhật ký AI trong `docs/ai_log/` để chèn vào Mục 4 của `sprint-02-report.md`.
+
+### Sự can thiệp chuyên môn & Kiểm chứng của sinh viên
+- Sinh viên thực hiện kiểm toán độc lập (Human Verification):
+  1. Kiểm tra chéo 100% các phiên tương tác, loại bỏ chi tiết thừa và làm nổi bật phần từng sinh viên tự kiểm chứng (Human-in-the-loop).
+  2. Rà soát và chuẩn hóa đường dẫn tương đối từ `docs/management/reports/sprint-02/sprint-02-report.md` đến `../../../ai_log/` và `../../../assets/jira/ai_accounts/`.
+  3. Bổ sung các quyết định kỹ thuật then chốt của từng thành viên (tách module manual planner khi AI outage, khống chế 50 nguyên liệu loại trừ, bỏ EXIF ảnh, Append-Only audit log).
+  4. Ký duyệt biên bản QA Audit Verdict: PASSED, cập nhật `SCRUM-41` sang `DONE` và nâng phiên bản báo cáo lên `v1.3`.
 
 ---
 
@@ -320,14 +342,16 @@ Kiểm tra tính nhất quán giữa các liên kết log tương đối và đ�
 
 | Trường | Nội dung |
 |---|---|
-| **Ngày** | 2026-10-21 |
+| **Ngày** | 2026-10-21 (không rõ giờ mở phiên do không còn transcript cục bộ; commit `7021e9a4` lúc 16:20 UTC+7) |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn`) |
+| **Nhiệm vụ / Task Jira** | `SCRUM-42` — `[QA]` Cross-Audit Documentation Quality, 3-Tier Metadata & Markdown |
 | **Tài liệu liên quan** | Toàn bộ thư mục `docs/` (`docs/management/`, `docs/requirements/`, `docs/analysis-and-design/`) |
 | **Công cụ AI** | Google Antigravity (Gemini 3.8 Flash) |
 | **Mục đích** | Đóng vai trò QA Lead, tiến hành kiểm thử chất lượng toàn diện (Quality Assurance Audit) trên toàn bộ hệ thống tài liệu Markdown trước khi xuất bản PDF cho Sprint 2. Kiểm tra 100% metadata 3 cấp, tính toàn vẹn liên kết và ảnh, cú pháp render Mermaid, và ngôn ngữ tiếng Anh kỹ thuật. |
 | **Nhánh Git** | `Chung` |
+| **Tham chiếu hội thoại / Ảnh chụp** | Không còn transcript cục bộ (phiên thực hiện trước khi lưu UUID hội thoại); ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`; commit `7021e9a4` |
 
-### Prompt đã dùng:
+### Prompt đã dùng
 ```text
 Tiến hành kiểm thử chất lượng (Quality Assurance Audit) trên toàn bộ hệ thống tài liệu Markdown trước khi xuất bản:
 1. Kiểm tra 100% các tiêu đề ## phải có dòng metadata: *Performed by: ... | Reviewed by: ... | Edited by: Lê Quốc Hưng*.
@@ -337,24 +361,14 @@ Tiến hành kiểm thử chất lượng (Quality Assurance Audit) trên toàn 
 Rà soát toàn bộ thư mục WikiCook/docs/ và báo cáo kết quả đạt chuẩn sign-off trước khi xuất PDF.
 ```
 
-### Kết quả rà soát & Kiểm chứng độc lập của sinh viên:
-1. **Kiểm tra Metadata 3 cấp:**
-   - Đã quét toàn bộ các file `.md` trong `docs/`.
-   - Bổ sung bảng Document Metadata và metadata 3 cấp cho `docs/requirements/comparative-analysis.md` (Mục 3.1 & 3.3) và `docs/management/group-registration.md` (Mục 1, 2, 3).
-   - Đạt 100% chuẩn: `*Performed by: ... | Reviewed by: ... | Edited by: Lê Quốc Hưng*`.
-2. **Kiểm tra liên kết nội bộ & đường dẫn ảnh:**
-   - Quét tự động toàn bộ 25+ relative links và image tags trong `docs/`.
-   - Kết quả: 0 liên kết chết (0 broken links), 0 ảnh lỗi (0 broken images).
-3. **Kiểm tra cú pháp render Mermaid:**
-   - Trích xuất toàn bộ 19 sơ đồ Mermaid trong `docs/`.
-   - Chạy kiểm thử tự động với engine `mermaid.js` v10 trong môi trường trình duyệt: **19/19 diagrams render thành công không có lỗi cú pháp**.
-   - Loại bỏ các dòng lặp dư thừa tại Diagram 14 trong `docs/requirements/project-proposal.md`.
-4. **Kiểm tra chính tả tiếng Anh & định dạng Markdown:**
-   - Quét lỗi chính tả, từ lặp và đóng mở dấu backtick/code block trên toàn bộ tài liệu tiếng Anh.
-   - Kết quả: 0 lỗi chính tả, định dạng chuẩn Markdown GFM.
-5. **Cập nhật Jira Tracking:**
-   - Chuyển `SCRUM-42` thành `DONE` trong bảng Master Backlog của `sprint-02-report.md`.
-   - Ký biên bản nghiệm thu QA Sign-Off sẵn sàng cho release package `PA2-Group06.zip`.
+### Nội dung do AI tạo ra
+- Báo cáo quét tự động danh sách liên kết nội bộ, đường dẫn ảnh và các khối sơ đồ Mermaid trong `docs/`, kèm đề xuất bổ sung dòng metadata còn thiếu ở `comparative-analysis.md` và `group-registration.md`.
+
+### Sự can thiệp chuyên môn & Kiểm chứng của sinh viên
+1. **Kiểm tra Metadata 3 cấp:** Tự quét và xác nhận bổ sung bảng Document Metadata + metadata 3 cấp cho `docs/requirements/comparative-analysis.md` (Mục 3.1 & 3.3) và `docs/management/group-registration.md` (Mục 1, 2, 3), đạt chuẩn `*Performed by: ... | Reviewed by: ... | Edited by: Lê Quốc Hưng*`.
+2. **Kiểm tra liên kết nội bộ & đường dẫn ảnh:** Kiểm chứng kết quả quét 25+ relative links và image tags (`0` broken links, `0` broken images).
+3. **Kiểm tra cú pháp render Mermaid:** Xác nhận 19/19 sơ đồ render sạch qua `mermaid.js` v10 và loại bỏ các dòng lặp dư thừa tại Diagram 14 trong `docs/requirements/project-proposal.md`.
+4. **Kiểm tra chính tả & cập nhật Jira:** Kiểm tra định dạng Markdown GFM (`0` lỗi chính tả), chuyển `SCRUM-42` thành `DONE` trong bảng Master Backlog của `sprint-02-report.md` và ký QA Sign-Off sẵn sàng cho `PA2-Group05.zip`.
 
 ---
 
@@ -372,12 +386,14 @@ Rà soát toàn bộ thư mục WikiCook/docs/ và báo cáo kết quả đạt 
 
 | Trường | Nội dung |
 |---|---|
-| **Mục** | **Mục 9** \| **Ngày thực hiện:** 31/10/2026 |
+| **Mục** | **Mục 9** \| **Ngày thực hiện:** 2026-10-31 – 2026-11-01 (không rõ giờ mở phiên do không còn transcript cục bộ; commit `58a690a7` lúc 03:17 ngày 01/11 UTC+7) |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead, Compliance Auditor & Market Researcher 1 |
+| **Nhiệm vụ / Task Jira** | `SCRUM-54` — `[Use-Case]` Detail Use-Case Specifications for Assigned Features (`070` & `100`) |
 | **Tài liệu liên quan** | `docs/requirements/use-case-specification.md` (Section 12: Feature 070 & Section 13: Feature 100), `specs/070-review-cooksnap/spec.md`, `specs/100-admin-moderation/spec.md`, `docs/analysis-and-design/ui-ux/screens/` |
 | **Công cụ AI & Model** | Google Antigravity (Gemini 3.8 Flash High) |
 | **Mục đích làm việc** | Soạn thảo đặc tả Use-Case chi tiết (8 mục chuẩn RUP) cho 2 phân hệ phụ trách: **Feature 070 (Community Reviews, Cooksnaps & Interactive Ratings)** và **Feature 100 (Admin Dashboard & Content Moderation)** nhằm phục vụ Deliverable Phần D (Use-Case Specification - 45 điểm) trong Sprint 3 (PA3) theo task Jira `SCRUM-54`. Đồng thời rà soát nguyên mẫu UI có sẵn để chuẩn bị cho task `SCRUM-58`. |
 | **Nhánh Git** | `Chung` (chuẩn bị pull request cho task `SCRUM-54`) |
+| **Minh chứng (Evidence)** | Commits `58a690a7`, `37bb5e96`, `56cb0afa`; không còn transcript cục bộ (trước khi lưu UUID phiên); ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg` |
 
 ---
 
@@ -475,7 +491,7 @@ Tôi đã trực tiếp can thiệp, yêu cầu bổ sung logic chuyên sâu và
 | **Công cụ AI & Model** | Google Antigravity (Gemini 3.8 Flash High), Agentic Coding CLI & VS Code Extension |
 | **Mục đích làm việc** | Lập danh sách UI Gap List (`scrum-58-ui-gap-list.md`), tự động hóa ánh xạ tên file ảnh từ prototype `.dc.html` sang định dạng PNG ở 2 kích thước viewport (360px mobile và 1280px desktop), và chèn cú pháp Markdown liên kết vào toàn bộ 64 use cases thuộc 10 feature (010–100) trong `use-case-specification.md`. |
 | **Nhánh Git** | `Chung`, branch merge PR #69 |
-| **Minh chứng (Evidence)** | Git commit `a74eae8` ("feat: prototype use case"), Pull Request #69 ("SCRUM-58: prototype screenshots mapping"), 70+ file ảnh PNG tại `docs/analysis-and-design/ui-ux/screens/`, ảnh xác thực tài khoản Google Antigravity tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg` |
+| **Minh chứng (Evidence)** | Git commit `a74eae8` ("feat: prototype use case"), Pull Request #69 ("SCRUM-58: prototype screenshots mapping"), 70+ file ảnh PNG tại `docs/analysis-and-design/ui-ux/screens/`, phiên Antigravity cục bộ `1054d804-a0b5-460a-9ab7-9fec594851ce` (04/11 14:17–22:01 ICT), ảnh xác thực tài khoản Google Antigravity tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg` |
 
 ---
 
@@ -516,18 +532,18 @@ Dựa trên tài liệu đặc tả 10 Feature trong docs/requirements/use-case-
 | **Mục** | **Mục 11** \| **Ngày thực hiện:** 2026-11-03 – 2026-11-06 (Cycle 1: 03/11 lúc 22:00; Cycle 2: 05/11 lúc 23:59 – 06/11 lúc 10:00) |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead, Compliance Auditor & Market Researcher 1 |
 | **Nhiệm vụ / Task Jira** | `SCRUM-62` — `[QA]` QA Cross-Audit for Entire PA3 Deliverable Package |
-| **Tài liệu liên quan** | `docs/management/reports/sprint-03/sprint-03-report.md` (Section 6), `.local/scrum-62-63-qa-audit-and-ai-report.md`, `Changes.md`, `docs/management/project-plan.md`, `docs/requirements/vision-document.md`, `docs/requirements/use-case-model.md`, `docs/requirements/use-case-specification.md`, `src/backend/`, `src/frontend/`, `docker-compose.yml` |
+| **Tài liệu liên quan** | `docs/management/reports/sprint-03/sprint-03-report.md` (Section 6), `Changes.md`, `docs/management/project-plan.md`, `docs/requirements/vision-document.md`, `docs/requirements/use-case-model.md`, `docs/requirements/use-case-specification.md`, `src/backend/`, `src/frontend/`, `docker-compose.yml` (kèm bản nháp kiểm toán cục bộ ngoài repo khi soạn thảo) |
 | **Công cụ AI & Model** | Google Antigravity (Gemini 3.8 Flash High), Agentic Coding CLI & VS Code Extension |
 | **Mục đích làm việc** | Quét và kiểm tra độc lập 6 dòng chấm điểm (Parts A–F, 90 điểm) theo rubric PA3; lập ma trận kiểm toán 9 chiều kỹ thuật (D1–D9); theo dõi và đóng 5 defect nghiêm trọng (`DEF-01` đến `DEF-05`); soạn thảo nguyên văn Section 6 (QA Deliverables Cross-Audit & Quality Gate Sign-Off) cho Báo cáo Sprint 03. |
 | **Nhánh Git** | `Chung`, branch `main` |
-| **Minh chứng (Evidence)** | Section 6 trong `docs/management/reports/sprint-03/sprint-03-report.md`, file kiểm toán chi tiết `.local/scrum-62-63-qa-audit-and-ai-report.md`, Git commit `26bbaea`, PR #74, ảnh xác thực tài khoản Google Antigravity tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg` |
+| **Minh chứng (Evidence)** | Section 6 trong `docs/management/reports/sprint-03/sprint-03-report.md`, Git commit `c8665418`, PR #74 (merge `ce977fd3`), phiên Antigravity cục bộ `5722e616-8099-49e2-8086-6efd81ab2749` (06/11 09:50 ICT), ảnh xác thực tài khoản Google Antigravity tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg` |
 
 ---
 
 ### 11.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
 
 ```text
-Đóng vai trò QA Lead của dự án WikiCook (Group 05). Dựa trên dữ liệu kiểm toán nội bộ trong .local/scrum-62-63-qa-audit-and-ai-report.md và kết quả rà soát thực tế toàn bộ repository:
+Đóng vai trò QA Lead của dự án WikiCook (Group 05). Dựa trên dữ liệu kiểm toán nội bộ đã thu thập và kết quả rà soát thực tế toàn bộ repository:
 1. Hãy thiết lập ma trận kiểm toán 9 chiều kỹ thuật (Language, Mermaid diagrams, Metadata headers, 10-Feature Traceability, Single Changes.md, Part E TDD/Coverage, Part F Scrum ceremonies, Repo hygiene, Markdown-PDF parity).
 2. Xây dựng bảng đối chiếu đánh giá 6 phân hệ rubric điểm (Parts A, B, C, D, E, F) tổng 90 điểm, chỉ rõ trạng thái PASSED cho từng phần kèm minh chứng xác thực.
 3. Tổng hợp bảng Defect Findings & Resolution Log ghi nhận chi tiết 5 defect đã phát hiện và xử lý thành công: DEF-01 (UI gaps), DEF-02 (Redis/Build v0.5 sync), DEF-03 (X-User-Id client header fix c3398bf), DEF-04 (Changes.md Section B completion e8051a4), DEF-05 (Cross-request deduplication fix PR #59).
@@ -568,7 +584,7 @@ Dựa trên tài liệu đặc tả 10 Feature trong docs/requirements/use-case-
 | **Công cụ AI & Model** | Google Antigravity (Gemini 3.8 Flash High), Agentic Coding CLI & VS Code Extension |
 | **Mục đích làm việc** | Thanh tra và kiểm tra chéo 5 file nhật ký AI của các thành viên trong nhóm theo 7 tiêu chí bắt buộc của `AI Usage Guidelines.pdf`; tổng hợp bảng 10 phiên tương tác cốt lõi đại diện cho 100% deliverable PA3; soạn thảo và đồng bộ Section 4 (AI Usage Declaration & Compliance Log) trong `sprint-03-report.md`. |
 | **Nhánh Git** | `Chung`, branch `main` |
-| **Minh chứng (Evidence)** | Section 4 trong `sprint-03-report.md`, các ảnh bằng chứng môi trường AI trong `docs/assets/jira/ai_accounts/`, file `.local/scrum-62-63-qa-audit-and-ai-report.md` (Mục 2.4), ảnh xác thực tài khoản Google Antigravity tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg` |
+| **Minh chứng (Evidence)** | Section 4 trong `docs/management/reports/sprint-03/sprint-03-report.md`, các ảnh bằng chứng môi trường AI trong `docs/assets/jira/ai_accounts/`, Git commit `e8cb3a4c`, PR #74 (merge `ce977fd3`), phiên Antigravity cục bộ `94e82037-91de-4319-af21-342ac41de81b` (06/11 10:01 ICT), ảnh xác thực tài khoản Google Antigravity tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg` (bản nháp kiểm toán cục bộ không commit vào repo) |
 
 ---
 
@@ -622,7 +638,7 @@ Yêu cầu:
 | **Công cụ AI & Model** | Google Antigravity (Gemini 2.5 Pro / Flash), Agentic Coding CLI & Sandbox Terminal |
 | **Mục đích làm việc** | Chỉ đạo công cụ AI hiện thực toàn bộ mã nguồn Backend cho Feature 070 trên nhánh `feature/SCRUM-77-review-backend`, áp đặt tuyệt đối các quy tắc của dự án WikiCook và kiểm soát chất lượng qua chu trình TDD. |
 | **Nhánh Git** | `feature/SCRUM-77-review-backend` |
-| **Minh chứng (Evidence)** | Commit `ef55350`, 53/53 unit tests pass (Surefire `BUILD SUCCESS`), JaCoCo line coverage đạt 76.08% (353/464 dòng) tại `target/site/jacoco/index.html`, ảnh xác thực tài khoản Google Antigravity tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
+| **Minh chứng (Evidence)** | Commit `ef55350`, 53/53 unit tests pass (Surefire `BUILD SUCCESS`), JaCoCo line coverage đạt 76.08% (353/464 dòng) tại `target/site/jacoco/index.html`, phiên Antigravity cục bộ `3c89fdfd-a445-4115-9de2-1b4f42a66549` (16/11 01:36 ICT), ảnh xác thực tài khoản Google Antigravity tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
 
 #### Dòng tóm tắt theo mẫu AI Usage Notes
 **Google Antigravity.** *Gemini 2.5 Pro / Flash, Google DeepMind, Antigravity IDE & CLI*, truy cập 08:30 đến 15:40 ngày 16/11/2026; prompt: thiết lập 3 giai đoạn khởi động bắt buộc và 9 ràng buộc kiến trúc bất di bất dịch (Pessimistic Locking, không bump version recipe, TwelveMonkeys gỡ 100% EXIF/GPS, TransactionSynchronization dọn file, JaCoCo $\ge 70\%$); AI sinh mã nguồn Flyway V501, Domain Entities, DTOs Record, Services, Controllers và 53 tests; sinh viên trực tiếp thẩm định cấu trúc package, kiểm tra logic chống race condition, kiểm toán báo cáo JaCoCo và nghiệm thu 38 task trong `tasks.md`.
@@ -704,7 +720,7 @@ GIAI ĐOẠN 3: BÁO CÁO TỔNG QUAN & BẮT ĐẦU TRIỂN KHAI CÁC BƯỚC T
 | **Công cụ AI & Model** | Google Antigravity (Gemini 2.5 Pro / Flash), Git CLI |
 | **Mục đích làm việc** | Chỉ huy khắc phục xung đột khi đồng bộ nhánh `main`, trực tiếp chẩn đoán và khắc phục 6 lỗi kiểm thử tích hợp (Failsafe Integration Tests) do xung đột bộ lọc Spring Security trên GitHub Actions CI, và thẩm định phát hiện điểm nghẽn xung đột cho PR #98 của Frontend. |
 | **Nhánh Git** | `feature/SCRUM-77-review-backend`, nhánh thẩm định `pr-98` |
-| **Minh chứng (Evidence)** | Commit `c50ce4e`, `9073af1`, `2bc29b2`, `92fc710`; PR #93 merge thành công vào `main` (commit `355bfcb`); PR #98 giải quyết dứt điểm conflict và merge vào `main` (commit `0ba3e2f`), ảnh xác thực tài khoản Google Antigravity tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
+| **Minh chứng (Evidence)** | Commit `c50ce4e`, `9073af1`, `2bc29b2`, `92fc710`; PR #93 merge thành công vào `main` (commit `355bfcb`); PR #98 giải quyết dứt điểm conflict và merge vào `main` (commit `0ba3e2f`), phiên Antigravity cục bộ `92f10458-c7a3-41bb-a70a-ef46755dfa81` (18/11 23:53–20/11 17:20 ICT), ảnh xác thực tài khoản Google Antigravity tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
 
 #### Dòng tóm tắt theo mẫu AI Usage Notes
 **Google Antigravity.** *Gemini 2.5 Pro / Flash, Google DeepMind*, truy cập các ngày 16/11 đến 18/11/2026; prompt: chỉ đạo giải quyết xung đột khi merge `main`, phân tích tĩnh tệp CI workflow, cung cấp log Failsafe, yêu cầu bóc tách nguyên nhân Spring Security chặn mã 401 trên route công khai, và kéo PR #98 về máy để kiểm toán conflict; AI phân tích nguyên nhân và đề xuất code; sinh viên trực tiếp phát hiện lỗi ngầm `UnauthenticatedException` trong `ReviewCurrentUserId.java`, sửa quan hệ hai chiều Hibernate Cascade trong `ReviewRepositoryIT`, duyệt commit `92fc710` đưa PR #93 pass 100% CI, và chỉ ra vị trí xung đột trong `routes.tsx` cho tác giả Frontend PR #98.
@@ -802,7 +818,7 @@ Quá trình đưa mã nguồn lên nhánh `main` gặp phải các bài toán h�
 | **Công cụ AI & Model** | Google Antigravity (Gemini 2.5 Pro / Flash), Windows Shell / Git CLI |
 | **Mục đích làm việc** | Chỉ đạo công cụ AI cấu trúc và hoàn thiện báo cáo kiểm thử hệ thống Part E (`scrum-79-spec-kit-test-report.md`), tổng hợp dữ liệu JaCoCo và kết quả đo kiểm `mvn verify` thực tế từ PM Hưng (ngày 21/11), chỉnh sửa các sai lệch trong kịch bản storyboard, đồng bộ tài liệu `README.md` và sản xuất video minh chứng End-to-End đăng tải lên YouTube. |
 | **Nhánh Git** | `docs/SCRUM-79-verification-demo` (PR #108) |
-| **Minh chứng (Evidence)** | Commits `e7fd8ae`, `2fc6943`, `49915b6`, `2325bbc`, `21a4000`; PR #108 được Mai Văn Hiển (`@MaiHien3507`) duyệt (Approve) và merge (`64b23bf`); video YouTube 1080p có thuyết minh tại `https://www.youtube.com/watch?v=PS3sbgVm_jI`. |
+| **Minh chứng (Evidence)** | Commits `e7fd8ae`, `2fc6943`, `49915b6`, `2325bbc`, `21a4000`; PR #108 được Mai Văn Hiển (`@MaiHien3507`) duyệt (Approve) và merge (`64b23bf`); phiên Antigravity cục bộ `dd38a1d8-858e-4125-82ca-be1516204355` & `7eace636-492e-47c3-87d9-9c67fc1cf6c4` (21/11 16:08–16:39 ICT); ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`; video YouTube 1080p có thuyết minh tại `https://www.youtube.com/watch?v=PS3sbgVm_jI`. |
 
 #### Dòng tóm tắt theo mẫu AI Usage Notes
 **Google Antigravity.** *Gemini 2.5 Pro / Flash, Google DeepMind*, truy cập các ngày 20/11 đến 21/11/2026; prompt: yêu cầu cấu trúc báo cáo kiểm thử 5 phần theo chuẩn RUP, trích xuất dữ liệu độ phủ JaCoCo theo số dòng thực tế, phát hiện và sửa các điểm sai lệch trong storyboard API (endpoint xác thực email, trường `household_size` trong DB), đối soát kết quả `mvn verify` (1.410 tests tổng gồm unit + integration, trong đó `mvn test` tại `wikicook-app` đạt 654 unit tests) đo kiểm ngày 21/11, và tích hợp link video demo YouTube vào `README.md`; AI tổng hợp số liệu và sinh nội dung báo cáo; sinh viên trực tiếp phát hiện và loại bỏ số liệu ước lượng mơ hồ ("about 97%"), sửa lại đường dẫn endpoint, kiểm chứng 7 phân cảnh demo, biên tập lồng tiếng video thực tế và ký duyệt biên bản kiểm thử.
@@ -867,7 +883,7 @@ Hãy áp dụng toàn bộ các chỉnh sửa trên vào scrum-79-spec-kit-test-
 | **Công cụ AI & Model** | Google Antigravity (Gemini 2.5 Pro / Flash), Git CLI |
 | **Mục đích làm việc** | Thực hiện kiểm toán toàn diện Use-Case Specification v2.0 cho các phần 9, 10, 12 đối chiếu với OpenAPI và mã nguồn trên `main`; giải quyết dứt điểm mâu thuẫn kiến trúc tại `UC-100-02` bằng quan hệ «include» `UC-070-08`; nâng tài liệu lên `v2.1` (PR #109); thẩm định bản ghi kiểm toán của PM Hưng tại `v2.1.1` (PR #116); đồng thời thanh tra toàn bộ nhật ký sử dụng AI của 5 thành viên (`SCRUM-85`) và kiểm toán chéo chất lượng bàn giao PA4 (`SCRUM-86`, PR #117). |
 | **Nhánh Git** | `docs/SCRUM-71-uc-spec-review-confirmation` (PR #109), `docs/SCRUM-71-uc-spec-review-record` (PR #116), `docs/SCRUM-85-86-ai-and-qa-audit` (PR #117) |
-| **Minh chứng (Evidence)** | PR #109 merged (commit `8b2008b`), PR #116 merged (commit `47aca2b`), PR #117 cập nhật Section 6 & Section 7 của `sprint-04-report.md` đồng bộ với `main` (`00539b4`). |
+| **Minh chứng (Evidence)** | PR #109 merged (commit `8b2008b`), PR #116 merged (commit `47aca2b`), PR #117 cập nhật Section 6 & Section 7 của `sprint-04-report.md` đồng bộ với `main` (`00539b4`), phiên Antigravity cục bộ `8edd23b1-f7be-4d89-96f8-5fd482f7cbf2` (25/11 16:16–21:18 ICT), ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
 
 #### Dòng tóm tắt theo mẫu AI Usage Notes
 **Google Antigravity.** *Gemini 2.5 Pro / Flash, Google DeepMind*, truy cập các ngày 20/11 đến 22/11/2026; prompt: đối chiếu toàn bộ các luồng của Mục 9, 10, 12 với OpenAPI và Spring Boot controller trên main, tái cấu trúc use case UC-100-02 để delegate việc tính toán rating sang use case UC-070-08 phù hợp với Use-Case Model v2.0, bóc tách 4 điểm kỹ thuật cốt lõi cho bản ghi review (sliding window 15m email rate limit, multipart profile update, không tăng recipe version khi aggregate rating), và quét toàn bộ 5 file `ai_log_<member>.md` để tổng hợp ma trận tuân thủ AI 5 thành viên; AI phân tích diff và đề xuất nội dung chỉnh sửa; sinh viên trực tiếp kiểm chứng mã nguồn thực tế, bắt lỗi bộ đếm 60s sai lệch, xác nhận UC-100-02 tuân thủ kiến trúc phân rã, phê duyệt PR #109 và #116, và thiết lập bảng kiểm toán AI 5 thành viên.
@@ -939,15 +955,15 @@ Hãy quét toàn bộ thư mục docs/ai_log/ gồm 5 tệp: ai_log_hung.md, ai_
 |---|---|
 | **Mục** | **Mục 17** \| **Ngày thực hiện:** 2026-11-28 – 2026-11-29 (23:50 ngày 28/11 – 00:40 ngày 29/11) |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead, Compliance Auditor & Member E |
-| **Nhiệm vụ / Scope** | Giai đoạn 0 & Giai đoạn 1 — Spec Kit Planning, Relational Schema & Cross-Module Contract Design cho `100-admin-moderation` |
+| **Nhiệm vụ / Scope** | Off-Jira pre-PA5 cho Feature `100-admin-moderation` (tích hợp & nghiệm thu tại `SCRUM-95` / `SCRUM-96`) — Giai đoạn 0 & Giai đoạn 1 — Spec Kit Planning, Relational Schema & Cross-Module Contract Design |
 | **Tài liệu liên quan** | `specs/100-admin-moderation/` (`research.md`, `data-model.md`, `contracts/integration.md`, `contracts/openapi.yaml`, `plan.md`, `quickstart.md`, `tasks.md`), `src/specs/100-admin-moderation/`, `AuditLogIT.java` |
-| **Công cụ AI & Model** | Google Antigravity, Git CLI |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Git CLI |
 | **Mục đích làm việc** | Thiết kế trọn bộ hồ sơ kỹ thuật (Spec Kit) cho Dashboard Quản trị & Kiểm duyệt nội dung (`100-admin-moderation`), đối chiếu hợp đồng tích hợp thực tế với các module đã merge (`010` Auth, `020` Search, `031` AI Planner, `070` Review) và khắc phục sớm xung đột hồi quy trên `AuditLogIT` trước khi lập trình. |
 | **Nhánh Git** | `feature/100-admin-moderation` |
-| **Minh chứng (Evidence)** | Các commit `dcf50ad`, `171a14c`, `93f802b`, `d462ae1`, `455ae85`, `305ab4e`, `cf75ee1`. |
+| **Minh chứng (Evidence)** | Các commit `dcf50ad`, `171a14c`, `93f802b`, `d462ae1`, `455ae85`, `305ab4e`, `cf75ee1`, phiên Antigravity cục bộ `e81ed686-d49c-4e56-8a54-dd22061df709` (28/11 22:58 ICT), ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
 
 #### Dòng tóm tắt theo mẫu AI Usage Notes
-**Google Antigravity**, truy cập các ngày 28/11 đến 29/11/2026; prompt: rà soát trạng thái nhánh sạch và đối chiếu mã nguồn đã merge (`010`, `020`, `031`, `070`) để sinh `research.md`, thiết kế `data-model.md` (`V503__admin.sql`), `contracts/integration.md`, `contracts/openapi.yaml`, `plan.md`, `quickstart.md` và `tasks.md` (`T001`–`T084`), đồng bộ sang `src/specs/100-admin-moderation/`; AI sinh hồ sơ Spec Kit và danh sách tác vụ TDD; sinh viên (với vai trò QA Lead) kiểm tra chéo với `AuditLogIT.java` (dòng 208 & 225), phát hiện thiết kế `T073`–`T074` làm rò rỉ tên hiển thị vào `AuditLogDto` (phá vỡ `010 NFR-009`), buộc AI tách thành endpoint `GET /api/v1/admin/users/actors?ids=...` và giữ nguyên `AuditLogDto` 0% PII (`cf75ee1`).
+**Google Antigravity (Gemini Hydrogen)**, truy cập các ngày 28/11 đến 29/11/2026 (23:50–00:40 ICT); prompt: rà soát trạng thái nhánh sạch và đối chiếu mã nguồn đã merge (`010`, `020`, `031`, `070`) để sinh `research.md`, thiết kế `data-model.md` (`V503__admin.sql`), `contracts/integration.md`, `contracts/openapi.yaml`, `plan.md`, `quickstart.md` và `tasks.md` (`T001`–`T084`), đồng bộ sang `src/specs/100-admin-moderation/`; AI sinh hồ sơ Spec Kit và danh sách tác vụ TDD; sinh viên (với vai trò QA Lead) kiểm tra chéo với `AuditLogIT.java` (dòng 208 & 225), phát hiện thiết kế `T073`–`T074` làm rò rỉ tên hiển thị vào `AuditLogDto` (phá vỡ `010 NFR-009`), buộc AI tách thành endpoint `GET /api/v1/admin/users/actors?ids=...` và giữ nguyên `AuditLogDto` 0% PII (`cf75ee1`).
 
 ---
 
@@ -989,15 +1005,15 @@ Prompt 2 (QA Override — Bảo toàn bất biến 010 NFR-009 trong AuditLogIT.
 |---|---|
 | **Mục** | **Mục 18** \| **Ngày thực hiện:** 2026-11-29 (13:50 – 18:15 ngày 29/11) |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead, Compliance Auditor & Member E |
-| **Nhiệm vụ / Scope** | Giai đoạn 2, 3, 3.5, 4, 4.5, 5, 5.5 và 6 — Full-stack Implementation, Cross-Module Stabilization, Quality Gate Audit & Documentation |
+| **Nhiệm vụ / Scope** | Off-Jira pre-PA5 cho Feature `100-admin-moderation` (tích hợp & nghiệm thu tại `SCRUM-95` / `SCRUM-96`) — Giai đoạn 2, 3, 3.5, 4, 4.5, 5, 5.5 và 6 — Full-stack Implementation, Cross-Module Stabilization, Quality Gate Audit & Documentation |
 | **Tài liệu & Mã nguồn liên quan** | `V503__admin.sql`, `com.wikicook.admin` (69 file Java), `com.wikicook.{auth,review,aiplanner}`, `src/frontend/src/features/admin/` (18 file nguồn + 6 Vitest suites), `app/{AppLayout.tsx,routes.tsx}`, `docs/analysis-and-design/architecture.md`, `specs/100-admin-moderation/tasks.md` |
-| **Công cụ AI & Model** | Google Antigravity, Docker Engine (`maven:3.9-eclipse-temurin-21`), GitHub Actions CI (`ubuntu-latest`), Vitest, ESLint, Vite |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Docker Engine (`maven:3.9-eclipse-temurin-21`), GitHub Actions CI (`ubuntu-latest`), Vitest, ESLint, Vite |
 | **Mục đích làm việc** | Triển khai TDD trọn vẹn Backend (`US1`–`US6` + `AD11`) và Frontend Admin UI (`AD01`–`AD11`), tự vận hành kiểm chứng ngoài sandbox trên Docker/CI/Node, bắt và sửa triệt để lỗi unit test, lỗi tích hợp liên module (`FlywayOutOfOrderIT`, `WikiCookApplicationIT`, `DataBoundaryIT`), lỗi Vitest async timing và 12 lỗi ESLint React Hooks (`v7.1.1`), sau đó cập nhật tài liệu kiến trúc C4 và đối soát Definition of Done. |
 | **Nhánh Git** | `feature/100-admin-moderation` |
-| **Minh chứng (Evidence)** | Chuỗi commit từ `4ac8069` đến commit `8a6746d` và các commit DoD cuối nhánh (tổng hợp tại `git log origin/main..HEAD`); kết quả CI Backend `mvn -B verify` (`1,435/1,435` tests PASS, JaCoCo `All coverage checks have been met.`) và Frontend (`126/126` test files, `934/934` Vitest tests PASS, `0` ESLint errors, `tsc -b && vite build` `247` modules). |
+| **Minh chứng (Evidence)** | Chuỗi commit từ `4ac8069` đến commit `8a6746d` và các commit DoD cuối nhánh (tổng hợp tại `git log origin/main..HEAD`), phiên Antigravity cục bộ `a2c68b3f-3106-4c08-9e96-4867b4a40433` (29/11 16:05 ICT), ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`; kết quả CI Backend `mvn -B verify` (`1,435/1,435` tests PASS, JaCoCo `All coverage checks have been met.`) và Frontend (`126/126` test files, `934/934` Vitest tests PASS, `0` ESLint errors, `tsc -b && vite build` `247` modules). |
 
 #### Dòng tóm tắt theo mẫu AI Usage Notes
-**Google Antigravity**, truy cập ngày 29/11/2026; prompt: chỉ đạo hiện thực từng chặng theo `tasks.md` (`V503`, `com.wikicook.admin`, cầu nối `auth`/`review`/`aiplanner`, giao diện React `features/admin/`), áp đặt quy tắc đối chiếu tĩnh (không cho phép AI tự chạy `mvn`/`java`/`docker` gây nghẽn sandbox), chuyển log lỗi thực tế từ Docker Maven / GitHub Actions CI / Vitest / ESLint về để sửa đúng nguyên nhân gốc, cập nhật sơ đồ C4 Level 3 trong `architecture.md` và đồng bộ `tasks.md`; AI sinh mã nguồn, kiểm thử tự động và cập nhật tài liệu; sinh viên trực tiếp vận hành biên dịch Docker `maven:3.9-eclipse-temurin-21`, chạy trọn bộ CI `mvn -B verify` (`1,435` tests) và Frontend (`lint`, `test`, `build`), bắt đúng 1 lỗi `IngredientProposalService`, 3 lỗi integration cross-module, 3 lỗi async Vitest và 12 lỗi ESLint React Compiler (`react-hooks/set-state-in-effect`, `react-hooks/static-components`), cấm dùng `eslint-disable` và nghiệm thu sạch toàn bộ cổng chất lượng.
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 29/11/2026 (13:50–18:15 ICT); prompt: chỉ đạo hiện thực từng chặng theo `tasks.md` (`V503`, `com.wikicook.admin`, cầu nối `auth`/`review`/`aiplanner`, giao diện React `features/admin/`), áp đặt quy tắc đối chiếu tĩnh (không cho phép AI tự chạy `mvn`/`java`/`docker` gây nghẽn sandbox), chuyển log lỗi thực tế từ Docker Maven / GitHub Actions CI / Vitest / ESLint về để sửa đúng nguyên nhân gốc, cập nhật sơ đồ C4 Level 3 trong `architecture.md` và đồng bộ `tasks.md`; AI sinh mã nguồn, kiểm thử tự động và cập nhật tài liệu; sinh viên trực tiếp vận hành biên dịch Docker `maven:3.9-eclipse-temurin-21`, chạy trọn bộ CI `mvn -B verify` (`1,435` tests) và Frontend (`lint`, `test`, `build`), bắt đúng 1 lỗi `IngredientProposalService`, 3 lỗi integration cross-module, 3 lỗi async Vitest và 12 lỗi ESLint React Compiler (`react-hooks/set-state-in-effect`, `react-hooks/static-components`), cấm dùng `eslint-disable` và nghiệm thu sạch toàn bộ cổng chất lượng.
 
 ---
 
@@ -1063,13 +1079,13 @@ Prompt 5 (Giai đoạn 6 — Cổng kiểm toán DoD cuối cùng, đồng bộ 
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead, Compliance Auditor & Member E |
 | **Nhiệm vụ / Scope** | Bugfix tích hợp `SCRUM-129` (F04 / I-01 trong `SCRUM-96`) & xử lý các góp ý review kỹ thuật PR #123 của `@MaiHien3507` (`SCRUM-95`) |
 | **Tài liệu & Mã nguồn liên quan** | `AdminRecipeModerationRepository.java`, `AdminReportQueryRepository.java`, `AdminModerationController.java`, `ReportModerationService.java`, `ReviewReportService.java`, `AdminModerationControllerIT.java`, `AdminReportControllerIT.java`, `ReportModerationServiceTest.java`, `specs/100-admin-moderation/{contracts/openapi.yaml,research.md}`, `src/specs/100-admin-moderation/`, `src/frontend/src/features/admin/{strings.vi.ts,components/RejectOrRevisionDialog.tsx}` |
-| **Công cụ AI & Model** | Google Antigravity, Maven (`failsafe`/`surefire`), Testcontainers PostgreSQL 16, Vitest, ESLint, Vite |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Maven (`failsafe`/`surefire`), Testcontainers PostgreSQL 16, Vitest, ESLint, Vite |
 | **Mục đích làm việc** | Sửa lỗi sai tiền tố URL ảnh công thức (`/api/v1/media/recipes/` → `/api/v1/media/`) khiến ảnh bìa/ảnh bước bị 401 trên `AD02`/`AD03`/`AD06`; bổ sung Integration Test gọi qua HTTP endpoint thật của `060` (giữ sạch ranh giới C4 L3); xóa constructor 4 tham số no-op thừa ở `ReviewReportService`; bổ sung guard chặn tự xử lý báo cáo (`403 SELF_MODERATION_FORBIDDEN`) ở `ReportModerationService`; làm rõ tài liệu/UI cơ chế bulk all-or-nothing; ghi nhận quyết định giữ nguyên `V503` & tách follow-up `view_count` vào `research.md` và đồng bộ gương `src/specs/100-admin-moderation/`. |
 | **Nhánh Git** | `fix/SCRUM-129-admin-media-and-review-fixes` |
-| **Minh chứng (Evidence)** | Các commit `417cee0`, `9ca1cab`, `2a133fc` và commit tài liệu/đồng bộ Spec Kit cuối nhánh; kiểm chứng Backend (`AdminModerationControllerIT` `7/7`, `AdminReportControllerIT` `7/7`, `ReviewReportServiceTest` `9/9`, `ReportModerationServiceTest` `10/10`) và Frontend (`npm run lint` 0 lỗi, `npm test` `141/141` files / `1,083/1,083` tests PASS, `npm run build` PASS). |
+| **Minh chứng (Evidence)** | Các commit `417cee0`, `9ca1cab`, `2a133fc` và commit tài liệu/đồng bộ Spec Kit cuối nhánh (`PR #157`), phiên Antigravity cục bộ `010d0cfb-fc36-4b78-9fff-1bd6e02f5958` (08/12 18:41 ICT), ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`; kiểm chứng Backend (`AdminModerationControllerIT` `7/7`, `AdminReportControllerIT` `7/7`, `ReviewReportServiceTest` `9/9`, `ReportModerationServiceTest` `10/10`) và Frontend (`npm run lint` 0 lỗi, `npm test` `141/141` files / `1,083/1,083` tests PASS, `npm run build` PASS). |
 
 #### Dòng tóm tắt theo mẫu AI Usage Notes
-**Google Antigravity**, truy cập ngày 08/12/2026; prompt: đối chiếu báo cáo tích hợp `SCRUM-96` (Issue I-01 / F04) và mã nguồn thực tế (`MediaController`, `MediaStorage`, `PublicRoutes`, `AdminFeaturedRecipeRepository`) để đổi 4 tiền tố `/api/v1/media/recipes/` thành `/api/v1/media/` (giữ nguyên `/api/v1/media/cooksnaps/`), bổ sung IT không import `com.wikicook.recipe.*`, xử lý 2 điểm code review #2/#3 (`ReviewReportService` bỏ constructor 4 tham số, `ReportModerationService.resolveReport` chặn tự xử lý report `403 SELF_MODERATION_FORBIDDEN`), làm rõ mô tả bulk `@Transactional` all-or-nothing (#5) trong OpenAPI/Controller/UI, và ghi nhận căn cứ kỹ thuật (#1/#4) vào `research.md` + đồng bộ `src/specs/100-admin-moderation/`; AI thực hiện các chỉnh sửa khoanh vùng và bổ sung test; sinh viên kiểm duyệt từng chặng theo nguyên tắc 100% bám mã nguồn thật, tách thành các atomic commit theo Conventional Commits và đối chiếu kết quả kiểm thử Backend/Frontend.
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 08/12/2026 (18:40–19:15 ICT); prompt: đối chiếu báo cáo tích hợp `SCRUM-96` (Issue I-01 / F04) và mã nguồn thực tế (`MediaController`, `MediaStorage`, `PublicRoutes`, `AdminFeaturedRecipeRepository`) để đổi 4 tiền tố `/api/v1/media/recipes/` thành `/api/v1/media/` (giữ nguyên `/api/v1/media/cooksnaps/`), bổ sung IT không import `com.wikicook.recipe.*`, xử lý 2 điểm code review #2/#3 (`ReviewReportService` bỏ constructor 4 tham số, `ReportModerationService.resolveReport` chặn tự xử lý report `403 SELF_MODERATION_FORBIDDEN`), làm rõ mô tả bulk `@Transactional` all-or-nothing (#5) trong OpenAPI/Controller/UI, và ghi nhận căn cứ kỹ thuật (#1/#4) vào `research.md` + đồng bộ `src/specs/100-admin-moderation/`; AI thực hiện các chỉnh sửa khoanh vùng và bổ sung test; sinh viên kiểm duyệt từng chặng theo nguyên tắc 100% bám mã nguồn thật, tách thành các atomic commit theo Conventional Commits và đối chiếu kết quả kiểm thử Backend/Frontend.
 
 ---
 
@@ -1122,13 +1138,13 @@ Prompt 4 (PR #123 Review #1 & #4 — Ghi nhận quyết định trong research.m
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead, Compliance Auditor & Member E |
 | **Nhiệm vụ / Scope** | [SCRUM-102](https://wikicook.atlassian.net/browse/SCRUM-102) — `[Testing]` Author PA5 Test Plan & Smoke Checklist (Objectives, Scope, Environment, Schedule, Entry/Exit) |
 | **Tài liệu & Mã nguồn liên quan** | `docs/test/test-plan.md`, `docs/test/test-cases.md`, `docs/management/reports/sprint-05/sprint-05-report.md`, `docker-compose.yml`, `src/backend/docker-compose.yml`, `src/backend/.env.example`, `src/frontend/playwright.config.ts`, `src/frontend/src/app/routes.tsx`, `specs/{011,030,040,060,080,090,100}-*/spec.md` |
-| **Công cụ AI & Model** | Google Antigravity, PowerShell verification script |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), PowerShell verification script |
 | **Mục đích làm việc** | Nâng cấp `docs/test/test-plan.md` từ bản PA2 (`08/10/2026`) lên bản PA5 (`v2.0`, 100% tiếng Anh) đáp ứng đủ 5 mục bắt buộc của đề bài PA5-2026 (Phần A), bổ sung mẫu chuẩn `TC-<UC>-<NN>`/`BUG-<NNN>`, bảng đối chiếu tái sử dụng `TC-001`–`TC-011` (PA2 Auth) với Section 5 (`UC-010-01`) và bộ Cross-Feature Smoke Checklist cho `011`, `030`, `040`, `060`, `080`, `090`, `100` cùng 3 luồng liên module phục vụ Bug Bash (`09/12/2026`). |
 | **Nhánh Git** | `docs/SCRUM-102-pa5-test-plan` |
-| **Minh chứng (Evidence)** | Tệp `docs/test/test-plan.md` (`v2.0`), kiểm toán tự động 100% heading có dòng 3-tier attribution (`0` thiếu sót) và 0 ký tự tiếng Việt ngoài tên riêng thành viên; chờ review bởi `@ThanhDu14`. |
+| **Minh chứng (Evidence)** | Tệp `docs/test/test-plan.md` (`v2.0`), PR `#158` (`779996fe`, `f393f8ea`), phiên Antigravity cục bộ `b126cace-2ea2-46cb-9659-e114a45f11a0` (08/12 12:48 ICT), ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`; kiểm toán tự động 100% heading có dòng 3-tier attribution (`0` thiếu sót) và 0 ký tự tiếng Việt ngoài tên riêng thành viên; chờ review bởi `@ThanhDu14`. |
 
 #### Dòng tóm tắt theo mẫu AI Usage Notes
-**Google Antigravity**, truy cập ngày 08/12/2026; prompt: đối chiếu 100% các nguồn SSoT (`sprint-05-report.md`, `test-cases.md`, `docker-compose.yml`, `src/backend/docker-compose.yml`, `.env.example`, `playwright.config.ts`, `routes.tsx` và các `specs/*/spec.md`) để viết bản PA5 cho `docs/test/test-plan.md` bằng 100% tiếng Anh với đầy đủ Metadata/Revision History, dòng 3-tier attribution dưới mọi heading, 5 mục bắt buộc PA5, Section 6 (mẫu `TC-<UC>-<NN>`/`BUG-<NNN>` + đối chiếu tái sử dụng PA2 `TC-001`–`TC-011`) và Section 7 (32 ca Cross-Feature Smoke Checklist cho Bug Bash); AI biên soạn nội dung và bảng đối chiếu; sinh viên kiểm chứng độc lập từng tên service, port Docker Compose, biến môi trường `WIKICOOK_AI_MODE`, route frontend thực tế, lịch trình Sprint 5 và chạy kiểm toán tự động 3-tier attribution cùng chuẩn tiếng Anh trước khi mở PR cho `@ThanhDu14`.
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 08/12/2026 (19:15–19:35 ICT); prompt: đối chiếu 100% các nguồn SSoT (`sprint-05-report.md`, `test-cases.md`, `docker-compose.yml`, `src/backend/docker-compose.yml`, `.env.example`, `playwright.config.ts`, `routes.tsx` và các `specs/*/spec.md`) để viết bản PA5 cho `docs/test/test-plan.md` bằng 100% tiếng Anh với đầy đủ Metadata/Revision History, dòng 3-tier attribution dưới mọi heading, 5 mục bắt buộc PA5, Section 6 (mẫu `TC-<UC>-<NN>`/`BUG-<NNN>` + đối chiếu tái sử dụng PA2 `TC-001`–`TC-011`) và Section 7 (32 ca Cross-Feature Smoke Checklist cho Bug Bash); AI biên soạn nội dung và bảng đối chiếu; sinh viên kiểm chứng độc lập từng tên service, port Docker Compose, biến môi trường `WIKICOOK_AI_MODE`, route frontend thực tế, lịch trình Sprint 5 và chạy kiểm toán tự động 3-tier attribution cùng chuẩn tiếng Anh trước khi mở PR cho `@ThanhDu14`.
 
 ---
 
@@ -1170,17 +1186,17 @@ Bổ sung phiên SCRUM-102 (2026-12-08) vào docs/ai_log/ai_log_chung.md."
 
 | Trường | Nội dung |
 |---|---|
-| **Mục** | **Mục 21** \| **Ngày thực hiện:** 2026-12-08 – 2026-12-12 |
+| **Mục** | **Mục 21** \| **Ngày thực hiện:** 2026-12-08 – 2026-12-12 (08/12 19:35–19:52; 09/12 17:18–17:47; 12/12 14:41–15:22 ICT — đối chiếu lịch sử commit & phiên Antigravity) |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
 | **Nhiệm vụ / Scope** | `SCRUM-106` — PA5 Manual Test Cases & Existing Spec Kit Test Review cho `UC-050-01` (Launch Full-Screen Cooking Mode & hệ sinh thái `050-cooking-mode`, kèm các vòng xử lý review PR `#159` sau `PR #150` và đồng bộ `origin/main`) |
 | **Tài liệu & Mã nguồn liên quan** | `docs/test/test-cases.md` (Metadata Matrix & Section 6: §6.1–§6.5), `docs/requirements/use-case-specification.md` (`UC-050-01`–`UC-050-05`, `UC-070-06`), `specs/050-cooking-mode/{spec.md,quickstart.md,tasks.md}`, `src/backend/wikicook-db/src/main/resources/db/migration/{V201__ingredients.sql,V202__recipes.sql,V402__shopping_list_seed_lookups.sql}`, `src/backend/wikicook-app/src/main/java/com/wikicook/auth/security/PublicRoutes.java`, `src/backend/wikicook-app/src/main/java/com/wikicook/recipe/{dto/RecipeDraftInput.java,storage/LocalMediaStorage.java}`, `src/frontend/src/app/routes.tsx`, `src/frontend/src/features/cooking-mode/` (`adapters/recipeReader.ts`, `adapters/recipeSnapshotMapper.ts`, `pages/CookingPage.tsx`, `i18n/vi.ts`, và toàn bộ `24` file `*.test.*` trong `__tests__/`) |
-| **Công cụ AI & Model** | Google Antigravity (Gemini) |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen) |
 | **Mục đích làm việc** | Thiết kế trọn vẹn Section 6 (100% tiếng Anh, gắn 3-Tier Metadata dưới mọi heading, giữ nguyên Section 1–5 và trạng thái `Not Run`) gồm 15 ca kiểm thử thủ công `TC-UC-050-01-01`–`15`, bảng 7 sai lệch spec-vs-code (`G-050-01`–`G-050-07`) đối chiếu trực tiếp mã nguồn `origin/main @ 6146583` (sau `PR #150`), bảng §6.4 đánh giá đầy đủ `24` file test Vitest (bổ sung `recipeReader.test.ts`), chuyển kỳ vọng Case 01/08/10 sang chuẩn Pass/Fail theo spec, tách nhánh `INVALID_DATA` (`UC-050-01 AF 1.4`) thành `TC-UC-050-01-15`, bổ sung bộ lệnh SQL/media/`GET`-curl tái lặp và xử lý xung đột `main` (`PR #158`). |
 | **Nhánh Git** | `docs/SCRUM-106-cooking-mode-tests` |
-| **Minh chứng (Evidence)** | `docs/test/test-cases.md` (Section 6: §6.1–§6.5, `15` ca kiểm thử thủ công ở trạng thái `Not Run`, `7` gap `G-050-01`–`G-050-07`, `24/24` file test Vitest có liên kết tương đối hợp lệ trong §6.4, lệnh `curl -fsS -D - -o /dev/null` khớp `PublicRoutes`); kiểm toán tĩnh xác nhận `6/6` heading Section 6 có 3-Tier Metadata chuẩn, `0` dòng thay đổi trên Section 1–5. |
+| **Minh chứng (Evidence)** | `docs/test/test-cases.md` (Section 6: §6.1–§6.5, `15` ca kiểm thử thủ công ở trạng thái `Not Run`, `7` gap `G-050-01`–`G-050-07`, `24/24` file test Vitest có liên kết tương đối hợp lệ trong §6.4, lệnh `curl -fsS -D - -o /dev/null` khớp `PublicRoutes`), PR `#159` (`ddddb78`, `d7f244fd`, `f1ccd56a`, `cdc4bb0e`, `7ee803dc`), phiên Antigravity cục bộ `b126cace-2ea2-46cb-9659-e114a45f11a0` & `6c8a2f1d-7138-4d4a-9b92-c510436251b6`, ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`; kiểm toán tĩnh xác nhận `6/6` heading Section 6 có 3-Tier Metadata chuẩn, `0` dòng thay đổi trên Section 1–5. |
 
 #### Dòng tóm tắt theo mẫu AI Usage Notes
-**Google Antigravity (Gemini)**, truy cập các ngày 08/12, 09/12 và 12/12/2026; prompt: đọc trực tiếp SSoT (`use-case-specification.md`, `specs/050-cooking-mode/`, `routes.tsx`, `recipeReader.ts`, `recipeReader.test.ts`, `CookingPage.tsx`, `PublicRoutes.java`, `i18n/vi.ts` và cả `24` file `*.test.*` trong `features/cooking-mode/__tests__/`) rồi cập nhật Section 6 (`§6.1`–`§6.5`) trong `docs/test/test-cases.md` bằng 100% tiếng Anh cho reviewer `@LqHung06`, không sửa Section 1–5 và không bịa kết quả thực thi; AI hỗ trợ tổng hợp `15` ca kiểm thử `TC-UC-050-01-01`–`15` dùng fixture API SQL/PNG tái lặp (`<RECIPE_A_ID>`, `<RECIPE_B_ID>`, `<UNPUBLISHED_ID>`, `<INVALID_DATA_ID>`) + controlled Vitest harness cho `ingredientRowIds`, chuẩn hóa kỳ vọng Pass/Fail ở Case 01/08/10, tách `AF 1.4` (`INVALID_DATA` / `G-050-07`) sang Case 15, đánh giá `24` suite Vitest và sửa 3 probe `curl -sI` (`HEAD`) sang `GET` header (`curl -fsS -D - -o /dev/null`); sinh viên đối chiếu từng file nguồn/test, xử lý conflict hợp nhất `main` (giữ `Mục 20` cho `SCRUM-102`, chuyển `SCRUM-106` sang `Mục 21`), chạy kiểm toán tĩnh và Vitest xác nhận đủ `24/24` link, `6/6` attribution và `15/15` dòng `Not Run`.
+**Google Antigravity (Gemini Hydrogen)**, truy cập các ngày 08/12 (19:35–19:52 ICT), 09/12 (17:18–17:47 ICT) và 12/12/2026 (14:41–15:22 ICT); prompt: đọc trực tiếp SSoT (`use-case-specification.md`, `specs/050-cooking-mode/`, `routes.tsx`, `recipeReader.ts`, `recipeReader.test.ts`, `CookingPage.tsx`, `PublicRoutes.java`, `i18n/vi.ts` và cả `24` file `*.test.*` trong `features/cooking-mode/__tests__/`) rồi cập nhật Section 6 (`§6.1`–`§6.5`) trong `docs/test/test-cases.md` bằng 100% tiếng Anh cho reviewer `@LqHung06`, không sửa Section 1–5 và không bịa kết quả thực thi; AI hỗ trợ tổng hợp `15` ca kiểm thử `TC-UC-050-01-01`–`15` dùng fixture API SQL/PNG tái lặp (`<RECIPE_A_ID>`, `<RECIPE_B_ID>`, `<UNPUBLISHED_ID>`, `<INVALID_DATA_ID>`) + controlled Vitest harness cho `ingredientRowIds`, chuẩn hóa kỳ vọng Pass/Fail ở Case 01/08/10, tách `AF 1.4` (`INVALID_DATA` / `G-050-07`) sang Case 15, đánh giá `24` suite Vitest và sửa 3 probe `curl -sI` (`HEAD`) sang `GET` header (`curl -fsS -D - -o /dev/null`); sinh viên đối chiếu từng file nguồn/test, xử lý conflict hợp nhất `main` (giữ `Mục 20` cho `SCRUM-102`, chuyển `SCRUM-106` sang `Mục 21`), chạy kiểm toán tĩnh và Vitest xác nhận đủ `24/24` link, `6/6` attribution và `15/15` dòng `Not Run`.
 
 ---
 
@@ -1241,17 +1257,17 @@ Prompt 5 (2026-12-12 — Xử lý re-review #6262380971 của @LqHung06 & giải
 
 | Trường | Nội dung |
 |---|---|
-| **Mục** | **Mục 22** \| **Ngày thực hiện:** 2026-12-08 & 2026-12-12 |
+| **Mục** | **Mục 22** \| **Ngày thực hiện:** 2026-12-08 & 2026-12-12 (08/12 19:55–20:10; 12/12 14:50–15:22 ICT — đối chiếu lịch sử commit & phiên Antigravity) |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead, Compliance Auditor & Member E |
 | **Nhiệm vụ / Scope** | [SCRUM-128](https://wikicook.atlassian.net/browse/SCRUM-128) (Subtask dưới `SCRUM-92`) — Reconcile Spec Kit for Backend `070-review-cooksnap`, synchronize `src/specs/070-review-cooksnap/` mirror, and re-baseline after `PR #119` (`S3/CloudFront media`) |
 | **Tài liệu & Mã nguồn liên quan** | `specs/070-review-cooksnap/{spec.md,tasks.md}`, `src/specs/070-review-cooksnap/`, `src/backend/wikicook-app/src/main/java/com/wikicook/review/` (`47` tệp qua `9` package trên `main @ 2497a01`), `src/backend/wikicook-app/src/test/java/com/wikicook/review/` (`16` tệp: `10 *Test` + `6 *IT`), `src/backend/wikicook-db/src/main/resources/db/migration/{V501__community.sql,V504__cooksnap_files_pending.sql}`, `src/backend/docker-compose.yml`, `docs/analysis-and-design/{architecture.md,media-storage-s3.md}`, `docs/test/scrum-79-spec-kit-test-report.md`, `docs/management/reports/sprint-05/sprint-05-report.md` (§3.3–§3.4) |
-| **Công cụ AI & Model** | Google Antigravity (Gemini), Git CLI (`git ls-files`, `git log`, `git diff --no-index`) |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Git CLI (`git ls-files`, `git log`, `git diff --no-index`) |
 | **Mục đích làm việc** | Đối chiếu toàn bộ trạng thái Backend trong `specs/070-review-cooksnap/spec.md` và `tasks.md` với mã nguồn thực tế trên `main @ 2497a01` (cập nhật từ snapshot `1608215` sau khi `PR #119` đổi lưu trữ Cooksnap sang `MediaStorage`/`S3` + `V504`); giữ `#118`/`#120` làm lịch sử cấu hình cũ và bảo toàn nguyên vẹn phần đối soát FE của Duy (`SCRUM-125`, PR `#131`); đánh dấu trung thực `T070` và `T071` kèm dẫn chứng, giữ mở `T066`–`T069` chờ RC; đồng bộ `zero-diff` sang `src/specs/070-review-cooksnap/`, giải quyết conflict `ai_log_chung.md` (giữ `Mục 20` của `SCRUM-102`) và rà soát lịch sử AI log cho toàn bộ các phiên BE `070`. |
 | **Nhánh Git** | `docs/SCRUM-128-reconcile-070-be` |
-| **Minh chứng (Evidence)** | Commit đối soát `797cfd1`, `e910777`, đồng bộ mirror `2a22274` và bản cập nhật re-baseline `main @ 2497a01` sau `PR #119` (`47` file chính / `16` file test, `V504__cooksnap_files_pending.sql`, `WIKICOOK_MEDIA_STORAGE`); `git diff --no-index specs/070-review-cooksnap src/specs/070-review-cooksnap` = `0` khác biệt; tổng số task `76 checked / 4 open` (`80` tổng); mọi phiên BE `070` do Chung thực hiện (`Mục 3, 4, 9, 13, 14, 15, 18`) đều đã được ghi nhận đúng ngày (PR `#118`/`#120`/`#119` do thành viên khác thực hiện nên không phát sinh mục bổ sung muộn). |
+| **Minh chứng (Evidence)** | Commit đối soát `797cfd1`, `e910777`, đồng bộ mirror `2a22274` và bản cập nhật re-baseline `main @ 2497a01` sau `PR #119` (`47` file chính / `16` file test, `V504__cooksnap_files_pending.sql`, `WIKICOOK_MEDIA_STORAGE`), PR `#160` (`f58bfdb6`), phiên Antigravity cục bộ `6c8a2f1d-7138-4d4a-9b92-c510436251b6` & `8a962eff-178c-4fc2-8077-5abf1e764d29` (12/12 15:21 ICT), ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`; `git diff --no-index specs/070-review-cooksnap src/specs/070-review-cooksnap` = `0` khác biệt; tổng số task `76 checked / 4 open` (`80` tổng); mọi phiên BE `070` do Chung thực hiện (`Mục 3, 4, 9, 13, 14, 15, 18`) đều đã được ghi nhận đúng ngày (PR `#118`/`#120`/`#119` do thành viên khác thực hiện nên không phát sinh mục bổ sung muộn). |
 
 #### Dòng tóm tắt theo mẫu AI Usage Notes
-**Google Antigravity (Gemini)**, truy cập ngày 08/12/2026 và 12/12/2026; prompt: đối chiếu trực tiếp mã nguồn `com.wikicook.review` (`45` tệp chính / `15` tệp test tại `1608215` và `47` tệp chính / `16` tệp test tại `2497a01` sau `PR #119`), các PR đã merge (`#93`, `#108`, `#118`, `#120`, `#119`, `#123`) và `docs/test/scrum-79-spec-kit-test-report.md` để cập nhật trạng thái `spec.md`, bổ sung ghi chú đối soát PA5 Backend (`SCRUM-128`) trong `tasks.md` mà không ghi đè phần FE (`SCRUM-125` / PR `#131`), đánh dấu trung thực `T070` và `T071` (`76/80` hoàn thành, giữ mở `T066`–`T069`), đồng bộ `zero-diff` sang `src/specs/070-review-cooksnap/` và xử lý conflict khi hợp nhất `main` (nay là `Mục 22` sau #159); AI hỗ trợ đối chiếu, biên soạn và đồng bộ mirror; sinh viên kiểm duyệt tên annotation `@VerifiedEmailRequired`, xác minh từng commit SHA của `PR #119`, đếm lại `47/16` tệp, kiểm tra `zero-diff` và đối soát các phiên `070` cũ trong `ai_log_chung.md` trước khi gửi lại PR `#160` cho `@DucDuyNguyen15-IT`.
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 08/12/2026 (19:55–20:10 ICT) và 12/12/2026 (14:50–15:22 ICT); prompt: đối chiếu trực tiếp mã nguồn `com.wikicook.review` (`45` tệp chính / `15` tệp test tại `1608215` và `47` tệp chính / `16` tệp test tại `2497a01` sau `PR #119`), các PR đã merge (`#93`, `#108`, `#118`, `#120`, `#119`, `#123`) và `docs/test/scrum-79-spec-kit-test-report.md` để cập nhật trạng thái `spec.md`, bổ sung ghi chú đối soát PA5 Backend (`SCRUM-128`) trong `tasks.md` mà không ghi đè phần FE (`SCRUM-125` / PR `#131`), đánh dấu trung thực `T070` và `T071` (`76/80` hoàn thành, giữ mở `T066`–`T069`), đồng bộ `zero-diff` sang `src/specs/070-review-cooksnap/` và xử lý conflict khi hợp nhất `main` (nay là `Mục 22` sau #159); AI hỗ trợ đối chiếu, biên soạn và đồng bộ mirror; sinh viên kiểm duyệt tên annotation `@VerifiedEmailRequired`, xác minh từng commit SHA của `PR #119`, đếm lại `47/16` tệp, kiểm tra `zero-diff` và đối soát các phiên `070` cũ trong `ai_log_chung.md` trước khi gửi lại PR `#160` cho `@DucDuyNguyen15-IT`.
 
 ---
 
@@ -1295,17 +1311,17 @@ Prompt 3 (2026-12-12 — Xử lý review #6274562284 của @DucDuyNguyen15-IT sa
 
 | Trường | Nội dung |
 |---|---|
-| **Mục** | **Mục 23** \| **Ngày thực hiện:** 2026-12-15 – 2026-12-16 |
+| **Mục** | **Mục 23** \| **Ngày thực hiện:** 2026-12-15 – 2026-12-16 (15/12 16:24–23:55 & 16/12 15:15–16:00 ICT — đối chiếu phiên Antigravity & lịch sử commit) |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
 | **Nhiệm vụ / Scope** | [SCRUM-130](https://wikicook.atlassian.net/browse/SCRUM-130) (Giai đoạn 1A — Bug `G-010-01` / `G-070-01-02`, liên kết `TC-UC-070-01-11`): Bắt buộc quyền `EMAIL_VERIFIED` (`@VerifiedEmailRequired`) trên toàn bộ endpoint mutation của `ReviewController` và `ReviewReportController`, giữ nguyên `GET /api/v1/recipes/{recipeId}/reviews` công khai |
 | **Tài liệu & Mã nguồn liên quan** | `docs/test/test-cases.md` (§8.3 `G-070-01-02`, §8.5 `TC-UC-070-01-11`), `specs/070-review-cooksnap/tasks.md`, `src/specs/070-review-cooksnap/tasks.md`, `src/backend/wikicook-app/src/main/java/com/wikicook/common/security/VerifiedEmailRequired.java`, `src/backend/wikicook-app/src/main/java/com/wikicook/auth/controller/SecurityExceptionAdvice.java`, `src/backend/wikicook-app/src/main/java/com/wikicook/recipe/controller/RecipeDraftController.java` (mẫu L68), `src/backend/wikicook-app/src/main/java/com/wikicook/review/controller/{ReviewController.java,ReviewReportController.java}`, `src/backend/wikicook-app/src/test/java/com/wikicook/review/controller/{ReviewControllerTest.java,ReviewControllerIT.java,ReviewReportControllerTest.java,ReviewReportControllerIT.java}` |
-| **Công cụ AI & Model** | Google Antigravity (Gemini), Maven Surefire/Failsafe, IntelliJ IDEA, Git CLI |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Maven Surefire/Failsafe, IntelliJ IDEA, Git CLI |
 | **Mục đích làm việc** | Khắc phục lỗ hổng phân quyền `FR-006` (tài khoản đã đăng nhập nhưng chưa xác minh email vẫn tạo/sửa/xóa review, vote hữu ích và gửi report thành công `201`/`200`/`204` thay vì bị chặn `403 EMAIL_NOT_VERIFIED`) theo đúng 5 commit TDD tách bạch (C01 RED tests → C02 `ReviewController` → C03 `ReviewReportController` → C04 cập nhật test cũ + xác nhận xanh 100% → C05 cập nhật `tasks.md`, đồng bộ mirror 0-diff và ghi nhận AI log). |
 | **Nhánh Git** | `fix/SCRUM-130-review-verified-email` (tạo từ `main @ 1207a0d`) |
-| **Minh chứng (Evidence)** | Chuỗi 5 commit TDD sạch: `58584b4` (C01 RED: `10/12` fail tái hiện đúng lỗi, `2/2` GET pass), `b213e6d` (C02 `ReviewController`: `8/8` test mục tiêu pass), `0dc1772` (C03 `ReviewReportController`: `4/4` test report unverified pass do sinh viên chạy tay trên PowerShell và IntelliJ IDEA), `dfe85db` (C04 cập nhật quyền `EMAIL_VERIFIED` cho các test mutation hiện có — sinh viên tự chạy và xác nhận xanh **`40/40`**: `ReviewControllerTest` 15/15, `ReviewReportControllerTest` 10/10, `ReviewControllerIT` 8/8, `ReviewReportControllerIT` 7/7), và C05 đồng bộ `git diff --no-index specs/070-review-cooksnap/tasks.md src/specs/070-review-cooksnap/tasks.md` trả về exit code `0`. |
+| **Minh chứng (Evidence)** | Chuỗi 5 commit TDD sạch (`PR #188`): `58584b4` (C01 RED: `10/12` fail tái hiện đúng lỗi, `2/2` GET pass), `b213e6d` (C02 `ReviewController`: `8/8` test mục tiêu pass), `0dc1772` (C03 `ReviewReportController`: `4/4` test report unverified pass do sinh viên chạy tay trên PowerShell và IntelliJ IDEA), `dfe85db` (C04 cập nhật quyền `EMAIL_VERIFIED` cho các test mutation hiện có — sinh viên tự chạy và xác nhận xanh **`40/40`**: `ReviewControllerTest` 15/15, `ReviewReportControllerTest` 10/10, `ReviewControllerIT` 8/8, `ReviewReportControllerIT` 7/7), và C05 (`2e933c1e`..`5fa19281`) đồng bộ `git diff --no-index specs/070-review-cooksnap/tasks.md src/specs/070-review-cooksnap/tasks.md` trả về exit code `0`; phiên Antigravity cục bộ `96e3110d-b0c3-4352-8237-3521090bad62` / `1c25f734-1c77-4b60-adc3-0a78cda6065f` & `ec491113-f13c-450c-bd53-a683e373e51f` (16/12 15:53–15:58 ICT); ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
 
 #### Dòng tóm tắt theo mẫu AI Usage Notes
-**Google Antigravity (Gemini)**, truy cập ngày 15/12/2026 và 16/12/2026; prompt: đọc trước toàn bộ 7 nhóm tệp SSoT (`test-cases.md`, `specs/070-review-cooksnap/tasks.md`, `VerifiedEmailRequired`, `SecurityExceptionAdvice`, `RecipeDraftController`, `ReviewController`, `ReviewReportController` và 4 suite test controller `070`), rồi làm việc từng bước theo đúng 5 commit TDD cho `SCRUM-130` trên nhánh `fix/SCRUM-130-review-verified-email` và dừng sau mỗi commit để sinh viên kiểm tra/chạy test xác nhận; AI hỗ trợ viết bộ test RED (C01), bổ sung `@VerifiedEmailRequired` lên 6 method mutation của `ReviewController` (C02) và 4 endpoint `@PostMapping` của `ReviewReportController` (C03), cập nhật mock/security context `EMAIL_VERIFIED` cho các ca test hiện có (C04), cập nhật ghi chú `G-010-01` + đồng bộ mirror 0-diff + ghi `Mục 23` (C05); sinh viên rà soát nguyên nhân 10 test RED ở C01, tự chạy kiểm chứng C03 trên PowerShell & IntelliJ IDEA (`4/4` pass), tự chạy đủ 4 suite Unit/IT ở C04 xác nhận `40/40` pass và tự thực hiện commit `dfe85db` trước khi chốt C05.
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 15/12/2026 (16:24–23:55 ICT) và 16/12/2026 (15:15–16:00 ICT); prompt: đọc trước toàn bộ 7 nhóm tệp SSoT (`test-cases.md`, `specs/070-review-cooksnap/tasks.md`, `VerifiedEmailRequired`, `SecurityExceptionAdvice`, `RecipeDraftController`, `ReviewController`, `ReviewReportController` và 4 suite test controller `070`), rồi làm việc từng bước theo đúng 5 commit TDD cho `SCRUM-130` trên nhánh `fix/SCRUM-130-review-verified-email` và dừng sau mỗi commit để sinh viên kiểm tra/chạy test xác nhận; AI hỗ trợ viết bộ test RED (C01), bổ sung `@VerifiedEmailRequired` lên 6 method mutation của `ReviewController` (C02) và 4 endpoint `@PostMapping` của `ReviewReportController` (C03), cập nhật mock/security context `EMAIL_VERIFIED` cho các ca test hiện có (C04), cập nhật ghi chú `G-010-01` + đồng bộ mirror 0-diff + ghi `Mục 23` (C05); sinh viên rà soát nguyên nhân 10 test RED ở C01, tự chạy kiểm chứng C03 trên PowerShell & IntelliJ IDEA (`4/4` pass), tự chạy đủ 4 suite Unit/IT ở C04 xác nhận `40/40` pass và tự thực hiện commit `dfe85db` trước khi chốt C05.
 
 ---
 
@@ -1369,17 +1385,17 @@ Prompt 5 (2026-12-16 — Xác nhận C03 pass, thực hiện C04, gửi log 40/4
 
 | Trường | Nội dung |
 |---|---|
-| **Mục** | **Mục 24** \| **Ngày thực hiện:** 2026-12-16 |
+| **Mục** | **Mục 24** \| **Ngày thực hiện:** 2026-12-16 (16:40–17:01 ICT — đối chiếu lịch sử commit `52fd21c0`–`dd4e6163`) |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
 | **Nhiệm vụ / Scope** | [SCRUM-135](https://wikicook.atlassian.net/browse/SCRUM-135) (Giai đoạn 1B-1 — Bug `G-070-01-01`, liên kết `TC-UC-070-01-05`, Spec `070` `FR-004` / `AF 1.2`): Chuẩn hóa trim `comment` và `substitutionTip` trước khi kiểm tra độ dài (`min = 10`, `max = 2000` / `max = 500`) và trước khi lưu xuống CSDL, đồng nhất giữa JSON (`createReviewJson`, `updateReviewJson`) và multipart (`createReviewMultipart`, `updateReviewMultipart`) |
 | **Tài liệu & Mã nguồn liên quan** | `docs/test/test-cases.md` (§8.2 `TC-UC-070-01-05`, §8.3 `G-070-01-01`), `specs/070-review-cooksnap/{spec.md,tasks.md}`, `src/specs/070-review-cooksnap/tasks.md`, `src/frontend/src/features/reviews/{components/ReviewForm.tsx,lib/validation.ts}`, `src/backend/wikicook-app/src/main/java/com/wikicook/review/{dto/CreateReviewRequest.java,dto/UpdateReviewRequest.java,controller/ReviewController.java,service/ReviewService.java}`, `src/backend/wikicook-app/src/test/java/com/wikicook/review/{controller/ReviewControllerTest.java,service/ReviewServiceTest.java}` |
-| **Công cụ AI & Model** | Google Antigravity (Gemini), Maven Surefire, IntelliJ IDEA, Git CLI |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Maven Surefire, IntelliJ IDEA, Git CLI |
 | **Mục đích làm việc** | Khắc phục sai lệch `G-070-01-01` (chuỗi `"   Ngon lắm   "` có 14 ký tự thô nhưng chỉ 8 ký tự sau khi bỏ khoảng trắng đầu/cuối vẫn lọt `201` ở JSON endpoint và bị lưu kèm khoảng trắng) theo đúng 3 commit TDD (C06 RED tests → C07 fix DTO compact constructors & `validateReviewInput` → C08 cập nhật `tasks.md`, đồng bộ mirror 0-diff và ghi nhận `Mục 24`). |
 | **Nhánh Git** | `fix/070-review-validation-ratelimit` (tạo từ `main @ 1207a0d`) |
-| **Minh chứng (Evidence)** | Commit C06 (`52fd21c`): 7 test hồi quy mới chạy RED `7/7` (`POST JSON` trả `201`, `PUT JSON` trả `200` thay vì `400` cho `"   Ngon lắm   "`, chuỗi hợp lệ bị truyền/lưu kèm khoảng trắng); Commit C07 (`9545802`): sửa `CreateReviewRequest`, `UpdateReviewRequest`, `ReviewController.validateReviewInput`, sinh viên tự chạy xác nhận xanh **`29/29`** (`ReviewControllerTest` 13/13, `ReviewServiceTest` 16/16); Commit C08: `git diff --no-index specs/070-review-cooksnap/tasks.md src/specs/070-review-cooksnap/tasks.md` trả về exit code `0`. |
+| **Minh chứng (Evidence)** | `PR #190`: Commit C06 (`52fd21c`): 7 test hồi quy mới chạy RED `7/7` (`POST JSON` trả `201`, `PUT JSON` trả `200` thay vì `400` cho `"   Ngon lắm   "`, chuỗi hợp lệ bị truyền/lưu kèm khoảng trắng); Commit C07 (`9545802`): sửa `CreateReviewRequest`, `UpdateReviewRequest`, `ReviewController.validateReviewInput`, sinh viên tự chạy xác nhận xanh **`29/29`** (`ReviewControllerTest` 13/13, `ReviewServiceTest` 16/16); Commit C08 (`dd4e6163`): `git diff --no-index specs/070-review-cooksnap/tasks.md src/specs/070-review-cooksnap/tasks.md` trả về exit code `0`; phiên Antigravity cục bộ ngày 16/12 & `ec491113-f13c-450c-bd53-a683e373e51f`; ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
 
 #### Dòng tóm tắt theo mẫu AI Usage Notes
-**Google Antigravity (Gemini)**, truy cập ngày 16/12/2026; prompt: bám sát `docs/test/test-cases.md` (§8.3 `G-070-01-01`), `specs/070-review-cooksnap/spec.md` (`FR-004`, `AF 1.2`) và mã nguồn thực tế (`CreateReviewRequest`, `UpdateReviewRequest`, `ReviewController`, `ReviewService`, `ReviewServiceTest`, `ReviewControllerTest`), thực hiện 3 commit TDD trên nhánh `fix/070-review-validation-ratelimit` cho `SCRUM-135` (C06 viết test RED cho `"   Ngon lắm   "` và trim chuỗi hợp lệ khi lưu; C07 trim `comment` và `substitutionTip` trước khi validate độ dài và lưu DB, thống nhất JSON với multipart; C08 cập nhật `tasks.md` + đồng bộ mirror 0-diff + ghi `Mục 24`); AI hỗ trợ đối chiếu hành vi FE (`ReviewForm.tsx`, `validation.ts`) với BE, viết 7 test hồi quy dùng raw JSON payload, bổ sung compact constructor cho 2 DTO record và đồng bộ `validateReviewInput`; sinh viên xác nhận kết quả RED `7/7`, chạy kiểm chứng xanh `29/29` (`ReviewControllerTest` 13/13, `ReviewServiceTest` 16/16), xác minh không ảnh hưởng các lớp test `review` khác và trực tiếp thực hiện các commit C06 (`52fd21c`), C07 (`9545802`) và C08.
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 16/12/2026 (16:40–17:01 ICT); prompt: bám sát `docs/test/test-cases.md` (§8.3 `G-070-01-01`), `specs/070-review-cooksnap/spec.md` (`FR-004`, `AF 1.2`) và mã nguồn thực tế (`CreateReviewRequest`, `UpdateReviewRequest`, `ReviewController`, `ReviewService`, `ReviewServiceTest`, `ReviewControllerTest`), thực hiện 3 commit TDD trên nhánh `fix/070-review-validation-ratelimit` cho `SCRUM-135` (C06 viết test RED cho `"   Ngon lắm   "` và trim chuỗi hợp lệ khi lưu; C07 trim `comment` và `substitutionTip` trước khi validate độ dài và lưu DB, thống nhất JSON với multipart; C08 cập nhật `tasks.md` + đồng bộ mirror 0-diff + ghi `Mục 24`); AI hỗ trợ đối chiếu hành vi FE (`ReviewForm.tsx`, `validation.ts`) với BE, viết 7 test hồi quy dùng raw JSON payload, bổ sung compact constructor cho 2 DTO record và đồng bộ `validateReviewInput`; sinh viên xác nhận kết quả RED `7/7`, chạy kiểm chứng xanh `29/29` (`ReviewControllerTest` 13/13, `ReviewServiceTest` 16/16), xác minh không ảnh hưởng các lớp test `review` khác và trực tiếp thực hiện các commit C06 (`52fd21c`), C07 (`9545802`) và C08.
 
 ---
 
@@ -1430,17 +1446,17 @@ Prompt 2 (2026-12-16 — Triển khai sửa code Commit C07 và rà soát phạm
 
 | Trường | Nội dung |
 |---|---|
-| **Mục** | **Mục 25** \| **Ngày thực hiện:** 2026-12-16 |
+| **Mục** | **Mục 25** \| **Ngày thực hiện:** 2026-12-16 (17:15–17:29 ICT — đối chiếu transcript `ec491113` & commit `98f75b67`–`4fb5402c`) |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
 | **Nhiệm vụ / Scope** | [SCRUM-136](https://wikicook.atlassian.net/browse/SCRUM-136) (Giai đoạn 1B-2 — Bug `G-070-01-03`, liên kết `TC-UC-070-01-14` & `TC-UC-070-01-15`, Spec `070` `FR-021` / `AF 1.10` / Anti-spam): Ngăn client giả mạo header `X-Forwarded-For` để reset giới hạn 5 đánh giá / 10 phút trong `RateLimitingService` và `ReviewController` |
 | **Tài liệu & Mã nguồn liên quan** | `docs/test/test-cases.md` (§8.2 `TC-UC-070-01-14`/`15`, §8.3 `G-070-01-03`), `specs/070-review-cooksnap/{spec.md,tasks.md}`, `src/specs/070-review-cooksnap/tasks.md`, `src/backend/wikicook-app/src/main/resources/application.yml` (`server.forward-headers-strategy: native`), `src/backend/wikicook-app/src/main/java/com/wikicook/auth/controller/AuthController.java` (mẫu `clientIp`), `src/backend/wikicook-app/src/main/java/com/wikicook/review/{service/RateLimitingService.java,controller/ReviewController.java}`, `src/backend/wikicook-app/src/test/java/com/wikicook/review/{service/RateLimitingServiceTest.java,controller/ReviewControllerTest.java,controller/ReviewControllerIT.java}` |
-| **Công cụ AI & Model** | Google Antigravity (Gemini), IntelliJ IDEA, Maven Surefire, Git CLI |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), IntelliJ IDEA, Maven Surefire, Git CLI |
 | **Mục đích làm việc** | Khắc phục lỗ hổng anti-spam `G-070-01-03` (key `"userId:clientIp"` kết hợp cắt phần tử đầu tiên của `X-Forwarded-For` khiến client tự chèn `X-Forwarded-For: 203.0.113.7` / `203.0.113.8` mở bucket mới và vượt trần `429`) theo đúng 3 commit TDD (C09 test RED → C10 khóa key theo `userId` & bỏ tự cắt `X-Forwarded-For` → C11 cập nhật `tasks.md`, đồng bộ mirror 0-diff và ghi nhận `Mục 25`). |
 | **Nhánh Git** | `fix/070-review-validation-ratelimit` (tiếp nối sau `dd4e616`) |
-| **Minh chứng (Evidence)** | Commit C09 (`98f75b6`): 2 unit test mới xác nhận RED (`RateLimitingServiceTest` không ném `429` khi đổi IP sang `203.0.113.7`; `ReviewControllerTest` nhận `203.0.113.7` thay vì `127.0.0.1`) + bổ sung IT tái hiện `TC-UC-070-01-14`/`15` trong `ReviewControllerIT`; Commit C10 (`a5fab1e`): khóa key theo `"user:" + userId` và dùng `request.getRemoteAddr()`, sinh viên tự chạy xác nhận xanh **`17/17`** (`RateLimitingServiceTest` 3/3, `ReviewControllerTest` 14/14); Commit C11: `git diff --no-index specs/070-review-cooksnap/tasks.md src/specs/070-review-cooksnap/tasks.md` exit `0`. |
+| **Minh chứng (Evidence)** | `PR #190`: Commit C09 (`98f75b6`): 2 unit test mới xác nhận RED (`RateLimitingServiceTest` không ném `429` khi đổi IP sang `203.0.113.7`; `ReviewControllerTest` nhận `203.0.113.7` thay vì `127.0.0.1`) + bổ sung IT tái hiện `TC-UC-070-01-14`/`15` trong `ReviewControllerIT`; Commit C10 (`a5fab1e`): khóa key theo `"user:" + userId` và dùng `request.getRemoteAddr()`, sinh viên tự chạy xác nhận xanh **`17/17`** (`RateLimitingServiceTest` 3/3, `ReviewControllerTest` 14/14); Commit C11 (`4fb5402c`): `git diff --no-index specs/070-review-cooksnap/tasks.md src/specs/070-review-cooksnap/tasks.md` exit `0`; phiên Antigravity cục bộ ngày 16/12 & `ec491113-f13c-450c-bd53-a683e373e51f` (17:24–17:29 ICT); ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
 
 #### Dòng tóm tắt theo mẫu AI Usage Notes
-**Google Antigravity (Gemini)**, truy cập ngày 16/12/2026; prompt: phân tích cơ chế key hiện tại của `RateLimitingService.checkRateLimit(Long userId, String clientIp)` và `ReviewController.resolveClientIp`, đề xuất bản sửa tối giản chuẩn bảo mật bám `G-070-01-03` (`TC-UC-070-01-14`/`15`, `FR-021`) và chờ duyệt trước khi thực hiện 3 commit TDD cho `SCRUM-136` (C09 test RED giả mạo `X-Forwarded-For`; C10 sửa `RateLimitingService` + `ReviewController`; C11 cập nhật `tasks.md` + đồng bộ mirror 0-diff + ghi `Mục 25`); AI hỗ trợ đối chiếu `application.yml` (`forward-headers-strategy: native`) và `AuthController.java`, viết test RED ở cả 3 lớp (`RateLimitingServiceTest`, `ReviewControllerTest`, `ReviewControllerIT`) và áp dụng bản sửa phòng thủ 2 lớp; sinh viên duyệt phương án trước khi sửa, tự chạy kiểm chứng xanh `17/17` (`RateLimitingServiceTest` 3/3, `ReviewControllerTest` 14/14) và trực tiếp thực hiện các commit C09 (`98f75b6`), C10 (`a5fab1e`) và C11.
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 16/12/2026 (17:15–17:29 ICT); prompt: phân tích cơ chế key hiện tại của `RateLimitingService.checkRateLimit(Long userId, String clientIp)` và `ReviewController.resolveClientIp`, đề xuất bản sửa tối giản chuẩn bảo mật bám `G-070-01-03` (`TC-UC-070-01-14`/`15`, `FR-021`) và chờ duyệt trước khi thực hiện 3 commit TDD cho `SCRUM-136` (C09 test RED giả mạo `X-Forwarded-For`; C10 sửa `RateLimitingService` + `ReviewController`; C11 cập nhật `tasks.md` + đồng bộ mirror 0-diff + ghi `Mục 25`); AI hỗ trợ đối chiếu `application.yml` (`forward-headers-strategy: native`) và `AuthController.java`, viết test RED ở cả 3 lớp (`RateLimitingServiceTest`, `ReviewControllerTest`, `ReviewControllerIT`) và áp dụng bản sửa phòng thủ 2 lớp; sinh viên duyệt phương án trước khi sửa, tự chạy kiểm chứng xanh `17/17` (`RateLimitingServiceTest` 3/3, `ReviewControllerTest` 14/14) và trực tiếp thực hiện các commit C09 (`98f75b6`), C10 (`a5fab1e`) và C11.
 
 ---
 
@@ -1489,17 +1505,17 @@ Prompt 2 (2026-12-16 — Gửi kết quả chạy test C10 và hoàn tất Commi
 
 | Trường | Nội dung |
 |---|---|
-| **Mục** | **Mục 26** \| **Ngày thực hiện:** 2026-12-16 |
+| **Mục** | **Mục 26** \| **Ngày thực hiện:** 2026-12-16 (17:58–18:22 ICT — đối chiếu transcript `ec491113` & commit `babe287a`–`faacf04a`) |
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
 | **Nhiệm vụ / Scope** | [SCRUM-137](https://wikicook.atlassian.net/browse/SCRUM-137) (Giai đoạn 1B-3 — Bug `G-070-01-04`, liên kết `TC-UC-070-01-19`, hợp đồng `openapi.yaml` `components/responses/BadRequest`): Trả RFC 7807 `400 validation-error` với `detail` tiếng Việt và `invalidParams: [{ name, reason }]` cho cả JSON Bean Validation lẫn multipart field validation (`rating`, `comment`, `substitutionTip`), khóa phạm vi `@RestControllerAdvice(basePackageClasses = ReviewController.class)` để không ảnh hưởng module khác và giữ nguyên `cooksnap-processing-error` cho lỗi xử lý file ảnh Cooksnap |
 | **Tài liệu & Mã nguồn liên quan** | `docs/test/test-cases.md` (§8.2 `TC-UC-070-01-19`, §8.3 `G-070-01-04`), `specs/070-review-cooksnap/contracts/openapi.yaml` (L850–L915), `specs/070-review-cooksnap/tasks.md`, `src/specs/070-review-cooksnap/tasks.md`, `src/frontend/src/features/reviews/{lib/errors.ts,components/ReviewForm.test.tsx}`, `src/backend/wikicook-app/src/main/java/com/wikicook/review/{exception/ReviewValidationException.java,controller/ReviewExceptionHandler.java,controller/ReviewController.java}`, `src/backend/wikicook-app/src/test/java/com/wikicook/{review/controller/ReviewControllerTest.java,auth/controller/AuthExceptionHandlerTest.java,admin/controller/AdminExceptionHandlerTest.java}` |
-| **Công cụ AI & Model** | Google Antigravity (Gemini), Maven Surefire, IntelliJ IDEA, Git CLI |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Maven Surefire, IntelliJ IDEA, Git CLI |
 | **Mục đích làm việc** | Khắc phục sai lệch `G-070-01-04` (lỗi `@Valid` JSON rơi về handler mặc định của Spring trả `about:blank` + `"Invalid request content."` không có `invalidParams`; lỗi field multipart trả `cooksnap-processing-error`) để `ReviewForm` hiển thị đúng lỗi theo từng trường qua `fieldErrors()` mà không cướp handler validation của `auth`/`admin`/`recipe`/`shoppinglist`/`profile`/`nutrition`/`collection`, theo đúng 3 commit TDD (C12 RED tests → C13 scoped handler + `ReviewValidationException` → C14 cập nhật `tasks.md`, đồng bộ mirror 0-diff và ghi nhận `Mục 26`). |
 | **Nhánh Git** | `fix/070-review-validation-ratelimit` (tiếp nối sau `4fb5402`) |
-| **Minh chứng (Evidence)** | Commit C12 (`babe287`): sinh viên tự chạy xác nhận RED (`Tests run: 5, Failures: 4, Errors: 0` — 3 test JSON trả `about:blank`, 1 test multipart trả `cooksnap-processing-error`, 1 test lỗi file ảnh `TC-UC-070-01-17` pass); Commit C13 (`48f2f79` — `ReviewValidationException` + `ReviewExceptionHandler` khóa scope + `ReviewController.validateReviewInput`): sinh viên tự chạy xác nhận xanh **`44/44`** (`ReviewControllerTest` 19/19, `AuthExceptionHandlerTest` 13/13, `AdminExceptionHandlerTest` 12/12 — 0 regression liên module); Commit C14: `git diff --no-index specs/070-review-cooksnap/tasks.md src/specs/070-review-cooksnap/tasks.md` exit `0`. |
+| **Minh chứng (Evidence)** | `PR #190` (merge `1251d431`): Commit C12 (`babe287`): sinh viên tự chạy xác nhận RED (`Tests run: 5, Failures: 4, Errors: 0` — 3 test JSON trả `about:blank`, 1 test multipart trả `cooksnap-processing-error`, 1 test lỗi file ảnh `TC-UC-070-01-17` pass); Commit C13 (`48f2f79` — `ReviewValidationException` + `ReviewExceptionHandler` khóa scope + `ReviewController.validateReviewInput`): sinh viên tự chạy xác nhận xanh **`44/44`** (`ReviewControllerTest` 19/19, `AuthExceptionHandlerTest` 13/13, `AdminExceptionHandlerTest` 12/12 — 0 regression liên module); Commit C14 (`72fd4137`, `faacf04a`): `git diff --no-index specs/070-review-cooksnap/tasks.md src/specs/070-review-cooksnap/tasks.md` exit `0`; phiên Antigravity cục bộ ngày 16/12 & `ec491113-f13c-450c-bd53-a683e373e51f` (17:59–18:15 ICT); ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
 
 #### Dòng tóm tắt theo mẫu AI Usage Notes
-**Google Antigravity (Gemini)**, truy cập ngày 16/12/2026; prompt: đọc trước `test-cases.md` (§8.2 `TC-UC-070-01-19`, §8.3 `G-070-01-04`), `openapi.yaml` (L870–L915), `errors.ts` phía FE và `ReviewExceptionHandler.java`, khóa phạm vi `@RestControllerAdvice(basePackageClasses = ReviewController.class)` và thực hiện 3 commit TDD cho `SCRUM-137` (C12 test hợp đồng RED gắn `@WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})`; C13 trả `400 validation-error` + `invalidParams` cho cả JSON Bean Validation lẫn multipart field validation trong khi giữ nguyên `CooksnapProcessingException` cho lỗi file ảnh; C14 cập nhật `tasks.md` + đồng bộ mirror 0-diff + ghi `Mục 26` + xuất mô tả PR 1B); AI hỗ trợ đối chiếu hợp đồng `openapi.yaml`/`errors.ts`, kiểm tra không có module ngoài phụ thuộc `ReviewExceptionHandler`, viết 5 test hợp đồng và triển khai handler có chống trùng field; sinh viên trực tiếp quyết định xử lý đồng nhất cả 2 vế JSON + multipart, tự chạy xác nhận RED (`4/5` fail, `1` regression pass) ở C12, tự chạy xác nhận xanh `44/44` (`ReviewControllerTest` 19/19, `AuthExceptionHandlerTest` 13/13, `AdminExceptionHandlerTest` 12/12) ở C13 và trực tiếp thực hiện các commit C12 (`babe287`), C13 (`48f2f79`) và C14.
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 16/12/2026 (17:58–18:22 ICT); prompt: đọc trước `test-cases.md` (§8.2 `TC-UC-070-01-19`, §8.3 `G-070-01-04`), `openapi.yaml` (L870–L915), `errors.ts` phía FE và `ReviewExceptionHandler.java`, khóa phạm vi `@RestControllerAdvice(basePackageClasses = ReviewController.class)` và thực hiện 3 commit TDD cho `SCRUM-137` (C12 test hợp đồng RED gắn `@WithMockUser(authorities = {"ROLE_MEMBER", "EMAIL_VERIFIED"})`; C13 trả `400 validation-error` + `invalidParams` cho cả JSON Bean Validation lẫn multipart field validation trong khi giữ nguyên `CooksnapProcessingException` cho lỗi file ảnh; C14 cập nhật `tasks.md` + đồng bộ mirror 0-diff + ghi `Mục 26` + xuất mô tả PR 1B); AI hỗ trợ đối chiếu hợp đồng `openapi.yaml`/`errors.ts`, kiểm tra không có module ngoài phụ thuộc `ReviewExceptionHandler`, viết 5 test hợp đồng và triển khai handler có chống trùng field; sinh viên trực tiếp quyết định xử lý đồng nhất cả 2 vế JSON + multipart, tự chạy xác nhận RED (`4/5` fail, `1` regression pass) ở C12, tự chạy xác nhận xanh `44/44` (`ReviewControllerTest` 19/19, `AuthExceptionHandlerTest` 13/13, `AdminExceptionHandlerTest` 12/12) ở C13 và trực tiếp thực hiện các commit C12 (`babe287`), C13 (`48f2f79`) và C14.
 
 ---
 
@@ -1555,13 +1571,13 @@ Prompt 2 (2026-12-16 — Chốt phạm vi cả 2 vế JSON + Multipart & triển
 | **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
 | **Nhiệm vụ / Scope** | [SCRUM-138](https://wikicook.atlassian.net/browse/SCRUM-138) (Medium — `GET /api/v1/admin/dashboard` trả `openReports` toàn hệ thống thay vì theo quyền hàng đợi của Moderator/Administrator trong `AdminReportQueryRepository.countOpenReportQueue`) và [SCRUM-139](https://wikicook.atlassian.net/browse/SCRUM-139) (Low, xử lý luôn trong phạm vi Spec 100 `NFR-005` ≥ 768 px — bảng `AdminAuditLogsPage` và `AdminUsersPage` ngắt chữ từng ký tự ở 360 px và 1024 px) |
 | **Tài liệu & Mã nguồn liên quan** | `specs/100-admin-moderation/tasks.md`, `src/specs/100-admin-moderation/tasks.md`, `src/backend/wikicook-app/src/main/java/com/wikicook/admin/{controller/AdminDashboardController.java,service/AdminDashboardService.java,repository/AdminDashboardRepository.java}`, `src/backend/wikicook-app/src/test/java/com/wikicook/admin/{service/AdminDashboardServiceTest.java,controller/AdminDashboardAndAuditIT.java}`, `src/frontend/src/styles/wikicook-web.css`, `src/frontend/src/features/admin/pages/{AdminAuditLogsPage.tsx,AdminUsersPage.tsx}`, `src/frontend/src/features/admin/__tests__/{AdminDashboardAndAudit.test.tsx,AdminUsersPage.test.tsx}` |
-| **Công cụ AI & Model** | Google Antigravity (Gemini), IntelliJ IDEA, Vite / Vitest / ESLint, Git CLI |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), IntelliJ IDEA, Vite / Vitest / ESLint, Git CLI |
 | **Mục đích làm việc** | Khắc phục 2 bug phát hiện trong PR `#198` (`docs/test/evidence/scrum-108-2026-12-16/`) trước khi cắt tag RC (`SCRUM-101`): đồng bộ số `openReports` trên sidebar với hàng đợi báo cáo theo vai trò người gọi mà không thay đổi contract `DashboardMetricsDto`, đồng thời bọc cuộn ngang + đặt `min-width` và responsive grid cho bảng Audit Logs / Users, theo đúng 4 commit (`C15` → `C18`). |
 | **Nhánh Git** | `fix/SCRUM-138-139-admin-badge-table` (tạo từ `main @ 01bd375`) |
-| **Minh chứng (Evidence)** | Commit C15 (`a251c3a5`): sinh viên tự chạy build trên IntelliJ xác nhận RED (8 lỗi biên dịch tại `AdminDashboardServiceTest.java` khớp thiết kế); Commit C16 (`aadab296`): sinh viên tự chạy test trên IntelliJ xác nhận GREEN `14/14` (`AdminDashboardServiceTest` 4/4, `ReportModerationServiceTest` 10/10); Commit C17 (`6df2969`): sinh viên tự chạy trong `src/frontend` xác nhận `npm run lint` (`0` errors, `4` pre-existing warnings ngoài `admin`), `npx vitest run src/features/admin` (`6/6` files, `16/16` tests PASS), và `npm run build` (`tsc -b && vite build` thành công trong `3.60s`); Commit C18: `git diff --no-index specs/100-admin-moderation src/specs/100-admin-moderation` exit `0`. Ghi chú: các test integration `AdminDashboardAndAuditIT` và retest thực tế trên Docker Compose sẽ chạy lại trên tag RC ở Giai đoạn C. |
+| **Minh chứng (Evidence)** | `PR #205` (merge `fce8a54c`): Commit C15 (`a251c3a5`): sinh viên tự chạy build trên IntelliJ xác nhận RED (8 lỗi biên dịch tại `AdminDashboardServiceTest.java` khớp thiết kế); Commit C16 (`aadab296`): sinh viên tự chạy test trên IntelliJ xác nhận GREEN `14/14` (`AdminDashboardServiceTest` 4/4, `ReportModerationServiceTest` 10/10); Commit C17 (`6df2969`): sinh viên tự chạy trong `src/frontend` xác nhận `npm run lint` (`0` errors, `4` pre-existing warnings ngoài `admin`), `npx vitest run src/features/admin` (`6/6` files, `16/16` tests PASS), và `npm run build` (`tsc -b && vite build` thành công trong `3.60s`); Commit C18 (`4ea0875c`): `git diff --no-index specs/100-admin-moderation src/specs/100-admin-moderation` exit `0`; phiên Antigravity cục bộ `11f6b0b3-49ef-4461-a5ca-527347b4e5ee` (19/12 21:54 ICT) & `ec491113-f13c-450c-bd53-a683e373e51f` (20/12 15:23–15:37 ICT); ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. Ghi chú: các test integration `AdminDashboardAndAuditIT` và retest thực tế trên Docker Compose sẽ chạy lại trên tag RC ở Giai đoạn C. |
 
 #### Dòng tóm tắt theo mẫu AI Usage Notes
-**Google Antigravity (Gemini)**, truy cập ngày 19/12/2026 (21:55–22:06 ICT) & 20/12/2026 (15:11–15:22 ICT); prompt: Giai đoạn B1 — đọc `.local/m.md`, kiểm tra 2 file test C15 đã viết sẵn (`AdminDashboardServiceTest`, `AdminDashboardAndAuditIT`) trước khi commit RED `a251c3a5`, triển khai sửa `AdminDashboardRepository`/`AdminDashboardService`/`AdminDashboardController` theo thiết kế chốt cho `SCRUM-138` (C16 `aadab296`), áp dụng `.admin-table-scroll` và `.admin-users-grid` cho `AdminAuditLogsPage` & `AdminUsersPage` kèm Vitest DOM checks cho `SCRUM-139` (C17 `6df2969`), và ghi nhận `tasks.md` + đồng bộ mirror 0-diff + `Mục 27` (C18); AI hỗ trợ đối chiếu `AdminReportQueryRepository.countOpenReportQueue`, sửa 3 file backend, 3 file frontend/CSS + 2 file Vitest, và cập nhật tài liệu; sinh viên trực tiếp kiểm tra build RED trên IntelliJ, tự chạy `AdminDashboardServiceTest` (4/4) & `ReportModerationServiceTest` (10/10), tự chạy `npm run lint` (0 errors), `npx vitest run src/features/admin` (16/16), `npm run build`, kiểm mirror 0-diff và trực tiếp commit/push mở PR cho `@ThanhDu14`.
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 19/12/2026 (21:55–22:06 ICT) & 20/12/2026 (15:11–15:22 ICT); prompt: Giai đoạn B1 — đọc `.local/m.md`, kiểm tra 2 file test C15 đã viết sẵn (`AdminDashboardServiceTest`, `AdminDashboardAndAuditIT`) trước khi commit RED `a251c3a5`, triển khai sửa `AdminDashboardRepository`/`AdminDashboardService`/`AdminDashboardController` theo thiết kế chốt cho `SCRUM-138` (C16 `aadab296`), áp dụng `.admin-table-scroll` và `.admin-users-grid` cho `AdminAuditLogsPage` & `AdminUsersPage` kèm Vitest DOM checks cho `SCRUM-139` (C17 `6df2969`), và ghi nhận `tasks.md` + đồng bộ mirror 0-diff + `Mục 27` (C18); AI hỗ trợ đối chiếu `AdminReportQueryRepository.countOpenReportQueue`, sửa 3 file backend, 3 file frontend/CSS + 2 file Vitest, và cập nhật tài liệu; sinh viên trực tiếp kiểm tra build RED trên IntelliJ, tự chạy `AdminDashboardServiceTest` (4/4) & `ReportModerationServiceTest` (10/10), tự chạy `npm run lint` (0 errors), `npx vitest run src/features/admin` (16/16), `npm run build`, kiểm mirror 0-diff và trực tiếp commit/push mở PR cho `@ThanhDu14`.
 
 ---
 
@@ -1603,3 +1619,165 @@ Prompt 2 (2026-12-19 22:06 → 2026-12-20 15:20 ICT — Chuỗi phản hồi k�
 - **Production code:** `AdminDashboardRepository.java`, `AdminDashboardService.java`, `AdminDashboardController.java` (BE); `wikicook-web.css`, `AdminAuditLogsPage.tsx`, `AdminUsersPage.tsx` (FE).
 - **Tests:** `AdminDashboardServiceTest` (`4/4` PASS), `ReportModerationServiceTest` (`10/10` PASS), `AdminDashboardAndAuditIT` (bổ sung `openReportsBadgeMatchesRoleScopedReportQueue`), Vitest `src/features/admin` (`6/6` files, `16/16` tests PASS), `npm run lint` (`0` errors), `npm run build` (`tsc -b && vite build` PASS).
 - **Tài liệu & Mirror:** `specs/100-admin-moderation/tasks.md` ↔ `src/specs/100-admin-moderation/tasks.md` (`0` khác biệt) và `docs/ai_log/ai_log_chung.md` (Mục lục dòng `27` + `Mục 27`).
+
+
+---
+
+## Mục 28: QA Review chéo các PR chốt PA5 (`#189`, `#184`, `#193`, `#196`, `#198`, `#206`, `#207`) và điều phối tiến độ Jira trước RC (`SCRUM-98`, `SCRUM-101`, `SCRUM-108`, `SCRUM-113`, `SCRUM-115`)
+
+### 28.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 28** \| **Ngày thực hiện:** 2026-12-16 – 2026-12-22 (16/12 19:30–23:17; 17/12 09:19; 18/12 17:28–17:45; 19/12 20:35–21:47; 20/12 15:23–16:30; 22/12 10:54–11:10 ICT — theo transcript `ec491113`) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | Review kỹ thuật & UI/UX cho `SCRUM-98` (PR `#189`), `SCRUM-115` (PR `#184`, `#206`), `SCRUM-113` (PR `#193`), demo fixes `SCRUM-140`/`141` (PR `#196`), Bug Bash `080/100` của `SCRUM-108` (PR `#198`), và RC changelog PR `#207` (`SCRUM-101`) |
+| **Tài liệu & Mã nguồn liên quan** | `docs/test/test-report.md`, `docs/test/evidence/scrum-108-2026-12-16/`, `docs/management/reports/sprint-05/{sprint-05-report.md,ai-usage-report.md}`, `specs/090-nutrition-analysis/`, `src/frontend/` (PR `#189`, `#196`), `Changes.md` (PR `#207`), `.local/m.md` |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Git CLI, GitHub PR review, Jira Board / TWG MCP |
+| **Mục đích làm việc** | Rà soát diff Frontend/Backend/tài liệu của các PR chốt Sprint 5 trước khi đóng RC.1, đối chiếu từng mục với Spec Kit và tiêu chí kiểm thử PA5 (`SMK-090-01..04`, `SHA256SUMS` `44/44`, không rò rỉ dữ liệu thật), phân loại mức độ bug phát hiện tại Bug Bash (`SCRUM-138` Medium, `SCRUM-139` Low), và đối chiếu trạng thái Jira Sprint 38. |
+| **Nhánh Git** | `review-pr-196`, `review-pr-198`, `main` (merge `#184`, `#196`, `#198`, `#206`) |
+| **Minh chứng (Evidence)** | Các merge commit bởi Chung (`weirdy_alien`): `09758790` (PR `#184`, 18/12), `9e906838` (PR `#196`, 19/12), `01bd375f` (PR `#198`, 19/12), `a94c8c16` (PR `#206`, 20/12); comment `[10104]` trên Jira `SCRUM-108`; phiên Antigravity cục bộ `ec491113-f13c-450c-bd53-a683e373e51f` (transcript JSONL); ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini Hydrogen)**, truy cập các ngày 16/12–22/12/2026 (`ec491113-f13c-450c-bd53-a683e373e51f`); prompt: đối chiếu diff Frontend PR `#189` (`SCRUM-98`) với spec `090`, review nội dung PR `#184` (`SCRUM-115`), `#193` (`SCRUM-113`), `#196` (`SCRUM-140`/`141`), `#198` (`SCRUM-108` Bug Bash `080/100`), `#206` (`SCRUM-115`), `#207` (`SCRUM-101`) và đối chiếu trạng thái các task Jira Sprint 38; AI hỗ trợ tổng hợp checklist kiểm tra diff, giải thích lỗi `npm ci` (thiếu `package-lock.json`) khi chạy frontend local và tổng hợp nhận xét review; sinh viên trực tiếp checkout nhánh review (`review-pr-196`, `review-pr-198`), kiểm tra `git log`, tự quyết định approve/merge các PR `#184`, `#196`, `#198`, `#206`, phân loại `SCRUM-138`/`139` và cập nhật bình luận `[10104]` trên Jira `SCRUM-108`.
+
+---
+
+### 28.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2026-12-16 19:30–23:16 & 2026-12-17 09:19 ICT — Review PR #189):
+"[REVIEW PR #189 — VAI TRÒ REVIEWER FRONTEND SCRUM-98 — TRẦN NGUYỄN CÔNG CHUNG (@itzchugnn)]
+Hãy kiểm tra toàn bộ diff phần Frontend của PR #189 (chỉ đọc, KHÔNG sửa file trong workspace):
+1. Đối chiếu trực tiếp với specs/090-nutrition-allergen-alerts/spec.md, contracts/ và docs/test/test-plan.md (SMK-090-01..04).
+2. Kiểm tra cụ thể 4 màn hình: Search, Recipe Detail, Recipe Editor và Shopping List, trạng thái thiếu dữ liệu dinh dưỡng, lỗi API và đồng bộ hiển thị cảnh báo dị ứng.
+3. Xuất kết luận (Approve hay Request changes) kèm nhận xét tiếng Việt ngắn gọn, trích rõ từng file/dòng."
+
+Prompt 2 (2026-12-18 17:28–17:35 ICT — Review PR #184 & #193):
+"review lại pr 184"
+"review pr 193"
+
+Prompt 3 (2026-12-19 20:35–21:26 ICT — Review PR #196 & #198 và cập nhật Jira):
+"hướng dẫn từng bước để giúp bạn review pr 196, tôi sẽ phụ trách tải pr về để bạn chỉ review"
+"hướng dẫn tải pr 198 để review"
+"sau khi approve, tôi cần làm gì trên jira?"
+
+Prompt 4 (2026-12-20 15:23–16:28 & 2026-12-22 10:54 ICT — Review PR #206, #207 và đối chiếu Jira):
+"mcp vào trong jira xem thử các task nào tôi đã done, in review để tôi còn kéo cho chuẩn xác"
+"[SCRUM-115] Reconcile 13 closed bugs, pre-RC test results and AI-131–134 (PR #206) — đọc và kiểm tra"
+"[SCRUM-101] Add CHANGELOG and release record for v1.0.0-rc.1 (PR #207) — đọc và kiểm tra"
+```
+
+---
+
+### 28.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- Bản tổng hợp kiểm tra diff & gợi ý nhận xét tiếng Việt cho PR `#189`, `#184`, `#193`, `#196`, `#198`, `#206`, `#207`.
+- Hướng dẫn khắc phục lệnh chạy frontend kiểm thử cục bộ khi `npm ci` báo thiếu `package-lock.json` (`npm install`).
+- Danh sách rà soát tiến độ Jira và thứ tự công việc nội bộ trong `.local/m.md` (không commit vào repo).
+
+---
+
+### 28.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+- **Tự thao tác Git & kiểm chứng nhánh review:** Sinh viên trực tiếp checkout các nhánh `review-pr-196` (`30bc5ddf`), `review-pr-198` (`5ceee601`), kiểm tra commit log và xác nhận trước khi thực hiện duyệt & merge `#184` (`09758790`), `#196` (`9e906838`), `#198` (`01bd375f`), `#206` (`a94c8c16`).
+- **Quyết định QA trên Bug Bash (`PR #198` / `SCRUM-108`):** Xác nhận `9/9` smoke `080/100` đạt, `SHA256SUMS` `44/44` khớp và không lộ dữ liệu thật; phân loại mức độ lỗi phát sinh (`SCRUM-138` → Medium, `SCRUM-139` → Low) và trực tiếp ghi bình luận `[10104]` lên `SCRUM-108` trên Jira trước khi tự sửa cả hai ở `Mục 27`.
+
+---
+
+## Mục 29: Thực thi 15 ca kiểm thử `UC-050-01` (`SCRUM-106`), kiểm tra `090 N29` và review PR `#210` (`SCRUM-106`, `SCRUM-108`)
+
+### 29.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 29** \| **Ngày thực hiện:** 2026-12-22 – 2026-12-24 (chuẩn bị & chạy: 22/12 23:19 – 23/12 00:15 & 23/12 15:28 – 18:28 ICT; merge PR `#211`: 24/12 15:23 ICT — theo transcript `ec491113` & git log) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | [SCRUM-106](https://wikicook.atlassian.net/browse/SCRUM-106) (Thực thi `15` ca `UC-050-01` trên `main @ 84f1c17`, ghi nhận 7 bugs `SCRUM-142`–`148`) & [SCRUM-108](https://wikicook.atlassian.net/browse/SCRUM-108) (kiểm tra ngoại tuyến `090 N29` và review PR `#210`) |
+| **Tài liệu & Mã nguồn liên quan** | `docs/test/test-cases.md` (§6.5 Execution Log 15 ca `UC-050-01`), `docs/test/evidence/scrum-106-2026-12-22/` (`34` tệp ảnh PNG, JSON/storage snapshot, `vitest-tc06.log`, `SHA256SUMS`), `.local/scrum-106-seed.sql`, `tools/angingon-scraper/` |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Chrome DevTools (`159.0.8154.113`), Docker Compose, PowerShell, Git CLI |
+| **Mục đích làm việc** | Thiết lập môi trường Docker Compose đầy đủ dữ liệu (`6.390` recipes, `5.816` embeddings, `4` QA fixtures `6391`–`6394`, `3` ảnh step PNG `0001`/`0003`/`0005`), hướng dẫn thao tác kiểm chứng Chrome DevTools (Application `localStorage`, Elements kích thước nút `64px`, Network Offline, Wake Lock, Web Speech), tổng hợp kết quả thực thi tay `9 Pass / 6 Fail`, đóng gói 15 commit tách theo từng test case + `SHA256SUMS` mở PR `#211`, kiểm tra `090 N29` và review PR `#210`. |
+| **Nhánh Git** | `test/SCRUM-106-cooking-mode-execution` (PR `#211`, merge `6b52f178`) |
+| **Minh chứng (Evidence)** | Chuỗi 16 commit trên PR `#211` (`41308d8e` → `c129a9be` cho 15 ca test + `1ae55f29` gắn `SCRUM-142`–`148` & `SHA256SUMS`, merge `6b52f178`); `34` tệp bằng chứng trong `docs/test/evidence/scrum-106-2026-12-22/`; 7 bug Jira `SCRUM-142`–`148` (đều đã `Done`); phiên Antigravity cục bộ `ec491113-f13c-450c-bd53-a683e373e51f`; ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini Hydrogen)**, truy cập 22/12/2026 (23:19–00:15 ICT) & 23/12/2026 (15:28–18:28 ICT, phiên `ec491113-f13c-450c-bd53-a683e373e51f`); prompt: đối chiếu chỉ dẫn của PM (`@LqHung06`) để chuẩn bị seed dữ liệu Docker Compose (`recipes`, `embeddings`, `6391`–`6394`, ảnh PNG), giải thích cách kiểm tra DevTools/localStorage/Wake Lock/Network Offline cho 15 ca `UC-050-01` & `090 N29`, kiểm chứng kết quả ảnh chụp từng ca do sinh viên gửi lên, tách 15 commit ghi nhận kết quả trong `docs/test/test-cases.md` + `SHA256SUMS` mở PR `#211`, và review PR `#210`; AI hỗ trợ lệnh nạp `embeddings.csv.gz` trên Windows Docker, phân tích JSON `cooking_session_6391` từ ảnh DevTools, soạn 16 commit tài liệu test; toàn bộ 15 ca kiểm thử trình duyệt Chrome `159.0.8154.113` được **sinh viên tự thao tác tay và chụp màn hình thực tế**, xác nhận `9 Pass` (`02, 03, 04, 05, 06, 07, 09, 12, 14`) và `6 Fail` (`01, 08, 10, 11, 13, 15`) kèm 7 bug Jira `SCRUM-142`–`148`.
+
+---
+
+### 29.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2026-12-22 23:19–23:59 ICT — Lập kế hoạch chạy test & chuẩn bị seed Docker Compose):
+"kiểm tra lại tình hình repo trên github, đến lúc triển khai thực hiện 15 test case cooking mode, cập nhật test report và các tiêu chí QA còn thiếu. Hãy tiến hành xem xét tình hình repo hiện tại và lập kế hoạch chi tiết cho test"
+"Hưng nhắn với tôi: '@Chung mình đã đối chiếu lại code và spec rồi nhé. Bạn cứ chạy đủ 15 test case trên main hiện tại, ghi đúng kết quả thực tế, ca nào Fail thì tạo Bug Jira để mình xử lý và retest sau...' đọc và xác định lại kế hoạch thực hiện một cách chính xác"
+"In ra lệnh để import file embedding: C:\Users\ADMIN\Downloads\embeddings.csv.gz"
+
+Prompt 2 (2026-12-23 15:28–18:07 ICT — Thực thi & kiểm chứng từng ca TC-UC-050-01-01..15 và 090 N29):
+"[Dán JSON localStorage cooking_session_6391, thông số Element button, ảnh chụp màn hình và quan sát hành vi thực tế từng ca Ca 01..Ca 15 trong trình duyệt Chrome 159.0.8154.113]"
+"trình bày lại chi tiết cho các bước test của 05, 06, 14"
+"ca 13: rồi | ca 10: không | ca 15: khi quay lại thì không tạo phiên — xem phiên bản chrome ở đâu và cách chụp chi tiết cho docker của n29"
+
+Prompt 3 (2026-12-23 18:09–18:27 ICT — Đóng gói 15 commit test cases & review PR #210):
+"trước tiên tôi muốn sinh 15 commit cho 15 bài test, hãy tự thực hiện các commit đó, sau đó mới tiến hành các bước trên."
+"đã đổi tên pr 211, hãy review chính xác pr 210 của Hiển"
+```
+
+---
+
+### 29.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- Hướng dẫn bước cài dữ liệu Docker trên Windows (`docker compose cp` + `psql` nạp `5.815` embeddings nâng tổng lên `5.816` và `4` QA fixtures `6391`–`6394`).
+- Tài liệu hướng dẫn chi tiết từng ca trong `.local/PA5-ke-hoach-test-SCRUM-106-108-116.md`.
+- Chuỗi 16 commit cập nhật §6.5 `docs/test/test-cases.md` và `SHA256SUMS` cho `34` tệp bằng chứng trên nhánh `test/SCRUM-106-cooking-mode-execution`.
+- Tóm tắt review PR `#210` của Hiển.
+
+---
+
+### 29.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+- **Sinh viên tự thực thi 100% kiểm thử thủ công trên trình duyệt thật:** Tự nạp dữ liệu trên máy cá nhân (`6.390` recipes, `5.816` embeddings, `4` fixtures `6391`–`6394`), tự thao tác tất cả 15 ca trên Chrome `159.0.8154.113`, kiểm tra từng thông số `localStorage`, kích thước nút cảm ứng `194.63×64` / `228.88×64`, Wake Lock, phím tắt, bộ đếm song song, chuông quá giờ, giọng nói Web Speech/TTS, chế độ Offline/mất mạng, tách biệt 2 tab, viewport `360px` và chụp toàn bộ bằng chứng lưu vào `docs/test/evidence/scrum-106-2026-12-22/`.
+- **Phát hiện thực tế đáng chú ý (Ca 10 & Ca 01/08/11/13/15):** Trực tiếp ghi nhận tình trạng lệnh thoại "Đọc lại" không phản hồi, mic tự tắt khi hẹn giờ kêu chuông, không tự fullscreen, nhãn quá giờ, widget nền reload mất, thiếu prompt 070 khi hoàn thành, và thông báo `INVALID_DATA` chung chung — gửi đúng báo cáo thực tế cho PM và mở 7 Jira bugs `SCRUM-142`–`148` (không tô hồng kết quả).
+
+---
+
+## Mục 30: Đối chiếu `main @ 4c3af8c0` với Jira Sprint 38 live, lập kế hoạch chốt PA5 và chuẩn hóa AI Log (`SCRUM-108`, `SCRUM-113`)
+
+### 30.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 30** \| **Ngày thực hiện:** 2026-12-30 (14:45 – 16:30 ICT — theo transcript `ec491113`) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | [SCRUM-108](https://wikicook.atlassian.net/browse/SCRUM-108) (Chuẩn bị chốt Test Report) & [SCRUM-113](https://wikicook.atlassian.net/browse/SCRUM-113) (Khắc phục toàn bộ thiếu sót `C-1`–`C-7` và tách phần AI/SV Mục `1–8` trong `ai_log_chung.md`); chuẩn bị cho `SCRUM-116` (sẽ ghi mục riêng sau khi nhận `PA5-Group05.zip`) |
+| **Tài liệu & Mã nguồn liên quan** | `.local/task.md`, `.local/PA5-ke-hoach-hanh-dong-30-12.md`, `docs/ai_log/ai_log_chung.md`, `docs/management/reports/sprint-05/{ai-usage-report.md,ai-log-check.md,sprint-05-report.md}`, `docs/test/{test-report.md,scrum-101-rc1-2026-12-25.md,scrum-101-lcp-2026-12-25.md,scrum-105-rc-retest-2026-12-23.md}` |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Jira TWG MCP, GitHub API, Git CLI |
+| **Mục đích làm việc** | Đối chiếu thực trạng `main @ 4c3af8c0` (gồm các PR `#225`, `#229`, `#231–#235` đã merge sau mốc `25/12` của `.local/task.md` và 2 PR `#236`, `#230` còn mở) với Jira Sprint 38 live (`36/53 Done`, `20/20 Bugs Done`); xuất kế hoạch 5 giai đoạn ra `.local/PA5-ke-hoach-hanh-dong-30-12.md`; và sửa triệt để các thiếu sót `C-1`–`C-7` + tách 2 phần AI/SV ở Mục `1–8` của `docs/ai_log/ai_log_chung.md`. |
+| **Nhánh Git** | `main` (chuẩn bị mở nhánh PR cập nhật `ai_log_chung.md`) |
+| **Minh chứng (Evidence)** | Tệp kế hoạch `.local/PA5-ke-hoach-hanh-dong-30-12.md`, bản cập nhật `docs/ai_log/ai_log_chung.md` (30 mục, đủ 7 trường §5.B & tham chiếu commit/UUID thực), phiên Antigravity cục bộ `ec491113-f13c-450c-bd53-a683e373e51f`; ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 30/12/2026 (14:45–16:30 ICT, phiên `ec491113-f13c-450c-bd53-a683e373e51f`); prompt: đối chiếu `main @ 4c3af8c0`, Jira Sprint 38 live và `.local/task.md` để lập kế hoạch thực hiện chốt PA5 vào `.local/PA5-ke-hoach-hanh-dong-30-12.md`, sau đó rà soát và điền đầy đủ các thiếu sót `C-1`–`C-7` của `docs/ai_log/ai_log_chung.md` theo đúng bằng chứng thực tế (`Gemini Hydrogen`, timestamp từ git/transcript, Antigravity session UUIDs, `PR #74` `ce977fd3`/`c8665418`, tách AI/SV ở Mục `1–8` và bổ sung Mục `28–30`); AI hỗ trợ truy xuất lịch sử git/Jira/brain metadata và chuẩn hóa toàn bộ bảng/mục log; sinh viên trực tiếp xác nhận model thực tế sử dụng (`Gemini Hydrogen`), kiểm tra không suy diễn giờ cho các phiên Oct đã mất transcript cục bộ, và duyệt nội dung trước khi mở PR cập nhật.
+
+---
+
+### 30.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2026-12-30 14:45 ICT):
+"kiểm tra tình hình main và task trên jira, @[e:\WikiCook-main\.local\task.md] đọc task mới trong này và xác định kế hoạch thực hiện"
+
+Prompt 2 (2026-12-30 14:54 ICT):
+"tôi muốn bạn soạn một file markdown ghi lại tất cả kế hoạch thực hiện lần này vào trogn folder local"
+
+Prompt 3 (2026-12-30 16:08 ICT):
+"hãy tìm cách fill ai_log kia, các model hầu hết đều là gemini Hydrogen"
+```
+
+---
+
+### 30.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- Tệp kế hoạch `.local/PA5-ke-hoach-hanh-dong-30-12.md` đối chiếu chênh lệch giữa `25/12` (`task.md`) và `30/12` (`4c3af8c0` + Jira live).
+- Bản chỉnh sửa chuẩn hóa `docs/ai_log/ai_log_chung.md`: tách 2 phần AI/SV tại Mục `1–8`, bổ sung prompt tái dựng (có dán nhãn rõ) ở Mục `2/4/6`, thay SHA cũ chưa resolve ở Mục `11–12` sang `c8665418`/`ce977fd3` (`PR #74`), cập nhật `Gemini Hydrogen` ở Mục `17–27`, điền giờ & session UUID xác minh từ git/Antigravity brain ở Mục `1–27`, và bổ sung `Mục 28–30` kèm ghi chú `SCRUM-116`.
+
+---
+
+### 30.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+- **Xác nhận model thực tế (`Gemini Hydrogen`):** Sinh viên trực tiếp cung cấp và xác nhận tên model Antigravity đã sử dụng trong các phiên PA4–PA5 cho Mục `17–30`.
+- **Nguyên tắc trung thực dữ liệu (`SCRUM-113`):** Không bịa giờ bắt đầu cho các phiên tháng 10 (`Mục 1–9`) vốn không còn transcript cục bộ (chỉ ghi rõ không còn transcript và gắn mốc commit + ảnh tài khoản Antigravity); các mốc giờ ở `Mục 10–30` và các UUID phiên đều được đối chiếu 1-1 từ git commit (`weirdy_alien`), thư mục brain cục bộ và `transcript.jsonl` của `ec491113-f13c-450c-bd53-a683e373e51f`.
