@@ -37,6 +37,7 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 31 | 2027-01-01 | Cập nhật đặc tả & mirror 0-diff cô lập tài khoản `ADMINISTRATOR` vào khu vực `/admin/*` trên SPA (`010 FR-011`, `100 FR-021`, `T087`–`T095`) — Phiên 1 / Commit 1 (`63c7267d`) | `specs/010-user-authentication-roles/spec.md`, `specs/100-admin-moderation/{spec.md,plan.md,tasks.md}`, `src/specs/...` |
 | 32 | 2027-01-01 | Thêm `isAdminAreaPath`, `postSignInPath`, cập nhật `RedirectIfAuthenticated` và thêm `RedirectAdminToDashboard` theo quy trình TDD Red → Green (`T087`, `T088`) — Phiên 2 / Commit 3 (`2208c8d2`) & Commit 4 (`0266a27f`) | `src/frontend/src/shared/api/safeRedirect{.test.ts,.ts}`, `src/frontend/src/features/auth/{__tests__/guards.test.tsx,guards.tsx}` |
 | 33 | 2027-01-01 | Điều hướng `ADMINISTRATOR` về `/admin` sau đăng nhập, Google OAuth callback, `useSignOut` linh hoạt và `ReauthConfirmPage` theo TDD Red → Green (`T089`, `T090`) — Phiên 3 / Commit 6 (`9d25fcbe`) & Commit 7 (`74bb9e23`) | `src/frontend/src/features/auth/{pages/{LoginPage,AuthCallbackPage,ReauthConfirmPage}.tsx,hooks/useSignOut.ts,strings.vi.ts,__tests__/{LoginPage,AuthCallbackPage,ReauthConfirmPage}.test.tsx}` |
+| 34 | 2027-01-01 | Cập nhật sidebar `AdminLayout` (logo `/admin`, ẩn `"Về trang công khai"`, thêm nút `"Đăng xuất"` & CSS `360px+` cho `ADMINISTRATOR`; giữ nguyên `MODERATOR`) theo TDD Red → Green (`T091`, `T092`) — Phiên 4 / Commit 9 (`267cddeb`) & Commit 10 (`0f7c23a2`) | `src/frontend/src/features/admin/{__tests__/AdminLayoutAndGuards.test.tsx,components/AdminLayout.tsx,strings.vi.ts}`, `src/frontend/src/styles/wikicook-web.css` |
 
 > **Trạng thái phạm vi PA5 (`30/12/2026`):** Toàn bộ task PA5 có sử dụng AI của Chung (`SCRUM-95`, `SCRUM-102`, `SCRUM-106`, `SCRUM-108`, `SCRUM-128`, `SCRUM-129`, `SCRUM-130`, `SCRUM-135`–`139`) đã được ghi nhận từ Mục 19–30. Task `SCRUM-116` (`Final QA Audit of PA1–PA5 Package`) hiện ở trạng thái `To Do` do phụ thuộc `PA5-Group05.zip` (`SCRUM-117`) và sẽ được bổ sung mục nhật ký riêng ngay khi hoàn tất kiểm toán gói nộp.
 
@@ -2019,3 +2020,88 @@ Bây giờ hãy thực hiện bước TDD GREEN (Commit 7):
 ### 33.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
 - **Kiểm chứng RED thực chất:** Phát hiện lần chạy RED đầu (`task-169`) có `LoginPage.test.tsx` PASS do `RedirectIfAuthenticated` đã tự chuyển hướng khi `signIn(auth)` cập nhật context; tách `directLoginRoutes` cho 2 test mới của `LoginPage` để xác minh cả 3 file test đều FAIL đúng nguyên nhân (`3 failed (3) | 5 failed | 29 passed (34)`) trước khi thực hiện Commit 6 (`9d25fcbe81ebb57005d02831065bdf12aca26915`).
 - **Kiểm chứng GREEN & Lint toàn module `auth`:** Xác nhận `npx vitest run src/features/auth` đạt `14 passed (14) | 134 passed (134)` và `npm run lint` đạt `0 errors` (`4 warnings` có sẵn ngoài phạm vi), sau đó thực hiện Commit 7 (`74bb9e2348c5f7ff01f45beedcafb021c8cdc2fb`).
+
+---
+
+## Mục 34: Cập nhật sidebar `AdminLayout` (nút Đăng xuất, ẩn link công khai, logo `/admin`) theo TDD Red → Green (Phiên 4)
+
+### 34.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 34** \| **Ngày thực hiện:** 2027-01-01 (18:02 – 18:04 ICT — theo thời gian phiên làm việc và 2 mốc commit `267cddeb`, `0f7c23a2`) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | Phiên 4 / Commit 9 (RED) & Commit 10 (GREEN) (`fix/ADMIN`, tasks `T091`, `T092` trong `specs/100-admin-moderation/tasks.md`): Cô lập sidebar `AdminLayout` cho `ADMINISTRATOR` và thêm nút `"Đăng xuất"` responsive |
+| **Tài liệu & Mã nguồn liên quan** | `src/frontend/src/features/admin/__tests__/AdminLayoutAndGuards.test.tsx`, `src/frontend/src/features/admin/strings.vi.ts`, `src/frontend/src/features/admin/components/AdminLayout.tsx`, `src/frontend/src/styles/wikicook-web.css` (đọc ngữ cảnh từ `useSignOut.ts`, `navigation.ts`, `AppLayout.auth.test.tsx`, `Icon.tsx`) |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Vitest `v3.2.7`, ESLint, Git CLI |
+| **Mục đích làm việc** | Cập nhật `AdminLayout` để tài khoản `ADMINISTRATOR` có nút `"Đăng xuất"` (sau đăng xuất chuyển về `/login`), ẩn liên kết `"Về trang công khai"` và logo trỏ về `/admin`, đồng thời giữ nguyên logo `/`, `"Về trang công khai"` (và đăng xuất về `/`) cho `MODERATOR`, kèm CSS `.admin-layout__logout` tương thích màn hình hẹp. |
+| **Nhánh Git** | `fix/ADMIN` (Commit 9 RED: `267cddeb8798838ecf24476d34e239de2671c0a3`; Commit 10 GREEN: `0f7c23a2646fc33feab17bc793919d9be617e94c`) |
+| **Minh chứng (Evidence)** | Commit 9 (`267cddeb` lúc `2027-01-01 18:03:06 +0700`, 1 file test `+59`); Commit 10 (`0f7c23a2` lúc `2027-01-01 18:04:49 +0700`, 3 file source `+16/-4`); Vitest RED (`1 failed (1) \| 2 failed \| 4 passed (6)`); Vitest GREEN toàn bộ `src/features/admin` (`6 passed (6) \| 18 passed (18)`) và `npm run lint` (`0 errors`, `4 warnings` có sẵn ngoài phạm vi); phiên Antigravity cục bộ `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`; ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 01/01/2027 (18:02–18:04 ICT, phiên `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`); prompt: bổ sung test TDD RED cho sidebar `AdminLayout` (`ADMINISTRATOR` và `MODERATOR`) vào `AdminLayoutAndGuards.test.tsx` và xác nhận FAIL đúng dự kiến, sau Commit 9 thì cập nhật `admin/strings.vi.ts`, `AdminLayout.tsx` và `wikicook-web.css` rồi chạy `src/features/admin` và `npm run lint`; AI viết bộ test mock `leaveTo` (tinh chỉnh matcher `/Wiki\s*Cook/i` khớp accessible name thực tế) và cài đặt các thay đổi UI/CSS tương ứng; sinh viên kiểm chứng kết quả RED (`2 failed | 4 passed`), commit `267cddeb`, kiểm chứng GREEN (`6/6` file, `18/18` test PASS, ESLint `0 errors`) và commit `0f7c23a2` trên nhánh `fix/ADMIN`.
+
+---
+
+### 34.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2027-01-01 18:02 ICT — Bước TDD RED, Commit 9):
+Hãy đọc các file sau để nắm chính xác code hiện tại và chuẩn giao diện/test của Admin:
+1. src/frontend/src/features/admin/strings.vi.ts
+2. src/frontend/src/features/admin/components/AdminLayout.tsx
+3. src/frontend/src/features/admin/__tests__/AdminLayoutAndGuards.test.tsx
+4. src/frontend/src/features/auth/hooks/useSignOut.ts
+5. src/frontend/src/features/auth/lib/navigation.ts
+6. src/frontend/src/features/auth/__tests__/AppLayout.auth.test.tsx (xem cách mock `../lib/navigation` với `leaveTo`)
+7. src/frontend/src/shared/ui/Icon.tsx
+8. src/frontend/src/styles/wikicook-web.css (dòng 180–215 về `.admin-layout` và `.admin-layout__account`)
+
+Nhiệm vụ (Bước TDD RED — Commit 9 — CHỈ sửa `AdminLayoutAndGuards.test.tsx`, CHƯA sửa production code):
+Trong `src/frontend/src/features/admin/__tests__/AdminLayoutAndGuards.test.tsx`:
+- Mock `@/features/auth/lib/navigation` (`leaveTo: vi.fn()`).
+- Bổ sung kiểm chứng cho `ADMINISTRATOR`:
+  1. Trong sidebar (`complementary`), logo `WikiCook` có `href="/admin"` (không phải `/`).
+  2. Link `"Về trang công khai"` KHÔNG xuất hiện trong DOM khi đăng nhập bằng `ADMINISTRATOR`.
+  3. Có nút `"Đăng xuất"` trong sidebar; khi bấm nút `"Đăng xuất"`, gọi `POST /api/v1/auth/logout` và gọi `leaveTo('/login')`.
+- Bổ sung kiểm chứng cho `MODERATOR`:
+  1. Vẫn thấy logo `href="/"` và vẫn thấy link `"Về trang công khai"` (`href="/"`).
+  2. Có nút `"Đăng xuất"` trong sidebar; khi bấm sẽ gọi `POST /api/v1/auth/logout` và gọi `leaveTo('/')`.
+
+Chạy:
+`cd src/frontend; npx vitest run src/features/admin/__tests__/AdminLayoutAndGuards.test.tsx`
+Xác nhận các assertion mới FAIL đúng như mong đợi, rồi dừng lại để tôi commit RED (Commit 9).
+
+Prompt 2 (2027-01-01 18:03 ICT — Bước TDD GREEN, Commit 10):
+Bây giờ hãy thực hiện bước TDD GREEN (Commit 10):
+1. Trong `src/frontend/src/features/admin/strings.vi.ts`:
+   - Thêm `signOut: 'Đăng xuất',` vào `strings.sidebar`.
+2. Trong `src/frontend/src/features/admin/components/AdminLayout.tsx`:
+   - Import `useSignOut` từ `@/features/auth/hooks/useSignOut` và `Icon` từ `@/shared/ui/Icon`.
+   - Khởi tạo `const handleSignOut = useSignOut(isAdministrator ? '/login' : '/');`.
+   - Đổi logo ở đầu sidebar: `<Link className="wk-logo" to={isAdministrator ? '/admin' : '/'} style={{ padding: '0 12px 16px' }}>Wiki<span>Cook</span></Link>`.
+   - Trong `.admin-layout__account`:
+     * Giữ hiển thị `{account.displayName} · {account.role}`.
+     * Chỉ hiển thị `<Link to="/" className="wk-navlink">{strings.sidebar.backToSite}</Link>` khi `!isAdministrator`.
+     * Luôn hiển thị nút `<button type="button" className="wk-navlink admin-layout__logout" onClick={handleSignOut}><Icon name="logout" />{strings.sidebar.signOut}</button>`.
+3. Trong `src/frontend/src/styles/wikicook-web.css`:
+   - Thêm CSS cho `.admin-layout__logout` (`width: 100%; background: none; border: 0; text-align: left; cursor: pointer; font: inherit;`) để giống hệt `.wk-navlink` trên desktop, và trong `@media (max-width:900px)` thêm `.admin-layout__account .admin-layout__logout{width:auto}` để không chiếm hết hàng trên mobile `360px`.
+4. Chạy kiểm tra trong `src/frontend`:
+   - `npx vitest run src/features/admin`
+   - `npm run lint`
+5. Dừng lại báo cáo kết quả thực tế để tôi commit GREEN (Commit 10).
+```
+
+---
+
+### 34.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- `src/frontend/src/features/admin/__tests__/AdminLayoutAndGuards.test.tsx`: mock `@/features/auth/lib/navigation` (`leaveTo: vi.fn()`) và bổ sung 2 test kiểm chứng sidebar `AdminLayout` cho `ADMINISTRATOR` và `MODERATOR`.
+- `src/frontend/src/features/admin/strings.vi.ts`: thêm nhãn `sidebar.signOut: 'Đăng xuất'`.
+- `src/frontend/src/features/admin/components/AdminLayout.tsx`: gắn `useSignOut(isAdministrator ? '/login' : '/')`, đổi `to` của logo theo `isAdministrator`, ẩn link `"Về trang công khai"` khi `isAdministrator`, và thêm nút `"Đăng xuất"` kèm `<Icon name="logout" />`.
+- `src/frontend/src/styles/wikicook-web.css`: bổ sung style `.admin-layout__logout` và `.admin-layout__account .admin-layout__logout` trong `@media (max-width:900px)`.
+
+---
+
+### 34.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+- **Kiểm chứng RED đúng nguyên nhân:** Lần chạy đầu (`18:02:32 ICT`) cho thấy `<Link className="wk-logo">Wiki<span>Cook</span></Link>` có accessible name `"Wiki Cook"`; sau khi chỉnh selector `/Wiki\s*Cook/i`, lần chạy lại (`18:02:50 ICT`) xác nhận FAIL đúng `href="/"` thay vì `"/admin"` ở `ADMINISTRATOR` và thiếu nút `"Đăng xuất"` ở `MODERATOR` (`1 failed | 2 failed | 4 passed (6)`), sau đó thực hiện Commit 9 (`267cddeb8798838ecf24476d34e239de2671c0a3`).
+- **Kiểm chứng GREEN & ESLint toàn module `admin`:** Xác nhận `npx vitest run src/features/admin` đạt `6 passed (6) | 18 passed (18)` và `npm run lint` đạt `0 errors` (`4 warnings` có sẵn ngoài phạm vi), sau đó thực hiện Commit 10 (`0f7c23a2646fc33feab17bc793919d9be617e94c`).
