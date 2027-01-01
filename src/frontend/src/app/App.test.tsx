@@ -1,4 +1,4 @@
-import { configure, getConfig, render, screen, within } from '@testing-library/react';
+import { configure, getConfig, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
@@ -174,6 +174,70 @@ describe('app shell', { timeout: 15_000 }, () => {
     renderAt('/profile');
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Thanh Du' })).toBeInTheDocument();
+  });
+});
+
+const adminDashboardMetrics = {
+  publishedRecipes: 1284,
+  publishedRecipesThisWeek: 36,
+  pendingRecipes: 14,
+  oldestPendingSubmittedAt: '2026-10-25T10:00:00Z',
+  totalUsers: 5920,
+  newUsersThisWeek: 212,
+  openReports: 6,
+  activeUsers7d: 1430,
+  totalReviewsAndCooksnaps: 8411,
+  platformAverageRating: 4.4,
+  proposedIngredients: 3,
+  popularRecipes: [],
+};
+
+describe('ADMINISTRATOR isolation to /admin/*', { timeout: 25_000 }, () => {
+  beforeEach(() => {
+    server.use(
+      signedInHandler({ role: 'ADMINISTRATOR' }),
+      http.get('/api/v1/admin/dashboard', () => HttpResponse.json(adminDashboardMetrics)),
+      // Keep non-admin routes from failing MSW unhandled-request checks during TDD RED before routes.tsx blocks them.
+      http.get('/api/v1/*', () => HttpResponse.json({ status: 500 }, { status: 500 })),
+    );
+  });
+
+  it.each([
+    '/',
+    '/search?q=pho',
+    '/meal-planner',
+    '/shopping-list',
+    '/saved',
+    '/profile',
+    '/recipes/1',
+    '/profiles/2',
+    '/cooking/1',
+    '/access-denied',
+    '/khong-ton-tai',
+  ])('redirects ADMINISTRATOR from %s to /admin without rendering AppLayout', async (path) => {
+    const router = renderAt(path);
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Bảng điều khiển' })).toBeInTheDocument();
+    await waitFor(() => expect(router.state.location.pathname).toBe('/admin'));
+    expect(screen.queryByRole('heading', { level: 1, name: 'Hôm nay nấu gì?' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Điều hướng chính' })).not.toBeInTheDocument();
+  });
+
+  it('redirects unknown /admin/* paths to /admin instead of NotFoundPage', async () => {
+    const router = renderAt('/admin/khong-ton-tai');
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Bảng điều khiển' })).toBeInTheDocument();
+    await waitFor(() => expect(router.state.location.pathname).toBe('/admin'));
+    expect(screen.queryByRole('link', { name: 'Về trang chủ' })).not.toBeInTheDocument();
+  });
+
+  it('keeps "/" and "Quản trị" nav link accessible for MODERATOR', async () => {
+    server.use(signedInHandler({ role: 'MODERATOR' }), ...searchHandlers);
+    const router = renderAt('/');
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Hôm nay nấu gì?' })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/');
+    expect(within(appHeader()).getByRole('link', { name: 'Quản trị' })).toHaveAttribute('href', '/admin');
   });
 });
 
