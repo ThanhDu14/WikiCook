@@ -1,7 +1,7 @@
 # modules/ecs/main.tf
 # ECS Fargate chạy wikicook-app ở lớp private app, sau ALB internal.
 #   - Execution role: kéo image ECR, ghi log, đọc secret để inject env
-#   - Task role     : S3 media, gọi Lambda AI, mount EFS, ECS Exec
+#   - Task role     : S3 media, mount EFS, ECS Exec
 #   - Deploy rolling + circuit breaker tự rollback khi task mới không healthy
 
 locals {
@@ -83,12 +83,6 @@ resource "aws_iam_role_policy" "task" {
         Effect   = "Allow"
         Action   = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"]
         Resource = "${var.media_bucket_arn}/*"
-      },
-      {
-        Sid      = "InvokeAiProxy"
-        Effect   = "Allow"
-        Action   = "lambda:InvokeFunction"
-        Resource = [var.ai_function_arn, "${var.ai_function_arn}:*"]
       },
       {
         Sid      = "MountMediaVolume"

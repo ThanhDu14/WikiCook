@@ -91,11 +91,6 @@ variable "media_bucket_arn" {
   description = "ARN of the media bucket"
 }
 
-variable "ai_function_arn" {
-  type        = string
-  description = "ARN of the AI proxy Lambda"
-}
-
 variable "efs_file_system_id" {
   type        = string
   description = "EFS file system for uploaded recipe images"

@@ -28,8 +28,3 @@ variable "db_instance_id" {
   type        = string
   description = "Identifier of the RDS instance"
 }
-
-variable "lambda_function_name" {
-  type        = string
-  description = "Name of the AI proxy Lambda"
-}

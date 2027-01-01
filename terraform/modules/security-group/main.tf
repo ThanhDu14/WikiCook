@@ -1,13 +1,13 @@
 # modules/security-group/main.tf
 # Security group cho từng lớp; rule tách riêng (aws_vpc_security_group_*_rule) để tránh vòng phụ thuộc.
-#   CloudFront VPC origin → ALB :80 (rule ở module cloudfront) → ECS :8080 → RDS :5432 / EFS :2049 / endpoint :443
+#   CloudFront VPC origin → ALB :80 (rule ở module cloudfront) → ECS :8080 → RDS :5432 / EFS :2049
 
 locals {
   name = "${var.project_name}-${var.environment}"
 }
 
 resource "aws_security_group" "alb" {
-  # checkov:skip=CKV2_AWS_5: "Attached by other modules (alb, ecs, rds, efs, vpc-endpoints); checkov cannot follow module outputs"
+  # checkov:skip=CKV2_AWS_5: "Attached by other modules (alb, ecs, rds, efs); checkov cannot follow module outputs"
   name        = "${local.name}-sg-alb"
   description = "Internal ALB, reached only by the CloudFront VPC origin"
   vpc_id      = var.vpc_id
@@ -18,7 +18,7 @@ resource "aws_security_group" "alb" {
 }
 
 resource "aws_security_group" "app" {
-  # checkov:skip=CKV2_AWS_5: "Attached by other modules (alb, ecs, rds, efs, vpc-endpoints); checkov cannot follow module outputs"
+  # checkov:skip=CKV2_AWS_5: "Attached by other modules (alb, ecs, rds, efs); checkov cannot follow module outputs"
   name        = "${local.name}-sg-app"
   description = "ECS Fargate tasks"
   vpc_id      = var.vpc_id
@@ -29,7 +29,7 @@ resource "aws_security_group" "app" {
 }
 
 resource "aws_security_group" "db" {
-  # checkov:skip=CKV2_AWS_5: "Attached by other modules (alb, ecs, rds, efs, vpc-endpoints); checkov cannot follow module outputs"
+  # checkov:skip=CKV2_AWS_5: "Attached by other modules (alb, ecs, rds, efs); checkov cannot follow module outputs"
   name        = "${local.name}-sg-db"
   description = "RDS PostgreSQL"
   vpc_id      = var.vpc_id
@@ -40,24 +40,13 @@ resource "aws_security_group" "db" {
 }
 
 resource "aws_security_group" "efs" {
-  # checkov:skip=CKV2_AWS_5: "Attached by other modules (alb, ecs, rds, efs, vpc-endpoints); checkov cannot follow module outputs"
+  # checkov:skip=CKV2_AWS_5: "Attached by other modules (alb, ecs, rds, efs); checkov cannot follow module outputs"
   name        = "${local.name}-sg-efs"
   description = "EFS mount target"
   vpc_id      = var.vpc_id
 
   tags = {
     Name = "${local.name}-sg-efs"
-  }
-}
-
-resource "aws_security_group" "endpoints" {
-  # checkov:skip=CKV2_AWS_5: "Attached by other modules (alb, ecs, rds, efs, vpc-endpoints); checkov cannot follow module outputs"
-  name        = "${local.name}-sg-vpce"
-  description = "Interface VPC endpoints"
-  vpc_id      = var.vpc_id
-
-  tags = {
-    Name = "${local.name}-sg-vpce"
   }
 }
 
@@ -85,7 +74,7 @@ resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
   to_port                      = var.app_port
 }
 
-# HTTPS ra ngoài: Google OAuth, Gemini (khi ECS tự gọi), API AWS qua NAT / endpoint
+# HTTPS ra ngoài: Google OAuth, Gemini, API AWS qua NAT
 resource "aws_vpc_security_group_egress_rule" "app_https" {
   security_group_id = aws_security_group.app.id
   description       = "HTTPS outbound"
@@ -140,13 +129,4 @@ resource "aws_vpc_security_group_ingress_rule" "efs_from_app" {
   ip_protocol                  = "tcp"
   from_port                    = 2049
   to_port                      = 2049
-}
-
-resource "aws_vpc_security_group_ingress_rule" "endpoints_from_app" {
-  security_group_id            = aws_security_group.endpoints.id
-  description                  = "HTTPS from ECS tasks"
-  referenced_security_group_id = aws_security_group.app.id
-  ip_protocol                  = "tcp"
-  from_port                    = 443
-  to_port                      = 443
 }

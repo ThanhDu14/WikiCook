@@ -45,7 +45,7 @@ variable "public_subnet_cidr" {
 
 variable "app_subnet_cidrs" {
   type        = list(string)
-  description = "CIDRs of the private app subnets (ALB, ECS, EFS, endpoints)"
+  description = "CIDRs of the private app subnets (ALB, ECS, EFS)"
   default     = ["10.20.10.0/24", "10.20.11.0/24"]
 }
 

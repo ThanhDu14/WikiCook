@@ -1,7 +1,7 @@
 # modules/vpc/main.tf
 # VPC 3 lớp:
 #   - public       : NAT Gateway (chỉ AZ đầu tiên)
-#   - private app  : ALB internal, ECS task, EFS, interface endpoint
+#   - private app  : ALB internal, ECS task, EFS
 #   - private data : RDS, KHÔNG có route ra ngoài
 # Tài nguyên chỉ chạy ở AZ đầu tiên; AZ thứ hai chỉ có subnet vì ALB và RDS subnet group bắt buộc ≥ 2 AZ.
 

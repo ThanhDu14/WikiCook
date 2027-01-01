@@ -1,6 +1,6 @@
 # modules/monitoring/main.tf
 # SNS + CloudWatch alarm cho các điểm dễ hỏng khi demo:
-#   ALB 5xx / target unhealthy, RDS CPU / dung lượng trống, Lambda AI lỗi.
+#   ALB 5xx / target unhealthy, RDS CPU / dung lượng trống.
 
 locals {
   name = "${var.project_name}-${var.environment}"
@@ -91,23 +91,5 @@ resource "aws_cloudwatch_metric_alarm" "rds_storage" {
 
   dimensions = {
     DBInstanceIdentifier = var.db_instance_id
-  }
-}
-
-resource "aws_cloudwatch_metric_alarm" "lambda_errors" {
-  alarm_name          = "${local.name}-ai-lambda-errors"
-  alarm_description   = "AI proxy Lambda raised errors"
-  namespace           = "AWS/Lambda"
-  metric_name         = "Errors"
-  statistic           = "Sum"
-  period              = 300
-  evaluation_periods  = 1
-  threshold           = 0
-  comparison_operator = "GreaterThanThreshold"
-  treat_missing_data  = "notBreaching"
-  alarm_actions       = [aws_sns_topic.alarms.arn]
-
-  dimensions = {
-    FunctionName = var.lambda_function_name
   }
 }
