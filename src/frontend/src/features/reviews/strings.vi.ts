@@ -103,6 +103,9 @@ export const strings = {
     submit: 'Gửi đánh giá',
     save: 'Lưu thay đổi',
     submitting: 'Đang gửi…',
+    discardQuestion: 'Bỏ nội dung đang viết?',
+    keepWriting: 'Viết tiếp',
+    discard: 'Bỏ nội dung',
     errors: {
       ratingRequired: 'Vui lòng chọn số sao',
       commentRequired: 'Vui lòng viết nhận xét',

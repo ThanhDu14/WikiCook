@@ -1,5 +1,7 @@
 package com.wikicook.recipe.service;
 
+import com.wikicook.profile.service.AvatarImageProcessor;
+import com.wikicook.profile.service.ProfileException;
 import com.wikicook.recipe.domain.MediaRole;
 import com.wikicook.recipe.domain.Recipe;
 import com.wikicook.recipe.domain.RecipeMedia;
@@ -16,8 +18,9 @@ import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 /**
- * Upload or replace the cover photo (FR-014, research R7): at most 5 MB, JPEG / PNG / WebP by content, stored on the
- * media volume, one {@code COVER} row per recipe. The old file is deleted after commit; the new one is deleted if the
+ * Upload or replace the cover photo (FR-014, research R7): at most 5 MB, JPEG / PNG / WebP by content, written again as
+ * a JPEG without metadata (the media URL is public and a phone photo carries its GPS position), stored on the media
+ * volume, one {@code COVER} row per recipe. The old file is deleted after commit; the new one is deleted if the
  * transaction rolls back. The recipe {@code version} does not change, so the wizard's next save is not a conflict.
  */
 @Service
@@ -28,14 +31,16 @@ public class CoverImageService {
     private final RecipeRepository recipes;
     private final RecipeMediaRepository media;
     private final ImageTypeSniffer sniffer;
+    private final AvatarImageProcessor images;
     private final MediaStorage storage;
     private final Clock clock;
 
     public CoverImageService(RecipeRepository recipes, RecipeMediaRepository media, ImageTypeSniffer sniffer,
-                             MediaStorage storage, Clock clock) {
+                             AvatarImageProcessor images, MediaStorage storage, Clock clock) {
         this.recipes = recipes;
         this.media = media;
         this.sniffer = sniffer;
+        this.images = images;
         this.storage = storage;
         this.clock = clock;
     }
@@ -51,17 +56,26 @@ public class CoverImageService {
         if (bytes.length > MAX_BYTES) {
             throw RecipeException.fileTooLarge();
         }
-        ImageType type = sniffer.sniff(bytes).orElseThrow(RecipeException::unsupportedMediaType);
+        sniffer.sniff(bytes).orElseThrow(RecipeException::unsupportedMediaType);
+        byte[] clean = withoutMetadata(bytes);
 
         Instant now = clock.instant();
         RecipeMedia cover = media.findByRecipeIdAndRole(recipeId, MediaRole.COVER)
                 .orElseGet(() -> RecipeMedia.cover(recipeId, now));
         String oldKey = cover.getStorageKey();
-        String newKey = storage.store(bytes, type);
+        String newKey = storage.store(clean, ImageType.JPEG);
         afterCompletion(oldKey, newKey);
-        cover.useUpload(newKey, type.contentType(), bytes.length, authorId, now);
+        cover.useUpload(newKey, ImageType.JPEG.contentType(), clean.length, authorId, now);
         media.saveAndFlush(cover);
         return cover.publicUrl();
+    }
+
+    private byte[] withoutMetadata(byte[] bytes) {
+        try {
+            return images.withoutMetadata(bytes);
+        } catch (ProfileException e) { // does not decode, or more than 6000 pixels on a side
+            throw RecipeException.unsupportedMediaType();
+        }
     }
 
     private void afterCompletion(String oldKey, String newKey) {

@@ -173,7 +173,7 @@ class MealPlanControllerIT extends AbstractPostgresIT {
 
     @Test
     void unpublishedRecipeIs422() throws Exception { // FR-010
-        long draft = new RecipeFixtures(jdbc).recipe("Bản nháp chưa duyệt", "ARCHIVED", "Gạo");
+        long draft = new RecipeFixtures(jdbc).recipe("Bản nháp chưa duyệt", "ARCHIVED");
 
         mvc.perform(as(post(WEEK + "/meals/MONDAY/LUNCH/items")).content("{\"recipeId\":%d}".formatted(draft)))
                 .andExpect(status().isUnprocessableEntity())

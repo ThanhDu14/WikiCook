@@ -337,7 +337,7 @@ class AdminModerationControllerIT extends AbstractPostgresIT {
     }
 
     @Test
-    @DisplayName("SCRUM-129 / F04: AD02 and AD03 return /api/v1/media/<key> URLs for uploaded cover and step media that serve image/png")
+    @DisplayName("SCRUM-129 / F04: AD02 and AD03 return /api/v1/media/<key> URLs for uploaded cover and step media that serve image/jpeg")
     void uploadedCoverAndStepMediaUrlsInAd02AndAd03LoadDirectly() throws Exception {
         SignedIn author = support.signedIn(Role.CONTRIBUTOR, AccountStatus.ACTIVE, true);
 
@@ -360,7 +360,7 @@ class AdminModerationControllerIT extends AbstractPostgresIT {
         String storageKey = jdbc.queryForObject(
                 "SELECT storage_key FROM recipe_media WHERE recipe_id = ? AND role = 'COVER'",
                 String.class, recipeId);
-        assertThat(storageKey).isNotBlank().endsWith(".png");
+        assertThat(storageKey).isNotBlank().endsWith(".jpg");
         String expectedMediaUrl = "/api/v1/media/" + storageKey;
         assertThat(uploadedCoverUrl).isEqualTo(expectedMediaUrl);
 
@@ -388,7 +388,7 @@ class AdminModerationControllerIT extends AbstractPostgresIT {
         jdbc.update("""
                 INSERT INTO recipe_media (
                     recipe_id, step_id, role, position, storage_key, content_type, size_bytes, uploaded_by
-                ) VALUES (?, ?, 'STEP', 0, ?, 'image/png', ?, ?)
+                ) VALUES (?, ?, 'STEP', 0, ?, 'image/jpeg', ?, ?)
                 """, recipeId, stepId, storageKey, ONE_BY_ONE_PNG.length, author.userId());
 
         // AD02: moderation queue item coverImageUrl
@@ -411,15 +411,13 @@ class AdminModerationControllerIT extends AbstractPostgresIT {
         assertThat(coverImageUrl).isEqualTo(expectedMediaUrl);
         assertThat(stepImageUrl).isEqualTo(expectedMediaUrl);
 
-        // Direct GET on returned URLs serves the uploaded PNG bytes (200 image/png)
+        // Direct GET on returned URLs serves the cover, stored as JPEG (060 research R7)
         mvc.perform(get(coverImageUrl))
                 .andExpect(status().isOk())
-                .andExpect(content().contentType("image/png"))
-                .andExpect(content().bytes(ONE_BY_ONE_PNG));
+                .andExpect(content().contentType("image/jpeg"));
 
         mvc.perform(get(stepImageUrl))
                 .andExpect(status().isOk())
-                .andExpect(content().contentType("image/png"))
-                .andExpect(content().bytes(ONE_BY_ONE_PNG));
+                .andExpect(content().contentType("image/jpeg"));
     }
 }

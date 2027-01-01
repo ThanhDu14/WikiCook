@@ -38,7 +38,8 @@ import org.springframework.stereotype.Component;
  *     background (transparent pixels become white);
  * <li>encoded as JPEG, quality 0.85, without metadata.
  * </ol>
- * It runs outside the database transaction. Stateless and thread-safe.
+ * {@link #withoutMetadata} does the same for a recipe cover (060), but keeps the whole picture instead of a square.
+ * It runs outside the database transaction for avatars. Stateless and thread-safe.
  */
 @Component
 public class AvatarImageProcessor {
@@ -46,6 +47,7 @@ public class AvatarImageProcessor {
     static final int MAX_BYTES = 5 * 1024 * 1024;
     static final int MAX_SIDE = 6000;
     static final int SIZE = 512;
+    static final int COVER_MAX_SIDE = 1920;
     private static final float QUALITY = 0.85f;
     private static final int EXIF_ORIENTATION_TAG = 0x0112;
 
@@ -65,10 +67,18 @@ public class AvatarImageProcessor {
         if (content != null && content.length > MAX_BYTES) {
             throw new ProfileException(ProfileErrorCode.AVATAR_TOO_LARGE);
         }
+        return encode(squareThumbnail(decodeUpright(content)));
+    }
+
+    /** @return the whole picture, turned upright and at most 1920 pixels on its longest side, as a JPEG without metadata */
+    public byte[] withoutMetadata(byte[] content) {
+        return encode(shrunk(decodeUpright(content), COVER_MAX_SIDE));
+    }
+
+    private static BufferedImage decodeUpright(byte[] content) {
         Format format = detect(content);
         BufferedImage decoded = decode(content);
-        int orientation = format == Format.JPEG ? exifOrientation(content) : 1;
-        return encode(squareThumbnail(upright(decoded, orientation)));
+        return upright(decoded, format == Format.JPEG ? exifOrientation(content) : 1);
     }
 
     private static Format detect(byte[] content) {
@@ -258,18 +268,29 @@ public class AvatarImageProcessor {
         int side = Math.min(image.getWidth(), image.getHeight());
         BufferedImage current = image.getSubimage((image.getWidth() - side) / 2, (image.getHeight() - side) / 2, side, side);
         while (current.getWidth() >= 2 * SIZE) {
-            current = scaled(current, current.getWidth() / 2);
+            current = scaled(current, current.getWidth() / 2, current.getWidth() / 2);
         }
-        return scaled(current, SIZE);
+        return scaled(current, SIZE, SIZE);
     }
 
-    private static BufferedImage scaled(BufferedImage image, int side) {
-        BufferedImage out = new BufferedImage(side, side, BufferedImage.TYPE_INT_RGB);
+    /** In two steps when far bigger (as above, one big shrink would alias). Never enlarged. */
+    private static BufferedImage shrunk(BufferedImage image, int maxSide) {
+        int longest = Math.max(image.getWidth(), image.getHeight());
+        if (longest <= maxSide) {
+            return image;
+        }
+        int width = Math.max(1, Math.round((float) image.getWidth() * maxSide / longest));
+        int height = Math.max(1, Math.round((float) image.getHeight() * maxSide / longest));
+        return scaled(longest >= 2 * maxSide ? scaled(image, 2 * width, 2 * height) : image, width, height);
+    }
+
+    private static BufferedImage scaled(BufferedImage image, int width, int height) {
+        BufferedImage out = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         Graphics2D g = out.createGraphics();
         try {
             g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
             g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
-            g.drawImage(image, 0, 0, side, side, null);
+            g.drawImage(image, 0, 0, width, height, null);
         } finally {
             g.dispose();
         }
@@ -291,7 +312,7 @@ public class AvatarImageProcessor {
             out.flush();
             return bytes.toByteArray();
         } catch (IOException e) {
-            throw new java.io.UncheckedIOException("Can not encode the avatar", e);
+            throw new java.io.UncheckedIOException("Can not encode the picture", e);
         } finally {
             writer.dispose();
         }

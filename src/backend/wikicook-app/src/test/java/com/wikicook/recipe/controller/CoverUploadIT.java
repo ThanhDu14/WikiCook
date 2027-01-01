@@ -15,9 +15,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wikicook.recipe.support.RecipeFixtures;
 import com.wikicook.support.AbstractPostgresIT;
 import com.wikicook.support.AuthTestSupport;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -64,22 +66,13 @@ class CoverUploadIT extends AbstractPostgresIT {
         draft = fx.draft(fx.user1).create();
     }
 
-    static byte[] jpeg(int size) {
-        byte[] bytes = new byte[size];
-        bytes[0] = (byte) 0xFF;
-        bytes[1] = (byte) 0xD8;
-        bytes[2] = (byte) 0xFF;
-        bytes[3] = (byte) 0xE0;
-        return bytes;
+    static byte[] sample(String name) throws IOException {
+        return Files.readAllBytes(Path.of("src/test/resources/avatars", name));
     }
 
-    static byte[] png() {
-        byte[] bytes = new byte[64];
-        int[] head = {0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A};
-        for (int i = 0; i < head.length; i++) {
-            bytes[i] = (byte) head[i];
-        }
-        return bytes;
+    /** A real photo with zeros after its end, so it has exactly this size. */
+    static byte[] jpeg(int size) throws IOException {
+        return Arrays.copyOf(sample("plain.jpg"), size);
     }
 
     ResultActions upload(long recipeId, String name, byte[] bytes, long user) throws Exception {
@@ -94,21 +87,21 @@ class CoverUploadIT extends AbstractPostgresIT {
 
     @Test
     void validImageIsStored() throws Exception {
-        byte[] bytes = jpeg(2048);
-        String body = upload(draft, "anh.jpg", bytes, fx.user1).andExpect(status().isOk())
+        String body = upload(draft, "anh.jpg", sample("gps.jpg"), fx.user1).andExpect(status().isOk())
                 .andExpect(jsonPath("$.coverImageUrl").value(matchesPattern(
                         "^/api/v1/media/[0-9a-f-]{36}\\.jpg$")))
                 .andReturn().getResponse().getContentAsString();
 
         String key = coverKey(draft);
         assertThat(json.readValue(body, Map.class).get("coverImageUrl")).isEqualTo("/api/v1/media/" + key);
-        assertThat(Files.readAllBytes(mediaDir.resolve(key))).isEqualTo(bytes);
+        byte[] stored = Files.readAllBytes(mediaDir.resolve(key));
+        assertThat(new String(stored, StandardCharsets.ISO_8859_1)).as("the GPS position is gone").doesNotContain("Exif");
         Map<String, Object> row = jdbc.queryForMap("""
                 SELECT content_type, size_bytes, uploaded_by, external_url FROM recipe_media
                 WHERE recipe_id = ? AND role = 'COVER'
                 """, draft);
         assertThat(row.get("content_type")).isEqualTo("image/jpeg");
-        assertThat(row.get("size_bytes")).isEqualTo(2048);
+        assertThat(row.get("size_bytes")).isEqualTo(stored.length);
         assertThat(((Number) row.get("uploaded_by")).longValue()).isEqualTo(fx.user1);
         assertThat(row.get("external_url")).isNull();
 
@@ -119,20 +112,20 @@ class CoverUploadIT extends AbstractPostgresIT {
 
     @Test
     void replacingDeletesTheOldFile() throws Exception {
-        upload(draft, "a.jpg", jpeg(100), fx.user1).andExpect(status().isOk());
+        upload(draft, "a.jpg", jpeg(2048), fx.user1).andExpect(status().isOk());
         String first = coverKey(draft);
 
-        upload(draft, "b.png", png(), fx.user1).andExpect(status().isOk())
-                .andExpect(jsonPath("$.coverImageUrl").value(matchesPattern(".*\\.png$")));
+        upload(draft, "b.png", sample("alpha.png"), fx.user1).andExpect(status().isOk())
+                .andExpect(jsonPath("$.coverImageUrl").value(matchesPattern(".*\\.jpg$")));
 
         String second = coverKey(draft);
-        assertThat(second).isNotEqualTo(first).endsWith(".png");
+        assertThat(second).isNotEqualTo(first);
         assertThat(Files.exists(mediaDir.resolve(first))).isFalse();
         assertThat(Files.exists(mediaDir.resolve(second))).isTrue();
         assertThat(jdbc.queryForObject("SELECT count(*) FROM recipe_media WHERE recipe_id = ?", Integer.class, draft))
                 .isEqualTo(1);
         assertThat(jdbc.queryForObject("SELECT content_type FROM recipe_media WHERE recipe_id = ?", String.class,
-                draft)).isEqualTo("image/png");
+                draft)).isEqualTo("image/jpeg");
     }
 
     @Test
@@ -147,6 +140,8 @@ class CoverUploadIT extends AbstractPostgresIT {
         upload(draft, "anh.jpg", "chỉ là chữ".getBytes(StandardCharsets.UTF_8), fx.user1)
                 .andExpect(status().isUnsupportedMediaType())
                 .andExpect(jsonPath("$.code").value("UNSUPPORTED_MEDIA_TYPE"));
+        byte[] broken = Arrays.copyOf(new byte[] {(byte) 0xFF, (byte) 0xD8, (byte) 0xFF}, 200);
+        upload(draft, "broken.jpg", broken, fx.user1).andExpect(status().isUnsupportedMediaType());
         upload(draft, "empty.jpg", new byte[0], fx.user1).andExpect(status().isUnsupportedMediaType());
         assertThat(jdbc.queryForObject("SELECT count(*) FROM recipe_media WHERE recipe_id = ?", Integer.class, draft))
                 .isZero();
@@ -154,10 +149,10 @@ class CoverUploadIT extends AbstractPostgresIT {
 
     @Test
     void onlyTheAuthorOfAnEditableDraft() throws Exception {
-        upload(draft, "a.jpg", jpeg(100), fx.user2).andExpect(status().isNotFound())
+        upload(draft, "a.jpg", jpeg(2048), fx.user2).andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value("NOT_FOUND"));
         long pending = fx.draft(fx.user1).status("PENDING").create();
-        upload(pending, "a.jpg", jpeg(100), fx.user1).andExpect(status().isConflict())
+        upload(pending, "a.jpg", jpeg(2048), fx.user1).andExpect(status().isConflict())
                 .andExpect(jsonPath("$.code").value("NOT_EDITABLE"));
     }
 
@@ -169,15 +164,14 @@ class CoverUploadIT extends AbstractPostgresIT {
 
     @Test
     void mediaIsServedWithLongCache() throws Exception {
-        byte[] bytes = jpeg(300);
-        upload(draft, "a.jpg", bytes, fx.user1).andExpect(status().isOk());
+        upload(draft, "a.jpg", jpeg(2048), fx.user1).andExpect(status().isOk());
         String key = coverKey(draft);
 
         mvc.perform(get("/api/v1/media/{key}", key)).andExpect(status().isOk())
                 .andExpect(header().string("Content-Type", "image/jpeg"))
                 .andExpect(header().string("Cache-Control", "public, max-age=31536000, immutable"))
                 .andExpect(header().string("X-Content-Type-Options", "nosniff"))
-                .andExpect(content().bytes(bytes));
+                .andExpect(content().bytes(Files.readAllBytes(mediaDir.resolve(key))));
     }
 
     @Test
