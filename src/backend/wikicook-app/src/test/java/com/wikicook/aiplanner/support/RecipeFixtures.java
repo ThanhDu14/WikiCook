@@ -44,11 +44,15 @@ public final class RecipeFixtures {
                 code + "-" + suffix, code);
     }
 
-    /** An approved ingredient, created on first use; {@code kind} as in {@code ingredients.kind}. */
+    /**
+     * An approved ingredient, created on first use. The test classes share one database, so a row left by another class
+     * is set to {@code kind} (as in {@code ingredients.kind}); otherwise the result depends on the class order.
+     */
     public long ingredient(String name, String kind) {
-        List<Long> existing = jdbc.queryForList(
-                "SELECT id FROM ingredients WHERE name_normalized = f_unaccent(lower(trim(?))) AND status = 'APPROVED'",
-                Long.class, name);
+        List<Long> existing = jdbc.queryForList("""
+                UPDATE ingredients SET kind = ?
+                WHERE name_normalized = f_unaccent(lower(trim(?))) AND status = 'APPROVED' RETURNING id
+                """, Long.class, kind, name);
         if (!existing.isEmpty()) {
             return existing.getFirst();
         }
