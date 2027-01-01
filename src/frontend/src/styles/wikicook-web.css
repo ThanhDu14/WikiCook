@@ -489,10 +489,6 @@ h2.sl-dish__title{font:var(--text-h3)}
 .wx-allergen-dialog__content h2,.wx-allergen-dialog__content p{margin:0}
 .wx-allergen-dialog__body{display:grid;gap:var(--space-4)}
 .wx-allergen-dialog__actions{display:grid;gap:var(--space-2);width:100%}
-/* Recipe page: ingredients to read (no ticks), two columns when wide; closed on screen, always printed. */
-.wx-ingredients__body[hidden]{display:none}
-@media print{.wx-ingredients__body[hidden]{display:grid}}
-
 /* Recipe page (redesign 2026-12-27): one 1200px column, facts as icons and figures, one main action, steps as text beside photos. */
 .wx-crumbs .wk-icon{color:var(--color-border-strong)}
 .wx-detail{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-7)}
@@ -509,7 +505,45 @@ h2.sl-dish__title{font:var(--text-h3)}
 .wx-detail__intro{display:grid;gap:var(--space-4);align-content:center}
 .wx-detail__desc{max-width:52ch;white-space:pre-line}
 .wx-detail__section{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-5)}
-.wx-detail__overview{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+
+/* Recipe page (2027-01-01): a bar under the hero stays at the top, the ingredients stay beside the steps when wide. */
+html:has(.wx-sections){scroll-behavior:smooth}
+.wx-detail :is(#ingredients,#steps-heading,#nutrition,#reviews-heading){scroll-margin-top:80px;outline:none}
+.wx-sections{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);margin-block:calc(-1*var(--space-4));padding-block:var(--space-2);border-bottom:1px solid var(--color-border);background:var(--color-bg)}
+.wx-sections nav{display:flex;gap:var(--space-1);min-width:0;overflow-x:auto;scrollbar-width:none}
+.wx-sections nav a{flex:none;display:inline-flex;align-items:center;min-height:var(--touch-sm);padding:0 var(--space-4);border-radius:var(--radius-pill);color:var(--color-ink-muted);font:var(--text-small);font-weight:600;text-decoration:none}
+.wx-sections nav a:hover{color:var(--color-ink)}
+.wx-sections nav a:focus-visible{outline-offset:-2px}
+.wx-sections nav a[aria-current]{background:var(--color-ink);color:var(--color-bg)}
+.wx-sections__action .wk-icon{fill:currentColor}
+.wx-detail__main,.wx-detail__side{display:grid;grid-template-columns:minmax(0,1fr)}
+.wx-detail__main{gap:inherit}
+.wx-detail__side{gap:var(--space-4)}
+.wx-detail__side:empty{display:none}
+@media (min-width:901px){
+  .wx-detail__main:has(>.wx-detail__side:not(:empty)){grid-template-columns:minmax(300px,30%) minmax(0,1fr);gap:var(--space-7);align-items:start}
+  .wx-detail__side{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow:auto;scrollbar-width:thin}
+  .wx-detail__side .wk-h2{font:var(--text-h3)}
+  .wx-detail__main .wx-step{padding-block:var(--space-6)}
+  .wx-detail__main .wx-step:first-child{padding-top:0;border-top:0}
+  /* The action slides in once the big one of the hero has scrolled away, and out again on the way back. */
+  .wx-sections__action{visibility:hidden;opacity:0;transform:translateY(var(--space-3)) scale(.92);transition:opacity var(--duration-base) var(--ease-out),transform var(--duration-slow) cubic-bezier(.34,1.56,.64,1),visibility var(--duration-base)}
+  .wx-sections__action.is-shown{visibility:visible;opacity:1;transform:none}
+}
+@media (max-width:900px){
+  .wx-sections{margin-inline:calc(-1*var(--space-4));padding-inline:var(--space-2)}
+  .wx-sections nav{flex:1;gap:0}
+  .wx-sections nav a{flex:1 0 auto;justify-content:center;padding:0 var(--space-2)}
+  /* above the 64px of the bottom navigation, within reach of the thumb; it takes the place of the big one */
+  .wx-sections__action{position:fixed;inset:auto 0 64px;z-index:39;padding:var(--space-2) var(--space-4);border-top:1px solid var(--color-border);background:var(--color-surface);box-shadow:var(--shadow-2);animation:wk-sheet-in var(--duration-slow) var(--ease-out) 250ms backwards}
+  .wx-sections__action .wk-btn{width:100%}
+  .wx-detail .wx-detail__cook{display:none}
+  .wx-detail:has(.wx-sections__action){padding-bottom:72px}
+  body:has(.wx-sections__action) .ck-float{bottom:152px}
+}
+@media (max-width:359px){
+  .wx-sections nav a{font:var(--text-caption);font-weight:600}
+}
 
 .wx-facts{display:grid;gap:var(--space-4)}
 .wx-facts ul{margin:0;padding:0;list-style:none}
@@ -540,10 +574,8 @@ h2.sl-dish__title{font:var(--text-h3)}
 .wx-detail__actions [data-testid="recipe-save-control"]>.wk-btn[aria-pressed="true"] svg{fill:currentColor}
 .wx-detail__actions:has([data-testid="recipe-save-control"]>.wk-btn--ghost){grid-template-columns:repeat(4,minmax(0,1fr))}
 
-.wx-ingredients .wk-btn{padding-inline:var(--space-4)}
 .wx-chevron{display:grid;transition:transform var(--duration-base) var(--ease-out)}
 [aria-expanded="true"]>.wx-chevron{transform:rotate(180deg)}
-.wx-ingredients__body{display:grid;gap:var(--space-5)}
 .wx-ingredient-group ul{display:grid;margin:0;padding:0;list-style:none}
 .wx-ingredient-group__name{font:var(--text-body-strong)}
 .wx-ingredient-text{flex:1}
@@ -616,12 +648,16 @@ h2.sl-dish__title{font:var(--text-h3)}
   /* without photos the text may use the empty half */
   .wx-step__body:last-child{grid-column:2/-1}
 }
+/* beside the ingredients there is no room yet for the photos at the right of the text */
+@media (min-width:901px) and (max-width:1199px){
+  .wx-detail__main .wx-step{grid-template-columns:var(--space-7) minmax(0,1fr)}
+  .wx-detail__main .wx-step__photos{grid-column:2;padding-left:0}
+}
 @media (max-width:900px){
   .wx-detail .wx-hero{gap:var(--space-5)}
 }
 @media (max-width:600px){
-  .wx-detail__actions:has([data-testid="recipe-save-control"]>.wk-btn--ghost){grid-template-columns:repeat(2,minmax(0,1fr))}
-  .wx-ingredients .sx-between{align-items:stretch;flex-direction:column}
+  .wx-detail .wx-detail__actions [data-block-owner] .wk-btn{min-height:76px;padding:var(--space-2) var(--space-1);font:var(--text-caption);font-weight:600}
   .wx-nutrition-band{padding:var(--space-5) var(--space-4)}
   .wx-nutrition__figures{grid-template-columns:minmax(0,1fr);justify-items:center;gap:var(--space-5)}
   .wx-nutrition__detail,.wx-nutrition__macros{width:100%}
@@ -638,6 +674,7 @@ h2.sl-dish__title{font:var(--text-h3)}
 }
 @media print{
   .wx-detail__actions,.wx-detail__video{display:none}
+  .wx-detail__side{position:static;max-height:none;overflow:visible}
   .wx-tip::details-content{display:block;content-visibility:visible;block-size:auto}
   .wx-step{break-inside:avoid}
 }

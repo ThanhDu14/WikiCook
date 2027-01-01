@@ -1,6 +1,5 @@
 import { detailText } from '../strings.vi';
 import { useEffect, useRef, useState } from 'react';
-import { fullscreenAdapter, getAudioSynth } from '@/features/cooking-mode/adapters/browserCapabilities';
 import { COOKING_VI } from '@/features/cooking-mode/i18n/vi';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { NotFoundPage } from '@/app/NotFoundPage';
@@ -13,7 +12,9 @@ import { ApiError } from '@/shared/api/client';
 import { Icon } from '@/shared/ui/Icon';
 import { recipeDetailApi } from '../api';
 import { BlockSlot } from '../components/BlockSlot';
+import { CookLink } from '../components/CookLink';
 import { RecipeFacts } from '../components/RecipeFacts';
+import { SectionNav } from '../components/SectionNav';
 import { SourceCredit } from '../components/SourceCredit';
 import { StepList } from '../components/StepList';
 import { VideoPlayer } from '../components/VideoPlayer';
@@ -221,21 +222,7 @@ export function RecipeDetailPage() {
           {description && <p className="wk-muted wx-detail__desc">{description}</p>}
           <div className="wx-detail__actions">
             {/* 050 cooking mode: it opens only published recipes, so a draft gets no dead link */}
-            {recipe.status === 'PUBLISHED' && (
-              <Link
-                className="wk-btn wk-btn--primary wk-btn--lg wx-detail__cook"
-                to={`/cooking/${recipe.id}`}
-                onClick={(event) => {
-                  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                  // Both requests need the original user gesture, before route loading.
-                  void getAudioSynth().unlock();
-                  if (!fullscreenAdapter.isFullscreen()) void fullscreenAdapter.request();
-                }}
-              >
-                <Icon name="play" />
-                {detailText.startCooking}
-              </Link>
-            )}
+            {recipe.status === 'PUBLISHED' && <CookLink recipeId={recipe.id} className="wk-btn--lg wx-detail__cook" />}
             {/* 030 meal planner */}
             <BlockSlot owner="030">
               {recipe.status === 'PUBLISHED' && (
@@ -280,48 +267,52 @@ export function RecipeDetailPage() {
         </div>
       </div>
 
-      <div className="wx-detail__overview">
-        {/* a reader who relies on the dialog must not take its absence for "safe" */}
-        <AllergensUnavailable answer={allergens} />
-        {ingredients.length > 0 && (
-          <RecipeIngredientsPanel variant="list" recipe={forShopping}>
-            {/* 090 allergens from the catalogue, never from the AI (FR-017) */}
-            {recipe.status === 'PUBLISHED' && (
-              <BlockSlot owner="090">
-                <AllergenArea answer={allergens} />
-              </BlockSlot>
-            )}
-          </RecipeIngredientsPanel>
-        )}
-        {recipe.equipment.length > 0 && (
-          <section className="wx-panel" aria-labelledby="equipment-heading">
-            <h2 id="equipment-heading" className="wk-h3">
-              {detailText.equipment}
-            </h2>
-            <ul className="wx-equipment">
-              {recipe.equipment.map((item) => (
-                <li key={item.id}>{item.name}</li>
-              ))}
-            </ul>
-          </section>
-        )}
-        {/* 090 AI estimate per serving and AI diet labels; only a published recipe has an estimate (FR-001) */}
-        <BlockSlot owner="090">
-          {recipe.status === 'PUBLISHED' && (
-            <div className="wx-nutrition-band">
-              <NutritionBlock recipeId={recipe.id} />
-              <AiDietLabels recipeId={recipe.id} />
-            </div>
-          )}
-        </BlockSlot>
-      </div>
+      <SectionNav
+        sections={[
+          ...(ingredients.length > 0 ? [{ id: 'ingredients', label: detailText.ingredients }] : []),
+          { id: 'steps-heading', label: detailText.steps },
+          ...(recipe.status === 'PUBLISHED' ? [{ id: 'nutrition', label: detailText.nutrition }] : []),
+          { id: 'reviews-heading', label: detailText.reviews },
+        ]}
+      >
+        {recipe.status === 'PUBLISHED' && <CookLink recipeId={recipe.id} className="" />}
+      </SectionNav>
 
-      <section className="wx-detail__section" aria-labelledby="steps-heading">
-        <h2 id="steps-heading" className="wk-h2">
-          {detailText.steps}
-        </h2>
-        {recipe.steps.length > 0 ? <StepList steps={recipe.steps} /> : <p className="wk-muted">{detailText.noSteps}</p>}
-      </section>
+      {/* the anchor is here and not on the ingredients, which stay on screen beside the steps when wide */}
+      <div id="ingredients" className="wx-detail__main">
+        <div className="wx-detail__side">
+          {/* a reader who relies on the dialog must not take its absence for "safe" */}
+          <AllergensUnavailable answer={allergens} />
+          {ingredients.length > 0 && (
+            <RecipeIngredientsPanel variant="list" recipe={forShopping} servings={recipe.servings}>
+              {/* 090 allergens from the catalogue, never from the AI (FR-017) */}
+              {recipe.status === 'PUBLISHED' && (
+                <BlockSlot owner="090">
+                  <AllergenArea answer={allergens} />
+                </BlockSlot>
+              )}
+            </RecipeIngredientsPanel>
+          )}
+          {recipe.equipment.length > 0 && (
+            <section className="wx-panel" aria-labelledby="equipment-heading">
+              <h2 id="equipment-heading" className="wk-h3">
+                {detailText.equipment}
+              </h2>
+              <ul className="wx-equipment">
+                {recipe.equipment.map((item) => (
+                  <li key={item.id}>{item.name}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+        <section className="wx-detail__section" aria-labelledby="steps-heading">
+          <h2 id="steps-heading" className="wk-h2">
+            {detailText.steps}
+          </h2>
+          {recipe.steps.length > 0 ? <StepList steps={recipe.steps} /> : <p className="wk-muted">{detailText.noSteps}</p>}
+        </section>
+      </div>
 
       {embed && recipe.video && (
         <section className="wx-detail__section" aria-labelledby="video-heading">
@@ -340,6 +331,16 @@ export function RecipeDetailPage() {
           </div>
         </section>
       )}
+
+      {/* 090 AI estimate per serving and AI diet labels; only a published recipe has an estimate (FR-001) */}
+      <BlockSlot owner="090">
+        {recipe.status === 'PUBLISHED' && (
+          <div id="nutrition" className="wx-nutrition-band">
+            <NutritionBlock recipeId={recipe.id} />
+            <AiDietLabels recipeId={recipe.id} />
+          </div>
+        )}
+      </BlockSlot>
 
       {/* 070 reviews and Cooksnaps */}
       <BlockSlot owner="070">

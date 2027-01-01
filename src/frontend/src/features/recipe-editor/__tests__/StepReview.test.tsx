@@ -97,7 +97,6 @@ describe('T027 review and reader content', () => {
     view.unmount();
     renderReader();
     await screen.findByRole('heading', { name: 'Canh rau', level: 1 });
-    await userEvent.click(screen.getByRole('button', { name: /Xem nguyên liệu/ }));
     expect(groups()).toEqual(previewGroups);
     expect(screen.getByRole('button', { name: 'Thêm vào danh sách đi chợ' })).toBeInTheDocument();
   });

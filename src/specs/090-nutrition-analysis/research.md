@@ -258,7 +258,7 @@ Prompt lập plan dùng tên của bản nháp CSDL cũ. Full-schema đã rút g
 - **Decision**:
   - `features/nutrition/`:
     - `NutritionBlock` có 4 trạng thái theo `state` + `lowConfidence`.
-    - `AllergenArea` là vùng riêng trong khung nguyên liệu (đóng sẵn), có icon + chữ (không chỉ màu, NFR-008). Chỉ hiện dị ứng có trong hồ sơ (FR-018a),
+    - `AllergenArea` là vùng riêng trong khung nguyên liệu, có icon + chữ (không chỉ màu, NFR-008). Chỉ hiện dị ứng có trong hồ sơ (FR-018a),
       bằng viền + chữ "Có trong hồ sơ dị ứng của bạn"; `AllergenDialog` báo ngay khi mở món (FR-018).
     - `AiDietLabels` có tiêu đề "Chế độ ăn (AI gợi ý, chỉ tham khảo)" và kiểu chip khác cảnh báo.
     - `NutritionDisclaimer` dùng chuỗi cố định.
