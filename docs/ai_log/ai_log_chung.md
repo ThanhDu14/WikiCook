@@ -38,6 +38,7 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 32 | 2027-01-01 | Thêm `isAdminAreaPath`, `postSignInPath`, cập nhật `RedirectIfAuthenticated` và thêm `RedirectAdminToDashboard` theo quy trình TDD Red → Green (`T087`, `T088`) — Phiên 2 / Commit 3 (`2208c8d2`) & Commit 4 (`0266a27f`) | `src/frontend/src/shared/api/safeRedirect{.test.ts,.ts}`, `src/frontend/src/features/auth/{__tests__/guards.test.tsx,guards.tsx}` |
 | 33 | 2027-01-01 | Điều hướng `ADMINISTRATOR` về `/admin` sau đăng nhập, Google OAuth callback, `useSignOut` linh hoạt và `ReauthConfirmPage` theo TDD Red → Green (`T089`, `T090`) — Phiên 3 / Commit 6 (`9d25fcbe`) & Commit 7 (`74bb9e23`) | `src/frontend/src/features/auth/{pages/{LoginPage,AuthCallbackPage,ReauthConfirmPage}.tsx,hooks/useSignOut.ts,strings.vi.ts,__tests__/{LoginPage,AuthCallbackPage,ReauthConfirmPage}.test.tsx}` |
 | 34 | 2027-01-01 | Cập nhật sidebar `AdminLayout` (logo `/admin`, ẩn `"Về trang công khai"`, thêm nút `"Đăng xuất"` & CSS `360px+` cho `ADMINISTRATOR`; giữ nguyên `MODERATOR`) theo TDD Red → Green (`T091`, `T092`) — Phiên 4 / Commit 9 (`267cddeb`) & Commit 10 (`0f7c23a2`) | `src/frontend/src/features/admin/{__tests__/AdminLayoutAndGuards.test.tsx,components/AdminLayout.tsx,strings.vi.ts}`, `src/frontend/src/styles/wikicook-web.css` |
+| 35 | 2027-01-01 | Cô lập router ứng dụng cho `ADMINISTRATOR` vào `/admin/*` (`RedirectAdminToDashboard` bọc `cooking/:recipeId` & `AppLayout`, catch-all `*` trong `/admin`, kiểm tra toàn bộ cổng chất lượng Frontend) theo TDD Red → Green (`T093`, `T094`) — Phiên 5 / Commit 12 (`f3e22da4`) & Commit 13 (`62fe2245`) | `src/frontend/src/app/{App.test.tsx,routes.tsx}` |
 
 > **Trạng thái phạm vi PA5 (`30/12/2026`):** Toàn bộ task PA5 có sử dụng AI của Chung (`SCRUM-95`, `SCRUM-102`, `SCRUM-106`, `SCRUM-108`, `SCRUM-128`, `SCRUM-129`, `SCRUM-130`, `SCRUM-135`–`139`) đã được ghi nhận từ Mục 19–30. Task `SCRUM-116` (`Final QA Audit of PA1–PA5 Package`) hiện ở trạng thái `To Do` do phụ thuộc `PA5-Group05.zip` (`SCRUM-117`) và sẽ được bổ sung mục nhật ký riêng ngay khi hoàn tất kiểm toán gói nộp.
 
@@ -2105,3 +2106,73 @@ Bây giờ hãy thực hiện bước TDD GREEN (Commit 10):
 ### 34.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
 - **Kiểm chứng RED đúng nguyên nhân:** Lần chạy đầu (`18:02:32 ICT`) cho thấy `<Link className="wk-logo">Wiki<span>Cook</span></Link>` có accessible name `"Wiki Cook"`; sau khi chỉnh selector `/Wiki\s*Cook/i`, lần chạy lại (`18:02:50 ICT`) xác nhận FAIL đúng `href="/"` thay vì `"/admin"` ở `ADMINISTRATOR` và thiếu nút `"Đăng xuất"` ở `MODERATOR` (`1 failed | 2 failed | 4 passed (6)`), sau đó thực hiện Commit 9 (`267cddeb8798838ecf24476d34e239de2671c0a3`).
 - **Kiểm chứng GREEN & ESLint toàn module `admin`:** Xác nhận `npx vitest run src/features/admin` đạt `6 passed (6) | 18 passed (18)` và `npm run lint` đạt `0 errors` (`4 warnings` có sẵn ngoài phạm vi), sau đó thực hiện Commit 10 (`0f7c23a2646fc33feab17bc793919d9be617e94c`).
+
+---
+
+## Mục 35: Cô lập router ứng dụng cho `ADMINISTRATOR` (`App.test.tsx` & `routes.tsx`) theo TDD Red → Green (Phiên 5)
+
+### 35.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 35** \| **Ngày thực hiện:** 2027-01-01 (18:06 – 18:13 ICT — theo thời gian phiên làm việc và 2 mốc commit `f3e22da4`, `62fe2245`) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | Phiên 5 / Commit 12 (RED) & Commit 13 (GREEN) (`fix/ADMIN`, tasks `T093`, `T094` trong `specs/100-admin-moderation/tasks.md`): Khóa toàn bộ route ngoài `/admin/*` và URL sai bên trong `/admin/*` cho `ADMINISTRATOR` |
+| **Tài liệu & Mã nguồn liên quan** | `src/frontend/src/app/App.test.tsx`, `src/frontend/src/app/routes.tsx` (đọc đối chiếu `AppLayout.tsx`, `NotFoundPage.tsx`, `guards.tsx`, `AdminLayoutAndGuards.test.tsx`, `AdminDashboardPage.tsx`, `test/setup.ts`) |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Vitest `v3.2.7`, ESLint, TypeScript `tsc -b`, Vite `6.4.5`, Git CLI |
+| **Mục đích làm việc** | Kiểm chứng và hiện thực cơ chế cô lập `ADMINISTRATOR` ở tầng router (`RedirectAdminToDashboard` bọc `cooking/:recipeId` và `AppLayout`, kèm route catch-all `*` trong `/admin` chuyển về `/admin`), đảm bảo không gây regression ở toàn bộ các module `010`–`100` và giữ nguyên truy cập cho `MODERATOR`. |
+| **Nhánh Git** | `fix/ADMIN` (Commit 12 RED: `f3e22da45dfeaeddf8412fc07ccf99c943cdce66`; Commit 13 GREEN: `62fe224535011851c418dd0474961a5364b5b412`) |
+| **Minh chứng (Evidence)** | Commit 12 (`f3e22da4` lúc `2027-01-01 18:09:52 +0700`, 1 file test `+65/-1`); Commit 13 (`62fe2245` lúc `2027-01-01 18:13:43 +0700`, 1 file source `+43/-37`); Vitest RED `App.test.tsx` (`1 failed (1) \| 12 failed \| 16 passed (28)`); kết quả GREEN toàn bộ cổng Frontend: `npm run lint` (`0 errors`, `4 warnings` có sẵn ngoài phạm vi), `npm test` (`171 passed (171)` file \| `1478 passed (1478)` test), `npm run build` (`✓ built in 3.27s`, exit code `0`); phiên Antigravity cục bộ `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`; ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 01/01/2027 (18:06–18:13 ICT, phiên `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`); prompt: bổ sung suite `ADMINISTRATOR isolation to /admin/*` vào `App.test.tsx` (11 route ngoài admin, `/admin/khong-ton-tai`, và parity cho `MODERATOR`) và xác nhận FAIL, sau Commit 12 thì bọc `cooking/:recipeId` và `AppLayout` bằng `RedirectAdminToDashboard` kèm catch-all `*` trong `/admin` tại `routes.tsx`, rồi chạy toàn bộ `npm run lint`, `npm test` và `npm run build`; AI viết test (bổ sung fallback MSW `/api/v1/*` trong `beforeEach` do `test/setup.ts` bật `onUnhandledRequest: 'error'` ở bước RED) và cập nhật `routes.tsx`; sinh viên kiểm chứng RED (`12 failed | 16 passed`), commit `f3e22da4`, kiểm chứng xanh toàn repo Frontend (`171/171` file, `1478/1478` test PASS, lint `0 errors`, build `3.27s`) và commit `62fe2245` trên nhánh `fix/ADMIN`.
+
+---
+
+### 35.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2027-01-01 18:06 ICT — Bước TDD RED, Commit 12):
+Hãy đọc các file sau để nắm chính xác cấu trúc routing và test của ứng dụng:
+1. src/frontend/src/app/routes.tsx
+2. src/frontend/src/app/AppLayout.tsx
+3. src/frontend/src/app/NotFoundPage.tsx
+4. src/frontend/src/app/App.test.tsx
+5. src/frontend/src/features/auth/guards.tsx
+6. src/frontend/src/features/admin/__tests__/AdminLayoutAndGuards.test.tsx
+
+Nhiệm vụ (Bước TDD RED — Commit 12 — CHỈ sửa test, CHƯA sửa `routes.tsx`):
+Trong `src/frontend/src/app/App.test.tsx`, thêm một `describe('ADMINISTRATOR isolation to /admin/*')` dùng `signedInHandler({ role: 'ADMINISTRATOR' })` và mock `GET /api/v1/admin/dashboard` (và các API admin tối thiểu nếu cần) để kiểm tra:
+1. Khi `ADMINISTRATOR` mở các URL ngoài admin gồm: `'/'`, `'/search?q=pho'`, `'/meal-planner'`, `'/shopping-list'`, `'/saved'`, `'/profile'`, `'/recipes/1'`, `'/profiles/2'`, `'/cooking/1'`, `'/access-denied'`, `'/khong-ton-tai'` → `router.state.location.pathname` chuyển ngay về `'/admin'` và hiển thị heading `'Bảng điều khiển'` (KHÔNG render `'Hôm nay nấu gì?'` hay header `'Điều hướng chính'` của `AppLayout`).
+2. Khi `ADMINISTRATOR` mở URL sai trong admin như `'/admin/khong-ton-tai'` → chuyển về `'/admin'` (không rơi xuống `NotFoundPage` có link `'Về trang chủ'`).
+3. Khi `MODERATOR` mở `'/'` → vẫn vào được `'Hôm nay nấu gì?'` và vẫn thấy link `'Quản trị'` trên `AppLayout` (không bị ảnh hưởng bởi khóa dành riêng cho `ADMINISTRATOR`).
+
+Chạy:
+`cd src/frontend; npx vitest run src/app/App.test.tsx`
+Xác nhận các test mới FAIL đúng dự kiến (do `routes.tsx` chưa bọc `RedirectAdminToDashboard`), rồi dừng lại để tôi commit RED (Commit 12).
+
+Prompt 2 (2027-01-01 18:10 ICT — Bước TDD GREEN, Commit 13):
+Bây giờ hãy thực hiện bước TDD GREEN (Commit 13):
+1. Trong `src/frontend/src/app/routes.tsx`:
+   - Import `RedirectAdminToDashboard` từ `@/features/auth/guards`.
+   - Bọc route `cooking/:recipeId` bằng `<RedirectAdminToDashboard />` (dạng layout route `{ element: <RedirectAdminToDashboard />, children: [{ path: 'cooking/:recipeId', element: <CookingPage /> }] }`).
+   - Bọc route `<AppLayout />` bằng `<RedirectAdminToDashboard />` (dạng layout route `{ element: <RedirectAdminToDashboard />, children: [{ element: <AppLayout />, children: [...] }] }`).
+   - Bên trong `path: 'admin'` -> `<AdminLayout />` children, thêm `{ path: '*', element: <Navigate to="/admin" replace /> }` để URL sai dạng `/admin/...` không rơi ra `NotFoundPage` bên ngoài.
+2. Chạy toàn bộ cổng chất lượng Frontend trong `src/frontend`:
+   - `npm run lint`
+   - `npm test` (chạy TOÀN BỘ bộ test Vitest của toàn repo frontend để đảm bảo không có bất kỳ regression nào ở các module 010..100)
+   - `npm run build`
+3. Nếu phát hiện bất kỳ test cũ nào bị ảnh hưởng (nếu có), phân tích nguyên nhân trước khi xử lý và báo cáo trung thực. Dừng lại để tôi commit GREEN (Commit 13).
+```
+
+---
+
+### 35.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- `src/frontend/src/app/App.test.tsx`: bổ sung suite `ADMINISTRATOR isolation to /admin/*` kiểm tra 11 đường dẫn ngoài admin, đường dẫn sai `/admin/khong-ton-tai`, và parity cho `MODERATOR` trên `/`.
+- `src/frontend/src/app/routes.tsx`: import `RedirectAdminToDashboard`, bọc `cooking/:recipeId` và `<AppLayout />` bằng `<RedirectAdminToDashboard />`, và bổ sung `{ path: '*', element: <Navigate to="/admin" replace /> }` trong `<AdminLayout />`.
+
+---
+
+### 35.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+- **Kiểm chứng RED cô lập router:** Xác nhận `npx vitest run src/app/App.test.tsx` ở bước RED trả về `1 failed (1) | 12 failed | 16 passed (28)` (`15` test cũ `app shell` và `1` test `MODERATOR` PASS; đúng `12` test cô lập `ADMINISTRATOR` FAIL vì thiếu guard trên `routes.tsx`), sau đó thực hiện Commit 12 (`f3e22da45dfeaeddf8412fc07ccf99c943cdce66`).
+- **Kiểm chứng toàn bộ cổng chất lượng Frontend (0 regression):** Sau khi cập nhật `routes.tsx`, chạy và xác nhận đạt cả 3 cổng: `npm run lint` (`0 errors`, `4 warnings` có sẵn ngoài phạm vi), `npm test` (`171 passed (171)` file test | `1478 passed (1478)` test cases), và `npm run build` (`✓ built in 3.27s`), sau đó thực hiện Commit 13 (`62fe224535011851c418dd0474961a5364b5b412`).
