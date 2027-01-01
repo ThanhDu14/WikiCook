@@ -98,4 +98,13 @@ describe('Pagination (T039, US4)', () => {
     expect(screen.getByRole('button', { name: '5' })).toBeInTheDocument();
     expect(screen.queryByText('…')).not.toBeInTheDocument();
   });
+
+  it('fits one line on a phone: only the first, the current and the last page', () => {
+    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList);
+    render(<Pagination currentPage={6} totalPages={12} onPageChange={vi.fn()} />);
+
+    const numbers = screen.getAllByRole('button').map((b) => b.textContent);
+    expect(numbers).toEqual(['‹', '1', '6', '12', '›']);
+    expect(screen.getAllByText('…')).toHaveLength(2);
+  });
 });

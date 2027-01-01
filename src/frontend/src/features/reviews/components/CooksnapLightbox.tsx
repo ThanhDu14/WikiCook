@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react';
 import { initials } from '../lib/format';
 import { strings } from '../strings.vi';
 import type { Cooksnap, Review } from '../types';
@@ -13,10 +13,12 @@ interface CooksnapLightboxProps {
 }
 
 const DARK_BUTTON = { background: '#211D19', color: '#F1E9DC', borderColor: '#3A332C' } as const;
+/** Shorter moves of the finger are taps. */
+const SWIPE_MIN = 40;
 
 /**
- * Full-size Cooksnap viewer of W-RV03 (T057, FR-023): open to guests too. ← → and the side buttons move (wrapping
- * around), the strip jumps to a photo, Esc or "Đóng" closes, and focus stays inside while it is open.
+ * Full-size Cooksnap viewer of W-RV03 (T057, FR-023): open to guests too. ← →, a swipe and the side buttons
+ * move (wrapping around), the strip jumps to a photo, Esc or "Đóng" closes, and focus stays inside while it is open.
  */
 export function CooksnapLightbox({ review, startIndex, onClose, onReport }: CooksnapLightboxProps) {
   const snaps = review.cooksnaps;
@@ -27,14 +29,28 @@ export function CooksnapLightbox({ review, startIndex, onClose, onReport }: Cook
   useEffect(() => {
     onCloseRef.current = onClose;
   });
+  const move = useCallback((step: 1 | -1) => setIndex((i) => (i + step + total) % total), [total]);
+
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const onTouchStart = ({ touches }: TouchEvent) => {
+    // two fingers zoom the photo
+    touch.current = touches.length === 1 ? { x: touches[0].clientX, y: touches[0].clientY } : null;
+  };
+  const onTouchEnd = ({ changedTouches }: TouchEvent) => {
+    if (!touch.current || total < 2) return;
+    const dx = changedTouches[0].clientX - touch.current.x;
+    const dy = changedTouches[0].clientY - touch.current.y;
+    touch.current = null;
+    if (Math.abs(dx) > SWIPE_MIN && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
+  };
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
     dialog.current?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onCloseRef.current();
-      else if (event.key === 'ArrowRight') setIndex((i) => (i + 1) % total);
-      else if (event.key === 'ArrowLeft') setIndex((i) => (i - 1 + total) % total);
+      else if (event.key === 'ArrowRight') move(1);
+      else if (event.key === 'ArrowLeft') move(-1);
       else if (event.key === 'Tab' && dialog.current) {
         const focusable = Array.from(dialog.current.querySelectorAll<HTMLElement>('button'));
         if (focusable.length === 0) return;
@@ -54,7 +70,7 @@ export function CooksnapLightbox({ review, startIndex, onClose, onReport }: Cook
       document.removeEventListener('keydown', onKey);
       previous?.focus?.();
     };
-  }, [total]);
+  }, [move]);
 
   if (total === 0) return null;
   const snap = snaps[index];
@@ -67,17 +83,9 @@ export function CooksnapLightbox({ review, startIndex, onClose, onReport }: Cook
       aria-modal="true"
       aria-label={strings.lightbox.label}
       tabIndex={-1}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        background: 'rgba(23,20,17,.96)',
-        color: '#F1E9DC',
-        display: 'grid',
-        gridTemplateRows: 'auto 1fr auto',
-        zIndex: 50,
-      }}
+      className="rv-lightbox"
     >
-      <div className="sx-between" style={{ padding: '20px 32px' }}>
+      <div className="sx-between rv-lightbox__head">
         <span className="wk-byline">
           <span className={`wk-avatar wk-avatar--sm${review.author.isDeleted ? ' wk-avatar--deleted' : ''}`} aria-hidden="true">
             {review.author.isDeleted ? '?' : initials(review.author.displayName)}
@@ -104,50 +112,34 @@ export function CooksnapLightbox({ review, startIndex, onClose, onReport }: Cook
           </button>
         </span>
       </div>
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'auto 1fr auto',
-          // bounded row: without it the photo's max-height % has nothing to resolve against and it overflows down
-          gridTemplateRows: 'minmax(0, 1fr)',
-          alignItems: 'center',
-          gap: 32,
-          padding: '0 32px',
-          minHeight: 0,
-        }}
-      >
-        {total > 1 ? (
+      <div className="rv-lightbox__stage">
+        {total > 1 && (
           <button
-            className="wk-icon-btn"
+            className="wk-icon-btn rv-lightbox__prev"
             type="button"
             aria-label={strings.lightbox.previous}
             style={DARK_BUTTON}
-            onClick={() => setIndex((i) => (i - 1 + total) % total)}
+            onClick={() => move(-1)}
           >
             <Icon name="chevronLeft" />
           </button>
-        ) : (
-          <span />
         )}
-        <div style={{ display: 'grid', gridTemplateRows: 'minmax(0, 1fr)', placeItems: 'center', height: '100%', minHeight: 0 }}>
-          <img
-            src={snap.url}
-            alt={snap.caption || strings.form.previewAlt(index + 1)}
-            style={{ maxHeight: 'min(640px, 100%)', maxWidth: '100%', borderRadius: 16, objectFit: 'contain' }}
-          />
+        <div className="rv-lightbox__photo" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+          <img src={snap.url} alt={snap.caption || strings.form.previewAlt(index + 1)} />
         </div>
-        {total > 1 ? (
-          <button
-            className="wk-icon-btn"
-            type="button"
-            aria-label={strings.lightbox.next}
-            style={DARK_BUTTON}
-            onClick={() => setIndex((i) => (i + 1) % total)}
-          >
-            <Icon name="chevronRight" />
-          </button>
-        ) : (
-          <span />
+        {total > 1 && (
+          <>
+            <span className="wk-small rv-lightbox__swipe">{strings.lightbox.swipeHint}</span>
+            <button
+              className="wk-icon-btn rv-lightbox__next"
+              type="button"
+              aria-label={strings.lightbox.next}
+              style={DARK_BUTTON}
+              onClick={() => move(1)}
+            >
+              <Icon name="chevronRight" />
+            </button>
+          </>
         )}
       </div>
       <div className="sx-row" style={{ justifyContent: 'center', gap: 12, padding: 20, flexWrap: 'wrap' }}>
@@ -178,7 +170,7 @@ export function CooksnapLightbox({ review, startIndex, onClose, onReport }: Cook
               />
             </button>
           ))}
-        <span className="wk-small" style={{ opacity: 0.7, marginLeft: 16 }}>
+        <span className="wk-small rv-lightbox__keys">
           {strings.lightbox.hint}
         </span>
       </div>

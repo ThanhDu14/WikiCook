@@ -135,6 +135,12 @@ describe('SearchResultsPage (T025, US1)', () => {
     expect(router.state.location.search).toBe('?q=ga');
   });
 
+  it('has the filter button next to the search box (SR02)', async () => {
+    renderSearchResults('/search?q=ga&calories=UNDER_300');
+    const head = (await screen.findByRole('searchbox')).closest('header')!;
+    expect(within(head).getByRole('button', { name: 'Bộ lọc 1 đang chọn' })).toBeInTheDocument();
+  });
+
   it('displays loading skeleton while fetching initial results', async () => {
     server.use(
       http.get('/api/v1/recipes/search', async () => {

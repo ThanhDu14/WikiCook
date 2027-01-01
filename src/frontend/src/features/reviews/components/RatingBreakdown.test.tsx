@@ -14,6 +14,13 @@ describe('RatingBreakdown (T053, US4-AS1, W-RV01)', () => {
     expect(bars.map((b) => b.textContent?.replace(/\s/g, ''))).toEqual(['568%', '420%', '37%', '23%', '12%']);
   });
 
+  it('fills the last star by the decimal of the average', () => {
+    render(<RatingBreakdown summary={makeSummary({ averageRating: 4.6 })} selectedStar={null} onSelectStar={() => {}} />);
+
+    const stars = screen.getByRole('img', { name: '4,6 trên 5 sao' });
+    expect(stars.style.getPropertyValue('--filled')).toBe('92%');
+  });
+
   it('filters by a star when its bar is pressed and marks it pressed', async () => {
     const onSelectStar = vi.fn();
     const { rerender } = render(<RatingBreakdown summary={makeSummary()} selectedStar={null} onSelectStar={onSelectStar} />);
