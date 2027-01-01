@@ -35,6 +35,7 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 29 | 2026-12-22 – 2026-12-24 | Thực thi 15 ca kiểm thử `UC-050-01` (`SCRUM-106`, ghi nhận `SCRUM-142`–`148`), kiểm tra `090 N29` và review PR `#210` (`SCRUM-108`) | `docs/test/test-cases.md` (§6), `docs/test/evidence/scrum-106-2026-12-22/`, PR `#211` (`6b52f178`), PR `#210` |
 | 30 | 2026-12-30 | Đối chiếu `main @ 4c3af8c0` với Jira Sprint 38 live, lập kế hoạch chốt PA5 và chuẩn hóa đầy đủ 30 mục nhật ký `ai_log_chung.md` (`SCRUM-108`, `SCRUM-113`; `SCRUM-116` chờ gói `PA5-Group05.zip` từ `SCRUM-117`) | `docs/ai_log/ai_log_chung.md`, `.local/PA5-ke-hoach-hanh-dong-30-12.md` |
 | 31 | 2027-01-01 | Cập nhật đặc tả & mirror 0-diff cô lập tài khoản `ADMINISTRATOR` vào khu vực `/admin/*` trên SPA (`010 FR-011`, `100 FR-021`, `T087`–`T095`) — Phiên 1 / Commit 1 (`63c7267d`) | `specs/010-user-authentication-roles/spec.md`, `specs/100-admin-moderation/{spec.md,plan.md,tasks.md}`, `src/specs/...` |
+| 32 | 2027-01-01 | Thêm `isAdminAreaPath`, `postSignInPath`, cập nhật `RedirectIfAuthenticated` và thêm `RedirectAdminToDashboard` theo quy trình TDD Red → Green (`T087`, `T088`) — Phiên 2 / Commit 3 (`2208c8d2`) & Commit 4 (`0266a27f`) | `src/frontend/src/shared/api/safeRedirect{.test.ts,.ts}`, `src/frontend/src/features/auth/{__tests__/guards.test.tsx,guards.tsx}` |
 
 > **Trạng thái phạm vi PA5 (`30/12/2026`):** Toàn bộ task PA5 có sử dụng AI của Chung (`SCRUM-95`, `SCRUM-102`, `SCRUM-106`, `SCRUM-108`, `SCRUM-128`, `SCRUM-129`, `SCRUM-130`, `SCRUM-135`–`139`) đã được ghi nhận từ Mục 19–30. Task `SCRUM-116` (`Final QA Audit of PA1–PA5 Package`) hiện ở trạng thái `To Do` do phụ thuộc `PA5-Group05.zip` (`SCRUM-117`) và sẽ được bổ sung mục nhật ký riêng ngay khi hoàn tất kiểm toán gói nộp.
 
@@ -1846,3 +1847,89 @@ Hãy:
 ### 31.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
 - **Xác định yêu cầu nghiệp vụ & ranh giới kiến trúc:** Sinh viên xác định quy tắc cô lập chỉ áp dụng tại tầng SPA cho `ADMINISTRATOR`, giữ nguyên hành vi cho `MODERATOR`/các role thấp hơn và không sửa RBAC / `RoleHierarchy` ở Backend, đồng thời yêu cầu tách commit đặc tả (Commit 1) trước khi viết test/code (Constitution Principle I).
 - **Kiểm chứng đồng bộ 0-diff & trực tiếp commit:** Kiểm tra kết quả chạy `git diff --no-index specs/010-user-authentication-roles src/specs/010-user-authentication-roles` và `git diff --no-index specs/100-admin-moderation src/specs/100-admin-moderation` (đều exit code `0`, không có sai khác), rà soát đúng 8 file thay đổi (`+200/-72`) và tự thực hiện `git add` + Commit 1 (`63c7267de77f0ade31536f35b5855dcf738bf53f`) trên nhánh `fix/ADMIN`.
+
+---
+
+## Mục 32: Thêm `postSignInPath` và `RedirectAdminToDashboard` theo TDD Red → Green (Phiên 2)
+
+### 32.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 32** \| **Ngày thực hiện:** 2027-01-01 (17:49 – 17:53 ICT — theo thời gian phiên làm việc và 2 mốc commit `2208c8d2`, `0266a27f`) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | Phiên 2 / Commit 3 (RED) & Commit 4 (GREEN) (`fix/ADMIN`, tasks `T087`, `T088` trong `specs/100-admin-moderation/tasks.md`): Thêm `isAdminAreaPath`, `postSignInPath` và guard `RedirectAdminToDashboard` |
+| **Tài liệu & Mã nguồn liên quan** | `src/frontend/src/shared/api/safeRedirect.test.ts`, `src/frontend/src/features/auth/__tests__/guards.test.tsx`, `src/frontend/src/shared/api/safeRedirect.ts`, `src/frontend/src/features/auth/guards.tsx` (đọc ngữ cảnh từ `src/frontend/src/features/auth/{types.ts,useAuth.ts,__tests__/handlers.ts,__tests__/helpers.tsx}`) |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Vitest `v3.2.7`, ESLint, Git CLI |
+| **Mục đích làm việc** | Bổ sung `isAdminAreaPath`, `postSignInPath` và `RedirectAdminToDashboard` (cùng cập nhật `RedirectIfAuthenticated`) theo đúng quy trình TDD Red → Green để chuyển hướng `ADMINISTRATOR` về `/admin` (chỉ giữ `?redirect=/admin/...`) và giữ nguyên hành vi cho `MODERATOR`, `MEMBER`, `CONTRIBUTOR`, `guest`, `offline`. |
+| **Nhánh Git** | `fix/ADMIN` (Commit 3 RED: `2208c8d2082a7dba6a8b18edd392522e27d0bcb5`; Commit 4 GREEN: `0266a27f84bbb57b8c60c645b8c17e406cfa6044`) |
+| **Minh chứng (Evidence)** | Commit 3 (`2208c8d2` lúc `2027-01-01 17:51:49 +0700`, 2 file test `+105/-2`); Commit 4 (`0266a27f` lúc `2027-01-01 17:53:12 +0700`, 2 file source `+42/-11`); kết quả Vitest RED (`2 failed \| 33 failed \| 26 passed (59)`); kết quả Vitest GREEN (`2 passed (2) \| 59 passed (59)`) và `npm run lint` (`0 errors`, `4 warnings` có sẵn ngoài phạm vi); phiên Antigravity cục bộ `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`; ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 01/01/2027 (17:49–17:53 ICT, phiên `2eff7bd0-17b9-4df7-a2f6-f6b3a4c58155`); prompt: viết test TDD RED vào `safeRedirect.test.ts` và `guards.test.tsx` rồi chạy Vitest xác nhận FAIL đúng lý do thiếu hàm/guard mới, sau khi commit RED thì cài đặt `isAdminAreaPath`, `postSignInPath`, cập nhật `RedirectIfAuthenticated` và thêm `RedirectAdminToDashboard` ở `safeRedirect.ts` và `guards.tsx`, chạy lại Vitest và ESLint xác nhận xanh; AI tạo các ca test và phần cài đặt tương ứng qua 2 bước tách biệt; sinh viên trực tiếp chạy lại kiểm tra RED lúc `17:50:56 ICT` (`33 failed | 26 passed`), commit `2208c8d2`, rà soát kết quả GREEN (`59/59 passed`, `0 errors` ESLint) và commit `0266a27f` trên nhánh `fix/ADMIN`.
+
+---
+
+### 32.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2027-01-01 17:49 ICT — Bước TDD RED, Commit 3):
+Hãy đọc các file sau để nắm chính xác kiến trúc và quy ước test trước khi viết code:
+1. src/frontend/src/shared/api/safeRedirect.ts
+2. src/frontend/src/shared/api/safeRedirect.test.ts
+3. src/frontend/src/features/auth/types.ts
+4. src/frontend/src/features/auth/useAuth.ts
+5. src/frontend/src/features/auth/guards.tsx
+6. src/frontend/src/features/auth/__tests__/guards.test.tsx
+7. src/frontend/src/features/auth/__tests__/handlers.ts
+8. src/frontend/src/features/auth/__tests__/helpers.tsx
+
+Nhiệm vụ (Bước TDD RED — Commit 3 — CHỈ sửa file test, CHƯA sửa production code):
+Thiết kế cần bổ sung:
+1. Trong `safeRedirect.ts`: sẽ thêm hàm `isAdminAreaPath(path: string): boolean` và `postSignInPath(role: Role | string | null | undefined, redirect: string | null | undefined): string`:
+   - Nếu `role === 'ADMINISTRATOR'`: gọi `safeRedirect(redirect, '/admin')`; nếu kết quả là `'/admin'` hoặc bắt đầu bằng `'/admin/'` hoặc `'/admin?'` thì trả về kết quả đó, ngược lại trả về `'/admin'`.
+   - Nếu `role !== 'ADMINISTRATOR'`: trả về `safeRedirect(redirect)` (mặc định `'/'`).
+2. Trong `guards.tsx`:
+   - `RedirectIfAuthenticated` sẽ dùng `postSignInPath(account?.role, params.get('redirect'))`.
+   - Thêm guard mới `RedirectAdminToDashboard({ children }: { children?: ReactNode })`:
+     * Nếu `status === 'loading'` → hiển thị trạng thái chờ `<Waiting />` (role="status", "Đang tải…") để không nhấp nháy nội dung trang public trước khi xác định role.
+     * Nếu `status === 'authenticated' && account?.role === 'ADMINISTRATOR'` → `<Navigate to="/admin" replace />`.
+     * Các trường hợp còn lại (`guest`, `offline`, `expired`, `MEMBER`, `CONTRIBUTOR`, `MODERATOR`) → render `<>{children ?? <Outlet />}</>`.
+
+Hãy bổ sung các unit test FAIL (RED) vào:
+- `src/frontend/src/shared/api/safeRedirect.test.ts`: test `postSignInPath` cho `ADMINISTRATOR` (null, `''`, `'/'`, `'/meal-planner'`, `'https://evil.com'` -> `'/admin'`; `'/admin'`, `'/admin/users?page=1'`, `'/admin?tab=1'` -> giữ nguyên; không nhầm `'/admin-fake'` thành admin path) và cho `MEMBER` / `MODERATOR` / `null` (giữ hành vi `safeRedirect`).
+- `src/frontend/src/features/auth/__tests__/guards.test.tsx`:
+  * `RedirectIfAuthenticated`: test `ADMINISTRATOR` vào `/signin` -> `/admin`; `/signin?redirect=/meal-planner` -> `/admin`; `/signin?redirect=/admin/users` -> `/admin/users`.
+  * `RedirectAdminToDashboard`: test `ADMINISTRATOR` bị chuyển về `/admin` (không render trang con); `MODERATOR`, `MEMBER`, `guest`, và `offline` (503) vẫn render được trang con.
+
+Sau khi viết test, chạy:
+`cd src/frontend; npx vitest run src/shared/api/safeRedirect.test.ts src/features/auth/__tests__/guards.test.tsx`
+Xác nhận các test mới FAIL đúng lý do chưa có `postSignInPath` / `RedirectAdminToDashboard`, rồi dừng lại để tôi commit RED (Commit 3).
+
+Prompt 2 (2027-01-01 17:51 ICT — Bước TDD GREEN, Commit 4):
+Bây giờ hãy thực hiện bước TDD GREEN (Commit 4):
+1. Trong `src/frontend/src/shared/api/safeRedirect.ts`:
+   - Export `isAdminAreaPath(path: string): boolean`: trả `true` khi path (trước `?`/`#` hoặc kiểm tra regex/prefix chuẩn) là `/admin`, `/admin/...`, hoặc `/admin?...` (chú ý `/admin-fake` phải trả `false`).
+   - Export `postSignInPath(role: string | null | undefined, redirect: string | null | undefined): string`: dùng `safeRedirect` và `isAdminAreaPath` đúng theo đặc tả ở bước trước.
+2. Trong `src/frontend/src/features/auth/guards.tsx`:
+   - Cập nhật `RedirectIfAuthenticated` để đọc `account` từ `useAuth()` và điều hướng bằng `postSignInPath(account?.role, params.get('redirect'))`.
+   - Export `RedirectAdminToDashboard({ children }: { children?: ReactNode })` theo đúng đặc tả: chờ khi `status === 'loading'` (`<Waiting />`), chuyển hướng `<Navigate to="/admin" replace />` khi `status === 'authenticated' && account?.role === 'ADMINISTRATOR'`, còn lại render `{children ?? <Outlet />}`.
+3. Chạy kiểm tra trong `src/frontend`:
+   - `npx vitest run src/shared/api/safeRedirect.test.ts src/features/auth/__tests__/guards.test.tsx`
+   - `npm run lint`
+4. Dừng lại báo cáo kết quả thực tế để tôi commit GREEN (Commit 4).
+```
+
+---
+
+### 32.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- `src/frontend/src/shared/api/safeRedirect.test.ts`: bổ sung suite kiểm thử `isAdminAreaPath` (11 ca cho `/admin*` và non-admin paths gồm `/admin-fake`, `/administrator`) và `postSignInPath` (11 ca cho `ADMINISTRATOR`, 5 nhóm role giữ nguyên `safeRedirect`).
+- `src/frontend/src/features/auth/__tests__/guards.test.tsx`: bổ sung test `RedirectIfAuthenticated` cho `ADMINISTRATOR` (`/signin`, `/signin?redirect=/meal-planner`, `/signin?redirect=/admin/users?page=2`) và suite `RedirectAdminToDashboard` (`loading`, `ADMINISTRATOR`, `MODERATOR`, `MEMBER`, `guest`, `offline` `503`).
+- `src/frontend/src/shared/api/safeRedirect.ts`: tách helper nội bộ `parseInternalUrl`, export `isAdminAreaPath` và `postSignInPath`.
+- `src/frontend/src/features/auth/guards.tsx`: cập nhật `RedirectIfAuthenticated` sử dụng `postSignInPath(account?.role, params.get('redirect'))` và export `RedirectAdminToDashboard`.
+
+---
+
+### 32.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+- **Kiểm chứng trạng thái RED trước khi cài đặt:** Sau khi AI sửa 2 file test, sinh viên tự chạy lại `npx vitest run src/shared/api/safeRedirect.test.ts src/features/auth/__tests__/guards.test.tsx` lúc `17:50:56 ICT` xác nhận đúng `2 failed | 33 failed | 26 passed (59)` (`safeRedirect.test.ts`: 27 failed do thiếu `isAdminAreaPath`/`postSignInPath`; `guards.test.tsx`: 1 failed ở `RedirectIfAuthenticated` + 5 failed với `Element type is invalid ... got: undefined` do chưa export `RedirectAdminToDashboard`), sau đó thực hiện Commit 3 (`2208c8d2082a7dba6a8b18edd392522e27d0bcb5`).
+- **Kiểm chứng trạng thái GREEN & ESLint:** Sau bước cài đặt, kiểm tra Vitest đạt `2 passed (2) | 59 passed (59)` (`40/40` ở `safeRedirect.test.ts`, `19/19` ở `guards.test.tsx`) và `npm run lint` đạt `0 errors` (`4 warnings` có sẵn ở 3 file không liên quan), sau đó tự thực hiện Commit 4 (`0266a27f84bbb57b8c60c645b8c17e406cfa6044`).
