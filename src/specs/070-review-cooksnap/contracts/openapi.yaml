@@ -409,6 +409,100 @@ paths:
         '409':
           $ref: '#/components/responses/ReportAlreadyExists'
 
+  /recipes/{recipeId}/reports:
+    post:
+      summary: Báo cáo vi phạm một công thức đã xuất bản
+      description: |
+        Thành viên đã đăng nhập và đã xác minh email (`@VerifiedEmailRequired`) báo cáo một công thức `PUBLISHED`
+        không phải của mình (`recipe.author_id != current_user_id`).
+        Tạo bản ghi trong bảng dùng chung `reports` (full-schema §4.10, spec 100) với `recipe_id`, `reason`, `details`, `status = 'OPEN'`.
+        Mỗi người chỉ báo cáo một công thức một lần (HTTP 409 `REPORT_ALREADY_EXISTS`).
+      operationId: reportRecipe
+      tags:
+        - Reports
+      parameters:
+        - name: recipeId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 105
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateReportRequest'
+      responses:
+        '201':
+          description: Đã ghi nhận báo cáo công thức.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Tự báo cáo công thức của chính mình (`self-report-forbidden`) hoặc chưa xác minh email (`email-not-verified`).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/ReportAlreadyExists'
+
+  /users/{userId}/reports:
+    post:
+      summary: Báo cáo vi phạm một tài khoản người dùng
+      description: |
+        Thành viên đã đăng nhập và đã xác minh email (`@VerifiedEmailRequired`) báo cáo một người dùng khác
+        (`userId != current_user_id`). Không cho phép tự báo cáo chính mình (`403 self-report-forbidden`),
+        tài khoản hệ thống (`is_system = true`) hoặc tài khoản không tồn tại/đã bị cấm (`404`).
+        Mỗi người chỉ báo cáo một người dùng một lần khi còn mở/đã ghi nhận (HTTP 409 `REPORT_ALREADY_EXISTS`).
+      operationId: reportUser
+      tags:
+        - Reports
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 42
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateReportRequest'
+      responses:
+        '201':
+          description: Đã ghi nhận báo cáo người dùng.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Tự báo cáo tài khoản của chính mình (`self-report-forbidden`) hoặc chưa xác minh email (`email-not-verified`).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/ReportAlreadyExists'
+
   /media/cooksnaps/{storageKey}:
     get:
       summary: Truy xuất file ảnh Cooksnap hoặc thumbnail
@@ -576,6 +670,8 @@ components:
           enum:
             - REVIEW
             - COOKSNAP
+            - RECIPE
+            - USER
           example: REVIEW
         targetId:
           type: integer

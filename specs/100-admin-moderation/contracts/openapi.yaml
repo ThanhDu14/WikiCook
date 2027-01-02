@@ -354,6 +354,89 @@ paths:
         '422':
           $ref: '#/components/responses/UnprocessableEntity'
 
+  /admin/moderation/recipes/published:
+    get:
+      summary: Tìm kiếm danh sách công thức đã xuất bản (AD01, Administrator only)
+      description: |
+        Liệt kê các công thức `status = 'PUBLISHED'`, hỗ trợ tìm kiếm không phân biệt hoa thường theo tiêu đề (`q`),
+        phân trang mặc định `size = 10` (`1..50`). Bao gồm `version` phục vụ kiểm soát đồng thời OCC khi xóa mềm.
+        Chỉ `@AdministratorOnly` (`MODERATOR` nhận `403 ACCESS_DENIED`).
+      operationId: listPublishedRecipes
+      tags: [Recipe Moderation]
+      parameters:
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+            default: ""
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: size
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 10
+      responses:
+        '200':
+          description: Trang công thức đã xuất bản.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublishedRecipePageDto'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /admin/moderation/recipes/{recipeId}/archive:
+    post:
+      summary: Xóa mềm (lưu trữ) công thức đã xuất bản (AD01, Administrator only)
+      description: |
+        Chỉ `@AdministratorOnly` (`MODERATOR` nhận `403 ACCESS_DENIED`).
+        Chuyển công thức từ `PUBLISHED` sang `ARCHIVED` có kiểm tra OCC (`expectedVersion`),
+        xóa khỏi danh sách nổi bật (`featured_position = NULL`), tăng `version`, đóng `recipe_revisions` đang mở
+        và các `reports` (`recipe_id`) đang mở nếu có, ghi `recipe_status_history`, reindex `RecipeSearchIndexFacade`,
+        ghi `audit_logs` 0% PII với action `"RECIPE_ARCHIVED"`, và phát `RecipeArchivedEvent` sau khi commit.
+        Nếu công thức đã ở trạng thái `ARCHIVED` hoặc sai `expectedVersion`, trả `409 MODERATION_CONFLICT`.
+      operationId: archivePublishedRecipe
+      tags: [Recipe Moderation]
+      parameters:
+        - $ref: '#/components/parameters/RecipeIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ArchivePublishedRecipeRequest'
+      responses:
+        '200':
+          description: Lưu trữ (xóa mềm) công thức thành công.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModerationResultDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/ModerationConflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
   # ==========================================================================
   # US2: Report Resolution Queue (AD05, AD06) & Recipe/User Report Submission
   # ==========================================================================
@@ -1781,6 +1864,73 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ModerationResultDto'
+
+    PublishedRecipeItemDto:
+      type: object
+      required: [recipeId, title, ratingAvg, reviewCount, viewCount, version]
+      properties:
+        recipeId:
+          type: integer
+          format: int64
+        title:
+          type: string
+        authorId:
+          type: integer
+          format: int64
+          nullable: true
+        authorDisplayName:
+          type: string
+          nullable: true
+        cuisineName:
+          type: string
+          nullable: true
+        categoryName:
+          type: string
+          nullable: true
+        ratingAvg:
+          type: number
+        reviewCount:
+          type: integer
+        viewCount:
+          type: integer
+        featuredPosition:
+          type: integer
+          nullable: true
+        version:
+          type: integer
+        publishedAt:
+          type: string
+          format: date-time
+          nullable: true
+
+    PublishedRecipePageDto:
+      type: object
+      required: [items, totalElements, totalPages, page, size]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublishedRecipeItemDto'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        page:
+          type: integer
+        size:
+          type: integer
+
+    ArchivePublishedRecipeRequest:
+      type: object
+      required: [expectedVersion]
+      properties:
+        expectedVersion:
+          type: integer
+        reason:
+          type: string
+          maxLength: 500
+          nullable: true
 
     CreateReportRequest:
       type: object

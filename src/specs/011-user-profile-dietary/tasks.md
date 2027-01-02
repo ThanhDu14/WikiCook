@@ -538,3 +538,7 @@ Chưa triển khai công khai ở bước này: chưa có Spring Security.
 | Edge: Suspended or banned | T057, T114 |
 | Edge: Suspended deletes | T089 |
 | Edge: Banned deletes | T090 |
+
+### Integration follow-up (070 Reporting & Author Links)
+
+- [x] T131 [US2] Mount shared 070 `"Báo cáo người dùng"` entry point on `PublicProfilePage.tsx` (`!isOwner`: guests → `SignInPrompt`, signed-in members → `ReportDialog` calling `reviewApi.reportUser` / `POST /api/v1/users/:id/reports`), plus `/profiles/:id` navigation from `RecipeDetailPage.tsx` and `ReviewCard.tsx`; verified in `src/frontend/src/features/profile/__tests__/PublicProfilePage.test.tsx`.

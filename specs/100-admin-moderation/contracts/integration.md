@@ -149,7 +149,8 @@ public interface CommunityModerationFacade {
   - `100` calls `reindex(recipeId)` inside the same transaction whenever:
     1. A `PENDING` recipe is approved to `PUBLISHED`;
     2. A `PENDING` `recipe_revisions` row on a `PUBLISHED` recipe is approved;
-    3. A proposed ingredient is merged or an active ingredient / `TAG` / `METHOD` tag is renamed, reindexing affected `PUBLISHED` recipes.
+    3. A `PUBLISHED` recipe is archived by an `ADMINISTRATOR` (`POST /api/v1/admin/moderation/recipes/{recipeId}/archive`) or banned/resolved;
+    4. A proposed ingredient is merged or an active ingredient / `TAG` / `METHOD` tag is renamed, reindexing affected `PUBLISHED` recipes.
 - **Featured Homepage Feed**:
   - `GET /api/v1/recipes/featured` in `RecipeSearchController` already queries `recipes WHERE status = 'PUBLISHED' AND featured_position IS NOT NULL ORDER BY featured_position ASC`.
   - `100` manages `recipes.featured_position` (`1..10` or `NULL`) via `/api/v1/admin/featured-recipes` without touching `recipes.version`.
@@ -204,3 +205,4 @@ public record RecipeArchivedEvent(long recipeId) {}
 | `src/app/AppLayout.tsx` | App Shell | Renders `"Quản trị"` link to `/admin` in the header when `hasRole(account, 'MODERATOR')` is true. |
 | `src/app/routes.tsx` | App Shell | Mounts `/admin` under `<RequireRole minRole="MODERATOR">` with `AdminLayout`; wraps `/admin/taxonomy`, `/admin/featured`, `/admin/nutrition`, `/admin/audit-logs` in `<RequireRole minRole="ADMINISTRATOR">`. |
 | `src/features/admin/lib/adminSlotRegistry.ts` | `100` → `090` | Exports `registerNutritionAdminPage(component: ComponentType)` and `getNutritionAdminPage(): ComponentType \| null` (mirrors `meal-planner/lib/aiPlannerEntry.ts`). Until `090` registers its page, `/admin/nutrition` renders a clean Vietnamese placeholder state inside `AdminLayout`. |
+| `src/features/admin/pages/AdminDashboardPage.tsx` | `100` | Consumes `GET /api/v1/admin/dashboard`, and for `ADMINISTRATOR` only also exposes `GET /api/v1/admin/moderation/recipes/published` + `POST /api/v1/admin/moderation/recipes/{recipeId}/archive` with OCC `409` refresh on both Popular Recipes and Published Recipes tables (`overflowX: 'auto'` 360px-safe). |

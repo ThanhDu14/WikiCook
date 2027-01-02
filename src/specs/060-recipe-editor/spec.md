@@ -416,6 +416,7 @@ page; restore it and confirm it is public again; delete a draft and confirm it i
 | Ingredient ↔ allergen | A (011), C (090) | Allergens are linked to catalogue ingredients; proposed ingredients get their allergens when approved. |
 | Image storage and limits | E | Where photos are stored and the 5 MB limit (FR-014). |
 | Archived recipes elsewhere | A (080), C (030) | How archived recipes appear in collections and meal plans. |
+| Reader reporting & author profile link | E (070), A (011) | `RecipeDetailPage` (`/recipes/:id`) renders spec 070's `"Báo cáo công thức"` action when `status = PUBLISHED` and `!isOwner` (guests → `SignInPrompt`; signed-in members → `ReportDialog` calling `POST /api/v1/recipes/{recipeId}/reports`) and links non-deleted author names (`source === null && author.id != null`) to `/profiles/:id` (011). |
 
 ## Success Criteria *(mandatory)*
 

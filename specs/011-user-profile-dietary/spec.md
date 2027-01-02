@@ -322,7 +322,9 @@ about allergens, excluded ingredients, diet type, cooking time, cuisines and ser
   their avatar, after which a neutral default is shown.
 - **FR-005**: The public profile MUST show only display name, avatar, bio and the user's published
   recipes (paged), and MUST be viewable by guests. The profile of a suspended user MUST stay viewable;
-  the profile of a banned user MUST answer exactly like one that does not exist (FR-039).
+  the profile of a banned user MUST answer exactly like one that does not exist (FR-039). Non-owners
+  viewing a public profile (`/profiles/:id`) also see the spec 070 `"Báo cáo người dùng"` action
+  (guests see `SignInPrompt`; signed-in non-owners submit via `ReportDialog` → `POST /api/v1/users/{userId}/reports`).
 - **FR-006**: The private part has two levels, enforced by the server on every request: (a) email and
   account information MUST be readable only by the account owner and Administrators; (b) the whole
   dietary profile, including household size, MUST be readable only by the account owner —
@@ -525,6 +527,7 @@ about allergens, excluded ingredients, diet type, cooking time, cuisines and ser
 | Meal plans, shopping lists, collections | C (030), D (040), 080 | Confirm each deletes the user's data on account deletion (FR-036) and which spec runs the delete. |
 | Published recipes after deletion | B (060) | Confirm the recipe keeps its content with a "deleted user" author, that archived recipes stay with no author, and that the user's recipes in other statuses and open revisions are deleted (FR-033, FR-034). |
 | Preferred cuisines | E (100) | Cuisine list is maintained in the admin area. A deactivated cuisine stays on saved profiles, is not offered on the form and drops at the next save; a cuisine on any profile is deactivated rather than deleted. |
+| User reporting & author profile links | E (070, 060) | `PublicProfilePage` (`/profiles/:id`) embeds spec 070's shared `ReportDialog` / `SignInPrompt` (`POST /api/v1/users/{userId}/reports`, `reviewApi.reportUser`) whenever `!isOwner`; `RecipeDetailPage` (`060`) and `ReviewCard` (`070`) link non-deleted non-admin authors to `/profiles/:id`. |
 
 ## Success Criteria *(mandatory)*
 
