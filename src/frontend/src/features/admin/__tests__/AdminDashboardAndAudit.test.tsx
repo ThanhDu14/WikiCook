@@ -183,6 +183,7 @@ describe('AdminDashboardPage (AD01) & AdminAuditLogsPage (AD10)', () => {
     renderWithAuth(routes, '/admin');
 
     expect(await screen.findByRole('heading', { name: 'Công thức đã xuất bản' })).toBeInTheDocument();
+    expect(await screen.findByText('Đầu bếp An')).toBeInTheDocument();
     const popularTable = screen.getByRole('heading', { name: 'Công thức phổ biến nhất' }).closest('section')!;
     expect(within(popularTable).getByRole('button', { name: 'Xóa công thức' })).toBeInTheDocument();
 
@@ -264,6 +265,7 @@ describe('AdminDashboardPage (AD01) & AdminAuditLogsPage (AD10)', () => {
     renderWithAuth(routes, '/admin');
 
     expect(await screen.findByRole('heading', { name: 'Công thức đã xuất bản' })).toBeInTheDocument();
+    expect(await screen.findByText('Đầu bếp An')).toBeInTheDocument();
 
     // Responsive 360px check: every table is wrapped in overflowX: 'auto'
     const tables = screen.getAllByRole('table');

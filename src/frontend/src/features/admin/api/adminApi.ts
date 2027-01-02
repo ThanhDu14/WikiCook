@@ -7,6 +7,7 @@ import type {
   AdminUserPageDto,
   ApproveIngredientProposalRequest,
   ApproveRecipeRequest,
+  ArchivePublishedRecipeRequest,
   AuditLogFilterParams,
   AuditLogPageDto,
   BulkModerationRequest,
@@ -19,6 +20,7 @@ import type {
   ModerationQueuePageDto,
   ModerationResultDto,
   PinFeaturedRecipeRequest,
+  PublishedRecipePageDto,
   RecipeModerationDetailDto,
   RejectIngredientProposalRequest,
   RejectRecipeRequest,
@@ -90,6 +92,19 @@ export const adminApi = {
 
   bulkModerateRecipes: (body: BulkModerationRequest) =>
     api.post<BulkModerationResultDto>('/admin/moderation/recipes/bulk', body),
+
+  // Published Recipe Takedown (Administrator only — AD01)
+  listPublishedRecipes: (params: { q?: string; page?: number; size?: number } = {}) =>
+    api.get<PublishedRecipePageDto>(
+      `/admin/moderation/recipes/published${toQueryString({
+        q: params.q?.trim() || undefined,
+        page: params.page ?? 0,
+        size: params.size ?? 10,
+      })}`,
+    ),
+
+  archivePublishedRecipe: (recipeId: number, body: ArchivePublishedRecipeRequest) =>
+    api.post<ModerationResultDto>(`/admin/moderation/recipes/${recipeId}/archive`, body),
 
   // Ingredient Proposals (060 FR-007 — AD11)
   listIngredientProposals: (page = 0, size = 20) =>

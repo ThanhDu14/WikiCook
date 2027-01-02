@@ -403,6 +403,34 @@ export interface PopularRecipeRowDto {
   viewCount: number;
 }
 
+export interface PublishedRecipeItemDto {
+  recipeId: number;
+  title: string;
+  authorId: number | null;
+  authorDisplayName: string;
+  cuisineName: string;
+  categoryName: string;
+  ratingAvg: number;
+  reviewCount: number;
+  viewCount: number;
+  featuredPosition: number | null;
+  version: number;
+  publishedAt: string;
+}
+
+export interface PublishedRecipePageDto {
+  items: PublishedRecipeItemDto[];
+  totalElements: number;
+  totalPages: number;
+  page: number;
+  size: number;
+}
+
+export interface ArchivePublishedRecipeRequest {
+  expectedVersion: number;
+  reason?: string | null;
+}
+
 export interface DashboardMetricsDto {
   publishedRecipes: number;
   publishedRecipesThisWeek: number;
