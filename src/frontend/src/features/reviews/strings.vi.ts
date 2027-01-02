@@ -144,7 +144,12 @@ export const strings = {
   report: {
     reviewTitle: 'Báo cáo đánh giá',
     cooksnapTitle: 'Báo cáo ảnh Cooksnap',
+    recipeTitle: 'Báo cáo công thức',
+    userTitle: 'Báo cáo người dùng',
     subtitle: (author: string, rating: number) => `Đánh giá của “${author}” · ${rating} sao`,
+    recipeSubtitle: (title: string, authorName?: string | null) =>
+      authorName ? `Công thức “${title}” · ${authorName}` : `Công thức “${title}”`,
+    userSubtitle: (displayName: string) => `Tài khoản “${displayName}”`,
     reasonsLabel: 'Lý do báo cáo',
     detailsLabel: 'Mô tả thêm',
     cancel: 'Hủy',
@@ -181,6 +186,7 @@ export const strings = {
     recipeUnavailable: 'Công thức này không còn khả dụng để đánh giá.',
     notFound: 'Đánh giá này không còn tồn tại.',
     forbidden: 'Bạn không có quyền thực hiện thao tác này.',
+    emailNotVerified: 'Vui lòng xác minh email trước khi thực hiện thao tác này.',
     alreadyReported: 'Bạn đã báo cáo nội dung này rồi. Chúng tôi đang xem xét.',
     selfReport: 'Bạn không thể báo cáo nội dung của chính mình.',
     voteFailed: 'Không lưu được bình chọn. Vui lòng thử lại.',

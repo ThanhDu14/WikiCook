@@ -12,10 +12,7 @@ export function useReviewActions(recipeId: number) {
       create: (payload: CreateReviewPayload): Promise<Review> => reviewApi.create(recipeId, payload),
       update: (reviewId: number, payload: UpdateReviewPayload): Promise<Review> => reviewApi.update(reviewId, payload),
       remove: (reviewId: number): Promise<void> => reviewApi.remove(reviewId),
-      report: (target: ReportTarget, payload: CreateReportPayload) =>
-        target.type === 'COOKSNAP'
-          ? reviewApi.reportCooksnap(target.cooksnap.id, payload)
-          : reviewApi.reportReview(target.review.id, payload),
+      report: (target: ReportTarget, payload: CreateReportPayload) => reviewApi.submitReport(target, payload),
     }),
     [recipeId],
   );

@@ -128,7 +128,7 @@ describe('reviewApi (T050, contract openapi.yaml)', () => {
     await expect(reviewApi.toggleHelpful(789)).resolves.toEqual({ reviewId: 789, helpfulCount: 15, hasVoted: true });
   });
 
-  it('reports a review and a cooksnap', async () => {
+  it('reports a review, cooksnap, recipe, and user via dedicated methods and submitReport', async () => {
     const bodies: unknown[] = [];
     const paths: string[] = [];
     const respond = async ({ request }: { request: Request }) => {
@@ -136,13 +136,40 @@ describe('reviewApi (T050, contract openapi.yaml)', () => {
       bodies.push(await request.json());
       return HttpResponse.json({ reportId: 1, targetType: 'REVIEW', targetId: 789, status: 'OPEN', createdAt: '' }, { status: 201 });
     };
-    server.use(http.post(REVIEW_REPORT_URL, respond), http.post(COOKSNAP_REPORT_URL, respond));
+    server.use(
+      http.post(REVIEW_REPORT_URL, respond),
+      http.post(COOKSNAP_REPORT_URL, respond),
+      http.post('/api/v1/recipes/:recipeId/reports', respond),
+      http.post('/api/v1/users/:userId/reports', respond),
+    );
 
+    const sampleReview = makeReview({ id: 789 });
     await reviewApi.reportReview(789, { reason: 'SPAM', details: null });
     await reviewApi.reportCooksnap(1201, { reason: 'OFFENSIVE', details: 'Ảnh phản cảm' });
+    await reviewApi.reportRecipe(105, { reason: 'COPYRIGHT', details: 'Sao chép' });
+    await reviewApi.reportUser(7, { reason: 'OTHER', details: null });
+    await reviewApi.submitReport({ type: 'RECIPE', recipeId: 105, title: 'Phở bò' }, { reason: 'UNSAFE', details: null });
+    await reviewApi.submitReport({ type: 'USER', userId: 7, displayName: 'An' }, { reason: 'SPAM', details: null });
+    await reviewApi.submitReport({ type: 'REVIEW', review: sampleReview }, { reason: 'OFFENSIVE', details: null });
 
-    expect(paths).toEqual(['/api/v1/reviews/789/reports', '/api/v1/cooksnaps/1201/reports']);
-    expect(bodies).toEqual([{ reason: 'SPAM', details: null }, { reason: 'OFFENSIVE', details: 'Ảnh phản cảm' }]);
+    expect(paths).toEqual([
+      '/api/v1/reviews/789/reports',
+      '/api/v1/cooksnaps/1201/reports',
+      '/api/v1/recipes/105/reports',
+      '/api/v1/users/7/reports',
+      '/api/v1/recipes/105/reports',
+      '/api/v1/users/7/reports',
+      '/api/v1/reviews/789/reports',
+    ]);
+    expect(bodies).toEqual([
+      { reason: 'SPAM', details: null },
+      { reason: 'OFFENSIVE', details: 'Ảnh phản cảm' },
+      { reason: 'COPYRIGHT', details: 'Sao chép' },
+      { reason: 'OTHER', details: null },
+      { reason: 'UNSAFE', details: null },
+      { reason: 'SPAM', details: null },
+      { reason: 'OFFENSIVE', details: null },
+    ]);
   });
 
   it('throws ApiError with the ProblemDetail of a duplicate report', async () => {
