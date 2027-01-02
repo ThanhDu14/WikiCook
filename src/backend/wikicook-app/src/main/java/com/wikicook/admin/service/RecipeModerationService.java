@@ -1,6 +1,7 @@
 package com.wikicook.admin.service;
 
 import com.wikicook.admin.domain.RejectionReasonCategory;
+import com.wikicook.admin.domain.ReportTargetType;
 import com.wikicook.admin.dto.ApproveRecipeRequest;
 import com.wikicook.admin.dto.ArchivePublishedRecipeRequest;
 import com.wikicook.admin.dto.BulkModerationRequest;
@@ -10,6 +11,7 @@ import com.wikicook.admin.dto.BulkModerationResultDto;
 import com.wikicook.admin.dto.ModerationQueueItemDto;
 import com.wikicook.admin.dto.ModerationQueuePageDto;
 import com.wikicook.admin.dto.ModerationResultDto;
+import com.wikicook.admin.dto.PublishedRecipeItemDto;
 import com.wikicook.admin.dto.PublishedRecipePageDto;
 import com.wikicook.admin.dto.RecipeModerationDetailDto;
 import com.wikicook.admin.dto.RejectRecipeRequest;
@@ -20,6 +22,7 @@ import com.wikicook.admin.repository.AdminRecipeModerationRepository.RecipeModer
 import com.wikicook.admin.repository.AdminRecipeModerationRepository.RevisionApprovalOutcome;
 import com.wikicook.admin.repository.AdminReportQueryRepository;
 import com.wikicook.auth.api.AuditWriter;
+import com.wikicook.common.event.RecipeArchivedEvent;
 import com.wikicook.common.event.RecipePublishedEvent;
 import com.wikicook.common.event.RecipeRevisionApprovedEvent;
 import com.wikicook.search.api.RecipeSearchIndexFacade;
@@ -45,6 +48,7 @@ public class RecipeModerationService {
 
     private static final String TARGET_RECIPE = "RECIPE";
     private static final int MAX_HISTORY_MESSAGE_LENGTH = 1000;
+    private static final String DEFAULT_ARCHIVE_REASON = "Quản trị viên lưu trữ công thức";
 
     private final AdminRecipeModerationRepository repository;
     private final AdminReportQueryRepository reportQueryRepository;
@@ -77,12 +81,48 @@ public class RecipeModerationService {
 
     @Transactional(readOnly = true)
     public PublishedRecipePageDto listPublishedRecipes(String query, int page, int size) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        int safePage = Math.max(0, page);
+        int safeSize = Math.min(Math.max(1, size), 50);
+        String normalizedQuery = (query == null || query.isBlank()) ? null : query.trim();
+        List<PublishedRecipeItemDto> items = repository.findPublishedRecipes(normalizedQuery, safePage, safeSize);
+        long total = repository.countPublishedRecipes(normalizedQuery);
+        int totalPages = total == 0 ? 0 : (int) Math.ceil((double) total / safeSize);
+        return new PublishedRecipePageDto(items, total, totalPages, safePage, safeSize);
     }
 
     @Transactional
     public ModerationResultDto archivePublishedRecipe(long recipeId, long actorId, ArchivePublishedRecipeRequest request) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        RecipeModerationTarget target = repository.findTargetState(recipeId)
+                .orElseThrow(() -> AdminDomainException.notFound("Không tìm thấy công thức với ID: " + recipeId));
+
+        if ("ARCHIVED".equals(target.status()) || target.version() != request.expectedVersion()) {
+            throw AdminDomainException.moderationConflict();
+        }
+        if (!"PUBLISHED".equals(target.status())) {
+            throw AdminDomainException.invalidRecipeTransition(
+                    "Công thức đang ở trạng thái " + target.status() + ", chỉ có thể lưu trữ công thức PUBLISHED.");
+        }
+        if (!repository.archivePublishedRecipe(recipeId, request.expectedVersion())) {
+            throw AdminDomainException.moderationConflict();
+        }
+
+        String cleanReason = normalizeArchiveReason(request.reason());
+        List<Long> rejectedRevisionIds = repository.rejectPendingRevisionsForRecipe(recipeId);
+        for (Long revId : rejectedRevisionIds) {
+            repository.insertStatusHistory(recipeId, revId, "PENDING", "REJECTED", actorId, cleanReason);
+        }
+        reportQueryRepository.batchCloseOpenReportsForTarget(ReportTargetType.RECIPE, recipeId, "RESOLVED", actorId);
+        repository.insertStatusHistory(recipeId, null, "PUBLISHED", "ARCHIVED", actorId, cleanReason);
+        searchIndexFacade.reindex(recipeId);
+
+        Map<String, Object> auditDetails = new LinkedHashMap<>();
+        auditDetails.put("beforeStatus", "PUBLISHED");
+        auditDetails.put("afterStatus", "ARCHIVED");
+        auditDetails.put("reason", cleanReason);
+        auditWriter.write("RECIPE_ARCHIVED", actorId, TARGET_RECIPE, recipeId, auditDetails);
+
+        eventPublisher.publishEvent(new RecipeArchivedEvent(recipeId));
+        return new ModerationResultDto(recipeId, "ARCHIVED", target.version() + 1, Instant.now());
     }
 
     @Transactional(readOnly = true)
@@ -293,6 +333,13 @@ public class RecipeModerationService {
             return prefix;
         }
         return truncate(prefix + " " + notes.trim(), MAX_HISTORY_MESSAGE_LENGTH);
+    }
+
+    private static String normalizeArchiveReason(String reason) {
+        if (reason == null || reason.isBlank()) {
+            return DEFAULT_ARCHIVE_REASON;
+        }
+        return truncate(reason.trim(), 500);
     }
 
     private static String truncate(String text, int maxLength) {
