@@ -87,6 +87,14 @@ WHERE i.status = 'APPROVED'
   AND NOT EXISTS (SELECT 1 FROM ingredient_allergens ia WHERE ia.ingredient_id = i.id)
 ON CONFLICT DO NOTHING;
 
+-- So do aisles (V510); an aisle that a moderator chose stays.
+UPDATE ingredients i
+SET aisle_category_id = a.id, updated_at = now()
+FROM aisle_categories a
+WHERE a.code = aisle_code_of(i.name)
+  AND i.aisle_category_id IS NULL
+  AND i.status = 'APPROVED';
+
 -- ---------------------------------------------------------------- recipes
 CREATE TEMP TABLE new_recipes (id bigint PRIMARY KEY, doc jsonb NOT NULL) ON COMMIT DROP;
 

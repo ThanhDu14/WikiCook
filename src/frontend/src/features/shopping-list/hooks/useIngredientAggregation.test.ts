@@ -1,5 +1,5 @@
 import { act, renderHook } from '@testing-library/react';
-import { scaleQuantity, useIngredientAggregation, type PreviewIngredient } from './useIngredientAggregation';
+import { isStaple, scaleQuantity, useIngredientAggregation, type PreviewIngredient } from './useIngredientAggregation';
 
 const BO_KHO: PreviewIngredient[] = [
   { ingredientId: 1, name: 'Thịt bò', quantity: 300, unit: 'g' },
@@ -32,6 +32,18 @@ describe('scaleQuantity', () => {
   it('leaves qualitative amounts untouched', () => {
     expect(scaleQuantity(null, 'vừa đủ', 3)).toEqual({ quantity: null, unit: 'vừa đủ' });
   });
+});
+
+describe('isStaple', () => {
+  // Real names of the catalogue: most recipes name their seasoning as one combined ingredient.
+  it.each(['Muối hột', 'Gia vị', 'Gia vị thông dụng', 'Gia vị thông thường', 'Muối/ đường', 'Muối và tiêu', 'Hạt nêm, bột ngọt, muối'])(
+    'flags %s',
+    (name) => expect(isStaple(name)).toBe(true),
+  );
+
+  it.each(['Gia vị lẩu Thái', 'Rau gia vị', 'Muối/ lá dứa', 'Muối hạt và ớt xiêm', 'Dầu hào'])('keeps %s', (name) =>
+    expect(isStaple(name)).toBe(false),
+  );
 });
 
 describe('useIngredientAggregation', () => {
