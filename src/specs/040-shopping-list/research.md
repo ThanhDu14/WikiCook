@@ -68,7 +68,7 @@ This document records all technical research decisions (Phase 0 Research) for th
       - When the user clicks "Thêm vào danh sách mua sắm" from Recipe Detail (020) or Meal Planner (030/031), the client **always displays a pre-import Bottom Sheet / Modal**.
       - The modal displays ingredients with the serving multiplier applied, all selected by default. Users can deselect individual items.
    2. **One-Tap "Bỏ chọn gia vị cơ bản" Utility (Staple Filter)**:
-      - Default staples for a Vietnamese kitchen: *Muối, Đường, Dầu ăn, Nước mắm, Hạt tiêu, Bột ngọt / Hạt nêm*.
+      - Default staples for a Vietnamese kitchen: *Muối, Đường, Dầu ăn, Nước mắm, Hạt tiêu, Bột ngọt / Hạt nêm*. The names that stand for all of them ("Gia vị", "Gia vị thông dụng", "Gia vị thông thường") count too, and a combined name ("Muối/ đường") counts when every part does.
       - **Resolution mechanism**: The system resolves the `ingredient_id` values of these six staples through module 060's ingredient catalogue (`IngredientSummaryPort`). If the catalogue lacks entries or names differ, fall back to the configured canonical name list in application configuration (`wikicook.staples.names=muối,đường,dầu ăn,nước mắm,tiêu,bột ngọt,hạt nêm`).
    3. **Import API Body**:
       - `POST /api/v1/shopping-lists/import/recipe`: Accepts `recipeId`, `targetServings`, and `excludedIngredientIds` (IDs of items deselected in the modal).

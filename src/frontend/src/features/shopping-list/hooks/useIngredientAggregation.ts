@@ -30,16 +30,20 @@ const KILOS = new Set(['kg', 'kilogram']);
 const MILLILITRES = new Set(['ml', 'mililit', 'milliliter']);
 const LITRES = new Set(['l', 'lit', 'lít', 'liter']);
 
-// research.md R3: default Vietnamese pantry staples.
-const STAPLES = ['muối', 'đường', 'dầu ăn', 'nước mắm', 'tiêu', 'hạt tiêu', 'bột ngọt', 'hạt nêm'];
+// research.md R3: default Vietnamese pantry staples, and the names imported recipes give to all of them at once.
+const STAPLES = [
+  'muối', 'đường', 'dầu ăn', 'nước mắm', 'tiêu', 'hạt tiêu', 'bột ngọt', 'hạt nêm',
+  'gia vị thông dụng', 'gia vị thông thường',
+];
 
 const SERVING_STEP = 0.5;
 
 const round2 = (value: number) => Math.round(value * 100) / 100;
 
 export function isStaple(name: string): boolean {
-  const normalized = name.trim().toLocaleLowerCase('vi');
-  return STAPLES.some((staple) => normalized === staple || normalized.startsWith(`${staple} `));
+  // "Muối/ đường" is a staple only when every part is; bare "Gia vị" is one, "Gia vị lẩu Thái" has to be bought.
+  const parts = name.toLocaleLowerCase('vi').split(/[/,]| và /).map((part) => part.trim());
+  return parts.every((part) => part === 'gia vị' || STAPLES.some((staple) => part === staple || part.startsWith(`${staple} `)));
 }
 
 /** Scales one ingredient: ceiling for countable units, g→kg and ml→l from 1000, two decimals otherwise. */
