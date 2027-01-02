@@ -57,6 +57,8 @@ export const strings = {
     notFoundBody: 'Đường dẫn có thể sai hoặc người dùng này không còn trên WikiCook.',
     loadError: 'Không tải được hồ sơ này.',
     toHome: 'Về trang chủ',
+    reportUser: 'Báo cáo người dùng',
+    reportedUser: 'Cảm ơn bạn đã báo cáo người dùng. Chúng tôi sẽ xem xét.',
   },
   edit: {
     title: 'Hồ sơ công khai',

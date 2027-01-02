@@ -9,6 +9,7 @@ import type {
   CreateReviewPayload,
   HelpfulVoteResponse,
   ReportResponse,
+  ReportTarget,
   Review,
   ReviewListQuery,
   ReviewListResponse,
@@ -73,6 +74,28 @@ export const reviewApi = {
   /** POST /cooksnaps/{cooksnapId}/reports. */
   reportCooksnap: (cooksnapId: number, payload: CreateReportPayload) =>
     api.post<ReportResponse>(`/cooksnaps/${cooksnapId}/reports`, payload),
+
+  /** POST /recipes/{recipeId}/reports. */
+  reportRecipe: (recipeId: number, payload: CreateReportPayload) =>
+    api.post<ReportResponse>(`/recipes/${recipeId}/reports`, payload),
+
+  /** POST /users/{userId}/reports. */
+  reportUser: (userId: number, payload: CreateReportPayload) =>
+    api.post<ReportResponse>(`/users/${userId}/reports`, payload),
+
+  /** Dispatches a report submission to the matching endpoint across all 4 target types. */
+  submitReport: (target: ReportTarget, payload: CreateReportPayload): Promise<ReportResponse> => {
+    switch (target.type) {
+      case 'REVIEW':
+        return reviewApi.reportReview(target.review.id, payload);
+      case 'COOKSNAP':
+        return reviewApi.reportCooksnap(target.cooksnap.id, payload);
+      case 'RECIPE':
+        return reviewApi.reportRecipe(target.recipeId, payload);
+      case 'USER':
+        return reviewApi.reportUser(target.userId, payload);
+    }
+  },
 
   /** GET /media/cooksnaps/{storageKey}: used as an <img> src (the DTO already carries `url`/`thumbnailUrl`). */
   mediaUrl: (storageKey: string, thumbnail = false) =>

@@ -1,5 +1,12 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AccountAvatar } from '@/features/auth/components/AccountAvatar';
+import { useAuth } from '@/features/auth/useAuth';
+import { Icon as ReviewIcon } from '@/features/reviews/components/Icon';
+import { ReportDialog } from '@/features/reviews/components/ReportDialog';
+import { SignInPrompt } from '@/features/reviews/components/SignInPrompt';
+import { reviewApi } from '@/features/reviews/services/reviewApi';
+import { strings as reviewStrings } from '@/features/reviews/strings.vi';
 import { Icon } from '@/shared/ui/Icon';
 import { ProfileSkeleton } from '../components/ProfileSkeleton';
 import { usePublicProfile } from '../hooks/usePublicProfile';
@@ -13,6 +20,9 @@ import { strings } from '../strings.vi';
 export function PublicProfilePage() {
   const { id } = useParams();
   const { state, reload } = usePublicProfile(id);
+  const auth = useAuth();
+  const [reportModal, setReportModal] = useState<{ userId: number; kind: 'report' | 'signIn' } | null>(null);
+  const [reportNotice, setReportNotice] = useState<{ userId: number; message: string } | null>(null);
 
   if (state.status === 'loading') {
     return (
@@ -46,20 +56,59 @@ export function PublicProfilePage() {
     );
   }
 
-  const { displayName, avatarUrl, bio, publishedRecipeCount } = state.data;
+  const { id: profileId, displayName, avatarUrl, bio, publishedRecipeCount } = state.data;
+  const isOwner = auth.status === 'authenticated' && auth.account?.id === profileId;
+  const activeModal = reportModal?.userId === profileId ? reportModal.kind : null;
+  const activeNotice = reportNotice?.userId === profileId ? reportNotice.message : null;
+
   return (
     <section className="sx-stack" style={{ maxWidth: 720, margin: '0 auto', width: '100%', gap: 24 }}>
-      <div className="ac-me">
+      <div className="ac-me" style={{ flexWrap: 'wrap' }}>
         <AccountAvatar account={{ displayName, avatarUrl }} size="xl" />
         <div className="sx-grow sx-stack" style={{ gap: 4, minWidth: 0 }}>
           <h1 style={{ overflowWrap: 'anywhere' }}>{displayName}</h1>
           <p className="wk-muted">{strings.public.recipeCount(publishedRecipeCount)}</p>
         </div>
+        {!isOwner && (
+          <button
+            type="button"
+            className="wk-btn wk-btn--ghost wk-btn--sm"
+            onClick={() =>
+              setReportModal({
+                userId: profileId,
+                kind: auth.status === 'authenticated' ? 'report' : 'signIn',
+              })
+            }
+          >
+            <ReviewIcon name="flag" />
+            {strings.public.reportUser}
+          </button>
+        )}
       </div>
+      {activeNotice && (
+        <p className="wk-banner wk-banner--success" role="status">
+          {activeNotice}
+        </p>
+      )}
       {bio ? (
         <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{bio}</p>
       ) : (
         <p className="wk-muted">{strings.public.noBio}</p>
+      )}
+
+      {activeModal === 'report' && (
+        <ReportDialog
+          target={{ type: 'USER', userId: profileId, displayName }}
+          onClose={() => setReportModal(null)}
+          onSubmit={async (payload) => {
+            await reviewApi.reportUser(profileId, payload);
+            setReportModal(null);
+            setReportNotice({ userId: profileId, message: strings.public.reportedUser });
+          }}
+        />
+      )}
+      {activeModal === 'signIn' && (
+        <SignInPrompt title={reviewStrings.signIn.reportTitle} onClose={() => setReportModal(null)} />
       )}
     </section>
   );

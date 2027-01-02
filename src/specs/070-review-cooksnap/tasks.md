@@ -404,3 +404,13 @@ flowchart TD
 - **Phase 7 (Frontend UI)**: Components `RatingBreakdown.tsx` (T053), `HelpfulVoteButton.tsx` (T054), `CooksnapUploader.tsx` (T055), and `CooksnapLightbox.tsx` (T057) can be developed independently in parallel before assembly into `ReviewList.tsx`.
 - **Backend & Frontend Separation**: Once Phase 2 (Foundational) and OpenAPI contract (`openapi.yaml`) are ratified, Developer B (Frontend, Duy) can build Phase 7 UI components using Mock Service Worker (`msw`) concurrently while Developer A (Backend Lead, Chung) implements Phases 3 through 6.
 
+---
+
+## Phase 9: 4-Target Reporting UI & Profile Links (Post-Review Reconciliation)
+
+- [x] T081 [US5] Extend `ReportTarget` / `ReportResponse['targetType']` (`REVIEW`, `COOKSNAP`, `RECIPE`, `USER`), `TARGET_PRESENTATION` helper, `email-not-verified` (`403`) error mapping, `reviewApi.reportRecipe` / `reviewApi.reportUser`, and `ReportDialog.tsx` (`src/features/reviews/types.ts`, `strings.vi.ts`, `lib/errors.ts`, `services/reviewApi.ts`, `components/ReportDialog.tsx`, `components/ReportDialog.test.tsx`).
+- [x] T082 [US5] Add public profile navigation links `/profiles/:id` for non-deleted non-admin authors on `RecipeDetailPage.tsx` and `ReviewCard.tsx` (omitting links when `author.id == null` or author role is `ADMINISTRATOR`), covered by `RecipeDetailPage.test.tsx` and `ReviewCard.test.tsx`.
+- [x] T083 [US5] Mount "Báo cáo công thức" (`PUBLISHED` & `!isOwner`) + `SignInPrompt` / `ReportDialog` on `src/features/recipe-detail/pages/RecipeDetailPage.tsx` (`strings.vi.ts`, `RecipeDetailPage.test.tsx`).
+- [x] T084 [US5] Mount "Báo cáo người dùng" (`!isOwner`) + `SignInPrompt` / `ReportDialog` on `src/features/profile/pages/PublicProfilePage.tsx` (`strings.vi.ts`, `__tests__/PublicProfilePage.test.tsx`).
+
+

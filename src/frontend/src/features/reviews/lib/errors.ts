@@ -10,6 +10,7 @@ const BY_TYPE: Record<string, string> = {
   'rate-limit-exceeded': strings.errors.rateLimited,
   'report-already-exists': strings.errors.alreadyReported,
   'self-report-forbidden': strings.errors.selfReport,
+  'email-not-verified': strings.errors.emailNotVerified,
 };
 
 /** Last path segment of `ProblemDetail.type`, e.g. "report-already-exists". */
@@ -27,6 +28,7 @@ export function errorMessage(error: unknown): string {
   if (!(error instanceof ApiError)) return strings.errors.network;
   const slug = errorSlug(error);
   if (slug && BY_TYPE[slug]) return BY_TYPE[slug];
+  if (error.problem.code === 'EMAIL_NOT_VERIFIED') return strings.errors.emailNotVerified;
   switch (error.status) {
     case 400:
       return strings.errors.invalid;

@@ -44,6 +44,7 @@ class AdminDashboardAndAuditIT extends AbstractPostgresIT {
     private ObjectMapper json;
 
     private SignedIn member;
+    private SignedIn reporter;
     private SignedIn moderator;
     private SignedIn admin;
     private long cuisineId;
@@ -53,6 +54,7 @@ class AdminDashboardAndAuditIT extends AbstractPostgresIT {
     void setUp() {
         support.resetThrottle();
         member = support.signedInMember();
+        reporter = support.signedInMember();
         moderator = support.signedIn(Role.MODERATOR, AccountStatus.ACTIVE, true);
         admin = support.signedIn(Role.ADMINISTRATOR, AccountStatus.ACTIVE, true);
 
@@ -94,12 +96,12 @@ class AdminDashboardAndAuditIT extends AbstractPostgresIT {
         jdbc.update("""
                 INSERT INTO reviews (recipe_id, user_id, rating, comment, status)
                 VALUES (?, ?, 5, 'Nước dùng đậm đà chuẩn vị Quảng Nam!', 'VISIBLE')
-                """, pubRecipeId, moderator.userId());
+                """, pubRecipeId, reporter.userId());
 
         jdbc.update("""
                 INSERT INTO reports (reporter_id, recipe_id, reason, status)
                 VALUES (?, ?, 'SPAM', 'OPEN')
-                """, moderator.userId(), pubRecipeId);
+                """, reporter.userId(), pubRecipeId);
 
         jdbc.update("""
                 INSERT INTO ingredients (name, name_normalized, kind, status, proposed_by)
@@ -142,7 +144,7 @@ class AdminDashboardAndAuditIT extends AbstractPostgresIT {
         long staffRecipeId = seedPublishedRecipe(moderator.userId(), "Bánh khọt của Moderator " + token);
 
         jdbc.update("INSERT INTO reports (reporter_id, recipe_id, reason, status) VALUES (?, ?, 'SPAM', 'OPEN')",
-                admin.userId(), memberRecipeId);
+                reporter.userId(), memberRecipeId);
         jdbc.update("INSERT INTO reports (reporter_id, recipe_id, reason, status) VALUES (?, ?, 'COPYRIGHT', 'OPEN')",
                 member.userId(), staffRecipeId);
 

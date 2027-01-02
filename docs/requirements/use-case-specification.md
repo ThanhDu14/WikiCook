@@ -137,7 +137,7 @@ The specifications in Sections 1 – 17 keep the approved behaviour of each use 
 | `UC-070-02` | Upload Cooksnap Photos | **Implemented** | `/recipes/:id` review form | same, `multipart/form-data`; `GET /media/cooksnaps/{key}` | `scrum-101-rc-compose-2026-12-13.md` check 6 and integration run (18/12): Pass; `TC` §8.5.1 case 17 (`1479de9`, 25/12): Pass, photo kept after a restart. |
 | `UC-070-03` | Edit or Delete Own Review | **Implemented** | `/recipes/:id` | `PUT`, `DELETE /reviews/{reviewId}` | No full run. On `1479de9` (25/12) the owner menu was missing after a reload with a slow session (2 of 2 Fail). Fixed by PR #219, 2 of 2 Pass on its branch (`test-report.md`); retest on the final SHA pending. |
 | `UC-070-04` | Browse, Sort & Filter Reviews | **Implemented** | `/recipes/:id` | `GET /recipes/{recipeId}/reviews` | None recorded. |
-| `UC-070-05` | Report Review or Cooksnap | **Implemented** | `/recipes/:id` | `POST /reviews/{id}/reports`, `/cooksnaps/{id}/reports` (also `/recipes/{id}/reports`, `/users/{id}/reports`, API only) | `scrum-96-admin-integration.md` P01 – P04 and integration run (18/12): Pass. |
+| `UC-070-05` | Report Review, Cooksnap, Recipe, or User | **Implemented** | `/recipes/:id`, `/profiles/:id` | `POST /reviews/{id}/reports`, `/cooksnaps/{id}/reports`, `/recipes/{id}/reports`, `/users/{id}/reports` | `scrum-96-admin-integration.md` P01 – P04 and integration run (18/12): Pass; UI 4-target reporting (`ReportDialog`, `RecipeDetailPage`, `PublicProfilePage`) verified via Vitest on `fix/admin-2`. |
 | `UC-070-06` | Respond to Post-Cooking Review Prompt | **Implemented** | `/cooking/:recipeId` → `/recipes/:id` (PR #209) | frontend only; reads `GET /recipes/{recipeId}/reviews` | Cooking fixes, G-050-02 (22/12, branch build): Pass; `TC` §6.5 case 13 Fail on `84f1c17` (23/12, before the fix), defect retest Pass on `1479de9` (25/12). |
 | `UC-070-07` | Mark Review as Helpful | **Implemented** | `/recipes/:id` "Hữu ích" | `POST /reviews/{reviewId}/helpful` | None recorded. |
 | `UC-070-08` | Update Recipe Rating Summary | **Implemented** | — (included) | inside review and report endpoints | `TC` §8.5.1 case 12 (`1479de9`, 25/12): Pass. |
@@ -155,7 +155,7 @@ The specifications in Sections 1 – 17 keep the approved behaviour of each use 
 | `UC-100-03` | Manage User Accounts & Roles | **Implemented** | `/admin/users` | `GET /admin/users`, `/{id}/dossier`; `POST /admin/users/{id}/suspension`, `/ban`, `/reinstatement`; `PATCH …/role` | `scrum-96-admin-integration.md` R02, R11: Pass. |
 | `UC-100-04` | Manage Categories & Taxonomies | **Implemented** | `/admin/taxonomy` | `/admin/taxonomies/…` | `scrum-96-admin-integration.md` T01, T02, R12, R16: Pass. |
 | `UC-100-05` | Curate Featured Recipes | **Implemented** | `/admin/featured` | `/admin/featured-recipes`, `…/candidates`, `…/order` | `scrum-96-admin-integration.md` F17 – F18: Pass. |
-| `UC-100-06` | View Dashboard & Audit Trail | **Implemented** | `/admin`, `/admin/audit-logs` | `GET /admin/dashboard`, `/admin/audit-logs` | `scrum-96-admin-integration.md` R10, R14, R15: Pass. `SCRUM-138` (report badge per role) and `SCRUM-139` (narrow tables) fixed by PR #205, retested on `fce8a54` (bug closure). |
+| `UC-100-06` | View Dashboard & Audit Trail | **Implemented** | `/admin`, `/admin/audit-logs` | `GET /admin/dashboard`, `/admin/audit-logs`, `/admin/moderation/recipes/published`; `POST /admin/moderation/recipes/{recipeId}/archive` | `scrum-96-admin-integration.md` R10, R14, R15: Pass. `SCRUM-138` (report badge per role) and `SCRUM-139` (narrow tables) fixed by PR #205, retested on `fce8a54` (bug closure); `AD01` Administrator published-recipe search & archive verified via `RecipeModerationServiceTest`, `AdminModerationControllerIT`, and `AdminDashboardAndAudit.test.tsx` on `fix/admin-2`. |
 
 ### 0.1. Gaps in the trace *(v3.2.1)*
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn), pending | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
@@ -4927,74 +4927,79 @@ Lets any visitor read the visible reviews and Cooksnaps of a recipe: the rating 
 
 ---
 
-### UC-070-05: Report Review or Cooksnap
+### UC-070-05: Report Review, Cooksnap, Recipe, or User
 *Performed by: Nguyễn Đức Duy (DucDuyNguyen15-IT) | Reviewed by: Trần Nguyễn Công Chung (itzchugnn) | Edited by: Nguyễn Đức Duy (DucDuyNguyen15-IT)*
 
 #### 1. Name and Identifier
 - **Use Case ID:** `UC-070-05`
-- **Use Case Name:** Report Review or Cooksnap
+- **Use Case Name:** Report Review, Cooksnap, Recipe, or User
 
 #### 2. Actor(s)
-- **Primary Actor:** **Member** — any signed-in user who did not write the reported content. No verified email is needed (Use-Case Model v2.0 §4.7).
-- **Relationship:** Includes `UC-070-08` when the automatic hiding of a review changes the visible ratings (AF 5.4). Reports are handled by the Moderator in `UC-100-02`.
+- **Primary Actor:** **Member** — any signed-in user with a verified email (`@VerifiedEmailRequired`) who is not the author of the reported content or the reported user.
+- **Relationship:** Includes `UC-070-08` when the automatic hiding of a review changes the visible ratings (AF 5.4). Reports are handled by the Moderator/Administrator in `UC-100-02`.
 
 #### 3. Description
-Lets a signed-in user report a review or a Cooksnap photo of someone else with one of the reasons `SPAM`, `OFFENSIVE`, `COPYRIGHT`, `UNSAFE` or `OTHER` and optional details of up to 1000 characters. One report per user and item is allowed. When an item reaches 10 open reports it is hidden automatically until a Moderator decides (FR-015, FR-016, FR-024).
+Lets a signed-in user with a verified email report a review, a Cooksnap photo, a published recipe (`/recipes/:id`), or another user's public profile (`/profiles/:id`) with one of the reasons `SPAM`, `OFFENSIVE`, `COPYRIGHT`, `UNSAFE` or `OTHER` and optional details of up to 1000 characters via the shared `ReportDialog` component. One report per user and target item is allowed. When a review or Cooksnap reaches 10 open reports it is hidden automatically until a Moderator decides (FR-015, FR-016, FR-024).
 
 #### 4. Preconditions
-- The actor is signed in (`UC-010-02`).
-- The review or Cooksnap exists and was not written by the actor; the actor has not reported it before.
+- The actor is signed in (`UC-010-02`) with a verified email (`@VerifiedEmailRequired`).
+- The target (`REVIEW`, `COOKSNAP`, `PUBLISHED` `RECIPE`, or non-system/non-banned `USER`) exists and does not belong to the actor; the actor has not already reported it.
 
 #### 5. Basic Flow
-1. **Press Report:** The actor presses "🚩 Báo cáo" on a review card or on a Cooksnap of another user (US5 AS1).
-2. **Open Dialog:** The report dialog (`RV05-Report`) shows the reasons `SPAM`, `OFFENSIVE`, `COPYRIGHT`, `UNSAFE`, `OTHER` and the optional field "details" (`0/1000`).
+1. **Press Report:** The actor clicks "🚩 Báo cáo" on another user's review or Cooksnap, "Báo cáo công thức" on a published non-owned recipe (`/recipes/:id`), or "Báo cáo người dùng" on another user's public profile (`/profiles/:id`) (US5 AS1, FR-015).
+2. **Open Dialog:** The shared `ReportDialog` (`RV05-Report`) shows the target-specific heading/prompt, reasons `SPAM`, `OFFENSIVE`, `COPYRIGHT`, `UNSAFE`, `OTHER`, and the optional field "details" (`0/1000`).
 3. **Fill In:** The actor selects a reason, for example `SPAM`, and may type details.
 4. **Submit:** The actor presses "Gửi báo cáo".
-5. **Send Request:** The browser sends `POST /api/v1/reviews/{reviewId}/reports` (a review) or `POST /api/v1/cooksnaps/{cooksnapId}/reports` (a photo) with `reason` and `details`.
-6. **Process on Server:** The server checks that the item exists, that the actor is not its author and that the actor has not reported it yet, then stores a `reports` row with `reporter_id`, exactly one target (`review_id` or `cooksnap_id`), `reason`, `details` and `status = 'OPEN'` (US5 AS2, FR-016).
-7. **Check Threshold:** The server counts the `OPEN` reports of the item; at 10 or more, AF 5.4 applies.
-8. **Answer:** The server answers `201` with `reportId`, `targetType` (`REVIEW` or `COOKSNAP`), `targetId`, `status = OPEN` and `createdAt`.
-9. **Confirm:** The dialog closes and the system shows "Cảm ơn bạn đã báo cáo. Chúng tôi sẽ xem xét." The report appears in the moderation queue of `UC-100-02` with status `OPEN` (US5 AS4, SC-004).
+5. **Send Request:** The browser sends `POST /api/v1/reviews/{reviewId}/reports`, `POST /api/v1/cooksnaps/{cooksnapId}/reports`, `POST /api/v1/recipes/{recipeId}/reports`, or `POST /api/v1/users/{userId}/reports` with `reason` and `details`.
+6. **Process on Server:** The server verifies `@VerifiedEmailRequired`, checks that the target exists (and for recipes is `PUBLISHED`), confirms `actor != owner/targetUser`, checks duplicate uniqueness, and stores a `reports` row with `reporter_id`, exactly one target (`review_id`, `cooksnap_id`, `recipe_id`, or `reported_user_id`), `reason`, `details`, and `status = 'OPEN'` (US5 AS2, FR-016).
+7. **Check Threshold:** For `REVIEW` and `COOKSNAP`, the server counts the `OPEN` reports on the target; at 10 or more, AF 5.4 applies. (`RECIPE` and `USER` reports enter the `UC-100-02` queue without auto-hiding.)
+8. **Answer:** The server answers `201` with `reportId`, `targetType` (`REVIEW`, `COOKSNAP`, `RECIPE`, or `USER`), `targetId`, `status = OPEN`, and `createdAt`.
+9. **Confirm:** The dialog closes and the system shows the confirmation banner ("Cảm ơn bạn đã báo cáo. Chúng tôi sẽ xem xét."). The report appears in the moderation queue of `UC-100-02` with status `OPEN` (US5 AS4, SC-004).
 
 #### 6. Alternative Flows
 - **AF 5.1: Guest Presses Report:**
   - *Trigger:* At Step 1, the visitor is not signed in (US5 AS5).
   - *Steps:*
-    1. The system shows the sign-in prompt (`UC-010-02` AF 2.9); a request without a session receives `401 UNAUTHENTICATED`.
+    1. The system shows `SignInPrompt` (`UC-010-02` AF 2.9); a request without a session receives `401 UNAUTHENTICATED`.
 - **AF 5.2: Item Already Reported by the Actor:**
-  - *Trigger:* At Step 6, the actor has already reported this item (US5 AS3, FR-016).
+  - *Trigger:* At Step 6, the actor has already reported this target (US5 AS3, FR-016).
   - *Steps:*
     1. The server answers `409` (`report-already-exists`) and stores nothing.
-    2. The system shows "Bạn đã báo cáo nội dung này rồi. Chúng tôi đang xem xét." (*Gap 070-E*).
-- **AF 5.3: Reporting Own Content:**
-  - *Trigger:* At Step 6, the actor wrote the review or uploaded the photo (FR-015).
+    2. The dialog stays open and displays "Bạn đã báo cáo nội dung này rồi. Chúng tôi đang xem xét."
+- **AF 5.3: Reporting Own Content or Account:**
+  - *Trigger:* At Step 6, the actor owns the review/Cooksnap/recipe or is the target user (FR-015).
   - *Steps:*
-    1. The report button is not shown on the actor's own content; a direct call receives `403` (`self-report-forbidden`) and nothing is stored.
+    1. The report button is not shown on the actor's own content, non-published recipes, or own profile; a direct call receives `403` (`self-report-forbidden`) and nothing is stored.
 - **AF 5.4: Automatic Hiding at 10 Open Reports:**
-  - *Trigger:* At Step 7, the item has 10 or more `OPEN` reports and is still `VISIBLE` (US5 AS6, FR-024, Edge Case 10).
+  - *Trigger:* At Step 7, a `REVIEW` or `COOKSNAP` reaches 10 or more `OPEN` reports and is still `VISIBLE` (US5 AS6, FR-024, Edge Case 10).
   - *Steps:*
     1. **Review:** in the same transaction the server sets the review and all its Cooksnaps to `HIDDEN` and runs `UC-070-08`, so the review no longer counts in the recipe's rating.
     2. **Cooksnap:** the server sets the photo to `HIDDEN`; the media endpoint then answers `404` for it. The rating summary does not change.
-    3. The item stays hidden until a Moderator restores or removes it in `UC-100-02`. The report itself is answered as in Step 8.
+    3. The item stays hidden until a Moderator restores or removes it in `UC-100-02`, and a `CONTENT_AUTO_QUARANTINED` audit entry (`actor_id = NULL`) is recorded. The report itself is answered as in Step 8.
 - **AF 5.5: Invalid Report:**
   - *Trigger:* At Step 6, the reason is missing or not one of the five values, or the details exceed 1000 characters.
   - *Steps:*
     1. The server answers `400` and stores nothing; the dialog keeps the input.
-- **AF 5.6: Item No Longer Exists:**
-  - *Trigger:* At Step 6, the review or photo was deleted meanwhile.
+- **AF 5.6: Target No Longer Exists:**
+  - *Trigger:* At Step 6, the review, photo, published recipe, or non-banned/non-system user does not exist.
   - *Steps:*
-    1. The server answers `404` (`review-not-found`) and the system reloads the reviews.
+    1. The server answers `404` and the UI displays an error or reloads the view.
 - **AF 5.7: Session Expired or Account Restricted:**
   - *Trigger:* At Step 5, the request receives `401 UNAUTHENTICATED`, or `403 ACCOUNT_SUSPENDED` / `403 ACCOUNT_BANNED`.
   - *Steps:*
     1. The system follows `UC-010-02` AF 2.12 or AF 2.14; nothing is stored.
+- **AF 5.8: Email Not Verified:**
+  - *Trigger:* At Step 6, the signed-in user has not verified their email (`@VerifiedEmailRequired`).
+  - *Steps:*
+    1. The server answers `403` (`email-not-verified`) and stores nothing.
+    2. `ReportDialog` keeps the dialog open and prompts the user to verify their email before reporting.
 
 #### 7. Postconditions
-- **Success:** One `reports` row with `status = 'OPEN'` exists for the actor and the item; when the threshold was reached, the item is `HIDDEN` and, for a review, the rating summary was recalculated.
+- **Success:** One `reports` row with `status = 'OPEN'` exists for the actor and target (`REVIEW`, `COOKSNAP`, `RECIPE`, or `USER`); when the 10-report threshold was reached on a review/Cooksnap, the item is `HIDDEN` and, for a review, the rating summary was recalculated.
 - **Failure:** No report is stored and nothing is hidden.
 
 #### 8. Special Requirements
-- **Uniqueness:** One report per user and item, enforced by the unique indexes `uq_reports_review_reporter` and `uq_reports_cooksnap_reporter` (FR-016, SC-005).
+- **Uniqueness:** One report per user and target item, enforced by unique partial indexes across `review_id`, `cooksnap_id`, `recipe_id`, and `reported_user_id` (FR-016, SC-005).
 - **Moderation readiness:** 100% of reports appear in the moderation queue with status `OPEN` within 5 seconds (SC-004); every report has a structured reason (SC-005).
 - **Reversibility:** The automatic hiding only sets `HIDDEN`; nothing is deleted, so a Moderator can restore the item in `UC-100-02`.
 
@@ -5214,7 +5219,7 @@ Keeps the cached rating summary of a recipe — `recipes.rating_avg` (average of
 | **`UC-070-02`** | Upload Cooksnap Photos | `US2` (AS 1–7) | `FR-006`, `FR-007`, `FR-008`, `FR-023` | `NFR-002`, `NFR-004`, `NFR-006` | `SC-002`, `SC-006` | `POST /recipes/{recipeId}/reviews`, `PUT /reviews/{reviewId}` (multipart), `GET /media/cooksnaps/{storageKey}` |
 | **`UC-070-03`** | Edit or Delete Own Review | `US3` (AS 1–5) | `FR-010`, `FR-011` | `NFR-003` | `SC-003` | `PUT /reviews/{reviewId}`, `DELETE /reviews/{reviewId}` |
 | **`UC-070-04`** | Browse, Sort & Filter Reviews | `US4` (AS 1–5) | `FR-012`, `FR-013`, `FR-014`, `FR-017`, `FR-019` | `NFR-001`, `NFR-006` | `SC-006` | `GET /recipes/{recipeId}/reviews` |
-| **`UC-070-05`** | Report Review or Cooksnap | `US5` (AS 1–6) | `FR-015`, `FR-016`, `FR-024` | — | `SC-004`, `SC-005` | `POST /reviews/{reviewId}/reports`, `POST /cooksnaps/{cooksnapId}/reports` |
+| **`UC-070-05`** | Report Review, Cooksnap, Recipe, or User | `US5` (AS 1–6) | `FR-015`, `FR-016`, `FR-024` | — | `SC-004`, `SC-005` | `POST /reviews/{reviewId}/reports`, `POST /cooksnaps/{cooksnapId}/reports`, `POST /recipes/{recipeId}/reports`, `POST /users/{userId}/reports` |
 | **`UC-070-06`** | Respond to Post-Cooking Review Prompt | `US6` (AS 1–4) | `FR-018` | — | `SC-001` | — (frontend only) |
 | **`UC-070-07`** | Mark Review as Helpful *(new v2.0)* | `US4` (AS 5–6) | `FR-012`, `FR-022`, `FR-023` | — | `SC-006` | `POST /reviews/{reviewId}/helpful` |
 | **`UC-070-08`** | Update Recipe Rating Summary *(included; new v2.0)* | `US1` (AS 3), `US3` (AS 3–4), `US5` (AS 6), `US4` (AS 7) | `FR-009`, `FR-024`, `FR-025` | `NFR-003` | `SC-003` | — (inside the endpoints of `UC-070-01`, `UC-070-03`, `UC-070-05`) |
@@ -5752,7 +5757,12 @@ Provides system observability and governance accountability. The dashboard displ
    - 7-Day Active Users: `1.430`
    - Reviews & Cooksnaps: `8.411`
    - Platform Average Rating: `4,4`
-3. **Display Top Content:** Shows top recipes ranked by review count, average rating, and views (e.g., *Bún bò Huế*, *Canh chua cá lóc*).
+3. **Display Top Content:** Shows top recipes ranked by review count, average rating, and views (e.g., *Bún bò Huế*, *Canh chua cá lóc*). For `ADMINISTRATOR` only, each row also offers **"Xóa công thức"**.
+4. **Search & Soft-Archive Published Recipes (`ADMINISTRATOR` Only, `AD01`):**
+   - For `ADMINISTRATOR`, `AD01` renders a **"Công thức đã xuất bản"** section (`GET /api/v1/admin/moderation/recipes/published?q=&page=0&size=10`) with title search and pagination (wrapped in `overflowX: 'auto'` for 360px viewports); `MODERATOR` does NOT see this section or any archive buttons.
+   - Clicking **"Xóa công thức"** on either table opens a confirmation dialog with an optional reason (≤ 500 characters) and submits `POST /api/v1/admin/moderation/recipes/{recipeId}/archive` with `{ expectedVersion, reason }`.
+   - On the server (`@AdministratorOnly`), the recipe transitions `PUBLISHED → ARCHIVED`, clears `featured_position = NULL`, increments `version`, closes any `PENDING` `recipe_revisions` and `OPEN` `RECIPE` `reports`, inserts `recipe_status_history`, reindexes `RecipeSearchIndexFacade`, logs `audit_logs` (`action = 'RECIPE_ARCHIVED'`, 0% PII), and publishes `RecipeArchivedEvent` after commit.
+   - The UI shows a success banner and refreshes both KPI metrics and the tables.
 
 #### 6. Alternative Flows
 - **AF 6.1: Modification / Deletion Guard on Audit Log:**
@@ -5766,9 +5776,14 @@ Provides system observability and governance accountability. The dashboard displ
   - *Steps:*
     1. Link is hidden in sidebar.
     2. Direct URL access opens the access-denied page `/access-denied`, and the API answers `403 ACCESS_DENIED`. *(v3.2: replaces the redirect to the dashboard with a toast; Product Owner decision of 25/12/2026.)*
+- **AF 6.3: Published Recipe Archive Conflict or Unauthorized Role:**
+  - *Trigger:* At Step 4 of Flow 5b, either `MODERATOR` calls the archive/published endpoints directly, or the recipe is already `ARCHIVED` / `expectedVersion` is stale.
+  - *Steps:*
+    1. Non-Administrator callers receive `403 ACCESS_DENIED`; non-existent recipes receive `404`.
+    2. Stale `expectedVersion` or already-`ARCHIVED` recipes return `409 MODERATION_CONFLICT`; the dashboard shows the conflict banner and refreshes KPIs and both tables.
 
 #### 7. Postconditions
-- **Database:** Read-only query; no changes to data.
+- **Database:** Audit log and dashboard KPI queries are read-only; `ADMINISTRATOR` soft-archive (`Flow 5b` Step 4) updates `recipes` (`PUBLISHED → ARCHIVED`, `featured_position = NULL`, `version + 1`), closes open revisions/reports, appends `recipe_status_history` + `"RECIPE_ARCHIVED"` `audit_logs` (0% PII), reindexes search, and emits `RecipeArchivedEvent`.
 
 #### 8. Special Requirements
 - **Forensic Immutability:** Audit records are append-only; no user role can modify or delete entries.

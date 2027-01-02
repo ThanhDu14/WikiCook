@@ -151,6 +151,9 @@ src/
 │           │       │   ├── BulkModerationRequest.java
 │           │       │   ├── ModerationResultDto.java
 │           │       │   ├── BulkModerationResultDto.java
+│           │       │   ├── PublishedRecipeItemDto.java
+│           │       │   ├── PublishedRecipePageDto.java
+│           │       │   ├── ArchivePublishedRecipeRequest.java
 │           │       │   ├── ReportQueueItemDto.java
 │           │       │   ├── ReportQueuePageDto.java
 │           │       │   ├── ReportDetailDto.java
@@ -287,6 +290,7 @@ src/
 9. **Phase 9 — Frontend Admin SPA (`AD01`–`AD11` + `090` Slot) & Vitest Suite**: TDD Vitest component/flow suites first, then `strings.vi.ts`, `types.ts`, `adminApi.ts`, `adminSlotRegistry.ts`, `AdminLayout.tsx`, all 11 screens, `AppLayout.tsx` `"Quản trị"` link, and `routes.tsx` guards.
 10. **Phase 10 — Full Quality Gate Verification & Mirror Sync**: Run `mvn verify` (Surefire + Failsafe Testcontainers + JaCoCo $\ge 70\%$), `npm run lint`, `npm test`, `npm run build`, and verify 0-diff sync with `src/specs/100-admin-moderation/`.
 11. **Follow-up — `ADMINISTRATOR` Admin-Only SPA Isolation (`FR-021`, `010 FR-011`)**: Enforce frontend-only isolation without altering backend RBAC / `RoleHierarchy`: add `isAdminAreaPath` and `postSignInPath` in `safeRedirect.ts`; update `RedirectIfAuthenticated` and add `RedirectAdminToDashboard` in `guards.tsx`; route `LoginPage`, `AuthCallbackPage`, and `ReauthConfirmPage` to `/admin` for `ADMINISTRATOR`; support configurable `redirectTo` in `useSignOut` and add sidebar `"Đăng xuất"` (returning `ADMINISTRATOR` to `/login`), hide `"Về trang công khai"`, and point the logo to `/admin` in `AdminLayout.tsx` (preserving existing behavior for `MODERATOR` and lower roles); wrap public/member/cooking routes with `RedirectAdminToDashboard` and add `/admin/*` catch-all in `routes.tsx`, verified via Vitest TDD and Playwright E2E.
+12. **Follow-up — `ADMINISTRATOR` Published Recipe Search & Soft-Archive (`US6`, `AD01`)**: Add `@AdministratorOnly` endpoints `GET /api/v1/admin/moderation/recipes/published` and `POST /api/v1/admin/moderation/recipes/{recipeId}/archive` (refactoring `AdminModerationController` to method-level `@ModeratorOnly` / `@AdministratorOnly`) with OCC `version`, `featured_position = NULL`, pending-revision/open-report closure, `recipe_status_history`, FTS `reindex`, `"RECIPE_ARCHIVED"` 0% PII audit entry, and `RecipeArchivedEvent`; wire `AdminDashboardPage.tsx` (with `overflowX: 'auto'` 360px-safe table wrappers and shared archive modal on both popular & published tables, hidden for `MODERATOR`).
 
 ---
 
@@ -323,7 +327,7 @@ Key architectural trade-offs documented for reviewer clarity:
 | **FR-013** | Featured curation `1..10` via `recipes.featured_position` | `FeaturedRecipeCurationService`, `AdminFeaturedPage.tsx` | `FeaturedRecipeCurationServiceTest`, `AdminFeaturedRecipeControllerIT` |
 | **FR-014** | 100% actions logged in append-only `audit_logs` (`actorId = null` for system) | `AuditWriter` (`AuditService`), `ReviewReportService` | `AdminMigrationAndImmutabilityIT`, all `*ControllerIT` |
 | **FR-015** | Admin-only searchable/filterable audit log viewer (`AD10`) | `AuditLogController`, `AuditService`, `AdminUserController#lookupActors`, `AdminAuditLogsPage.tsx` | `AuditLogIT`, `AdminDashboardAndAuditIT`, `AdminDashboardAndAudit.test.tsx` |
-| **FR-016** | Real-time KPI dashboard + popular recipes (`view_count`) (`AD01`) | `AdminDashboardService`, `AdminDashboardPage.tsx` | `AdminDashboardServiceTest`, `AdminDashboardAndAuditIT` |
+| **FR-016** | Real-time KPI dashboard, popular recipes (`view_count`), & `ADMINISTRATOR` published archive (`AD01`) | `AdminDashboardService`, `RecipeModerationService`, `AdminDashboardPage.tsx` | `AdminDashboardServiceTest`, `RecipeModerationServiceTest`, `AdminModerationControllerIT`, `AdminDashboardAndAuditIT`, `AdminDashboardAndAudit.test.tsx` |
 | **FR-017** | Recipe status transition guard (`422` on invalid state) | `RecipeModerationService` | `RecipeModerationServiceTest`, `AdminModerationControllerIT` |
 | **FR-018** | Non-blocking `RecipePublishedEvent` on `AI_TASK_EXECUTOR` | `RecipeModerationService`, `RecipeEmbeddingEventListener` | `RecipeEmbeddingEventListenerTest`, `AdminModerationControllerIT` |
 | **FR-019** | Forensic `audit_logs` retention + 0% PII + `"Người dùng đã xóa"` | `AuditService` (`AuditLogDto` unchanged), `AdminUserController#lookupActors`, `V102` trigger | `AuditLogIT`, `AdminMigrationAndImmutabilityIT`, `AdminDashboardAndAuditIT` |

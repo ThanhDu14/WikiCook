@@ -210,7 +210,7 @@ As a **cook who just finished a recipe in Cooking Mode**, I want to be prompted 
 - **FR-012**: System MUST display reviews in a paginated list (10 per page) with sort options: Newest (default), Oldest, Highest Rated, Lowest Rated, and Most Helpful ("Hữu ích nhất").
 - **FR-013**: System MUST provide a filter toggle to show only reviews containing Cooksnap photos (`cooksnaps.status = 'VISIBLE'`).
 - **FR-014**: System MUST display a rating summary block showing `rating_avg`, star distribution bar chart (1–5), `review_count`, and total Cooksnap count.
-- **FR-015**: System MUST allow logged-in users to report any review or Cooksnap (not their own) via a report dialog with standard reason categories (`SPAM`, `OFFENSIVE`, `COPYRIGHT`, `UNSAFE`, `OTHER`) and optional details (`details`).
+- **FR-015**: System MUST allow logged-in users with a verified email (`@VerifiedEmailRequired`) to report any visible review, Cooksnap, published recipe (`/recipes/:id`), or another user's public profile (`/profiles/:id`) — never their own content or account — via the shared `ReportDialog` component with standard reason categories (`SPAM`, `OFFENSIVE`, `COPYRIGHT`, `UNSAFE`, `OTHER`) and optional details (`details`, max 1000 chars). Unauthenticated visitors clicking Report see `SignInPrompt`, and unverified accounts receive HTTP 403 `email-not-verified` guidance.
 - **FR-016**: System MUST prevent duplicate reports from the same user for the same target item via unique constraints.
 - **FR-017**: System MUST display all visible reviews and Cooksnaps to Guest (unauthenticated) users in read-only mode.
 - **FR-018**: System MUST display a post-cooking review prompt on the Cooking Mode completion screen (integration with spec `050-cooking-mode`).
@@ -244,7 +244,7 @@ As a **cook who just finished a recipe in Cooking Mode**, I want to be prompted 
 | Upload Cooksnap photos | ❌ | ✅ | ✅ | ✅ | ✅ |
 | Edit own review | ❌ | ✅ | ✅ | ✅ | ✅ |
 | Delete own review | ❌ | ✅ | ✅ | ✅ | ✅ |
-| Report review or Cooksnap | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Report review, Cooksnap, published recipe, or user profile | ❌ | ✅ (verified email) | ✅ (verified email) | ✅ (verified email) | ✅ (verified email) |
 | Delete or hide any review (moderation) | ❌ | ❌ | ❌ | ✅ | ✅ |
 | Hide review pending investigation | ❌ | ❌ | ❌ | ✅ | ✅ |
 
@@ -322,4 +322,4 @@ As a **cook who just finished a recipe in Cooking Mode**, I want to be prompted 
 - **Criteria pending RC confirmation / follow-up**:
   1. **Performance benchmark (`T066`)**: Execute 50-VU load run verifying `GET /recipes/{recipeId}/reviews` p95 `< 100ms` and `POST /reviews/{reviewId}/helpful` `< 300ms`.
   2. **Manual QA & UI integration (`T067`, `T068`, `T069`)**: Manual `exiftool` verification on smartphone uploads (`TC-MAN-070-01`), mobile `375×667px` touch-target and Lightbox swipe check (`TC-MAN-070-02`), and author self-review UI walkthrough (`TC-MAN-070-03`) once `ReviewSection` is mounted into the real `060` recipe detail page (`SCRUM-101` / merged `RecipeDetailPage.tsx`) and `050` post-cooking handoff (`US6` / `FR-018`) is wired (`SCRUM-107`).
-  3. **Verified-email guard (`G-010-01`)**: `ReviewController.java` and `ReviewReportController.java` on `main @ 2497a01` do not yet enforce `@VerifiedEmailRequired` on mutating endpoints.
+  3. **Verified-email guard (`G-010-01`) & 4-target UI reporting**: `ReviewController` and `ReviewReportController` enforce `@VerifiedEmailRequired` on mutating/reporting endpoints (`403 email-not-verified` handled in `errors.ts` and `ReportDialog.tsx`). Frontend `ReportDialog.tsx`, `reviewApi.ts`, `RecipeDetailPage.tsx` (published non-owner recipe report + author links to `/profiles/:id`), and `PublicProfilePage.tsx` (non-owner user report) expose all 4 report targets (`REVIEW`, `COOKSNAP`, `RECIPE`, `USER`) to users while keeping guests on `SignInPrompt`.

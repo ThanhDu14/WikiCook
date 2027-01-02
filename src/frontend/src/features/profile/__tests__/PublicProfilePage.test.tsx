@@ -61,7 +61,7 @@ describe('PublicProfilePage (spec 011 US2-6, FR-005)', () => {
     for (const secret of ['minhanh@gmail.com', 'Đậu phộng', 'Ngò rí', 'Thuần chay', 'VEGAN', '45']) {
       expect(page).not.toContain(secret);
     }
-    expect(screen.queryByText(/người/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/\b4 người\b/)).not.toBeInTheDocument();
   });
 
   it('shows the bio as plain text: a link in it is not clickable', async () => {
@@ -126,5 +126,73 @@ describe('PublicProfilePage (spec 011 US2-6, FR-005)', () => {
 
     expect(screen.getByRole('status', { name: 'Đang tải…' })).toBeInTheDocument();
     await screen.findByRole('heading', { level: 1, name: 'Minh Anh' });
+  });
+
+  it('shows "Báo cáo người dùng" to a guest and opens SignInPrompt on click', async () => {
+    const user = userEvent.setup();
+    server.use(publicHandler());
+    renderWithAuth(routes, '/profiles/7');
+
+    const reportBtn = await screen.findByRole('button', { name: 'Báo cáo người dùng' });
+    await user.click(reportBtn);
+
+    const dialog = await screen.findByRole('dialog', { name: 'Mời đăng nhập' });
+    expect(within(dialog).getByRole('heading', { name: 'Báo cáo nội dung này?' })).toBeInTheDocument();
+    expect(within(dialog).getByRole('button', { name: 'Đăng nhập' })).toBeInTheDocument();
+  });
+
+  it('hides "Báo cáo người dùng" when the signed-in user views their own profile', async () => {
+    server.use(signedInHandler({ id: 7 }), publicHandler());
+    renderWithAuth(routes, '/profiles/7');
+
+    await screen.findByRole('heading', { level: 1, name: 'Minh Anh' });
+    expect(screen.queryByRole('button', { name: 'Báo cáo người dùng' })).toBeNull();
+  });
+
+  it('submits POST /api/v1/users/7/reports for another member, shows confirmation banner, and keeps dialog open on 409', async () => {
+    const user = userEvent.setup();
+    let attempts = 0;
+    const payloads: unknown[] = [];
+    server.use(
+      signedInHandler({ id: 1 }),
+      publicHandler(),
+      http.post('/api/v1/users/7/reports', async ({ request }) => {
+        attempts += 1;
+        payloads.push(await request.json());
+        if (attempts === 1) {
+          return HttpResponse.json(
+            { type: 'https://wikicook.com/errors/report-already-exists', title: 'Conflict', status: 409, detail: 'Duplicate' },
+            { status: 409 },
+          );
+        }
+        return HttpResponse.json(
+          { reportId: 12, targetType: 'USER', targetId: 7, status: 'OPEN', createdAt: '2027-01-02T14:08:00Z' },
+          { status: 201 },
+        );
+      }),
+    );
+
+    renderWithAuth(routes, '/profiles/7');
+
+    await user.click(await screen.findByRole('button', { name: 'Báo cáo người dùng' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Báo cáo người dùng' });
+    expect(within(dialog).getByText('Tài khoản “Minh Anh”')).toBeInTheDocument();
+
+    await user.click(within(dialog).getByRole('radio', { name: 'Ngôn ngữ thô tục' }));
+    await user.type(within(dialog).getByRole('textbox', { name: 'Mô tả thêm' }), 'Quấy rối bình luận');
+    await user.click(within(dialog).getByRole('button', { name: 'Gửi báo cáo' }));
+
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent(
+      'Bạn đã báo cáo nội dung này rồi. Chúng tôi đang xem xét.',
+    );
+    expect(screen.getByRole('dialog', { name: 'Báo cáo người dùng' })).toBeInTheDocument();
+
+    await user.click(within(dialog).getByRole('button', { name: 'Gửi báo cáo' }));
+    expect(await screen.findByRole('status')).toHaveTextContent(/Cảm ơn bạn đã báo cáo/i);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(payloads).toEqual([
+      { reason: 'OFFENSIVE', details: 'Quấy rối bình luận' },
+      { reason: 'OFFENSIVE', details: 'Quấy rối bình luận' },
+    ]);
   });
 });

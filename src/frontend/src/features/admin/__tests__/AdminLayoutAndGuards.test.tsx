@@ -41,6 +41,9 @@ function stubAdminLayoutApis() {
       HttpResponse.json({ items: [], totalElements: 0, totalPages: 0, page: 0, size: 20 }),
     ),
     http.get('/api/v1/admin/featured-recipes', () => HttpResponse.json([])),
+    http.get('/api/v1/admin/moderation/recipes/published', () =>
+      HttpResponse.json({ items: [], totalElements: 0, totalPages: 0, page: 0, size: 10 }),
+    ),
   );
 }
 

@@ -3,12 +3,14 @@ package com.wikicook.admin.repository;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wikicook.admin.dto.ModerationQueueItemDto;
+import com.wikicook.admin.dto.PublishedRecipeItemDto;
 import com.wikicook.admin.dto.RecipeModerationDetailDto;
 import com.wikicook.admin.dto.RecipeModerationDetailDto.IngredientLineDto;
 import com.wikicook.admin.dto.RecipeModerationDetailDto.RevisionDiffItemDto;
 import com.wikicook.admin.dto.RecipeModerationDetailDto.StepDetailDto;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
+import java.sql.Types;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -410,6 +412,102 @@ public class AdminRecipeModerationRepository {
                    AND status = 'PUBLISHED'
                 """, new MapSqlParameterSource("recipeId", recipeId));
         return updated == 1;
+    }
+
+    public List<PublishedRecipeItemDto> findPublishedRecipes(String query, int page, int size) {
+        String escaped = (query == null || query.isBlank()) ? null : escapeLike(query.trim());
+        MapSqlParameterSource params = new MapSqlParameterSource()
+                .addValue("query", escaped, Types.VARCHAR)
+                .addValue("limit", size)
+                .addValue("offset", (long) page * size);
+
+        return jdbc.query("""
+                SELECT r.id,
+                       COALESCE(r.title, '') AS title,
+                       r.author_id,
+                       COALESCE(u.display_name, 'Người dùng đã xóa') AS author_display_name,
+                       COALESCE(cu.name, '') AS cuisine_name,
+                       COALESCE(cat.name, '') AS category_name,
+                       r.rating_avg,
+                       r.review_count,
+                       r.view_count,
+                       r.featured_position,
+                       r.version,
+                       COALESCE(r.published_at, r.created_at) AS published_at
+                  FROM recipes r
+                  LEFT JOIN users u ON u.id = r.author_id
+                  LEFT JOIN cuisines cu ON cu.id = r.cuisine_id
+                  LEFT JOIN categories cat ON cat.id = r.category_id
+                 WHERE r.status = 'PUBLISHED'
+                   AND (:query IS NULL OR f_unaccent(lower(r.title)) LIKE '%' || f_unaccent(lower(:query)) || '%' ESCAPE '\\')
+                 ORDER BY r.published_at DESC NULLS LAST, r.id DESC
+                 LIMIT :limit OFFSET :offset
+                """, params, (rs, i) -> {
+            Timestamp ts = rs.getTimestamp("published_at");
+            BigDecimal rating = rs.getBigDecimal("rating_avg");
+            return new PublishedRecipeItemDto(
+                    rs.getLong("id"),
+                    rs.getString("title"),
+                    (Long) rs.getObject("author_id"),
+                    rs.getString("author_display_name"),
+                    rs.getString("cuisine_name"),
+                    rs.getString("category_name"),
+                    rating != null ? rating : BigDecimal.ZERO,
+                    rs.getInt("review_count"),
+                    rs.getInt("view_count"),
+                    rs.getObject("featured_position", Integer.class),
+                    rs.getInt("version"),
+                    ts != null ? ts.toInstant() : Instant.now());
+        });
+    }
+
+    public long countPublishedRecipes(String query) {
+        String escaped = (query == null || query.isBlank()) ? null : escapeLike(query.trim());
+        MapSqlParameterSource params = new MapSqlParameterSource()
+                .addValue("query", escaped, Types.VARCHAR);
+        Long count = jdbc.queryForObject("""
+                SELECT COUNT(*)
+                  FROM recipes r
+                 WHERE r.status = 'PUBLISHED'
+                   AND (:query IS NULL OR f_unaccent(lower(r.title)) LIKE '%' || f_unaccent(lower(:query)) || '%' ESCAPE '\\')
+                """, params, Long.class);
+        return count != null ? count : 0L;
+    }
+
+    /** Archives a PUBLISHED recipe with Optimistic Concurrency Control (Administrator direct takedown). */
+    public boolean archivePublishedRecipe(long recipeId, int expectedVersion) {
+        MapSqlParameterSource params = new MapSqlParameterSource()
+                .addValue("recipeId", recipeId)
+                .addValue("expectedVersion", expectedVersion);
+        int updated = jdbc.update("""
+                UPDATE recipes
+                   SET status = 'ARCHIVED',
+                       archived_at = now(),
+                       featured_position = NULL,
+                       version = version + 1,
+                       updated_at = now()
+                 WHERE id = :recipeId
+                   AND status = 'PUBLISHED'
+                   AND version = :expectedVersion
+                """, params);
+        return updated == 1;
+    }
+
+    public List<Long> rejectPendingRevisionsForRecipe(long recipeId) {
+        return jdbc.queryForList("""
+                UPDATE recipe_revisions
+                   SET status = 'REJECTED',
+                       decided_at = now(),
+                       version = version + 1,
+                       updated_at = now()
+                 WHERE recipe_id = :recipeId
+                   AND status = 'PENDING'
+                RETURNING id
+                """, new MapSqlParameterSource("recipeId", recipeId), Long.class);
+    }
+
+    private static String escapeLike(String raw) {
+        return raw.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
     }
 
     /** Archives all PUBLISHED recipes of a permanently banned author and returns their IDs (UC-100-03 AF 3.1). */

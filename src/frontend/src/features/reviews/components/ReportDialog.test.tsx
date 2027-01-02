@@ -67,6 +67,31 @@ describe('ReportDialog (T079, US5, W-RV05)', () => {
     expect(screen.getByRole('dialog', { name: 'Báo cáo ảnh Cooksnap' })).toBeInTheDocument();
   });
 
+  it('titles a recipe report "Báo cáo công thức" and displays recipe subtitle', () => {
+    renderDialog({ type: 'RECIPE', recipeId: 105, title: 'Phở bò tái', authorName: 'Đầu bếp An' });
+
+    expect(screen.getByRole('dialog', { name: 'Báo cáo công thức' })).toBeInTheDocument();
+    expect(screen.getByText('Công thức “Phở bò tái” · Đầu bếp An')).toBeInTheDocument();
+  });
+
+  it('titles a user report "Báo cáo người dùng" and displays user subtitle', () => {
+    renderDialog({ type: 'USER', userId: 7, displayName: 'Khách lạ' });
+
+    expect(screen.getByRole('dialog', { name: 'Báo cáo người dùng' })).toBeInTheDocument();
+    expect(screen.getByText('Tài khoản “Khách lạ”')).toBeInTheDocument();
+  });
+
+  it('shows email verification reminder when backend returns 403 email-not-verified', async () => {
+    const { onSubmit, onClose } = renderDialog();
+    onSubmit.mockRejectedValueOnce(new ApiError(problem(403, 'email-not-verified')));
+
+    await userEvent.click(screen.getByRole('button', { name: 'Gửi báo cáo' }));
+
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toMatch(/xác minh.*email/i);
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
   it('closes with "Hủy"', async () => {
     const { onClose } = renderDialog();
 

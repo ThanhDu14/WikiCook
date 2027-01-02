@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
 import { makeCooksnap, makeList, makeReview } from '../__tests__/fixtures';
 import type { ReviewListQuery } from '../types';
 import { ReviewList, type ReviewListProps } from './ReviewList';
@@ -27,7 +28,11 @@ function renderList(overrides: Partial<ReviewListProps> = {}) {
     },
     ...overrides,
   };
-  render(<ReviewList {...props} />);
+  render(
+    <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <ReviewList {...props} />
+    </MemoryRouter>,
+  );
   return props;
 }
 

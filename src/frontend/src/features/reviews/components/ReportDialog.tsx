@@ -1,7 +1,7 @@
 import { useId, useState, type FormEvent } from 'react';
 import { errorMessage } from '../lib/errors';
 import { strings } from '../strings.vi';
-import { REVIEW_LIMITS, type CreateReportPayload, type ReportReason, type ReportTarget } from '../types';
+import { REVIEW_LIMITS, type CreateReportPayload, type ReportReason, type ReportTarget, type Review } from '../types';
 import { Icon } from './Icon';
 import { Modal } from './Modal';
 
@@ -15,7 +15,47 @@ interface ReportDialogProps {
 /** Order of the radios on W-RV05; the values are the contract's `CreateReportRequest.reason`. */
 const REASONS: ReportReason[] = ['OFFENSIVE', 'SPAM', 'UNSAFE', 'COPYRIGHT', 'OTHER'];
 
-/** "Báo cáo đánh giá" / "Báo cáo ảnh Cooksnap" dialog of W-RV05 (T079, US5, FR-015/FR-016). */
+type TargetPresentation<K extends ReportTarget['type']> = (
+  target: Extract<ReportTarget, { type: K }>,
+) => { title: string; subtitle: string };
+
+function formatReviewAuthor(review: Review): string {
+  return review.author.isDeleted ? strings.card.deletedUser : review.author.displayName;
+}
+
+const TARGET_PRESENTATION: { [K in ReportTarget['type']]: TargetPresentation<K> } = {
+  REVIEW: (target) => ({
+    title: strings.report.reviewTitle,
+    subtitle: strings.report.subtitle(formatReviewAuthor(target.review), target.review.rating),
+  }),
+  COOKSNAP: (target) => ({
+    title: strings.report.cooksnapTitle,
+    subtitle: strings.report.subtitle(formatReviewAuthor(target.review), target.review.rating),
+  }),
+  RECIPE: (target) => ({
+    title: strings.report.recipeTitle,
+    subtitle: strings.report.recipeSubtitle(target.title, target.authorName),
+  }),
+  USER: (target) => ({
+    title: strings.report.userTitle,
+    subtitle: strings.report.userSubtitle(target.displayName),
+  }),
+};
+
+function describeReportTarget(target: ReportTarget): { title: string; subtitle: string } {
+  switch (target.type) {
+    case 'REVIEW':
+      return TARGET_PRESENTATION.REVIEW(target);
+    case 'COOKSNAP':
+      return TARGET_PRESENTATION.COOKSNAP(target);
+    case 'RECIPE':
+      return TARGET_PRESENTATION.RECIPE(target);
+    case 'USER':
+      return TARGET_PRESENTATION.USER(target);
+  }
+}
+
+/** Shared report dialog across REVIEW, COOKSNAP, RECIPE, and USER targets (W-RV05, FR-015/FR-016). */
 export function ReportDialog({ target, onSubmit, onClose }: ReportDialogProps) {
   const ids = useId();
   const [reason, setReason] = useState<ReportReason>('SPAM');
@@ -23,9 +63,7 @@ export function ReportDialog({ target, onSubmit, onClose }: ReportDialogProps) {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const title = target.type === 'COOKSNAP' ? strings.report.cooksnapTitle : strings.report.reviewTitle;
-  const { review } = target;
-  const author = review.author.isDeleted ? strings.card.deletedUser : review.author.displayName;
+  const { title, subtitle } = describeReportTarget(target);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -42,7 +80,7 @@ export function ReportDialog({ target, onSubmit, onClose }: ReportDialogProps) {
 
   const detailsId = `${ids}-details`;
   return (
-    <Modal label={title} title={title} subtitle={strings.report.subtitle(author, review.rating)} onClose={onClose}>
+    <Modal label={title} title={title} subtitle={subtitle} onClose={onClose}>
       <form className="sx-stack" style={{ gap: 16 }} onSubmit={submit}>
         <fieldset className="sx-stack" style={{ gap: 0, border: 0, margin: 0, padding: 0 }}>
           <legend className="wk-label" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>

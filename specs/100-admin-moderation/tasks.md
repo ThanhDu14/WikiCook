@@ -254,6 +254,11 @@
 - [ ] T094 Wrap `cooking/:recipeId` and `AppLayout` routes with `<RedirectAdminToDashboard />` and add catch-all `*` redirect inside `/admin` in `src/frontend/src/app/routes.tsx` (without modifying backend RBAC / `RoleHierarchy`)
 - [ ] T095 Add Playwright E2E tests in `src/frontend/e2e/admin-isolation.spec.ts` (and role option in `src/frontend/e2e/fakeAuthApi.ts`) verifying full `ADMINISTRATOR` isolation, sidebar sign-out to `/login`, `360px` viewport layout, and `MODERATOR` parity, then verify `npm run lint`, `npm test`, `npm run build`, and Playwright E2E pass in `src/frontend` and confirm 0-diff sync with `src/specs/`
 
+### Post-Merge Feature Enhancement — `ADMINISTRATOR` Published Recipe Search & Soft-Archive (`US6`, `AD01`)
+
+- [x] T096 Add `@AdministratorOnly` backend endpoints `GET /api/v1/admin/moderation/recipes/published` and `POST /api/v1/admin/moderation/recipes/{recipeId}/archive` (switching `AdminModerationController` to method-level `@ModeratorOnly` / `@AdministratorOnly`), `PublishedRecipeItemDto`, `PublishedRecipePageDto`, `ArchivePublishedRecipeRequest`, repository/service logic (OCC `409`, `featured_position = NULL`, close pending revisions/open reports, `recipe_status_history`, FTS `reindex`, `"RECIPE_ARCHIVED"` 0% PII audit, `RecipeArchivedEvent`), verified with `RecipeModerationServiceTest` and `AdminModerationControllerIT`.
+- [x] T097 Add `ADMINISTRATOR`-only "Công thức đã xuất bản" section (search + pagination), "Xóa công thức" actions on both Popular & Published tables (`overflowX: 'auto'` 360px-safe), shared confirmation modal (reason ≤ 500 chars), and `200`/`409` KPI+table refresh in `AdminDashboardPage.tsx`, `adminApi.ts`, `types.ts`, `strings.vi.ts`, verified with `AdminDashboardAndAudit.test.tsx`.
+
 ---
 
 ## Dependencies & Execution Order

@@ -99,7 +99,7 @@ export interface CreateReportPayload {
 /** `ReportResponse`. */
 export interface ReportResponse {
   reportId: number;
-  targetType: 'REVIEW' | 'COOKSNAP';
+  targetType: 'REVIEW' | 'COOKSNAP' | 'RECIPE' | 'USER';
   targetId: number;
   status: 'OPEN';
   createdAt: string;
@@ -112,8 +112,12 @@ export interface HelpfulVoteResponse {
   hasVoted: boolean;
 }
 
-/** What a report is about: a whole review or one Cooksnap photo of it. */
-export type ReportTarget = { type: 'REVIEW'; review: Review } | { type: 'COOKSNAP'; review: Review; cooksnap: Cooksnap };
+/** What a report is about: a review, a Cooksnap photo, a published recipe, or a user profile. */
+export type ReportTarget =
+  | { type: 'REVIEW'; review: Review }
+  | { type: 'COOKSNAP'; review: Review; cooksnap: Cooksnap }
+  | { type: 'RECIPE'; recipeId: number; title: string; authorName?: string | null }
+  | { type: 'USER'; userId: number; displayName: string };
 
 /** Limits from the contract (openapi.yaml) and FR-004..FR-006, FR-012, FR-015. */
 export const REVIEW_LIMITS = {

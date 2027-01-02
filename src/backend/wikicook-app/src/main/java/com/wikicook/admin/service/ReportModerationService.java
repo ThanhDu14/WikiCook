@@ -294,7 +294,8 @@ public class ReportModerationService {
     private ReportTargetRecord loadAndVerifyStaffShield(long reportId, Role callerRole) {
         ReportTargetRecord record = reportQueryRepository.findReportRecordById(reportId)
                 .orElseThrow(() -> AdminDomainException.notFound("Không tìm thấy báo cáo với ID: " + reportId));
-        if (callerRole != Role.ADMINISTRATOR && isStaffRole(record.subjectRole())) {
+        if (callerRole != Role.ADMINISTRATOR
+                && (isStaffRole(record.subjectRole()) || record.hasStaffReporter())) {
             throw AdminDomainException.staffReportRestricted();
         }
         return record;

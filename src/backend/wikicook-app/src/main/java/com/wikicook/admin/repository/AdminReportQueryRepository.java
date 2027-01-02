@@ -63,20 +63,38 @@ public class AdminReportQueryRepository {
                    AND (:reasonFilter IS NULL OR rp.reason = :reasonFilter)
             ),
             grouped_targets AS (
-                SELECT report_id,
-                       target_type,
-                       target_id,
-                       target_snippet,
-                       reason,
-                       reporter_display_name,
-                       created_at,
-                       total_open_for_target,
-                       (target_type IN ('REVIEW', 'COOKSNAP')
-                        AND (total_open_for_target >= 10 OR current_visibility = 'HIDDEN')) AS auto_quarantined
-                  FROM enriched_open
-                 WHERE rn = 1
-                   AND (:targetTypeFilter IS NULL OR target_type = :targetTypeFilter)
-                   AND (:callerIsAdmin = true OR subject_role IS NULL OR subject_role NOT IN ('MODERATOR', 'ADMINISTRATOR'))
+                SELECT eo.report_id,
+                       eo.target_type,
+                       eo.target_id,
+                       eo.target_snippet,
+                       eo.reason,
+                       eo.reporter_display_name,
+                       eo.created_at,
+                       eo.total_open_for_target,
+                       (eo.target_type IN ('REVIEW', 'COOKSNAP')
+                        AND (eo.total_open_for_target >= 10 OR eo.current_visibility = 'HIDDEN')) AS auto_quarantined
+                  FROM enriched_open eo
+                 WHERE eo.rn = 1
+                   AND (:targetTypeFilter IS NULL OR eo.target_type = :targetTypeFilter)
+                   AND (
+                       :callerIsAdmin = true
+                       OR (
+                           (eo.subject_role IS NULL OR eo.subject_role NOT IN ('MODERATOR', 'ADMINISTRATOR'))
+                           AND NOT EXISTS (
+                               SELECT 1
+                                 FROM reports sr
+                                 JOIN users srep ON srep.id = sr.reporter_id
+                                WHERE sr.status = 'OPEN'
+                                  AND srep.role IN ('MODERATOR', 'ADMINISTRATOR')
+                                  AND (
+                                      (eo.target_type = 'RECIPE' AND sr.recipe_id = eo.target_id)
+                                      OR (eo.target_type = 'REVIEW' AND sr.review_id = eo.target_id)
+                                      OR (eo.target_type = 'COOKSNAP' AND sr.cooksnap_id = eo.target_id)
+                                      OR (eo.target_type = 'USER' AND sr.reported_user_id = eo.target_id)
+                                  )
+                           )
+                       )
+                   )
             )
             """;
 
@@ -188,7 +206,18 @@ public class AdminReportQueryRepository {
                            AND r2.recipe_id IS NOT DISTINCT FROM rp.recipe_id
                            AND r2.review_id IS NOT DISTINCT FROM rp.review_id
                            AND r2.cooksnap_id IS NOT DISTINCT FROM rp.cooksnap_id
-                           AND r2.reported_user_id IS NOT DISTINCT FROM rp.reported_user_id) AS open_report_count
+                           AND r2.reported_user_id IS NOT DISTINCT FROM rp.reported_user_id) AS open_report_count,
+                       EXISTS (
+                           SELECT 1
+                             FROM reports sr
+                             JOIN users srep ON srep.id = sr.reporter_id
+                            WHERE (sr.status = 'OPEN' OR sr.id = rp.id)
+                              AND sr.recipe_id IS NOT DISTINCT FROM rp.recipe_id
+                              AND sr.review_id IS NOT DISTINCT FROM rp.review_id
+                              AND sr.cooksnap_id IS NOT DISTINCT FROM rp.cooksnap_id
+                              AND sr.reported_user_id IS NOT DISTINCT FROM rp.reported_user_id
+                              AND srep.role IN ('MODERATOR', 'ADMINISTRATOR')
+                       ) AS has_staff_reporter
                   FROM reports rp
                   LEFT JOIN users reporter ON reporter.id = rp.reporter_id
                   LEFT JOIN recipes rec ON rec.id = rp.recipe_id
@@ -277,7 +306,8 @@ public class AdminReportQueryRepository {
                 rs.getObject("review_rating", Short.class),
                 rs.getString("content_text"),
                 rs.getString("media_url"),
-                visibility);
+                visibility,
+                rs.getBoolean("has_staff_reporter"));
     }
 
     public record ReportTargetRecord(
@@ -299,6 +329,32 @@ public class AdminReportQueryRepository {
             Short rating,
             String contentText,
             String mediaUrl,
-            String currentVisibility) {
+            String currentVisibility,
+            boolean hasStaffReporter) {
+
+        public ReportTargetRecord(
+                long reportId,
+                ReportTargetType targetType,
+                long targetId,
+                String reportStatus,
+                String reason,
+                String reporterDetails,
+                String reporterDisplayName,
+                Instant createdAt,
+                long openReportCount,
+                boolean autoQuarantined,
+                Long subjectUserId,
+                String subjectDisplayName,
+                String subjectRole,
+                Long contextRecipeId,
+                String contextRecipeTitle,
+                Short rating,
+                String contentText,
+                String mediaUrl,
+                String currentVisibility) {
+            this(reportId, targetType, targetId, reportStatus, reason, reporterDetails, reporterDisplayName,
+                    createdAt, openReportCount, autoQuarantined, subjectUserId, subjectDisplayName, subjectRole,
+                    contextRecipeId, contextRecipeTitle, rating, contentText, mediaUrl, currentVisibility, false);
+        }
     }
 }
