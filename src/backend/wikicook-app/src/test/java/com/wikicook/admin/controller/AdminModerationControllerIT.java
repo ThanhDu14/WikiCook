@@ -12,6 +12,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wikicook.admin.domain.RejectionReasonCategory;
 import com.wikicook.admin.dto.ApproveRecipeRequest;
+import com.wikicook.admin.dto.ArchivePublishedRecipeRequest;
 import com.wikicook.admin.dto.BulkModerationRequest;
 import com.wikicook.admin.dto.BulkModerationRequest.BulkModerationAction;
 import com.wikicook.admin.dto.BulkModerationRequest.BulkRecipeVersionItem;
@@ -419,5 +420,140 @@ class AdminModerationControllerIT extends AbstractPostgresIT {
         mvc.perform(get(stepImageUrl))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType("image/jpeg"));
+    }
+
+    @Test
+    @DisplayName("@AdministratorOnly: GET /published filters status=PUBLISHED, searches by title and denies MODERATOR (403)")
+    void publishedRecipesEndpointRequiresAdministratorAndFiltersAndSearchesByTitle() throws Exception {
+        String tag = "pubtag" + UUID.randomUUID().toString().substring(0, 6);
+        long phoId = seedRecipe(contributorId, "Phở bò " + tag, "PUBLISHED", Instant.now().minusSeconds(600));
+        long bunId = seedRecipe(contributorId, "Bún chả " + tag, "PUBLISHED", Instant.now().minusSeconds(300));
+        long pendingId = seedRecipe(contributorId, "Phở gà chờ duyệt " + tag, "PENDING", Instant.now().minusSeconds(200));
+        long archivedId = seedRecipe(contributorId, "Phở cuốn lưu trữ " + tag, "PUBLISHED", Instant.now().minusSeconds(900));
+        jdbc.update("UPDATE recipes SET status = 'ARCHIVED', archived_at = now() WHERE id = ?", archivedId);
+
+        mvc.perform(get(BASE_URL + "/published")).andExpect(status().isUnauthorized());
+        mvc.perform(get(BASE_URL + "/published").header("Authorization", moderatorA.bearer()))
+                .andExpect(status().isForbidden());
+
+        String allPublishedJson = mvc.perform(get(BASE_URL + "/published")
+                        .param("q", "")
+                        .param("page", "0")
+                        .param("size", "50")
+                        .header("Authorization", admin.bearer()))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        JsonNode allItems = json.readTree(allPublishedJson).get("items");
+        List<Long> returnedIds = new java.util.ArrayList<>();
+        allItems.forEach(node -> returnedIds.add(node.get("recipeId").asLong()));
+        assertThat(returnedIds).contains(phoId, bunId).doesNotContain(pendingId, archivedId);
+
+        mvc.perform(get(BASE_URL + "/published")
+                        .param("q", "pho bo " + tag)
+                        .param("page", "0")
+                        .param("size", "10")
+                        .header("Authorization", admin.bearer()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(1))
+                .andExpect(jsonPath("$.items[0].recipeId").value(phoId))
+                .andExpect(jsonPath("$.items[0].title").value("Phở bò " + tag))
+                .andExpect(jsonPath("$.items[0].version").value(0));
+
+        mvc.perform(get(BASE_URL + "/published")
+                        .param("q", tag)
+                        .param("page", "0")
+                        .param("size", "1")
+                        .header("Authorization", admin.bearer()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(2))
+                .andExpect(jsonPath("$.totalPages").value(2))
+                .andExpect(jsonPath("$.items.length()").value(1));
+    }
+
+    @Test
+    @DisplayName("@AdministratorOnly: POST /{id}/archive archives PUBLISHED, clears featured, closes pending revision & open reports, reindexes, audits 0%-PII, enforces 403/404/409")
+    void archivePublishedRecipeEnforcesRbacOccAndCascadeCleanup() throws Exception {
+        long recipeId = seedRecipe(contributorId, "Cơm chiên dương châu đặc biệt", "PUBLISHED", Instant.now().minusSeconds(300));
+        long otherPublishedId = seedRecipe(contributorId, "Mì xào hải sản", "PUBLISHED", Instant.now().minusSeconds(200));
+
+        jdbc.update("UPDATE recipes SET featured_position = NULL WHERE featured_position = 10");
+        jdbc.update("UPDATE recipes SET featured_position = 10 WHERE id = ?", recipeId);
+
+        long pendingRevId = jdbc.queryForObject("""
+                INSERT INTO recipe_revisions (recipe_id, status, content, version, submitted_at)
+                VALUES (?, 'PENDING', '{"title":"Cơm chiên bản mới"}'::jsonb, 0, now())
+                RETURNING id
+                """, Long.class, recipeId);
+
+        long reporterId = support.createUser(Role.MEMBER, AccountStatus.ACTIVE, true);
+        long reportId = jdbc.queryForObject("""
+                INSERT INTO reports (reporter_id, recipe_id, reason, details, status)
+                VALUES (?, ?, 'COPYRIGHT', 'Nội dung sao chép', 'OPEN')
+                RETURNING id
+                """, Long.class, reporterId, recipeId);
+
+        // MODERATOR -> 403 Forbidden
+        mvc.perform(post(BASE_URL + "/" + recipeId + "/archive")
+                        .header("Authorization", moderatorA.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(new ArchivePublishedRecipeRequest(0, "Moderator không được xóa"))))
+                .andExpect(status().isForbidden());
+
+        // Not found -> 404
+        mvc.perform(post(BASE_URL + "/999999/archive")
+                        .header("Authorization", admin.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(new ArchivePublishedRecipeRequest(0, "Không tồn tại"))))
+                .andExpect(status().isNotFound());
+
+        // Stale expectedVersion -> 409 MODERATION_CONFLICT
+        mvc.perform(post(BASE_URL + "/" + otherPublishedId + "/archive")
+                        .header("Authorization", admin.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(new ArchivePublishedRecipeRequest(99, "Sai version"))))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("MODERATION_CONFLICT"));
+
+        // Valid archive by ADMINISTRATOR -> 200
+        mvc.perform(post(BASE_URL + "/" + recipeId + "/archive")
+                        .header("Authorization", admin.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(new ArchivePublishedRecipeRequest(0, "Vi phạm bản quyền"))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.recipeId").value(recipeId))
+                .andExpect(jsonPath("$.newStatus").value("ARCHIVED"))
+                .andExpect(jsonPath("$.newVersion").value(1));
+
+        Map<String, Object> row = jdbc.queryForMap(
+                "SELECT status, archived_at, featured_position, version FROM recipes WHERE id = ?", recipeId);
+        assertThat(row.get("status")).isEqualTo("ARCHIVED");
+        assertThat(row.get("archived_at")).isNotNull();
+        assertThat(row.get("featured_position")).isNull();
+        assertThat(row.get("version")).isEqualTo(1);
+
+        assertThat(jdbc.queryForObject("SELECT status FROM recipe_revisions WHERE id = ?", String.class, pendingRevId))
+                .isEqualTo("REJECTED");
+        assertThat(jdbc.queryForObject("SELECT status FROM reports WHERE id = ?", String.class, reportId))
+                .isEqualTo("RESOLVED");
+        assertThat(jdbc.queryForObject(
+                "SELECT message FROM recipe_status_history WHERE recipe_id = ? AND to_status = 'ARCHIVED'",
+                String.class, recipeId)).isEqualTo("Vi phạm bản quyền");
+
+        String auditDetails = jdbc.queryForObject(
+                "SELECT details::text FROM audit_logs WHERE action = 'RECIPE_ARCHIVED' AND target_id = ?",
+                String.class, recipeId);
+        assertThat(auditDetails)
+                .contains("ARCHIVED")
+                .contains("Vi phạm bản quyền")
+                .doesNotContain("email")
+                .doesNotContain("displayName");
+
+        // Archiving already ARCHIVED recipe -> 409 MODERATION_CONFLICT
+        mvc.perform(post(BASE_URL + "/" + recipeId + "/archive")
+                        .header("Authorization", admin.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(new ArchivePublishedRecipeRequest(1, "Lưu trữ lại"))))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("MODERATION_CONFLICT"));
     }
 }

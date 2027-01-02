@@ -13,7 +13,9 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.wikicook.admin.domain.RejectionReasonCategory;
+import com.wikicook.admin.domain.ReportTargetType;
 import com.wikicook.admin.dto.ApproveRecipeRequest;
+import com.wikicook.admin.dto.ArchivePublishedRecipeRequest;
 import com.wikicook.admin.dto.BulkModerationRequest;
 import com.wikicook.admin.dto.BulkModerationRequest.BulkModerationAction;
 import com.wikicook.admin.dto.BulkModerationRequest.BulkRecipeVersionItem;
@@ -21,6 +23,8 @@ import com.wikicook.admin.dto.BulkModerationResultDto;
 import com.wikicook.admin.dto.ModerationQueueItemDto;
 import com.wikicook.admin.dto.ModerationQueuePageDto;
 import com.wikicook.admin.dto.ModerationResultDto;
+import com.wikicook.admin.dto.PublishedRecipeItemDto;
+import com.wikicook.admin.dto.PublishedRecipePageDto;
 import com.wikicook.admin.dto.RecipeModerationDetailDto;
 import com.wikicook.admin.dto.RejectRecipeRequest;
 import com.wikicook.admin.dto.RequestRevisionRequest;
@@ -28,10 +32,13 @@ import com.wikicook.admin.exception.AdminDomainException;
 import com.wikicook.admin.exception.AdminErrorCode;
 import com.wikicook.admin.repository.AdminRecipeModerationRepository;
 import com.wikicook.admin.repository.AdminRecipeModerationRepository.RecipeModerationTarget;
+import com.wikicook.admin.repository.AdminReportQueryRepository;
 import com.wikicook.auth.api.AuditWriter;
+import com.wikicook.common.event.RecipeArchivedEvent;
 import com.wikicook.common.event.RecipePublishedEvent;
 import com.wikicook.common.event.RecipeRevisionApprovedEvent;
 import com.wikicook.search.api.RecipeSearchIndexFacade;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -52,6 +59,9 @@ class RecipeModerationServiceTest {
     private AdminRecipeModerationRepository repository;
 
     @Mock
+    private AdminReportQueryRepository reportQueryRepository;
+
+    @Mock
     private RecipeSearchIndexFacade searchIndexFacade;
 
     @Mock
@@ -64,7 +74,8 @@ class RecipeModerationServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new RecipeModerationService(repository, searchIndexFacade, auditWriter, eventPublisher);
+        service = new RecipeModerationService(
+                repository, reportQueryRepository, searchIndexFacade, auditWriter, eventPublisher);
     }
 
     @Test
@@ -308,5 +319,109 @@ class RecipeModerationServiceTest {
                 .isInstanceOf(AdminDomainException.class)
                 .extracting(ex -> ((AdminDomainException) ex).code())
                 .isEqualTo(AdminErrorCode.VALIDATION_ERROR);
+    }
+
+    @Test
+    @DisplayName("listPublishedRecipes returns paginated PUBLISHED items filtered by query")
+    void listPublishedRecipesReturnsPaginatedFilteredItems() {
+        Instant publishedAt = Instant.parse("2026-12-01T10:00:00Z");
+        PublishedRecipeItemDto item = new PublishedRecipeItemDto(
+                105L, "Phở bò tái", 200L, "Đầu bếp An", "Việt Nam", "Món chính",
+                new BigDecimal("4.80"), 12, 540, 1, 2, publishedAt);
+        when(repository.findPublishedRecipes("Phở", 0, 10)).thenReturn(List.of(item));
+        when(repository.countPublishedRecipes("Phở")).thenReturn(11L);
+
+        PublishedRecipePageDto page = service.listPublishedRecipes("Phở", 0, 10);
+
+        assertThat(page.items()).containsExactly(item);
+        assertThat(page.totalElements()).isEqualTo(11L);
+        assertThat(page.totalPages()).isEqualTo(2);
+        assertThat(page.page()).isZero();
+        assertThat(page.size()).isEqualTo(10);
+    }
+
+    @Test
+    @DisplayName("archivePublishedRecipe transitions PUBLISHED -> ARCHIVED, closes pending revisions & open reports, reindexes, audits 0%-PII and emits RecipeArchivedEvent")
+    void archivePublishedRecipeArchivesClosesRevisionsReportsReindexesAuditsAndEmitsEvent() {
+        RecipeModerationTarget target = new RecipeModerationTarget(
+                105L, 200L, "PUBLISHED", 2, 55L, 1, "{\"title\":\"Sửa\"}");
+        when(repository.findTargetState(105L)).thenReturn(Optional.of(target));
+        when(repository.archivePublishedRecipe(105L, 2)).thenReturn(true);
+        when(repository.rejectPendingRevisionsForRecipe(105L)).thenReturn(List.of(55L));
+
+        ModerationResultDto result = service.archivePublishedRecipe(
+                105L, 10L, new ArchivePublishedRecipeRequest(2, "Vi phạm bản quyền"));
+
+        assertThat(result.recipeId()).isEqualTo(105L);
+        assertThat(result.newStatus()).isEqualTo("ARCHIVED");
+        assertThat(result.newVersion()).isEqualTo(3);
+
+        verify(repository).rejectPendingRevisionsForRecipe(105L);
+        verify(repository).insertStatusHistory(105L, 55L, "PENDING", "REJECTED", 10L, "Vi phạm bản quyền");
+        verify(reportQueryRepository).batchCloseOpenReportsForTarget(ReportTargetType.RECIPE, 105L, "RESOLVED", 10L);
+        verify(repository).insertStatusHistory(105L, null, "PUBLISHED", "ARCHIVED", 10L, "Vi phạm bản quyền");
+        verify(searchIndexFacade).reindex(105L);
+        verify(eventPublisher).publishEvent(new RecipeArchivedEvent(105L));
+
+        @SuppressWarnings("unchecked")
+        ArgumentCaptor<Map<String, Object>> detailsCaptor = ArgumentCaptor.forClass(Map.class);
+        verify(auditWriter).write(eq("RECIPE_ARCHIVED"), eq(10L), eq("RECIPE"), eq(105L), detailsCaptor.capture());
+        assertThat(detailsCaptor.getValue())
+                .containsEntry("beforeStatus", "PUBLISHED")
+                .containsEntry("afterStatus", "ARCHIVED")
+                .containsEntry("reason", "Vi phạm bản quyền")
+                .doesNotContainKeys("email", "displayName");
+    }
+
+    @Test
+    @DisplayName("archivePublishedRecipe throws 404 when missing, 409 on ARCHIVED/stale version/race, and 422 on non-PUBLISHED status")
+    void archivePublishedRecipeEnforcesNotFoundConflictAndTransitionGuards() {
+        when(repository.findTargetState(999L)).thenReturn(Optional.empty());
+        assertThatThrownBy(() -> service.archivePublishedRecipe(
+                999L, 10L, new ArchivePublishedRecipeRequest(0, "Không tồn tại")))
+                .isInstanceOf(AdminDomainException.class)
+                .extracting(ex -> ((AdminDomainException) ex).code())
+                .isEqualTo(AdminErrorCode.RESOURCE_NOT_FOUND);
+
+        RecipeModerationTarget alreadyArchived = new RecipeModerationTarget(
+                105L, 200L, "ARCHIVED", 3, null, null, null);
+        when(repository.findTargetState(105L)).thenReturn(Optional.of(alreadyArchived));
+        assertThatThrownBy(() -> service.archivePublishedRecipe(
+                105L, 10L, new ArchivePublishedRecipeRequest(3, "Đã lưu trữ")))
+                .isInstanceOf(AdminDomainException.class)
+                .extracting(ex -> ((AdminDomainException) ex).code())
+                .isEqualTo(AdminErrorCode.MODERATION_CONFLICT);
+
+        RecipeModerationTarget staleVersion = new RecipeModerationTarget(
+                106L, 200L, "PUBLISHED", 2, null, null, null);
+        when(repository.findTargetState(106L)).thenReturn(Optional.of(staleVersion));
+        assertThatThrownBy(() -> service.archivePublishedRecipe(
+                106L, 10L, new ArchivePublishedRecipeRequest(1, "Sai version")))
+                .isInstanceOf(AdminDomainException.class)
+                .extracting(ex -> ((AdminDomainException) ex).code())
+                .isEqualTo(AdminErrorCode.MODERATION_CONFLICT);
+
+        RecipeModerationTarget draftTarget = new RecipeModerationTarget(
+                107L, 200L, "DRAFT", 0, null, null, null);
+        when(repository.findTargetState(107L)).thenReturn(Optional.of(draftTarget));
+        assertThatThrownBy(() -> service.archivePublishedRecipe(
+                107L, 10L, new ArchivePublishedRecipeRequest(0, "Nháp")))
+                .isInstanceOf(AdminDomainException.class)
+                .extracting(ex -> ((AdminDomainException) ex).code())
+                .isEqualTo(AdminErrorCode.INVALID_RECIPE_TRANSITION);
+
+        RecipeModerationTarget raceTarget = new RecipeModerationTarget(
+                108L, 200L, "PUBLISHED", 2, null, null, null);
+        when(repository.findTargetState(108L)).thenReturn(Optional.of(raceTarget));
+        when(repository.archivePublishedRecipe(108L, 2)).thenReturn(false);
+        assertThatThrownBy(() -> service.archivePublishedRecipe(
+                108L, 10L, new ArchivePublishedRecipeRequest(2, "Race condition")))
+                .isInstanceOf(AdminDomainException.class)
+                .extracting(ex -> ((AdminDomainException) ex).code())
+                .isEqualTo(AdminErrorCode.MODERATION_CONFLICT);
+
+        verify(repository, never()).insertStatusHistory(anyLong(), any(), anyString(), eq("ARCHIVED"), anyLong(), any());
+        verify(searchIndexFacade, never()).reindex(anyLong());
+        verify(eventPublisher, never()).publishEvent(any(RecipeArchivedEvent.class));
     }
 }

@@ -3,6 +3,7 @@ package com.wikicook.admin.repository;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wikicook.admin.dto.ModerationQueueItemDto;
+import com.wikicook.admin.dto.PublishedRecipeItemDto;
 import com.wikicook.admin.dto.RecipeModerationDetailDto;
 import com.wikicook.admin.dto.RecipeModerationDetailDto.IngredientLineDto;
 import com.wikicook.admin.dto.RecipeModerationDetailDto.RevisionDiffItemDto;
@@ -410,6 +411,22 @@ public class AdminRecipeModerationRepository {
                    AND status = 'PUBLISHED'
                 """, new MapSqlParameterSource("recipeId", recipeId));
         return updated == 1;
+    }
+
+    public List<PublishedRecipeItemDto> findPublishedRecipes(String query, int page, int size) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    public long countPublishedRecipes(String query) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    public boolean archivePublishedRecipe(long recipeId, int expectedVersion) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    public List<Long> rejectPendingRevisionsForRecipe(long recipeId) {
+        throw new UnsupportedOperationException("Not implemented yet");
     }
 
     /** Archives all PUBLISHED recipes of a permanently banned author and returns their IDs (UC-100-03 AF 3.1). */

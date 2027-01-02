@@ -2,6 +2,7 @@ package com.wikicook.admin.service;
 
 import com.wikicook.admin.domain.RejectionReasonCategory;
 import com.wikicook.admin.dto.ApproveRecipeRequest;
+import com.wikicook.admin.dto.ArchivePublishedRecipeRequest;
 import com.wikicook.admin.dto.BulkModerationRequest;
 import com.wikicook.admin.dto.BulkModerationRequest.BulkModerationAction;
 import com.wikicook.admin.dto.BulkModerationRequest.BulkRecipeVersionItem;
@@ -9,6 +10,7 @@ import com.wikicook.admin.dto.BulkModerationResultDto;
 import com.wikicook.admin.dto.ModerationQueueItemDto;
 import com.wikicook.admin.dto.ModerationQueuePageDto;
 import com.wikicook.admin.dto.ModerationResultDto;
+import com.wikicook.admin.dto.PublishedRecipePageDto;
 import com.wikicook.admin.dto.RecipeModerationDetailDto;
 import com.wikicook.admin.dto.RejectRecipeRequest;
 import com.wikicook.admin.dto.RequestRevisionRequest;
@@ -16,6 +18,7 @@ import com.wikicook.admin.exception.AdminDomainException;
 import com.wikicook.admin.repository.AdminRecipeModerationRepository;
 import com.wikicook.admin.repository.AdminRecipeModerationRepository.RecipeModerationTarget;
 import com.wikicook.admin.repository.AdminRecipeModerationRepository.RevisionApprovalOutcome;
+import com.wikicook.admin.repository.AdminReportQueryRepository;
 import com.wikicook.auth.api.AuditWriter;
 import com.wikicook.common.event.RecipePublishedEvent;
 import com.wikicook.common.event.RecipeRevisionApprovedEvent;
@@ -44,16 +47,19 @@ public class RecipeModerationService {
     private static final int MAX_HISTORY_MESSAGE_LENGTH = 1000;
 
     private final AdminRecipeModerationRepository repository;
+    private final AdminReportQueryRepository reportQueryRepository;
     private final RecipeSearchIndexFacade searchIndexFacade;
     private final AuditWriter auditWriter;
     private final ApplicationEventPublisher eventPublisher;
 
     public RecipeModerationService(
             AdminRecipeModerationRepository repository,
+            AdminReportQueryRepository reportQueryRepository,
             RecipeSearchIndexFacade searchIndexFacade,
             AuditWriter auditWriter,
             ApplicationEventPublisher eventPublisher) {
         this.repository = repository;
+        this.reportQueryRepository = reportQueryRepository;
         this.searchIndexFacade = searchIndexFacade;
         this.auditWriter = auditWriter;
         this.eventPublisher = eventPublisher;
@@ -67,6 +73,16 @@ public class RecipeModerationService {
         long total = repository.countPendingQueue();
         int totalPages = total == 0 ? 0 : (int) Math.ceil((double) total / safeSize);
         return new ModerationQueuePageDto(items, total, totalPages, safePage, safeSize);
+    }
+
+    @Transactional(readOnly = true)
+    public PublishedRecipePageDto listPublishedRecipes(String query, int page, int size) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    @Transactional
+    public ModerationResultDto archivePublishedRecipe(long recipeId, long actorId, ArchivePublishedRecipeRequest request) {
+        throw new UnsupportedOperationException("Not implemented yet");
     }
 
     @Transactional(readOnly = true)
