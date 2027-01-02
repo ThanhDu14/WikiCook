@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
 import { makeCooksnap, makeReview } from '../__tests__/fixtures';
 import type { Review } from '../types';
 import { ReviewCard } from './ReviewCard';
@@ -12,8 +13,12 @@ function renderCard(review: Review, extra: Partial<Parameters<typeof ReviewCard>
     onDelete: vi.fn(),
     onToggleHelpful: vi.fn(),
   };
-  render(<ReviewCard review={review} {...handlers} {...extra} />);
-  return handlers;
+  const view = render(
+    <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <ReviewCard review={review} {...handlers} {...extra} />
+    </MemoryRouter>,
+  );
+  return { ...handlers, ...view };
 }
 
 describe('ReviewCard (T054, T056, W-RV01, W-RV04)', () => {
@@ -106,5 +111,24 @@ describe('ReviewCard (T054, T056, W-RV01, W-RV04)', () => {
     renderCard(makeReview({ isOwner: true }), { isNew: true });
 
     expect(screen.getByText('Mới')).toBeInTheDocument();
+  });
+
+  it('links active non-owner reviewer name to /profiles/:id and avoids broken links for deleted, null-id, or owner authors', () => {
+    const r1 = renderCard(
+      makeReview({ isOwner: false, author: { id: 42, displayName: 'Ngọc Hiền', isDeleted: false } }),
+    );
+    expect(screen.getByRole('link', { name: 'Ngọc Hiền' })).toHaveAttribute('href', '/profiles/42');
+    r1.unmount();
+
+    const r2 = renderCard(makeReview({ isOwner: false, author: { id: null, displayName: 'Người dùng đã xóa', isDeleted: true } }));
+    expect(screen.queryByRole('link', { name: 'Người dùng đã xóa' })).toBeNull();
+    r2.unmount();
+
+    const r3 = renderCard(makeReview({ isOwner: false, author: { id: null, displayName: 'Ẩn danh', isDeleted: false } }));
+    expect(screen.queryByRole('link', { name: 'Ẩn danh' })).toBeNull();
+    r3.unmount();
+
+    renderCard(makeReview({ isOwner: true, author: { id: 42, displayName: 'Ngọc Hiền', isDeleted: false } }));
+    expect(screen.queryByRole('link', { name: 'Bạn' })).toBeNull();
   });
 });

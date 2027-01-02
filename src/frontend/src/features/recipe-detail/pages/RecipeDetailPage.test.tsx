@@ -292,6 +292,26 @@ describe('RecipeDetailPage (060 T037, W-NU01)', () => {
     expect(screen.getByText('Lan')).toBeInTheDocument();
   });
 
+  it('links the recipe author to /profiles/:id when source is null and author.id is present, and keeps deleted/null author as plain text', async () => {
+    server.use(
+      http.get(DETAIL_URL, ({ params }) =>
+        HttpResponse.json(
+          params.id === '101'
+            ? makeRecipe({ id: 101, source: null, author: { id: 5, displayName: 'Đầu bếp Lan' } })
+            : makeRecipe({ id: 102, source: null, author: { id: null, displayName: 'Người dùng đã xóa' } }),
+        ),
+      ),
+    );
+
+    const { unmount } = renderPage('/recipes/101');
+    expect(await screen.findByRole('link', { name: 'Đầu bếp Lan' })).toHaveAttribute('href', '/profiles/5');
+    unmount();
+
+    renderPage('/recipes/102');
+    expect(await screen.findByText('Người dùng đã xóa')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Người dùng đã xóa' })).toBeNull();
+  });
+
   it('shows "Công thức này không còn tồn tại" for a 404', async () => {
     server.use(http.get(DETAIL_URL, () => HttpResponse.json({ status: 404, code: 'NOT_FOUND' }, { status: 404 })));
     renderPage();

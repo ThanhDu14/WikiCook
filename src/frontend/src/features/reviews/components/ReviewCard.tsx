@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { initials, relativeTime } from '../lib/format';
 import { strings } from '../strings.vi';
 import type { Review } from '../types';
@@ -36,6 +37,7 @@ export function ReviewCard({
   const firstItem = useRef<HTMLButtonElement>(null);
   const { author } = review;
   const name = review.isOwner ? strings.card.you : author.isDeleted ? strings.card.deletedUser : author.displayName;
+  const canLinkAuthor = author.id != null && !author.isDeleted && !review.isOwner;
   // the server stamps createdAt and updatedAt microseconds apart on create, so only a real later save counts
   const edited = Date.parse(review.updatedAt) - Date.parse(review.createdAt) > 1000;
 
@@ -73,7 +75,15 @@ export function ReviewCard({
               {initials(author.displayName)}
             </span>
           )}
-          <strong>{name}</strong>
+          <strong>
+            {canLinkAuthor ? (
+              <Link className="wk-link" to={`/profiles/${author.id}`}>
+                {name}
+              </Link>
+            ) : (
+              name
+            )}
+          </strong>
           <span className="wk-caption wk-muted">
             · {relativeTime(review.createdAt)}
             {edited && ` · ${strings.card.edited}`}

@@ -216,7 +216,13 @@ export function RecipeDetailPage() {
           ) : (
             <span className="wk-byline">
               <Icon name="chef" size={16} />
-              {recipe.author.displayName}
+              {recipe.author.id != null ? (
+                <Link className="wk-link" to={`/profiles/${recipe.author.id}`}>
+                  {recipe.author.displayName}
+                </Link>
+              ) : (
+                recipe.author.displayName
+              )}
             </span>
           )}
           {description && <p className="wk-muted wx-detail__desc">{description}</p>}

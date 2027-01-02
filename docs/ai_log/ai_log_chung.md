@@ -40,6 +40,8 @@ File này ghi lại toàn bộ lịch sử sử dụng công cụ AI của **Tr�
 | 34 | 2027-01-01 | Cập nhật sidebar `AdminLayout` (logo `/admin`, ẩn `"Về trang công khai"`, thêm nút `"Đăng xuất"` & CSS `360px+` cho `ADMINISTRATOR`; giữ nguyên `MODERATOR`) theo TDD Red → Green (`T091`, `T092`) — Phiên 4 / Commit 9 (`267cddeb`) & Commit 10 (`0f7c23a2`) | `src/frontend/src/features/admin/{__tests__/AdminLayoutAndGuards.test.tsx,components/AdminLayout.tsx,strings.vi.ts}`, `src/frontend/src/styles/wikicook-web.css` |
 | 35 | 2027-01-01 | Cô lập router ứng dụng cho `ADMINISTRATOR` vào `/admin/*` (`RedirectAdminToDashboard` bọc `cooking/:recipeId` & `AppLayout`, catch-all `*` trong `/admin`, kiểm tra toàn bộ cổng chất lượng Frontend) theo TDD Red → Green (`T093`, `T094`) — Phiên 5 / Commit 12 (`f3e22da4`) & Commit 13 (`62fe2245`) | `src/frontend/src/app/{App.test.tsx,routes.tsx}` |
 | 36 | 2027-01-01 | Bổ sung kiểm thử E2E Playwright (`admin-isolation.spec.ts`, mở rộng `Role` trong `fakeAuthApi.ts`) và nghiệm thu cuối nhánh `fix/ADMIN` (`T095`, `lint`, `tsc`, E2E, `specs` mirror diff, `git log --oneline -n 16`) — Phiên 6 / Commit 15 (`5d2b723b`) | `src/frontend/e2e/{fakeAuthApi.ts,admin-isolation.spec.ts}` |
+| 37 | 2027-01-02 | Bổ sung Backend API tìm kiếm và lưu trữ (`ARCHIVED`) công thức `PUBLISHED` dành riêng cho `@AdministratorOnly` theo quy trình TDD Red → Green (`c6f52b3f` → `97bec917`) | `src/backend/wikicook-app/src/main/java/com/wikicook/admin/`, `RecipeModerationServiceTest.java`, `AdminModerationControllerIT.java` |
+| 38 | 2027-01-02 | Tổng quát hóa `ReportDialog` và `reviewApi` hỗ trợ đủ 4 loại target (`REVIEW`, `COOKSNAP`, `RECIPE`, `USER`) và xử lý `403 email-not-verified` theo TDD Red → Green (`b21cf48d` → `f2296cba`) | `src/frontend/src/features/reviews/` |
 
 > **Trạng thái phạm vi PA5 (`30/12/2026`):** Toàn bộ task PA5 có sử dụng AI của Chung (`SCRUM-95`, `SCRUM-102`, `SCRUM-106`, `SCRUM-108`, `SCRUM-128`, `SCRUM-129`, `SCRUM-130`, `SCRUM-135`–`139`) đã được ghi nhận từ Mục 19–30. Task `SCRUM-116` (`Final QA Audit of PA1–PA5 Package`) hiện ở trạng thái `To Do` do phụ thuộc `PA5-Group05.zip` (`SCRUM-117`) và sẽ được bổ sung mục nhật ký riêng ngay khi hoàn tất kiểm toán gói nộp.
 
@@ -2246,3 +2248,122 @@ Nhiệm vụ (Commit 15):
   - `f3e22da4` (Commit 12: TDD RED `App.test.tsx`) → `62fe2245` (Commit 13: TDD GREEN cô lập `routes.tsx`) → `474c3197` (Commit 14: AI log Phiên 5)
   - `5d2b723b` (Commit 15: Playwright E2E `fakeAuthApi.ts` & `admin-isolation.spec.ts`), chuẩn bị Commit 16 là nhật ký AI này.
   - Không thay đổi RBAC / `RoleHierarchy` ở Backend trong toàn bộ nhánh `fix/ADMIN`.
+
+---
+
+## Mục 37: Bổ sung Backend API tìm kiếm và lưu trữ (`ARCHIVED`) công thức `PUBLISHED` cho `@AdministratorOnly` theo TDD Red → Green
+
+### 37.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 37** \| **Ngày thực hiện:** 2027-01-02 (20:36 – 20:47 ICT cho bước RED `c6f52b3f`; 20:57 – 20:59 ICT cho bước GREEN `97bec917`) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | Task 1 (`fix/admin-2`): Thêm `GET /api/v1/admin/moderation/recipes/published` và `POST /api/v1/admin/moderation/recipes/{recipeId}/archive` (`@AdministratorOnly`), hỗ trợ OCC (`409 MODERATION_CONFLICT`), đóng `PENDING` revision & `OPEN` `RECIPE` reports, ghi `recipe_status_history`, reindex FTS, ghi `AuditWriter` 0% PII `"RECIPE_ARCHIVED"`, và phát `RecipeArchivedEvent` |
+| **Tài liệu & Mã nguồn liên quan** | `specs/100-admin-moderation/spec.md`, `specs/100-admin-moderation/contracts/integration.md`, `docs/requirements/use-case-specification.md` (§13), `AdminModerationController.java`, `AdminTaxonomyController.java`, `RecipeModerationService.java`, `ReportModerationService.java`, `AdminRecipeModerationRepository.java`, `RecipeModerationServiceTest.java`, `AdminModerationControllerIT.java` |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Maven Surefire, JUnit 5, Testcontainers (`pgvector/pg16`), Git CLI |
+| **Mục đích làm việc** | Cung cấp API backend an toàn để `ADMINISTRATOR` tìm kiếm và gỡ bỏ mềm (`PUBLISHED` → `ARCHIVED`) các công thức đã xuất bản ngay từ Trang chủ Admin mà vẫn bảo toàn OCC, dọn dữ liệu liên quan và tuân thủ Audit 0% PII. |
+| **Nhánh Git** | `fix/admin-2` (Commit RED: `c6f52b3f0b435d04c4660326c4cf3adb99867b5e`; Commit GREEN: `97bec9175d45e69ce57aa41370e203bb09732a50`) |
+| **Minh chứng (Evidence)** | Commit RED (`c6f52b3f` lúc `2027-01-02 20:47:54 +0700`, 7 file `+325/-1`); Commit GREEN (`97bec917` lúc `2027-01-02 20:59:20 +0700`, 3 file `+166/-9`); Maven RED (`21 tests`, `3 failures`, `2 errors`); Maven GREEN (`AdminModerationControllerIT`: `9/9`, `RecipeModerationServiceTest`: `12/12`, tổng `21/21` PASS, `BUILD SUCCESS`); phiên Antigravity cục bộ `740625fa-ea30-4479-aea3-1b173b45b0e0`; ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 02/01/2027 (20:36–20:59 ICT, phiên `740625fa-ea30-4479-aea3-1b173b45b0e0`); prompt: thiết kế và triển khai theo TDD Red → Green API `GET /api/v1/admin/moderation/recipes/published` và `POST /api/v1/admin/moderation/recipes/{recipeId}/archive` (`@AdministratorOnly`), bảo đảm OCC, đóng `PENDING` revision / `OPEN` report, `recipe_status_history`, reindex FTS, `AuditWriter` 0% PII và `RecipeArchivedEvent`; AI tạo 3 DTO + stub + unit/IT test xác nhận trạng thái RED (`3 failures, 2 errors`), sau đó triển khai đầy đủ repository, service và phân quyền mức method trên controller; sinh viên kiểm chứng chạy Maven với PostgreSQL Testcontainers đạt `21/21` PASS (`BUILD SUCCESS`) và chốt 2 commit `c6f52b3f`, `97bec917` trên nhánh `fix/admin-2`.
+
+---
+
+### 37.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2027-01-02 20:36 ICT — Task 1, Bước TDD RED & GREEN):
+Hãy đọc các tài liệu và mã nguồn liên quan sau trước khi thiết kế và viết test:
+1. specs/100-admin-moderation/spec.md (US6, Edge Cases 2, 3, 5, 9 và RBAC Matrix)
+2. specs/100-admin-moderation/contracts/integration.md (§4, §5, §6)
+3. docs/requirements/use-case-specification.md (Section 13)
+4. src/backend/wikicook-app/src/main/java/com/wikicook/admin/controller/AdminModerationController.java
+5. src/backend/wikicook-app/src/main/java/com/wikicook/admin/controller/AdminTaxonomyController.java (xem cách kết hợp @ModeratorOnly và @AdministratorOnly ở mức method)
+6. src/backend/wikicook-app/src/main/java/com/wikicook/admin/service/RecipeModerationService.java
+7. src/backend/wikicook-app/src/main/java/com/wikicook/admin/service/ReportModerationService.java (xem archiveReportedRecipe & đóng report mở)
+8. src/backend/wikicook-app/src/main/java/com/wikicook/admin/repository/AdminRecipeModerationRepository.java
+9. src/backend/wikicook-app/src/test/java/com/wikicook/admin/service/RecipeModerationServiceTest.java
+10. src/backend/wikicook-app/src/test/java/com/wikicook/admin/controller/AdminModerationControllerIT.java
+
+Nhiệm vụ (theo TDD):
+- Bước 1 (RED): Thêm DTO rỗng hoặc viết unit test & IT trước cho:
+  1) `GET /api/v1/admin/moderation/recipes/published?q=&page=0&size=10` (chỉ `@AdministratorOnly`, lọc `status = 'PUBLISHED'`, hỗ trợ tìm theo tiêu đề).
+  2) `POST /api/v1/admin/moderation/recipes/{recipeId}/archive` (`@AdministratorOnly`, nhận `{ expectedVersion, reason }`, chuyển `PUBLISHED` -> `ARCHIVED`, `featured_position = NULL`, tăng `version`, đóng pending revision/open RECIPE reports nếu có, ghi `recipe_status_history`, reindex `RecipeSearchIndexFacade`, ghi `AuditWriter` 0% PII `"RECIPE_ARCHIVED"`, phát `RecipeArchivedEvent`).
+  3) Bảo đảm `MODERATOR` bị `403`, không tồn tại -> `404`, đã ARCHIVED hoặc sai `expectedVersion` -> `409 MODERATION_CONFLICT`.
+- Chạy `mvn -B -pl wikicook-app -am test -Dtest="RecipeModerationServiceTest,AdminModerationControllerIT"` xác nhận trạng thái RED và dừng lại để tôi commit RED.
+- Bước 2 (GREEN): Triển khai đầy đủ DTOs, repository, service, controller (đưa `@ModeratorOnly` xuống từng method cũ và `@AdministratorOnly` lên 2 method mới). Chạy lại test xác nhận GREEN và dừng lại để tôi commit GREEN + AI log.
+```
+
+---
+
+### 37.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- **DTOs mới trong `com.wikicook.admin.dto`:** `PublishedRecipeItemDto.java`, `PublishedRecipePageDto.java`, `ArchivePublishedRecipeRequest.java` (`@NotNull Integer expectedVersion`, `@Size(max = 500) String reason`).
+- **`AdminRecipeModerationRepository.java`:** thêm `findPublishedRecipes` & `countPublishedRecipes` (lọc `status = 'PUBLISHED'`, tìm kiếm không dấu qua `f_unaccent(lower(...))` với `escapeLike`), `archivePublishedRecipe(long recipeId, int expectedVersion)` có OCC (`featured_position = NULL`, `archived_at = now()`, `version = version + 1`), và `rejectPendingRevisionsForRecipe(long recipeId)`.
+- **`RecipeModerationService.java`:** tiêm thêm `AdminReportQueryRepository`; cài đặt `listPublishedRecipes` và `archivePublishedRecipe` (kiểm tra `404` / `409` / `422`, đóng `PENDING` revisions, gọi `batchCloseOpenReportsForTarget(RECIPE, ...)`, ghi `recipe_status_history`, gọi `searchIndexFacade.reindex(recipeId)`, ghi `AuditWriter` `"RECIPE_ARCHIVED"` 0% PII, và phát `RecipeArchivedEvent`).
+- **`AdminModerationController.java`:** hạ `@ModeratorOnly` từ mức class xuống 6 method cũ (`listQueue`, `getDetail`, `approve`, `reject`, `requestRevision`, `bulkModerate`) và gắn `@AdministratorOnly` lên `GET /published` và `POST /{recipeId}/archive`.
+- **Tests:** bổ sung `3` unit test mới trong `RecipeModerationServiceTest.java` và `2` integration test mới trong `AdminModerationControllerIT.java`.
+
+---
+
+### 37.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+- **Kiểm chứng RED (`c6f52b3f`):** Chạy Maven với `-Dsurefire.failIfNoSpecifiedTests=false` để Surefire không dừng tại module `wikicook-db`; xác nhận 16 test cũ PASS và cả 5 test mới FAIL/ERROR đúng dự kiến RED (`3 failures, 2 errors` trên tổng `21` test) trước khi commit `c6f52b3f`.
+- **Kiểm chứng GREEN (`97bec917`):** Chạy lại `mvn.cmd -B -pl wikicook-app -am test "-Dtest=RecipeModerationServiceTest,AdminModerationControllerIT" "-Dsurefire.failIfNoSpecifiedTests=false"` cùng container PostgreSQL Testcontainers (`pgvector/pg16`) đạt **`AdminModerationControllerIT` `9/9`, `RecipeModerationServiceTest` `12/12` (Tổng `21/21` PASS, `0` failures, `0` errors, `BUILD SUCCESS`)**, sau đó commit `97bec917`.
+
+---
+
+## Mục 38: Tổng quát hóa `ReportDialog` & `reviewApi` cho 4 loại target và bắt lỗi `email-not-verified` theo TDD Red → Green
+
+### 38.1. Thông tin phiên làm việc (Session Metadata)
+
+| Trường | Nội dung |
+|---|---|
+| **Mục** | **Mục 38** \| **Ngày thực hiện:** 2027-01-02 (20:49 – 20:55 ICT — theo 2 mốc commit `b21cf48d` lúc `20:49:57 +0700` và `f2296cba` lúc `20:55:48 +0700`) |
+| **Người thực hiện** | Trần Nguyễn Công Chung (`itzchugnn` - MSSV: 24120272) — QA Lead & Member E |
+| **Nhiệm vụ / Scope** | Task 2 (`fix/admin-2`): Mở rộng `ReportTarget` / `ReportResponse['targetType']` (`REVIEW`, `COOKSNAP`, `RECIPE`, `USER`), refactor `ReportDialog` bằng bảng ánh xạ thống nhất, bổ sung `reportRecipe` / `reportUser` / `submitReport` vào `reviewApi` và xử lý lỗi `403 email-not-verified` |
+| **Tài liệu & Mã nguồn liên quan** | `specs/070-review-cooksnap/spec.md` (`FR-015`, `FR-016`), `specs/070-review-cooksnap/contracts/openapi.yaml`, `ReviewReportController.java`, `src/frontend/src/features/reviews/{types.ts,strings.vi.ts,lib/errors.ts,services/reviewApi.ts,services/reviewApi.test.ts,hooks/useReviewActions.ts,components/ReportDialog.tsx,components/ReportDialog.test.tsx}` |
+| **Công cụ AI & Model** | Google Antigravity (Gemini Hydrogen), Vitest `v3.2.7`, TypeScript `tsc -b`, MSW, Git CLI |
+| **Mục đích làm việc** | Tái sử dụng duy nhất một `ReportDialog` và đường ống lỗi cho cả báo cáo công thức (`/recipes/:id`) lẫn báo cáo người dùng (`/profiles/:id`) mà không nhân bản form hay logic gọi API. |
+| **Nhánh Git** | `fix/admin-2` (Commit RED: `b21cf48d6c089fcba188e92b7e1f6395441e6266`; Commit GREEN: `f2296cba6e8d3f3db9b69086466484dc5549cc99`) |
+| **Minh chứng (Evidence)** | Commit RED (`b21cf48d` lúc `2027-01-02 20:49:57 +0700`, 1 file `+25`); Commit GREEN (`f2296cba` lúc `2027-01-02 20:55:48 +0700`); Vitest RED `ReportDialog.test.tsx` (`9 tests \| 3 failed \| 6 passed`); Vitest GREEN `npm test -- --run src/features/reviews` (`11` files \| `106/106` tests PASS); `npx tsc -b` (exit code `0`); phiên Antigravity cục bộ `740625fa-ea30-4479-aea3-1b173b45b0e0`; ảnh xác thực tài khoản tại `docs/assets/jira/ai_accounts/04_tran_nguyen_cong_chung_antigravity.jpg`. |
+
+#### Dòng tóm tắt theo mẫu AI Usage Notes
+**Google Antigravity (Gemini Hydrogen)**, truy cập ngày 02/01/2027 (20:49–20:55 ICT, phiên `740625fa-ea30-4479-aea3-1b173b45b0e0`); prompt: mở rộng theo TDD Red → Green `ReportDialog`, `reviewApi`, `types.ts`, `strings.vi.ts` và `errors.ts` cho đủ 4 target (`REVIEW`, `COOKSNAP`, `RECIPE`, `USER`) cùng thông báo `403 email-not-verified`; AI viết test RED trên `ReportDialog.test.tsx`, sau khi sinh viên giữ nguyên commit RED `b21cf48d` qua `git restore`, AI cập nhật `types.ts`, `strings.vi.ts`, `errors.ts` (bắt cả slug `email-not-verified` lẫn `problem.code === 'EMAIL_NOT_VERIFIED'`), `reviewApi.ts`, `useReviewActions.ts`, `reviewApi.test.ts` và refactor `ReportDialog.tsx` dùng bảng ánh xạ `TARGET_PRESENTATION`; sinh viên kiểm chứng xanh `11/11` file (`106/106` test PASS) + `tsc -b` exit `0` và commit `f2296cba`.
+
+---
+
+### 38.2. Chuỗi câu lệnh / Prompt đã sử dụng (Prompts Used)
+
+```text
+Prompt 1 (2027-01-02 20:50 ICT — Task 2, Bước TDD RED & GREEN):
+Hãy đọc các tài liệu và mã nguồn liên quan trước khi chỉnh sửa:
+1. specs/070-review-cooksnap/spec.md (FR-015, FR-016) và specs/070-review-cooksnap/contracts/openapi.yaml
+2. src/backend/wikicook-app/src/main/java/com/wikicook/review/controller/ReviewReportController.java
+3. src/frontend/src/features/reviews/types.ts
+4. src/frontend/src/features/reviews/strings.vi.ts
+5. src/frontend/src/features/reviews/lib/errors.ts
+6. src/frontend/src/features/reviews/services/reviewApi.ts
+7. src/frontend/src/features/reviews/components/ReportDialog.tsx
+8. src/frontend/src/features/reviews/components/ReportDialog.test.tsx
+
+Nhiệm vụ (theo TDD):
+- Bước 1 (RED): Cập nhật `ReportDialog.test.tsx` thêm test cho target `RECIPE` ("Báo cáo công thức") và `USER` ("Báo cáo người dùng"), cùng trường hợp `403` `email-not-verified` hiển thị thông báo nhắc xác minh email. Chạy `npm test -- --run src/features/reviews/components/ReportDialog.test.tsx` để thấy RED và dừng báo tôi commit.
+- Bước 2 (GREEN): Mở rộng `ReportTarget` & `ReportResponse['targetType']` trong `types.ts`, thêm strings tiếng Việt trong `strings.vi.ts`, cập nhật `errors.ts` bắt `email-not-verified`, bổ sung `reportRecipe` / `reportUser` / `submitReport` vào `reviewApi.ts`, và refactor `ReportDialog.tsx` dùng bảng/helper ánh xạ đồng nhất cho cả 4 loại target (không lặp code). Chạy `npm test -- --run src/features/reviews` xác nhận GREEN rồi dừng lại để tôi commit.
+```
+
+---
+
+### 38.3. Nội dung do AI tạo ra (Which Content Was Generated by AI)
+- `src/frontend/src/features/reviews/types.ts`: mở rộng `ReportResponse['targetType']` và union `ReportTarget` thêm `RECIPE` (`recipeId`, `title`, `authorName`) và `USER` (`userId`, `displayName`).
+- `src/frontend/src/features/reviews/strings.vi.ts`: bổ sung `report.recipeTitle`, `report.userTitle`, `report.recipeSubtitle`, `report.userSubtitle` và `errors.emailNotVerified`.
+- `src/frontend/src/features/reviews/lib/errors.ts`: ánh xạ `'email-not-verified'` và `error.problem.code === 'EMAIL_NOT_VERIFIED'` sang `strings.errors.emailNotVerified`.
+- `src/frontend/src/features/reviews/services/reviewApi.ts`, `hooks/useReviewActions.ts` & `services/reviewApi.test.ts`: bổ sung `reportRecipe`, `reportUser`, `submitReport` (gộp nhánh dispatch vào 1 chỗ duy nhất) và 1 test mới kiểm tra cả 4 endpoint.
+- `src/frontend/src/features/reviews/components/ReportDialog.tsx`: refactor phần tiêu đề/phụ đề bằng bảng ánh xạ `TARGET_PRESENTATION` và hàm `describeReportTarget`.
+
+---
+
+### 38.4. Sự can thiệp chuyên môn & Kiểm chứng của sinh viên (Human Verification & Editing)
+- **Xử lý chồng lấn commit RED:** Commit RED `b21cf48d` đã được tạo sẵn trên nhánh `fix/admin-2`; sinh viên dùng `git restore src/frontend/src/features/reviews/components/ReportDialog.test.tsx` để loại bỏ diff trùng trên working tree, giữ nguyên mốc RED `b21cf48d` sạch lịch sử trước khi triển khai GREEN.
+- **Kiểm chứng RED & GREEN:** Xác nhận bước RED trên `ReportDialog.test.tsx` (`9 tests | 6 passed | 3 failed`), sau bước GREEN chạy `npm test -- --run src/features/reviews` đạt **`11` test files passed, `106/106` tests passed (`0` failed)** và `npx tsc -b` đạt **exit code `0`**, rồi chốt commit `f2296cba` trên nhánh `fix/admin-2`.
+- *(Ghi chú trung thực: commit `f2296cba` vô tình đính kèm 2 file evidence chưa theo dõi sẵn trong `docs/test/evidence/090-n29-2026-12-23/`, tách bạch khỏi phần mã nguồn AI sinh ra ở `src/frontend/src/features/reviews/`.)*
