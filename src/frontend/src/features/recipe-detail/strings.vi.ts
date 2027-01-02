@@ -34,6 +34,8 @@ export const detailText = {
   prevPhoto: 'Ảnh trước',
   nextPhoto: 'Ảnh sau',
   viewList: 'Xem danh sách',
+  reportRecipe: 'Báo cáo công thức',
+  reportedRecipe: 'Cảm ơn bạn đã báo cáo công thức. Chúng tôi sẽ xem xét.',
 
   hours: 'giờ',
   minutes: 'phút',

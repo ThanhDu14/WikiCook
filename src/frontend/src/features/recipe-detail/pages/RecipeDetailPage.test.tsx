@@ -692,3 +692,117 @@ it('does not repeat the completion banner after moving to another recipe and bac
   await screen.findAllByRole('link', { name: 'Bắt đầu nấu' });
   expect(screen.queryByText('Chúc mừng bạn đã hoàn thành món ăn!')).not.toBeInTheDocument();
 });
+
+describe('RecipeDetailPage recipe reporting (070 FR-015)', () => {
+  beforeEach(() => {
+    server.use(
+      http.get('/api/v1/saved-recipes/status', () =>
+        HttpResponse.json([{ recipeId: 101, saved: false, collectionIds: [] }]),
+      ),
+    );
+  });
+
+  const memberSession: AuthContextValue = {
+    status: 'authenticated',
+    account: { id: 77, displayName: 'Thành viên A', email: 'member@example.com', role: 'MEMBER', emailVerified: true },
+    restriction: null,
+    updateAccount: () => {},
+    signIn: () => {},
+    signOut: async () => true,
+    addSignOutGuard: () => () => {},
+  };
+
+  function renderWithAuthValue(authValue: AuthContextValue, path = '/recipes/101') {
+    return render(
+      <AuthContext.Provider value={authValue}>
+        <MemoryRouter initialEntries={[path]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <Routes>
+            <Route path="/recipes/:id" element={<RecipeDetailPage />} />
+          </Routes>
+        </MemoryRouter>
+      </AuthContext.Provider>,
+    );
+  }
+
+  it('shows "Báo cáo công thức" to guests on PUBLISHED recipes and opens SignInPrompt on click', async () => {
+    server.use(http.get(DETAIL_URL, () => HttpResponse.json(makeRecipe({ status: 'PUBLISHED', isOwner: false }))));
+    renderWithAuthValue(guest);
+
+    const reportBtn = await screen.findByRole('button', { name: 'Báo cáo công thức' });
+    await userEvent.click(reportBtn);
+
+    const dialog = await screen.findByRole('dialog', { name: 'Mời đăng nhập' });
+    expect(within(dialog).getByRole('heading', { name: 'Báo cáo nội dung này?' })).toBeInTheDocument();
+    expect(within(dialog).getByRole('button', { name: 'Đăng nhập' })).toBeInTheDocument();
+  });
+
+  it('hides "Báo cáo công thức" for the recipe owner or unpublished recipes', async () => {
+    server.use(
+      http.get(DETAIL_URL, ({ params }) =>
+        HttpResponse.json(
+          params.id === '101'
+            ? makeRecipe({ id: 101, status: 'PUBLISHED', isOwner: true })
+            : makeRecipe({ id: 102, status: 'DRAFT', isOwner: false }),
+        ),
+      ),
+    );
+
+    const view = renderWithAuthValue(memberSession, '/recipes/101');
+    await screen.findByRole('heading', { level: 1, name: 'Gà kho gừng' });
+    expect(screen.queryByRole('button', { name: 'Báo cáo công thức' })).toBeNull();
+    view.unmount();
+
+    renderWithAuthValue(memberSession, '/recipes/102');
+    await screen.findByRole('heading', { level: 1, name: 'Gà kho gừng' });
+    expect(screen.queryByRole('button', { name: 'Báo cáo công thức' })).toBeNull();
+  });
+
+  it('submits POST /api/v1/recipes/:id/reports for a member, shows confirmation banner, and keeps dialog open on 409', async () => {
+    let attempts = 0;
+    const payloads: unknown[] = [];
+    server.use(
+      http.get(DETAIL_URL, () =>
+        HttpResponse.json(makeRecipe({ status: 'PUBLISHED', isOwner: false, source: null, author: { id: 5, displayName: 'Đầu bếp Lan' } })),
+      ),
+      http.post('/api/v1/recipes/:id/reports', async ({ request }) => {
+        attempts += 1;
+        payloads.push(await request.json());
+        if (attempts === 1) {
+          return HttpResponse.json(
+            { type: 'https://wikicook.com/errors/report-already-exists', title: 'Conflict', status: 409, detail: 'Duplicate' },
+            { status: 409 },
+          );
+        }
+        return HttpResponse.json(
+          { reportId: 99, targetType: 'RECIPE', targetId: 101, status: 'OPEN', createdAt: '2027-01-02T14:00:00Z' },
+          { status: 201 },
+        );
+      }),
+    );
+
+    renderWithAuthValue(memberSession);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Báo cáo công thức' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Báo cáo công thức' });
+    expect(within(dialog).getByText('Công thức “Gà kho gừng” · Đầu bếp Lan')).toBeInTheDocument();
+
+    await userEvent.click(within(dialog).getByRole('radio', { name: 'Vi phạm bản quyền' }));
+    await userEvent.type(within(dialog).getByRole('textbox', { name: 'Mô tả thêm' }), 'Sao chép công thức');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Gửi báo cáo' }));
+
+    // First attempt -> 409 keeps dialog open with duplicate error
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent(
+      'Bạn đã báo cáo nội dung này rồi. Chúng tôi đang xem xét.',
+    );
+    expect(screen.getByRole('dialog', { name: 'Báo cáo công thức' })).toBeInTheDocument();
+
+    // Second attempt -> 201 closes dialog and renders status banner
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Gửi báo cáo' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(screen.getByRole('status')).toHaveTextContent(/Cảm ơn bạn đã báo cáo/i);
+    expect(payloads).toEqual([
+      { reason: 'COPYRIGHT', details: 'Sao chép công thức' },
+      { reason: 'COPYRIGHT', details: 'Sao chép công thức' },
+    ]);
+  });
+});

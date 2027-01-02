@@ -1,11 +1,17 @@
 import { detailText } from '../strings.vi';
 import { useEffect, useRef, useState } from 'react';
 import { COOKING_VI } from '@/features/cooking-mode/i18n/vi';
+import { useAuth } from '@/features/auth/useAuth';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { NotFoundPage } from '@/app/NotFoundPage';
 import { RecipeSaveControl } from '@/features/collections/components/RecipeSaveControl';
 import { AiDietLabels, AllergenArea, AllergenCheck, AllergenDialog, AllergensUnavailable, NutritionBlock, useRecipeAllergens } from '@/features/nutrition';
 import { AddToPlanButton } from '@/features/meal-planner/components/AddToPlanButton';
+import { Icon as ReviewIcon } from '@/features/reviews/components/Icon';
+import { ReportDialog } from '@/features/reviews/components/ReportDialog';
+import { SignInPrompt } from '@/features/reviews/components/SignInPrompt';
+import { reviewApi } from '@/features/reviews/services/reviewApi';
+import { strings as reviewStrings } from '@/features/reviews/strings.vi';
 import { ReviewSection } from '@/features/reviews/ReviewSection';
 import { RecipeIngredientsPanel } from '@/features/shopping-list/components/RecipeIngredientsPanel';
 import { ApiError } from '@/shared/api/client';
@@ -73,6 +79,11 @@ export function RecipeDetailPage() {
   const [warned, setWarned] = useState<{ recipeId: number; accountId: number | null } | null>(null);
   if (warned && warned.recipeId !== recipeId) setWarned(null);
   const allergenDialog = myAllergens.length > 0 && warned?.accountId !== allergens.accountId;
+  const auth = useAuth();
+  const [reportModal, setReportModal] = useState<{ recipeId: number; kind: 'report' | 'signIn' } | null>(null);
+  const [reportNotice, setReportNotice] = useState<{ recipeId: number; message: string } | null>(null);
+  if (reportModal && reportModal.recipeId !== recipeId) setReportModal(null);
+  if (reportNotice && reportNotice.recipeId !== recipeId) setReportNotice(null);
 
   useEffect(() => {
     if (focusAfterRetry.current && state.kind !== 'loading') {
@@ -259,7 +270,27 @@ export function RecipeDetailPage() {
                 <RecipeSaveControl recipeId={recipe.id} onSaved={() => setAllergenCheck('save')} />
               )}
             </BlockSlot>
+            {recipe.status === 'PUBLISHED' && !recipe.isOwner && (
+              <button
+                type="button"
+                className="wk-btn wk-btn--ghost"
+                onClick={() =>
+                  setReportModal({
+                    recipeId: recipe.id,
+                    kind: auth.status === 'authenticated' ? 'report' : 'signIn',
+                  })
+                }
+              >
+                <ReviewIcon name="flag" />
+                {detailText.reportRecipe}
+              </button>
+            )}
           </div>
+          {reportNotice && (
+            <p className="wk-banner wk-banner--success" role="status">
+              {reportNotice.message}
+            </p>
+          )}
           {allergenCheck === 'list' && (
             <p className="wk-small" role="status">
               {detailText.addedToList}{' '}
@@ -357,6 +388,26 @@ export function RecipeDetailPage() {
           <ReviewSection justCooked={justCooked} recipeId={recipe.id} recipeTitle={title} isRecipeAuthor={recipe.isOwner} />
         </section>
       </BlockSlot>
+
+      {reportModal?.kind === 'report' && (
+        <ReportDialog
+          target={{
+            type: 'RECIPE',
+            recipeId: recipe.id,
+            title,
+            authorName: recipe.source ? recipe.source.name : recipe.author.displayName,
+          }}
+          onClose={() => setReportModal(null)}
+          onSubmit={async (payload) => {
+            await reviewApi.reportRecipe(recipe.id, payload);
+            setReportModal(null);
+            setReportNotice({ recipeId: recipe.id, message: detailText.reportedRecipe });
+          }}
+        />
+      )}
+      {reportModal?.kind === 'signIn' && (
+        <SignInPrompt title={reviewStrings.signIn.reportTitle} onClose={() => setReportModal(null)} />
+      )}
     </div>
   );
 }
