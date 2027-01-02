@@ -395,4 +395,30 @@ class ReportModerationServiceTest {
         verify(moderationActionRepository, never()).save(any());
         verify(auditWriter, never()).write(anyString(), any(), anyString(), anyLong(), any());
     }
+
+    @Test
+    @DisplayName("Moderator viewing or resolving report filed by Staff throws 403 STAFF_REPORT_RESTRICTED while Administrator can resolve")
+    void staffReporterShieldBlocksModeratorAndAllowsAdministrator() {
+        ReportTargetRecord staffFiledCooksnapReport = new ReportTargetRecord(
+                403L, ReportTargetType.COOKSNAP, 601L, "OPEN", "UNSAFE", "Moderator báo cáo ảnh", "Mod A",
+                Instant.now(), 1L, false, 200L, "Member B", "MEMBER",
+                105L, "Phở bò", null, "Cooksnap", "/api/v1/media/cooksnaps/x.webp", "VISIBLE", true);
+        when(reportQueryRepository.findReportRecordById(403L)).thenReturn(Optional.of(staffFiledCooksnapReport));
+
+        assertThatThrownBy(() -> service.getReportDetail(403L, Role.MODERATOR))
+                .isInstanceOf(AdminDomainException.class)
+                .extracting(ex -> ((AdminDomainException) ex).code())
+                .isEqualTo(AdminErrorCode.STAFF_REPORT_RESTRICTED);
+
+        assertThatThrownBy(() -> service.resolveReport(
+                403L, 10L, Role.MODERATOR, new ResolveReportRequest(ReportResolutionType.DISMISS, "OK", null)))
+                .isInstanceOf(AdminDomainException.class)
+                .extracting(ex -> ((AdminDomainException) ex).code())
+                .isEqualTo(AdminErrorCode.STAFF_REPORT_RESTRICTED);
+
+        when(reportQueryRepository.loadSubjectViolationSummary(200L))
+                .thenReturn(new SubjectViolationSummaryDto(0L, 0L, 1L));
+        ReportDetailDto adminDetail = service.getReportDetail(403L, Role.ADMINISTRATOR);
+        assertThat(adminDetail.reportId()).isEqualTo(403L);
+    }
 }

@@ -557,4 +557,103 @@ class AdminReportControllerIT extends AbstractPostgresIT {
         assertThat(jdbc.queryForObject("SELECT status FROM reports WHERE id = ?", String.class, userReportId))
                 .isEqualTo("OPEN");
     }
+
+    @Test
+    @DisplayName("Reports submitted by a Moderator (for review, cooksnap, or user) are visible and resolvable only by Administrator")
+    void reportsSubmittedByModeratorAreRestrictedToAdministrator() throws Exception {
+        long recipeId = seedPublishedRecipe(authorId, "Món để Moderator báo cáo", 0, null);
+        long reviewId = seedReview(recipeId, reviewerId, (short) 2, "Bình luận thô tục cần Admin xử lý");
+        String cooksnapKey = "cs_mod_" + UUID.randomUUID() + ".webp";
+        long cooksnapId = jdbc.queryForObject("""
+                INSERT INTO cooksnaps (recipe_id, review_id, user_id, storage_key, content_type, size_bytes, caption, status)
+                VALUES (?, ?, ?, ?, 'image/webp', 1024, 'Cooksnap vi phạm', 'VISIBLE')
+                RETURNING id
+                """, Long.class, recipeId, reviewId, reviewerId, cooksnapKey);
+
+        long reviewReportId = json.readTree(mvc.perform(post("/api/v1/reviews/{id}/reports", reviewId)
+                        .header("Authorization", moderatorA.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(new CreateReportRequest(ReportReason.OFFENSIVE, "Mod báo bình luận"))))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString()).get("reportId").asLong();
+
+        // Even if a regular member also reports the same review, the grouped target must stay restricted to Administrator
+        mvc.perform(post("/api/v1/reviews/{id}/reports", reviewId)
+                        .header("Authorization", reporter1.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(new CreateReportRequest(ReportReason.SPAM, "Member cũng báo cáo"))))
+                .andExpect(status().isCreated());
+
+        long cooksnapReportId = json.readTree(mvc.perform(post("/api/v1/cooksnaps/{id}/reports", cooksnapId)
+                        .header("Authorization", moderatorA.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(new CreateReportRequest(ReportReason.UNSAFE, "Mod báo cooksnap"))))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString()).get("reportId").asLong();
+
+        long userReportId = json.readTree(mvc.perform(post("/api/v1/users/{id}/reports", reviewerId)
+                        .header("Authorization", moderatorA.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(new CreateReportRequest(ReportReason.OTHER, "Mod báo tài khoản"))))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString()).get("reportId").asLong();
+
+        // Hidden from both Moderator A (reporter) and Moderator B in queue and dashboard count
+        mvc.perform(get(BASE_URL).header("Authorization", moderatorA.bearer()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items.length()").value(0));
+        mvc.perform(get(BASE_URL).header("Authorization", moderatorB.bearer()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items.length()").value(0));
+        mvc.perform(get("/api/v1/admin/dashboard").header("Authorization", moderatorB.bearer()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.openReports").value(0));
+
+        // Direct detail & resolve blocked with 403 STAFF_REPORT_RESTRICTED for both Moderators
+        for (long restrictedId : List.of(reviewReportId, cooksnapReportId, userReportId)) {
+            mvc.perform(get(BASE_URL + "/" + restrictedId).header("Authorization", moderatorA.bearer()))
+                    .andExpect(status().isForbidden())
+                    .andExpect(jsonPath("$.code").value("STAFF_REPORT_RESTRICTED"));
+            mvc.perform(get(BASE_URL + "/" + restrictedId).header("Authorization", moderatorB.bearer()))
+                    .andExpect(status().isForbidden())
+                    .andExpect(jsonPath("$.code").value("STAFF_REPORT_RESTRICTED"));
+            mvc.perform(post(BASE_URL + "/" + restrictedId + "/resolve")
+                            .header("Authorization", moderatorB.bearer())
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(json.writeValueAsString(
+                                    new ResolveReportRequest(ReportResolutionType.DISMISS, "Thử xử lý", null))))
+                    .andExpect(status().isForbidden())
+                    .andExpect(jsonPath("$.code").value("STAFF_REPORT_RESTRICTED"));
+        }
+
+        // Administrator sees all 3 in queue & dashboard and can resolve them
+        mvc.perform(get(BASE_URL).header("Authorization", admin.bearer()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(3));
+        mvc.perform(get("/api/v1/admin/dashboard").header("Authorization", admin.bearer()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.openReports").value(3));
+
+        mvc.perform(post(BASE_URL + "/" + reviewReportId + "/resolve")
+                        .header("Authorization", admin.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(
+                                new ResolveReportRequest(ReportResolutionType.HIDE_CONTENT, "Admin ẩn bình luận", null))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.batchResolvedCount").value(2));
+
+        mvc.perform(post(BASE_URL + "/" + cooksnapReportId + "/resolve")
+                        .header("Authorization", admin.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(
+                                new ResolveReportRequest(ReportResolutionType.HIDE_CONTENT, "Admin ẩn ảnh", null))))
+                .andExpect(status().isOk());
+
+        mvc.perform(post(BASE_URL + "/" + userReportId + "/resolve")
+                        .header("Authorization", admin.bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(
+                                new ResolveReportRequest(ReportResolutionType.WARN_USER, "Admin cảnh cáo", null))))
+                .andExpect(status().isOk());
+    }
 }
